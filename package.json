@@ -1,0 +1,65 @@
+{
+  "name": "security-plus-academy",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "content": "tsx scripts/build-content.ts",
+    "content:sync": "tsx scripts/sync-content.ts",
+    "predev": "npm run content",
+    "dev": "next dev",
+    "prebuild": "npm run content",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "npm run content && tsc --noEmit",
+    "test": "npm run content && vitest run",
+    "test:e2e": "playwright test",
+    "stack:up": "bash scripts/local-stack/up.sh",
+    "stack:down": "bash scripts/local-stack/down.sh"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.121.0",
+    "katex": "^0.19.2",
+    "lucide-react": "^1.96.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "recharts": "^3.11.3",
+    "rehype-katex": "^7.0.1",
+    "remark-directive": "^4.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
+    "server-only": "^0.0.1",
+    "ts-fsrs": "^5.4.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/turbopack": "^4.3.3",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.17.0",
+    "eslint-config-next": "^16.5.3",
+    "github-slugger": "^2.0.0",
+    "gray-matter": "^4.0.3",
+    "mdast-util-to-string": "^4.0.0",
+    "postgres": "^4.4.0",
+    "remark-parse": "^11.0.0",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "unified": "^11.0.5",
+    "unist-util-visit": "^5.2.0",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
+  },
+  "overrides": {
+    "katex": "$katex"
+  }
+}

@@ -1,0 +1,21 @@
+id: aaa-flow
+title: One administrator login, three separate steps
+alt: An administrator connects to a switch. The switch asks an AAA server to authenticate the person, then asks whether each command is authorized, then sends accounting records of what was done.
+width: 760
+height: 300
+nodes:
+  - { id: u, label: "Maya", sub: "administrator", x: 10, y: 112, w: 140, h: 60 }
+  - { id: s, label: "Switch", sub: "AAA client", x: 270, y: 112, w: 150, h: 60, tone: accent }
+  - { id: a1, label: "1  AUTHENTICATION", sub: "Is this really Maya?", x: 540, y: 14, w: 210, h: 60, tone: one }
+  - { id: a2, label: "2  AUTHORIZATION", sub: "May she run this command?", x: 540, y: 112, w: 210, h: 60, tone: two }
+  - { id: a3, label: "3  ACCOUNTING", sub: "What did she do, and when?", x: 540, y: 210, w: 210, h: 60, tone: three }
+edges:
+  - { id: e0, from: u, to: s, label: "logs in", labelAt: [210, 130] }
+  - { id: e1, from: s, to: a1, both: true }
+  - { id: e2, from: s, to: a2, both: true }
+  - { id: e3, from: s, to: a3 }
+steps:
+  - { title: "Maya connects", text: "She opens a management session to the switch and offers her credentials. The switch is only a go-between: it holds no user list of its own.", show: [u, e0, s] }
+  - { title: "Authentication", text: "The switch passes the credentials to the AAA server, which checks them. The answer is yes or no: this is Maya, or it is not.", show: [s, e1, a1] }
+  - { title: "Authorization", text: "Maya types a command. The server decides whether she may run it. She can be fully authenticated and still be refused.", show: [s, e2, a2] }
+  - { title: "Accounting", text: "The switch sends records: when the session started, which commands ran, when it ended. Nothing is blocked here. The value comes later, in troubleshooting and investigations.", show: [s, e3, a3] }

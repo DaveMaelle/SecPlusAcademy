@@ -1,0 +1,35 @@
+id: digital-signature
+title: How a digital signature is made and checked
+alt: The sender hashes the message and uses a private key to turn the hash into a signature. The recipient hashes the received message, and uses the sender's public key to check that the signature matches that hash.
+width: 760
+height: 400
+zones:
+  - { id: zs, label: "DANA SIGNS", x: 8, y: 26, w: 744, h: 158 }
+  - { id: zr, label: "THE BANK VERIFIES", x: 8, y: 216, w: 744, h: 172 }
+nodes:
+  - { id: m, label: "Message", sub: "Pay $900 to Orion", x: 26, y: 78, w: 150, h: 56 }
+  - { id: h, label: "Hash", sub: "digest of the message", x: 216, y: 78, w: 150, h: 56 }
+  - { id: sg, label: "Sign", sub: "Dana's PRIVATE key", x: 406, y: 78, w: 150, h: 56, tone: accent }
+  - { id: s, label: "Signature", sub: "sent with the message", x: 594, y: 78, w: 144, h: 56, tone: two }
+  - { id: rm, label: "Received message", x: 26, y: 256, w: 150, h: 48 }
+  - { id: rh, label: "Hash it again", x: 216, y: 256, w: 150, h: 48 }
+  - { id: v, label: "Verify", sub: "Dana's PUBLIC key", x: 406, y: 252, w: 150, h: 56, tone: accent }
+  - { id: ok, label: "Match: accept", x: 594, y: 236, w: 144, h: 44, tone: three }
+  - { id: no, label: "No match: reject", x: 594, y: 314, w: 144, h: 44, tone: four }
+edges:
+  - { id: e1, from: m, to: h }
+  - { id: e2, from: h, to: sg }
+  - { id: e3, from: sg, to: s }
+  - { id: e4, from: m, to: rm, dashed: true }
+  - { id: e5, from: s, to: v, dashed: true, via: [[666, 200], [481, 200]] }
+  - { id: e6, from: rm, to: rh }
+  - { id: e7, from: rh, to: v }
+  - { id: e8, from: v, to: ok }
+  - { id: e9, from: v, to: no }
+steps:
+  - { title: "1. Hash the message", text: "Dana's software computes a short fixed-length digest. Changing even one character of the message would give a completely different digest.", show: [zs, m, e1, h] }
+  - { title: "2. Sign the digest", text: "The software combines the digest with Dana's private key to produce the signature. Only somebody holding that private key can do this step.", show: [h, e2, sg, e3, s] }
+  - { title: "3. Send both", text: "The message and the signature travel together. The message is still readable: signing does not hide anything.", show: [m, s, e4, e5, rm] }
+  - { title: "4. Hash what arrived", text: "The bank computes its own digest of the message it received. It does not trust a digest supplied by anybody else.", show: [zr, rm, e6, rh] }
+  - { title: "5. Verify", text: "Using Dana's public key, the bank checks that the signature corresponds to this digest. The public key can check a signature but cannot create one.", show: [rh, e7, v, e5] }
+  - { title: "6. Accept or reject", text: "A match shows that the message is unchanged and that Dana's private key made the signature. Any change to the message, or a different key, gives no match.", show: [v, e8, ok, e9, no] }

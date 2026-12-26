@@ -1,0 +1,202 @@
+- id: q-1.1-001
+  topics: [1.1/categories/managerial, 1.1/categories/operational]
+  lesson: 1.1-control-categories#telling-managerial-from-operational
+  style: comparison
+  difficulty: 2
+  seconds: 60
+  stem: "Which of these is a managerial control?"
+  choices:
+    - { id: a, text: "A committee approving the level of risk accepted for a new payroll service", correct: true, why: "A body with authority weighs a risk and records a decision. Deciding and documenting is what makes a control managerial." }
+    - { id: b, text: "An analyst checking the payroll server's logs at the start of each working day", why: "This is routine work done by a person, which makes it operational.", tempting: "It involves an employee and a regular process, which sounds like management.", when: "It would be the right choice if the question asked for an operational control." }
+    - { id: c, text: "A payroll application that signs users out after ten minutes without activity", why: "The software enforces this by itself, so it is technical.", tempting: "Somebody in management probably chose the ten-minute limit.", when: "It fits a question asking for a technical control." }
+    - { id: d, text: "A locked cabinet that holds the printed payroll records for each department", why: "A lock acts on the physical world, so it is a physical control.", tempting: "Storing records sounds like an administrative task.", when: "It fits a question asking for a physical control." }
+  explanation: "Categories describe who or what carries out a control. The committee decides and documents, which is managerial. The analyst performs routine work (operational), the application enforces a rule (technical) and the cabinet is a barrier (physical)."
+  clues: ["'approving' and 'accepted' describe a decision", "The other choices describe work, software and an object"]
+  misconception: managerial-vs-operational
+  refs: [comptia-sy0-701, nist-sp-800-53r5]
+- id: q-1.1-002
+  topics: [1.1/categories/technical]
+  lesson: 1.1-control-categories#technical-controls
+  style: definition
+  difficulty: 1
+  seconds: 40
+  stem: "What makes full-disk encryption on company laptops a technical control?"
+  choices:
+    - { id: a, text: "The system applies it automatically, without a person acting each time", correct: true, why: "A control carried out by hardware or software is technical, whoever asked for it to be switched on." }
+    - { id: b, text: "It was selected by the information technology department and not by leadership", why: "Who chose a control does not decide its category. What matters is who or what carries it out.", tempting: "'Technical' sounds like 'belongs to the technical team'.", when: "The department that owns a control matters when assigning responsibility, not when naming a category." }
+    - { id: c, text: "It is required by the company's written data protection policy", why: "The written requirement is itself a managerial control. The encryption that satisfies it is technical.", tempting: "Policy and enforcement usually appear together.", when: "This would describe a managerial control if the question were about the policy." }
+    - { id: d, text: "It prevents a thief from reading files after a laptop is stolen", why: "That is true, and it describes the control type (preventive), not the category.", tempting: "It is a correct statement about encryption.", when: "It would be right if the question asked why encryption is preventive." }
+  explanation: "A category depends on who or what carries out the control. Encryption is performed by the system, so it is technical. One choice is true but answers a question about type, and mixing up the two is the most common error in this objective."
+  clues: ["'What makes ... a technical control' asks about category", "Preventing a thief from reading files describes a type"]
+  misconception: category-vs-type
+  refs: [comptia-sy0-701]
+- id: q-1.1-003
+  topics: [1.1/control-types/detective, 1.1/control-types/preventive]
+  lesson: 1.1-control-types#detective-controls
+  style: scenario
+  difficulty: 3
+  seconds: 80
+  scenario: "Marlow Outfitters installed a system that receives a copy of all traffic crossing its internet link. Last night it raised an alert about a known exploit aimed at the web server. The exploit succeeded, and the web server had to be rebuilt."
+  stem: "Which statement best describes how the system performed?"
+  choices:
+    - { id: a, text: "It worked as designed, because it is a detective control", correct: true, why: "It watches a copy of the traffic, so it can report an attack and cannot stop one. It raised the alert as intended." }
+    - { id: b, text: "It failed, because a preventive control must stop known exploits", why: "It is not a preventive control. A device that only sees a copy of the traffic has no way to block it.", tempting: "The attack got through, so it feels as if the security system failed.", when: "It would be right if the system sat in the path of the traffic and was set to block." }
+    - { id: c, text: "It failed, because a corrective control should have rebuilt the server", why: "Rebuilding was the corrective action, and people did it. Nothing suggests that this system was meant to repair servers.", tempting: "Rebuilding a server is a corrective action, and it appears in the scenario.", when: "It could apply to an automated recovery system that did not start." }
+    - { id: d, text: "It worked as designed, because it is a deterrent control", why: "A deterrent discourages an attacker before the attempt. The attacker here did not know about the system or was not discouraged.", tempting: "Monitoring can discourage attackers when they know about it.", when: "It would fit a visible warning meant to put attackers off." }
+  explanation: "The phrase 'receives a copy of all traffic' tells you that the system is not in the path. It is an intrusion detection system, a detective control. It did its job. The company's mistake was expecting detection to prevent. To block known exploits, it needs a preventive control in the path, such as an intrusion prevention system."
+  clues: ["'receives a copy' means it cannot block", "'raised an alert' is the job of a detective control"]
+  misconception: detective-vs-preventive
+  refs: [comptia-sy0-701]
+- id: q-1.1-004
+  topics: [1.1/control-types/compensating, 1.1/control-types/corrective]
+  lesson: 1.1-control-types#compensating-controls
+  style: control-selection
+  difficulty: 3
+  seconds: 90
+  scenario: "A laboratory analyzer runs an operating system that no longer receives patches. The manufacturer will not certify a newer version until next year, and the laboratory cannot operate without the analyzer. Company policy requires all systems to be patched every month."
+  stem: "Which action is a compensating control?"
+  choices:
+    - { id: a, text: "Moving the analyzer to its own segment that can reach only the results server", correct: true, why: "The required control, patching, is unavailable. Isolation lowers the same risk in a different way until a proper fix exists." }
+    - { id: b, text: "Restoring the analyzer from a clean image if malware is ever found on it", why: "This acts after an incident, which makes it corrective. It does nothing to lower the chance of one.", tempting: "'Compensating' sounds like making up for harm that has been done.", when: "It is a sensible corrective control to have ready as well." }
+    - { id: c, text: "Reminding laboratory staff in writing that every system must be patched", why: "This is directive, and it instructs people to do something that is impossible here.", tempting: "It refers to the policy that is not being met.", when: "A written instruction helps when people are able to follow it." }
+    - { id: d, text: "Reviewing the analyzer's logs every week for signs of unusual activity", why: "This is detective. It might reveal a problem, but it does not give protection comparable to patching.", tempting: "Extra monitoring is often added around old systems.", when: "It would be a good addition to isolation, and is weaker by itself." }
+  explanation: "Look for the reason that the normal control cannot be used: no patches exist, and the device must stay. A compensating control gives comparable protection in another way. Segmentation removes most of the paths by which the missing patches could be exploited."
+  clues: ["'no longer receives patches' and 'cannot operate without' rule out the normal control", "The question asks for a type, not just a good idea"]
+  misconception: compensating-vs-corrective
+  refs: [comptia-sy0-701, nist-glossary-compensating]
+- id: q-1.1-005
+  topics: [1.1/control-types/deterrent, 1.1/control-types/directive]
+  lesson: 1.1-control-types#directive-controls
+  style: comparison
+  difficulty: 2
+  seconds: 60
+  stem: "Which sign is mainly a deterrent and not a directive control?"
+  choices:
+    - { id: a, text: "\"This site is recorded. Trespassers will be prosecuted.\"", correct: true, why: "It describes consequences in order to change somebody's decision. That is how a deterrent works." }
+    - { id: b, text: "\"Visitors must report to reception before entering.\"", why: "It tells people what to do, so it is directive.", tempting: "It is also a sign at an entrance and also concerns security.", when: "It fits a question asking for a directive control." }
+    - { id: c, text: "\"Wear your badge at all times inside the building.\"", why: "It is an instruction to staff and visitors, so it is directive.", tempting: "Wearing badges makes strangers easier to spot, which is a security benefit.", when: "It fits a question asking for a directive control." }
+    - { id: d, text: "\"Shred all customer documents before disposal.\"", why: "It states required behavior and mentions no consequence, so it is directive.", tempting: "Shredding protects confidentiality, so the sign seems protective.", when: "It fits a question asking for a directive control." }
+  explanation: "Both kinds of control can be printed on a sign. A directive control gives an instruction. A deterrent makes the attempt look risky or costly. Only one of these signs describes a consequence."
+  clues: ["'will be prosecuted' is a consequence", "'must', 'wear' and 'shred' are instructions"]
+  misconception: directive-vs-preventive
+  refs: [comptia-sy0-701]
+- id: q-1.1-006
+  topics: [1.1/control-types/deterrent, 1.1/control-types/preventive]
+  lesson: 1.1-control-types#deterrent-controls
+  style: scenario
+  difficulty: 2
+  seconds: 60
+  scenario: "Before the login prompt, a router shows a banner: \"Authorized use only. All activity is monitored, and misuse will be prosecuted.\" An attacker sees the banner, ignores it, and enters a stolen password that works."
+  stem: "What does this show about the banner?"
+  choices:
+    - { id: a, text: "It is a deterrent, so it cannot stop somebody who has decided to continue", correct: true, why: "A deterrent depends on the attacker's choice. This attacker was not discouraged, so it had no effect." }
+    - { id: b, text: "It is a preventive control that was set up incorrectly on the router", why: "Text on a screen blocks nothing, however well it is configured.", tempting: "It appears before access is given, like a barrier.", when: "It would fit an access rule that should have refused the connection." }
+    - { id: c, text: "It is a detective control, because it says that activity is monitored", why: "The banner only mentions monitoring. The logging system does the detecting.", tempting: "The word 'monitored' points toward detection.", when: "It would fit the system that records the session." }
+    - { id: d, text: "It is a corrective control, because it supports later prosecution", why: "Supporting legal action does not repair damage or restore a system.", tempting: "Prosecution happens after the event, as correction does.", when: "It would fit an action that limits or repairs harm, such as resetting the stolen password." }
+  explanation: "Imagine an attacker who has already decided. The banner does not stop them, so it is not preventive. It tries to influence a decision, which makes it a deterrent. The control that should have stopped a stolen password is stronger authentication."
+  clues: ["'ignores it' shows that the control relies on choice", "The banner mentions monitoring but does not perform it"]
+  misconception: deterrent-vs-preventive
+  refs: [comptia-sy0-701]
+- id: q-1.1-007
+  topics: [1.1/categories/operational, 1.1/control-types/detective]
+  lesson: 1.1-control-types#one-control-two-labels
+  style: best-answer
+  difficulty: 3
+  seconds: 80
+  stem: "An auditor asks for one example of an operational detective control. Which should the security manager offer?"
+  choices:
+    - { id: a, text: "Staff comparing each week's visitor log with the list of approved visitors", correct: true, why: "People carry it out as routine work (operational), and it discovers visits that should not have happened (detective)." }
+    - { id: b, text: "Software that raises an alert when a system file changes without approval", why: "It is detective, but a system carries it out, which makes it technical.", tempting: "It is one of the clearest examples of detection.", when: "It is the right choice for a technical detective control." }
+    - { id: c, text: "Staff attending a yearly class on how to recognize fraudulent messages", why: "It is operational, but its purpose is to teach correct behavior, which is directive and helps to prevent mistakes. It does not discover an event.", tempting: "It is performed by people, and it mentions recognizing something.", when: "It fits a question about an operational control that guides behavior." }
+    - { id: d, text: "A written rule stating that visitor logs have to be kept for one year", why: "It is a documented requirement, so it is managerial, and it directs people. It detects nothing.", tempting: "It also concerns visitor logs.", when: "It is the right choice for a managerial directive control." }
+  explanation: "Both words have to fit. 'Operational' means that people carry it out. 'Detective' means that it finds something that happened. Two of the choices satisfy one word each, and only the weekly comparison satisfies both."
+  clues: ["Two labels: check each separately", "'comparing' is people finding a discrepancy"]
+  misconception: category-vs-type
+  refs: [comptia-sy0-701]
+- id: q-1.1-008
+  topics: [1.1/control-types/corrective, 1.1/control-types/preventive, 1.1/control-types/detective]
+  lesson: 1.1-control-types#corrective-controls
+  style: first-action
+  difficulty: 3
+  seconds: 90
+  scenario: "At 10:05, monitoring software reports that one accounting workstation is encrypting files on a shared drive. The files are backed up every night. The encryption is still running."
+  stem: "Which corrective action should the technician take FIRST?"
+  choices:
+    - { id: a, text: "Disconnect the workstation from the network", correct: true, why: "It limits the damage at once. Every further minute means more encrypted files." }
+    - { id: b, text: "Restore the encrypted files from last night's backup", why: "The workstation is still encrypting, so restored files would be encrypted again. Restore after the cause is contained.", tempting: "It is a corrective action, and it brings the data back.", when: "It is right after the workstation is isolated and the malware has been dealt with." }
+    - { id: c, text: "Train the accounting team to recognize harmful attachments", why: "Training lowers the chance of a repeat. It does nothing about the encryption that is happening now.", tempting: "It addresses a likely root cause.", when: "It is right during follow-up, once the incident is over." }
+    - { id: d, text: "Tighten the mail filter to block similar attachments", why: "This is preventive and may help later. It has no effect on malware that is already running.", tempting: "It feels like closing the door that the attacker used.", when: "It is right once the entry point has been confirmed and the damage has been contained." }
+  explanation: "The clue is that the encryption is still running. Containment comes before recovery, because repairing something that is still being damaged wastes effort. All four choices are reasonable at some stage, so the question is about order."
+  clues: ["'still running' makes time critical", "FIRST asks for order, not for the most complete fix"]
+  misconception: compensating-vs-corrective
+  refs: [comptia-sy0-701]
+- id: q-1.1-009
+  topics: [1.1/categories/physical, 1.1/categories/technical, 1.1/categories/managerial]
+  lesson: 1.1-control-categories#choosing-between-categories
+  style: scenario
+  difficulty: 3
+  seconds: 90
+  scenario: "Vireo Health moves its servers from its own building to a large cloud provider. The security team no longer has access to the rooms where the hardware is kept."
+  stem: "How should Vireo gain assurance about the physical controls that now protect its servers?"
+  choices:
+    - { id: a, text: "Review the provider's independent audit reports and contract terms", correct: true, why: "The provider runs the physical controls, so Vireo relies on managerial controls: evidence and agreements." }
+    - { id: b, text: "Install its own cameras and badge readers in the provider's data center", why: "Customers of a large public cloud provider cannot add equipment to shared facilities.", tempting: "It would be the natural step in a building that Vireo controlled.", when: "It could apply to a private cage that Vireo rents in a colocation site." }
+    - { id: c, text: "Encrypt the servers' disks so that physical controls no longer matter", why: "Encryption lowers the harm from a stolen disk. It does not show whether physical controls work, and it does not protect against damage or loss of power.", tempting: "Encryption is a strong control for data held by others.", when: "It is right when the question asks how to protect data on hardware held by somebody else." }
+    - { id: d, text: "Rely on the provider's size, because large providers are always secure", why: "Assuming is not assurance. Vireo remains accountable for its patients' data.", tempting: "Large providers do often have excellent physical security.", when: "Reputation may help to choose candidates before a proper review." }
+  explanation: "Moving to a cloud provider hands over the operation of physical controls, not the accountability. Vireo replaces direct inspection with managerial controls: independent audit reports, contract terms and periodic review."
+  clues: ["'assurance about the physical controls' asks for evidence", "'no longer has access' rules out doing it directly"]
+  misconception: managerial-vs-operational
+  refs: [comptia-sy0-701]
+- id: q-1.1-010
+  topics: [1.1/control-types/directive, 1.1/control-types/preventive]
+  lesson: 1.1-control-types#directive-controls
+  style: troubleshooting
+  difficulty: 3
+  seconds: 90
+  scenario: "Ashgrove Media's policy forbids employees from installing unapproved software. A review finds unapproved programs on 40 percent of laptops. All employees signed the policy, and every one of them has administrator rights on their own laptop."
+  stem: "Which change would MOST directly reduce unapproved software?"
+  choices:
+    - { id: a, text: "Remove administrator rights and allow only approved programs to run", correct: true, why: "It adds a preventive control, so the outcome no longer depends on each person following an instruction." }
+    - { id: b, text: "Ask employees to sign an updated and more strongly worded policy", why: "This repeats a directive control that is already being ignored.", tempting: "The policy is being broken, so making it firmer seems logical.", when: "It is right when the rule is unclear or people have never been told about it." }
+    - { id: c, text: "Scan the laptops every month and send each manager a list of violations", why: "This is detective. It shows the problem again each month and does not stop installation.", tempting: "It creates accountability and gives useful figures.", when: "It is right for checking that the preventive control is working." }
+    - { id: d, text: "Display a message at login that unapproved software is forbidden", why: "This repeats the instruction in another place. People already know the rule.", tempting: "It costs little and reaches everybody.", when: "It is right if people honestly did not know about the rule." }
+  explanation: "Everybody signed the policy, so awareness is not the problem. A directive control relies on people choosing to follow it. The laptops allow the installation, so the direct fix is to make it impossible: least privilege and an allow list."
+  clues: ["'All employees signed' rules out lack of awareness", "'administrator rights' is the technical cause", "'MOST directly reduce' asks for prevention"]
+  misconception: directive-vs-preventive
+  refs: [comptia-sy0-701]
+- id: q-1.1-011
+  topics: [1.1/control-types/compensating, 1.1/control-types/preventive, 1.1/categories/technical]
+  lesson: 1.1-control-types#worked-examples
+  style: best-answer
+  difficulty: 4
+  seconds: 120
+  scenario: "A power company must require multifactor login for all administrator access. One substation controller supports only a single shared password. The vendor's upgrade is due in eight months, and engineers must be able to reach the controller remotely in an emergency. The auditors will accept an alternative if it gives comparable protection."
+  stem: "Which option BEST meets the auditors' condition?"
+  choices:
+    - { id: a, text: "Accept connections to the controller only from a gateway that requires multifactor login and records each engineer's session", correct: true, why: "An attacker with the password still has to pass multifactor login, and each person can be identified again. Emergency access is kept." }
+    - { id: b, text: "Change the shared password every week and store it in an encrypted vault for the engineers", why: "It shortens the life of a stolen password. Access still depends on a single factor, and actions still cannot be tied to one person.", tempting: "It is a real improvement in handling a shared password.", when: "It is a good addition behind the gateway, or a stopgap for a low-risk device." }
+    - { id: c, text: "Disconnect the controller from the network until the vendor's upgrade is installed", why: "It gives strong protection and breaks a stated requirement: engineers need remote access in an emergency.", tempting: "Isolation is often the strongest answer for old equipment.", when: "It is right when nobody needs remote access." }
+    - { id: d, text: "Send the controller's login records to a central system and alert on failed attempts", why: "This is detective. A successful login with a stolen password would raise no alert.", tempting: "Central monitoring is useful, and auditors like evidence.", when: "It is right as a supporting measure, or when the requirement concerns monitoring." }
+  explanation: "The question sets three conditions: protection comparable to multifactor login, emergency remote access, and a device that cannot change. The gateway puts the multifactor step in front of the controller. The other options fail one condition each: single factor, no remote access, or detection without prevention."
+  clues: ["'comparable protection' signals a compensating control", "'must be able to reach ... in an emergency' rules out disconnection", "'shared password' raises accountability too"]
+  misconception: compensating-vs-corrective
+  refs: [comptia-sy0-701, nist-glossary-compensating]
+- id: q-1.1-012
+  topics: [1.1/control-types/detective, 1.1/control-types/corrective, 1.1/categories/operational]
+  lesson: 1.1-control-types#one-control-two-labels
+  style: scenario
+  difficulty: 4
+  seconds: 110
+  scenario: "A retailer has a firewall, tested backups, a signed security policy and automatic log collection. An outside party tells the retailer that customer data has been for sale for seven weeks. The logs clearly show the theft on the first day."
+  stem: "Which TWO improvements address the reason that the theft went unnoticed? (Choose TWO.)"
+  select: 2
+  choices:
+    - { id: a, text: "Assign analysts to review alerts daily, with a named backup person", correct: true, why: "The evidence existed and nobody looked. A routine duty with a named owner closes that operational gap." }
+    - { id: b, text: "Set rules that turn suspicious log entries into prioritized alerts", correct: true, why: "Collecting logs detects nothing until something draws attention to the entries that matter." }
+    - { id: c, text: "Extend log storage from one year to three years", why: "The logs from the first day were available. Keeping them longer would not have made anybody read them.", tempting: "The incident involves logs, so more logs seem better.", when: "It is right when evidence had already been deleted by the time it was needed." }
+    - { id: d, text: "Increase the frequency of backups from daily to hourly", why: "The data was copied and not destroyed. Backups do not help anybody to notice theft.", tempting: "Backups are the usual answer after a serious attack.", when: "It is right when too much data would be lost between backups." }
+    - { id: e, text: "Rewrite the security policy to prohibit the theft of data", why: "A policy does not influence an outside thief and does not reveal the theft.", tempting: "A policy exists and evidently did not help.", when: "Policy changes help when staff do not know what is expected of them." }
+  explanation: "The record of the theft was there from the first day. What was missing is the step from recorded to noticed. Rules that raise alerts (technical detective) and people whose job is to act on them (operational detective) work together. The other choices improve things that did not fail."
+  clues: ["'logs clearly show' means collection worked", "'went unnoticed' asks about detection", "Two answers, one technical and one operational"]
+  misconception: detective-vs-preventive
+  refs: [comptia-sy0-701]

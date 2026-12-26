@@ -1,0 +1,28 @@
+id: control-types-timeline
+title: When does each control type act?
+alt: Timeline of an incident. Directive and deterrent controls act before an attempt, preventive controls act at the attempt, detective controls act during and after, corrective controls act after. Compensating controls can stand in at any point.
+width: 760
+height: 340
+zones:
+  - { id: z1, label: "BEFORE", x: 8, y: 34, w: 236, h: 196 }
+  - { id: z2, label: "THE ATTEMPT", x: 254, y: 34, w: 236, h: 196 }
+  - { id: z3, label: "DURING AND AFTER", x: 500, y: 34, w: 252, h: 196 }
+nodes:
+  - { id: dir, label: "DIRECTIVE", sub: "tells people what to do", x: 26, y: 68, w: 200, h: 60, tone: one }
+  - { id: det, label: "DETERRENT", sub: "makes them think again", x: 26, y: 150, w: 200, h: 60, tone: two }
+  - { id: pre, label: "PREVENTIVE", sub: "stops the action itself", x: 272, y: 108, w: 200, h: 60, tone: three }
+  - { id: dtc, label: "DETECTIVE", sub: "notices and records it", x: 526, y: 68, w: 200, h: 60, tone: four }
+  - { id: cor, label: "CORRECTIVE", sub: "limits or repairs damage", x: 526, y: 150, w: 200, h: 60, tone: five }
+  - { id: com, label: "COMPENSATING", sub: "stands in for any control you cannot use as intended", x: 26, y: 262, w: 700, h: 56, tone: accent }
+edges:
+  - { id: a, from: dir, to: pre }
+  - { id: b, from: det, to: pre }
+  - { id: c, from: pre, to: dtc }
+  - { id: d, from: dtc, to: cor }
+steps:
+  - { title: "Before: directive", text: "A sign, a policy or a procedure states the expected behaviour. It works only on people who choose to follow it.", show: [z1, dir] }
+  - { title: "Before: deterrent", text: "A warning banner or a visible camera raises the perceived cost, so some attackers give up before trying.", show: [z1, det] }
+  - { title: "At the attempt: preventive", text: "A lock, a firewall rule or a permission stops the action whether or not the attacker was discouraged.", show: [z2, pre, a, b] }
+  - { title: "During and after: detective", text: "The action happened, or is happening. An alert or a log entry makes sure somebody knows.", show: [z3, dtc, c] }
+  - { title: "After: corrective", text: "Restoring a backup or isolating a host reduces the damage and returns the system to a good state.", show: [z3, cor, d] }
+  - { title: "Anywhere: compensating", text: "When the control you should have is not possible, a different one provides comparable protection. It can itself prevent, detect or correct.", show: [com] }

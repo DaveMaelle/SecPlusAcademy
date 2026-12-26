@@ -1,0 +1,89 @@
+id: pbq-1.2-site-and-signals
+kind: pbq
+objective: "1.2"
+title: "Protect a site, plant the bait, name the goal"
+topics: [1.2/physical-security/bollards, 1.2/physical-security/access-control-vestibule, 1.2/physical-security/lighting, 1.2/physical-security/security-guard, 1.2/physical-security/access-badge, 1.2/physical-security/sensors/infrared, 1.2/physical-security/sensors/microwave, 1.2/physical-security/sensors/ultrasonic, 1.2/physical-security/sensors/pressure, 1.2/deception-and-disruption-technology/honeypot, 1.2/deception-and-disruption-technology/honeyfile, 1.2/deception-and-disruption-technology/honeytoken, 1.2/confidentiality-integrity-and-availability, 1.2/non-repudiation]
+difficulty: 3
+minutes: 14
+goals:
+  - Choose physical controls and sensors for stated conditions
+  - Select the right kind of decoy
+  - Identify the security goal harmed by an event
+scenario: |
+  Silverpine Data Services (fictional) is reviewing its site after an incident. Complete the three tasks. They are graded separately.
+diagram: physical-layers
+evidence:
+  - type: table
+    title: "Site survey"
+    columns: ["Place", "Conditions"]
+    rows:
+      - ["Front entrance", "Glass wall facing a public road. Many pedestrians."]
+      - ["Equipment room door", "Badge reader. Video shows two people entering on one badge several times."]
+      - ["Tape vault", "Cool, sealed, no ventilation. Solid concrete walls. Nobody enters at night."]
+      - ["Generator yard", "Large outdoor area, windy. Nothing moves there at night."]
+      - ["Trophy case in lobby", "One valuable object on a stand. Visitors all day."]
+tasks:
+  - id: site
+    kind: match
+    title: "Choose one control for each place"
+    instructions: "Use each control no more than once. Pick the best fit for the conditions in the survey."
+    guided: "Name the threat or the need first. The front entrance faces vehicles, and pedestrians must pass. The equipment room has tailgating. For the other three, compare each sensor's weakness with the conditions."
+    hint: "Ultrasonic does poorly in wind. Microwave covers large areas. A sensor that notices weight suits a single object."
+    points: 10
+    options:
+      - { id: bollards, label: "Crash-rated bollards" }
+      - { id: vestibule, label: "Access control vestibule" }
+      - { id: pir, label: "Passive infrared sensor" }
+      - { id: microwave, label: "Microwave sensor" }
+      - { id: pressure, label: "Pressure sensor" }
+      - { id: ultrasonic, label: "Ultrasonic sensor" }
+      - { id: badge, label: "Second badge reader" }
+    items:
+      - { id: front, text: "Front entrance", accept: [bollards], why: "The threat is a vehicle, and people must still walk through." }
+      - { id: equip, text: "Equipment room door", accept: [vestibule], why: "Two people on one badge is tailgating. Only a one-at-a-time passage stops it." }
+      - { id: vault, text: "Tape vault", accept: [pir, ultrasonic], why: "A warm person stands out in a cool, sealed room, and with no moving air an ultrasonic sensor also works well. Both are accepted." }
+      - { id: yard, text: "Generator yard", accept: [microwave], why: "It covers a large outdoor area. Wind would upset ultrasonic, and changing outdoor temperature makes passive infrared less reliable." }
+      - { id: trophy, text: "Trophy case", accept: [pressure], why: "Visitors move around it all day, so a motion sensor would never be quiet. A pressure sensor reacts only when the object is lifted." }
+  - id: bait
+    kind: match
+    title: "Choose the decoy"
+    instructions: "Match each goal with the kind of decoy that achieves it."
+    guided: "Ask what the bait has to be: a system, a document, or a piece of data that is used later."
+    hint: "One goal is about something that happens outside the company's network."
+    points: 6
+    options:
+      - { id: honeypot, label: "Honeypot" }
+      - { id: honeyfile, label: "Honeyfile" }
+      - { id: honeytoken, label: "Honeytoken" }
+    items:
+      - { id: g1, text: "Notice an intruder who scans the internal network for database servers", accept: [honeypot], why: "The intruder connects to a system, so the bait is a decoy system." }
+      - { id: g2, text: "Notice somebody browsing a shared drive and opening documents they should not", accept: [honeyfile], why: "The bait is a document, and opening it raises the alert." }
+      - { id: g3, text: "Learn that a stolen customer list is being used by somebody outside the company", accept: [honeytoken], why: "An invented record travels with the list and reveals its use anywhere." }
+  - id: goals
+    kind: match
+    title: "Which security goal was harmed?"
+    instructions: "Choose the goal that each event harmed most directly."
+    guided: "Ask whether something was read, changed or made unusable, or whether somebody denies an action."
+    hint: "For the last event, the question is one of proof."
+    points: 8
+    options:
+      - { id: c, label: "Confidentiality" }
+      - { id: i, label: "Integrity" }
+      - { id: a, label: "Availability" }
+      - { id: n, label: "Non-repudiation" }
+    items:
+      - { id: e1, text: "Backup tapes are copied and returned to the vault unharmed", accept: [c], why: "The data was read by somebody who should not have it. Nothing changed, and nothing is missing." }
+      - { id: e2, text: "The generator is sabotaged, and the site loses power for three hours", accept: [a], why: "Authorized users could not use the systems." }
+      - { id: e3, text: "A door log is edited to remove two entries", accept: [i], why: "A record was changed without authorization." }
+      - { id: e4, text: "A change was made with a shared account, and all four users of it deny making it", accept: [n], why: "There is no evidence that ties the action to one person." }
+solution: |
+  **Site.** Start with the threat and the conditions, not with the device. In the vault, both passive infrared and ultrasonic are defensible, because the room has neither heat sources nor moving air. In the yard, size and wind decide. At the trophy case, constant visitors rule out every motion sensor.
+
+  **Bait.** System, document, data. The honeytoken is the only one that still works after the data has left.
+
+  **Goals.** Read, unusable, changed, denied.
+mistakes:
+  - "Adding a second badge reader against tailgating. The first one already worked, and the follower never touched it."
+  - "Choosing a motion sensor for a display that people walk past all day."
+  - "Calling the copied tapes an availability problem. The tapes were returned and still work."
+lessons: [1.2-physical-security, 1.2-deception, 1.2-cia-and-non-repudiation]

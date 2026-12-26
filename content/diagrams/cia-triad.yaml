@@ -1,0 +1,29 @@
+id: cia-triad
+title: Three goals, three ways to fail
+alt: Confidentiality, integrity and availability shown side by side. Each has the question it answers, the way it fails, and controls that support it. Non-repudiation sits underneath as a related property about proof.
+width: 760
+height: 350
+nodes:
+  - { id: c, label: "CONFIDENTIALITY", sub: "Who can read it?", x: 10, y: 14, w: 236, h: 56, tone: one }
+  - { id: i, label: "INTEGRITY", sub: "Is it still correct?", x: 262, y: 14, w: 236, h: 56, tone: two }
+  - { id: a, label: "AVAILABILITY", sub: "Can we use it now?", x: 514, y: 14, w: 236, h: 56, tone: three }
+  - { id: cf, label: "Fails as disclosure", sub: "a stolen file is read", x: 10, y: 104, w: 236, h: 52 }
+  - { id: if, label: "Fails as alteration", sub: "a record is changed", x: 262, y: 104, w: 236, h: 52 }
+  - { id: af, label: "Fails as disruption", sub: "a service is down", x: 514, y: 104, w: 236, h: 52 }
+  - { id: cc, label: "Encryption, permissions", x: 10, y: 190, w: 236, h: 44 }
+  - { id: ic, label: "Hashing, signatures", x: 262, y: 190, w: 236, h: 44 }
+  - { id: ac, label: "Redundancy, backups", x: 514, y: 190, w: 236, h: 44 }
+  - { id: nr, label: "NON-REPUDIATION", sub: "Can we prove who did it, even if they deny it?", x: 130, y: 276, w: 500, h: 56, tone: accent }
+edges:
+  - { id: e1, from: c, to: cf }
+  - { id: e2, from: i, to: if }
+  - { id: e3, from: a, to: af }
+  - { id: e4, from: cf, to: cc }
+  - { id: e5, from: if, to: ic }
+  - { id: e6, from: af, to: ac }
+  - { id: e7, from: ic, to: nr, dashed: true }
+steps:
+  - { title: "Confidentiality", text: "Only authorized people and systems can read the information. The failure is disclosure. Encryption and permissions support it.", show: [c, e1, cf, e4, cc] }
+  - { title: "Integrity", text: "The information is accurate and has not been changed without authorization. The failure is alteration, whether by an attacker or by accident.", show: [i, e2, if, e5, ic] }
+  - { title: "Availability", text: "Authorized people can use the system when they need it. The failure is disruption, from an attack, a fault or a power cut.", show: [a, e3, af, e6, ac] }
+  - { title: "Non-repudiation", text: "A related property about proof. Digital signatures support it, because only the holder of the private key could have produced the signature.", show: [ic, e7, nr] }

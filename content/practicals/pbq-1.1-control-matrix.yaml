@@ -1,0 +1,63 @@
+id: pbq-1.1-control-matrix
+kind: pbq
+objective: "1.1"
+title: "Match controls to problems at a freight company"
+topics: [1.1/control-types/preventive, 1.1/control-types/detective, 1.1/control-types/corrective, 1.1/control-types/compensating, 1.1/control-types/deterrent, 1.1/control-types/directive, 1.1/categories]
+difficulty: 3
+minutes: 10
+goals:
+  - Choose a control whose type fits the need
+  - Respect a stated constraint
+scenario: |
+  Cobalt Freight (fictional) has five open findings. For each one, the risk committee has said what **kind** of control it wants. You have a list of proposed controls. Each control can be used once, and some will not be used.
+evidence:
+  - type: table
+    title: "Findings"
+    columns: ["Finding", "What the committee asked for"]
+    rows:
+      - ["F1  Drivers write door codes on paper", "Tell drivers clearly what is expected of them"]
+      - ["F2  Nobody knows when customer files are copied in bulk", "Make sure somebody finds out"]
+      - ["F3  Any laptop can use the depot's network ports", "Stop unknown devices from connecting"]
+      - ["F4  A weighbridge controller cannot support multifactor login", "Comparable protection until it is replaced"]
+      - ["F5  A phishing victim's account is being misused right now", "Limit the damage"]
+tasks:
+  - id: match
+    kind: match
+    title: "Assign one control to each finding"
+    instructions: "Choose the control that gives the committee what it asked for."
+    guided: "Translate each request into a control type first. 'Tell drivers what is expected' is directive. 'Make sure somebody finds out' is detective. Then look for a control of that type."
+    hint: "Two of the controls are never the right answer. One of them would be useful before the incident in F5, and not during it."
+    points: 10
+    options:
+      - { id: rule, label: "Written rule on handling door codes, covered at each driver briefing" }
+      - { id: bulk, label: "Alert when one account downloads more than 500 files in an hour" }
+      - { id: dot1x, label: "802.1X with device certificates" }
+      - { id: jump, label: "Reach the controller only through a gateway that requires multifactor login" }
+      - { id: disable, label: "Disable the account and end its sessions" }
+      - { id: training, label: "Yearly class on recognizing phishing" }
+      - { id: banner, label: "Login banner that warns of prosecution" }
+    items:
+      - { id: f1, text: "F1  Drivers write door codes on paper", accept: [rule], why: "The committee asked for a **directive** control: clear instructions." }
+      - { id: f2, text: "F2  Bulk copying goes unnoticed", accept: [bulk], why: "The need is **detective**. The alert turns an unnoticed event into one that somebody sees." }
+      - { id: f3, text: "F3  Any laptop can use the ports", accept: [dot1x], why: "The need is **preventive**, and it is about devices. Certificates prove the identity of the device before the port opens." }
+      - { id: f4, text: "F4  Controller without multifactor login", accept: [jump], why: "The normal control is impossible, so a **compensating** control puts the multifactor step in front of the device." }
+      - { id: f5, text: "F5  Account being misused now", accept: [disable], why: "The incident is in progress, so a **corrective** action that limits the damage comes first. Training cannot help with an attack that is already happening." }
+  - id: residual
+    kind: select
+    title: "Follow up on F4"
+    instructions: "Select the TWO statements that should accompany the compensating control for F4."
+    guided: "A compensating control leaves the original weakness in place. What does the company have to write down, and what has to happen eventually?"
+    hint: "Think of approval and an end date."
+    points: 4
+    choose: 2
+    options:
+      - { id: approve, text: "The risk owner has approved the exception in writing", correct: true, why: "Somebody with authority has to accept the risk that remains." }
+      - { id: date, text: "There is a date for replacing the controller", correct: true, why: "Without a date, temporary arrangements become permanent." }
+      - { id: gone, text: "The original weakness no longer exists", why: "It still exists. The control only makes it harder to reach." }
+      - { id: never, text: "The exception never needs to be reviewed", why: "Exceptions need regular review, because circumstances change." }
+solution: |
+  Translate the request before you look at the products. F1 asks for direction, F2 for detection, F3 for prevention, F4 for an alternative and F5 for damage control. The phishing class and the banner are reasonable controls that answer none of these five requests.
+mistakes:
+  - "Choosing the phishing class for F5. It is related to the cause and does nothing about an account that is being misused now."
+  - "Choosing the alert for F3. It would report strange behavior after a device has connected, and the committee asked to stop the connection."
+lessons: [1.1-control-types, 1.1-control-categories]

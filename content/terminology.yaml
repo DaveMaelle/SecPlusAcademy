@@ -1,0 +1,27 @@
+- { where: "4.3 and acronym list (CVE)", official: "Common Vulnerability Enumeration", note: "The CVE Program calls it Common Vulnerabilities and Exposures. Recognise CompTIA's wording; use the program's name at work." }
+- { where: "4.6 and acronym list (SAML)", official: "Security Assertions Markup Language", note: "The OASIS standard is Security Assertion Markup Language (singular)." }
+- { where: "4.5 and acronym list (URL)", official: "Universal Resource Locator", note: "The standard term is Uniform Resource Locator." }
+- { where: "acronym list (DES)", official: "Digital Encryption Standard", note: "The correct name is Data Encryption Standard. DES is legacy: never choose it for new systems." }
+- { where: "acronym list (CTM)", official: "Counter Mode", note: "Cryptography texts abbreviate counter mode as CTR." }
+- { where: "5.2 versus acronym list (MTTR)", official: "Mean time to repair / Mean Time to Recover", note: "CompTIA uses both. Repair time covers fixing the component; recovery time covers restoring the service, which can take longer." }
+- { where: "acronym list (ISO)", official: "International Standards Organization", note: "The body's name is International Organization for Standardization. ISO is a name, not an acronym." }
+- { where: "acronym list (SFTP and FTPS)", official: "Secured File Transfer Protocol (for both)", note: "They are different protocols. SFTP is the SSH File Transfer Protocol (TCP 22). FTPS is FTP protected by TLS." }
+- { where: "acronym list (DPO)", official: "Data Privacy Officer", note: "The GDPR role is Data Protection Officer." }
+- { where: "acronym list versus 4.5 (FIM)", official: "File Integrity Management", note: "Objective 4.5 and most products say File Integrity Monitoring." }
+- { where: "acronym list (PHI)", official: "Personal Health Information", note: "The HIPAA term is Protected Health Information." }
+- { where: "acronym list (VBA)", official: "Visual Basic", note: "VBA is Visual Basic for Applications, the macro language in Microsoft Office." }
+- { where: "2.4 versus acronym list (RFID)", official: "Radio Frequency Identifier", note: "Objective 2.4 has the usual form: Radio frequency identification." }
+- { where: "acronym list (TAXII)", official: "Trusted Automated eXchange of Indicator Information", note: "The OASIS standard now expands it as Trusted Automated Exchange of Intelligence Information." }
+- { where: "acronym list (ESP)", official: "Encapsulated Security Payload", note: "The IPsec standard calls it Encapsulating Security Payload." }
+- { where: "acronym list (HMAC)", official: "Hashed Message Authentication Code", note: "Usually written hash-based or keyed-hash message authentication code. It uses a shared key; a plain hash does not." }
+- { where: "acronym list (SRTP)", official: "Secure Real-Time Protocol", note: "The standard name is Secure Real-time Transport Protocol." }
+- { where: "acronym list (SEH)", official: "Structured Exception Handler", note: "Microsoft documents the mechanism as Structured Exception Handling." }
+- { where: "4.5 versus acronym list (DMARC)", official: "Domain Message Authentication Reporting and Conformance", note: "Objective 4.5 has the correct form: Domain-based Message Authentication, Reporting, and Conformance." }
+- { where: "acronym list (UPS)", official: "Uninterruptable Power Supply", note: "Objective 3.4 uses the standard spelling, uninterruptible." }
+- { where: "acronym list (AES-256)", official: "Advanced Encryption Standards 256-bit", note: "The standard is singular: Advanced Encryption Standard, here with a 256-bit key." }
+- { where: "acronym list (SHTTP)", official: "Secure Hypertext Transfer Protocol", note: "An obsolete protocol that is not HTTPS. Do not deploy it." }
+- { where: "acronym list (SSL, WEP, TKIP, PPTP, MD5, RC4, DES, LEAP, WTLS)", official: "Listed without comment", note: "Legacy technologies kept so you can recognise them. None is suitable for a new deployment." }
+- { where: "objectives 3.2 (IPSec)", official: "IPSec", note: "The IETF writes IPsec, with a lower-case s." }
+- { where: "4.1 (WPA3)", official: "In the objectives, missing from the acronym list", note: "The only bracketed acronym in the objectives that the acronym list omits. It is in scope." }
+- { where: "1.4 (Obfuscation)", official: "Children use the third-level marker directly under a bullet", note: "CompTIA skips a level here. The manifest attaches the items to Obfuscation and records the original marker." }
+- { where: "5.5 (External)", official: "Independent thirdparty audit in some text extractions", note: "The page prints Independent third-party audit across a line break; other tools lose the hyphen." }

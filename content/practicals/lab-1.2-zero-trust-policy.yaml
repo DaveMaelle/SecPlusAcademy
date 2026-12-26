@@ -1,0 +1,89 @@
+id: lab-1.2-zero-trust-policy
+kind: lab
+objective: "1.2"
+title: "Be the Policy Engine: Zero Trust decisions at Lindqvist Partners"
+topics: [1.2/zero-trust/control-plane/policy-engine, 1.2/zero-trust/control-plane/policy-administrator, 1.2/zero-trust/data-plane/policy-enforcement-point, 1.2/zero-trust/control-plane/adaptive-identity, 1.2/zero-trust/control-plane/policy-driven-access-control, 1.2/zero-trust/data-plane/subject-system, 1.2/zero-trust/data-plane/implicit-trust-zones, 1.2/zero-trust/control-plane/threat-scope-reduction, 1.2/authentication-authorization-and-accounting/authorization-models]
+difficulty: 3
+minutes: 30
+goals:
+  - Apply a written access policy to individual requests
+  - Trace a request through the Zero Trust components in order
+  - Find the weakness that lets traffic go around the policy
+scenario: |
+  Lindqvist Partners is a fictional accounting firm that is moving to Zero Trust. This is a simulated policy console, not a real product. You act as the Policy Engine: read each request, compare it with the policy and decide.
+diagram: zero-trust
+evidence:
+  - type: text
+    title: "Policy (simulated console)"
+    body: |
+      P1  app=ledger    allow group=accountants   if device.managed AND device.patch_age <= 30
+      P2  app=payroll   allow group=payroll-team  if device.managed AND device.patch_age <= 30 AND login=security-key
+      P3  app=wiki      allow group=all-staff     if login=mfa OR login=security-key
+      P4  P1 and P3 only: if location is new for this user, require step-up before allow
+      P5  everything else: deny
+  - type: table
+    title: "Requests waiting for a decision"
+    columns: ["#", "User (group)", "App", "Device", "Patch age", "Login", "Location"]
+    rows:
+      - ["R1", "Amina (accountants)", "ledger", "managed", "12 days", "mfa", "usual"]
+      - ["R2", "Bastian (payroll-team)", "payroll", "managed", "9 days", "mfa", "office network"]
+      - ["R3", "Chloe (all-staff)", "wiki", "personal phone", "unknown", "mfa", "usual"]
+      - ["R4", "Dev (accountants)", "ledger", "managed", "5 days", "security-key", "new country"]
+      - ["R5", "Elena (accountants)", "payroll", "managed", "3 days", "security-key", "usual"]
+      - ["R6", "Farid (accountants)", "ledger", "managed", "44 days", "security-key", "office network"]
+tasks:
+  - id: decide
+    kind: table
+    title: "Decide each request"
+    instructions: "Choose the decision and the policy line that settles it."
+    guided: "Take R1. The app is ledger, so read P1. Amina is in accountants, her device is managed and 12 is not more than 30. P4 asks about a new location, and hers is usual. The result is **allow** by **P1**. For each other request, find the line for that app first, then check every condition joined by AND. If one fails, the last line applies."
+    hint: "The office network does not appear anywhere in the policy. Check R2's login method and R6's patch age against the exact wording."
+    points: 12
+    rowHeader: "Request"
+    columns:
+      - { id: decision, label: "Decision", options: [{ id: allow, label: "Allow" }, { id: stepup, label: "Require step-up" }, { id: deny, label: "Deny" }] }
+      - { id: rule, label: "Settled by", options: [{ id: p1, label: P1 }, { id: p2, label: P2 }, { id: p3, label: P3 }, { id: p4, label: P4 }, { id: p5, label: P5 }] }
+    rows:
+      - { id: r1, label: "R1 Amina, ledger", accept: { decision: [allow], rule: [p1] }, why: "Right group, managed device, patched within 30 days, usual location." }
+      - { id: r2, label: "R2 Bastian, payroll", accept: { decision: [deny], rule: [p2, p5] }, why: "P2 requires a security key and he used ordinary multifactor login. Being on the office network earns nothing. P2 fails and P5 denies, so either line is accepted." }
+      - { id: r3, label: "R3 Chloe, wiki", accept: { decision: [allow], rule: [p3] }, why: "P3 has no device condition, so a personal phone is acceptable for this low-risk app." }
+      - { id: r4, label: "R4 Dev, ledger", accept: { decision: [stepup], rule: [p4] }, why: "P1 is satisfied, but the location is new, so P4 asks for more proof first. This is adaptive identity." }
+      - { id: r5, label: "R5 Elena, payroll", accept: { decision: [deny], rule: [p2, p5] }, why: "Her device and login are excellent, but she is not in payroll-team. Strong authentication is not authorization." }
+      - { id: r6, label: "R6 Farid, ledger", accept: { decision: [deny], rule: [p1, p5] }, why: "The device is 44 days behind, and the limit is 30. A trusted person on an unhealthy system is still refused." }
+  - id: sequence
+    kind: order
+    title: "Trace R1 through the architecture"
+    instructions: "Put the steps in order for request R1, from the moment that Amina opens the ledger."
+    guided: "Start in the data plane, where the request is stopped. Then go up to the control plane for the decision, and come back down. Traffic flows last."
+    hint: "The engine decides before the administrator does anything."
+    points: 5
+    items:
+      - { id: s1, text: "The Policy Enforcement Point holds the request", why: "Nothing passes until there is a decision." }
+      - { id: s2, text: "The Policy Engine compares the signals with policy and grants access", why: "The decision is made in the control plane." }
+      - { id: s3, text: "The Policy Administrator issues a session credential and orders the path opened", why: "It turns the decision into action." }
+      - { id: s4, text: "The Policy Enforcement Point opens a path to the ledger only", why: "It acts on the instruction, for one resource." }
+      - { id: s5, text: "Amina's traffic reaches the ledger", why: "Data flows only after everything else." }
+  - id: weakness
+    kind: select
+    title: "Review the design"
+    instructions: "An engineer reports four facts about the deployment. Select the TWO that undermine the policy you have just applied."
+    guided: "For each fact, ask whether a request could reach an app **without** passing the enforcement point, or whether a stolen device could reach **more than it should**."
+    hint: "One fact creates a way around the gate. The other leaves a large implicit trust zone behind it."
+    points: 4
+    choose: 2
+    options:
+      - { id: direct, text: "The ledger server still accepts connections from any internal address", correct: true, why: "Traffic can go around the enforcement point, so the policy never sees it." }
+      - { id: flat, text: "Ledger, payroll and file servers share one segment with no rules between them", correct: true, why: "Somebody who takes over one of them can reach the others. The implicit trust zone is too large." }
+      - { id: logs, text: "The Policy Engine records every decision it makes", why: "This is a strength. The records support investigations." }
+      - { id: deny, text: "Requests that match no policy line are denied", why: "Denying by default is exactly what you want." }
+solution: |
+  **Decisions.** Read the policy literally. R2 fails because P2 names a security key and Bastian used something else. R5 shows that authentication is not authorization: Elena proved who she is and is still not on the payroll team. R6 shows that the system counts as much as the subject. In R2 and R6, the office network is a distraction, because no line of the policy mentions it.
+
+  **Sequence.** Enforcement holds, the engine decides, the administrator arranges, enforcement opens, traffic flows. The enforcement point appears twice, because it stops the request and later lets it through.
+
+  **Weaknesses.** A direct route makes the policy optional. A flat server segment means that one compromise becomes three. Fix the first by letting the servers accept connections only from the gateway, and the second with microsegmentation.
+mistakes:
+  - "Allowing R2 because Bastian is in the office. Location is not part of the policy."
+  - "Allowing R5 because the login is strong. Being authenticated does not make somebody authorized."
+  - "Denying R4 at once. The policy asks for step-up, so a second check comes first."
+lessons: [1.2-zero-trust, 1.2-aaa]

@@ -1,0 +1,422 @@
+- id: q-1.2-001
+  topics: [1.2/confidentiality-integrity-and-availability]
+  lesson: 1.2-cia-and-non-repudiation#integrity
+  style: scenario
+  difficulty: 2
+  seconds: 60
+  scenario: "An attacker gains access to a hospital's laboratory system and changes several blood types. The attacker does not copy any records, and the system keeps running normally."
+  stem: "Which security goal has been harmed?"
+  choices:
+    - { id: a, text: "Integrity", correct: true, why: "Data was altered without authorization, so it can no longer be trusted." }
+    - { id: b, text: "Confidentiality", why: "The scenario stresses change, not disclosure. The harm described is wrong data, not data that became public.", tempting: "Somebody unauthorized was inside a medical system, which usually makes people think of privacy.", when: "It is right if the records had been copied or published." }
+    - { id: c, text: "Availability", why: "The system kept running, and staff could use it.", tempting: "Wrong results could stop doctors from doing their work.", when: "It is right if staff could not reach the system or its records." }
+    - { id: d, text: "Non-repudiation", why: "Nobody is denying an action. The problem is the changed data.", tempting: "Investigators will want to know who made the changes.", when: "It is right if the question were about proving who made the change." }
+  explanation: "Ask whether the data was read, changed or made unavailable. It was changed, so integrity has failed. This is often the most dangerous of the three, because the system looks healthy while it gives wrong answers."
+  clues: ["'changes several blood types' is alteration", "'does not copy' and 'keeps running' rule out the other two goals"]
+  misconception: integrity-vs-confidentiality
+  refs: [comptia-sy0-701, fips-199]
+- id: q-1.2-002
+  topics: [1.2/confidentiality-integrity-and-availability]
+  lesson: 1.2-cia-and-non-repudiation#availability
+  style: best-answer
+  difficulty: 3
+  seconds: 90
+  scenario: "Ransomware locks all files at a law firm. The attackers also prove that they have copies of confidential client files. The firm restores everything from backup within four hours and pays nothing."
+  stem: "Which statement is MOST accurate after the restore?"
+  choices:
+    - { id: a, text: "Availability is recovered, but the loss of confidentiality remains", correct: true, why: "Staff can work again. The attackers still hold the copies, and no backup can change that." }
+    - { id: b, text: "Confidentiality is recovered, because the locked copies were replaced", why: "Replacing the firm's own files does nothing to the copies held by the attackers.", tempting: "The attack appears to be undone.", when: "It could never be right once an outsider holds readable copies." }
+    - { id: c, text: "All three goals are recovered, because the firm did not have to pay", why: "Whether a ransom is paid does not decide what was disclosed.", tempting: "The firm is working normally again and lost no money to the attackers.", when: "It would be close to right if the files had been locked and never copied." }
+    - { id: d, text: "Integrity is lost, because restored files can never be trusted again", why: "Files restored from a clean, tested backup can be trusted. They may be a few hours old.", tempting: "Files were changed by the encryption, so doubt seems reasonable.", when: "It would matter if the backup itself had been altered by the attackers." }
+  explanation: "This is a double attack: files were locked and also stolen. Backups solve the first problem only. The firm still has to deal with disclosure, including any duty to notify its clients."
+  clues: ["'also prove that they have copies' is the second harm", "'after the restore' asks what the backup did not fix"]
+  misconception: availability-overlooked
+  refs: [comptia-sy0-701]
+- id: q-1.2-003
+  topics: [1.2/non-repudiation]
+  lesson: 1.2-cia-and-non-repudiation#why-a-hash-or-a-shared-key-is-not-enough
+  style: control-selection
+  difficulty: 3
+  seconds: 90
+  scenario: "A brokerage accepts trade orders by electronic message. Twice this year, clients have denied sending an order that lost money. The brokerage needs evidence that would convince an independent arbitrator."
+  stem: "What should the brokerage require for each order?"
+  choices:
+    - { id: a, text: "A digital signature created with the client's private key", correct: true, why: "Only the client holds the private key, and anybody, including the arbitrator, can verify with the public key." }
+    - { id: b, text: "A message authentication code made with a key shared by both sides", why: "The brokerage holds the same key, so it could have created the order itself. An arbitrator cannot tell the two apart.", tempting: "It does prove to the brokerage that the order came from a key holder and was not changed.", when: "It is right when two systems trust each other and no outside proof is needed." }
+    - { id: c, text: "A hash of the order sent along with the message", why: "Anybody can compute a hash, so it says nothing about who sent the order.", tempting: "Hashes are linked with proof that something was not altered.", when: "It is right for noticing accidental damage, or when the hash comes from a separate trusted source." }
+    - { id: d, text: "Encryption of the order with the brokerage's public key", why: "Everybody can have the brokerage's public key, so anybody could have encrypted the order. It protects secrecy, not proof of origin.", tempting: "It uses public-key cryptography, as signatures do.", when: "It is right when the aim is to keep the order secret on its way to the brokerage." }
+  explanation: "The need is non-repudiation that a third party will accept. That calls for something only the client could have produced and others can check. Shared keys fail because two parties hold them, a hash fails because it needs no secret, and encrypting with the brokerage's public key fails because that key is public."
+  clues: ["'denied sending' signals non-repudiation", "'convince an independent arbitrator' rules out shared secrets"]
+  misconception: mac-gives-non-repudiation
+  refs: [comptia-sy0-701, nist-glossary-non-repudiation]
+- id: q-1.2-004
+  topics: [1.2/non-repudiation, 1.2/confidentiality-integrity-and-availability]
+  lesson: 1.2-cia-and-non-repudiation#how-a-digital-signature-works
+  style: troubleshooting
+  difficulty: 4
+  seconds: 110
+  scenario: "Ines signs a contract digitally and emails it to Rolf. Rolf's software reports that the signature is valid. A week later, Ines says that she never signed it. Her laptop, which held her private key without any password, was stolen the day before the contract was signed."
+  stem: "What does the valid signature prove in this situation?"
+  choices:
+    - { id: a, text: "The contract is unchanged since it was signed with Ines's private key", correct: true, why: "That is exactly what verification shows. It cannot show whose hands were on the keyboard." }
+    - { id: b, text: "Ines personally signed the contract and cannot credibly deny it", why: "The signature proves use of the key, not the presence of the person. The theft gives a credible reason for doubt.", tempting: "Non-repudiation is the well-known benefit of digital signatures.", when: "It would be much stronger if the key had been on a smart card that needed her PIN and was still in her possession." }
+    - { id: c, text: "Nothing, because a signature from a stolen laptop fails verification", why: "Verification is mathematics on the key and the message. It knows nothing about a theft.", tempting: "It feels as if a stolen key should stop working.", when: "Software could warn Rolf if her certificate had been revoked and he checked its status." }
+    - { id: d, text: "The contract stayed confidential while it was on its way to Rolf", why: "Signing does not hide the content. Confidentiality needs encryption.", tempting: "Signing and encryption are often used together.", when: "It would be right if the email had also been encrypted for Rolf." }
+  explanation: "A valid signature gives you two facts: the content is unchanged, and this private key was used. The link from key to person depends on how well the key was protected. Here it had no password and was stolen, so the evidence against Ines is weak."
+  clues: ["'without any password' and 'stolen the day before' break the link between key and person", "The question asks what the signature proves, not what it is meant for"]
+  misconception: hash-gives-origin
+  refs: [comptia-sy0-701, nist-glossary-non-repudiation]
+- id: q-1.2-005
+  topics: [1.2/authentication-authorization-and-accounting]
+  lesson: 1.2-aaa#the-three-questions
+  style: troubleshooting
+  difficulty: 2
+  seconds: 60
+  scenario: "A user signs in to the company portal successfully. When she opens the budget folder, she sees 'Access denied'. The help desk plans to reset her password."
+  stem: "Why will the password reset not help?"
+  choices:
+    - { id: a, text: "Authentication worked, and the refusal comes from authorization", correct: true, why: "She proved who she is. Her account does not have permission for that folder." }
+    - { id: b, text: "Authorization worked, and the refusal comes from authentication", why: "It is the other way around. A failed authentication would have stopped her at the sign-in page.", tempting: "The two words are easily swapped.", when: "It would fit a user who cannot get past the sign-in page." }
+    - { id: c, text: "Accounting has blocked the folder because of unusual activity", why: "Accounting records actions. It never blocks them.", tempting: "Many systems watch for unusual activity.", when: "Accounting records would be useful for investigating what happened." }
+    - { id: d, text: "Identification failed, because her username was not recognized", why: "She signed in successfully, so her username was recognized.", tempting: "The folder does not seem to 'know' her.", when: "It would fit a sign-in that fails because of a mistyped username." }
+  explanation: "'Signs in successfully' shows that identification and authentication worked. Being refused afterwards is an authorization decision. The fix is to check her role or group, not her password."
+  clues: ["'signs in successfully' settles authentication", "'Access denied' after sign-in points to permissions"]
+  misconception: authn-vs-authz
+  refs: [comptia-sy0-701]
+- id: q-1.2-006
+  topics: [1.2/authentication-authorization-and-accounting/authenticating-people]
+  lesson: 1.2-aaa#authenticating-people
+  style: best-answer
+  difficulty: 2
+  seconds: 60
+  stem: "Which combination is multifactor authentication?"
+  choices:
+    - { id: a, text: "A PIN and a hardware security key", correct: true, why: "A PIN is something you know, and the key is something you have. These are two different kinds of factor." }
+    - { id: b, text: "A password and the answer to a security question", why: "Both are things you know, so one trick or leak can expose both.", tempting: "There are two steps, which feels like two factors.", when: "It fits a question asking for an example of two-step login with only one kind of factor." }
+    - { id: c, text: "A fingerprint and a face scan", why: "Both are things you are. That is one kind of factor used twice.", tempting: "Biometrics are considered strong, and there are two of them.", when: "It fits a question about using more than one biometric." }
+    - { id: d, text: "A smart card and a phone that shows a one-time code", why: "Both are things you have. A thief who takes your bag could have both.", tempting: "They use very different technology.", when: "Either one becomes multifactor when it is combined with a PIN or a fingerprint." }
+  explanation: "Multifactor means different kinds of factor, not a larger number of checks. Sort each item into know, have or are. Only one pair crosses from one kind to another."
+  clues: ["Sort each item into know, have or are", "Two steps are not always two factors"]
+  misconception: factor-counting
+  refs: [comptia-sy0-701, nist-sp-800-63-4]
+- id: q-1.2-007
+  topics: [1.2/authentication-authorization-and-accounting/authenticating-systems]
+  lesson: 1.2-aaa#authenticating-systems
+  style: control-selection
+  difficulty: 3
+  seconds: 80
+  scenario: "Port security at a trading firm allows only the hardware addresses of company desktops. A tester unplugs a desktop, copies its address to a personal laptop, and gets onto the network."
+  stem: "Which control would BEST make sure that only company devices can connect?"
+  choices:
+    - { id: a, text: "802.1X with a certificate installed on each company device", correct: true, why: "The device has to prove that it holds a private key. Copying an address does not give the tester that key." }
+    - { id: b, text: "A shorter list of permitted hardware addresses on each port", why: "The address is still easy to copy, and one permitted address is all the tester needs.", tempting: "It is a stricter version of what the firm already uses.", when: "It helps when the problem is several unknown devices behind one port." }
+    - { id: c, text: "Multifactor login for every user of the trading application", why: "This proves who the person is. It does not stop a personal laptop from joining the network.", tempting: "Multifactor login is a strong improvement in general.", when: "It is right when the worry is stolen user passwords." }
+    - { id: d, text: "Encryption of the traffic between the desktops and the servers", why: "This protects what is being sent. It does not decide which device may connect.", tempting: "Encryption is a familiar answer to network threats.", when: "It is right when the worry is somebody capturing traffic." }
+  explanation: "The tester defeated a claim that anybody can copy. System authentication needs proof. With 802.1X and certificates, the switch port stays closed until the device shows that it holds the right private key."
+  clues: ["'copies its address' shows that addresses are not proof", "'only company devices' asks about the system, not the person"]
+  misconception: device-vs-user-identity
+  refs: [comptia-sy0-701]
+- id: q-1.2-008
+  topics: [1.2/authentication-authorization-and-accounting/authorization-models]
+  lesson: 1.2-aaa#authorization-models
+  style: best-answer
+  difficulty: 3
+  seconds: 90
+  scenario: "A bank wants an advisor to open a client's file only if the advisor is assigned to that client, is using a managed device and is working within branch hours. If any of these is not true, access must be refused."
+  stem: "Which authorization model fits this requirement BEST?"
+  choices:
+    - { id: a, text: "Attribute-based access control", correct: true, why: "The decision weighs several facts about the person, the file, the device and the time." }
+    - { id: b, text: "Role-based access control", why: "All advisors share one role, so a role cannot tell which client is assigned to which advisor.", tempting: "'Advisor' is a job title, which suggests roles.", when: "It is right if every advisor may open every client's file." }
+    - { id: c, text: "Mandatory access control", why: "Nothing here involves classification labels and clearances.", tempting: "The bank decides and staff cannot change the rules, which sounds 'mandatory'.", when: "It is right where data carries labels such as Secret and people hold matching clearances." }
+    - { id: d, text: "Discretionary access control", why: "No owner of the file chooses who may see it.", tempting: "Each client file seems to 'belong' to one advisor.", when: "It is right if advisors could share their own files as they wish." }
+  explanation: "Count the facts in the decision: the relationship to the client, the state of the device and the time. When several attributes are evaluated together against a policy, the model is attribute-based. One word that suggests a role is not enough."
+  clues: ["Several conditions have to be true together", "'assigned to that client' cannot be expressed by a role"]
+  misconception: authorization-model-mixup
+  refs: [comptia-sy0-701, nist-sp-800-162]
+- id: q-1.2-009
+  topics: [1.2/authentication-authorization-and-accounting]
+  lesson: 1.2-aaa#aaa-on-the-network
+  style: control-selection
+  difficulty: 3
+  seconds: 80
+  scenario: "A network team manages 300 routers. Junior engineers should be able to run 'show' commands only, and senior engineers may change the configuration. Every command must be recorded against the person who typed it."
+  stem: "Which solution fits these requirements BEST?"
+  choices:
+    - { id: a, text: "TACACS+ with command authorization and accounting", correct: true, why: "It handles authorization separately from authentication, so each command can be checked and recorded for each user." }
+    - { id: b, text: "RADIUS with a different shared secret for each router", why: "RADIUS combines authentication with authorization in one reply and is not designed to approve each command. The shared secret protects the exchange between router and server.", tempting: "RADIUS is a central AAA service too, and unique secrets are good practice.", when: "It is right for admitting users to Wi-Fi, a virtual private network or 802.1X ports." }
+    - { id: c, text: "A local account for each engineer on every router", why: "That means 300 separate lists to maintain, and a former employee's account will be missed somewhere.", tempting: "It gives individual accounts and needs no new server.", when: "One protected local account is useful as an emergency fallback." }
+    - { id: d, text: "A shared account for juniors and another one for seniors", why: "The records would show only the shared name, so commands could not be tied to a person.", tempting: "It separates the two levels of permission with little effort.", when: "Shared accounts are hard to justify when actions must be traced to individuals." }
+  explanation: "The requirements are central management, a decision about each command, and a record for each person. TACACS+ separates the three functions, which makes per-command decisions practical. That is why it is the usual choice for device administration."
+  clues: ["'show commands only' means authorization for each command", "'recorded against the person' rules out shared accounts", "300 routers call for central management"]
+  misconception: accounting-vs-authorization
+  refs: [comptia-sy0-701, rfc-8907, rfc-2865]
+- id: q-1.2-010
+  topics: [1.2/gap-analysis]
+  lesson: 1.2-gap-analysis#what-a-gap-analysis-is
+  style: first-action
+  difficulty: 3
+  seconds: 80
+  scenario: "A software company's largest customer now requires suppliers to follow a published security framework within twelve months. The company already has some controls, and nobody has compared them with the framework."
+  stem: "What should the company do FIRST?"
+  choices:
+    - { id: a, text: "Perform a gap analysis against the framework", correct: true, why: "It shows which requirements are met, partly met or missing, and the plan and budget depend on that." }
+    - { id: b, text: "Hire an outside auditor to certify compliance", why: "An audit judges whether requirements are met. The company does not yet know what is missing.", tempting: "The customer will want proof in the end.", when: "It is right after the gaps have been closed." }
+    - { id: c, text: "Buy tools for each control named in the framework", why: "Without a comparison, the company may buy what it already has and miss what it needs.", tempting: "Twelve months feels short, so quick action is attractive.", when: "It is right once a specific gap calls for a specific tool." }
+    - { id: d, text: "Run a penetration test on the company's product", why: "It shows whether somebody could break in. It does not measure the company against the framework.", tempting: "Testing is a well-known way of finding weaknesses.", when: "It is right if the framework requires a test, or to check controls that are in place." }
+  explanation: "There is a current state (some controls) and a target state (the framework), and nobody has compared them. That comparison is a gap analysis, and everything else depends on its result."
+  clues: ["'nobody has compared them' describes the missing step", "FIRST asks for the step that the others depend on"]
+  misconception: gap-vs-risk
+  refs: [comptia-sy0-701, nist-csf-2]
+- id: q-1.2-011
+  topics: [1.2/zero-trust/control-plane/policy-engine, 1.2/zero-trust/control-plane/policy-administrator, 1.2/zero-trust/data-plane/policy-enforcement-point]
+  lesson: 1.2-zero-trust#the-control-plane
+  style: log-interpretation
+  difficulty: 3
+  seconds: 100
+  scenario: |
+    A Zero Trust platform writes these records for one request:
+
+    ```
+    09:14:02 gw-7     request held  user=amina  app=payroll
+    09:14:02 pdp-svc  signals: device=managed, disk=encrypted, patch=41 days old
+    09:14:02 pdp-svc  policy payroll-01 requires patch<=30 days -> DENY
+    09:14:03 gw-7     session refused  user=amina  app=payroll
+    ```
+  stem: "Which component wrote the third record?"
+  choices:
+    - { id: a, text: "Policy Engine", correct: true, why: "The record shows a comparison with policy and a decision. Deciding is the engine's job." }
+    - { id: b, text: "Policy Enforcement Point", why: "The enforcement point is gw-7, which held the request and later refused the session. It acts and does not decide.", tempting: "It is the component that finally turned the user away.", when: "It is right for the first and the fourth record." }
+    - { id: c, text: "Policy Administrator", why: "The administrator carries out a decision by instructing the enforcement point. This record shows the decision being made.", tempting: "It works beside the engine in the control plane.", when: "It would be right for a record such as 'instruct gw-7 to close session'." }
+    - { id: d, text: "The subject's system", why: "Amina's laptop supplied information about itself. It did not evaluate the policy.", tempting: "The record is about the condition of the laptop.", when: "It would be right for a health report sent by the laptop." }
+  explanation: "Follow the verbs. The gateway holds and refuses, which is enforcement. The third record compares a signal (41 days) with a rule (30 days or less) and produces DENY. That is the decision, and it belongs to the Policy Engine."
+  clues: ["'policy ... requires ... -> DENY' is a decision", "gw-7 appears wherever traffic is handled"]
+  misconception: pe-pa-pep
+  refs: [comptia-sy0-701, nist-sp-800-207]
+- id: q-1.2-012
+  topics: [1.2/zero-trust/control-plane/adaptive-identity, 1.2/zero-trust/data-plane/subject-system]
+  lesson: 1.2-zero-trust#adaptive-identity
+  style: scenario
+  difficulty: 2
+  seconds: 70
+  scenario: "An engineer normally signs in from a managed laptop with one tap on a security key. Today, the same account signs in from an unknown tablet in another country. The system asks for further proof and blocks downloads for the session."
+  stem: "Which Zero Trust concept does this show?"
+  choices:
+    - { id: a, text: "Adaptive identity", correct: true, why: "The strength of the check changed with the risk: a new device and a new location led to more proof and fewer rights." }
+    - { id: b, text: "Implicit trust zone", why: "This is an area where trust is assumed. Here the system assumed nothing.", tempting: "It is a Zero Trust term from the same list.", when: "It is right for a network where users face no further checks once inside." }
+    - { id: c, text: "Policy Enforcement Point", why: "Something did enforce the result. The question is about the idea of adjusting to risk, not about the component.", tempting: "Blocking downloads is enforcement.", when: "It is right if the question asked what applied the restriction to the traffic." }
+    - { id: d, text: "Gap analysis", why: "This compares an organization's current controls with a target. It has nothing to do with a single sign-in.", tempting: "It sounds as if a difference between normal and unusual is being measured.", when: "It is right for planning a move to Zero Trust." }
+  explanation: "The same person was treated differently because the context changed. Adaptive identity uses signals such as device, location and behavior to decide how much proof to ask for and how much to allow."
+  clues: ["'normally ... Today' contrasts two contexts", "The checks increase with the risk"]
+  misconception: device-vs-user-identity
+  refs: [comptia-sy0-701, nist-sp-800-207]
+- id: q-1.2-013
+  topics: [1.2/zero-trust/control-plane/threat-scope-reduction, 1.2/zero-trust/data-plane/implicit-trust-zones]
+  lesson: 1.2-zero-trust#threat-scope-reduction
+  style: best-answer
+  difficulty: 3
+  seconds: 100
+  scenario: "After multifactor login to the remote access service, staff at Pellworth Energy can reach every server in the company. A consultant shows that one infected laptop could spread to all of them."
+  stem: "Which change would reduce the scope of that threat the MOST?"
+  choices:
+    - { id: a, text: "Place an enforcement point in front of each application and allow only what each role needs", correct: true, why: "It shrinks the implicit trust zone from the whole network to single applications, so the laptop can reach very little." }
+    - { id: b, text: "Require staff to repeat the multifactor login every four hours", why: "It confirms the person more often. The infected laptop still reaches everything after each login.", tempting: "Checking more often sounds like Zero Trust.", when: "It is right when the worry is sessions left open or taken over." }
+    - { id: c, text: "Replace the perimeter firewall with a faster and newer model", why: "The infected laptop is already inside. The firewall does not see traffic between internal servers.", tempting: "A better firewall is a familiar answer to spreading malware.", when: "It is right when the threat comes from outside and the current device cannot handle it." }
+    - { id: d, text: "Record all connections and review the records at the end of each week", why: "This may show the spread days later. It does not limit it.", tempting: "Visibility is one part of Zero Trust.", when: "It is right as a detective measure beside segmentation." }
+  explanation: "Threat scope reduction means limiting how far a compromise can reach. The weakness is not the login but what comes after it: one large implicit trust zone. Moving enforcement close to each application and applying least privilege makes that zone small."
+  clues: ["'can reach every server' is a large implicit trust zone", "'reduce the scope' asks about reach, not about login strength"]
+  misconception: zt-location-trust
+  refs: [comptia-sy0-701, nist-sp-800-207]
+- id: q-1.2-014
+  topics: [1.2/zero-trust/control-plane/policy-driven-access-control, 1.2/zero-trust/control-plane]
+  lesson: 1.2-zero-trust#policy-driven-access-control
+  style: config-interpretation
+  difficulty: 3
+  seconds: 90
+  scenario: |
+    A company replaces hundreds of separate firewall exceptions with one central rule:
+
+    ```
+    allow  group=claims-staff  app=claims
+      when device.managed = true
+       and device.encrypted = true
+       and login.phishing_resistant = true
+    otherwise deny
+    ```
+  stem: "Omar is in the claims group and signs in with a phishing-resistant key from his personal, encrypted laptop while sitting in the office. What happens?"
+  choices:
+    - { id: a, text: "He is denied, because his laptop is not managed by the company", correct: true, why: "All three conditions must be true. A personal laptop fails the first one, so the last line applies." }
+    - { id: b, text: "He is allowed, because he is connected to the office network", why: "The rule does not mention the network. Under Zero Trust, location earns nothing by itself.", tempting: "For many years, being in the office was enough.", when: "It is right for a traditional design that trusts internal addresses." }
+    - { id: c, text: "He is allowed, because he is in the right group and used a strong login", why: "Group and login are necessary and not sufficient. The device conditions count as well.", tempting: "He satisfies the parts that concern him as a person.", when: "It is right if the rule had no conditions about the device." }
+    - { id: d, text: "He is asked for a second factor, and then he is allowed", why: "The rule has no step that asks for more proof. It ends in allow or deny.", tempting: "Many systems do respond to risk by asking for more proof.", when: "It is right for a policy that adds verification when risk increases." }
+  explanation: "Read the rule literally. The conditions are joined with 'and', so one failure is enough to reach 'otherwise deny'. Policy-driven access control applies the same written rule to everybody, and evaluates the device together with the person."
+  clues: ["'personal' means managed = false", "'and' requires every condition", "The office location is a distraction"]
+  misconception: zt-location-trust
+  refs: [comptia-sy0-701, nist-sp-800-207]
+- id: q-1.2-015
+  topics: [1.2/zero-trust/data-plane, 1.2/zero-trust/control-plane, 1.2/zero-trust/control-plane/policy-administrator]
+  lesson: 1.2-zero-trust#two-planes
+  style: comparison
+  difficulty: 2
+  seconds: 60
+  stem: "In a Zero Trust architecture, which activity takes place on the data plane?"
+  choices:
+    - { id: a, text: "A user's files travel to an application after access is granted", correct: true, why: "The data plane carries the actual traffic once a path has been approved." }
+    - { id: b, text: "The Policy Engine weighs device health against policy", why: "Weighing and deciding belong to the control plane.", tempting: "It uses data about the device, and the word 'data' misleads.", when: "It is right for a question about the control plane." }
+    - { id: c, text: "The Policy Administrator issues a credential for one session", why: "Arranging access is a control plane activity.", tempting: "The credential is used by the data plane a moment later.", when: "It is right for a question about the control plane." }
+    - { id: d, text: "A threat feed updates the signals used for access decisions", why: "It feeds the decision, so it belongs to the control plane.", tempting: "A feed sounds like a stream of data.", when: "It is right for a question about inputs to the Policy Engine." }
+  explanation: "As in a router, the control plane decides and the data plane carries. Weighing, issuing and updating signals all serve a decision. Moving the user's files is the traffic itself."
+  clues: ["'after access is granted' places it after the decision", "The other choices are steps toward a decision"]
+  misconception: control-vs-data-plane
+  refs: [comptia-sy0-701, nist-sp-800-207]
+- id: q-1.2-016
+  topics: [1.2/physical-security/access-control-vestibule, 1.2/physical-security/access-badge]
+  lesson: 1.2-physical-security#access-control-vestibule
+  style: control-selection
+  difficulty: 3
+  seconds: 80
+  scenario: "A data center's badge records show 40 entries on Monday morning. The camera counted 47 people going in. All badges used were valid."
+  stem: "Which control addresses the cause MOST directly?"
+  choices:
+    - { id: a, text: "An access control vestibule", correct: true, why: "Seven people followed somebody in. A vestibule lets one person through at a time, so nobody can follow." }
+    - { id: b, text: "Badges that are harder to copy", why: "All of the badges were valid. The problem is the people who used none.", tempting: "Badges are involved, and cloning is a well-known attack.", when: "It is right if two people had entered with copies of one badge." }
+    - { id: c, text: "A second camera at the entrance", why: "The camera already showed the problem. Another one would show it again.", tempting: "The camera supplied the useful evidence.", when: "It is right if faces could not be recognized or an angle was not covered." }
+    - { id: d, text: "Daily review of the badge records", why: "The badge records look normal. People who tailgate leave no entry in them.", tempting: "Regular review is a good habit.", when: "It is right for spotting misuse of valid badges, such as entries at odd hours." }
+  explanation: "More people than badge entries, with no invalid badges, means tailgating. The door opened correctly for one person and let in more. Only a control that limits passage to one person at a time removes the cause."
+  clues: ["47 people and 40 entries", "'All badges used were valid' rules out badge problems"]
+  misconception: vestibule-vs-badge
+  refs: [comptia-sy0-701]
+- id: q-1.2-017
+  topics: [1.2/physical-security/bollards, 1.2/physical-security/fencing]
+  lesson: 1.2-physical-security#bollards
+  style: control-selection
+  difficulty: 2
+  seconds: 60
+  scenario: "A museum is worried that a vehicle could be driven into its glass entrance. Thousands of visitors walk through the entrance every day, including people in wheelchairs."
+  stem: "Which control is the BEST fit?"
+  choices:
+    - { id: a, text: "Crash-rated bollards", correct: true, why: "They stop a vehicle and leave gaps for people, including wheelchair users if the spacing is planned." }
+    - { id: b, text: "A high perimeter fence", why: "It would obstruct visitors, and ordinary fencing is not built to stop a vehicle.", tempting: "A fence is the classic way of keeping something out.", when: "It is right for keeping people away from an area that the public does not need to enter." }
+    - { id: c, text: "Pressure sensors in the pavement", why: "They might notice the vehicle a moment before impact. They cannot stop it.", tempting: "A heavy vehicle would certainly set them off.", when: "They are right for noticing weight on a specific protected spot." }
+    - { id: d, text: "Bright lighting at the entrance", why: "Light helps people to see. It does not stop a vehicle.", tempting: "Good lighting is part of almost every site plan.", when: "It is right for removing hiding places and helping cameras at night." }
+  explanation: "The threat is a vehicle, and people have to be able to pass. Bollards meet both needs. The other choices mark, detect or illuminate, and none of them stops a moving vehicle."
+  clues: ["'vehicle' is the threat", "'Thousands of visitors walk through' means people must pass freely"]
+  misconception: detective-vs-preventive
+  refs: [comptia-sy0-701, fema-430]
+- id: q-1.2-018
+  topics: [1.2/physical-security/sensors/infrared, 1.2/physical-security/sensors/microwave, 1.2/physical-security/sensors/ultrasonic, 1.2/physical-security/sensors/pressure]
+  lesson: 1.2-physical-security#sensors
+  style: troubleshooting
+  difficulty: 4
+  seconds: 110
+  scenario: "A motion sensor in a storeroom raises an alarm every weekday between 08:00 and 18:00. Nobody enters the storeroom at those times. On the other side of its thin plasterboard wall is a busy corridor. The room is cool, and its ventilation is switched off."
+  stem: "Which type of sensor is MOST likely installed?"
+  choices:
+    - { id: a, text: "Microwave", correct: true, why: "Radio waves pass through a thin wall, so the sensor sees people moving in the corridor." }
+    - { id: b, text: "Passive infrared", why: "It senses heat moving across its view, and the wall hides the warmth of people in the corridor.", tempting: "It is the most common type of motion sensor.", when: "It is the likely suspect when alarms follow a heater or sunlight in the same room." }
+    - { id: c, text: "Ultrasonic", why: "Its sound waves are mostly stopped by the wall, and there is no moving air in the room to confuse it.", tempting: "It also works by reflections, much like microwave.", when: "It is the likely suspect when alarms follow the ventilation." }
+    - { id: d, text: "Pressure", why: "It responds to weight on the sensor itself. People in the corridor put no weight on it.", tempting: "Many footsteps nearby sound like pressure.", when: "It is right when something heavy rests on the mat." }
+  explanation: "The alarms match office hours, so the cause is people. They are in the corridor, not in the room. The only one of these sensors that commonly sees through a thin wall is microwave. Turn it away from the corridor, lower its sensitivity, or pair it with passive infrared."
+  clues: ["Alarms follow working hours", "'thin plasterboard wall' beside a corridor", "'ventilation is switched off' removes the usual cause of ultrasonic false alarms"]
+  misconception: sensor-mixup
+  refs: [comptia-sy0-701, nureg-1959]
+- id: q-1.2-019
+  topics: [1.2/physical-security/lighting, 1.2/physical-security/video-surveillance]
+  lesson: 1.2-physical-security#lighting
+  style: troubleshooting
+  difficulty: 3
+  seconds: 80
+  scenario: "After a break-in at a storage yard, the video shows only dark shapes. The cameras were working and pointed at the gate. The yard has no lamps, and the cameras are ordinary models without night capability."
+  stem: "Which improvement should be made FIRST so that future video is useful?"
+  choices:
+    - { id: a, text: "Install even lighting across the gate area", correct: true, why: "The cameras work and are aimed correctly. They lack light, and light also deters intruders and helps guards." }
+    - { id: b, text: "Add more cameras of the same model", why: "More cameras without night capability would record more darkness.", tempting: "The video failed, so more coverage seems to help.", when: "It is right when an area is not covered at all." }
+    - { id: c, text: "Store the recordings for a longer time", why: "The recording was available. Its quality was the problem.", tempting: "Storage time is often a weakness of video systems.", when: "It is right when recordings had been overwritten before they were needed." }
+    - { id: d, text: "Post a sign that the yard is under video surveillance", why: "It may deter some people. It does not make the picture any clearer.", tempting: "Signs are cheap and quick to put up.", when: "It is right for adding a deterrent, and sometimes to meet privacy rules." }
+  explanation: "Find the part that failed. The cameras ran and pointed the right way, and the yard was dark. Lighting supports video, guards and deterrence together, which is why it is often the best value."
+  clues: ["'no lamps' and 'without night capability'", "'cameras were working and pointed at the gate' rules out position"]
+  misconception: detective-vs-preventive
+  refs: [comptia-sy0-701]
+- id: q-1.2-020
+  topics: [1.2/physical-security/security-guard, 1.2/physical-security]
+  lesson: 1.2-physical-security#security-guard
+  style: best-answer
+  difficulty: 2
+  seconds: 60
+  scenario: "A pharmaceutical site has badge readers, cameras and alarms. Managers want somebody at the entrance who can deal with situations that no rule covers, such as a distressed visitor or a delivery with odd paperwork."
+  stem: "What does a security guard provide that the existing controls do not?"
+  choices:
+    - { id: a, text: "Judgment and an immediate response", correct: true, why: "A guard can assess something unexpected and act on it at once. Devices follow fixed rules." }
+    - { id: b, text: "A record of who entered and when", why: "The badge readers already do this, and more accurately than a person.", tempting: "Guards often keep a visitor log.", when: "It is right for a site without electronic access control." }
+    - { id: c, text: "Detection that never tires", why: "This is a strength of devices. People do get tired, which is a known limit of guards.", tempting: "Guards are associated with constant watchfulness.", when: "It is right when describing sensors and automated monitoring." }
+    - { id: d, text: "Protection that costs less than devices", why: "Guards are usually among the most expensive physical controls, because the cost repeats every shift.", tempting: "No equipment has to be bought.", when: "It might be true for a single short event." }
+  explanation: "The need is for situations that no rule covers. Judgment is the one thing that badge readers, cameras and alarms lack. The other choices name things that devices already do better."
+  clues: ["'no rule covers' asks for judgment", "Badge readers and cameras already identify and record"]
+  misconception: managerial-vs-operational
+  refs: [comptia-sy0-701]
+- id: q-1.2-021
+  topics: [1.2/deception-and-disruption-technology/honeytoken, 1.2/deception-and-disruption-technology/honeyfile]
+  lesson: 1.2-deception#honeytoken
+  style: control-selection
+  difficulty: 3
+  seconds: 90
+  scenario: "A startup worries that its private code repository might be copied by an outsider. It wants an early warning if somebody copies the repository and tries to use what they find, even from their own computer."
+  stem: "Which measure gives that warning?"
+  choices:
+    - { id: a, text: "Place a fake cloud key in the code and alert on any attempt to use it", correct: true, why: "The key travels with the stolen code, and trying it is recorded by the cloud provider wherever the thief is." }
+    - { id: b, text: "Set up a fake code server on the internal network and log connections", why: "It detects somebody who connects to that server. It sees nothing after the real repository has been copied.", tempting: "It is also a decoy, and it looks like a code server.", when: "It is right for detecting an intruder who explores the internal network." }
+    - { id: c, text: "Encrypt the disks of the server that stores the repository", why: "It protects against a stolen disk. A thief with a valid login still receives readable code, and no warning is raised.", tempting: "Encryption is the usual protection for stored data.", when: "It is right for the risk of stolen hardware." }
+    - { id: d, text: "Require developers to review the repository's access list every quarter", why: "It is good practice and may remove old accounts. It gives no warning when copied data is used.", tempting: "It deals directly with who can reach the code.", when: "It is right for keeping access limited to people who need it." }
+  explanation: "The warning has to work after the data has left and on somebody else's computer. A honeytoken does this, because the bait moves with the stolen data. A honeypot stays where it is."
+  clues: ["'even from their own computer' means outside your network", "'tries to use what they find' describes a token being used"]
+  misconception: honey-mixup
+  refs: [comptia-sy0-701, mitre-engage]
+- id: q-1.2-022
+  topics: [1.2/deception-and-disruption-technology/honeypot, 1.2/deception-and-disruption-technology]
+  lesson: 1.2-deception#running-decoys-safely
+  style: best-answer
+  difficulty: 4
+  seconds: 110
+  scenario: "A university places a realistic decoy server on the same segment as its student records database. The decoy has unrestricted internet access. A month later, another organization reports that the decoy is attacking it."
+  stem: "Which design change would have prevented this outcome?"
+  choices:
+    - { id: a, text: "An isolated segment that blocks new connections going out from the decoy", correct: true, why: "You assume that a decoy will be taken over. Blocking what it can start keeps it from being used against others." }
+    - { id: b, text: "Stronger passwords and prompt patching on the decoy", why: "This makes the decoy harder to take over, which works against its purpose and guarantees nothing about outgoing attacks.", tempting: "It is the right advice for almost every other server.", when: "It is right for the real servers around the decoy." }
+    - { id: c, text: "More realistic data on the decoy to hold the attacker's attention", why: "It might keep the attacker busy for longer. It does not limit what the decoy can reach.", tempting: "A convincing decoy is a better decoy.", when: "It is right when attackers leave quickly because the decoy looks fake." }
+    - { id: d, text: "A faster alert to the security team when the decoy is contacted", why: "Earlier notice helps the response, but the decoy could still attack others before anybody acts.", tempting: "Alerts are the main reason to run a decoy.", when: "It is right when alerts arrive too late to be useful." }
+  explanation: "A high-interaction honeypot is a real machine, and the attacker may control it. Containment has to be part of the design: a separate segment, connections allowed in, and new connections out denied. That would also have protected the student records next to it."
+  clues: ["'unrestricted internet access' is the direct cause", "'would have prevented' asks for containment, not for faster detection"]
+  misconception: honeypot-prevents
+  refs: [comptia-sy0-701, nist-glossary-honeypot]
+- id: q-1.2-023
+  topics: [1.2/deception-and-disruption-technology/honeynet, 1.2/deception-and-disruption-technology/honeypot, 1.2/deception-and-disruption-technology/honeyfile]
+  lesson: 1.2-deception#four-kinds-of-bait
+  style: definition
+  difficulty: 1
+  seconds: 45
+  stem: "A research group connects ten decoy servers and workstations so that intruders believe they have entered a real office network. What is this called?"
+  choices:
+    - { id: a, text: "A honeynet", correct: true, why: "Several decoy systems joined to look like a network make a honeynet." }
+    - { id: b, text: "A honeypot", why: "A honeypot is a single decoy system. This describes ten that work together.", tempting: "Each of the ten machines is a honeypot by itself.", when: "It is right for one of the machines on its own." }
+    - { id: c, text: "A honeyfile", why: "A honeyfile is a decoy document that raises an alert when somebody opens it.", tempting: "It belongs to the same family of terms.", when: "It is right for a tempting document placed on a shared drive." }
+    - { id: d, text: "A screened subnet", why: "This is a real network segment for public-facing servers. It is not a decoy.", tempting: "It is also a separate network that outsiders can reach.", when: "It is right for the segment that holds a company's public web server." }
+  explanation: "Count the systems. One decoy is a honeypot, and a network of them is a honeynet. The purpose here, making intruders believe in a whole network, is the reason for joining them."
+  clues: ["'ten decoy servers and workstations'", "'a real office network' is the illusion"]
+  misconception: honey-mixup
+  refs: [comptia-sy0-701, nist-glossary-honeypot]
+- id: q-1.2-024
+  topics: [1.2/zero-trust, 1.2/zero-trust/data-plane/policy-enforcement-point, 1.2/gap-analysis]
+  lesson: 1.2-zero-trust#policy-enforcement-point
+  style: troubleshooting
+  difficulty: 4
+  seconds: 120
+  scenario: "Orchard Bank puts an access gateway in front of its loan application and sets a strict policy for users and devices. A tester with a valid staff password, using an unmanaged laptop on the office network, still opens the application by typing the server's old internal address."
+  stem: "What is the MOST important correction?"
+  choices:
+    - { id: a, text: "Let the application server accept connections only from the gateway", correct: true, why: "The policy works only if every path passes the enforcement point. The direct path has to be closed." }
+    - { id: b, text: "Add a rule to the policy that forbids unmanaged laptops", why: "The policy is strict already. The request never reached the gateway, so no rule was evaluated.", tempting: "The laptop is unmanaged, and that is not supposed to work.", when: "It is right if the request had passed through the gateway and been allowed." }
+    - { id: c, text: "Require staff to choose longer passwords for the application", why: "The tester had a valid password. Its length made no difference to the bypass.", tempting: "The tester was using a staff password.", when: "It is right when passwords are being guessed." }
+    - { id: d, text: "Remove the old internal address from the staff documentation", why: "Hiding the address does not close the path. A scan of the network would find it again.", tempting: "The tester used an address that people were meant to forget.", when: "It is useful housekeeping after the path has been closed." }
+  explanation: "An enforcement point that can be walked around enforces nothing. The strict policy never saw this request. Restrict the server so that only the gateway can reach it. A gap analysis against Zero Trust principles would have asked exactly this question: does every path go through enforcement?"
+  clues: ["'by typing the server's old internal address' is a path around the gateway", "The policy was strict and never consulted"]
+  misconception: pe-pa-pep
+  refs: [comptia-sy0-701, nist-sp-800-207]

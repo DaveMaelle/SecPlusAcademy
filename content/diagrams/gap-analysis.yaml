@@ -1,0 +1,21 @@
+id: gap-analysis
+title: From where you are to where you need to be
+alt: Gap analysis flow. Define the target from a standard, record the current state with evidence, compare the two to find gaps, then prioritize the gaps into a plan with owners and dates, and repeat.
+width: 760
+height: 260
+nodes:
+  - { id: t, label: "Target state", sub: "a standard, law or goal", x: 10, y: 20, w: 190, h: 60, tone: one }
+  - { id: c, label: "Current state", sub: "backed by evidence", x: 10, y: 150, w: 190, h: 60, tone: two }
+  - { id: g, label: "GAPS", sub: "what is missing or partial", x: 290, y: 84, w: 180, h: 64, tone: accent }
+  - { id: p, label: "Action plan", sub: "priority, owner, date", x: 556, y: 84, w: 190, h: 64, tone: three }
+edges:
+  - { id: e1, from: t, to: g }
+  - { id: e2, from: c, to: g }
+  - { id: e3, from: g, to: p }
+  - { id: e4, from: p, to: c, dashed: true, via: [[651, 236], [105, 236]] }
+steps:
+  - { title: "Choose the target", text: "Pick what you are measuring against, such as a security framework, a regulation or a contract. Without a target there is nothing to compare with.", show: [t] }
+  - { title: "Record the current state", text: "Find out what is really in place, using configurations, records and interviews. A claim without evidence counts as a gap.", show: [c] }
+  - { title: "Compare", text: "Go through the target one requirement at a time. Each is met, partly met or not met. The last two are your gaps.", show: [t, c, e1, e2, g] }
+  - { title: "Plan", text: "Rank the gaps by risk, then give each an owner, a cost and a date.", show: [g, e3, p] }
+  - { title: "Repeat", text: "Closing gaps changes the current state, and the target moves too. Run the comparison again on a schedule.", show: [p, e4, c] }

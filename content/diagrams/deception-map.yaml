@@ -1,0 +1,31 @@
+id: deception-map
+title: Where the bait goes
+alt: An attacker inside a network can reach a real file server, which holds a honeyfile and a honeytoken, or an isolated honeynet that contains several honeypots. Every touch of the bait sends an alert to the security team.
+width: 760
+height: 380
+zones:
+  - { id: prod, label: "PRODUCTION NETWORK", x: 240, y: 26, w: 510, h: 126 }
+  - { id: hn, label: "HONEYNET (isolated)", x: 240, y: 186, w: 510, h: 116, tone: accent }
+nodes:
+  - { id: at, label: "Intruder", sub: "already inside", x: 10, y: 134, w: 150, h: 60, tone: four }
+  - { id: fs, label: "File server", sub: "real", x: 256, y: 68, w: 130, h: 56 }
+  - { id: hf, label: "Honeyfile", sub: "passwords-2026.xlsx", x: 414, y: 68, w: 156, h: 56, tone: two }
+  - { id: ht, label: "Honeytoken", sub: "fake cloud key", x: 596, y: 68, w: 140, h: 56, tone: two }
+  - { id: h1, label: "Honeypot", sub: "fake database", x: 256, y: 226, w: 148, h: 56, tone: one }
+  - { id: h2, label: "Honeypot", sub: "fake web server", x: 422, y: 226, w: 148, h: 56, tone: one }
+  - { id: h3, label: "Honeypot", sub: "fake admin PC", x: 588, y: 226, w: 148, h: 56, tone: one }
+  - { id: soc, label: "Security team", sub: "alert: nobody should touch this", x: 340, y: 322, w: 310, h: 50, tone: three }
+edges:
+  - { id: e1, from: at, to: fs }
+  - { id: e2, from: at, to: h1 }
+  - { id: e3, from: fs, to: hf }
+  - { id: e4, from: hf, to: ht }
+  - { id: e5, from: h2, to: soc }
+  - { id: e6, from: h1, to: h2 }
+  - { id: e7, from: h2, to: h3 }
+steps:
+  - { title: "Honeypot", text: "A decoy system that looks useful and does no real work. No employee has a reason to connect to it, so any connection deserves attention.", show: [at, e2, h1] }
+  - { title: "Honeynet", text: "Several honeypots connected together, so an intruder finds something that looks like a whole network. It is isolated, so a captured decoy cannot be used against real systems.", show: [hn, h1, h2, h3, e6, e7] }
+  - { title: "Honeyfile", text: "A decoy file with a tempting name on a real server. Opening it raises an alert.", show: [prod, fs, hf, e1, e3] }
+  - { title: "Honeytoken", text: "A piece of bait data, such as a fake cloud key or account. If it is ever used anywhere, you know that it was stolen and roughly where from.", show: [prod, ht, e4] }
+  - { title: "The alert", text: "Because nobody legitimate touches the bait, these alerts are few and worth reading.", show: [h2, e5, soc] }

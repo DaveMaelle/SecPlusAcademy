@@ -1,0 +1,93 @@
+id: lab-1.1-control-audit
+kind: lab
+objective: "1.1"
+title: "Control audit at Harbor Family Health"
+topics: [1.1/categories/technical, 1.1/categories/managerial, 1.1/categories/operational, 1.1/categories/physical, 1.1/control-types/preventive, 1.1/control-types/deterrent, 1.1/control-types/detective, 1.1/control-types/corrective, 1.1/control-types/compensating, 1.1/control-types/directive]
+difficulty: 3
+minutes: 25
+goals:
+  - Label real controls with a category and a type
+  - Find the control type that is missing from a set of evidence
+  - Choose improvements that address a cause
+scenario: |
+  Harbor Family Health is a fictional clinic with 60 staff. Last month a laptop holding patient records was stolen from an unlocked office. The clinic found out five days later, when its user came back from leave.
+
+  You have been asked to audit the clinic's controls. Use the evidence below. Everything here is synthetic.
+evidence:
+  - type: table
+    title: "Control register (extract)"
+    columns: ["Ref", "Control", "Notes from the auditor"]
+    rows:
+      - ["C1", "Laptops lock after 5 minutes", "Set centrally. Checked on 12 laptops: all correct."]
+      - ["C2", "Policy: no patient records on laptops", "Signed by the director. Staff sign once, when they join."]
+      - ["C3", "Office manager checks that rooms are locked at closing time", "Checklist signed on 9 of the last 20 days."]
+      - ["C4", "Sign at entrance: 'Cameras in use. Offenders will be prosecuted.'", "The camera was removed in March."]
+      - ["C5", "Nightly backup of the records server", "Last restore test: 14 months ago, successful."]
+      - ["C6", "X-ray workstation on its own network segment", "The vendor does not allow patches. Exception approved until June."]
+  - type: log
+    title: "Asset system export (synthetic)"
+    body: |
+      2026-11-02 08:55  LT-041  check-in  user=r.sandoval  disk-encryption=off
+      2026-11-03 08:51  LT-041  check-in  user=r.sandoval  disk-encryption=off
+      2026-11-04 08:58  LT-041  check-in  user=r.sandoval  disk-encryption=off
+      2026-11-05 --:--  LT-041  no check-in
+      2026-11-06 --:--  LT-041  no check-in
+      2026-11-09 --:--  LT-041  no check-in
+      2026-11-09 10:20  helpdesk ticket opened by r.sandoval: "laptop missing from my office"
+      (no alert rule exists for "no check-in")
+tasks:
+  - id: labels
+    kind: table
+    title: "Label the six controls"
+    instructions: "Give each control its category and the type that best matches its main purpose."
+    guided: "Do one column at a time. For **category**, ask who or what carries the control out. For **type**, ask what it does to an incident. C1: the operating system locks the screen, so the category is technical, and it stops somebody from using an open session, so the type is preventive. Now do the same for C2 to C6. For C6, notice the reason given in the notes."
+    hint: "The notes for C6 say why the normal control cannot be used. C4 depends on what a visitor decides after reading it."
+    points: 12
+    rowHeader: "Control"
+    columns:
+      - { id: cat, label: "Category", options: [{ id: technical, label: Technical }, { id: managerial, label: Managerial }, { id: operational, label: Operational }, { id: physical, label: Physical }] }
+      - { id: type, label: "Type", options: [{ id: preventive, label: Preventive }, { id: deterrent, label: Deterrent }, { id: detective, label: Detective }, { id: corrective, label: Corrective }, { id: compensating, label: Compensating }, { id: directive, label: Directive }] }
+    rows:
+      - { id: c1, label: "C1 Automatic screen lock", accept: { cat: [technical], type: [preventive] }, why: "The operating system enforces it, and it stops use of an open session." }
+      - { id: c2, label: "C2 Policy on patient records", accept: { cat: [managerial], type: [directive] }, why: "A documented decision by leadership that tells people what to do. It enforces nothing by itself." }
+      - { id: c3, label: "C3 Closing-time room check", accept: { cat: [operational], type: [preventive, detective] }, why: "A person does it as routine work. Finding an unlocked room is detective, and locking it prevents entry. Both answers are accepted." }
+      - { id: c4, label: "C4 Warning sign", accept: { cat: [physical], type: [deterrent] }, why: "A physical sign that threatens a consequence. It works only on somebody who changes their mind." }
+      - { id: c5, label: "C5 Nightly backup", accept: { cat: [technical], type: [corrective] }, why: "A system performs it, and its purpose is to repair damage after an incident." }
+      - { id: c6, label: "C6 Isolated X-ray workstation", accept: { cat: [technical], type: [compensating] }, why: "The network enforces the isolation. It stands in for patching, which the vendor does not allow." }
+  - id: why-late
+    kind: select
+    title: "Why did it take five days?"
+    instructions: "Select the TWO findings that best explain why the theft was not noticed sooner."
+    guided: "Follow the log line by line. When did the laptop stop checking in? What does the last line say about alerts? Now look for a second finding about the check that people were supposed to do each day. Ignore findings that are true but did not affect *noticing* the theft."
+    hint: "One answer is about a system that had the information and told nobody. The other is about a daily task."
+    points: 4
+    choose: 2
+    options:
+      - { id: noalert, text: "The asset system had no alert for a laptop that stops checking in", correct: true, why: "The system knew on 5 November. Nothing turned that into an alert." }
+      - { id: checklist, text: "The closing-time check was signed on fewer than half of the days", correct: true, why: "A daily check could have found the unlocked office and the missing laptop. It was often skipped." }
+      - { id: backup, text: "The last backup restore test was 14 months ago", why: "This is a real weakness, but it has nothing to do with noticing a theft." }
+      - { id: sign, text: "The warning sign refers to a camera that was removed", why: "This weakens deterrence, and a working camera could have helped afterwards. It does not explain five days without anybody noticing as directly as the other two." }
+      - { id: encryption, text: "Disk encryption was off", why: "This made the theft far more harmful. It did not delay its discovery." }
+  - id: fixes
+    kind: order
+    title: "Put the improvements in order"
+    instructions: "The clinic can start one improvement each week. Order them by how much they reduce the risk of patient records being exposed by a stolen laptop, greatest first."
+    guided: "Ask what each step does **if another laptop is stolen tomorrow**. Encryption means the thief cannot read the records at all, so it comes first. An alert means that you find out in a day instead of five. Then compare training and the sign."
+    hint: "Prevention of the harm itself first, then faster detection, then changes in behavior, then deterrence."
+    points: 4
+    items:
+      - { id: enc, text: "Turn on disk encryption for every laptop", why: "It removes most of the harm: a stolen laptop no longer exposes records." }
+      - { id: alert, text: "Raise an alert when a laptop misses one working day of check-in", why: "It cuts the time to discovery from days to about one day." }
+      - { id: train, text: "Give yearly training on the records policy and on locking offices", why: "It improves behavior over time, and depends on people." }
+      - { id: camera, text: "Replace the missing camera and keep the sign", why: "It deters some thieves and helps investigations. It protects no data on a stolen laptop." }
+solution: |
+  **Labels.** Work out the category from who carries the control out, and the type from what it does. The two that people miss most often are C4 (a *physical* deterrent, because the sign itself does the work) and C6 (*compensating*, because the notes give a reason that patching is impossible).
+
+  **Why it took five days.** The information existed from the first missed check-in, but no rule turned it into an alert, and the manual check was skipped more often than not. Two layers of detection were present on paper and neither worked.
+
+  **Order.** Encryption changes the outcome completely. If the disk cannot be read, the loss is a laptop and not 4,000 records. Detection comes next, because a quick report allows accounts to be disabled and the device to be wiped remotely. Training and deterrence are worthwhile and weaker.
+mistakes:
+  - "Labeling the sign as directive. It threatens a consequence and gives no instruction."
+  - "Choosing encryption as a reason for late discovery. It explains how bad the theft was, not how long it went unnoticed."
+  - "Putting training first because people caused the problem. Training helps, but it cannot protect a laptop that has already been stolen."
+lessons: [1.1-control-categories, 1.1-control-types]

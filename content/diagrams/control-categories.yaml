@@ -1,0 +1,29 @@
+id: control-categories
+title: Which category is it? Ask who or what carries the control out
+alt: Decision flow. A control either decides and documents (managerial), is carried out by people day to day (operational), is enforced by hardware or software (technical), or acts on the physical world (physical).
+width: 760
+height: 330
+nodes:
+  - { id: q, label: "Who or what carries it out?", x: 260, y: 14, w: 240, h: 48, tone: accent }
+  - { id: m, label: "Management", sub: "decides and documents", x: 10, y: 120, w: 170, h: 56 }
+  - { id: o, label: "People", sub: "follow a process by hand", x: 200, y: 120, w: 170, h: 56 }
+  - { id: t, label: "A system", sub: "enforces it automatically", x: 390, y: 120, w: 170, h: 56 }
+  - { id: p, label: "A physical object", sub: "acts on people or places", x: 580, y: 120, w: 170, h: 56 }
+  - { id: m2, label: "MANAGERIAL", sub: "risk assessment, policy", x: 10, y: 232, w: 170, h: 66, tone: one }
+  - { id: o2, label: "OPERATIONAL", sub: "training, log review", x: 200, y: 232, w: 170, h: 66, tone: two }
+  - { id: t2, label: "TECHNICAL", sub: "firewall, encryption", x: 390, y: 232, w: 170, h: 66, tone: three }
+  - { id: p2, label: "PHYSICAL", sub: "fence, lock, bollard", x: 580, y: 232, w: 170, h: 66, tone: four }
+edges:
+  - { id: e1, from: q, to: m }
+  - { id: e2, from: q, to: o }
+  - { id: e3, from: q, to: t }
+  - { id: e4, from: q, to: p }
+  - { id: f1, from: m, to: m2 }
+  - { id: f2, from: o, to: o2 }
+  - { id: f3, from: t, to: t2 }
+  - { id: f4, from: p, to: p2 }
+steps:
+  - { title: "Management decides", text: "The output is a decision or a document: a risk assessment, a security policy, an approval. Nothing is configured and nobody is stopped yet.", show: [q, e1, m, f1, m2] }
+  - { title: "People do the work", text: "The control exists only while a person performs it: teaching a class, reviewing yesterday's logs, checking a visitor's ID.", show: [q, e2, o, f2, o2] }
+  - { title: "A system enforces it", text: "Hardware, software or firmware applies the rule every time, with no person involved at that moment.", show: [q, e3, t, f3, t2] }
+  - { title: "The physical world enforces it", text: "Something you could touch or walk into limits, delays or observes people and vehicles.", show: [q, e4, p, f4, p2] }

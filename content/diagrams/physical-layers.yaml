@@ -1,0 +1,24 @@
+id: physical-layers
+title: Layers between the street and the server
+alt: Nested zones from the street to the server room. Bollards and fencing protect the perimeter, lighting and cameras cover the grounds, a guard and badge reader control the lobby, and a vestibule with sensors protects the server room.
+width: 760
+height: 300
+zones:
+  - { id: z1, label: "PERIMETER", x: 8, y: 30, w: 176, h: 250 }
+  - { id: z2, label: "GROUNDS", x: 196, y: 30, w: 176, h: 250 }
+  - { id: z3, label: "BUILDING ENTRANCE", x: 384, y: 30, w: 176, h: 250 }
+  - { id: z4, label: "SERVER ROOM", x: 572, y: 30, w: 180, h: 250, tone: accent }
+nodes:
+  - { id: b, label: "Bollards", sub: "stop vehicles", x: 22, y: 76, w: 148, h: 56, tone: one }
+  - { id: f, label: "Fencing", sub: "marks and delays", x: 22, y: 176, w: 148, h: 56, tone: one }
+  - { id: l, label: "Lighting", sub: "removes hiding places", x: 210, y: 76, w: 148, h: 56, tone: two }
+  - { id: v, label: "Video", sub: "observes, records", x: 210, y: 176, w: 148, h: 56, tone: two }
+  - { id: g, label: "Security guard", sub: "judges, responds", x: 398, y: 76, w: 148, h: 56, tone: three }
+  - { id: k, label: "Access badge", sub: "identifies the holder", x: 398, y: 176, w: 148, h: 56, tone: three }
+  - { id: m, label: "Vestibule", sub: "one person at a time", x: 588, y: 76, w: 148, h: 56, tone: four }
+  - { id: s, label: "Sensors", sub: "notice movement", x: 588, y: 176, w: 148, h: 56, tone: four }
+steps:
+  - { title: "Perimeter", text: "Keep vehicles away, and make the boundary obvious. The aim is to delay somebody and to show that the site is protected.", show: [z1, b, f] }
+  - { title: "Grounds", text: "Between the fence and the door, light and cameras make approach visible. They work together, because an ordinary camera sees little in the dark.", show: [z2, l, v] }
+  - { title: "Building entrance", text: "Decide who may come in. The badge identifies the holder, and the guard supplies the judgment that a card reader lacks.", show: [z3, g, k] }
+  - { title: "Server room", text: "The most valuable space gets the strictest control: one person at a time, and sensors for the hours when nobody should be there.", show: [z4, m, s] }

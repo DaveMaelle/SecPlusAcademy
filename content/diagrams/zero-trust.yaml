@@ -1,0 +1,29 @@
+id: zero-trust
+title: One request through a Zero Trust architecture
+alt: The control plane holds the Policy Engine and Policy Administrator. The data plane holds the subject and system, the Policy Enforcement Point and the resource inside a small implicit trust zone. A request reaches the enforcement point, a decision is made in the control plane, and only then does traffic flow to the resource.
+width: 760
+height: 420
+zones:
+  - { id: cp, label: "CONTROL PLANE: decisions", x: 8, y: 26, w: 744, h: 156 }
+  - { id: dp, label: "DATA PLANE: the actual traffic", x: 8, y: 214, w: 744, h: 196 }
+  - { id: itz, label: "IMPLICIT TRUST ZONE", x: 556, y: 258, w: 180, h: 132, tone: accent }
+nodes:
+  - { id: sig, label: "Signals", sub: "identity, device, time, threat data", x: 26, y: 78, w: 222, h: 60 }
+  - { id: pe, label: "Policy Engine", sub: "decides: grant or deny", x: 296, y: 78, w: 184, h: 60, tone: one }
+  - { id: pa, label: "Policy Administrator", sub: "carries out the decision", x: 548, y: 78, w: 184, h: 60, tone: two }
+  - { id: sub, label: "Subject + System", sub: "Priya on her laptop", x: 26, y: 296, w: 184, h: 60 }
+  - { id: pep, label: "Policy Enforcement Point", sub: "opens or refuses the path", x: 286, y: 296, w: 204, h: 60, tone: three }
+  - { id: res, label: "Resource", sub: "payroll app", x: 576, y: 296, w: 140, h: 60 }
+edges:
+  - { id: e1, from: sub, to: pep, label: "request", labelAt: [248, 316] }
+  - { id: e2, from: pep, to: pa, both: true, via: [[388, 198], [640, 198]] }
+  - { id: e3, from: sig, to: pe }
+  - { id: e4, from: pe, to: pa, both: true }
+  - { id: e5, from: pep, to: res, label: "session", labelAt: [523, 316] }
+steps:
+  - { title: "1. A request arrives", text: "Priya, using a particular laptop, asks for the payroll app. The Policy Enforcement Point stops the request. Being on the office network earns her nothing.", show: [dp, sub, e1, pep] }
+  - { title: "2. The question goes up", text: "The enforcement point asks the control plane. It does not decide anything itself.", show: [pep, e2, pa, cp] }
+  - { title: "3. The engine decides", text: "The Policy Engine weighs the signals (who, which device, how healthy it is, where, when, what is requested) against policy, and answers grant or deny.", show: [sig, e3, pe, e4, pa] }
+  - { title: "4. The administrator acts", text: "The Policy Administrator turns that decision into action. It tells the enforcement point to open this one path, and issues a credential for this session only.", show: [pa, e2, pep] }
+  - { title: "5. Traffic flows", text: "Now, and only now, data passes to the payroll app. The implicit trust zone behind the enforcement point is as small as possible, here one application.", show: [sub, e1, pep, e5, res, itz] }
+  - { title: "6. It can be taken away", text: "If the laptop becomes unhealthy in the middle of the session, the engine changes its decision and the enforcement point closes the path.", show: [sig, e3, pe, e4, pa, e2, pep] }
