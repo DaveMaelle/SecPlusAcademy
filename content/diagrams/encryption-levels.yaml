@@ -1,0 +1,27 @@
+id: encryption-levels
+title: Where each level unlocks
+alt: A stack from bottom to top. The physical drive is at the bottom, then partition or volume, then the running operating system, then files, then the database, then single records, and the application at the top. Attackers appear at different heights, a thief with the drive at the bottom, malware beside the operating system, and a stolen database login beside the database.
+width: 760
+height: 420
+nodes:
+  - { id: rec, label: "Record or field", sub: "unlocked by the application", x: 230, y: 14, w: 300, h: 50, tone: accent }
+  - { id: db, label: "Database", sub: "unlocked when the service starts", x: 230, y: 84, w: 300, h: 50, tone: one }
+  - { id: file, label: "File or folder", sub: "unlocked by one user", x: 230, y: 154, w: 300, h: 50, tone: one }
+  - { id: vol, label: "Volume", sub: "unlocked when mounted", x: 230, y: 224, w: 300, h: 50, tone: two }
+  - { id: part, label: "Partition", sub: "unlocked when mounted", x: 230, y: 294, w: 300, h: 50, tone: two }
+  - { id: disk, label: "Full disk", sub: "unlocked when the computer starts", x: 230, y: 364, w: 300, h: 50, tone: two }
+  - { id: thief, label: "Thief", sub: "has the drive, power off", x: 10, y: 364, w: 170, h: 50, tone: four }
+  - { id: user, label: "Other user", sub: "same running computer", x: 10, y: 154, w: 170, h: 50, tone: four }
+  - { id: tape, label: "Stolen backup", sub: "copy of database files", x: 580, y: 84, w: 170, h: 50, tone: four }
+  - { id: login, label: "Stolen login", sub: "runs normal queries", x: 580, y: 14, w: 170, h: 50, tone: four }
+edges:
+  - { id: e1, from: thief, to: disk }
+  - { id: e2, from: user, to: file }
+  - { id: e3, from: tape, to: db }
+  - { id: e4, from: login, to: rec }
+steps:
+  - { title: "A stolen drive", text: "The computer is off, so nothing is unlocked. Full-disk encryption is enough. It is the simplest level that stops this attacker.", show: [thief, e1, disk] }
+  - { title: "Another user", text: "The computer is running, so disk, partition and volume are already unlocked. File encryption tied to one account still protects.", show: [user, e2, file] }
+  - { title: "A stolen backup", text: "The copy left the server. Encryption of the database, which includes its files and backups, protects it. Disk encryption stayed behind.", show: [tape, e3, db] }
+  - { title: "A stolen login", text: "The database decrypts for every valid login. Only fields that were encrypted before they were stored remain unreadable.", show: [login, e4, rec] }
+  - { title: "The rule", text: "Find the attacker's height. Choose the lowest level that is still locked for that attacker.", show: [disk, part, vol, file, db, rec] }

@@ -1,0 +1,124 @@
+id: lab-1.4-tls-review
+kind: lab
+objective: "1.4"
+title: "Review the TLS settings of a booking server"
+topics: [1.4/encryption/transport-communication, 1.4/encryption/key-exchange, 1.4/encryption/algorithms, 1.4/encryption/key-length, 1.4/encryption/symmetric, 1.4/encryption/asymmetric, 1.4/hashing]
+difficulty: 4
+minutes: 30
+goals:
+  - Read the name of a cipher suite piece by piece
+  - Decide which protocol versions and suites have to be turned off
+  - Deal with a device that cannot use the new settings
+scenario: |
+  Copper Kettle Hotels is a fictional chain. A scan of its booking server returned the settings below. You have to decide what stays, and check who would lose access. The scan and the log are synthetic.
+diagram: tls-handshake
+evidence:
+  - type: text
+    title: "How to read a cipher suite"
+    body: |
+      TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+
+      ECDHE         key exchange (ephemeral, so forward secrecy)
+      RSA           how the server proves its identity
+      AES_128_GCM   encryption of the data: algorithm, key length, mode
+      SHA256        hash function for deriving keys
+
+      TLS_RSA_WITH_...  means that the session key itself is sent
+                        encrypted with the server's RSA key.
+
+      TLS 1.3 names are shorter (TLS_AES_128_GCM_SHA256), because
+      TLS 1.3 always uses ephemeral key exchange with certificates.
+  - type: log
+    title: "Scan result"
+    body: |
+      Protocols offered:  SSL 3.0   TLS 1.0   TLS 1.2   TLS 1.3
+
+      Cipher suites offered:
+        S1  TLS_AES_256_GCM_SHA384
+        S2  TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+        S3  TLS_RSA_WITH_AES_256_GCM_SHA384
+        S4  TLS_ECDHE_RSA_WITH_RC4_128_SHA
+        S5  TLS_RSA_WITH_3DES_EDE_CBC_SHA
+
+      Server key:  RSA 2048 bits
+  - type: table
+    title: "Connections in the last 30 days"
+    columns: ["Client", "Connections", "Protocol", "Suite"]
+    rows:
+      - ["Browsers and apps", "1,204,551", "TLS 1.3", "S1"]
+      - ["Partner travel agency", "88,310", "TLS 1.2", "S2"]
+      - ["Accounting export", "720", "TLS 1.2", "S3 (also supports S2)"]
+      - ["Door lock controller, 2011", "2,880", "TLS 1.0", "S5 (nothing newer)"]
+tasks:
+  - id: protocols
+    kind: match
+    title: "Judge the protocol versions"
+    instructions: "Match each version with the right decision. A decision can be used more than once."
+    guided: "SSL and the first two TLS versions are obsolete. TLS 1.2 is acceptable with good suites. TLS 1.3 is the current version."
+    hint: "Two are turned off, one stays with conditions, and one is preferred."
+    points: 8
+    options:
+      - { id: off, label: "Turn off" }
+      - { id: cond, label: "Keep, with sound cipher suites only" }
+      - { id: pref, label: "Keep, and prefer" }
+    items:
+      - { id: p1, text: "SSL 3.0", accept: [off], why: "It is the obsolete predecessor of TLS and has serious weaknesses." }
+      - { id: p2, text: "TLS 1.0", accept: [off], why: "It is obsolete, even though one device still uses it. That device needs its own solution." }
+      - { id: p3, text: "TLS 1.2", accept: [cond], why: "It is still widespread. Its security depends on the suites that are allowed." }
+      - { id: p4, text: "TLS 1.3", accept: [pref], why: "The old options were removed from it, so there is less to configure incorrectly." }
+  - id: suites
+    kind: table
+    title: "Judge the cipher suites"
+    instructions: "Decide for each suite, and choose the main reason."
+    guided: "**S3** uses AES-256 with GCM, which is excellent. Look at the beginning of the name: `TLS_RSA_WITH`. The session key is sent encrypted with the server's key, so somebody who steals that key can open old recordings."
+    hint: "S3 has the longest AES key among the TLS 1.2 suites and is still turned off."
+    points: 10
+    rowHeader: "Suite"
+    columns:
+      - { id: act, label: "Decision", options: [{ id: keep, label: "Keep" }, { id: off, label: "Turn off" }] }
+      - { id: reason, label: "Main reason", options: [{ id: good, label: "Current algorithms and forward secrecy" }, { id: pfs, label: "No forward secrecy, although the encryption is sound" }, { id: old, label: "Retired encryption algorithm" }] }
+    rows:
+      - { id: s1, label: "S1  TLS_AES_256_GCM_SHA384", accept: { act: [keep], reason: [good] }, why: "It is a TLS 1.3 suite. The key exchange is always ephemeral when a certificate is used." }
+      - { id: s2, label: "S2  ECDHE_RSA, AES_128_GCM", accept: { act: [keep], reason: [good] }, why: "ECDHE gives forward secrecy, and AES-128 is beyond brute force." }
+      - { id: s3, label: "S3  RSA, AES_256_GCM", accept: { act: [off], reason: [pfs] }, why: "The data is well encrypted. A server key that is stolen later opens every recorded session." }
+      - { id: s4, label: "S4  ECDHE_RSA, RC4_128", accept: { act: [off], reason: [old] }, why: "The key exchange is good, and RC4 is broken. A chain is as strong as its weakest link." }
+      - { id: s5, label: "S5  RSA, 3DES_EDE_CBC", accept: { act: [off], reason: [old] }, why: "3DES is retired, and there is no forward secrecy either. The algorithm is the more urgent reason." }
+  - id: impact
+    kind: select
+    title: "Who loses access?"
+    instructions: "You turn off SSL 3.0, TLS 1.0, S3, S4 and S5. Select the ONE client that can no longer connect."
+    guided: "Look at the last column. The accounting export used S3 and also supports S2, so it will simply choose S2."
+    hint: "One client supports nothing that remains."
+    points: 3
+    choose: 1
+    options:
+      - { id: brow, text: "Browsers and apps", why: "They use TLS 1.3 with S1, which stays." }
+      - { id: part, text: "Partner travel agency", why: "It uses TLS 1.2 with S2, which stays." }
+      - { id: acc, text: "Accounting export", why: "It loses S3 and supports S2 as well, so it continues to work. Test it anyway." }
+      - { id: door, text: "Door lock controller, 2011", correct: true, why: "It supports only TLS 1.0 and S5, and both are being turned off." }
+  - id: legacy
+    kind: select
+    title: "Find a solution for the door lock controller"
+    instructions: "A replacement takes four months. Select the TWO best measures for the meantime."
+    guided: "The controller must not keep the old settings alive for a million other connections. What did objective 1.3 say about legacy applications?"
+    hint: "One measure isolates, and the other sets an end."
+    points: 4
+    choose: 2
+    options:
+      - { id: proxy, text: "Give it a separate gateway on an isolated network that accepts the old protocol from this device only", correct: true, why: "The weakness is limited to one device and one path." }
+      - { id: doc, text: "Record the exception with an owner, a reason and an end date", correct: true, why: "Without an end date, a temporary exception becomes permanent." }
+      - { id: keep, text: "Leave TLS 1.0 and S5 active on the booking server until the controller is replaced", why: "Every other connection would be exposed to an attack that forces old settings." }
+      - { id: plain, text: "Let the controller send its data without encryption inside the building", why: "The internal network is not automatically trustworthy, and door locks are sensitive." }
+solution: |
+  **Protocols.** SSL 3.0 and TLS 1.0 are turned off. TLS 1.2 stays with sound suites, and TLS 1.3 is preferred.
+
+  **Suites.** Read each name in pieces: key exchange, identity, encryption, mode. S1 and S2 pass in every piece. S3 fails at the key exchange, S4 at the encryption, and S5 at both. The longest key does not decide: S3 has AES-256 and is still turned off.
+
+  **Impact.** The log shows who depends on the old settings. Three clients continue to work, and the door lock controller does not.
+
+  **Legacy device.** Isolate it, document it and give it an end date. The server key with 2,048 bits is still acceptable. When you renew the certificate, consider 3,072 bits or a 256-bit elliptic curve key.
+mistakes:
+  - "Keeping S3 because AES-256 has the longest key. Without ephemeral key exchange, there is no forward secrecy."
+  - "Turning off everything without looking at the log. The doors of the hotel would have been affected."
+  - "Keeping TLS 1.0 for all clients because one device needs it."
+lessons: [1.4-asymmetric-and-key-exchange, 1.4-symmetric-encryption]

@@ -2,6 +2,7 @@
 import { Flag } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Choices, Confidence, Stem } from './question'
+import { Rich } from './rich'
 import { TaskView, type Responses } from './tasks'
 import { saveItem, submitExam } from '@/app/actions/exam'
 import type { PublicQuestion, PublicTask } from '@/lib/server/content'
@@ -31,6 +32,6 @@ export function ExamRunner({ id, title, items: initial, start, msLeft }: { id: s
     {review ? <section className="max-w-3xl space-y-5"><h1>Review</h1><p>{items.length - blank.length} of {items.length} answered. {flagged.length ? `${flagged.length} flagged.` : 'None flagged.'}</p>{grid}{blank.length > 0 && <p className="text-amber">Unanswered items score zero. There is no penalty for a guess.</p>}<div className="flex flex-wrap gap-3"><button className="btn" onClick={() => setReview(false)}>Keep working</button><button className="btn btn-main" disabled={ending} onClick={finish}>{ending ? 'Submitting' : 'Submit exam'}</button></div></section>
       : <div className="grid gap-10 xl:grid-cols-[minmax(0,1fr)_15rem]"><section className="min-w-0"><p className="mb-3 flex items-center justify-between text-soft"><span>Item {at} of {items.length}</span><button className="btn btn-small" aria-pressed={it.flagged} onClick={() => update({ flagged: !it.flagged })}><Flag size={15} aria-hidden className={it.flagged ? 'fill-[var(--amber-lamp)]' : ''} />{it.flagged ? 'Flagged' : 'Flag for review'}</button></p>
           <fieldset disabled={over || ending} className="contents">{it.kind === 'question' ? <div className="max-w-3xl"><Stem q={it.q} /><Choices key={at} q={it.q} picked={(it.response as string[]) ?? []} onPick={(ids) => update({ response: ids })} disabled={over || ending} /><div className="mt-5"><Confidence value={it.confidence} onChange={(v) => update({ confidence: v })} /></div></div>
-            : <div className="space-y-8"><h1>{it.title}</h1>{it.evidence}{it.tasks.map((t, n) => <section key={t.id}><h2>Task {n + 1}. {t.title}</h2><p className="mb-3 mt-1 max-w-prose">{t.instructions}</p><TaskView t={t} value={(it.response as Responses)?.[t.id]} onChange={(v) => update({ response: { ...((it.response as Responses) ?? {}), [t.id]: v } })} /></section>)}</div>}</fieldset>
+            : <div className="space-y-8"><h1>{it.title}</h1>{it.evidence}{it.tasks.map((t, n) => <section key={t.id}><h2>Task {n + 1}. {t.title}</h2><p className="mb-3 mt-1 max-w-prose"><Rich>{t.instructions}</Rich></p><TaskView t={t} value={(it.response as Responses)?.[t.id]} onChange={(v) => update({ response: { ...((it.response as Responses) ?? {}), [t.id]: v } })} /></section>)}</div>}</fieldset>
           <div className="mt-8 flex justify-between border-t border-rule pt-4"><button className="btn" disabled={at === 1} onClick={() => go(at - 1)}>Previous</button><button className="btn btn-main" onClick={() => (at < items.length ? go(at + 1) : (go(at), setReview(true)))}>{at < items.length ? 'Next' : 'Review'}</button></div></section><aside aria-label="All items">{grid}</aside></div>}</div>
 }

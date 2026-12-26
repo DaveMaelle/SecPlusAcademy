@@ -1,0 +1,25 @@
+id: envelope-encryption
+title: Envelope encryption with two levels of keys
+alt: A key encryption key stays inside a hardware security module or key management system. It encrypts a data key. The encrypted data key is stored next to the encrypted data. To read the data, the application asks the key system to decrypt the small data key and then decrypts the large data itself.
+width: 760
+height: 350
+zones:
+  - { id: kms, label: "KEY MANAGEMENT SYSTEM OR HSM", x: 14, y: 14, w: 270, h: 150, tone: accent }
+  - { id: sto, label: "ORDINARY STORAGE", x: 470, y: 14, w: 276, h: 322 }
+nodes:
+  - { id: kek, label: "Key encryption key", sub: "never leaves", x: 44, y: 62, w: 210, h: 66, tone: accent }
+  - { id: app, label: "Application", sub: "has permission to ask", x: 44, y: 236, w: 210, h: 66, tone: one }
+  - { id: edek, label: "Encrypted data key", sub: "a few bytes", x: 506, y: 62, w: 206, h: 66, tone: three }
+  - { id: edata, label: "Encrypted data", sub: "40 terabytes", x: 506, y: 236, w: 206, h: 66, tone: two }
+  - { id: dek, label: "Data key", sub: "in memory, briefly", x: 296, y: 170, w: 160, h: 56, tone: plain }
+edges:
+  - { id: e1, from: kek, to: edek, label: "encrypts", labelAt: [380, 86] }
+  - { id: e2, from: app, to: kek, both: true }
+  - { id: e3, from: app, to: dek }
+  - { id: e4, from: dek, to: edata }
+steps:
+  - { title: "1. Encrypt", text: "Each data set gets its own data key. The key encryption key encrypts that data key, and the result is stored beside the data.", show: [kek, e1, edek, edata, kms, sto] }
+  - { title: "2. Read", text: "The application sends the encrypted data key to the key system. If its permission is valid, it gets the data key back. The request is logged.", show: [app, e2, kek, edek, e3, dek, kms] }
+  - { title: "3. Work", text: "The application decrypts the data itself with fast symmetric encryption, and then removes the data key from memory.", show: [app, e3, dek, e4, edata, sto] }
+  - { title: "4. Rotate", text: "A new key encryption key only has to encrypt the small data keys again. The 40 terabytes do not change.", show: [kek, e1, edek, kms] }
+  - { title: "5. A thief in storage", text: "He copies everything on the right side. Without the key encryption key, both items are useless.", show: [sto, edek, edata] }

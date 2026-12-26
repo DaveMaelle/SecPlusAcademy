@@ -21,6 +21,8 @@ on('database rules', () => {
   })
   afterAll(async () => { await sql`delete from auth.users where email like '%@example.test'`; await sql.end() })
 
+  it('runs with the same guard as hosted Supabase: no update or delete without a filter', async () => { expect((await a.from('bookmarks').delete()).error?.message).toBe('DELETE requires a WHERE clause') })
+  it('gives publishing more time than an ordinary request', async () => { expect((await sql`select proconfig from pg_proc where oid = 'public.sync_content(text,jsonb)'::regprocedure`)[0].proconfig).toContain('statement_timeout=60s') })
   it('closes registration after the first account, at the database', async () => { expect((await client().rpc('setup_open')).data).toBe(false); const r = await client().auth.signUp({ email: mail('stranger'), password: pw }); expect(r.data.user).toBeNull(); expect((await sql`select count(*)::int n from auth.users where email = ${mail('stranger')}`)[0].n).toBe(0) })
   it('publishes the complete curriculum, once', async () => { expect((await sql`select count(*)::int n from public.topics`)[0].n).toBe(797); expect(topics).toHaveLength(797); expect((await a.from('content_releases').select('content_hash').order('id', { ascending: false }).limit(1).single()).data!.content_hash).toBe(release.hash) })
   it('lets only the owner publish content', async () => { const r = await b.rpc('sync_content', { p_hash: 'evil', p: { lessons: [] } }); expect(r.error?.code).toBe('42501') })

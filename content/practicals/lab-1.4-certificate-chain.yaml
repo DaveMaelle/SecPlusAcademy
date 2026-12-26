@@ -1,0 +1,136 @@
+id: lab-1.4-certificate-chain
+kind: lab
+objective: "1.4"
+title: "Validate the certificates of Harbor Lights"
+topics: [1.4/certificates, 1.4/certificates/certificate-authorities, 1.4/certificates/root-of-trust, 1.4/certificates/self-signed, 1.4/certificates/wildcard, 1.4/certificates/certificate-revocation-lists, 1.4/certificates/certificate-signing-request-generation, 1.4/public-key-infrastructure, 1.4/public-key-infrastructure/private-key]
+difficulty: 3
+minutes: 35
+goals:
+  - Build a certificate chain from subject and issuer fields
+  - Decide for seven connections whether the certificate is accepted, and name the reason
+  - Put the response to a stolen key in the right order
+scenario: |
+  Harbor Lights is a fictional theater. You are the browser: for each connection, you have to decide whether to trust the certificate. It is **December 20, 2026, 14:00**. Your trust store contains one entry: *Example Root R1*. All names, numbers and certificates are synthetic.
+diagram: certificate-chain
+evidence:
+  - type: log
+    title: "Certificates"
+    body: |
+      A  Subject: *.harbor-lights.example
+         Issuer:  Example Issuing CA 4
+         Names:   *.harbor-lights.example, harbor-lights.example
+         Valid:   2026-11-02 to 2027-05-20     Serial: 4b:17:9e:02
+
+      B  Subject: Example Issuing CA 4         CA: TRUE, path length 0
+         Issuer:  Example Root R1
+         Valid:   2024-03-01 to 2029-03-01     Serial: 1a:00:07
+
+      C  Subject: Example Root R1              CA: TRUE
+         Issuer:  Example Root R1
+         Valid:   2019-06-01 to 2039-06-01     Serial: 01
+
+      D  Subject: pay.harbor-lights.example
+         Issuer:  pay.harbor-lights.example
+         Names:   pay.harbor-lights.example
+         Valid:   2026-12-01 to 2036-12-01     Serial: 77:03
+
+      E  Subject: archive.harbor-lights.example
+         Issuer:  Example Issuing CA 4
+         Names:   archive.harbor-lights.example
+         Valid:   2026-08-10 to 2027-02-25     Serial: 4b:11:03:c8
+  - type: log
+    title: "Revocation list of Example Issuing CA 4"
+    body: |
+      This update: 2026-12-20 06:00     Next update: 2026-12-21 06:00
+      Revoked:
+        4b:11:03:c8   2026-12-18 09:40   keyCompromise
+        4b:02:55:10   2026-10-03 16:12   cessationOfOperation
+  - type: table
+    title: "Connections"
+    columns: ["#", "Address", "The server sends", "Remark"]
+    rows:
+      - ["1", "www.harbor-lights.example", "A, B", ""]
+      - ["2", "harbor-lights.example", "A, B", ""]
+      - ["3", "eu.tickets.harbor-lights.example", "A, B", ""]
+      - ["4", "pay.harbor-lights.example", "D", ""]
+      - ["5", "archive.harbor-lights.example", "E, B", ""]
+      - ["6", "www.harbor-lights.example", "A", "A simple program that does not fetch missing certificates"]
+      - ["7", "www.harbor-lights.example", "A, B", "The clock of this laptop shows June 3, 2027"]
+tasks:
+  - id: chain
+    kind: match
+    title: "Find the role of each certificate"
+    instructions: "Match each certificate with its role. Compare **Subject** with **Issuer**. One role is not needed."
+    guided: "In C and D, subject and issuer are the same, so both are self-signed. Only one of them is in your trust store. B says `CA: TRUE` and was issued by somebody else, so it stands in the middle."
+    hint: "Being self-signed is not enough to be a root of trust. What does the scenario say about the trust store?"
+    points: 8
+    options:
+      - { id: root, label: "Root of trust" }
+      - { id: inter, label: "Intermediate authority" }
+      - { id: wild, label: "Wildcard certificate of a website" }
+      - { id: self, label: "Self-signed certificate that nobody vouches for" }
+      - { id: ra, label: "Registration authority" }
+    items:
+      - { id: a, text: "Certificate A", accept: [wild], why: "The asterisk covers one level of names below the domain." }
+      - { id: b, text: "Certificate B", accept: [inter], why: "It may issue certificates, and it was itself issued by the root." }
+      - { id: c, text: "Certificate C", accept: [root], why: "It is self-signed like D, and it is in the trust store. That is the difference." }
+      - { id: d, text: "Certificate D", accept: [self], why: "Subject and issuer are the same, and it is not in the trust store." }
+  - id: verdict
+    kind: table
+    title: "Decide for each connection"
+    instructions: "For each of the seven connections, choose whether the client accepts the certificate, and the reason."
+    guided: "Go through the checks in the same order every time: chain, name, dates, revocation. **Connection 3:** two labels stand in front of the domain, and the asterisk covers one. **Connection 5:** chain, name and dates are fine. Then look for the serial number in the revocation list."
+    hint: "Exactly two connections are accepted. No two rejected ones have the same reason."
+    points: 14
+    rowHeader: "Connection"
+    columns:
+      - { id: ok, label: "Result", options: [{ id: yes, label: "Accepted" }, { id: no, label: "Rejected" }] }
+      - { id: reason, label: "Reason", options: [{ id: none, label: "All checks passed" }, { id: name, label: "Name does not match" }, { id: issuer, label: "Issuer is not trusted" }, { id: chain, label: "Chain is incomplete" }, { id: date, label: "Outside the validity period" }, { id: revoked, label: "Revoked" }] }
+    rows:
+      - { id: c1, label: "1  www", accept: { ok: [yes], reason: [none] }, why: "The wildcard covers one label, the chain leads from A through B to the root, and the dates fit." }
+      - { id: c2, label: "2  the domain itself", accept: { ok: [yes], reason: [none] }, why: "The wildcard alone would not cover it. It is accepted because the name is listed separately." }
+      - { id: c3, label: "3  eu.tickets", accept: { ok: [no], reason: [name] }, why: "Two labels stand in front of the domain." }
+      - { id: c4, label: "4  pay", accept: { ok: [no], reason: [issuer] }, why: "D is self-signed and not in the trust store. The connection would be encrypted, and nobody knows with whom." }
+      - { id: c5, label: "5  archive", accept: { ok: [no], reason: [revoked] }, why: "The serial number 4b:11:03:c8 is on the list, with the reason keyCompromise." }
+      - { id: c6, label: "6  www, only A sent", accept: { ok: [no], reason: [chain] }, why: "Without B, the program cannot connect A with the root. The server has to send both." }
+      - { id: c7, label: "7  www, laptop with a wrong clock", accept: { ok: [no], reason: [date] }, why: "For this laptop, the certificate expired on May 20, 2027. The certificate is fine, and the clock is wrong." }
+  - id: respond
+    kind: order
+    title: "Respond to the stolen key of the archive server"
+    instructions: "Certificate E was revoked because its private key was stolen. Put the complete response in the right order."
+    guided: "A new certificate needs a request, and a request needs a new key pair. The server should have its new certificate before the old one is withdrawn, unless attackers are already using the key."
+    hint: "The key pair comes first, and the search for the cause ends the list."
+    points: 6
+    items:
+      - { id: s1, text: "Create a new key pair on the archive server", why: "The old key is known to somebody else. A new certificate for it would be worthless." }
+      - { id: s2, text: "Create a signing request with the new public key", why: "The request is signed with the new private key, which stays on the server." }
+      - { id: s3, text: "Receive the new certificate, and install it with the intermediate", why: "Sending the intermediate as well avoids the error of connection 6." }
+      - { id: s4, text: "Have the old certificate revoked, with the reason key compromise", why: "Only now do clients stop trusting the stolen key." }
+      - { id: s5, text: "Check from outside that the new certificate is being served", why: "The service may still be using the old file from memory." }
+      - { id: s6, text: "Find out how the key was stolen, and correct the cause", why: "Otherwise the next key will be lost in the same way." }
+  - id: advice
+    kind: select
+    title: "Advise the theater"
+    instructions: "The payment page uses certificate D. Select the TWO statements that are correct."
+    guided: "Ask what D lacks: encryption or proof of identity? Then ask what customers would have to do so that the warning disappears."
+    hint: "One correct statement is about what D does provide. The other is about what customers need."
+    points: 4
+    choose: 2
+    options:
+      - { id: enc, text: "The connection to the payment page is encrypted, but customers cannot tell it from a false page", correct: true, why: "Encryption and proof of identity are separate properties." }
+      - { id: third, text: "Certificate D should be replaced by one from an authority that customers' browsers already trust", correct: true, why: "Customers use their own devices, so only a third-party authority helps." }
+      - { id: long, text: "Certificate D is better protected than A, because it is valid for ten years", why: "A long validity is a disadvantage. Errors and stolen keys stay effective for longer." }
+      - { id: click, text: "Customers should be told to accept the warning, because the page belongs to the theater", why: "They would then accept the warning on a false page as well." }
+solution: |
+  **Roles.** C and D look alike, because both are self-signed. Only the trust store makes C a root of trust.
+
+  **Verdicts.** The checks are always the same: chain, name, dates, revocation. Connections 1 and 2 pass. The others fail for five different reasons: name (3), issuer (4), revocation (5), incomplete chain (6) and dates (7). Number 7 is a good reminder that the *client* can be the problem.
+
+  **Stolen key.** New key pair, request, certificate, revocation, check, cause. If attackers are already using the key, revoke first and accept the interruption.
+
+  **Payment page.** It is encrypted without proof of identity. That is the worst place for a self-signed certificate, because customers enter card numbers there.
+mistakes:
+  - "Accepting connection 3 because the domain is right. The asterisk covers exactly one label."
+  - "Rejecting connection 2. The wildcard does not cover it, but the certificate lists the name separately."
+  - "Replacing the certificate for connection 7. Nothing is wrong with it. Correct the laptop's clock."
+lessons: [1.4-certificates, 1.4-certificate-problems]

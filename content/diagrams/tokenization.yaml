@@ -1,0 +1,27 @@
+id: tokenization
+title: Where the real number is, and where it is not
+alt: A customer's card number goes to a payment provider, which stores it in a vault and returns a random token. The shop, its reports and its customer service hold only the token. To charge again, the shop sends the token, and the provider looks up the real number in the vault. A thief who copies the shop's database gets only tokens.
+width: 760
+height: 370
+zones:
+  - { id: shop, label: "SHOP (TOKENS ONLY)", x: 14, y: 122, w: 350, h: 236, tone: two }
+  - { id: prov, label: "PAYMENT PROVIDER", x: 440, y: 122, w: 306, h: 236, tone: accent }
+nodes:
+  - { id: cust, label: "Customer", sub: "4000 0012 3456 7899", x: 494, y: 18, w: 232, h: 56, tone: plain }
+  - { id: sys, label: "Shop system", sub: "4000 0083 1174 7899", x: 44, y: 166, w: 230, h: 56, tone: two }
+  - { id: rep, label: "Reports", sub: "token", x: 44, y: 280, w: 108, h: 56, tone: two }
+  - { id: svc, label: "Service desk", sub: "token", x: 166, y: 280, w: 130, h: 56, tone: two }
+  - { id: api, label: "Token service", sub: "checks who may ask", x: 478, y: 166, w: 230, h: 56, tone: one }
+  - { id: vault, label: "Vault", sub: "token and real number", x: 478, y: 280, w: 230, h: 56, tone: accent }
+edges:
+  - { id: e1, from: cust, to: api, label: "real number", labelAt: [656, 104] }
+  - { id: e2, from: api, to: vault, both: true }
+  - { id: e3, from: api, to: sys, label: "token", labelAt: [402, 184], both: true }
+  - { id: e4, from: sys, to: rep }
+  - { id: e5, from: sys, to: svc }
+steps:
+  - { title: "1. First payment", text: "The card number goes directly to the payment provider. The shop's own system never receives it.", show: [cust, e1, api, prov] }
+  - { title: "2. Create a token", text: "The provider stores the real number in the vault and returns a random token with the same length and the same last four digits.", show: [api, e2, vault, e3, sys, prov] }
+  - { title: "3. Daily work", text: "Reports and customer service use the token. It is enough to recognize the card and to find the order.", show: [sys, e4, rep, e5, svc, shop] }
+  - { title: "4. Charge again", text: "The shop sends the token. The provider looks up the real number and carries out the payment.", show: [sys, e3, api, e2, vault] }
+  - { title: "5. A thief in the shop", text: "He copies everything on the left side and gets random numbers. No key exists that would turn them back.", show: [shop, sys, rep, svc] }

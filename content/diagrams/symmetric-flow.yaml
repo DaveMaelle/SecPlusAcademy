@@ -1,0 +1,30 @@
+id: symmetric-flow
+title: One key, both directions
+alt: Plaintext enters AES encryption together with a shared key and becomes ciphertext. The ciphertext crosses an untrusted network, where an attacker can copy it. AES decryption with the same shared key returns the plaintext. The key itself has to reach the other side by another route.
+width: 760
+height: 330
+zones:
+  - { id: net, label: "UNTRUSTED NETWORK", x: 296, y: 110, w: 168, h: 200 }
+nodes:
+  - { id: pt, label: "Plaintext", sub: "Invoice 4471", x: 10, y: 146, w: 116, h: 56, tone: two }
+  - { id: enc, label: "Encrypt", sub: "AES", x: 170, y: 146, w: 104, h: 56, tone: one }
+  - { id: ct, label: "Ciphertext", sub: "9f 1c e2 07 ...", x: 312, y: 146, w: 136, h: 56, tone: three }
+  - { id: dec, label: "Decrypt", sub: "AES", x: 488, y: 146, w: 104, h: 56, tone: one }
+  - { id: out, label: "Plaintext", sub: "Invoice 4471", x: 634, y: 146, w: 116, h: 56, tone: two }
+  - { id: k1, label: "Shared key", x: 164, y: 24, w: 116, h: 44, tone: accent }
+  - { id: k2, label: "Same key", x: 482, y: 24, w: 116, h: 44, tone: accent }
+  - { id: att, label: "Attacker", sub: "copies everything here", x: 304, y: 246, w: 152, h: 54, tone: four }
+edges:
+  - { id: e1, from: pt, to: enc }
+  - { id: e2, from: enc, to: ct }
+  - { id: e3, from: ct, to: dec }
+  - { id: e4, from: dec, to: out }
+  - { id: e5, from: k1, to: enc }
+  - { id: e6, from: k2, to: dec }
+  - { id: e7, from: ct, to: att, dashed: true }
+  - { id: e8, from: k1, to: k2, dashed: true, label: "how does it get there?", labelAt: [381, 36] }
+steps:
+  - { title: "1. Encrypt", text: "The sender's software combines the plaintext with the key. The result looks random.", show: [pt, e1, enc, k1, e5, e2, ct] }
+  - { title: "2. Cross the network", text: "Anybody on the path can copy the ciphertext. Without the key, the copy is useless.", show: [net, ct, e7, att] }
+  - { title: "3. Decrypt", text: "The receiver uses the same key and the same algorithm, and gets the original back.", show: [ct, e3, dec, k2, e6, e4, out] }
+  - { title: "4. The open question", text: "Both sides need the key beforehand. Sending it over the same network would hand it to the attacker. This is the key distribution problem.", show: [k1, e8, k2, net, att] }

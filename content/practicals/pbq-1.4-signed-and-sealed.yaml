@@ -1,0 +1,78 @@
+id: pbq-1.4-signed-and-sealed
+kind: pbq
+objective: "1.4"
+title: "Send a signed and encrypted order"
+topics: [1.4/public-key-infrastructure/public-key, 1.4/public-key-infrastructure/private-key, 1.4/encryption/asymmetric, 1.4/encryption/symmetric, 1.4/hashing, 1.4/digital-signatures]
+difficulty: 4
+minutes: 12
+goals:
+  - Choose the right key for each step
+  - Put hashing, signing and hybrid encryption in the right order
+scenario: |
+  Nadia, a buyer at the fictional company Wren Tools, sends a confidential order to Oskar, a supplier. Only Oskar may read it, and he must be able to prove later that it came from Nadia. Both have a key pair and a certificate.
+evidence:
+  - type: table
+    title: "Available keys"
+    columns: ["Key", "Who has it"]
+    rows:
+      - ["Nadia's private key", "Nadia only"]
+      - ["Nadia's public key", "Everybody, through her certificate"]
+      - ["Oskar's private key", "Oskar only"]
+      - ["Oskar's public key", "Everybody, through his certificate"]
+      - ["New session key", "Created by Nadia's software for this message"]
+tasks:
+  - id: keys
+    kind: table
+    title: "Choose the key"
+    instructions: "Which key is used in each step?"
+    guided: "Two questions help: *who must be the only one able to do this?* and *is the data large?* The order itself is large, so it gets the fast symmetric key."
+    hint: "The session key appears twice. Each of the other four keys appears once."
+    points: 12
+    rowHeader: "Step"
+    columns:
+      - { id: key, label: "Key", options: [{ id: npriv, label: "Nadia's private key" }, { id: npub, label: "Nadia's public key" }, { id: opriv, label: "Oskar's private key" }, { id: opub, label: "Oskar's public key" }, { id: sess, label: "Session key" }] }
+    rows:
+      - { id: k1, label: "Nadia signs the hash of the order", accept: { key: [npriv] }, why: "Only she can do this, which is what makes the signature valuable." }
+      - { id: k2, label: "Nadia encrypts the order and the signature", accept: { key: [sess] }, why: "Symmetric encryption is fast and suits any size." }
+      - { id: k3, label: "Nadia encrypts the session key", accept: { key: [opub] }, why: "Only Oskar's private key can open it." }
+      - { id: k4, label: "Oskar recovers the session key", accept: { key: [opriv] }, why: "Nobody else holds this key, so nobody else can read the order." }
+      - { id: k5, label: "Oskar decrypts the order", accept: { key: [sess] }, why: "The same symmetric key works in both directions." }
+      - { id: k6, label: "Oskar checks the signature", accept: { key: [npub] }, why: "It fits only signatures that were made with Nadia's private key." }
+  - id: order
+    kind: order
+    title: "Nadia's side in the right order"
+    instructions: "Put the steps that Nadia's software carries out in the right order."
+    guided: "The signature covers the readable order, so hashing and signing come first. The session key can be encrypted only after it has been created and used."
+    hint: "Hash, sign, session key, encrypt the data, encrypt the key, send."
+    points: 6
+    items:
+      - { id: o1, text: "Calculate the hash of the order", why: "The signature is made over the hash." }
+      - { id: o2, text: "Sign the hash", why: "The signature belongs to the original text." }
+      - { id: o3, text: "Create a random session key", why: "It is new for each message." }
+      - { id: o4, text: "Encrypt the order and the signature with it", why: "The bulk is handled by the fast method." }
+      - { id: o5, text: "Encrypt the session key for Oskar", why: "Now he can open the message, and nobody else can." }
+      - { id: o6, text: "Send both encrypted parts", why: "A listener sees nothing usable." }
+  - id: proof
+    kind: select
+    title: "What can Oskar prove?"
+    instructions: "The signature is valid. Select the TWO things that Oskar can show to an independent party."
+    guided: "A signature shows that the content is unaltered and which private key was used."
+    hint: "Think of integrity and origin. Presence and time are not included."
+    points: 4
+    choose: 2
+    options:
+      - { id: same, text: "The order is exactly the one that was signed", correct: true, why: "Any change would make the check fail." }
+      - { id: key, text: "It was signed with the private key that belongs to Nadia's certificate", correct: true, why: "This supports non-repudiation." }
+      - { id: pres, text: "Nadia herself was sitting at the computer", why: "A stolen key would create the same signature." }
+      - { id: time, text: "It was signed on the date that is written in the order", why: "Only a trusted time stamp could show this." }
+      - { id: read, text: "Nobody except Oskar has read the order", why: "Nadia wrote it, and either of them could have shown it to others." }
+solution: |
+  **Keys.** Nadia's private key signs, and her public key verifies. Oskar's public key encrypts the session key, and his private key decrypts it. The session key handles the order in both directions. Nobody uses another person's private key.
+
+  **Order.** Hash, sign, create the session key, encrypt the data, encrypt the key, send. Oskar goes backwards: recover the session key, decrypt, hash the order himself and check the signature.
+
+  **Proof.** The signature shows integrity and the key that was used. It does not show who was present or when.
+mistakes:
+  - "Encrypting the order directly with Oskar's public key. Asymmetric encryption is slow and works only on small inputs."
+  - "Signing with Oskar's key. The sender always signs, with the sender's own private key."
+lessons: [1.4-asymmetric-and-key-exchange, 1.4-hashing-and-signatures]

@@ -15,6 +15,11 @@ fi
 "${AS[@]}" "$PGBIN/pg_ctl" -D "$STACK_DATA/pg" -w -l "$STACK_DATA/pg.log" -o "-p 54322 -k $STACK_DATA" start >/dev/null 2>&1 || true
 export DB=postgres://postgres@127.0.0.1:54322/postgres
 [ "${FRESH:-}" ] && psql "$DB" -qv ON_ERROR_STOP=1 -f "$HERE/roles.sql"
+# Hosted Supabase refuses UPDATE and DELETE without WHERE in API requests. Without this library, such a bug passes here and fails there.
+if [ -f "$STACK_BIN/safeupdate.so" ]; then
+  cp "$STACK_BIN/safeupdate.so" "$STACK_DATA/safeupdate.so"; chmod 755 "$STACK_DATA/safeupdate.so"
+  psql "$DB" -qc "alter role authenticator set session_preload_libraries = '$STACK_DATA/safeupdate'"
+else echo "WARNING: no safeupdate.so in $STACK_BIN. This stack is more permissive than hosted Supabase (see TESTING.md)." >&2; fi
 eval "$(node "$HERE/keys.mjs")"
 cat > "$STACK_DATA/env" <<X
 SUPABASE_URL=http://127.0.0.1:54321

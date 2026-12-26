@@ -1,0 +1,28 @@
+id: certificate-chain
+title: A chain of trust
+alt: A root certificate authority at the top, kept offline and self-signed, signs an intermediate certificate authority. The intermediate signs the certificate of shop.example.com. A browser on the right receives the website certificate and the intermediate, checks each signature upwards, and finds the root in its own trust store.
+width: 760
+height: 400
+zones:
+  - { id: chain, label: "ISSUED DOWNWARDS", x: 14, y: 14, w: 330, h: 374 }
+  - { id: br, label: "CHECKED UPWARDS BY THE BROWSER", x: 436, y: 14, w: 310, h: 374 }
+nodes:
+  - { id: root, label: "Root CA", sub: "offline, signed by itself", x: 60, y: 48, w: 240, h: 62, tone: accent }
+  - { id: int, label: "Intermediate CA", sub: "online, signed by the root", x: 60, y: 176, w: 240, h: 62, tone: one }
+  - { id: leaf, label: "shop.example.com", sub: "signed by the intermediate", x: 60, y: 306, w: 240, h: 62, tone: two }
+  - { id: store, label: "Trust store", sub: "roots installed beforehand", x: 476, y: 48, w: 234, h: 62, tone: accent }
+  - { id: c2, label: "Check 2", sub: "is the intermediate genuine?", x: 476, y: 176, w: 234, h: 62, tone: plain }
+  - { id: c1, label: "Check 1", sub: "is the website genuine?", x: 476, y: 306, w: 234, h: 62, tone: plain }
+edges:
+  - { id: s1, from: root, to: int, label: "signs", labelAt: [206, 148] }
+  - { id: s2, from: int, to: leaf, label: "signs", labelAt: [206, 277] }
+  - { id: r1, from: leaf, to: c1 }
+  - { id: r2, from: int, to: c2 }
+  - { id: r3, from: root, to: store, dashed: true }
+  - { id: u1, from: c1, to: c2 }
+  - { id: u2, from: c2, to: store }
+steps:
+  - { title: "1. Issue", text: "The root signs the intermediate's certificate, and the intermediate signs the website's. The root can then go back into its safe.", show: [root, s1, int, s2, leaf, chain] }
+  - { title: "2. Receive", text: "The website sends its own certificate and the intermediate's. If the server forgets the intermediate, some browsers cannot complete the chain.", show: [leaf, r1, c1, int, r2, c2] }
+  - { title: "3. Check upwards", text: "The browser checks the website's signature with the intermediate's public key, and the intermediate's signature with the root's public key.", show: [c1, u1, c2, u2, store, br] }
+  - { title: "4. Root of trust", text: "The root cannot be checked further. The browser trusts it because it was in the trust store before the connection began.", show: [store, root, r3] }

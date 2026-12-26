@@ -1,0 +1,30 @@
+id: revocation-check
+title: Three ways to learn about revocation
+alt: Three rows. In the first, a browser downloads a complete revocation list from the certificate authority. In the second, the browser asks the authority's OCSP responder about one serial number. In the third, the web server fetches the signed answer and staples it to its own certificate, so the browser never contacts the authority.
+width: 760
+height: 390
+zones:
+  - { id: z1, label: "CRL", x: 10, y: 10, w: 740, h: 112 }
+  - { id: z2, label: "OCSP", x: 10, y: 138, w: 740, h: 112 }
+  - { id: z3, label: "OCSP STAPLING", x: 10, y: 266, w: 740, h: 112 }
+nodes:
+  - { id: b1, label: "Browser", sub: "searches the list", x: 30, y: 46, w: 160, h: 56, tone: one }
+  - { id: l1, label: "Signed list", sub: "all revoked serial numbers", x: 270, y: 46, w: 220, h: 56, tone: three }
+  - { id: a1, label: "Authority", sub: "publishes at intervals", x: 566, y: 46, w: 164, h: 56, tone: accent }
+  - { id: b2, label: "Browser", sub: "asks each time", x: 30, y: 174, w: 160, h: 56, tone: one }
+  - { id: q2, label: "Serial number?", sub: "good, revoked or unknown", x: 270, y: 174, w: 220, h: 56, tone: three }
+  - { id: a2, label: "Responder", sub: "sees who visits what", x: 566, y: 174, w: 164, h: 56, tone: four }
+  - { id: b3, label: "Browser", sub: "asks nobody else", x: 30, y: 302, w: 160, h: 56, tone: one }
+  - { id: s3, label: "Web server", sub: "certificate + signed answer", x: 270, y: 302, w: 220, h: 56, tone: two }
+  - { id: a3, label: "Responder", sub: "sees only the server", x: 566, y: 302, w: 164, h: 56, tone: accent }
+edges:
+  - { id: e1, from: a1, to: l1 }
+  - { id: e2, from: l1, to: b1 }
+  - { id: e3, from: b2, to: q2, both: true }
+  - { id: e4, from: q2, to: a2, both: true }
+  - { id: e5, from: s3, to: a3, both: true }
+  - { id: e6, from: s3, to: b3 }
+steps:
+  - { title: "CRL", text: "The browser downloads the entire list. The authority does not learn which site is being visited. Between two editions, the information is out of date.", show: [z1, a1, e1, l1, e2, b1] }
+  - { title: "OCSP", text: "The browser asks about one certificate and gets a short, signed answer. The authority learns who visits what, and somebody can block the question.", show: [z2, b2, e3, q2, e4, a2] }
+  - { title: "OCSP stapling", text: "The web server collects the signed answer beforehand and delivers it with its certificate. It cannot forge the answer, because the authority signed it.", show: [z3, a3, e5, s3, e6, b3] }

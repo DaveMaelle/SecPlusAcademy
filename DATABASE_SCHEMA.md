@@ -44,4 +44,4 @@ Topic mastery is calculated from the evidence and not stored, so it can never di
 
 ## Changing the schema
 
-Add a new migration, and never edit one that has been applied. Run it on the local stack, run the tests, then apply it to the hosted project. A new user table needs `user_id`, an entry in `user_tables()`, the standard policy and the `auth.uid()` default.
+Add a new migration, and never edit one that has been applied. Every UPDATE and DELETE needs a WHERE clause, because hosted Supabase refuses others in API requests. Run it on the local stack, run the tests, then apply it to the hosted project. A new user table needs `user_id`, an entry in `user_tables()`, the standard policy and the `auth.uid()` default.

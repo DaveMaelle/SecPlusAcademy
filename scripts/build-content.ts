@@ -105,6 +105,9 @@ for (const q of questions) {
   if (/\b(choice|option|answer) [A-F]\b/.test(JSON.stringify(q))) err(w, 'refers to a choice by letter, but choices are shuffled')
   if (!misIds.has(q.misconception)) err(w, `unknown misconception ${q.misconception}`); q.refs.forEach((r) => { if (!refIds.has(r)) err(w, `unknown reference ${r}`) }); lessonLink(w, q.lesson)
 }
+// These fields are shown as plain text, so Markdown in them would appear as stray characters.
+const plainText = (w: string, o: Record<string, string | undefined>) => Object.entries(o).forEach(([k, v]) => { if (v && /\*\*|`/.test(v)) err(w, `${k} is shown as plain text, but contains Markdown`) })
+for (const q of questions) plainText(`question ${q.id}`, { stem: q.stem, explanation: q.explanation, ...Object.fromEntries(q.clues.map((c, i) => [`clue ${i + 1}`, c])), ...Object.fromEntries(q.choices.flatMap((c) => [[`choice ${c.id}`, c.text], [`why ${c.id}`, c.why], [`tempting ${c.id}`, c.tempting], [`when ${c.id}`, c.when]])) })
 const shingles = (s: string) => { const w = s.toLowerCase().match(/[a-z0-9]+/g) ?? []; return new Set(w.slice(0, -2).map((_, i) => w.slice(i, i + 3).join(' '))) }
 const sh = questions.map((q) => shingles(`${q.scenario ?? ''} ${q.stem} ${q.choices.map((c) => c.text).join(' ')}`))
 for (let i = 0; i < sh.length; i++) for (let j = i + 1; j < sh.length; j++) { let n = 0; for (const x of sh[i]) if (sh[j].has(x)) n++; const sim = n / (sh[i].size + sh[j].size - n); if (sim > 0.45) err('questions', `${questions[i].id} and ${questions[j].id} are near-duplicates (${Math.round(sim * 100)}%)`) }
@@ -118,7 +121,9 @@ const practicals: S.Practical[] = files('practicals', '.yaml').map((f) => { cons
 unique(practicals, 'practicals')
 for (const p of practicals) {
   const w = `practical ${p.id}`; p.topics.forEach((t) => topicRef(w, t)); p.lessons.forEach((l) => lessonLink(w, l)); if (p.diagram) { usedDiagrams.add(p.diagram); if (!diaIds.has(p.diagram)) err(w, `unknown diagram ${p.diagram}`) }
+  plainText(w, { title: p.title, ...Object.fromEntries([...p.goals.map((g, i) => [`goal ${i + 1}`, g]), ...p.mistakes.map((m, i) => [`mistake ${i + 1}`, m])]) })
   for (const t of p.tasks) {
+    plainText(`${w} ${t.id}`, { title: t.title, ...Object.fromEntries((t.kind === 'match' ? [...t.options.map((o) => [o.id, o.label]), ...t.items.map((i) => [i.id, i.text])] : t.kind === 'table' ? [...t.rows.map((r) => [r.id, r.label]), ...t.columns.flatMap((c) => c.options.map((o) => [`${c.id}/${o.id}`, o.label]))] : t.kind === 'order' ? t.items.map((i) => [i.id, i.text]) : t.options.map((o) => [o.id, o.text]))) })
     if (t.kind === 'match') { const o = new Set(t.options.map((x) => x.id)); t.items.forEach((i) => i.accept.forEach((a) => { if (!o.has(a)) err(w, `${t.id}/${i.id} accepts unknown ${a}`) })) }
     if (t.kind === 'table') for (const r of t.rows) for (const c of t.columns) { const o = new Set(c.options.map((x) => x.id)); if (!r.accept[c.id]) err(w, `${t.id}/${r.id} has no key for ${c.id}`); else r.accept[c.id].forEach((a) => { if (!o.has(a)) err(w, `${t.id}/${r.id}/${c.id} accepts unknown ${a}`) }) }
     if (t.kind === 'select' && t.options.filter((o) => o.correct).length !== t.choose) err(w, `${t.id} key does not match "choose"`)

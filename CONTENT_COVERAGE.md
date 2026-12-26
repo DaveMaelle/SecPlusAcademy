@@ -6,22 +6,22 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 
 | Measure | Now |
 |---|---|
-| Topics taught | 69 / 797 (9%) |
-| Objectives with every topic taught | 3 / 28 (11%) |
-| Lessons | 10 (22,887 words) |
-| Practice questions | 52 / 2000 (3%) |
-| Flashcards | 82 / 800 (10%) |
-| Performance-based questions | 3 / 100 (3%) |
-| Laboratories | 3 / 50 (6%) |
+| Topics taught | 111 / 797 (14%) |
+| Objectives with every topic taught | 4 / 28 (14%) |
+| Lessons | 18 (39,878 words) |
+| Practice questions | 96 / 2000 (5%) |
+| Flashcards | 136 / 800 (17%) |
+| Performance-based questions | 5 / 100 (5%) |
+| Laboratories | 5 / 50 (10%) |
 | Acronyms listed with official expansion | 327 / 327 (100%) |
-| Acronyms with a full encyclopedia entry | 20 / 327 (6%) |
+| Acronyms with a full encyclopedia entry | 54 / 327 (17%) |
 
 | Objective | PDF page | Status | Topics taught | Questions | Cards | PBQs | Labs |
 |---|---|---|---|---|---|---|---|
 | 1.1 Compare and contrast various types of security controls. | 4 | validated | 12/12 | 12 | 14 | 1 | 1 |
 | 1.2 Summarize fundamental security concepts. | 4 | validated | 36/36 | 24 | 44 | 1 | 1 |
 | 1.3 Explain the importance of change management processes and the impact to security. | 5 | validated | 21/21 | 16 | 24 | 1 | 1 |
-| 1.4 Explain the importance of using appropriate cryptographic solutions. | 5 | not started | 0/42 | 0 | 0 | 0 | 0 |
+| 1.4 Explain the importance of using appropriate cryptographic solutions. | 5 | validated | 42/42 | 44 | 54 | 2 | 2 |
 | 2.1 Compare and contrast common threat actors and motivations. | 6 | not started | 0/22 | 0 | 0 | 0 | 0 |
 | 2.2 Explain common threat vectors and attack surfaces. | 6 | not started | 0/32 | 0 | 0 | 0 | 0 |
 | 2.3 Explain various types of vulnerabilities. | 7 | not started | 0/29 | 0 | 0 | 0 | 0 |
@@ -48,8 +48,6 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 | 5.6 Given a scenario, implement security awareness practices. | 16 | not started | 0/22 | 0 | 0 | 0 | 0 |
 
 ## Topics not taught yet
-
-**1.4** (42): all topics
 
 **2.1** (22): all topics
 

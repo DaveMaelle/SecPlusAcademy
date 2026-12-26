@@ -1,0 +1,778 @@
+- id: q-1.4-001
+  topics: [1.4/encryption/symmetric, 1.4/encryption]
+  lesson: 1.4-symmetric-encryption#symmetric-encryption
+  style: control-selection
+  difficulty: 2
+  seconds: 60
+  scenario: "A film studio must encrypt 60 terabytes of raw video every night before it is copied to another site. Both sites already share a key that was exchanged in person."
+  stem: "Which kind of cryptography is MOST suitable for the video data?"
+  choices:
+    - { id: a, text: "Symmetric encryption", correct: true, why: "It is fast enough for this amount of data, and the usual difficulty, sharing the key, is already solved." }
+    - { id: b, text: "Asymmetric encryption", why: "It is far too slow for terabytes and works only on small inputs.", tempting: "Two sites are involved, which brings public keys to mind.", when: "It is right for delivering a session key or for signing." }
+    - { id: c, text: "Hashing with SHA-256", why: "A hash cannot be reversed, so the other site would not get the video back.", tempting: "It is a strong cryptographic function.", when: "It is right for checking that the copy arrived unaltered." }
+    - { id: d, text: "Data masking", why: "It hides parts of values such as card numbers. It does not protect video files.", tempting: "It also keeps people from seeing sensitive data.", when: "It is right when a person needs only part of a value on the screen." }
+  explanation: "Large amounts of data and a shared key describe symmetric encryption, in practice AES. Asymmetric methods usually do the first step, which is to get a key to the other side. Here, that step has already been done."
+  clues: ["'60 terabytes' asks for speed", "'already share a key' removes the main weakness of symmetric encryption"]
+  misconception: hash-vs-encryption
+  refs: [comptia-sy0-701, fips-197]
+- id: q-1.4-002
+  topics: [1.4/encryption/symmetric]
+  lesson: 1.4-symmetric-encryption#symmetric-encryption
+  style: calculation
+  difficulty: 3
+  seconds: 75
+  scenario: "Twelve research partners want to exchange data in pairs. Every pair should have its own symmetric key."
+  stem: "How many keys are needed in total?"
+  choices:
+    - { id: a, text: "66", correct: true, why: "12 × 11 / 2 = 66. Each partner shares one key with each of the 11 others, and each key belongs to two partners." }
+    - { id: b, text: "24", why: "This counts two keys per partner, as with asymmetric key pairs.", tempting: "Twelve times two is quick to calculate.", when: "It is the number of individual keys if each partner has a public and a private key." }
+    - { id: c, text: "132", why: "This is 12 × 11 and counts every pair twice.", tempting: "Each of the twelve partners does hold 11 keys.", when: "It is right if every direction had its own key." }
+    - { id: d, text: "144", why: "This is 12 × 12, which includes a key that each partner shares with itself.", tempting: "It looks like the number of all combinations.", when: "It does not describe any useful arrangement." }
+  explanation: "The formula is n(n-1)/2. With 12 partners, that is 66. The number grows with the square of the group, which is why larger groups use key pairs to establish session keys."
+  clues: ["'Every pair' and 'symmetric' lead to n(n-1)/2"]
+  misconception: wrong-key
+  refs: [comptia-sy0-701]
+- id: q-1.4-003
+  topics: [1.4/encryption/algorithms]
+  lesson: 1.4-symmetric-encryption#algorithms
+  style: config-interpretation
+  difficulty: 3
+  seconds: 80
+  scenario: |
+    A new file gateway offers these encryption settings:
+
+    ```
+    1  3des-cbc
+    2  aes256-ecb
+    3  aes128-gcm
+    4  rc4-128
+    ```
+  stem: "Which setting should be chosen for new data?"
+  choices:
+    - { id: a, text: "aes128-gcm", correct: true, why: "The algorithm is current, a 128-bit key is beyond brute force, and GCM also detects changes." }
+    - { id: b, text: "aes256-ecb", why: "ECB encrypts equal blocks to equal results, so patterns stay visible whatever the key length.", tempting: "It has the longest key in the list.", when: "ECB is acceptable only for special purposes, such as encrypting a single block of random data." }
+    - { id: c, text: "3des-cbc", why: "3DES is retired. NIST has not allowed it for new encryption since the end of 2023.", tempting: "Three rounds of a known algorithm sound thorough.", when: "It may be needed only to read data that was encrypted years ago." }
+    - { id: d, text: "rc4-128", why: "RC4 has known weaknesses and must not be used.", tempting: "Its key has the same length as that of AES-128.", when: "It is never right for new systems." }
+  explanation: "Judge three things: the algorithm, the key length and the mode. Two of the settings use retired algorithms. One uses a sound algorithm with a mode that reveals patterns. Only AES with GCM passes all three tests."
+  clues: ["'new data' excludes legacy algorithms", "The last part of each name is the mode"]
+  misconception: mode-ignored
+  refs: [comptia-sy0-701, fips-197]
+- id: q-1.4-004
+  topics: [1.4/encryption/key-length]
+  lesson: 1.4-symmetric-encryption#key-length
+  style: comparison
+  difficulty: 3
+  seconds: 70
+  stem: "An administrator wants an RSA key that is about as strong as AES-128. Which length does NIST guidance give?"
+  choices:
+    - { id: a, text: "3,072 bits", correct: true, why: "NIST places RSA with 3,072 bits and AES-128 at the same security strength of 128 bits." }
+    - { id: b, text: "128 bits", why: "An RSA key this short could be broken in moments by factoring.", tempting: "Equal strength suggests equal length.", when: "It is right only when both algorithms are symmetric and without shortcuts." }
+    - { id: c, text: "256 bits", why: "This is the length of an elliptic curve key with this strength, not of an RSA key.", tempting: "256 appears next to AES-128 in the comparison table.", when: "It is right for elliptic curve cryptography." }
+    - { id: d, text: "15,360 bits", why: "This length corresponds to AES-256, a much higher strength than the one asked for.", tempting: "It is the longest choice and therefore looks safe.", when: "It is right if the strength of AES-256 is required, although nobody uses such slow keys in practice." }
+  explanation: "An attacker of RSA can use shortcuts for factoring, so RSA needs much longer keys. The pairs worth remembering are RSA 3,072, elliptic curve 256 and AES-128. RSA with 2,048 bits is slightly weaker, at about 112 bits."
+  clues: ["'about as strong as' asks for a comparison between different kinds of algorithm"]
+  misconception: longest-key-wins
+  refs: [comptia-sy0-701, nist-sp-800-57pt1r5]
+- id: q-1.4-005
+  topics: [1.4/encryption/asymmetric, 1.4/public-key-infrastructure/public-key]
+  lesson: 1.4-asymmetric-and-key-exchange#which-key-do-i-use
+  style: scenario
+  difficulty: 2
+  seconds: 60
+  scenario: "Ines, a patient, wants to send a photo to Dr. Falk. Only Dr. Falk may be able to open it."
+  stem: "Which key should Ines's software use to protect the photo?"
+  choices:
+    - { id: a, text: "Dr. Falk's public key", correct: true, why: "What is encrypted with it can be decrypted only with Dr. Falk's private key, which nobody else has." }
+    - { id: b, text: "Dr. Falk's private key", why: "Only Dr. Falk has this key. If Ines had it, it would no longer be private.", tempting: "It is the key that opens the photo.", when: "Dr. Falk uses it to decrypt." }
+    - { id: c, text: "Ines's private key", why: "Her private key is for signing. Anybody with her public key could check the result, and nothing would be hidden.", tempting: "She is the one who acts, so her own key seems natural.", when: "It is right for proving that the photo came from Ines." }
+    - { id: d, text: "Ines's public key", why: "Then only Ines could decrypt the photo.", tempting: "Public keys are used for encryption.", when: "It is right if somebody wants to send a secret to Ines." }
+  explanation: "Ask who must be the only person able to act. Only Dr. Falk may open the photo, so Dr. Falk's private key has to do the decryption, and the matching public key has to do the encryption. In practice, it encrypts a session key, and the session key encrypts the photo."
+  clues: ["'Only Dr. Falk may be able to open it' describes confidentiality for the receiver"]
+  misconception: wrong-key
+  refs: [comptia-sy0-701]
+- id: q-1.4-006
+  topics: [1.4/public-key-infrastructure/private-key]
+  lesson: 1.4-asymmetric-and-key-exchange#private-key
+  style: first-action
+  difficulty: 3
+  seconds: 80
+  scenario: "A support technician at a hosting company writes: 'To repair your certificate problem, please reply with your certificate, the intermediate certificate and your private key.' The message really comes from the hosting company."
+  stem: "What should the customer do FIRST?"
+  choices:
+    - { id: a, text: "Refuse to send the private key, and offer the certificates only", correct: true, why: "Certificates are public. The private key never leaves its owner, whoever asks." }
+    - { id: b, text: "Send all three files, because the sender has been verified", why: "The technician may be genuine. The key would still be exposed in mailboxes and backups.", tempting: "The usual reason for refusing, a false sender, has been excluded.", when: "It is never right to send a private key by email." }
+    - { id: c, text: "Send all three files in a password-protected archive", why: "The key would still be in somebody else's hands, and the password usually follows in the next message.", tempting: "Protecting the file on its way is better than sending it openly.", when: "It is right for confidential files that the other person actually needs." }
+    - { id: d, text: "Ask the authority to revoke the certificate as a precaution", why: "Nothing has been exposed yet, so revocation would cause an outage for no reason.", tempting: "The request is alarming, and revocation is the response to a stolen key.", when: "It is right after the private key has been sent." }
+  explanation: "A certificate problem can be examined with public information: the certificate, the chain and the server's answers. A private key that a second person has seen can no longer prove identity. If the hosting company has to install a key, it should create the key pair on its own system and send a signing request."
+  clues: ["'really comes from the hosting company' shows that this is not about phishing", "One of the three files is different in kind"]
+  misconception: csr-private-key
+  refs: [comptia-sy0-701]
+- id: q-1.4-007
+  topics: [1.4/encryption/key-exchange]
+  lesson: 1.4-asymmetric-and-key-exchange#ephemeral-keys-and-forward-secrecy
+  style: control-selection
+  difficulty: 3
+  seconds: 80
+  scenario: "An embassy fears that an adversary is recording its encrypted traffic today and may steal the server's long-term private key in a few years."
+  stem: "Which property protects the traffic that is being recorded now?"
+  choices:
+    - { id: a, text: "Ephemeral key exchange, such as ECDHE", correct: true, why: "Each session uses new secrets that are deleted afterwards. The long-term key does not open them." }
+    - { id: b, text: "Key escrow with an independent party", why: "A stored copy of the keys would make later decryption easier.", tempting: "It is a formal way of handling keys carefully.", when: "It is right when an organization must be able to recover its own stored data." }
+    - { id: c, text: "A certificate from a well-known authority", why: "It proves the server's identity. It does not decide whether recordings can be opened later.", tempting: "It is part of every secure connection.", when: "It is right against an attacker who pretends to be the server." }
+    - { id: d, text: "Session keys encrypted with the server's RSA key", why: "The recording would contain the encrypted session keys, and the stolen key would open them all.", tempting: "RSA with a long key is strong.", when: "Older systems worked like this. TLS 1.3 removed the method." }
+  explanation: "The property is called perfect forward secrecy. The E in DHE and ECDHE stands for ephemeral. The long-term key only signs the exchange, so stealing it later allows impersonation and does not open old sessions."
+  clues: ["'recording today' and 'steal in a few years'", "The answer has to remove the link between the long-term key and the session keys"]
+  misconception: forward-secrecy-scope
+  refs: [comptia-sy0-701, rfc-9846]
+- id: q-1.4-008
+  topics: [1.4/encryption/key-exchange]
+  lesson: 1.4-asymmetric-and-key-exchange#how-diffie-hellman-works
+  style: troubleshooting
+  difficulty: 4
+  seconds: 100
+  scenario: "Two factories connect their networks with a self-built program. It performs a correct Diffie-Hellman exchange with large numbers and then encrypts with AES-256. A tester who controls a router between them reads every message."
+  stem: "What is MISSING from the design?"
+  choices:
+    - { id: a, text: "Authentication of the two sides during the key exchange", correct: true, why: "The tester carried out a separate exchange with each factory and sits between two correctly encrypted connections." }
+    - { id: b, text: "A longer AES key, so that the tester cannot decrypt the data", why: "The tester does not break AES. He has the key, because he took part in the exchange.", tempting: "Somebody reads encrypted data, so the encryption seems too weak.", when: "It is right only if the key were short enough to guess." }
+    - { id: c, text: "A hash of each message, so that changes would be noticed", why: "The tester could calculate a new hash, and here he is reading rather than changing.", tempting: "Integrity protection was not mentioned in the design.", when: "It helps to detect accidental damage." }
+    - { id: d, text: "An out-of-band channel through which all of the data is sent", why: "If a second safe channel existed for all data, the program would be unnecessary.", tempting: "Avoiding the router would remove the tester.", when: "It is right for a small amount of information, such as comparing key fingerprints by phone." }
+  explanation: "Diffie-Hellman creates a secret with whoever answers. Without certificates and signatures, or a pre-shared key, neither side knows who that is. This is an on-path attack. The encryption worked perfectly, with the wrong partner."
+  clues: ["'correct' and 'large numbers' exclude mathematical weaknesses", "'controls a router between them'"]
+  misconception: exchange-authenticates
+  refs: [comptia-sy0-701, rfc-9846]
+- id: q-1.4-009
+  topics: [1.4/encryption/transport-communication]
+  lesson: 1.4-asymmetric-and-key-exchange#where-transport-encryption-ends
+  style: scenario
+  difficulty: 3
+  seconds: 80
+  scenario: "Customers reach a web shop with HTTPS. A load balancer at the edge ends the TLS connections and forwards the requests to the web servers over HTTP. An intruder on the internal network captures passwords."
+  stem: "Which change addresses the problem MOST directly?"
+  choices:
+    - { id: a, text: "Encrypt the connections between the load balancer and the web servers", correct: true, why: "Transport encryption protects one connection. The second connection, inside the network, was in plaintext." }
+    - { id: b, text: "Replace the certificate on the load balancer with one from another authority", why: "The outer connection works properly. The passwords were read behind it.", tempting: "Certificates are the usual suspect in HTTPS problems.", when: "It is right if browsers did not trust the present certificate." }
+    - { id: c, text: "Turn on full-disk encryption on the load balancer and the web servers", why: "The passwords were captured on the network and not on a disk.", tempting: "It adds encryption to the systems that are involved.", when: "It is right if drives were stolen." }
+    - { id: d, text: "Increase the length of the AES keys for the customers' connections", why: "Nobody broke these connections.", tempting: "Stronger encryption sounds like a direct answer to captured data.", when: "It is right if the present algorithm were outdated." }
+  explanation: "Follow the data and ask where it is decrypted. TLS ended at the load balancer, so everything behind it was readable. Encrypt that part as well, and do not assume that the internal network is trustworthy."
+  clues: ["'ends the TLS connections' and 'over HTTP'", "'on the internal network' tells you where the attacker is"]
+  misconception: disk-encryption-scope
+  refs: [comptia-sy0-701, rfc-9846]
+- id: q-1.4-010
+  topics: [1.4/encryption/level/full-disk, 1.4/encryption/level]
+  lesson: 1.4-encryption-levels#full-disk-encryption
+  style: best-answer
+  difficulty: 3
+  seconds: 80
+  scenario: "A company has full-disk encryption on every laptop. An employee opens an infected attachment while she is working, and the malware copies her documents to an attacker."
+  stem: "Why did the encryption not prevent this?"
+  choices:
+    - { id: a, text: "The disk was unlocked, so programs running as the user could read the files", correct: true, why: "Full-disk encryption is unlocked at startup. After that, the system decrypts for every permitted program." }
+    - { id: b, text: "The malware must have broken the encryption algorithm on the laptop", why: "It did not have to. The system handed over plaintext.", tempting: "It seems logical that encrypted files can be copied only after breaking the encryption.", when: "It is extremely unlikely with a current algorithm such as AES." }
+    - { id: c, text: "Full-disk encryption covers only the operating system and not documents", why: "It covers the entire drive, including documents and temporary files.", tempting: "It would explain why the documents were readable.", when: "It could be true of partition encryption that covers only one section." }
+    - { id: d, text: "The encryption key was too short to protect files of this size", why: "Key length has nothing to do with file size, and the key was not attacked.", tempting: "Short keys are a known weakness.", when: "It is right for retired algorithms such as DES." }
+  explanation: "Encryption stops protecting data at the point where it is unlocked. A thief with a switched-off laptop is below this point, and malware in the user's session is above it. Other controls have to deal with malware, for example filtering attachments and allow lists."
+  clues: ["'while she is working' means that the laptop is unlocked"]
+  misconception: disk-encryption-scope
+  refs: [comptia-sy0-701, nist-sp-800-111]
+- id: q-1.4-011
+  topics: [1.4/encryption/level/partition, 1.4/encryption/level/volume]
+  lesson: 1.4-encryption-levels#partition-encryption
+  style: troubleshooting
+  difficulty: 3
+  seconds: 80
+  scenario: "A workstation has one drive. Section D: is encrypted and holds the design files. Section C: is not encrypted. After the workstation is stolen, an investigator finds readable parts of design files on it."
+  stem: "What is the MOST likely explanation?"
+  choices:
+    - { id: a, text: "The design program saved temporary copies on C:", correct: true, why: "Partition encryption protects only its own section. Programs often write temporary files somewhere else." }
+    - { id: b, text: "The encryption of D: ended when the power was switched off", why: "The opposite is true. Without power and password, D: is locked.", tempting: "The theft interrupted the power.", when: "It never happens with correctly configured encryption." }
+    - { id: c, text: "The drive used a stream cipher, which leaves parts readable", why: "Both block and stream ciphers encrypt everything that they are given.", tempting: "The word 'parts' suggests something incomplete.", when: "Visible patterns come from a poor mode such as ECB, and not from readable text." }
+    - { id: d, text: "The files were too large for the encrypted section to protect", why: "Encryption does not have a size limit that leaves the rest of a file readable.", tempting: "Design files are often very large.", when: "A full partition would refuse to save the file, and not save it unprotected." }
+  explanation: "With partition encryption, everything outside the partition is unprotected: temporary files, swap files and logs. Unless there is a reason for an unencrypted section, full-disk encryption is safer."
+  clues: ["'Section C: is not encrypted'", "'readable parts' suggests copies and not broken encryption"]
+  misconception: disk-encryption-scope
+  refs: [comptia-sy0-701, nist-sp-800-111]
+- id: q-1.4-012
+  topics: [1.4/encryption/level/volume]
+  lesson: 1.4-encryption-levels#volume-encryption
+  style: control-selection
+  difficulty: 3
+  seconds: 75
+  scenario: "A server's data area is one logical drive that is spread across six physical disks. The company wants to protect exactly this area, and to leave the operating system disk unchanged."
+  stem: "Which level of encryption fits BEST?"
+  choices:
+    - { id: a, text: "Volume", correct: true, why: "A volume is the logical unit that the system mounts, and it can span several physical disks." }
+    - { id: b, text: "Partition", why: "A partition is a section of one physical disk, and this area spans six.", tempting: "A volume often corresponds to one partition, so the words seem to be the same.", when: "It is right for one section of a single drive." }
+    - { id: c, text: "Full-disk", why: "It would be configured for each complete physical drive and not for the logical area.", tempting: "Encrypting all six disks would protect the data too.", when: "It is right when complete drives, including the operating system, have to be protected." }
+    - { id: d, text: "Record", why: "It protects single rows or fields within a database.", tempting: "It is the most precise level.", when: "It is right for a tax number in a customer table." }
+  explanation: "The words 'logical drive' and 'spread across six physical disks' describe a volume. Virtual disks in the cloud and mounted container files are other examples."
+  clues: ["'one logical drive'", "'six physical disks' excludes a partition"]
+  misconception: disk-encryption-scope
+  refs: [comptia-sy0-701, nist-sp-800-111]
+- id: q-1.4-013
+  topics: [1.4/encryption/level/file]
+  lesson: 1.4-encryption-levels#file-encryption
+  style: control-selection
+  difficulty: 2
+  seconds: 60
+  scenario: "An accountant has to upload one confidential spreadsheet to a partner's shared folder. Many people can open the folder, and only two of them may read the spreadsheet."
+  stem: "Which measure protects the spreadsheet wherever it is copied?"
+  choices:
+    - { id: a, text: "File encryption", correct: true, why: "The protection belongs to the file itself and travels with it." }
+    - { id: b, text: "Full-disk encryption on the accountant's laptop", why: "It protects the laptop's drive. The uploaded copy leaves it in plaintext.", tempting: "It is already installed on many laptops.", when: "It is right if the laptop is stolen." }
+    - { id: c, text: "TLS for the upload", why: "It protects the file on its way. After it has arrived, everybody with access to the folder can read it.", tempting: "The upload crosses the internet.", when: "It is right against somebody who listens on the network." }
+    - { id: d, text: "Volume encryption on the partner's server", why: "The volume is mounted while the server runs, so all users of the folder see plaintext.", tempting: "It protects the place where the file is stored.", when: "It is right if the server's drives are stolen." }
+  explanation: "The other measures protect a place or a path. Only file encryption stays with the file, so that a reader needs the key in addition to access to the folder."
+  clues: ["'one confidential spreadsheet'", "'wherever it is copied'"]
+  misconception: disk-encryption-scope
+  refs: [comptia-sy0-701, nist-sp-800-111]
+- id: q-1.4-014
+  topics: [1.4/encryption/level/database]
+  lesson: 1.4-encryption-levels#database-encryption
+  style: control-selection
+  difficulty: 3
+  seconds: 80
+  scenario: "A clinic must make sure that stolen copies of its database files and backups are unreadable. The application comes from a supplier and cannot be changed."
+  stem: "Which solution meets the requirement?"
+  choices:
+    - { id: a, text: "Transparent encryption of the database", correct: true, why: "The database encrypts its own files, logs and backups, and the application does not notice." }
+    - { id: b, text: "Record encryption by the application", why: "The application would have to encrypt the fields, and it cannot be changed.", tempting: "It gives the strongest protection of single values.", when: "It is right if administrators must not read certain fields and the application can be changed." }
+    - { id: c, text: "Dynamic masking of the patient names", why: "It changes only what users see. The files still contain the real names.", tempting: "It works without changes to the application.", when: "It is right if staff should see only part of a value." }
+    - { id: d, text: "TLS between the application and the database", why: "It protects data on the network and not files or backups.", tempting: "It can often be turned on without changing the application.", when: "It is right against somebody who listens between the two servers." }
+  explanation: "Transparent encryption works below the application and above the disk, so copies of files and backups are protected even when they leave the server. It does not limit what a valid login can read."
+  clues: ["'files and backups' names the threat", "'cannot be changed' excludes anything that the application must do"]
+  misconception: disk-encryption-scope
+  refs: [comptia-sy0-701]
+- id: q-1.4-015
+  topics: [1.4/encryption/level/record]
+  lesson: 1.4-encryption-levels#record-encryption
+  style: best-answer
+  difficulty: 4
+  seconds: 100
+  scenario: "A payroll provider stores data of 300 client companies in one table. Requirements: database administrators must not be able to read the salaries, and when a client leaves, its data must become unreadable everywhere, including in old backups."
+  stem: "Which design BEST meets both requirements?"
+  choices:
+    - { id: a, text: "The application encrypts the salary field with a different key for each client", correct: true, why: "Administrators see only ciphertext, and deleting one client's key makes its data unreadable in every copy." }
+    - { id: b, text: "The database encrypts all of its files with one key that is changed every month", why: "Administrators' queries still return plaintext, and one key cannot be deleted for a single client.", tempting: "It covers the entire database, and regular key changes sound careful.", when: "It is right against stolen files and backups." }
+    - { id: c, text: "The server uses full-disk encryption, and the drives are destroyed when a client leaves", why: "Administrators work on a running system, and the drives contain the data of 299 other clients.", tempting: "Destroying drives does make data unreadable.", when: "It is right when an entire server is retired." }
+    - { id: d, text: "The administrators sign an agreement, and the client's rows are deleted on request", why: "An agreement does not prevent reading, and deletion does not reach old backups.", tempting: "It is quick and requires no technical change.", when: "It is useful as an additional measure." }
+  explanation: "Two clues have to fit together. Hiding values from administrators requires encryption above the database. Making one client's data unreadable everywhere requires a separate key for that client. Deleting the key is called cryptographic erasure."
+  clues: ["'administrators must not be able to read'", "'including in old backups' points to deleting a key and not data"]
+  misconception: disk-encryption-scope
+  refs: [comptia-sy0-701]
+- id: q-1.4-016
+  topics: [1.4/hashing]
+  lesson: 1.4-hashing-and-signatures#hashing
+  style: scenario
+  difficulty: 3
+  seconds: 75
+  scenario: "An investigator copies a suspect's drive. She calculates the SHA-256 hash of the original and of the copy, and both are the same. Two years later, the defense claims that the copy was altered."
+  stem: "How can the investigator show that the copy is still unaltered?"
+  choices:
+    - { id: a, text: "Calculate the hash of the copy again, and compare it with the recorded value", correct: true, why: "Any change, even of one bit, would give a different hash." }
+    - { id: b, text: "Decrypt the recorded hash, and compare the result with the content of the copy", why: "A hash cannot be decrypted. It has no key and does not contain the data.", tempting: "The hash seems to be a scrambled form of the drive.", when: "Decryption applies to encrypted data." }
+    - { id: c, text: "Show that the copy has the same size as it had two years ago", why: "Content can be altered without changing the size.", tempting: "A changed file often has a different size.", when: "It is a quick first look and not a proof." }
+    - { id: d, text: "Create a new hash with a stronger function, and record it with today's date", why: "It says something about today, and nothing about the past two years.", tempting: "Using a stronger function sounds more convincing.", when: "It is useful as an addition, for future checks." }
+  explanation: "The value recorded at the beginning is the fingerprint. If the same function gives the same result today, the content is the same. This works only if the recorded value itself was protected against changes, for example by a signed record."
+  clues: ["'the recorded' value from the past is the reference", "The question is about change and not about secrecy"]
+  misconception: hash-vs-encryption
+  refs: [comptia-sy0-701]
+- id: q-1.4-017
+  topics: [1.4/hashing, 1.4/digital-signatures]
+  lesson: 1.4-hashing-and-signatures#digital-signatures
+  style: best-answer
+  difficulty: 4
+  seconds: 100
+  scenario: "A manufacturer signs firmware with a well-protected private key. The signature is calculated over an MD5 digest."
+  stem: "Why is this a serious weakness, although the private key is safe?"
+  choices:
+    - { id: a, text: "An attacker can prepare a harmless and a harmful file with the same digest", correct: true, why: "The signature covers only the digest. If the manufacturer signs the harmless file, the signature is valid for the harmful one too." }
+    - { id: b, text: "An attacker can calculate the private key from the MD5 digest of a file", why: "A digest contains no information about the private key.", tempting: "The signature connects the digest with the private key.", when: "It would require breaking the signature algorithm itself." }
+    - { id: c, text: "An attacker can reverse the MD5 digest and read the secret firmware", why: "A digest cannot be reversed, and the firmware is given to all customers anyway.", tempting: "MD5 is known to be broken, which sounds like 'readable'.", when: "Short, guessable inputs such as passwords can be found by trying." }
+    - { id: d, text: "An attacker can sign files himself, because MD5 does not use a key", why: "Creating a signature still requires the private key.", tempting: "It is true that anybody can calculate MD5.", when: "It is right for a plain hash that is published without a signature." }
+  explanation: "MD5 is broken in one respect: collisions can be produced deliberately. That is exactly the property that a signature relies on. The remedy is SHA-256 and devices that reject signatures with the old function."
+  clues: ["'although the private key is safe' directs attention to the hash function"]
+  misconception: hash-vs-encryption
+  refs: [comptia-sy0-701, nist-sha1-retired]
+- id: q-1.4-018
+  topics: [1.4/salting]
+  lesson: 1.4-hashing-and-signatures#salting
+  style: log-interpretation
+  difficulty: 3
+  seconds: 90
+  scenario: |
+    An auditor looks at part of a user table:
+
+    ```
+    user    hash
+    amara   8d3f0c51e2...
+    bodhi   71aa9be406...
+    cleo    8d3f0c51e2...
+    dario   8d3f0c51e2...
+    ```
+  stem: "Which conclusion is justified, and which measure is missing?"
+  choices:
+    - { id: a, text: "Three users have the same password, and there is no separate salt for each user", correct: true, why: "Equal hashes come from equal inputs. With individual salts, the hashes would differ." }
+    - { id: b, text: "Three users have the same password, and the table is not encrypted", why: "The first part is true. Encrypting the table would hide the pattern only until somebody has the key.", tempting: "Encryption would keep the auditor from seeing the pattern.", when: "It is a useful additional layer against stolen files." }
+    - { id: c, text: "The hash function has produced collisions, and a longer output is needed", why: "Three collisions among four users are practically impossible, even with a weak function.", tempting: "A collision is defined as different inputs with the same hash.", when: "It is right when somebody deliberately creates two files with the same digest." }
+    - { id: d, text: "Three accounts were created by one person, and individual accounts are needed", why: "The table shows equal passwords and nothing about who created the accounts.", tempting: "Equal entries suggest a common origin.", when: "It could turn out to be true after an investigation, for example with a default password." }
+  explanation: "The same input always gives the same hash. That is useful for checking files and harmful in a password table, because one cracked entry opens three accounts. A random salt for each user removes the pattern and makes prepared tables useless."
+  clues: ["Compare the values of amara, cleo and dario", "The table has no column for a salt"]
+  misconception: salt-vs-stretching
+  refs: [comptia-sy0-701, owasp-password-storage]
+- id: q-1.4-019
+  topics: [1.4/key-stretching]
+  lesson: 1.4-hashing-and-signatures#key-stretching
+  style: calculation
+  difficulty: 4
+  seconds: 110
+  scenario: "An attacker has stolen one salted password hash and a list of 900 million likely passwords. The system uses a key stretching function that lets the attacker's hardware test 2,500 passwords per second."
+  stem: "About how long does it take to test the entire list?"
+  choices:
+    - { id: a, text: "4 days", correct: true, why: "900,000,000 / 2,500 = 360,000 seconds. Divided by 86,400 seconds per day, that is about 4.2 days." }
+    - { id: b, text: "4 hours", why: "360,000 seconds are 100 hours and not 4.", tempting: "The digit is right, and the unit is wrong.", when: "It would be right for about 60,000 tests per second." }
+    - { id: c, text: "6 minutes", why: "360,000 was read as milliseconds.", tempting: "360 seconds are 6 minutes.", when: "It would be right for 2.5 million tests per second." }
+    - { id: d, text: "It cannot be done, because the hash is salted", why: "The salt was stolen with the hash. It prevents prepared tables and not guessing.", tempting: "Salting is the best-known protection for password hashes.", when: "It is right for an attacker who has only a precomputed table." }
+  explanation: "Divide the number of guesses by the speed. With a fast hash and ten billion tests per second, the same list would take a tenth of a second. Key stretching turned that into days, for each user separately. Weak passwords near the top of the list still fall quickly."
+  clues: ["The salt does not enter into the calculation for a single user", "Convert seconds into days"]
+  misconception: salt-vs-stretching
+  refs: [comptia-sy0-701, nist-sp-800-63b-4]
+- id: q-1.4-020
+  topics: [1.4/key-stretching, 1.4/salting]
+  lesson: 1.4-hashing-and-signatures#key-stretching
+  style: control-selection
+  difficulty: 3
+  seconds: 75
+  scenario: "A developer stores passwords as SHA-256 with a random salt for each user. A review finds that attackers could still test billions of guesses per second against a stolen hash."
+  stem: "Which change addresses this finding?"
+  choices:
+    - { id: a, text: "Use PBKDF2 with a high number of iterations", correct: true, why: "Repeating the calculation many thousands of times makes each guess slow." }
+    - { id: b, text: "Use a salt that is twice as long for each user", why: "The attacker reads the salt from the table. Its length does not slow down a guess.", tempting: "Longer values are often more secure.", when: "It is right if salts are so short that they repeat between users." }
+    - { id: c, text: "Use SHA-512 in place of SHA-256 for all users", why: "It is also a fast function, so billions of guesses remain possible.", tempting: "The larger number suggests more protection.", when: "It is right if a longer digest is needed for integrity." }
+    - { id: d, text: "Encrypt the hashes, and store the key in the same table", why: "Whoever steals the table has the key as well.", tempting: "It adds another layer.", when: "A secret kept outside the database, called a pepper, can help." }
+  explanation: "The finding is about speed. Salts are already in place and do their job. Key stretching functions such as PBKDF2, bcrypt, scrypt and Argon2id are slow by design, and their cost can be raised over the years."
+  clues: ["'billions of guesses per second' names the problem", "'random salt for each user' excludes salting as the answer"]
+  misconception: salt-vs-stretching
+  refs: [comptia-sy0-701, owasp-password-storage, nist-sp-800-63b-4]
+- id: q-1.4-021
+  topics: [1.4/digital-signatures]
+  lesson: 1.4-hashing-and-signatures#digital-signatures
+  style: scenario
+  difficulty: 3
+  seconds: 75
+  scenario: "Jonas receives a contract that Petra has digitally signed. His software reports that the signature is valid."
+  stem: "Which TWO statements follow from this?"
+  select: 2
+  choices:
+    - { id: a, text: "The contract has not changed since it was signed", correct: true, why: "A changed document would give a different hash, and the check would fail." }
+    - { id: b, text: "Petra's private key was used to create the signature", correct: true, why: "Only the private key can create a signature that fits her public key." }
+    - { id: c, text: "Nobody but Jonas was able to read the contract", why: "A signature does not hide anything. Encryption would be needed.", tempting: "Signing and encryption use the same kind of keys.", when: "It is right if the contract was also encrypted with Jonas's public key." }
+    - { id: d, text: "Petra was personally at the keyboard when it was signed", why: "Somebody who stole her key could have created the same signature.", tempting: "A signature on paper suggests personal presence.", when: "It needs further evidence, such as a smart card with a PIN and reliable logs." }
+    - { id: e, text: "The contract was signed on the date that it mentions", why: "The signature covers the text, including a false date. Only a trusted time stamp shows the time.", tempting: "The date is part of the document that was verified.", when: "It is right if a trusted time stamp was added." }
+  explanation: "A valid signature shows integrity and the use of a particular private key. Everything else needs additional evidence. Watch for choices that add confidentiality, presence or time."
+  clues: ["'follow from this' asks only for what the check proves"]
+  misconception: integrity-vs-confidentiality
+  refs: [comptia-sy0-701]
+- id: q-1.4-022
+  topics: [1.4/public-key-infrastructure, 1.4/certificates]
+  lesson: 1.4-certificates#what-a-certificate-is
+  style: definition
+  difficulty: 2
+  seconds: 50
+  stem: "What is the main purpose of a digital certificate?"
+  choices:
+    - { id: a, text: "To connect a public key with the identity of its owner", correct: true, why: "An authority signs the statement that this key belongs to this name." }
+    - { id: b, text: "To deliver a server's private key to its visitors", why: "A private key is never part of a certificate and is never given to visitors.", tempting: "Certificates and private keys are often installed together.", when: "It is never right." }
+    - { id: c, text: "To encrypt all of the data that a website sends", why: "A symmetric session key encrypts the data. The certificate proves whose key was used to set it up.", tempting: "Websites with certificates are encrypted.", when: "It is the task of the session key." }
+    - { id: d, text: "To confirm that a business is honest and well run", why: "It confirms a name and a key. Fraudsters can obtain valid certificates for their own domains.", tempting: "The padlock is often explained as a sign of a safe website.", when: "Reviews, references and legal registers help with this question." }
+  explanation: "Public keys solve the distribution problem only if you know whose key you have. A certificate answers this question by letting somebody whom you already trust vouch for it."
+  clues: ["'main purpose' asks for the basic idea"]
+  misconception: padlock-honest
+  refs: [comptia-sy0-701, rfc-5280]
+- id: q-1.4-023
+  topics: [1.4/certificates/certificate-authorities, 1.4/certificates/root-of-trust]
+  lesson: 1.4-certificates#certificate-authorities
+  style: best-answer
+  difficulty: 3
+  seconds: 80
+  scenario: "A company builds its own certificate authority. An engineer proposes that the root CA should be online and sign all 4,000 device certificates itself, because this is simpler."
+  stem: "What is the BEST reason to use an offline root CA with an online intermediate CA?"
+  choices:
+    - { id: a, text: "If the online key is stolen, the intermediate can be revoked and replaced without changing the root on every device", correct: true, why: "The root of trust stays intact, so the damage is limited to one level." }
+    - { id: b, text: "Certificates from an intermediate use stronger encryption than certificates that are signed by a root directly", why: "The strength depends on the algorithms and keys, not on the level in the chain.", tempting: "An additional level sounds like additional strength.", when: "It is right if the root used an outdated algorithm." }
+    - { id: c, text: "Browsers and devices refuse any certificate that has been signed by a root directly, so a second level is required", why: "A direct signature would be technically valid. The reason for the second level is risk.", tempting: "Public authorities practically never sign websites with the root.", when: "It is right as a rule for public authorities, and not as a technical necessity." }
+    - { id: d, text: "An offline root can answer revocation requests from devices faster, because it does no other work", why: "An offline system answers no requests at all.", tempting: "Dividing the work often improves speed.", when: "It is right for a separate OCSP responder." }
+  explanation: "The root is trusted by every device, and replacing it is very costly. It is therefore used rarely and kept offline. The intermediate does the daily work and can be replaced."
+  clues: ["'offline root' points to protection of the most valuable key"]
+  misconception: padlock-honest
+  refs: [comptia-sy0-701, rfc-5280]
+- id: q-1.4-024
+  topics: [1.4/certificates/root-of-trust]
+  lesson: 1.4-certificates#root-of-trust
+  style: scenario
+  difficulty: 4
+  seconds: 100
+  scenario: "A free program silently adds a root certificate to the trust store of employees' laptops. A week later, employees enter passwords on a copy of the company's payroll site. The address was correct, and no browser showed a warning."
+  stem: "How was this possible?"
+  choices:
+    - { id: a, text: "The attacker's own authority could issue certificates for any name, and the laptops trusted it", correct: true, why: "Whoever controls a trusted root can vouch for every website on those laptops." }
+    - { id: b, text: "The attacker calculated the payroll site's private key from its public certificate", why: "This is not practical, and it would not require a new root certificate.", tempting: "The false site did present itself successfully as the real one.", when: "It would be right if the site had used an extremely short key." }
+    - { id: c, text: "The payroll site's certificate had expired, so the browsers used the copy", why: "An expired certificate causes a warning. Browsers do not look for a replacement.", tempting: "Expired certificates are the most common certificate problem.", when: "It is right when users report warnings after a certain date." }
+    - { id: d, text: "The browsers no longer encrypted the connection after the program was installed", why: "The connection was encrypted, with the attacker's server.", tempting: "Stolen passwords suggest missing encryption.", when: "It is right if the address began with http and not with https." }
+  explanation: "All trust in certificates is derived from the trust store. A malicious root there lets an attacker produce valid certificates for any address. The traffic also had to be redirected, for example with false name resolution. Control who can add roots, and monitor changes."
+  clues: ["'adds a root certificate to the trust store'", "'no browser showed a warning' means that the chain was accepted"]
+  misconception: padlock-honest
+  refs: [comptia-sy0-701, rfc-5280]
+- id: q-1.4-025
+  topics: [1.4/certificates/certificate-signing-request-generation]
+  lesson: 1.4-certificates#certificate-signing-request
+  style: next-action
+  difficulty: 2
+  seconds: 60
+  scenario: "An administrator has created a key pair on a new web server and needs a certificate from a public authority."
+  stem: "What should the administrator do NEXT?"
+  choices:
+    - { id: a, text: "Generate a certificate signing request, and send it to the authority", correct: true, why: "The request contains the public key and the names, and is signed with the private key." }
+    - { id: b, text: "Send the key pair to the authority, so that it can sign both keys", why: "The private key must stay on the server. The authority signs only the public key with its details.", tempting: "The authority does need part of the key pair.", when: "It is never right." }
+    - { id: c, text: "Install the authority's root certificate on the web server", why: "This does not produce a certificate for the server, and visitors already trust public roots.", tempting: "Trust in the authority is part of the system.", when: "It is right for clients that must trust a private authority." }
+    - { id: d, text: "Publish the public key on the website, so that visitors can check it", why: "Visitors could not know whether this key is genuine. That is why certificates exist.", tempting: "Public keys may be shown to everybody.", when: "It can help people to check an email key through a second channel." }
+  explanation: "The order is: key pair, request, verification by the authority, certificate, installation with the intermediate certificate. The private key stays where it was created during the entire process."
+  clues: ["'has created a key pair' describes the first step", "'needs a certificate from a public authority'"]
+  misconception: csr-private-key
+  refs: [comptia-sy0-701, rfc-5280]
+- id: q-1.4-026
+  topics: [1.4/certificates/self-signed, 1.4/certificates/third-party]
+  lesson: 1.4-certificates#choosing-the-kind-of-certificate
+  style: best-answer
+  difficulty: 3
+  seconds: 80
+  scenario: "A city opens a public website for parking permits. To save time, the contractor installs a self-signed certificate and adds this sentence to the letter to residents: 'Please ignore the security warning.'"
+  stem: "What is the BEST correction?"
+  choices:
+    - { id: a, text: "Install a certificate from a third-party authority that browsers already trust", correct: true, why: "Residents use their own devices, so only an authority in their trust stores avoids the warning." }
+    - { id: b, text: "Ask the residents to install the city's certificate on their own devices", why: "Thousands of private devices cannot be managed, and people would learn to install unknown certificates.", tempting: "It would remove the warning.", when: "It is right for computers that an organization manages itself." }
+    - { id: c, text: "Create the self-signed certificate again with a longer key and a later end date", why: "The warning is about the unknown issuer, and that would not change.", tempting: "It improves technical details of the certificate.", when: "It is right for a test system whose certificate has expired." }
+    - { id: d, text: "Keep the certificate, because the connection is encrypted in both cases", why: "It is encrypted, and residents cannot tell the city's site from a false one.", tempting: "The statement about encryption is correct.", when: "It is acceptable for a test system that only the developers use." }
+  explanation: "Encryption without proof of identity protects against listeners and not against impostors. Telling people to ignore warnings removes the only sign of an attack. Public visitors need a certificate from a public authority."
+  clues: ["'public website' and residents' own devices", "'ignore the security warning' is the danger"]
+  misconception: self-signed-weak
+  refs: [comptia-sy0-701]
+- id: q-1.4-027
+  topics: [1.4/certificates/wildcard]
+  lesson: 1.4-certificates#wildcard-certificates
+  style: config-interpretation
+  difficulty: 3
+  seconds: 75
+  scenario: |
+    A certificate contains this field:
+
+    ```
+    X509v3 Subject Alternative Name:
+        DNS:*.fennel.example
+    ```
+  stem: "Which address will cause a name mismatch?"
+  choices:
+    - { id: a, text: "https://eu.shop.fennel.example", correct: true, why: "Two labels stand in front of the domain, and the asterisk covers exactly one." }
+    - { id: b, text: "https://shop.fennel.example", why: "One label stands in front of the domain, so it is covered.", tempting: "It contains the same words as the address that fails.", when: "It would fail if the certificate named only www.fennel.example." }
+    - { id: c, text: "https://www.fennel.example", why: "It is the most common use of a wildcard and is covered.", tempting: "The name www does not appear in the certificate.", when: "It would fail with a certificate for another single name." }
+    - { id: d, text: "https://test-7.fennel.example", why: "Hyphens and digits are part of one label, so it is covered.", tempting: "The unusual form looks like an exception.", when: "It would fail if it were written test.7.fennel.example." }
+  explanation: "Count the labels in front of the domain. One is covered, and none or two are not. The domain fennel.example itself would fail as well, unless it is listed separately."
+  clues: ["'name mismatch' concerns the names and not the issuer", "The asterisk stands for one label"]
+  misconception: wildcard-scope
+  refs: [comptia-sy0-701, rfc-9525]
+- id: q-1.4-028
+  topics: [1.4/certificates/wildcard]
+  lesson: 1.4-certificates#wildcard-certificates
+  style: best-answer
+  difficulty: 3
+  seconds: 80
+  scenario: "A company uses one wildcard certificate with the same private key on 45 servers, among them the payment page and an old print server. An attacker takes over the print server."
+  stem: "What is the MOST serious consequence for the certificate?"
+  choices:
+    - { id: a, text: "The attacker can impersonate the payment page with the stolen key", correct: true, why: "The key is valid for every name that the wildcard covers." }
+    - { id: b, text: "The payment page stops working until the print server is repaired", why: "Each server has its own copy of the key and works independently.", tempting: "The servers share something, so they seem to depend on each other.", when: "It is right if all servers fetched the key from the print server." }
+    - { id: c, text: "The attacker can create certificates for the domains of other companies", why: "A server certificate cannot issue certificates.", tempting: "The word wildcard suggests unlimited power.", when: "It is right if the key of a certificate authority were stolen." }
+    - { id: d, text: "The certificate has to be extended to cover the attacker's server as well", why: "Nothing would be gained, and the key is already exposed.", tempting: "Certificates have to match the names of servers.", when: "It is right when the company itself adds a server at another level." }
+  explanation: "The least protected server decides how safe the shared key is. The certificate now has to be revoked, and all 45 servers need a new key. Critical systems should have certificates and keys of their own."
+  clues: ["'the same private key on 45 servers'", "The contrast between the payment page and an old print server"]
+  misconception: wildcard-scope
+  refs: [comptia-sy0-701, rfc-9525]
+- id: q-1.4-029
+  topics: [1.4/certificates/certificate-revocation-lists]
+  lesson: 1.4-certificate-problems#certificate-revocation-lists
+  style: troubleshooting
+  difficulty: 3
+  seconds: 90
+  scenario: "At 10:00, an authority revokes the certificate of a stolen laptop. At 11:30, the laptop still logs in to the Wi-Fi. The login server checks a revocation list that it downloaded at 08:00. The list says: 'Next update: 20:00.'"
+  stem: "What is the MOST likely reason for the successful login?"
+  choices:
+    - { id: a, text: "The server is using a list that was published before the revocation", correct: true, why: "The serial number appears only in the next edition. Until then, the server works with old information." }
+    - { id: b, text: "The laptop's certificate was not revoked, because it has not expired yet", why: "Revocation is meant for certificates that have not expired.", tempting: "Expired and revoked are often confused.", when: "It is right to leave expired certificates off the list." }
+    - { id: c, text: "The laptop has stored the old list and presents it to the server", why: "The server checks its own list. The client does not supply it.", tempting: "With stapling, one side does bring a signed status along.", when: "It resembles OCSP stapling, where a web server attaches its own status." }
+    - { id: d, text: "The revocation needs the laptop's private key to take effect", why: "The authority revokes by serial number and does not need the key.", tempting: "The private key is on the stolen laptop.", when: "It is never required." }
+  explanation: "A revocation list is a snapshot. Between two editions, it does not show new revocations. Remedies are more frequent lists, an additional list after serious cases, or OCSP. In an emergency, block the laptop's account directly."
+  clues: ["Compare the times 08:00, 10:00 and 20:00"]
+  misconception: crl-vs-ocsp
+  refs: [comptia-sy0-701, rfc-5280]
+- id: q-1.4-030
+  topics: [1.4/certificates/online-certificate-status-protocol]
+  lesson: 1.4-certificate-problems#online-certificate-status-protocol
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  scenario: "A company wants its clients to check the status of a single certificate at the moment of use, without downloading a large list."
+  stem: "Which technology fits, and what is its disadvantage for privacy?"
+  choices:
+    - { id: a, text: "OCSP, because the authority learns which site each client is visiting", correct: true, why: "The client asks the responder about one serial number, so the responder can see who visits what." }
+    - { id: b, text: "OCSP, because the client's private key is sent with each request", why: "The technology is right. A request contains a serial number and never a private key.", tempting: "The first word is right, and a private key would be a serious privacy problem.", when: "It is never right." }
+    - { id: c, text: "A revocation list, because it contains the names of all website visitors", why: "A list contains serial numbers of certificates and nothing about visitors. It is also the large download that is to be avoided.", tempting: "A list with many entries sounds like a privacy problem.", when: "A list is right if privacy or use without a connection matters most." }
+    - { id: d, text: "A signing request, because the authority stores the client's identity", why: "A signing request is used to obtain a certificate and not to check one.", tempting: "It is also a message to the authority.", when: "It is right when a server needs a new certificate." }
+  explanation: "OCSP answers for one certificate: good, revoked or unknown. The price is that the authority sees the question. Stapling solves this, because the web server fetches the signed answer and passes it on."
+  clues: ["'a single certificate at the moment of use'", "Both halves of the answer have to be right"]
+  misconception: crl-vs-ocsp
+  refs: [comptia-sy0-701, rfc-6960, letsencrypt-ocsp-end]
+- id: q-1.4-031
+  topics: [1.4/certificates/certificate-revocation-lists, 1.4/certificates]
+  lesson: 1.4-certificate-problems#renew-reissue-or-revoke
+  style: first-action
+  difficulty: 4
+  seconds: 100
+  scenario: "A web server's private key was published by mistake. Attackers are already using it to impersonate the site. The certificate is valid for five more months."
+  stem: "Which response is BEST?"
+  choices:
+    - { id: a, text: "Create a new key pair, install a new certificate, and have the old one revoked", correct: true, why: "The new key is unknown to the attackers, and revocation withdraws trust from the old certificate." }
+    - { id: b, text: "Request a new certificate for the present key pair, and delete the old certificate", why: "The new certificate would vouch for the key that the attackers have.", tempting: "It replaces the certificate quickly, without a new key.", when: "It is right if only a name in the certificate had to be changed." }
+    - { id: c, text: "Delete the published key, and wait until the certificate expires in five months", why: "Copies already exist, and the attackers could continue for five months.", tempting: "Removing the source of the leak is necessary.", when: "Deleting it is a useful additional step and not a solution." }
+    - { id: d, text: "Turn off HTTPS until the certificate has expired, so that the key has no value", why: "Visitors would lose all protection, and the attackers could still present the old certificate.", tempting: "It seems to make the stolen key useless.", when: "It is never right." }
+  explanation: "Three things have to happen: a new key, a new certificate and the revocation of the old one. If any is missing, the attackers keep an advantage. Then find out how the key was published."
+  clues: ["'private key was published'", "'valid for five more months' shows that waiting is not an option"]
+  misconception: renew-vs-revoke
+  refs: [comptia-sy0-701, rfc-5280]
+- id: q-1.4-032
+  topics: [1.4/tools/trusted-platform-module, 1.4/tools]
+  lesson: 1.4-key-protection#trusted-platform-module
+  style: control-selection
+  difficulty: 2
+  seconds: 60
+  scenario: "Laptops should unlock their encrypted disks automatically, but only if the startup software has not been altered. If the drive is moved to another computer, it must stay locked."
+  stem: "Which component makes this possible?"
+  choices:
+    - { id: a, text: "Trusted Platform Module", correct: true, why: "It measures the startup and releases the key only for the expected state on this computer." }
+    - { id: b, text: "Hardware security module", why: "It is a separate device for an organization's keys and does not measure how a laptop starts.", tempting: "It is also hardware that protects keys.", when: "It is right for a certificate authority or for payment systems." }
+    - { id: c, text: "Key management system", why: "It manages many keys centrally. It does not check the startup of a single computer.", tempting: "It could hold the recovery keys of the laptops.", when: "It is right for rotation and access rules for many keys." }
+    - { id: d, text: "Certificate authority", why: "It issues certificates and has no part in unlocking a disk.", tempting: "It also decides about trust.", when: "It is right if the laptops need certificates to log in to the network." }
+  explanation: "Two clues lead to the TPM: the integrity of the startup, and the connection to one particular computer. A thief who moves the drive leaves the key behind."
+  clues: ["'startup software has not been altered'", "'moved to another computer'"]
+  misconception: tpm-vs-hsm
+  refs: [comptia-sy0-701, ms-tpm-overview]
+- id: q-1.4-033
+  topics: [1.4/tools/hardware-security-module]
+  lesson: 1.4-key-protection#hardware-security-module
+  style: control-selection
+  difficulty: 3
+  seconds: 75
+  scenario: "A bank signs 8,000 payment messages per second. The signing key must never exist outside tamper-resistant hardware, and three of five officers must agree to any change of the key."
+  stem: "What should the bank use?"
+  choices:
+    - { id: a, text: "A hardware security module", correct: true, why: "It is built for high speed, resists tampering, and supports approval by several officers." }
+    - { id: b, text: "A Trusted Platform Module in each server", why: "It is slow and tied to one computer, and it is not designed for approval by several officers.", tempting: "It also keeps keys in hardware.", when: "It is right for the disk key and startup check of one computer." }
+    - { id: c, text: "A secure enclave on the officers' phones", why: "It protects secrets on one device and cannot sign for the bank's systems at this speed.", tempting: "It isolates keys, and the officers are mentioned.", when: "It is right for unlocking a phone or approving with a fingerprint." }
+    - { id: d, text: "A password-protected key file on two servers", why: "A file is not tamper-resistant and can be copied.", tempting: "Two servers provide availability.", when: "It may be acceptable for a test environment." }
+  explanation: "High volume, tamper resistance and shared control describe an HSM. The approval by three of five is called M of N control."
+  clues: ["'8,000 per second'", "'tamper-resistant'", "'three of five officers'"]
+  misconception: tpm-vs-hsm
+  refs: [comptia-sy0-701, nist-glossary-hsm]
+- id: q-1.4-034
+  topics: [1.4/tools/key-management-system]
+  lesson: 1.4-key-protection#key-management-system
+  style: scenario
+  difficulty: 3
+  seconds: 80
+  scenario: "An audit of 150 cloud applications finds encryption keys in configuration files. Nobody knows who can read them, and most have not been changed for six years. When an employee leaves, nothing happens to the keys."
+  stem: "Which solution addresses ALL of these findings?"
+  choices:
+    - { id: a, text: "A central key management system with access rules, rotation and logs", correct: true, why: "It covers the entire life of the keys: where they are, who may use them, when they change and how access ends." }
+    - { id: b, text: "Longer encryption keys in the configuration files of all applications", why: "Length is not the problem. The keys would still be readable, unmanaged and old.", tempting: "New keys would at least be created once.", when: "It is right if the present keys were too short." }
+    - { id: c, text: "Full-disk encryption on the servers that hold the configuration files", why: "The disks are unlocked while the servers run, so the files stay readable for the same people.", tempting: "It encrypts the files that contain the keys.", when: "It is right against stolen drives." }
+    - { id: d, text: "A Trusted Platform Module for each of the 150 cloud applications", why: "It belongs to one computer and provides no overview, rotation or central rules.", tempting: "It would take keys out of files.", when: "It is right for binding a key to one particular computer." }
+  explanation: "The findings are about management: unknown access, no rotation, no process when people leave. An HSM can hold the most important key underneath, and the key management system organizes the rest."
+  clues: ["'ALL of these findings' requires more than safe storage", "'Nobody knows', 'not been changed', 'nothing happens'"]
+  misconception: tpm-vs-hsm
+  refs: [comptia-sy0-701, nist-sp-800-57pt1r5]
+- id: q-1.4-035
+  topics: [1.4/tools/secure-enclave]
+  lesson: 1.4-key-protection#secure-enclave
+  style: definition
+  difficulty: 2
+  seconds: 55
+  scenario: "A phone stores fingerprint templates in a part of its processor that has its own protected memory. Even malware that controls the operating system cannot read them."
+  stem: "What is this part called?"
+  choices:
+    - { id: a, text: "Secure enclave", correct: true, why: "It is an isolated area that protects secrets from the rest of the device while they are used." }
+    - { id: b, text: "Hardware security module", why: "It is a separate device that serves an organization's systems.", tempting: "Both are hardware and protect keys.", when: "It is right for a certificate authority's root key." }
+    - { id: c, text: "Encrypted partition", why: "It is a section of storage. Once it is unlocked, the operating system can read it.", tempting: "It is also a separate area.", when: "It is right for protecting part of a drive against theft." }
+    - { id: d, text: "Token vault", why: "It stores real values, such as card numbers, that belong to tokens.", tempting: "It is also a protected place for sensitive values.", when: "It is right for payment card numbers that are replaced by tokens." }
+  explanation: "The clue is isolation inside the processor, even from the operating system. The app asks whether the fingerprint matches and receives only a yes or no."
+  clues: ["'part of its processor'", "'even malware that controls the operating system'"]
+  misconception: tpm-vs-hsm
+  refs: [comptia-sy0-701, apple-secure-enclave]
+- id: q-1.4-036
+  topics: [1.4/public-key-infrastructure/key-escrow]
+  lesson: 1.4-key-protection#key-escrow
+  style: best-answer
+  difficulty: 4
+  seconds: 100
+  scenario: "A law firm issues each lawyer one key pair, which is used both to encrypt files and to sign contracts. Management wants copies of all private keys in escrow, so that files stay accessible when somebody leaves."
+  stem: "What should the security team recommend?"
+  choices:
+    - { id: a, text: "Give each lawyer two key pairs, and place only the encryption key in escrow", correct: true, why: "Files stay recoverable, and nobody else can sign in a lawyer's name." }
+    - { id: b, text: "Place all of the present private keys in escrow, protected by two officers", why: "A second copy of a signing key lets lawyers deny signatures, even with two officers.", tempting: "Control by two people reduces misuse considerably.", when: "It is right for keys that are used only for encryption." }
+    - { id: c, text: "Refuse escrow, because a private key must never leave its owner's hands", why: "The firm could lose access to its clients' files for good.", tempting: "It follows the general rule about private keys.", when: "It is right for keys that are used only for signing." }
+    - { id: d, text: "Ask every lawyer to write the private key's password into the personnel file", why: "It creates an uncontrolled copy that covers signing as well.", tempting: "It would make the files accessible when somebody leaves.", when: "It is never right." }
+  explanation: "The two uses have opposite needs. Encryption keys must be recoverable, because data would be lost otherwise. Signing keys must exist only once, because signatures would lose their value otherwise. Separate key pairs satisfy both."
+  clues: ["'both to encrypt files and to sign contracts' contains the conflict"]
+  misconception: escrow-signing-key
+  refs: [comptia-sy0-701]
+- id: q-1.4-037
+  topics: [1.4/obfuscation/steganography]
+  lesson: 1.4-obfuscation-and-blockchain#steganography
+  style: log-interpretation
+  difficulty: 3
+  seconds: 90
+  scenario: |
+    A data loss system finds nothing suspicious in outgoing email. An analyst compares a photo in one message with the original from the company's image library:
+
+    ```
+    library   beach.png   2,104,331 bytes   sha256 5b1e...c9
+    attached  beach.png   2,104,331 bytes   sha256 e07d...42
+    appearance: identical to the eye
+    ```
+  stem: "What does this suggest?"
+  choices:
+    - { id: a, text: "Data may have been hidden in the picture", correct: true, why: "The content differs although size and appearance are the same, which fits changes in the least significant bits." }
+    - { id: b, text: "The picture was encrypted before it was sent", why: "An encrypted picture could not be displayed as a beach.", tempting: "The hash changed, which also happens with encryption.", when: "It is right if the file could not be opened without a key." }
+    - { id: c, text: "The picture was tokenized by the email system", why: "Tokenization replaces values such as card numbers and not pictures.", tempting: "It is another way to replace data unnoticed.", when: "It is right for payment data in a shop's database." }
+    - { id: d, text: "The hash function is broken and gives random values", why: "The same input always gives the same hash. Different hashes mean different content.", tempting: "Two pictures that look the same seem to need the same hash.", when: "It is never the case with SHA-256." }
+  explanation: "The eye does not see small changes, and the hash does. Equal size and appearance with a different hash are typical of steganography. A harmless reason, such as edited information in the file, is possible, so the analyst should examine it further."
+  clues: ["Same size and appearance, different hash", "'finds nothing suspicious' suggests something hidden"]
+  misconception: obfuscation-mixup
+  refs: [comptia-sy0-701, nist-glossary-steganography]
+- id: q-1.4-038
+  topics: [1.4/obfuscation/tokenization, 1.4/obfuscation]
+  lesson: 1.4-obfuscation-and-blockchain#tokenization
+  style: comparison
+  difficulty: 3
+  seconds: 80
+  scenario: "A subscription service wants to charge customers every month. Its own systems should never hold real card numbers, and stolen data should be impossible to convert back with any key."
+  stem: "Which technique fits BEST?"
+  choices:
+    - { id: a, text: "Tokenization", correct: true, why: "The provider keeps the card number in a vault, and the service stores a random stand-in." }
+    - { id: b, text: "Symmetric encryption", why: "Whoever obtains the key can convert the data back.", tempting: "It is the usual protection for stored data.", when: "It is right when the service must read the original value itself." }
+    - { id: c, text: "Data masking", why: "A masked number cannot be used for the next payment.", tempting: "It also keeps the complete number from being visible.", when: "It is right for showing the last four digits to support staff." }
+    - { id: d, text: "Hashing", why: "A hash cannot be charged, and the small number of possible card numbers can be tried.", tempting: "A hash cannot be reversed with a key.", when: "It is right for checking integrity." }
+  explanation: "The service has to use the card again without knowing its number. A token refers to it and has no mathematical relationship to it. That is why no key could convert it back."
+  clues: ["'charge every month' means that the value is needed again", "'impossible to convert back with any key'"]
+  misconception: obfuscation-mixup
+  refs: [comptia-sy0-701]
+- id: q-1.4-039
+  topics: [1.4/obfuscation/data-masking]
+  lesson: 1.4-obfuscation-and-blockchain#data-masking
+  style: troubleshooting
+  difficulty: 4
+  seconds: 100
+  scenario: "A support page shows only the last four digits of an identity number. A tester opens the browser's developer tools and finds the complete number in the server's response."
+  stem: "What is wrong, and how should it be corrected?"
+  choices:
+    - { id: a, text: "The masking happens in the browser. It has to happen on the server, before the data is sent", correct: true, why: "Everything that reaches the browser is in the user's hands, whatever the page displays." }
+    - { id: b, text: "The connection is not encrypted. TLS has to be turned on, so that the number is protected", why: "TLS protects data from outsiders on the way. The user's browser still receives and shows the response.", tempting: "The tester found the number in network data.", when: "It is right if somebody on the network had captured it." }
+    - { id: c, text: "The tester has too many rights. The developer tools have to be blocked for support staff", why: "The data would still be sent, and there are many other ways to read it.", tempting: "It would stop this particular method.", when: "Restricting tools can be a small additional measure." }
+    - { id: d, text: "Four digits are too many. The page has to show only the last two digits of the number", why: "The amount shown is not the problem. The complete number is sent.", tempting: "Showing less seems safer.", when: "It is right if even four digits identified a person." }
+  explanation: "Masking has to happen before the data leaves the trusted side. Hiding something in the page is only a matter of display. The same applies to rules that are checked only in the browser."
+  clues: ["'in the server's response' shows where the complete number comes from"]
+  misconception: obfuscation-mixup
+  refs: [comptia-sy0-701, nist-glossary-masking]
+- id: q-1.4-040
+  topics: [1.4/blockchain]
+  lesson: 1.4-obfuscation-and-blockchain#blockchain
+  style: scenario
+  difficulty: 3
+  seconds: 75
+  scenario: "Five shipping companies share a blockchain that records the temperature of vaccine containers. One company secretly changes a value in a block that is three weeks old in its own copy."
+  stem: "Why will the others notice?"
+  choices:
+    - { id: a, text: "The hash of the changed block no longer matches the value stored in the next block", correct: true, why: "Each block contains the hash of the previous one, and the other companies hold copies of the original chain." }
+    - { id: b, text: "The blockchain is encrypted, so the company cannot read or change old entries", why: "Entries are readable for the members. Encryption is not what makes changes visible.", tempting: "Blockchain uses cryptography, which is often equated with encryption.", when: "It is right if the entries were encrypted additionally before they were added." }
+    - { id: c, text: "A central administrator reviews each block and restores the original from a backup", why: "A blockchain is meant to work without a central administrator.", tempting: "It is how changes are found in many ordinary systems.", when: "It is right for a central database." }
+    - { id: d, text: "The sensors measure the temperature again and compare it with the recorded value", why: "Nobody can measure a past temperature again.", tempting: "The entries came from sensors.", when: "Checking sensors is necessary for true entries in the first place." }
+  explanation: "The chain of hashes makes a later change visible, and the distributed copies show which version is the original. It would not have helped if a false temperature had been entered at the beginning."
+  clues: ["'in its own copy' shows that other copies exist", "'three weeks old' means that later blocks depend on it"]
+  misconception: blockchain-guarantees
+  refs: [comptia-sy0-701, nist-ir-8202]
+- id: q-1.4-041
+  topics: [1.4/open-public-ledger]
+  lesson: 1.4-obfuscation-and-blockchain#open-public-ledger
+  style: best-answer
+  difficulty: 3
+  seconds: 80
+  scenario: "A charity wants to record donations in an open public ledger, so that everybody can verify them. A volunteer suggests including the donors' names and addresses."
+  stem: "What is the MOST important objection?"
+  choices:
+    - { id: a, text: "Everybody could read the personal data, and it could never be deleted", correct: true, why: "An open public ledger is readable by all and permanent. Personal data does not belong there." }
+    - { id: b, text: "The names could be altered by any visitor who reads the ledger", why: "Reading does not allow changes. Changes to old entries would be visible.", tempting: "The word 'open' sounds as if anybody could edit it.", when: "It is right for an openly editable document without a history." }
+    - { id: c, text: "The ledger would need one central administrator to approve each donation", why: "An open public ledger works without a central administrator.", tempting: "Charities usually have somebody who keeps the books.", when: "It is right for a traditional account book." }
+    - { id: d, text: "The entries would be encrypted, so the public could not verify them", why: "Entries in an open public ledger are readable. That is its purpose.", tempting: "Digital currencies are associated with encryption.", when: "It is right for a private system with restricted access." }
+  explanation: "Openness and permanence are the strengths of a public ledger for amounts and dates. The same properties make it unsuitable for personal data. Record a reference or a hash, and keep the names in a protected system."
+  clues: ["'open public ledger' means readable by all", "'names and addresses' are personal data"]
+  misconception: blockchain-guarantees
+  refs: [comptia-sy0-701, nist-ir-8202]
+- id: q-1.4-042
+  topics: [1.4/blockchain, 1.4/open-public-ledger]
+  lesson: 1.4-obfuscation-and-blockchain#what-a-blockchain-does-not-do
+  style: best-answer
+  difficulty: 4
+  seconds: 100
+  scenario: "A hospital with one records system wants to be able to detect any later change to its audit log. A consultant recommends a blockchain among the hospital's own four servers, all of which have the same administrator."
+  stem: "Which assessment is BEST?"
+  choices:
+    - { id: a, text: "One administrator controls all copies. A log with linked hashes, copied to a system outside his control, is simpler and more effective", correct: true, why: "The benefit of a blockchain comes from independent participants. Here, there are none." }
+    - { id: b, text: "The design is sound, because four copies on four servers make any unnoticed change of the log practically impossible", why: "The administrator can change all four copies in the same way and calculate the hashes again.", tempting: "Several copies are one of the strengths of a blockchain.", when: "It is right if four independent organizations held the copies." }
+    - { id: c, text: "The design is sound if the log entries are also encrypted, so that the administrator cannot read the content of the log", why: "Encryption hides the content and does not reveal changes or deletions.", tempting: "It deals with the powerful administrator.", when: "It is right if the content of the log must stay confidential." }
+    - { id: d, text: "The hospital should use an open public ledger, so that all patients can check the entries in the audit log for themselves", why: "An audit log contains sensitive information that must not be public or permanent.", tempting: "Many independent participants would prevent hidden changes.", when: "It could be right for a hash of the log that is published regularly." }
+  explanation: "Ask who has to be distrusted. Here, it is the administrator, and he controls every copy. What helps is a copy that he cannot alter: a separate log server, storage that can be written only once, or a hash that is deposited elsewhere regularly."
+  clues: ["'all of which have the same administrator'", "'detect any later change' is an integrity goal"]
+  misconception: blockchain-guarantees
+  refs: [comptia-sy0-701, nist-ir-8202]
+- id: q-1.4-043
+  topics: [1.4/certificates/third-party, 1.4/certificates/certificate-authorities]
+  lesson: 1.4-certificates#third-party-certificates
+  style: control-selection
+  difficulty: 3
+  seconds: 85
+  scenario: "A company runs 80 internal servers with names such as files.corp.internal. All of the computers that use them are managed by the company. Warnings must not appear, and a public authority will not issue certificates for these names."
+  stem: "What should the company do?"
+  choices:
+    - { id: a, text: "Run a private authority, and install its root certificate on the managed computers", correct: true, why: "The company can issue certificates for its own names, and its computers trust them." }
+    - { id: b, text: "Install a self-signed certificate on each of the 80 servers", why: "Each one would cause a warning, or would have to be distributed separately.", tempting: "It is free and works without any authority.", when: "It is acceptable for a single test system." }
+    - { id: c, text: "Buy a wildcard certificate for *.internal from a public authority", why: "Public authorities do not issue certificates for internal names, with or without a wildcard.", tempting: "One certificate would cover many servers.", when: "It is right for many servers at one level of a public domain that the company owns." }
+    - { id: d, text: "Turn off certificate checks in the browsers of the managed computers", why: "Nobody would notice an attacker any longer, on these or any other sites.", tempting: "It would remove all warnings at once.", when: "It is never right." }
+  explanation: "Two conditions make a private authority suitable: the names are internal, and the company controls the clients. For the public, whose devices it does not control, it would need a third-party authority."
+  clues: ["'managed by the company' means that a root can be installed", "'a public authority will not issue'"]
+  misconception: self-signed-weak
+  refs: [comptia-sy0-701, rfc-5280]
+- id: q-1.4-044
+  topics: [1.4/certificates]
+  lesson: 1.4-certificate-problems#the-checks-before-trust
+  style: troubleshooting
+  difficulty: 3
+  seconds: 90
+  scenario: "After a certificate was replaced, browsers open the site without problems. A partner's program fails with: `unable to get local issuer certificate`. The certificate comes from a public authority and is valid for 190 more days."
+  stem: "What should the administrator check FIRST?"
+  choices:
+    - { id: a, text: "Whether the server also sends the intermediate certificate", correct: true, why: "The program cannot build the chain to the root. Browsers often find a missing intermediate themselves." }
+    - { id: b, text: "Whether the certificate has been revoked by the authority", why: "The message would mention revocation, and browsers would be affected too.", tempting: "Revocation is another reason for rejecting a certificate.", when: "It is right if the message said that the certificate was revoked." }
+    - { id: c, text: "Whether the partner's program can ignore certificate errors", why: "It would hide the error and open the door to attackers.", tempting: "It would make the program work immediately.", when: "It is never right in production." }
+    - { id: d, text: "Whether the name in the certificate matches the address", why: "A wrong name gives a different message, and browsers would complain as well.", tempting: "Names are a common mistake when a certificate is replaced.", when: "It is right if the message mentioned a hostname mismatch." }
+  explanation: "'Issuer' is the key word. The program knows the root, has received the server certificate, and lacks the link between them. Install the complete chain on the server."
+  clues: ["'issuer certificate'", "'browsers open the site without problems'"]
+  misconception: renew-vs-revoke
+  refs: [comptia-sy0-701, rfc-5280]

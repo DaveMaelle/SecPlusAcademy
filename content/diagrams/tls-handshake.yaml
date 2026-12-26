@@ -1,0 +1,33 @@
+id: tls-handshake
+title: How a TLS 1.3 connection starts
+alt: The client sends a hello with its half of a key exchange. The server answers with its own half, and both calculate the session keys. The server then sends its certificate and a signature, encrypted. The client checks them, both confirm, and application data flows with symmetric encryption.
+width: 760
+height: 400
+zones:
+  - { id: clear, label: "READABLE BY LISTENERS", x: 196, y: 14, w: 368, h: 132 }
+  - { id: enc, label: "ENCRYPTED WITH SESSION KEYS", x: 196, y: 160, w: 368, h: 228, tone: two }
+nodes:
+  - { id: cli, label: "Browser", sub: "client", x: 10, y: 60, w: 130, h: 300, tone: one }
+  - { id: srv, label: "Web server", sub: "holds private key", x: 620, y: 60, w: 130, h: 300, tone: accent }
+  - { id: m1, label: "1. Client hello + key share", x: 250, y: 40, w: 260, h: 38, tone: plain }
+  - { id: m2, label: "2. Server hello + key share", x: 250, y: 96, w: 260, h: 38, tone: plain }
+  - { id: m3, label: "3. Certificate + signature", x: 250, y: 190, w: 260, h: 38, tone: three }
+  - { id: m4, label: "4. Finished", x: 250, y: 260, w: 260, h: 38, tone: plain }
+  - { id: m5, label: "5. Application data (AES)", x: 250, y: 334, w: 260, h: 38, tone: two }
+edges:
+  - { id: a1, from: m1, to: srv, via: [[600, 59]] }
+  - { id: a1b, from: cli, to: m1, via: [[180, 59]] }
+  - { id: a2, from: srv, to: m2, via: [[600, 115]] }
+  - { id: a2b, from: m2, to: cli, via: [[180, 115]] }
+  - { id: a3, from: srv, to: m3, via: [[600, 209]] }
+  - { id: a3b, from: m3, to: cli, via: [[180, 209]] }
+  - { id: a4, from: cli, to: m4, via: [[180, 279]], both: true }
+  - { id: a4b, from: m4, to: srv, via: [[600, 279]], both: true }
+  - { id: a5, from: cli, to: m5, via: [[180, 353]], both: true }
+  - { id: a5b, from: m5, to: srv, via: [[600, 353]], both: true }
+steps:
+  - { title: "1. Client hello", text: "The browser offers algorithms and sends its half of an ephemeral Diffie-Hellman exchange. Nothing here is secret.", show: [cli, a1b, m1, a1, srv, clear] }
+  - { title: "2. Server hello", text: "The server chooses the algorithms and sends its half. Both sides now calculate the same session keys. A listener cannot.", show: [srv, a2, m2, a2b, cli, clear] }
+  - { title: "3. Prove identity", text: "The server sends its certificate and signs the conversation with its private key. The browser checks both. Without this step, it could be talking to an attacker.", show: [srv, a3, m3, a3b, cli, enc] }
+  - { title: "4. Finished", text: "Each side confirms that it saw the same messages, so nobody has altered the negotiation.", show: [cli, a4, m4, a4b, srv, enc] }
+  - { title: "5. Data", text: "From here on, fast symmetric encryption does the work. The session keys are deleted afterwards, which gives forward secrecy.", show: [cli, a5, m5, a5b, srv, enc] }

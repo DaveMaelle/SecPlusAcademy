@@ -29,6 +29,7 @@ Never claim to know what is on the real exam.
 - Checks of all kinds: recall, concept, compare, scenario, apply, and one teach-it-back
 - Every official acronym is spelled out at or before first use
 - At least two sources that exist in `references.yaml`; internal links and diagram references resolve
+- Questions, choices, titles and labels are plain text. Lab instructions, guidance, hints and reasons may use bold, italics and code
 - Write formulas as `$$ALE = SLE \times ARO$$`. A single dollar sign is always money
 
 The gates check structure. They cannot judge whether a sentence is true, so read every lesson again for accuracy.

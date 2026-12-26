@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Fixed: nothing was published on hosted Supabase, so lesson progress was not stored.** The platform refuses an UPDATE without WHERE in API requests, and the publishing function contained four. The local stack did not have this guard. It has it now, together with the hosted time limits, and a unit test checks every migration
+- Objective 1.4, cryptography: 8 lessons, 44 questions, 54 flashcards, 2 labs, 2 PBQs, 34 full acronym entries. Domain 1 is written
+- Fixed: raw Markdown characters in lab instructions, long code values that overflowed on phones
 - Objective 1.3, change management: 2 lessons, 16 questions, 24 flashcards, a change review lab and a PBQ
 - Fixed: two dollar amounts in one paragraph were read as a formula and garbled. Formulas now need `$$…$$`
 - Fixed: diagrams were cut off in lessons on screens between 1280 and 1407 pixels wide

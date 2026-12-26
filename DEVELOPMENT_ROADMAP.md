@@ -4,20 +4,18 @@
 |---|---|---|
 | 0 | Manifest, architecture, schema, standards | Done |
 | 1 | Sign-in, database, layout, lesson reader, progress, tests | Done |
-| 2 | Domain 1 | 1.1, 1.2 and 1.3 done. **Next: 1.4** |
+| 2 | Domain 1 (111 topics) | Written. More questions follow in phase 7 |
 | 3 | Domain 2 (150 topics) | Not started |
 | 4 | Domain 3 (129 topics), with the ports trainer | Not started |
-| 5 | Domain 4 (246 topics) | Not started |
+| 5 | Domain 4 (246 topics) | **Next** |
 | 6 | Domain 5 (161 topics), with the risk calculator | Not started |
 | 7 | Larger bank, certification simulation, offline use, content editor | Exam, lab and PBQ engines done early |
 | 8 | Study planner, readiness, AI tutor | Mastery, FSRS and mistake notebook done early |
 | 9 | Full audit, outside technical review, final tests | Not started |
 
-## Next: objective 1.4
+## Next: Domain 4, then Domain 2
 
-**1.4 Cryptography** (42 topics), six or seven lessons: symmetric encryption and levels of encryption; asymmetric encryption and key exchange; hashing, salting and key stretching; digital signatures (builds on the workflow in 1.2); certificates, chains, CRL and OCSP; hardware tools and key management; obfuscation, blockchain and public ledgers. Labs: validate a certificate chain, troubleshoot TLS.
-
-After Domain 1, take Domains 4 and 2 early, because together they are half of the exam.
+Together they are half of the exam, so they come before Domains 3 and 5. Start with 4.1 (security techniques for computing resources), and continue in order. The ports trainer comes with 4.5.
 
 ## Tools that come with their content
 

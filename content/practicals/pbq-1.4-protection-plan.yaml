@@ -1,0 +1,78 @@
+id: pbq-1.4-protection-plan
+kind: pbq
+objective: "1.4"
+title: "Choose the protection for each kind of data"
+topics: [1.4/encryption/level, 1.4/encryption/level/full-disk, 1.4/encryption/level/database, 1.4/encryption/level/record, 1.4/encryption/level/file, 1.4/obfuscation/tokenization, 1.4/obfuscation/data-masking, 1.4/salting, 1.4/key-stretching, 1.4/tools/trusted-platform-module, 1.4/tools/hardware-security-module, 1.4/tools/key-management-system, 1.4/tools/secure-enclave, 1.4/public-key-infrastructure/key-escrow]
+difficulty: 4
+minutes: 14
+goals:
+  - Match requirements with the level or technique that meets them
+  - Decide where each key belongs
+scenario: |
+  Fernwood Pharmacy Group is fictional. You are writing its data protection plan. For each requirement, one solution fits best. Read the requirement closely: the threat is in it.
+evidence:
+  - type: table
+    title: "Requirements"
+    columns: ["#", "Requirement"]
+    rows:
+      - ["1", "Laptops of delivery staff are lost now and then. A finder must not be able to read anything"]
+      - ["2", "Database administrators must not be able to read diagnoses"]
+      - ["3", "Stolen database backups must be unreadable. The purchased application cannot be changed"]
+      - ["4", "Monthly payments by card, without storing card numbers in our own systems"]
+      - ["5", "Developers need test data that looks real and contains no real patients"]
+      - ["6", "A stolen table of customer passwords must be as difficult as possible to use"]
+      - ["7", "One report goes to an auditor by way of a shared folder that many people can open"]
+tasks:
+  - id: technique
+    kind: match
+    title: "Choose the technique"
+    instructions: "Match each requirement with the best solution. Each is used once, and one is not needed."
+    guided: "Requirements 2 and 3 are both about the database. In 2, the attacker has a valid login, so the protection has to be above the database. In 3, he has only the files, and the application cannot help."
+    hint: "The solution that is not needed protects data on the network."
+    points: 14
+    options:
+      - { id: fde, label: "Full-disk encryption" }
+      - { id: rec, label: "Record encryption, with the key outside the database" }
+      - { id: tde, label: "Transparent database encryption" }
+      - { id: tok, label: "Tokenization" }
+      - { id: mask, label: "Static data masking" }
+      - { id: kdf, label: "Salt for each user and key stretching" }
+      - { id: file, label: "File encryption" }
+      - { id: tls, label: "TLS" }
+    items:
+      - { id: r1, text: "1  Lost laptops", accept: [fde], why: "The device is off, and everything on the drive is covered, without a decision by the user." }
+      - { id: r2, text: "2  Curious administrators", accept: [rec], why: "Their queries return only ciphertext for this field." }
+      - { id: r3, text: "3  Stolen backups, application cannot be changed", accept: [tde], why: "The database encrypts its files and backups, and the application does not notice." }
+      - { id: r4, text: "4  Monthly card payments", accept: [tok], why: "The payment provider keeps the number, and the pharmacy stores a stand-in." }
+      - { id: r5, text: "5  Test data", accept: [mask], why: "The copy has the right form and contains no real patients." }
+      - { id: r6, text: "6  Stolen password table", accept: [kdf], why: "The salt prevents shared and prepared work, and stretching makes each guess slow." }
+      - { id: r7, text: "7  Report in a shared folder", accept: [file], why: "The protection stays with the file, whoever can open the folder." }
+  - id: tools
+    kind: match
+    title: "Choose the place for each key"
+    instructions: "Match each key with the most suitable place or rule. Each is used once, and one is not needed."
+    guided: "Ask how many systems use the key. One laptop: a chip in that laptop. An authority that everybody trusts: a tamper-resistant device."
+    hint: "The signing key must exist only once. That excludes one of the options for it."
+    points: 10
+    options:
+      - { id: tpm, label: "Trusted Platform Module" }
+      - { id: hsm, label: "Hardware security module, with approval by several officers" }
+      - { id: kms, label: "Key management system, with access rules and rotation" }
+      - { id: esc, label: "Key escrow with an independent department" }
+      - { id: own, label: "Smart card of its owner, without a copy" }
+      - { id: code, label: "Configuration file in version control" }
+    items:
+      - { id: t1, text: "Disk key of a single laptop", accept: [tpm], why: "It is released only on this laptop and only after an unaltered startup." }
+      - { id: t2, text: "Private key of the company's root authority", accept: [hsm], why: "It is the most valuable key and needs tamper resistance and shared control." }
+      - { id: t3, text: "Keys of 60 applications that encrypt records", accept: [kms], why: "Many keys need an overview, rules and a planned life." }
+      - { id: t4, text: "Pharmacists' keys for encrypted archives that must stay readable after they leave", accept: [esc], why: "The data belongs to the company, so access must not depend on one person." }
+      - { id: t5, text: "Pharmacist's key for signing prescriptions", accept: [own], why: "A second copy would let the pharmacist deny a signature." }
+solution: |
+  **Techniques.** The threat decides. Lost laptop: full disk. Administrator with a login: record. Stolen files: transparent database encryption. Card payments: tokenization. Test data: static masking. Passwords: salt and key stretching. One file in the wrong place: file encryption. TLS is necessary as well, but no requirement is about the network.
+
+  **Keys.** One computer: TPM. The most valuable key: HSM. Many keys: key management system. Encryption keys for company data: escrow. Signing keys: only with their owner. A configuration file in version control is never right.
+mistakes:
+  - "Choosing transparent encryption for requirement 2. It decrypts for every valid login, including the administrator's."
+  - "Choosing escrow for the signing key. Non-repudiation would be lost."
+  - "Choosing encryption for the test data. The developers would need the key and would see real patients."
+lessons: [1.4-encryption-levels, 1.4-hashing-and-signatures, 1.4-key-protection, 1.4-obfuscation-and-blockchain]

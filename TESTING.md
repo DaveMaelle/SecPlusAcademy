@@ -2,8 +2,8 @@
 
 | Suite | Count | Covers |
 |---|---|---|
-| `tests/unit` | 95 | Grading, partial credit, mastery, exam assembly, FSRS, search, coverage, and every question, lab and PBQ key |
-| `tests/db` | 19 | Row-level security, exam clock, submission, stale reviews, export, reset, restore, content updates, account deletion |
+| `tests/unit` | 146 | Grading, partial credit, mastery, exam assembly, FSRS, search, coverage, and every question, lab and PBQ key |
+| `tests/db` | 21 | Row-level security, exam clock, submission, stale reviews, export, reset, restore, content updates, account deletion |
 | `tests/e2e` | 20 | The complete journey in a browser, second device, refresh, lost connection, expired exam, phone layout, database failure |
 
 ```bash
@@ -13,7 +13,7 @@ npm run build && CHROME_PATH=/usr/bin/google-chrome npm run test:e2e
 npm run stack:down
 ```
 
-`STACK_BIN` must hold two release downloads: `auth/` from github.com/supabase/auth and `postgrest` from github.com/PostgREST/postgrest. With Docker, `npx supabase start` works too: write its URL, publishable key and database URL to `/tmp/spa-stack/env`.
+`STACK_BIN` must hold `safeupdate.so`, built from github.com/eradman/pg-safeupdate against the headers of the local PostgreSQL version, because hosted Supabase uses it. It must also hold two release downloads: `auth/` from github.com/supabase/auth and `postgrest` from github.com/PostgREST/postgrest. With Docker, `npx supabase start` works too: write its URL, publishable key and database URL to `/tmp/spa-stack/env`.
 
 **The browser tests delete every account in the database they use.** Point them only at the local stack.
 
