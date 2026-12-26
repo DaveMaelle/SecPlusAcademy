@@ -1,0 +1,1 @@
+export const Door = ({ title, lead, children }: { title: string; lead?: React.ReactNode; children: React.ReactNode }) => <main className="mx-auto grid min-h-dvh max-w-md content-center gap-6 px-5 py-12"><div><p className="mb-6 font-bold">Security+ Academy</p><h1>{title}</h1>{lead && <p className="mt-2 text-soft">{lead}</p>}</div>{children}</main>

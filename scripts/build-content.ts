@@ -126,6 +126,14 @@ for (const p of practicals) {
 }
 diagrams.forEach((d) => { if (!usedDiagrams.has(d.id)) warnings.push(`diagram ${d.id} is not used`) })
 
+// Authored ids give the key away (choice "a", step "s1"), so replace them with opaque ones that stay stable across wording fixes.
+const opaque = (scope: string, id: string) => createHash('sha256').update(`${scope}:${id}`).digest('hex').slice(0, 6)
+questions.forEach((q) => q.choices.forEach((c) => { c.id = opaque(q.id, c.id) }))
+practicals.forEach((p) => p.tasks.forEach((t) => {
+  if (t.kind === 'order') t.items.forEach((i) => { i.id = opaque(`${p.id}/${t.id}`, i.id) })
+  if (t.kind === 'select') t.options.forEach((o) => { o.id = opaque(`${p.id}/${t.id}`, o.id) })
+}))
+
 if (errors.length) { console.error(`\n✗ ${errors.length} content error(s)\n${errors.map((e) => `  - ${e}`).join('\n')}\n`); process.exit(1) }
 
 const out = { manifest, lessons, diagrams, questions, flashcards, practicals, references, misconceptions, termNotes, acronymEntries }

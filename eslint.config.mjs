@@ -5,6 +5,7 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  { files: ['src/app/**/page.tsx'], rules: { 'react-hooks/purity': 'off' } }, // pages are server components rendered once per request, so reading the clock is correct
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

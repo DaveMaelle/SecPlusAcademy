@@ -23,7 +23,7 @@ DATABASE_URL=$DB
 X
 (cd "$STACK_BIN/auth" && env GOTRUE_DB_DRIVER=postgres DATABASE_URL="postgres://supabase_auth_admin@127.0.0.1:54322/postgres" GOTRUE_JWT_SECRET="$JWT_SECRET" \
   GOTRUE_JWT_AUD=authenticated GOTRUE_JWT_DEFAULT_GROUP_NAME=authenticated GOTRUE_JWT_ADMIN_ROLES=service_role GOTRUE_JWT_EXP=3600 GOTRUE_API_HOST=127.0.0.1 PORT=54323 \
-  API_EXTERNAL_URL=http://127.0.0.1:54321/auth/v1 GOTRUE_SITE_URL=http://127.0.0.1:3000 GOTRUE_DISABLE_SIGNUP=true GOTRUE_EXTERNAL_EMAIL_ENABLED=true GOTRUE_MAILER_AUTOCONFIRM=true \
+  API_EXTERNAL_URL=http://127.0.0.1:54321/auth/v1 GOTRUE_SITE_URL=http://127.0.0.1:3000 GOTRUE_DISABLE_SIGNUP=false GOTRUE_EXTERNAL_EMAIL_ENABLED=true GOTRUE_MAILER_AUTOCONFIRM=true \
   GOTRUE_LOG_LEVEL=warn setsid bash -c './auth migrate && exec ./auth serve' > "$STACK_DATA/auth.log" 2>&1 & echo $! > "$STACK_DATA/auth.pid")
 for i in $(seq 60); do curl -sf http://127.0.0.1:54323/health >/dev/null && break; sleep 0.5; done
 if [ "${FRESH:-}" ]; then for f in "$ROOT"/supabase/migrations/*.sql; do psql "$DB" -qv ON_ERROR_STOP=1 -1 -f "$f"; done; fi
