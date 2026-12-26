@@ -1,0 +1,32 @@
+id: change-process
+title: The life of one change
+alt: A change moves from request, through impact analysis and testing, to approval, then to a maintenance window. After the change, it is checked. If the check fails, the backout plan restores the old state. If it passes, documentation is updated and the change is closed.
+width: 760
+height: 330
+nodes:
+  - { id: req, label: "Request", sub: "owner, reason", x: 10, y: 30, w: 134, h: 60, tone: one }
+  - { id: imp, label: "Impact analysis", sub: "what could break?", x: 184, y: 30, w: 150, h: 60, tone: one }
+  - { id: tst, label: "Test", sub: "results on record", x: 374, y: 30, w: 134, h: 60, tone: one }
+  - { id: app, label: "Approval", sub: "risk accepted", x: 548, y: 30, w: 150, h: 60, tone: accent }
+  - { id: win, label: "Maintenance window", sub: "follow the procedure", x: 534, y: 140, w: 178, h: 60, tone: two }
+  - { id: chk, label: "Does it work?", sub: "agreed checks", x: 316, y: 140, w: 150, h: 60, tone: three }
+  - { id: bo, label: "Back out", sub: "return to the old state", x: 90, y: 140, w: 170, h: 60, tone: four }
+  - { id: doc, label: "Document and close", sub: "diagrams, procedures, versions", x: 266, y: 256, w: 250, h: 60, tone: two }
+edges:
+  - { id: e1, from: req, to: imp }
+  - { id: e2, from: imp, to: tst }
+  - { id: e3, from: tst, to: app }
+  - { id: e4, from: app, to: win }
+  - { id: e5, from: win, to: chk }
+  - { id: e6, from: chk, to: bo, label: "no", labelAt: [288, 160] }
+  - { id: e7, from: chk, to: doc, label: "yes", labelAt: [412, 232] }
+  - { id: e8, from: bo, to: imp, dashed: true }
+steps:
+  - { title: "1. Request", text: "Somebody owns the change and says what will change, where and why. A change with no owner has nobody to answer for it.", show: [req] }
+  - { title: "2. Impact analysis", text: "Work out what depends on this, who is affected, what it does to security, and how bad a failure would be.", show: [req, e1, imp] }
+  - { title: "3. Test", text: "Try it somewhere that is not production. Write down the results, including the test of going back.", show: [imp, e2, tst] }
+  - { title: "4. Approval", text: "Somebody with authority reads the request, the impact and the test results, and accepts the risk that remains.", show: [tst, e3, app] }
+  - { title: "5. Maintenance window", text: "Carry it out at the agreed time by following the written procedure, with the right people available.", show: [app, e4, win] }
+  - { title: "6. Check", text: "Run the checks that were agreed in advance. 'It seems fine' is not a check.", show: [win, e5, chk] }
+  - { title: "7. If it fails, back out", text: "At the agreed decision point, return to the previous state. Then go back to the analysis to find out why.", show: [chk, e6, bo, e8, imp] }
+  - { title: "8. Document and close", text: "Update the diagrams, procedures and version records. Until then, the change is not finished.", show: [chk, e7, doc] }

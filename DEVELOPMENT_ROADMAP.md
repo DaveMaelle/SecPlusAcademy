@@ -4,7 +4,7 @@
 |---|---|---|
 | 0 | Manifest, architecture, schema, standards | Done |
 | 1 | Sign-in, database, layout, lesson reader, progress, tests | Done |
-| 2 | Domain 1 | 1.1 and 1.2 done. **Next: 1.3, then 1.4** |
+| 2 | Domain 1 | 1.1, 1.2 and 1.3 done. **Next: 1.4** |
 | 3 | Domain 2 (150 topics) | Not started |
 | 4 | Domain 3 (129 topics), with the ports trainer | Not started |
 | 5 | Domain 4 (246 topics) | Not started |
@@ -13,9 +13,7 @@
 | 8 | Study planner, readiness, AI tutor | Mastery, FSRS and mistake notebook done early |
 | 9 | Full audit, outside technical review, final tests | Not started |
 
-## Next: objectives 1.3 and 1.4
-
-**1.3 Change management** (21 topics), two lessons: the process and its business side; technical effects, documentation and version control. Lab: review a change request, find what is missing, and order the steps. Good link to network change windows.
+## Next: objective 1.4
 
 **1.4 Cryptography** (42 topics), six or seven lessons: symmetric encryption and levels of encryption; asymmetric encryption and key exchange; hashing, salting and key stretching; digital signatures (builds on the workflow in 1.2); certificates, chains, CRL and OCSP; hardware tools and key management; obfuscation, blockchain and public ledgers. Labs: validate a certificate chain, troubleshoot TLS.
 

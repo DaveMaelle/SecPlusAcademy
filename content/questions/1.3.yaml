@@ -1,0 +1,289 @@
+- id: q-1.3-001
+  topics: [1.3/business-processes-impacting-security-operation/impact-analysis, 1.3/technical-implications/dependencies]
+  lesson: 1.3-change-process#impact-analysis
+  style: first-action
+  difficulty: 3
+  seconds: 80
+  scenario: "An administrator wants to move a file server to new hardware next month. The hardware has arrived, and a colleague suggests booking the maintenance window straight away."
+  stem: "What should be done FIRST?"
+  choices:
+    - { id: a, text: "Find out which systems and people rely on the file server", correct: true, why: "The impact analysis decides the length of the window, who has to be told, what to test and how to go back." }
+    - { id: b, text: "Book the window, so that users have as much notice as possible", why: "Nobody knows yet how long the work takes or which hours are bad, so the booking would be a guess.", tempting: "Early notice is considerate, and windows fill up.", when: "It is right once the duration and the busy periods are known." }
+    - { id: c, text: "Ask the change board to approve the move in principle", why: "The board needs the impact, the test results and a way back before it can judge the risk.", tempting: "Approval is a well-known step, and getting it early feels safe.", when: "It is right after the analysis and the tests are complete." }
+    - { id: d, text: "Write the announcement for the staff who use the server", why: "Until the analysis is done, you do not know who all of the users are or what will affect them.", tempting: "Communication is often forgotten, so starting early seems wise.", when: "It is right after the window has been set." }
+  explanation: "Timing, testing, communication and approval all depend on knowing what the change touches. That is why impact analysis comes first. The other choices are correct steps in the wrong order."
+  clues: ["FIRST asks for the step that the others rely on", "'suggests booking ... straight away' skips the analysis"]
+  misconception: dependency-blindness
+  refs: [comptia-sy0-701, nist-glossary-sia]
+- id: q-1.3-002
+  topics: [1.3/business-processes-impacting-security-operation/backout-plan, 1.3/business-processes-impacting-security-operation/maintenance-window]
+  lesson: 1.3-change-process#backout-plan
+  style: calculation
+  difficulty: 3
+  seconds: 90
+  scenario: "A database upgrade has a maintenance window from 01:00 to 05:00. The backout takes 70 minutes, and the checks that follow it take 20 minutes. At 03:20, the upgrade is still failing."
+  stem: "What is the latest time at which the team can start the backout and still finish inside the window?"
+  choices:
+    - { id: a, text: "03:30", correct: true, why: "The backout and its checks need 90 minutes. 05:00 minus 90 minutes is 03:30." }
+    - { id: b, text: "03:50", why: "This leaves 70 minutes for the backout and no time for the checks that show it worked.", tempting: "70 minutes is the number given for the backout itself.", when: "It is right if the 70 minutes already included the checks." }
+    - { id: c, text: "04:40", why: "This reserves only the 20 minutes for checks and forgets the backout.", tempting: "It looks like the final step before the window closes.", when: "It is the latest moment to begin the checks, not the backout." }
+    - { id: d, text: "05:00", why: "The window ends then. The system would be unavailable for another 90 minutes.", tempting: "The window belongs to the change, so using all of it seems fair.", when: "It is never right, because a backout needs time of its own." }
+  explanation: "Work back from the end of the window: 05:00 minus 20 minutes for checks is 04:40, and minus 70 minutes for the backout is 03:30. At 03:20, the team has ten minutes left to decide."
+  clues: ["Both the backout and the checks take time", "'still finish inside the window' includes the checks"]
+  misconception: backout-vs-backup
+  refs: [comptia-sy0-701]
+- id: q-1.3-003
+  topics: [1.3/business-processes-impacting-security-operation/backout-plan]
+  lesson: 1.3-change-process#backout-plan
+  style: best-answer
+  difficulty: 3
+  seconds: 80
+  scenario: "A change request for an online shop says: 'Backout: we have last night's backup.' The change starts at 09:00, and customers place about 200 orders an hour."
+  stem: "Why is this backout plan NOT adequate?"
+  choices:
+    - { id: a, text: "It gives no trigger or steps, and restoring would lose the morning's orders", correct: true, why: "A backup is only a copy. The plan has to say when and how to go back, and what happens to data created since the copy was made." }
+    - { id: b, text: "Backups may only be used after hardware has failed", why: "There is no such rule. Backups can support a backout if the plan deals with the data that came later.", tempting: "People often think of backups together with broken disks.", when: "It could fit a contract that limits the use of a particular backup service." }
+    - { id: c, text: "The backup should have been made one week before the change", why: "An older copy would lose even more. Newer is better.", tempting: "It sounds careful to have a copy from before any preparations.", when: "Keeping several older copies helps when a problem may have been present for days." }
+    - { id: d, text: "A plan to go back is unnecessary if the change was tested", why: "Tests lower the chance of failure and do not remove it, so a way back is still needed.", tempting: "Good test results do give confidence.", when: "It is never right for a change to a production system." }
+  explanation: "A backout plan needs a trigger, a decision point, a decision maker and steps. Here there is a second problem: the orders placed after the backup. The plan would have to stop orders during the change, or save the new ones separately before restoring."
+  clues: ["'200 orders an hour' points at data created after the backup", "The request names a copy and no steps"]
+  misconception: backout-vs-backup
+  refs: [comptia-sy0-701]
+- id: q-1.3-004
+  topics: [1.3/business-processes-impacting-security-operation/ownership, 1.3/business-processes-impacting-security-operation/stakeholders]
+  lesson: 1.3-change-process#ownership
+  style: scenario
+  difficulty: 2
+  seconds: 60
+  scenario: "A temporary firewall rule was added for a project in March. In November, an audit finds it still active. Four teams were involved in the project, and each says that another team was going to remove the rule."
+  stem: "Which part of change management failed?"
+  choices:
+    - { id: a, text: "Ownership", correct: true, why: "Nobody was named as responsible for the rule until it was removed, so each team relied on another." }
+    - { id: b, text: "Test results", why: "Nothing suggests that the rule did not work or was not tested. It stayed for too long.", tempting: "Testing is a common gap in change requests.", when: "It is right if the rule had caused a failure that a test would have shown." }
+    - { id: c, text: "Maintenance window", why: "The time at which the rule was added is not the problem.", tempting: "The scenario mentions dates.", when: "It is right if the rule had been added in the middle of a busy day and caused an interruption." }
+    - { id: d, text: "Stakeholders", why: "The four teams knew about the rule. What was missing was one person who answered for it.", tempting: "Several teams were involved, and they did not coordinate.", when: "It is right if an affected team had never been told about the rule." }
+  explanation: "When four teams share a task, nobody has it. Ownership means one named person who answers for the change until it is closed, and that includes removing anything temporary."
+  clues: ["'each says that another team' describes missing responsibility", "Everybody knew, so it is not a lack of information"]
+  misconception: owner-vs-stakeholder
+  refs: [comptia-sy0-701]
+- id: q-1.3-005
+  topics: [1.3/business-processes-impacting-security-operation/stakeholders, 1.3/business-processes-impacting-security-operation/maintenance-window]
+  lesson: 1.3-change-process#stakeholders
+  style: scenario
+  difficulty: 3
+  seconds: 80
+  scenario: "A manufacturer updates its label printing system on Saturday at 10:00, because the office is closed. The update is approved and works as planned. The warehouse, which ships on Saturdays, cannot print labels for three hours."
+  stem: "What would MOST likely have prevented the problem?"
+  choices:
+    - { id: a, text: "Asking the warehouse about its working hours before setting the window", correct: true, why: "The warehouse is a stakeholder, and it knew something that the planners did not." }
+    - { id: b, text: "Testing the update more thoroughly on a separate system", why: "The update worked. The problem was the time at which it was done.", tempting: "More testing is good advice for most failed changes.", when: "It is right if the update itself had caused an error." }
+    - { id: c, text: "Getting a second approval from the office manager", why: "The office manager has no reason to know about warehouse shifts. Another signature adds no information.", tempting: "Extra approval sounds like extra safety.", when: "It is right if the change had been approved by somebody without the authority." }
+    - { id: d, text: "Keeping a full backup of the label printing system", why: "Nothing was lost or damaged. A backup would not have printed any labels during those hours.", tempting: "A backup belongs to a careful preparation.", when: "It is right if the update had destroyed data." }
+  explanation: "The planners looked at when the office is closed and not at who uses the system. Finding the stakeholders is how you discover such facts. Good windows come from asking, and not from assuming that weekends are quiet."
+  clues: ["'works as planned' rules out testing", "'because the office is closed' reveals the assumption"]
+  misconception: owner-vs-stakeholder
+  refs: [comptia-sy0-701]
+- id: q-1.3-006
+  topics: [1.3/business-processes-impacting-security-operation/approval-process, 1.3/business-processes-impacting-security-operation]
+  lesson: 1.3-change-process#when-it-cannot-wait
+  style: best-answer
+  difficulty: 3
+  seconds: 90
+  scenario: "On Wednesday evening, a supplier releases a patch for a flaw that attackers are already using against the company's remote access gateway. The change board meets on Monday."
+  stem: "What is the BEST course of action?"
+  choices:
+    - { id: a, text: "Use the emergency process: quick approval, a short test, a way back, and full records afterwards", correct: true, why: "It matches the urgency and keeps the questions that protect the company." }
+    - { id: b, text: "Wait for Monday's meeting, because every change needs the board's approval", why: "Five days of exposure to a flaw that is being attacked is a greater risk than a faster approval.", tempting: "Following the normal process looks like the disciplined choice.", when: "It is right for changes that are not urgent." }
+    - { id: c, text: "Install the patch at once and tell the board about it on Monday", why: "Nobody has accepted the risk or prepared a way back. If the gateway fails, all remote staff are cut off.", tempting: "Speed matters, and the patch comes from the supplier.", when: "It could be justified only if nobody with authority can be reached and harm is happening at that moment." }
+    - { id: d, text: "Switch the gateway off until the board has met on Monday", why: "It closes the hole and stops all remote work for five days. Somebody would have to approve that change as well.", tempting: "It removes the exposure completely.", when: "It is right for a short time, if attacks are succeeding and no patch exists." }
+  explanation: "Change management has to work at different speeds. The emergency path shortens each step and keeps all of them: somebody accepts the risk, somebody checks, and there is a way back. The complete paperwork follows."
+  clues: ["'already using' makes waiting dangerous", "'BEST' asks you to balance speed and control"]
+  misconception: emergency-skips-process
+  refs: [comptia-sy0-701, nist-sp-800-40r4]
+- id: q-1.3-007
+  topics: [1.3/business-processes-impacting-security-operation/approval-process, 1.3/business-processes-impacting-security-operation/test-results]
+  lesson: 1.3-change-process#test-results
+  style: troubleshooting
+  difficulty: 3
+  seconds: 90
+  scenario: "The change board unanimously approved an update to a payment system. The request said, 'Tested successfully.' In production, the update failed as soon as 3,000 users logged in. The test system had been used by two people."
+  stem: "What should the board ask for in future requests of this kind?"
+  choices:
+    - { id: a, text: "A description of how the test differed from production", correct: true, why: "The approvers accepted a risk that they could not see. Knowing the limits of the test would have shown it." }
+    - { id: b, text: "Approval from two boards for each payment system change", why: "A second group with the same incomplete information would have reached the same decision.", tempting: "An important system seems to deserve more signatures.", when: "It is right when separate groups have separate knowledge, such as privacy and operations." }
+    - { id: c, text: "A longer maintenance window for each payment system change", why: "More time would not have revealed the problem, which appeared when users returned.", tempting: "The failure happened just after the change.", when: "It is right when the work or the backout did not fit into the window." }
+    - { id: d, text: "A signed statement that the update cannot fail", why: "Nobody can honestly promise that, and a signature is not evidence.", tempting: "It would make somebody responsible.", when: "It is never useful. Ownership is assigned by naming an owner." }
+  explanation: "Approval is only as good as the information behind it. 'Tested successfully' hid the fact that the test had two users. Test results should say what was tried, what happened, and how the test system differs from the real one."
+  clues: ["3,000 users against two", "The board was unanimous, so approval was not the weak point"]
+  misconception: approval-vs-testing
+  refs: [comptia-sy0-701]
+- id: q-1.3-008
+  topics: [1.3/business-processes-impacting-security-operation/standard-operating-procedure]
+  lesson: 1.3-change-process#standard-operating-procedure
+  style: control-selection
+  difficulty: 2
+  seconds: 60
+  scenario: "Five technicians add new user accounts. Each does it differently: some forget to set an end date for contractors, and others grant too many permissions."
+  stem: "Which measure addresses the cause MOST directly?"
+  choices:
+    - { id: a, text: "A standard operating procedure for creating accounts", correct: true, why: "One written set of steps makes the result the same whoever does the work." }
+    - { id: b, text: "A maintenance window for creating accounts", why: "Doing the work at a fixed time does not make it consistent.", tempting: "It is part of change management.", when: "It is right for work that interrupts users." }
+    - { id: c, text: "A backout plan for each new account", why: "It would help to undo a mistake and does not prevent the next one.", tempting: "It deals with the consequences of errors.", when: "It is right for changes that could stop a system from working." }
+    - { id: d, text: "Board approval for each new account", why: "It would slow down a routine task, and the board would not see the missing end date.", tempting: "Closer control seems to be needed.", when: "It is right for accounts with unusual or powerful rights." }
+  explanation: "The problem is variation in a repeated task. A standard operating procedure fixes the steps, such as setting an end date and choosing the right role. It also allows routine work to be approved in advance."
+  clues: ["'Each does it differently'", "Creating accounts is repeated, routine work"]
+  misconception: approval-vs-testing
+  refs: [comptia-sy0-701]
+- id: q-1.3-009
+  topics: [1.3/technical-implications/allow-lists-deny-lists]
+  lesson: 1.3-technical-implications#allow-lists-and-deny-lists
+  style: control-selection
+  difficulty: 3
+  seconds: 80
+  scenario: "A cinema chain has 400 ticket kiosks. Each one runs the same three programs and never needs any others. Last month, malware that no antivirus product recognized yet infected 30 kiosks."
+  stem: "Which measure would BEST prevent this kind of infection?"
+  choices:
+    - { id: a, text: "An allow list containing the three programs", correct: true, why: "Anything else is blocked, including malware that nobody has seen before. Three programs are easy to maintain." }
+    - { id: b, text: "A deny list containing the malware that was found", why: "It would block that one file. The next unknown program would still run.", tempting: "It deals directly with what was found.", when: "It is right as a quick step on computers where people need many different programs." }
+    - { id: c, text: "A deny list that is updated every hour", why: "However often it is updated, a deny list permits everything that nobody has reported yet.", tempting: "Fast updates close much of the gap.", when: "It is right where an allow list is impractical, such as general web browsing." }
+    - { id: d, text: "A weekly restart of every kiosk", why: "A restart may remove malware that lives only in memory. It does not keep it from running.", tempting: "Restarting returns a device to a known state in some designs.", when: "It is right for kiosks that load a clean image each time they start." }
+  explanation: "The deciding question is what happens to something unknown. The malware was unknown, so a deny list could not name it. The kiosks have a small and fixed set of programs, which is the ideal case for an allow list."
+  clues: ["'never needs any others' makes an allow list practical", "'no antivirus product recognized yet' means the item was on no list"]
+  misconception: allow-vs-deny-default
+  refs: [comptia-sy0-701, nist-sp-800-167]
+- id: q-1.3-010
+  topics: [1.3/technical-implications/allow-lists-deny-lists, 1.3/technical-implications]
+  lesson: 1.3-technical-implications#allow-lists-and-deny-lists
+  style: config-interpretation
+  difficulty: 4
+  seconds: 110
+  scenario: |
+    A firewall in front of a server segment has these rules. They are checked from top to bottom.
+
+    ```
+    10  deny    tcp  any             10.20.0.0/24   port 23
+    20  deny    tcp  any             10.20.0.0/24   port 3389
+    30  permit  ip   10.0.0.0/8      10.20.0.0/24
+    40  deny    ip   any             any
+    ```
+
+    An auditor writes: "For internal users, this rule set works like a deny list."
+  stem: "Is the auditor right?"
+  choices:
+    - { id: a, text: "Yes, because rule 30 permits internal users everything that rules 10 and 20 do not name", correct: true, why: "For an internal address, any port except 23 and 3389 is permitted, including ones that nobody thought about." }
+    - { id: b, text: "No, because rule 40 denies everything that has not been permitted", why: "Rule 40 applies to outsiders. Traffic from internal addresses matches rule 30 first and never reaches it.", tempting: "A final 'deny any' is the sign of an allow list.", when: "It is right for traffic that comes from outside 10.0.0.0/8." }
+    - { id: c, text: "No, because a rule set with a permit rule is always an allow list", why: "What counts is the treatment of unknown traffic, and not whether the word 'permit' appears.", tempting: "'Permit' and 'allow' mean the same thing.", when: "It is right if the permit rules named only specific services." }
+    - { id: d, text: "Yes, because the rule set contains more deny rules than permit rules", why: "The answer happens to be yes, but the number of rules has nothing to do with it.", tempting: "Three of the four rules say 'deny'.", when: "Counting rules never decides the question." }
+  explanation: "Follow one unknown case: an internal computer connects to port 8443. Rules 10 and 20 do not match, and rule 30 permits it. What is unknown gets through, so internal users face a deny list. To turn it into an allow list, replace rule 30 with rules for the specific services that are needed."
+  clues: ["'For internal users' limits the question to 10.0.0.0/8", "Test a port that no rule mentions"]
+  misconception: allow-vs-deny-default
+  refs: [comptia-sy0-701]
+- id: q-1.3-011
+  topics: [1.3/technical-implications/service-restart]
+  lesson: 1.3-technical-implications#service-restart
+  style: log-interpretation
+  difficulty: 3
+  seconds: 90
+  scenario: |
+    A scanner still reports a flaw on a server that was patched yesterday. The administrator checks:
+
+    ```
+    installed package : mailgate 4.2.9   (fixed in 4.2.8 and later)
+    running process   : mailgate 4.2.6   started 41 days ago
+    configuration     : test passed, no errors
+    ```
+  stem: "What is the MOST likely explanation?"
+  choices:
+    - { id: a, text: "The service was not restarted, so the old version is still running", correct: true, why: "The new files are on the disk, and the process that started 41 days ago still uses the old code in memory." }
+    - { id: b, text: "The scanner is wrong, because the installed version contains the fix", why: "The scanner tests what is running and answering on the network, and that is 4.2.6.", tempting: "The installed version really is fixed, and scanners do make mistakes.", when: "It is right if the running process were 4.2.8 or later." }
+    - { id: c, text: "The patch was meant for a different product and has no effect", why: "The package has the same name, and its version shows the fix.", tempting: "Installing the wrong patch does happen.", when: "It is right if the installed package had a different name." }
+    - { id: d, text: "A mistake in the configuration is keeping the fix from working", why: "The configuration test passed, and the flaw is in the program code.", tempting: "Configuration mistakes cause many failures.", when: "It is right if the service had failed to start after the change." }
+  explanation: "Compare the installed version with the running one. They differ, and the start time is older than the patch. The remedy is a planned service restart and then a check of the running version. A passed configuration test is a good sign that it will start again."
+  clues: ["'started 41 days ago' is before the patch", "Installed 4.2.9, running 4.2.6"]
+  misconception: restart-scope
+  refs: [comptia-sy0-701, nist-sp-800-40r4]
+- id: q-1.3-012
+  topics: [1.3/technical-implications/application-restart, 1.3/technical-implications/downtime, 1.3/technical-implications/dependencies]
+  lesson: 1.3-technical-implications#application-restart
+  style: troubleshooting
+  difficulty: 3
+  seconds: 80
+  scenario: "After planned maintenance, an administrator starts a three-part shop application in this order: website, application server, database. The website shows errors, although nothing in the settings was changed."
+  stem: "What should the administrator do FIRST?"
+  choices:
+    - { id: a, text: "Restart the parts in order: database, then application server, then website", correct: true, why: "Each part needs the one below it. The website and the application server started before the database was available." }
+    - { id: b, text: "Restore the application from the backup made before the maintenance", why: "Nothing suggests damaged data or changed files. A restore takes long and could lose data.", tempting: "The errors appeared after the maintenance, so going back seems logical.", when: "It is right if files or data had been damaged." }
+    - { id: c, text: "Reinstall the website, because it is the part that shows errors", why: "The website reports the problem, but the cause is a part that it depends on.", tempting: "The errors are visible there.", when: "It is right if the website still failed after a start in the correct order and its files were damaged." }
+    - { id: d, text: "Extend the maintenance window and wait for the errors to clear", why: "Some programs reconnect by themselves and many do not. Waiting is not a repair.", tempting: "Systems sometimes need a few minutes after a restart.", when: "It is right for a few minutes when a database is known to start slowly." }
+  explanation: "The order was exactly the wrong way around. In a restart, begin with what everything else depends on. Nothing was changed, so the quickest and least risky step is a restart in the right order."
+  clues: ["The start order is given in the scenario for a reason", "'nothing in the settings was changed' rules out most other causes"]
+  misconception: dependency-blindness
+  refs: [comptia-sy0-701]
+- id: q-1.3-013
+  topics: [1.3/technical-implications/legacy-applications, 1.3/technical-implications/dependencies]
+  lesson: 1.3-technical-implications#legacy-applications
+  style: control-selection
+  difficulty: 4
+  seconds: 110
+  scenario: "A company wants to disable an outdated encryption protocol on all of its servers. One customs application from 2009 works only with that protocol. The supplier no longer exists. The replacement will be ready in five months, and customs clearance cannot stop."
+  stem: "Which plan is BEST?"
+  choices:
+    - { id: a, text: "Disable the protocol everywhere except on one isolated server that hosts the customs application", correct: true, why: "It removes the weakness from all other servers, and the remaining risk is contained, documented and temporary." }
+    - { id: b, text: "Keep the protocol on all servers until the replacement is ready in five months", why: "One application would keep every server exposed for five months.", tempting: "It avoids any interruption and is easy to manage.", when: "It is right only if the application really used all of those servers." }
+    - { id: c, text: "Disable the protocol everywhere now and process customs papers by hand", why: "The scenario says that clearance cannot stop. Five months of manual work is a large risk to the business.", tempting: "It is the most secure choice from a technical point of view.", when: "It is right if the protocol were being attacked and manual work were possible." }
+    - { id: d, text: "Ask the supplier for a version that works with a newer protocol", why: "There is nobody left to ask, so this plan could never start, and every server would stay exposed meanwhile.", tempting: "It would solve the cause and not only the symptom.", when: "It is right for a legacy application whose supplier still supports it." }
+  explanation: "One legacy dependency should not decide the security of everything else. Limit the exception to where it is needed, isolate it, and record an owner and an end date. This is a compensating control for a system that cannot be changed yet."
+  clues: ["'works only with that protocol' creates the exception", "'cannot stop' and 'no longer exists' each rule out one choice"]
+  misconception: compensating-vs-corrective
+  refs: [comptia-sy0-701]
+- id: q-1.3-014
+  topics: [1.3/technical-implications/restricted-activities]
+  lesson: 1.3-technical-implications#restricted-activities
+  style: next-action
+  difficulty: 3
+  seconds: 80
+  scenario: "During an approved window to patch the web server, an engineer notices that the mail server lacks the same patch. The patch is not being exploited at the moment. There is time left in the window."
+  stem: "What should the engineer do NEXT about the mail server?"
+  choices:
+    - { id: a, text: "Report the finding and submit a new change request", correct: true, why: "The approval covers the web server. The mail server needs its own analysis, users warned and a way back." }
+    - { id: b, text: "Patch it now, because the window is still open", why: "The window sets the time and not the scope. Nobody has checked what this would do to the mail server.", tempting: "It saves a second window and closes a hole sooner.", when: "It is right if the request had listed both servers." }
+    - { id: c, text: "Patch it now, and add it to the request afterwards", why: "Changing the request later hides the fact that the work was not approved.", tempting: "The records would look complete.", when: "Records written afterwards belong to the emergency process, which needs an urgent reason and an approval." }
+    - { id: d, text: "Ignore it, because it is outside the approved request", why: "The scope limits what may be changed. It does not limit what should be reported.", tempting: "It respects the limits of the approval.", when: "It is right only if the finding is already recorded and planned." }
+  explanation: "A window is permission to do certain things at a certain time. The mail server is not one of them. Because nobody is attacking the flaw now, the normal path is fast enough. Staying silent would be a mistake too."
+  clues: ["'approved window to patch the web server' defines the scope", "'not being exploited' rules out the emergency path"]
+  misconception: emergency-skips-process
+  refs: [comptia-sy0-701]
+- id: q-1.3-015
+  topics: [1.3/documentation, 1.3/documentation/updating-diagrams, 1.3/documentation/updating-policies-procedures]
+  lesson: 1.3-technical-implications#documentation
+  style: scenario
+  difficulty: 3
+  seconds: 80
+  scenario: "During an attack, responders disconnect the link to a supplier shown on the network diagram. The attacker stays connected through a second link, which was added in June. The June change was approved, tested and closed as successful."
+  stem: "Which step was missing when the June change was closed?"
+  choices:
+    - { id: a, text: "Updating the network diagram", correct: true, why: "The responders trusted a diagram that no longer matched the network." }
+    - { id: b, text: "Approval by the owner of the supplier link", why: "The change was approved. The problem is that the result was not recorded where responders would look.", tempting: "A second link to a supplier is a decision that needs authority.", when: "It is right if the link had been added without permission." }
+    - { id: c, text: "A test of the new link before it was used", why: "The link was tested, and it worked.", tempting: "Testing is often the missing step.", when: "It is right if the link had failed or interfered with something." }
+    - { id: d, text: "A backout plan for the new link", why: "Nothing had to be undone in June, and it would not have told the responders about the link.", tempting: "The responders wanted to cut the connection quickly.", when: "It is right if the change had failed and could not be reversed." }
+  explanation: "A change is finished only when the documentation shows the system as it is. The incident response procedure probably needed the same update, because it listed which links to cut."
+  clues: ["'shown on the network diagram' and 'a second link'", "'approved, tested and closed' rules out the other steps"]
+  misconception: docs-after-the-fact
+  refs: [comptia-sy0-701, nist-sp-800-128]
+- id: q-1.3-016
+  topics: [1.3/version-control]
+  lesson: 1.3-technical-implications#version-control
+  style: control-selection
+  difficulty: 2
+  seconds: 60
+  scenario: "Remote users lost their connection on Tuesday. The firewall is backed up every Sunday. The team wants to see exactly which lines changed since Monday, who changed them and why."
+  stem: "What would provide this information?"
+  choices:
+    - { id: a, text: "Version control for the firewall configuration", correct: true, why: "It records each change with its author, time and comment, and can compare two versions line by line." }
+    - { id: b, text: "A daily backup in place of a weekly one", why: "It would supply a closer copy for comparison. It does not say who made the change or why.", tempting: "A backup from Monday would make a comparison possible.", when: "It is right for restoring the firewall after a failure." }
+    - { id: c, text: "A longer maintenance window on Tuesdays", why: "The length of a window records nothing.", tempting: "It is part of change management, and the change happened on a Tuesday.", when: "It is right if work had to be stopped for lack of time." }
+    - { id: d, text: "A stricter deny list on the firewall", why: "It would change what is blocked, and it does not describe earlier changes.", tempting: "It is a firewall setting.", when: "It is right for blocking particular known traffic." }
+  explanation: "Three questions are asked: which lines, who and why. A backup can help with the first. Version control answers all three, and returning to Monday's version takes one step."
+  clues: ["'who changed them and why' goes beyond a copy", "'exactly which lines' asks for a comparison"]
+  misconception: version-control-vs-backup
+  refs: [comptia-sy0-701, git-about-vc]

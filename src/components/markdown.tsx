@@ -18,7 +18,7 @@ const directives = () => (tree: unknown) => visit(tree as never, (n: Node) => {
 })
 const Anchor = ({ href = '', children }: React.ComponentProps<'a'>) => (href.startsWith('/') || href.startsWith('#') ? <Link href={href}>{children}</Link> : <a href={href} rel="noreferrer" target="_blank">{children}</a>)
 
-/** Renders our own reviewed content. `official` maps a heading anchor to the official topics it covers. */
+/** Renders our own reviewed content. Formulas use $$…$$ only, so that "$900 … $9,000" stays money. `official` maps a heading anchor to the official topics it covers. */
 export function Prose({ children, official, inline }: { children: string; official?: Map<string, string>; inline?: boolean }) {
   const heading = (Tag: 'h2' | 'h3') => function Heading({ id, children: c }: { id?: string; children?: React.ReactNode }) { const o = id && official?.get(id); return <><Tag id={id}>{c}</Tag>{o && <p className="!mt-1 font-sans text-sm text-soft">{o}</p>}</> }
   const components = {
@@ -28,5 +28,5 @@ export function Prose({ children, official, inline }: { children: string; offici
     'diagram-slot': ({ node }: { node?: { properties?: { figure?: string } } }) => { const d = diagramById.get(node?.properties?.figure ?? ''); return d ? <DiagramView d={d} /> : null },
     ...(inline ? { p: (p: React.ComponentProps<'p'>) => <>{p.children}</> } : {}),
   } as unknown as Components
-  return <Markdown remarkPlugins={[remarkGfm, remarkMath, remarkDirective, directives]} rehypePlugins={[rehypeSlug, rehypeKatex]} components={components}>{children}</Markdown>
+  return <Markdown remarkPlugins={[remarkGfm, [remarkMath, { singleDollarTextMath: false }], remarkDirective, directives]} rehypePlugins={[rehypeSlug, rehypeKatex]} components={components}>{children}</Markdown>
 }

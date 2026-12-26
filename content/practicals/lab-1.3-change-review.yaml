@@ -1,0 +1,127 @@
+id: lab-1.3-change-review
+kind: lab
+objective: "1.3"
+title: "Review a risky change at Tern Island Ferries"
+topics: [1.3/business-processes-impacting-security-operation/impact-analysis, 1.3/business-processes-impacting-security-operation/ownership, 1.3/business-processes-impacting-security-operation/stakeholders, 1.3/business-processes-impacting-security-operation/test-results, 1.3/business-processes-impacting-security-operation/backout-plan, 1.3/business-processes-impacting-security-operation/maintenance-window, 1.3/business-processes-impacting-security-operation/approval-process, 1.3/technical-implications/dependencies, 1.3/technical-implications/allow-lists-deny-lists, 1.3/technical-implications/legacy-applications, 1.3/technical-implications/service-restart, 1.3/documentation/updating-diagrams]
+difficulty: 3
+minutes: 30
+goals:
+  - Judge each part of a real-looking change request
+  - Use a connection log to find dependencies that the request missed
+  - Work out a safe window and decision point
+scenario: |
+  Tern Island Ferries is a fictional company. You sit on its change board. A request has arrived to move the login service to a new server. Your job is to review it before anybody approves it. All names, addresses and logs are synthetic.
+diagram: dependency-map
+evidence:
+  - type: text
+    title: "Change request CR-0417"
+    body: |
+      Title         Move login service from 10.4.1.20 to 10.4.1.80
+      Owner         I. Marsh, infrastructure
+      Reason        Old server is out of support
+      Affected      Booking website, staff email
+      Tested        Yes. Staff email and booking website logged in on the test network, 12 Dec
+      Window        Sunday 00:30 to 03:00
+      Duration      Move 60 min, checks 15 min
+      Backout       "Switch the old server back on" (45 min, plus the same 15 min checks)
+      Approvals     Requested by I. Marsh. Approved by I. Marsh
+  - type: log
+    title: "Connections to 10.4.1.20 in the last 30 days (synthetic summary)"
+    body: |
+      source        name               logins   target used        last seen
+      10.4.2.11     booking-web        41,882   login.tern.local   today 09:12
+      10.4.2.30     staff-mail         18,204   login.tern.local   today 09:14
+      10.4.7.5      gate-scanners       6,310   10.4.1.20          today 05:41
+      10.4.9.2      fuel-terminal-2008    112   10.4.1.20          Sun 01:10
+      10.4.2.44     backup-agent           30   login.tern.local   today 02:00
+  - type: table
+    title: "What the departments say"
+    columns: ["Department", "Statement"]
+    rows:
+      - ["Operations", "Gate scanners start at 05:00 every day. Without login, nobody boards."]
+      - ["Fuel dock", "The fuel terminal is from 2008. It reports every Sunday at 01:10. The supplier has closed."]
+      - ["Firewall team", "Servers in 10.4.1.0/24 are reached through an allow list. It names 10.4.1.20."]
+      - ["IT operations", "Backups log in at 02:00 and need about 10 minutes."]
+tasks:
+  - id: judge
+    kind: table
+    title: "Judge the request"
+    instructions: "For each part of the request, decide whether it is acceptable or has to be corrected."
+    guided: "Compare each line of the request with the log and the statements. **Owner** names one person, so it is acceptable. **Affected** names two systems. How many does the log show? **Tested** covers the same two. **Approvals** shows the same name twice."
+    hint: "Three systems in the log are missing from the request. One person appears in two roles that should be separate."
+    points: 12
+    rowHeader: "Part of the request"
+    columns:
+      - { id: verdict, label: "Verdict", options: [{ id: ok, label: "Acceptable" }, { id: fix, label: "Must be corrected" }] }
+    rows:
+      - { id: owner, label: "Owner: I. Marsh", accept: { verdict: [ok] }, why: "One named person answers for the change. That is what ownership requires." }
+      - { id: reason, label: "Reason: old server is out of support", accept: { verdict: [ok] }, why: "It is a sound reason. Leaving an unsupported login server in place is a risk of its own." }
+      - { id: affected, label: "Affected: booking website, staff email", accept: { verdict: [fix] }, why: "The log shows five systems. Gate scanners, the fuel terminal and the backup agent are missing." }
+      - { id: tested, label: "Tested: email and booking website", accept: { verdict: [fix] }, why: "The test did not include the three other systems, and two of those use the address directly." }
+      - { id: backout, label: "Backout: \"Switch the old server back on\"", accept: { verdict: [fix] }, why: "There is no trigger, no decision point, no decision maker and no steps." }
+      - { id: approvals, label: "Approvals: I. Marsh", accept: { verdict: [fix] }, why: "The requester approved the change. Duties are not separated." }
+  - id: breaks
+    kind: select
+    title: "What will stop working?"
+    instructions: "If the move goes ahead exactly as described, select the TWO systems that will fail because they use the old address directly."
+    guided: "Look at the column **target used**. A system that uses the name will follow when the name is pointed at the new server. A system that uses the number will not."
+    hint: "Two entries in the log show 10.4.1.20 as the target."
+    points: 4
+    choose: 2
+    options:
+      - { id: gates, text: "Gate scanners", correct: true, why: "They connect to 10.4.1.20 directly. At 05:00, nobody can board." }
+      - { id: fuel, text: "Fuel terminal", correct: true, why: "It uses the address too. It is a legacy device without a supplier, so changing it may be difficult." }
+      - { id: web, text: "Booking website", why: "It uses the name login.tern.local, which can be pointed at the new server." }
+      - { id: mail, text: "Staff email", why: "It uses the name as well." }
+      - { id: bak, text: "Backup agent", why: "It uses the name. It could still be interrupted by the timing, because it logs in at 02:00, but not because of the address." }
+  - id: fixes
+    kind: match
+    title: "Fix each problem"
+    instructions: "Match each problem with the most suitable correction. Use each correction once. One is not needed."
+    guided: "For the fuel terminal, remember that nobody can change its settings with help from the supplier. What could you change on *your* side, so that the old address still reaches the login service for this one device?"
+    hint: "One correction makes the network adapt to the old device. Another one is a list that names only the old address."
+    points: 10
+    options:
+      - { id: name, label: "Change the setting to the name login.tern.local, and test it before the move" }
+      - { id: keep, label: "Forward 10.4.1.20 to the new server for this device only, with a review date" }
+      - { id: list, label: "Add 10.4.1.80 to the allow list before the move, and remove 10.4.1.20 afterwards" }
+      - { id: board, label: "Have somebody other than the requester review and approve" }
+      - { id: docs, label: "Update the network diagram and the login service procedure before closing" }
+      - { id: denylist, label: "Replace the allow list with a deny list" }
+    items:
+      - { id: p1, text: "Gate scanners use the old address. Their settings can be changed", accept: [name], why: "A name survives the next move as well." }
+      - { id: p2, text: "The fuel terminal uses the old address, and nobody can change it", accept: [keep], why: "This is a compensating measure for a legacy device: limited to one device, recorded and temporary." }
+      - { id: p3, text: "The firewall knows only 10.4.1.20", accept: [list], why: "Otherwise even the systems that use the name are blocked on the way to the new address." }
+      - { id: p4, text: "I. Marsh requested and approved the change", accept: [board], why: "Separation of duties." }
+      - { id: p5, text: "Responders would look for the login service at the old address", accept: [docs], why: "The change is not finished until the documents match reality." }
+  - id: window
+    kind: match
+    title: "Plan the window"
+    instructions: "Work out the times. The fuel report (01:10, about 5 minutes) and the backup (02:00, about 10 minutes) must not be interrupted, and everything has to be finished by 05:00."
+    guided: "The move takes 60 minutes, and its checks take 15. Between 01:15 and 02:00 there are only 45 minutes, so the move does not fit there. Start after the backup: 02:15. The move and the checks end at 03:30. The backout and its checks take 60 minutes, so work back from 05:00."
+    hint: "Going back needs 45 + 15 minutes, and has to be complete at 05:00."
+    points: 6
+    options:
+      - { id: t0030, label: "00:30" }
+      - { id: t0115, label: "01:15" }
+      - { id: t0215, label: "02:15" }
+      - { id: t0330, label: "03:30" }
+      - { id: t0400, label: "04:00" }
+      - { id: t0445, label: "04:45" }
+    items:
+      - { id: w1, text: "Earliest safe start of the move", accept: [t0215], why: "Starting at 00:30 collides with the fuel report at 01:10. From 01:15 there are 45 minutes before the backup, and the move needs 60." }
+      - { id: w2, text: "Time at which the move and its checks should be complete", accept: [t0330], why: "02:15 plus 60 minutes plus 15 minutes." }
+      - { id: w3, text: "Latest moment to start the backout", accept: [t0400], why: "05:00 minus 45 minutes for the backout and 15 for its checks." }
+solution: |
+  **The request.** Owner and reason are fine. The list of affected systems is not, and most of the other faults follow from it: the test covers only the systems that somebody remembered. The log shows five. The log is better evidence than the request, because it records what really connects.
+
+  **What breaks.** Systems that use the *name* follow the move, and systems that use the *address* do not. The gate scanners would have failed at 05:00, with passengers waiting.
+
+  **The fixes.** Change what you can (the scanners), adapt around what you cannot (the fuel terminal), and prepare the allow list *before* the move. A deny list would solve the firewall problem by removing protection from the server segment.
+
+  **The window.** The proposed start at 00:30 looks quiet and collides with the fuel report. After the backup, from 02:15, there is room for the move, the checks and, if necessary, the way back. If the checks have not passed at 04:00, the team backs out.
+mistakes:
+  - "Accepting the list of affected systems because it looks complete. Compare it with the log."
+  - "Including the backup agent among the systems that fail because of the address. It uses the name, and its problem is the timing."
+  - "Setting the decision point at 04:15 by forgetting the 15 minutes of checks."
+lessons: [1.3-change-process, 1.3-technical-implications]

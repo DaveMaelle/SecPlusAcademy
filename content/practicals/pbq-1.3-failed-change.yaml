@@ -1,0 +1,87 @@
+id: pbq-1.3-failed-change
+kind: pbq
+objective: "1.3"
+title: "What went wrong with last night's change?"
+topics: [1.3/technical-implications/service-restart, 1.3/technical-implications/application-restart, 1.3/technical-implications/allow-lists-deny-lists, 1.3/technical-implications/dependencies, 1.3/technical-implications/restricted-activities, 1.3/version-control, 1.3/business-processes-impacting-security-operation/standard-operating-procedure, 1.3/documentation/updating-policies-procedures, 1.3/business-processes-impacting-security-operation/backout-plan]
+difficulty: 4
+minutes: 12
+goals:
+  - Reconstruct the correct order of a change
+  - Diagnose symptoms after a change from evidence
+scenario: |
+  Holloway Museum (fictional) updated its ticket application last night. This morning, there are four separate complaints. Use the engineer's log to diagnose them, then put the steps in the order in which they should have been done.
+evidence:
+  - type: log
+    title: "Engineer's log (synthetic)"
+    body: |
+      23:02  saved copy of ticket-app config to shared folder
+      23:05  installed ticket-app 7.1 on app-01 and app-02
+      23:20  restarted ticket-app on app-01. running version: 7.1
+      23:31  noticed clock on print-01 is wrong, corrected it (not in the request)
+      23:40  edited report settings on app-01 by hand
+      23:55  user test: one ticket sold on app-01. ok. closed the change
+  - type: table
+    title: "Complaints at 09:00"
+    columns: ["#", "Complaint", "Observation"]
+    rows:
+      - ["A", "Every second customer sees the old price list", "app-02: installed 7.1, running 7.0, started 88 days ago"]
+      - ["B", "The kiosks refuse to start the new client", "Kiosk log: 'ticket-client 7.1 blocked: not on approved list'"]
+      - ["C", "The daily report is wrong. Nobody can say what the settings were before", "No history for the file. The saved copy was overwritten at 23:58"]
+      - ["D", "Tickets print with yesterday's date", "print-01 takes its time from app-01, which is 24 hours slow. Somebody set print-01 by hand at 23:31, and it changed back at midnight"]
+tasks:
+  - id: diagnose
+    kind: match
+    title: "Find the cause of each complaint"
+    instructions: "Choose the best explanation. Each is used once, and two are not needed."
+    guided: "Use the observation and not only the complaint. For A, compare the installed version with the running one. For D, ask where print-01 gets its time."
+    hint: "For D, the thing that shows the fault is not the thing that causes it."
+    points: 12
+    options:
+      - { id: norestart, label: "A service restart was missed" }
+      - { id: allow, label: "An allow list was not updated" }
+      - { id: nohistory, label: "The file was not under version control" }
+      - { id: dep, label: "A dependency was not traced to its source" }
+      - { id: legacy, label: "A legacy application does not support the update" }
+      - { id: window, label: "The maintenance window was too short" }
+    items:
+      - { id: a, text: "A  Old price list for every second customer", accept: [norestart], why: "app-02 still runs 7.0 from memory. Customers are shared between two servers, so about half of them see it." }
+      - { id: b, text: "B  Kiosks refuse the new client", accept: [allow], why: "The list permits only the old version, and everything unknown is blocked." }
+      - { id: c, text: "C  Nobody knows the earlier report settings", accept: [nohistory], why: "A single saved copy was overwritten. A history would show every version and who changed it." }
+      - { id: d, text: "D  Wrong date on tickets", accept: [dep], why: "print-01 depends on app-01 for its time. Correcting print-01 treated the symptom, and the real fault came back at midnight." }
+  - id: scope
+    kind: select
+    title: "Judge the engineer's actions"
+    instructions: "Select the TWO actions that broke good change practice."
+    guided: "Look for something done outside the approved request, and for something recorded as finished without enough checking."
+    hint: "One is marked in the log itself. The other is at 23:55."
+    points: 4
+    choose: 2
+    options:
+      - { id: clock, text: "Correcting the clock on print-01 during the window", correct: true, why: "It was not in the request, so nobody had analyzed it. It should have been reported." }
+      - { id: closed, text: "Closing the change after one sale on one server", correct: true, why: "The check did not include app-02, the kiosks, the report or the printed ticket." }
+      - { id: copy, text: "Saving a copy of the configuration before starting", why: "This is good practice. The weakness was that it was the only copy and could be overwritten." }
+      - { id: verify, text: "Checking the running version on app-01 after the restart", why: "This is exactly right. The same check on app-02 would have revealed complaint A." }
+  - id: order
+    kind: order
+    title: "How it should have been done"
+    instructions: "Put the steps in the best order."
+    guided: "Lists and copies come before the installation. Going live on one server comes before the second one. Records come last."
+    hint: "The kiosks need the new list entry before they receive the new client. Change one server and check it before you touch the other."
+    points: 6
+    items:
+      - { id: s1, text: "Record the current configuration in version control", why: "You need a trustworthy point to return to." }
+      - { id: s2, text: "Add client 7.1 to the kiosk allow list", why: "Otherwise the kiosks stop as soon as they receive it." }
+      - { id: s3, text: "Update and restart app-01, then check its running version", why: "Start with one server while the other carries the customers." }
+      - { id: s4, text: "Update and restart app-02, then check its running version", why: "Continue only after the first server is proved." }
+      - { id: s5, text: "Test a sale on both servers and a kiosk, a printed ticket and a report", why: "The test covers everything that depends on the application." }
+      - { id: s6, text: "Update the procedure, and close the change", why: "Documentation is the last step and still part of the change." }
+solution: |
+  **Diagnosis.** Each complaint has its own cause. A is *installed and not active*. B is an allow list that did not know the new version. C is the price of keeping a single copy without a history. D is a dependency: the visible fault was on the printer server, and its source was the clock on app-01.
+
+  **Practice.** The clock correction was well meant and outside the scope. It also hid the real problem for half an hour. Closing the change after one successful sale left four faults for the morning.
+
+  **Order.** Prepare (copy, list), change one server at a time, test everything that depends on the application, then document. If app-01 had failed, the customers would still have had app-02.
+mistakes:
+  - "Blaming a legacy application for complaint A. The version numbers show a service that was not restarted."
+  - "Choosing the saved copy as bad practice. Making a copy was right, and relying on one copy was the weakness."
+lessons: [1.3-technical-implications, 1.3-change-process]

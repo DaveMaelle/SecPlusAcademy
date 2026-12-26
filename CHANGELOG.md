@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Objective 1.3, change management: 2 lessons, 16 questions, 24 flashcards, a change review lab and a PBQ
+- Fixed: two dollar amounts in one paragraph were read as a formula and garbled. Formulas now need `$$…$$`
+- Fixed: diagrams were cut off in lessons on screens between 1280 and 1407 pixels wide
+- Added browser checks: every lesson fits a phone, and every diagram fits a laptop
+- The last hosted database migration is applied. Its local file has the hosted version number
+
 ## 0.1.0 (2026-12-26)
 
 - Curriculum manifest extracted from the official objectives (5 domains, 28 objectives, 797 topics, 327 acronyms) and checked with a second PDF engine

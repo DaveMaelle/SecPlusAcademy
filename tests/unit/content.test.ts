@@ -12,7 +12,7 @@ describe('curriculum', () => {
 })
 describe('questions', () => {
   it.each(questions.map((q) => [q.id, q] as const))('%s has a key that grades as right, and every other choice as wrong', (_, q) => { const key = q.choices.filter((c) => c.correct).map((c) => c.id); expect(gradeQuestion(q, key)).toBe(true); if (q.select === 1) for (const c of q.choices) if (!c.correct) expect(gradeQuestion(q, [c.id])).toBe(false) })
-  it('sends nothing to the browser that reveals the key', () => { for (const q of questions) { const s = JSON.stringify({ ...publicQuestion(q, Math.random), hint: '' }); expect(s).not.toMatch(/"correct"|"why"|"tempting"|"when"|explanation|misconception/); for (const c of q.choices) { expect(c.id).toMatch(/^[0-9a-f]{6}$/); expect(s).not.toContain(c.why) } } })
+  it('sends nothing to the browser that reveals the key', () => { for (const q of questions) { const s = JSON.stringify({ ...publicQuestion(q, Math.random), hint: '' }); expect(s).not.toMatch(/"(correct|why|tempting|when|explanation|misconception|clues|lesson)":/); for (const c of q.choices) { expect(c.id).toMatch(/^[0-9a-f]{6}$/); expect(s).not.toContain(c.why) } } })
   it('covers mostly levels 3 and 4', () => { expect(candidates.filter((q) => q.difficulty >= 3).length / candidates.length).toBeGreaterThan(0.5) })
 })
 describe('labs and PBQs', () => {

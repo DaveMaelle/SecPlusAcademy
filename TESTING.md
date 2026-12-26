@@ -2,9 +2,9 @@
 
 | Suite | Count | Covers |
 |---|---|---|
-| `tests/unit` | 77 | Grading, partial credit, mastery, exam assembly, FSRS, search, coverage, and every question, lab and PBQ key |
+| `tests/unit` | 95 | Grading, partial credit, mastery, exam assembly, FSRS, search, coverage, and every question, lab and PBQ key |
 | `tests/db` | 19 | Row-level security, exam clock, submission, stale reviews, export, reset, restore, content updates, account deletion |
-| `tests/e2e` | 19 | The complete journey in a browser, second device, refresh, lost connection, expired exam, phone layout, database failure |
+| `tests/e2e` | 20 | The complete journey in a browser, second device, refresh, lost connection, expired exam, phone layout, database failure |
 
 ```bash
 npm test                                   # unit, plus database tests if the stack is running
