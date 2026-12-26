@@ -1,0 +1,764 @@
+- id: q-4.1-001
+  topics: [4.1/secure-baselines/establish, 4.1/secure-baselines]
+  lesson: 4.1-secure-baselines#establish
+  style: first-action
+  difficulty: 2
+  seconds: 60
+  scenario: "A company wants to write its first secure baseline for Linux web servers. The team has little experience with hardening."
+  stem: "What is the BEST starting point?"
+  choices:
+    - { id: a, text: "A published benchmark for this operating system", correct: true, why: "Experts have already collected and explained the settings. The team adapts them to its own servers." }
+    - { id: b, text: "The present settings of the oldest web server", why: "They grew over years and may contain every mistake that the baseline is meant to remove.", tempting: "The server works, so its settings seem to be proven.", when: "It is useful as information about what the application needs." }
+    - { id: c, text: "A list of settings that attackers changed last year", why: "It covers only what has already happened and leaves out everything else.", tempting: "It is based on real incidents in the company.", when: "It is right as an addition when the baseline is reviewed." }
+    - { id: d, text: "The default settings that the manufacturer delivers", why: "Defaults aim at easy use and not at security.", tempting: "The manufacturer knows the product best.", when: "A hardening guide from the manufacturer is a good source. The defaults are not." }
+  explanation: "Sources such as the CIS Benchmarks, STIGs or vendor hardening guides save work and give each setting a reason. The company then tests them, records exceptions and has the result approved."
+  clues: ["'first' baseline and 'little experience'"]
+  misconception: baseline-finished
+  refs: [comptia-sy0-701, cis-benchmarks, nist-sp-800-70r5]
+- id: q-4.1-002
+  topics: [4.1/secure-baselines/deploy]
+  lesson: 4.1-secure-baselines#deploy
+  style: control-selection
+  difficulty: 3
+  seconds: 75
+  scenario: "An organization has 900 Windows computers in one domain. An approved baseline has to be applied to all of them, and users must not be able to change the settings permanently."
+  stem: "Which method fits BEST?"
+  choices:
+    - { id: a, text: "Group Policy", correct: true, why: "The domain sends the settings to all computers and applies them again regularly, so changes do not last." }
+    - { id: b, text: "A checklist for the technicians", why: "Manual work on 900 computers leads to forgotten steps, and nothing corrects later changes.", tempting: "It describes exactly the approved settings.", when: "It is acceptable for a handful of special devices." }
+    - { id: c, text: "A new image for each computer", why: "It would erase 900 computers, and it does not correct what users change afterwards.", tempting: "All computers would be identical on the first day.", when: "It is right for new computers." }
+    - { id: d, text: "An email with instructions to all users", why: "Users would have to configure security themselves, and few would do it.", tempting: "It reaches everybody at once.", when: "It is right for announcing the change." }
+  explanation: "Two conditions decide: a large number of domain computers, and settings that stay in place. Group Policy meets both. For servers and other systems, configuration management tools do the same job."
+  clues: ["'in one domain'", "'not be able to change the settings permanently' requires repeated application"]
+  misconception: image-vs-enforcement
+  refs: [comptia-sy0-701]
+- id: q-4.1-003
+  topics: [4.1/secure-baselines/maintain]
+  lesson: 4.1-secure-baselines#maintain
+  style: scenario
+  difficulty: 2
+  seconds: 60
+  scenario: "All servers matched the approved baseline in January. In July, a comparison shows that 60 of 200 servers have different settings. No attack is known."
+  stem: "What is this development called?"
+  choices:
+    - { id: a, text: "Configuration drift", correct: true, why: "Settings move away from the baseline little by little through updates, urgent fixes and manual changes." }
+    - { id: b, text: "Privilege escalation", why: "It means that somebody gains more rights than intended.", tempting: "Changed settings can be a consequence of it.", when: "It is right if an account suddenly has administrator rights without approval." }
+    - { id: c, text: "Vulnerability management", why: "It is a process for finding and correcting weaknesses, not a name for changed settings.", tempting: "Regular scans belong to both.", when: "It is right for the search for missing updates." }
+    - { id: d, text: "Version control", why: "It records changes to files. Here, changes happened without a record.", tempting: "Different states of a configuration sound like versions.", when: "It is right as a measure for tracking configuration files." }
+  explanation: "Drift is normal and has to be expected. The answer is regular comparison, a question about the cause of each difference, and correction. Sometimes the cause is an attack."
+  clues: ["'matched in January' and 'different in July'"]
+  misconception: baseline-finished
+  refs: [comptia-sy0-701, nist-sp-800-128]
+- id: q-4.1-004
+  topics: [4.1/secure-baselines/maintain]
+  lesson: 4.1-secure-baselines#maintain
+  style: next-action
+  difficulty: 4
+  seconds: 100
+  scenario: "A tool corrects differences from the baseline automatically every night. For five weeks, it has removed the same unknown administrator account from the same server each night. Each morning, the account is there again."
+  stem: "What should the team do NEXT?"
+  choices:
+    - { id: a, text: "Find out what creates the account, and treat the server as possibly compromised", correct: true, why: "Something creates the account again and again. An unknown administrator account is a typical sign of an intruder." }
+    - { id: b, text: "Run the tool every hour, so that the account exists for a shorter time", why: "It treats the symptom more often and leaves the cause in place.", tempting: "It reduces the time in which the account can be used.", when: "A shorter interval is useful for ordinary drift." }
+    - { id: c, text: "Add the account to the baseline as an exception, because it seems to be needed", why: "Nobody knows who uses it. An exception requires a reason and an approval.", tempting: "A setting that keeps returning may indeed be necessary.", when: "It is right if an approved program demonstrably needs the account." }
+    - { id: d, text: "Wait for the next baseline review, because the tool is doing its job", why: "The tool has reported a possible attack for five weeks.", tempting: "Each morning, the difference is corrected in the end.", when: "It is right for harmless differences with a known cause." }
+  explanation: "Automatic correction can hide a problem. A difference that returns has a cause: a script, a person or an attacker. An unknown account with full rights demands an investigation at once."
+  clues: ["'unknown administrator account'", "'each morning, the account is there again'"]
+  misconception: baseline-finished
+  refs: [comptia-sy0-701, nist-sp-800-128]
+- id: q-4.1-005
+  topics: [4.1/hardening-targets/workstations, 4.1/hardening-targets]
+  lesson: 4.1-hardening-common-targets#workstations
+  style: control-selection
+  difficulty: 3
+  seconds: 75
+  scenario: "In recent months, several employees opened harmful attachments. Each time, the malware installed a driver, turned off the antivirus program and created new accounts."
+  stem: "Which hardening measure would have limited the damage MOST?"
+  choices:
+    - { id: a, text: "Removing administrator rights from the employees' accounts", correct: true, why: "Without these rights, malware that runs as the user cannot install drivers, stop protection or create accounts." }
+    - { id: b, text: "Encrypting the hard disks of all employees' computers", why: "The disk is unlocked while the employee works.", tempting: "It is an important measure for workstations.", when: "It is right against the loss or theft of a computer." }
+    - { id: c, text: "Locking the screen after five minutes without activity", why: "The malware worked while the employee was active.", tempting: "It is part of nearly every baseline.", when: "It is right against people who use an unattended computer." }
+    - { id: d, text: "Shutting down the unused ports of the office switches", why: "The attack came by email and not through a wall socket.", tempting: "It reduces the attack surface.", when: "It is right against unknown devices in the building." }
+  explanation: "All three actions of the malware require administrator rights. A program inherits the rights of the person who starts it. This is why least privilege for users is one of the most effective measures on workstations."
+  clues: ["'installed a driver', 'turned off', 'created accounts' all need high rights"]
+  misconception: hide-vs-close
+  refs: [comptia-sy0-701, cis-benchmarks]
+- id: q-4.1-006
+  topics: [4.1/hardening-targets/servers]
+  lesson: 4.1-hardening-common-targets#servers
+  style: best-answer
+  difficulty: 3
+  seconds: 80
+  scenario: "A server runs a public website, the internal file shares and the payroll database. After an attack through the website, the payroll data was stolen as well."
+  stem: "Which change addresses the underlying design problem?"
+  choices:
+    - { id: a, text: "Run each of the three roles on a server of its own, with only the necessary connections", correct: true, why: "A successful attack on the website then does not automatically lead to the payroll data." }
+    - { id: b, text: "Install a second antivirus program, so that attacks on the website are detected sooner", why: "Two such programs often interfere with each other, and the three roles would still be together.", tempting: "Better detection would shorten an attack.", when: "Better detection is useful with one well-managed product." }
+    - { id: c, text: "Move the website to an unusual port, so that attackers have difficulty finding it", why: "Visitors have to find it too, and a scan shows every open port.", tempting: "Automated attacks often try only the usual ports.", when: "It reduces noise in logs and is not a protection." }
+    - { id: d, text: "Double the memory of the server, so that all three roles run reliably side by side", why: "Performance was not the cause.", tempting: "Three roles do need many resources.", when: "It is right if the server is overloaded." }
+  explanation: "A machine with several roles has the weaknesses of all of them, and the most exposed one decides. Separate the roles, limit the connections, and give each service an account with few rights."
+  clues: ["'underlying design problem' asks for more than a repair", "Three roles with very different exposure"]
+  misconception: hide-vs-close
+  refs: [comptia-sy0-701, cis-benchmarks]
+- id: q-4.1-007
+  topics: [4.1/hardening-targets/switches]
+  lesson: 4.1-hardening-common-targets#switches
+  style: config-interpretation
+  difficulty: 3
+  seconds: 90
+  scenario: |
+    A switch port in a public meeting room has this configuration:
+
+    ```
+    interface GigabitEthernet1/0/8
+     description Meeting room 1
+     switchport mode access
+     switchport access vlan 10
+     no shutdown
+    ```
+
+    VLAN 10 is the internal office network. The room is used by visitors.
+  stem: "Which change protects the internal network BEST while staff can still use the socket?"
+  choices:
+    - { id: a, text: "Require an 802.1X login on the port, and place devices that fail it in a guest network", correct: true, why: "Staff devices log in and reach the office network. Unknown devices do not." }
+    - { id: b, text: "Change the description, so that nobody recognizes the port as a meeting room", why: "The description is only a note for administrators.", tempting: "It gives less information about the network.", when: "Good descriptions help with administration." }
+    - { id: c, text: "Set the port to trunk mode, so that staff can choose the right network themselves", why: "The port would then carry several networks and be open to even more abuse.", tempting: "It sounds flexible.", when: "It is right for the connection between two switches." }
+    - { id: d, text: "Shut the port down, and open it only when an employee calls the help desk", why: "It is secure, and it does not meet the requirement that staff can use the socket.", tempting: "Shutting down ports is a standard measure.", when: "It is right for ports that nobody uses." }
+  explanation: "The present port puts everybody who plugs in directly into the internal network. The requirement is to separate staff from visitors, and that needs a login. Port security would only limit the number or address of devices."
+  clues: ["'used by visitors'", "'while staff can still use the socket' excludes shutting it down"]
+  misconception: switch-feature-mixup
+  refs: [comptia-sy0-701, cisa-network-devices]
+- id: q-4.1-008
+  topics: [4.1/hardening-targets/switches]
+  lesson: 4.1-hardening-common-targets#switches
+  style: log-interpretation
+  difficulty: 4
+  seconds: 100
+  scenario: |
+    Since 09:10, many computers on one floor have a wrong default gateway. The switch log shows:
+
+    ```
+    09:08:41  Gi1/0/22  link up
+    09:09:57  Gi1/0/22  DHCPOFFER from 0c:4d:e9:12:7a:33  gateway 10.20.0.250
+    09:10:03  Gi1/0/22  DHCPOFFER from 0c:4d:e9:12:7a:33  gateway 10.20.0.250
+    ```
+
+    The real DHCP server is connected to port Te1/1/1.
+  stem: "Which switch feature would have prevented this?"
+  choices:
+    - { id: a, text: "DHCP snooping", correct: true, why: "It accepts server answers only from trusted ports. Offers from an ordinary user port are dropped." }
+    - { id: b, text: "BPDU guard", why: "It reacts to spanning tree messages from a foreign switch and not to DHCP.", tempting: "It also protects user ports from unexpected devices.", when: "It is right if somebody connects a switch to a user port." }
+    - { id: c, text: "Port security", why: "One device with one address is connected, which is normally permitted.", tempting: "It limits what may be connected to a port.", when: "It is right if a port may accept only certain addresses." }
+    - { id: d, text: "A separate management VLAN", why: "It protects access to the switch itself and not the address assignment of users.", tempting: "It separates important traffic from user traffic.", when: "It is right against access to the management interface from user networks." }
+  explanation: "A device on a user port is acting as a DHCP server and names itself as the gateway, so that traffic passes through it. DHCP snooping knows which port leads to the real server and blocks offers from all others."
+  clues: ["'DHCPOFFER' from a user port", "The real server is on another port"]
+  misconception: switch-feature-mixup
+  refs: [comptia-sy0-701, cisa-network-devices]
+- id: q-4.1-009
+  topics: [4.1/hardening-targets/routers]
+  lesson: 4.1-hardening-common-targets#routers
+  style: config-interpretation
+  difficulty: 3
+  seconds: 90
+  scenario: |
+    An auditor finds these lines on an internet router:
+
+    ```
+    snmp-server community public RO
+    line vty 0 4
+     transport input telnet
+     password Router1
+     login
+    ```
+  stem: "Which TWO changes are MOST important?"
+  select: 2
+  choices:
+    - { id: a, text: "Replace Telnet with SSH, personal accounts and access only from the management network", correct: true, why: "Telnet sends the password in readable form, and everybody can try to connect." }
+    - { id: b, text: "Turn off the old SNMP version, or replace it with SNMPv3", correct: true, why: "The word public is the best-known default, and older versions send it unencrypted." }
+    - { id: c, text: "Choose a longer Telnet password that contains special characters", why: "Even a long password is readable on the network with Telnet.", tempting: "The present password is obviously weak.", when: "Strong passwords matter for encrypted connections." }
+    - { id: d, text: "Change the community string to private, so that it cannot be guessed", why: "It is the second best-known default, and it would still be sent unencrypted.", tempting: "It differs from the default that was found.", when: "It is never right." }
+    - { id: e, text: "Add a login banner with the name and location of the router", why: "It would help attackers. A banner should contain a legal warning and no details.", tempting: "Banners are part of many baselines.", when: "A neutral warning is right as an additional measure." }
+  explanation: "Both findings have the same core: unencrypted management with well-known or shared secrets on a device that faces the internet. Better secrets do not help as long as the protocol sends them in readable form."
+  clues: ["'telnet' and 'community public'", "'internet router' increases the urgency"]
+  misconception: hide-vs-close
+  refs: [comptia-sy0-701, cisa-network-devices, hardening-comms-2024]
+- id: q-4.1-010
+  topics: [4.1/hardening-targets/routers]
+  lesson: 4.1-hardening-common-targets#routers
+  style: best-answer
+  difficulty: 3
+  seconds: 80
+  scenario: "A branch office uses a router whose manufacturer stopped providing updates two years ago. A new, serious weakness in its management interface has been published. A replacement can be delivered in three weeks."
+  stem: "What is the BEST course of action?"
+  choices:
+    - { id: a, text: "Block access to the management interface from outside now, and replace the router when the new one arrives", correct: true, why: "It closes the attack path at once, and it solves the cause as soon as possible." }
+    - { id: b, text: "Wait for an update from the manufacturer, because the weakness is serious and has been published", why: "The manufacturer no longer provides updates for this device.", tempting: "Installing updates is the usual answer to a weakness.", when: "It is right for devices that are still supported." }
+    - { id: c, text: "Change the administrator password every day until the new router has been delivered and installed", why: "Many weaknesses in management interfaces work without a password.", tempting: "It is quick, and it seems to protect the management.", when: "It is right if the password was exposed." }
+    - { id: d, text: "Disconnect the branch office from the network for three weeks, until the new router arrives", why: "It would stop the work, although a much smaller measure is enough.", tempting: "It removes the risk completely.", when: "It is right if the router is already under attack and cannot be protected." }
+  explanation: "A device without support stays vulnerable, so it has to be replaced. Until then, reduce the exposure: the weakness is in the management interface, and nobody on the internet needs it."
+  clues: ["'stopped providing updates'", "'in its management interface' shows what has to be blocked"]
+  misconception: isolate-unpatchable
+  refs: [comptia-sy0-701, hardening-comms-2024]
+- id: q-4.1-011
+  topics: [4.1/hardening-targets/cloud-infrastructure]
+  lesson: 4.1-hardening-common-targets#cloud-infrastructure
+  style: scenario
+  difficulty: 3
+  seconds: 80
+  scenario: "A company stores scanned contracts with a cloud provider. A journalist finds them through a search engine. The provider's systems worked without any fault."
+  stem: "What is the MOST likely cause?"
+  choices:
+    - { id: a, text: "The company set the storage area to be readable by everybody", correct: true, why: "Permissions on data are always the customer's responsibility, and public storage is a very common mistake." }
+    - { id: b, text: "The provider forgot to install updates on its physical servers", why: "The provider's systems worked without a fault, and this would not put files into a search engine.", tempting: "The data is stored on the provider's hardware.", when: "It is right for weaknesses in the platform itself." }
+    - { id: c, text: "The encryption on the provider's hard disks was not strong enough", why: "Encryption at rest protects stolen disks. A public address delivers the files decrypted.", tempting: "Readable data suggests missing encryption.", when: "It is right if hardware had been stolen from a data center." }
+    - { id: d, text: "The search engine used a stolen administrator password of the company", why: "Search engines list what is publicly available and do not break into accounts.", tempting: "Stolen login data is another common cause of cloud incidents.", when: "It is right for an attack in which somebody logs in." }
+  explanation: "Shared responsibility: the provider protects the platform, and the customer decides who may read the data. Block public access for the entire account by default, and check permissions automatically."
+  clues: ["'through a search engine' means publicly readable", "'worked without any fault' excludes the provider"]
+  misconception: cloud-shared
+  refs: [comptia-sy0-701]
+- id: q-4.1-012
+  topics: [4.1/hardening-targets/mobile-devices]
+  lesson: 4.1-hardening-common-targets#mobile-devices
+  style: best-answer
+  difficulty: 2
+  seconds: 60
+  scenario: "An employee has removed the built-in restrictions of his company phone, in order to install apps from an unofficial source."
+  stem: "Why is this a serious problem for the company?"
+  choices:
+    - { id: a, text: "Protections that other controls rely on no longer work", correct: true, why: "Separation between apps, checks of software and management functions can be bypassed on such a device." }
+    - { id: b, text: "The phone can no longer connect to the mobile network", why: "Such phones usually connect normally, which makes them harder to notice.", tempting: "Changes to the system sound as if they must break something.", when: "It could happen after a faulty change." }
+    - { id: c, text: "The employee can now see the messages of all other employees", why: "He controls his own device and not the systems of others.", tempting: "He has gained more rights.", when: "It is right only if a server had been compromised." }
+    - { id: d, text: "The company has to pay a fee to the manufacturer of the phone", why: "The guarantee may be lost. The security problem is far more important.", tempting: "Manufacturers do not permit such changes.", when: "Costs may arise from a lost guarantee." }
+  explanation: "Jailbreaking or rooting removes the foundation on which everything else is built. Device management can detect it and block access to company data."
+  clues: ["'removed the built-in restrictions' describes jailbreaking or rooting"]
+  misconception: wipe-over-encryption
+  refs: [comptia-sy0-701, nist-sp-800-124r2]
+- id: q-4.1-013
+  topics: [4.1/hardening-targets/ics-scada]
+  lesson: 4.1-hardening-specialized-systems#industrial-control-systems
+  style: best-answer
+  difficulty: 3
+  seconds: 85
+  scenario: "A new security team wants to list all devices in a chemical plant. The controllers are up to 20 years old and regulate pressure and temperature."
+  stem: "Which method is MOST suitable?"
+  choices:
+    - { id: a, text: "Passive monitoring of the existing network traffic", correct: true, why: "It only listens to a copy of the traffic, so the controllers do not receive any additional packets." }
+    - { id: b, text: "An active vulnerability scan during the night shift", why: "The plant also runs at night, and unexpected packets can stop old controllers.", tempting: "At night, fewer people are disturbed.", when: "It is right for office networks outside working hours." }
+    - { id: c, text: "Installing an inventory agent on each of the controllers", why: "Such controllers usually cannot run additional software, and it could affect their function.", tempting: "Agents provide exact information in office networks.", when: "It is right for workstations and servers." }
+    - { id: d, text: "Restarting the controllers and noting which addresses appear", why: "A restart would interrupt the control of pressure and temperature.", tempting: "Every device announces itself when it starts.", when: "It is never right in a running plant." }
+  explanation: "In control systems, safety and availability come first. A method that can disturb a controller can endanger people. Passive monitoring delivers most of the information without this risk."
+  clues: ["'up to 20 years old'", "'regulate pressure and temperature' points to a danger for people"]
+  misconception: ot-office-rules
+  refs: [comptia-sy0-701, nist-sp-800-82r3]
+- id: q-4.1-014
+  topics: [4.1/hardening-targets/ics-scada]
+  lesson: 4.1-hardening-specialized-systems#industrial-control-systems
+  style: control-selection
+  difficulty: 4
+  seconds: 100
+  scenario: "The manufacturer of a packaging line needs occasional remote access to its controllers. At present, a remote program on the operator's computer is always active and protected by a shared password."
+  stem: "Which solution is BEST?"
+  choices:
+    - { id: a, text: "A jump server in a separate zone, with personal accounts and multifactor authentication, opened for each job", correct: true, why: "There is one guarded entrance, it is closed most of the time, and every session can be attributed to a person." }
+    - { id: b, text: "The present program, with a longer shared password that is changed after each visit by the manufacturer", why: "The access would still be permanently open, anonymous, and located in the middle of the control network.", tempting: "It is quick and improves the password.", when: "It is a first step for the next few hours at most." }
+    - { id: c, text: "A direct internet address for each controller, protected by a firewall rule for the manufacturer", why: "Controllers often have no login at all and must not be reachable from the internet.", tempting: "The firewall limits the access to one partner.", when: "It is never right for controllers." }
+    - { id: d, text: "No remote access at all, so that the manufacturer has to send a technician for each question", why: "It is secure and does not meet the need. In an emergency, the help would come too late.", tempting: "It removes the risk completely.", when: "It is right for plants with extremely high requirements." }
+  explanation: "Remote maintenance is a legitimate need and a frequent way in for attackers. The solution bundles it in one place outside the control network, demands personal proof and opens it only when needed."
+  clues: ["'always active' and 'shared password' are the weaknesses", "'occasional' means that permanent access is unnecessary"]
+  misconception: ot-office-rules
+  refs: [comptia-sy0-701, nist-sp-800-82r3]
+- id: q-4.1-015
+  topics: [4.1/hardening-targets/embedded-systems]
+  lesson: 4.1-hardening-specialized-systems#embedded-systems
+  style: control-selection
+  difficulty: 3
+  seconds: 80
+  scenario: "A clinic's laboratory analyzer contains a computer with an operating system that no longer gets updates. The manufacturer does not permit changes to the device. It must send results to the patient system."
+  stem: "Which measure is MOST suitable?"
+  choices:
+    - { id: a, text: "Place the analyzer in its own network segment, and permit only the connection to the patient system", correct: true, why: "The device stays unchanged, and an attacker can hardly reach it or use it as a stepping stone." }
+    - { id: b, text: "Install a current operating system on the analyzer, and inform the manufacturer about it afterwards", why: "It is not permitted and could falsify results or end the approval of the device.", tempting: "It would remove the actual weakness.", when: "It is right for ordinary computers." }
+    - { id: c, text: "Install an antivirus program on the analyzer, and update its signatures by hand every week", why: "It is also a change to the device, and the manufacturer does not permit any.", tempting: "Protection software is a usual answer for old systems.", when: "It is right for workstations." }
+    - { id: d, text: "Disconnect the analyzer from the network, and have the results typed in by the laboratory staff", why: "It does not meet the requirement, and typing errors could endanger patients.", tempting: "A device without a network cannot be attacked over it.", when: "It is right if no connection is needed." }
+  explanation: "If the device cannot be changed, change its surroundings. Segmentation with exactly one permitted connection is a compensating control. The next purchase contract should include a period for updates."
+  clues: ["'does not permit changes'", "'must send results' excludes complete isolation"]
+  misconception: isolate-unpatchable
+  refs: [comptia-sy0-701, nist-sp-800-82r3]
+- id: q-4.1-016
+  topics: [4.1/hardening-targets/rtos]
+  lesson: 4.1-hardening-specialized-systems#real-time-operating-systems
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "The control unit of a robot arm uses a real-time operating system. A manager asks why the company's usual protection software is not installed on it."
+  stem: "What is the BEST answer?"
+  choices:
+    - { id: a, text: "A scan at the wrong moment could delay a reaction that must happen within a fixed time", correct: true, why: "The system guarantees its timing. Additional programs with unpredictable demands endanger this guarantee." }
+    - { id: b, text: "Real-time systems are so fast that attackers have no time for a successful attack", why: "Real-time means predictable and not fast, and such systems can be attacked.", tempting: "'Real-time' sounds like very high speed.", when: "It is never right." }
+    - { id: c, text: "Malware exists only for office computers, so the software would have nothing to do", why: "There has been malware that was built for control systems.", tempting: "Most malware does target office computers.", when: "It is never right as a reason for having no protection." }
+    - { id: d, text: "The software would have to be paid for, and robots do not contain confidential data", why: "The harm would be to people and production, not to confidentiality.", tempting: "Cost is a common argument in companies.", when: "Costs matter when two equally suitable measures are compared." }
+  explanation: "Protection has to be placed around the device: a separate network segment, a gateway that limits traffic, signed firmware and controlled access. A measure on the device itself has to be tested for its effect on timing."
+  clues: ["'real-time operating system' points to deadlines"]
+  misconception: rtos-speed
+  refs: [comptia-sy0-701, nist-sp-800-82r3]
+- id: q-4.1-017
+  topics: [4.1/hardening-targets/iot-devices]
+  lesson: 4.1-hardening-specialized-systems#iot-devices
+  style: first-action
+  difficulty: 2
+  seconds: 60
+  scenario: "A facility department has bought 60 network cameras. They are still in their boxes. All have the same administrator password, which is printed in the manual."
+  stem: "What should be done FIRST, before the cameras are connected?"
+  choices:
+    - { id: a, text: "Change the default passwords", correct: true, why: "Automated attacks try known default passwords within minutes after a device can be reached." }
+    - { id: b, text: "Create a heat map of the building", why: "It helps with wireless planning. It does not protect the cameras from a login with a known password.", tempting: "Cameras are often connected by radio.", when: "It is right when the positions of access points are planned." }
+    - { id: c, text: "Write a report for management", why: "It changes nothing about the danger at the moment of connection.", tempting: "Purchases outside IT should be discussed.", when: "It is right afterwards, so that such purchases are coordinated in the future." }
+    - { id: d, text: "Install antivirus software on them", why: "Cameras normally cannot run such software.", tempting: "It is the first step for a new computer.", when: "It is right for workstations." }
+  explanation: "Default passwords are the most frequent way into IoT devices. After that come updates, a separate network segment, an entry in the inventory and an owner."
+  clues: ["'printed in the manual' means that everybody knows it", "'before the cameras are connected'"]
+  misconception: isolate-unpatchable
+  refs: [comptia-sy0-701, nist-ir-8259a]
+- id: q-4.1-018
+  topics: [4.1/hardening-targets/iot-devices, 4.1/hardening-targets/ics-scada]
+  lesson: 4.1-hardening-specialized-systems#telling-them-apart
+  style: comparison
+  difficulty: 2
+  seconds: 55
+  stem: "Which example is BEST described as a SCADA system?"
+  choices:
+    - { id: a, text: "A control room that supervises 70 pumping stations across a region", correct: true, why: "Central supervision of equipment that is spread over a large area is typical of SCADA." }
+    - { id: b, text: "A thermostat that a family controls through an app on the phone", why: "This is an everyday object with a network connection, an IoT device.", tempting: "It also controls something physical from a distance.", when: "It is right for the term IoT." }
+    - { id: c, text: "A small computer that controls the drum of a washing machine", why: "This is an embedded system: a computer inside a device, built for one job.", tempting: "It also controls a physical process.", when: "It is right for the term embedded system." }
+    - { id: d, text: "A server that analyzes the sales figures of 70 shops in a region", why: "It processes information and controls nothing physical.", tempting: "The number and the region are similar.", when: "It is right for the term information technology." }
+  explanation: "ICS is the umbrella term for industrial control. SCADA is the kind that supervises widely distributed equipment. Look for distance and a central place in the scenario."
+  clues: ["'across a region' and 'control room'"]
+  misconception: ot-office-rules
+  refs: [comptia-sy0-701, nist-sp-800-82r3]
+- id: q-4.1-019
+  topics: [4.1/wireless-devices/installation-considerations, 4.1/wireless-devices]
+  lesson: 4.1-wireless-installation#installation-considerations
+  style: best-answer
+  difficulty: 3
+  seconds: 80
+  scenario: "The Wi-Fi of a notary's office can be received clearly in the parking lot. In a back room, employees lose the connection. The only access point hangs at the front window and transmits at full power."
+  stem: "Which change solves BOTH problems?"
+  choices:
+    - { id: a, text: "Two access points inside the building with lower power", correct: true, why: "The back room gets its own cell, and less signal leaves the building." }
+    - { id: b, text: "An access point with even more power at the window", why: "It would increase the leakage, and phones in the back room would still be too weak to answer.", tempting: "More power is the obvious remedy for bad reception.", when: "It helps only if the power had been set too low." }
+    - { id: c, text: "Hiding the network name, so that nobody outside sees it", why: "The signal stays the same, simple tools show the name, and the back room is not improved.", tempting: "The network disappears from the list on a phone.", when: "It is never a real protection." }
+    - { id: d, text: "Moving the network to a longer password for everybody", why: "It improves the login and changes nothing about coverage.", tempting: "It makes the signal outside less dangerous.", when: "It is right as an additional measure." }
+  explanation: "Position and power are the two adjustments. Several weaker cells in the inside of the building serve users better and leave less signal outside than one strong access point at the edge."
+  clues: ["'BOTH problems': leakage and a gap", "'at the front window' and 'at full power' are the causes"]
+  misconception: power-fixes-coverage
+  refs: [comptia-sy0-701, nist-sp-800-153]
+- id: q-4.1-020
+  topics: [4.1/wireless-devices/installation-considerations/site-surveys]
+  lesson: 4.1-wireless-installation#site-surveys
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  scenario: "A security team suspects that employees have connected their own access points. The team wants to walk through the building and record every wireless network without connecting to any of them."
+  stem: "Which type of site survey is this?"
+  choices:
+    - { id: a, text: "Passive", correct: true, why: "The device only listens and records all networks, their strength and their channels." }
+    - { id: b, text: "Active", why: "The device would connect to a network and transfer data.", tempting: "The team actively walks through the building.", when: "It is right for measuring speed and roaming." }
+    - { id: c, text: "Predictive", why: "It calculates coverage from plans and cannot find real devices.", tempting: "It is used in planning and is well known.", when: "It is right before a building is finished." }
+    - { id: d, text: "Physical", why: "It is not one of the types of wireless surveys.", tempting: "The team is physically present.", when: "It could describe a check of doors and locks." }
+  explanation: "The name refers to the behavior of the measuring device and not of the person. Listening is passive, and connecting is active. Passive surveys are the usual method for finding rogue access points."
+  clues: ["'without connecting to any of them'"]
+  misconception: survey-types
+  refs: [comptia-sy0-701, cisco-site-survey]
+- id: q-4.1-021
+  topics: [4.1/wireless-devices/installation-considerations/heat-maps]
+  lesson: 4.1-wireless-installation#heat-maps
+  style: troubleshooting
+  difficulty: 4
+  seconds: 100
+  scenario: "The heat map of a warehouse shows a strong spot in hall 3. According to the plan, no access point is installed there. The network at this spot has the same name as the company network and uses no encryption. The company network uses WPA3-Enterprise."
+  stem: "What should the team assume, and what should it do?"
+  choices:
+    - { id: a, text: "Assume an unauthorized access point. Locate it, and disconnect its switch port if it is wired", correct: true, why: "The same name without the company's security settings points to a private or a hostile device." }
+    - { id: b, text: "Assume a measuring error. Repeat the survey next year, and compare the two maps", why: "An unencrypted network with the company's name cannot be explained by an error in measuring strength.", tempting: "Single measurements can be wrong.", when: "It is right for small differences in strength." }
+    - { id: c, text: "Assume good coverage. Lower the power of the other access points in this hall", why: "The source is not one of the company's own access points.", tempting: "A strong signal is usually desired.", when: "It is right if the source is known and approved." }
+    - { id: d, text: "Assume an old plan. Add the access point to the plan, and change nothing else", why: "It would approve an unknown device that has no encryption.", tempting: "Plans are often out of date.", when: "It is right if the device can be identified as the company's own and configured correctly." }
+  explanation: "A heat map serves security as well: sources that are not in the plan have to be explained. The missing encryption decides here. It is either an employee's access point or an evil twin, and both have to disappear."
+  clues: ["'no access point is installed there'", "'same name' and 'no encryption'"]
+  misconception: survey-types
+  refs: [comptia-sy0-701, nist-sp-800-153]
+- id: q-4.1-022
+  topics: [4.1/wireless-security-settings, 4.1/wireless-security-settings/aaa-remote-authentication-dial-in-user-service]
+  lesson: 4.1-wireless-security#wireless-security-settings
+  style: control-selection
+  difficulty: 2
+  seconds: 65
+  scenario: "A company with 300 employees uses one Wi-Fi password. Each month, some employees leave. Management wants departing employees to lose access without everybody else needing a new password."
+  stem: "Which solution fits?"
+  choices:
+    - { id: a, text: "WPA3-Enterprise with a RADIUS server", correct: true, why: "Each person has an individual login that can be blocked on its own." }
+    - { id: b, text: "WPA3-Personal with a longer password", why: "There would still be one password for everybody, and departing employees know it.", tempting: "WPA3 is the current standard, and a longer password is better.", when: "It is right for a household." }
+    - { id: c, text: "A hidden network name with WPA2-Personal", why: "Former employees know the name and the password.", tempting: "New people would not see the network.", when: "It is never a real protection." }
+    - { id: d, text: "A list of permitted hardware addresses", why: "It means much work, and addresses can be copied easily.", tempting: "Single devices could be removed from the list.", when: "It can help as an additional measure for a few fixed devices." }
+  explanation: "The problem is the shared secret and not the encryption. Enterprise mode checks each login with a central server, usually RADIUS, so one account can be blocked."
+  clues: ["'lose access without everybody else needing a new password' requires individual logins"]
+  misconception: personal-vs-enterprise
+  refs: [comptia-sy0-701, meraki-wpa3]
+- id: q-4.1-023
+  topics: [4.1/wireless-security-settings/wi-fi-protected-access-3]
+  lesson: 4.1-wireless-security#what-wpa3-improves
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "An attacker records the connection of a phone to a WPA2-Personal network and later guesses the password on his own computers. The owner wants to change to WPA3-Personal."
+  stem: "Which property of WPA3 stops this attack?"
+  choices:
+    - { id: a, text: "SAE, which requires a new exchange with the access point for every guess", correct: true, why: "A recording is no longer enough. Each attempt is slow and visible." }
+    - { id: b, text: "The 192-bit mode, which makes the encryption of the data much stronger", why: "The attacker guesses the password and does not attack the encryption. The mode belongs to the enterprise version.", tempting: "Stronger encryption sounds like the answer to decrypted data.", when: "It is right for organizations with especially high requirements." }
+    - { id: c, text: "Protected management frames, which prevent forced disconnections", why: "They make it harder to force a new connection. They do not prevent guessing from a recording.", tempting: "Attackers often force a disconnection in order to record a login.", when: "It is right against deauthentication attacks." }
+    - { id: d, text: "Enhanced Open, which encrypts networks that do not have a password", why: "This network has a password. Enhanced Open is meant for open guest networks.", tempting: "It belongs to the same generation of standards.", when: "It is right for a café without a password." }
+  explanation: "Simultaneous Authentication of Equals replaces the old exchange with the pre-shared key. In addition, it gives forward secrecy, so a password that is learned later does not open old recordings."
+  clues: ["'later guesses the password on his own computers' describes an offline attack"]
+  misconception: personal-vs-enterprise
+  refs: [comptia-sy0-701, wfa-wpa3-spec, meraki-wpa3]
+- id: q-4.1-024
+  topics: [4.1/wireless-security-settings/aaa-remote-authentication-dial-in-user-service]
+  lesson: 4.1-wireless-security#enterprise-login-with-a-central-server
+  style: scenario
+  difficulty: 3
+  seconds: 75
+  scenario: "In an 802.1X network, a laptop connects to an access point. The access point passes the login messages to a server and receives the answer 'accept'."
+  stem: "Which role does the access point have?"
+  choices:
+    - { id: a, text: "Authenticator", correct: true, why: "It guards the entrance and carries out the decision of the server." }
+    - { id: b, text: "Supplicant", why: "This is the device that asks for access, here the laptop.", tempting: "The access point also sends messages to the server.", when: "It is right for the laptop." }
+    - { id: c, text: "Authentication server", why: "This is the server that checks the login and decides.", tempting: "The access point opens the door, which looks like a decision.", when: "It is right for the RADIUS server." }
+    - { id: d, text: "Certificate authority", why: "It issues certificates and does not take part in each login.", tempting: "Certificates often play a role in 802.1X.", when: "It is right for the system that issued the certificates." }
+  explanation: "The names are easily confused. The supplicant asks, the authenticator guards the door and passes messages on, and the authentication server decides. The access point does not check the password itself."
+  clues: ["'passes the login messages to a server'"]
+  misconception: personal-vs-enterprise
+  refs: [comptia-sy0-701]
+- id: q-4.1-025
+  topics: [4.1/wireless-security-settings/cryptographic-protocols]
+  lesson: 4.1-wireless-security#cryptographic-protocols
+  style: config-interpretation
+  difficulty: 3
+  seconds: 75
+  scenario: |
+    A wireless controller shows this setting for the office network:
+
+    ```
+    Security    WPA2-Enterprise
+    Encryption  TKIP and AES (CCMP)
+    ```
+  stem: "Which change should be made, and why?"
+  choices:
+    - { id: a, text: "Remove TKIP, because it is obsolete and uses a weak cipher", correct: true, why: "As long as it is permitted, devices can use the weaker protocol." }
+    - { id: b, text: "Remove CCMP, because two protocols interfere with each other", why: "CCMP with AES is the good one of the two.", tempting: "It is right that one of the two should go.", when: "It is never right." }
+    - { id: c, text: "Change Enterprise to Personal, because TKIP needs a shared password", why: "TKIP concerns encryption and not the kind of login.", tempting: "Both terms appear in the same menu.", when: "It is right for a home without a server." }
+    - { id: d, text: "Keep both, because a second protocol gives additional protection", why: "They are alternatives and not layers. The weaker one decides.", tempting: "Several layers are usually an advantage.", when: "Layers help when an attacker has to get past all of them." }
+  explanation: "TKIP was an emergency repair for devices from the time of WEP and is based on RC4. CCMP uses AES. If an old device needs TKIP, isolate it in its own network and do not weaken the office network."
+  clues: ["'TKIP and AES' means either one"]
+  misconception: wifi-crypto-names
+  refs: [comptia-sy0-701, meraki-wpa3]
+- id: q-4.1-026
+  topics: [4.1/wireless-security-settings/authentication-protocols]
+  lesson: 4.1-wireless-security#authentication-protocols
+  style: control-selection
+  difficulty: 3
+  seconds: 75
+  scenario: "A company issues a certificate to every managed laptop. For the wireless login, it wants a method without passwords, in which both the server and the laptop prove their identity with certificates."
+  stem: "Which method should it choose?"
+  choices:
+    - { id: a, text: "EAP-TLS", correct: true, why: "It requires certificates on both sides, so there is no password that could be stolen." }
+    - { id: b, text: "PEAP", why: "Only the server has a certificate. The user sends a password through the tunnel.", tempting: "It also uses TLS and a certificate.", when: "It is right if only the server can have a certificate." }
+    - { id: c, text: "LEAP", why: "It uses a weak password method without certificates and is broken.", tempting: "The name is similar.", when: "It is never right for new networks." }
+    - { id: d, text: "CHAP", why: "It proves the knowledge of a password with a random value and uses no certificates.", tempting: "The password itself is not sent.", when: "It appears in older remote connections." }
+  explanation: "Certificates on both sides are the characteristic of EAP-TLS. The effort lies in issuing the certificates, and here this has already been solved."
+  clues: ["'without passwords'", "'both the server and the laptop ... with certificates'"]
+  misconception: eap-methods
+  refs: [comptia-sy0-701, rfc-9190]
+- id: q-4.1-027
+  topics: [4.1/wireless-security-settings/authentication-protocols]
+  lesson: 4.1-wireless-security#the-most-important-setting
+  style: troubleshooting
+  difficulty: 4
+  seconds: 105
+  scenario: "A college uses PEAP. An attacker in the cafeteria sets up an access point with the college's network name and his own login server. Several laptops connect to it, and he obtains login data that he can crack. The laptops showed a question about a certificate, and the students accepted it."
+  stem: "Which measure prevents this attack MOST effectively?"
+  choices:
+    - { id: a, text: "A distributed profile that accepts only the college's server certificate and does not ask the user", correct: true, why: "The laptop then refuses the connection before any login data is sent." }
+    - { id: b, text: "A stronger signal from the college's own access points in the cafeteria and the corridors", why: "The attacker can be closer, and the laptop would still accept a false server elsewhere.", tempting: "Laptops usually prefer the stronger signal.", when: "Good coverage is useful for other reasons." }
+    - { id: c, text: "A rule that students have to change their passwords every 30 days without exception", why: "It shortens the use of a stolen password and does not prevent the theft.", tempting: "Stolen login data loses its value sooner.", when: "A change is right immediately after a theft." }
+    - { id: d, text: "Longer encryption keys on the college's access points and on the login server", why: "The encryption was not broken. The laptop built a tunnel to the wrong server.", tempting: "Login data was exposed, which sounds like weak encryption.", when: "It is right for outdated algorithms." }
+  explanation: "PEAP protects the password only if the client checks to whom it is sending it. People click on Yes, so the decision must not be left to them. EAP-TLS would go one step further and remove the password."
+  clues: ["'the students accepted it' names the weak point", "'his own login server'"]
+  misconception: unchecked-server-cert
+  refs: [comptia-sy0-701, rfc-9190]
+- id: q-4.1-028
+  topics: [4.1/mobile-solutions/mobile-device-management, 4.1/mobile-solutions]
+  lesson: 4.1-mobile-solutions#mobile-device-management
+  style: best-answer
+  difficulty: 3
+  seconds: 80
+  scenario: "An employee uses her private phone for work. Company email is in a protected container. She leaves the company on good terms."
+  stem: "What should the company do with the phone?"
+  choices:
+    - { id: a, text: "Remove the container with a selective wipe", correct: true, why: "It deletes the company's data and leaves private photos and messages alone." }
+    - { id: b, text: "Reset the phone with a full wipe", why: "It would delete her private data, although a milder measure is enough.", tempting: "It certainly removes all company data.", when: "It is right for a stolen device that belongs to the company." }
+    - { id: c, text: "Ask her to delete the email herself", why: "Nobody could confirm that it was done, and data could remain.", tempting: "She is leaving on good terms.", when: "It may be acceptable if no management is available." }
+    - { id: d, text: "Keep the phone for 30 days", why: "The device belongs to her, so the company has no right to keep it.", tempting: "It would give time to check the data.", when: "It is right for devices that belong to the company, for example during an investigation." }
+  explanation: "The container was set up for exactly this moment. A selective wipe respects private property and removes everything that belongs to the company. This should be part of the agreement from the beginning."
+  clues: ["'private phone'", "'in a protected container'"]
+  misconception: deployment-models
+  refs: [comptia-sy0-701, nist-sp-800-124r2]
+- id: q-4.1-029
+  topics: [4.1/mobile-solutions/mobile-device-management]
+  lesson: 4.1-mobile-solutions#mobile-device-management
+  style: troubleshooting
+  difficulty: 3
+  seconds: 80
+  scenario: "A stolen company phone was sent a wipe command five hours ago. The console still shows: 'Pending. Last contact: 6 hours ago.'"
+  stem: "Which measure protects the data on the phone right now?"
+  choices:
+    - { id: a, text: "The encryption of the storage together with the passcode", correct: true, why: "It works without a connection, from the moment of the theft." }
+    - { id: b, text: "The wipe command, because it has already been sent", why: "It takes effect only when the phone is online again.", tempting: "The command was given.", when: "It is right as soon as the phone contacts the service." }
+    - { id: c, text: "The VPN profile, because it protects the company's data", why: "It protects data on the network and not on a stolen device.", tempting: "It is installed on the phone and encrypts.", when: "It is right in a public Wi-Fi network." }
+    - { id: d, text: "The location service, because the phone can be found again", why: "It also needs a connection, and finding it does not protect the data.", tempting: "It would help to recover the device.", when: "It is useful for a lost device that is online." }
+  explanation: "The thief has probably turned off the connection. This is why encryption is the first line of defense and the wipe the second. Also change the password and end all sessions, because that works without the phone."
+  clues: ["'Pending' and 'last contact' mean that the phone is offline"]
+  misconception: wipe-over-encryption
+  refs: [comptia-sy0-701, nist-sp-800-124r2]
+- id: q-4.1-030
+  topics: [4.1/mobile-solutions/deployment-models/corporate-owned-personally-enabled, 4.1/mobile-solutions/deployment-models]
+  lesson: 4.1-mobile-solutions#corporate-owned-personally-enabled
+  style: scenario
+  difficulty: 2
+  seconds: 60
+  scenario: "A company buys phones for its engineers and remains the owner. The engineers may also use the phones for private calls and photos."
+  stem: "Which deployment model is this?"
+  choices:
+    - { id: a, text: "COPE", correct: true, why: "Corporate-owned, personally enabled: the company owns the device and permits private use." }
+    - { id: b, text: "BYOD", why: "There, the device belongs to the employee.", tempting: "Private and business use are mixed here as well.", when: "It is right if the engineers used their own phones." }
+    - { id: c, text: "CYOD", why: "The scenario does not mention a choice from an approved list.", tempting: "The company usually pays in this model too.", when: "It is right if the engineers could choose between approved models." }
+    - { id: d, text: "MDM", why: "This is the software for managing devices and not a model of ownership.", tempting: "The company would certainly use it with these phones.", when: "It is right for the question of how the phones are managed." }
+  explanation: "Ask two questions: who owns the device, and is private use permitted? If the company owns it and private use is permitted, the model is COPE. If private use were forbidden, it would be a business-only model."
+  clues: ["'remains the owner'", "'may also use ... for private calls'"]
+  misconception: deployment-models
+  refs: [comptia-sy0-701, nist-sp-800-124r2]
+- id: q-4.1-031
+  topics: [4.1/mobile-solutions/deployment-models/choose-your-own-device]
+  lesson: 4.1-mobile-solutions#choose-your-own-device
+  style: control-selection
+  difficulty: 3
+  seconds: 75
+  scenario: "Employees complain that they have no say in the choice of their company phones. The help desk can support only a few models. Management wants to satisfy both sides."
+  stem: "Which deployment model fits BEST?"
+  choices:
+    - { id: a, text: "CYOD", correct: true, why: "Employees choose, and the approved list keeps the number of models small." }
+    - { id: b, text: "BYOD", why: "Employees could bring any device, and the help desk would face many models.", tempting: "It gives employees the greatest choice.", when: "It is right if low device costs matter most and variety is acceptable." }
+    - { id: c, text: "COPE", why: "The company selects the device, so the complaint would remain.", tempting: "It keeps the number of models small.", when: "It is right if control matters more than choice." }
+    - { id: d, text: "COBO", why: "It permits business use only and gives no choice.", tempting: "It is the easiest model for the help desk.", when: "It is right for devices with a single task." }
+  explanation: "CYOD is the compromise between the wish for choice and the need for uniformity. The approved list is its characteristic, and somebody has to keep it up to date."
+  clues: ["'no say in the choice'", "'only a few models'"]
+  misconception: deployment-models
+  refs: [comptia-sy0-701]
+- id: q-4.1-032
+  topics: [4.1/mobile-solutions/deployment-models/bring-your-own-device]
+  lesson: 4.1-mobile-solutions#bring-your-own-device
+  style: first-action
+  difficulty: 3
+  seconds: 80
+  scenario: "A company wants to permit private phones for work email. It has selected a management product with a container and the option of a selective wipe."
+  stem: "What has to be in place BEFORE the first private phone is enrolled?"
+  choices:
+    - { id: a, text: "A written agreement on rules, privacy and the removal of company data", correct: true, why: "The device belongs to the employee, so he has to know and accept what may happen to it." }
+    - { id: b, text: "A backup of all private photos and messages on the company's servers", why: "The company must not collect private data.", tempting: "It would protect against an accidental deletion.", when: "Employees should make their own private backups." }
+    - { id: c, text: "A list of all private apps that the employees have installed so far", why: "This would be an intrusion into privacy. A container makes it unnecessary.", tempting: "Harmful apps are a real risk.", when: "On company-owned devices, a check of installed apps can be right." }
+    - { id: d, text: "A purchase contract, so that the phones become the property of the company", why: "It would no longer be a model with private devices.", tempting: "It would solve the question of ownership.", when: "It is right for a change to company-owned devices." }
+  explanation: "Technology alone does not solve BYOD. Without an agreement, a later wipe or a demand for a passcode leads to a dispute. The agreement should also state what the company cannot see."
+  clues: ["'private phones'", "'BEFORE' asks for the precondition"]
+  misconception: deployment-models
+  refs: [comptia-sy0-701, nist-sp-800-124r2]
+- id: q-4.1-033
+  topics: [4.1/mobile-solutions/connection-methods/cellular, 4.1/mobile-solutions/connection-methods]
+  lesson: 4.1-mobile-solutions#cellular
+  style: scenario
+  difficulty: 3
+  seconds: 85
+  scenario: "An employee's phone suddenly has no mobile network. Ten minutes later, he receives an email saying that the password of his bank account was changed. The bank confirms changes with a code by text message."
+  stem: "What has MOST likely happened?"
+  choices:
+    - { id: a, text: "SIM swapping: an attacker had the phone number moved to his own card", correct: true, why: "The employee's card stopped working, and the code went to the attacker." }
+    - { id: b, text: "Bluesnarfing: an attacker read the text message over Bluetooth", why: "This would not interrupt the mobile network.", tempting: "It is also theft of data from a phone.", when: "It is right if contacts or files were copied from nearby." }
+    - { id: c, text: "Evil twin: an attacker provided a false Wi-Fi network", why: "It concerns Wi-Fi and would not take away the mobile network.", tempting: "It is a well-known way of obtaining login data.", when: "It is right if the phone had joined a familiar network at an unusual place." }
+    - { id: d, text: "Jailbreaking: an attacker removed the restrictions of the phone", why: "It requires access to the device and does not explain the lost network.", tempting: "It is a serious manipulation of a phone.", when: "It is right if apps from unknown sources had appeared." }
+  explanation: "The loss of the network is the decisive sign. The provider was deceived, and the number now belongs to another card. Codes by text message therefore count as a weak second factor. Authenticator apps and security keys are better."
+  clues: ["'suddenly has no mobile network'", "'code by text message'"]
+  misconception: bluetooth-names
+  refs: [comptia-sy0-701, nist-sp-800-124r2]
+- id: q-4.1-034
+  topics: [4.1/mobile-solutions/connection-methods/wi-fi]
+  lesson: 4.1-mobile-solutions#wi-fi
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "At an airport, a phone connects by itself to a network called 'HomeNet'. The owner is 800 kilometers away from home."
+  stem: "What is the MOST likely explanation, and what helps in the future?"
+  choices:
+    - { id: a, text: "An attacker offers familiar names. Turn off automatic joining, and delete old networks", correct: true, why: "The phone recognizes a network only by its name and settings, and it joins without asking." }
+    - { id: b, text: "The home router has a very long range. Lower its transmission power at once", why: "No home router reaches 800 kilometers.", tempting: "The name does belong to the home router.", when: "It is right if the network can be received far down the street." }
+    - { id: c, text: "The phone is connected over the mobile network. Turn off cellular data at airports", why: "A cellular connection does not show the name of a Wi-Fi network, and it would be the safer one.", tempting: "Phones change between networks by themselves.", when: "It is right for saving costs abroad." }
+    - { id: d, text: "The airport has the same provider. Accept the connection, because it is encrypted", why: "Nobody knows who operates this network. Encryption to an attacker does not help.", tempting: "Providers do offer common networks in many places.", when: "It is right for a known provider network that is authenticated with a certificate." }
+  explanation: "This is an evil twin that works with common names. Phones join known names without asking. A VPN protects company data in such cases, and the cellular connection is usually the better choice."
+  clues: ["'by itself'", "The name does not fit the place"]
+  misconception: unchecked-server-cert
+  refs: [comptia-sy0-701, nist-sp-800-124r2]
+- id: q-4.1-035
+  topics: [4.1/mobile-solutions/connection-methods/bluetooth]
+  lesson: 4.1-mobile-solutions#bluetooth
+  style: comparison
+  difficulty: 2
+  seconds: 60
+  scenario: "On a train, a passenger's address book is copied from her phone over Bluetooth without her noticing."
+  stem: "What is this attack called?"
+  choices:
+    - { id: a, text: "Bluesnarfing", correct: true, why: "It means the theft of data over Bluetooth." }
+    - { id: b, text: "Bluejacking", why: "It means sending unwanted messages. No data is stolen.", tempting: "The names are very similar.", when: "It is right if she had received an unwanted message." }
+    - { id: c, text: "Bluebugging", why: "It means taking control of the device, for example in order to make calls.", tempting: "It is also a serious attack over Bluetooth.", when: "It is right if the attacker had controlled the phone." }
+    - { id: d, text: "SIM swapping", why: "It concerns the mobile number and happens at the provider.", tempting: "It is also an attack on phones.", when: "It is right if the phone had lost its network and codes had gone to somebody else." }
+  explanation: "Remember the three by their effect: jacking sends, snarfing steals, bugging controls. Protection: make the device visible only while pairing, turn Bluetooth off when it is not needed, and install updates."
+  clues: ["'copied' points to theft"]
+  misconception: bluetooth-names
+  refs: [comptia-sy0-701, nist-sp-800-121r2]
+- id: q-4.1-036
+  topics: [4.1/application-security/input-validation, 4.1/application-security]
+  lesson: 4.1-application-security#input-validation
+  style: best-answer
+  difficulty: 3
+  seconds: 80
+  scenario: "The order form of a shop checks in the browser that the quantity is between 1 and 20. A tester sends a request with the quantity -50 directly to the server. The server accepts it and credits money."
+  stem: "What is the correct solution?"
+  choices:
+    - { id: a, text: "Check the quantity on the server with an allow rule for values from 1 to 20", correct: true, why: "The server is the only place that the attacker does not control." }
+    - { id: b, text: "Hide the check in the browser, so that users cannot read or change it", why: "The tester did not use the page at all.", tempting: "It would be harder to understand the rule.", when: "It is never a protection." }
+    - { id: c, text: "Encrypt the connection, so that nobody can change the quantity on the way", why: "The sender himself chose the value. TLS delivers it safely to the server.", tempting: "The value was manipulated.", when: "It is right against changes by third parties on the network." }
+    - { id: d, text: "Block the minus sign with a deny rule in the browser and in the firewall", why: "Other spellings and values such as 1,000,000 remain possible.", tempting: "It would stop exactly this request.", when: "It can bridge the time until the application is corrected." }
+  explanation: "Checks in the browser help honest users. They do not protect, because everybody can send requests without the page. The rule should state what is permitted, and not what is forbidden."
+  clues: ["'directly to the server' shows that the browser was bypassed"]
+  misconception: client-side-check
+  refs: [comptia-sy0-701, owasp-secure-coding]
+- id: q-4.1-037
+  topics: [4.1/application-security/secure-cookies]
+  lesson: 4.1-application-security#secure-cookies
+  style: config-interpretation
+  difficulty: 3
+  seconds: 85
+  scenario: |
+    After a login, a portal sends:
+
+    ```
+    Set-Cookie: session=e19a7c...; Secure; SameSite=Lax; Max-Age=1800
+    ```
+
+    Later, a cross-site scripting flaw is found in the portal. Attackers used it to read session cookies.
+  stem: "Which attribute was missing?"
+  choices:
+    - { id: a, text: "HttpOnly", correct: true, why: "It prevents scripts on the page from reading the cookie." }
+    - { id: b, text: "Secure", why: "It is present. It ensures that the cookie is sent only over encrypted connections.", tempting: "The name sounds like general protection.", when: "It is right if the cookie had been read on the network." }
+    - { id: c, text: "SameSite", why: "It is present. It limits sending with requests that come from other websites.", tempting: "The words cross-site and SameSite are similar.", when: "It is right for cross-site request forgery." }
+    - { id: d, text: "Max-Age", why: "It is present and limits the life of the cookie to 30 minutes.", tempting: "A shorter life would reduce the harm.", when: "It is right if sessions never ended." }
+  explanation: "Assign each attribute to its attack: Secure to listening, HttpOnly to scripts, SameSite to requests from other websites. HttpOnly limits the harm, and the scripting flaw itself still has to be repaired."
+  clues: ["'cross-site scripting' and 'read session cookies'", "Compare the attributes that are present"]
+  misconception: cookie-attributes
+  refs: [comptia-sy0-701, owasp-session, owasp-secure-coding]
+- id: q-4.1-038
+  topics: [4.1/application-security/static-code-analysis]
+  lesson: 4.1-application-security#static-code-analysis
+  style: control-selection
+  difficulty: 2
+  seconds: 60
+  scenario: "A development team wants to find passwords in the source code and unsafe database commands automatically with every change, before the program is started for the first time."
+  stem: "Which technique should it use?"
+  choices:
+    - { id: a, text: "Static code analysis", correct: true, why: "It reads the source code without running it and names the exact line." }
+    - { id: b, text: "Dynamic analysis", why: "It needs a running application.", tempting: "It also finds unsafe database commands, from the outside.", when: "It is right for testing a running application." }
+    - { id: c, text: "Code signing", why: "It shows origin and integrity and does not look for errors.", tempting: "It is also part of the way to a release.", when: "It is right when the finished program is delivered." }
+    - { id: d, text: "Sandboxing", why: "It isolates a running program and does not examine the code.", tempting: "It is also used for programs that are not trusted.", when: "It is right for opening a suspicious file." }
+  explanation: "'Static' means that the program is not executed. This makes early and automatic checks possible. A person has to review the results, because false alarms are common."
+  clues: ["'before the program is started'", "'in the source code'"]
+  misconception: static-vs-dynamic
+  refs: [comptia-sy0-701, owasp-secure-coding]
+- id: q-4.1-039
+  topics: [4.1/application-security/code-signing]
+  lesson: 4.1-application-security#code-signing
+  style: scenario
+  difficulty: 4
+  seconds: 95
+  scenario: "An update of a widely used program contains malicious code. The digital signature of the update is valid, and it was created with the manufacturer's real key. The key was not stolen."
+  stem: "What is the MOST likely explanation?"
+  choices:
+    - { id: a, text: "The code was inserted at the manufacturer before the update was signed", correct: true, why: "The signature confirms what was signed. If the harmful code was already in it, the signature is valid." }
+    - { id: b, text: "The signature was copied from an older update to the new, manipulated one", why: "A signature fits only one exact content. On another file, the check would fail.", tempting: "Signatures are files that can be copied.", when: "It would be noticed at once by the check." }
+    - { id: c, text: "The code was inserted during the download, after the update had been signed", why: "Any change after signing makes the signature invalid.", tempting: "Downloads can be manipulated on the way.", when: "It is right for unsigned programs." }
+    - { id: d, text: "The signature check shows only that a program has been tested for malware", why: "A signature says nothing about tests or quality.", tempting: "A signed program appears to be approved.", when: "Some stores test programs in addition to the signature." }
+  explanation: "Code signing answers the question of origin and integrity. It does not answer the question of whether the content is good. That is why the process before signing has to be protected, and why programs should run with few rights."
+  clues: ["'valid' and 'not stolen' exclude manipulation after signing"]
+  misconception: signature-means-safe
+  refs: [comptia-sy0-701, cabf-code-signing]
+- id: q-4.1-040
+  topics: [4.1/sandboxing]
+  lesson: 4.1-application-security#sandboxing
+  style: control-selection
+  difficulty: 2
+  seconds: 60
+  scenario: "An email system receives a document that no antivirus product recognizes. Before delivery, the system opens it in an isolated virtual computer and observes that it begins to encrypt files."
+  stem: "Which technique is being used?"
+  choices:
+    - { id: a, text: "Sandboxing", correct: true, why: "An untrusted file is run in isolation, and its behavior is observed." }
+    - { id: b, text: "Static code analysis", why: "The file is run here. Static analysis would examine it without running it.", tempting: "Both look for harmful content.", when: "It is right for examining source code without starting it." }
+    - { id: c, text: "Input validation", why: "It checks the form of data that an application receives.", tempting: "The document is a kind of input.", when: "It is right for the fields of a form." }
+    - { id: d, text: "Code signing", why: "It would show the origin of a program and not its behavior.", tempting: "It also helps to decide whether something can be trusted.", when: "It is right for checking the publisher of a program." }
+  explanation: "Because the behavior is observed, a sandbox also recognizes harmful files that nobody has seen before. Some malware tries to detect a sandbox and behaves harmlessly there."
+  clues: ["'isolated virtual computer'", "'observes'"]
+  misconception: sandbox-purpose
+  refs: [comptia-sy0-701, nist-glossary-sandbox]
+- id: q-4.1-041
+  topics: [4.1/monitoring]
+  lesson: 4.1-application-security#monitoring
+  style: log-interpretation
+  difficulty: 3
+  seconds: 95
+  scenario: |
+    A web shop writes this to its log. On a normal day, there are about 20 rejected inputs per hour.
+
+    ```
+    14:00-14:59   rejected inputs: 23      sources: 21
+    15:00-15:59   rejected inputs: 4,117   sources: 1
+    15:52         successful login: admin  source: the same address
+    ```
+  stem: "What should be done FIRST?"
+  choices:
+    - { id: a, text: "Treat it as a probable intrusion, and block the session and the admin account", correct: true, why: "One address tried thousands of inputs and then logged in as admin. The access has to end now." }
+    - { id: b, text: "Raise the limit for the alarm, because rejected inputs were stopped anyway", why: "The successful login shows that something was not stopped.", tempting: "The rejected inputs themselves did no harm.", when: "It is right for an alarm that reports harmless things all the time." }
+    - { id: c, text: "Wait for the next hour, in order to see whether the number returns to normal", why: "The attacker has probably reached his goal, so the number may well fall.", tempting: "Single peaks are often harmless.", when: "It is right for a small deviation without a login." }
+    - { id: d, text: "Delete the log entries, because they contain dangerous input from the attacker", why: "They are evidence and are needed to understand the attack.", tempting: "Harmful content in a log sounds dangerous.", when: "It is never right." }
+  explanation: "The baseline of about 20 per hour makes the deviation visible. The decisive line is the last one: after the attempts, the same source is logged in as an administrator. Contain first, preserve the evidence, and then investigate."
+  clues: ["4,117 from one source against a normal 20", "'successful login: admin' from the same address"]
+  misconception: baseline-finished
+  refs: [comptia-sy0-701]
+- id: q-4.1-042
+  topics: [4.1/monitoring, 4.1/hardening-targets/servers]
+  lesson: 4.1-application-security#monitoring
+  style: best-answer
+  difficulty: 3
+  seconds: 80
+  scenario: "After an attack on a server, the investigators find that its logs for the last three days are empty. The attacker had administrator rights."
+  stem: "Which measure would have preserved the evidence?"
+  choices:
+    - { id: a, text: "Sending the logs immediately to a separate system with its own accounts", correct: true, why: "The attacker's rights on the server do not reach the copies on the other system." }
+    - { id: b, text: "Storing the logs in a hidden folder on the same server", why: "An administrator can find and delete hidden folders.", tempting: "The attacker would have to look for them.", when: "It is never a real protection." }
+    - { id: c, text: "Keeping the logs on the server for one year and not only for 90 days", why: "The attacker deleted them. A longer period does not prevent that.", tempting: "A longer period is often required by rules.", when: "It is right if old entries were deleted automatically too early." }
+    - { id: d, text: "Recording more details in each log entry on the server", why: "More details would have been deleted as well.", tempting: "Detailed logs help investigators.", when: "It is right if the existing entries say too little." }
+  explanation: "An intruder with full rights on a system controls everything on it, including its logs. Only a copy elsewhere is reliable. This is one reason for central log collection."
+  clues: ["'had administrator rights' on this server"]
+  misconception: hide-vs-close
+  refs: [comptia-sy0-701, cis-benchmarks]

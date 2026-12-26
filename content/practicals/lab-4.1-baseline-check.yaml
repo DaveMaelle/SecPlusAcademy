@@ -1,0 +1,149 @@
+id: lab-4.1-baseline-check
+kind: lab
+objective: "4.1"
+title: "Compare an access switch and a router with the baseline"
+topics: [4.1/secure-baselines, 4.1/secure-baselines/establish, 4.1/secure-baselines/deploy, 4.1/secure-baselines/maintain, 4.1/hardening-targets, 4.1/hardening-targets/switches, 4.1/hardening-targets/routers]
+difficulty: 3
+minutes: 35
+goals:
+  - Read two device configurations and compare them with a written baseline
+  - Connect each configuration line with the attack that it stops
+  - Decide on the order of corrections, and find the cause of the drift
+scenario: |
+  Osprey Point School is fictional. Its network baseline was approved in August. You compare two devices with it in December. All names, addresses and configurations are synthetic.
+diagram: baseline-cycle
+evidence:
+  - type: table
+    title: "Baseline NB-3, approved in August"
+    columns: ["No.", "Requirement"]
+    rows:
+      - ["B1", "Management only with SSH"]
+      - ["B2", "Management access only from 10.50.0.0/24"]
+      - ["B3", "SNMP only in version 3"]
+      - ["B4", "User ports: access mode, BPDU guard, at most 2 addresses"]
+      - ["B5", "Unused ports: shut down, VLAN 999"]
+      - ["B6", "DHCP snooping on for all user networks"]
+      - ["B7", "Logs to 10.50.0.20"]
+  - type: log
+    title: "Switch SW-LIB (library), excerpt"
+    body: |
+      ip dhcp snooping
+      ip dhcp snooping vlan 20,30
+      logging host 10.50.0.20
+      snmp-server group MON v3 priv
+      !
+      interface GigabitEthernet1/0/5
+       description Library PC 5
+       switchport mode access
+       switchport access vlan 20
+       switchport port-security
+       switchport port-security maximum 2
+       spanning-tree bpduguard enable
+      !
+      interface GigabitEthernet1/0/17
+       description UNUSED
+       switchport access vlan 20
+       no shutdown
+      !
+      line vty 0 4
+       access-class MGMT in
+       transport input ssh
+  - type: log
+    title: "Router RT-EDGE (internet), excerpt"
+    body: |
+      snmp-server community osprey RO
+      logging host 10.50.0.20
+      !
+      line vty 0 4
+       transport input ssh telnet
+       login authentication ADMINS
+      !
+      ! Last configuration change at 22:14 on Nov 29 by supplier-tmp
+  - type: text
+    title: "Notes"
+    body: |
+      supplier-tmp   Account for a supplier who replaced the internet line
+                     on November 29. No change request was found.
+      Library        Socket 17 is behind a bookshelf and is not used.
+tasks:
+  - id: compare
+    kind: table
+    title: "Compare with the baseline"
+    instructions: "Decide for each requirement whether the device meets it. For the router, only the requirements that apply to it are listed."
+    guided: "Take the requirements one after another, and look for the matching lines. **B5 on the switch:** port 17 is called UNUSED. Is it shut down? In which VLAN is it? **B2 on the router:** the switch has the line `access-class MGMT in`. Does the router have it too?"
+    hint: "The switch misses exactly one requirement. The router misses three."
+    points: 11
+    rowHeader: "Requirement"
+    columns:
+      - { id: res, label: "Result", options: [{ id: ok, label: "Met" }, { id: no, label: "Not met" }] }
+    rows:
+      - { id: s1, label: "Switch B1  SSH only", accept: { res: [ok] }, why: "`transport input ssh` permits nothing else." }
+      - { id: s2, label: "Switch B2  Limited sources", accept: { res: [ok] }, why: "An access list is applied to the management lines with `access-class MGMT in`." }
+      - { id: s3, label: "Switch B3  SNMPv3", accept: { res: [ok] }, why: "The group uses version 3 with encryption (`priv`)." }
+      - { id: s4, label: "Switch B4  User port 5", accept: { res: [ok] }, why: "Access mode, BPDU guard and a maximum of two addresses are set." }
+      - { id: s5, label: "Switch B5  Unused port 17", accept: { res: [no] }, why: "The port is active and in the user network. The word UNUSED in the description protects nothing." }
+      - { id: s6, label: "Switch B6  DHCP snooping", accept: { res: [ok] }, why: "It is turned on for both user networks." }
+      - { id: s7, label: "Switch B7  Logs", accept: { res: [ok] }, why: "The log server is configured." }
+      - { id: r1, label: "Router B1  SSH only", accept: { res: [no] }, why: "Telnet is permitted beside SSH. The weaker way is open." }
+      - { id: r2, label: "Router B2  Limited sources", accept: { res: [no] }, why: "The access list is missing, so anybody who can reach the router can try to log in." }
+      - { id: r3, label: "Router B3  SNMPv3", accept: { res: [no] }, why: "A community string belongs to the old versions and is sent in readable form." }
+      - { id: r4, label: "Router B7  Logs", accept: { res: [ok] }, why: "The log server is configured. This is helpful for the investigation." }
+  - id: attack
+    kind: match
+    title: "Which attack does it stop?"
+    instructions: "Match each setting with the attack that it stops. Each is used once, and one is not needed."
+    guided: "Think of the attacker's position. BPDU guard, port security and DHCP snooping all protect a user port, but against different things."
+    hint: "One of the attacks concerns wireless networks and does not fit here."
+    points: 10
+    options:
+      - { id: read, label: "Listening to an administrator's password on the network" }
+      - { id: rogue, label: "A false server that assigns itself as the gateway" }
+      - { id: root, label: "A connected switch that wants to become the center of the network" }
+      - { id: visitor, label: "A visitor who plugs into a free socket" }
+      - { id: far, label: "Login attempts from any place on the internet" }
+      - { id: twin, label: "A false access point with a familiar name" }
+    items:
+      - { id: a1, text: "SSH in place of Telnet", accept: [read], why: "SSH encrypts the session, including the password." }
+      - { id: a2, text: "Access list on the management lines", accept: [far], why: "Only the management network can even try to log in." }
+      - { id: a3, text: "DHCP snooping", accept: [rogue], why: "Server answers from user ports are dropped." }
+      - { id: a4, text: "BPDU guard", accept: [root], why: "The port is shut down as soon as spanning tree messages arrive." }
+      - { id: a5, text: "Shutting down unused ports", accept: [visitor], why: "A port that is switched off gives no access." }
+  - id: sequence
+    kind: order
+    title: "Correct in the right order"
+    instructions: "Put the corrections in order, with the most urgent first."
+    guided: "Ask how many people can reach the weakness. The router faces the internet. The library socket needs somebody in the building. The cause and the prevention come last, and they are not optional."
+    hint: "First close what can be reached from outside, then what can be read, then what is inside the building."
+    points: 5
+    items:
+      - { id: o1, text: "Router: permit management only from 10.50.0.0/24", why: "It ends the exposure to the entire internet at once." }
+      - { id: o2, text: "Router: remove Telnet and the old SNMP version, and change the exposed passwords", why: "Whatever was sent in readable form has to be regarded as known." }
+      - { id: o3, text: "Switch: shut down port 17 and move it to VLAN 999", why: "It is exposed only to people in the library." }
+      - { id: o4, text: "Check the logs since November 29 for unknown logins", why: "The router was open for weeks. Somebody may have used this." }
+      - { id: o5, text: "Disable the account supplier-tmp, and have changes by suppliers approved in the future", why: "This removes the cause of the drift." }
+  - id: cause
+    kind: select
+    title: "Prevent it from happening again"
+    instructions: "Select the TWO measures that would have found or prevented the drift on the router."
+    guided: "The router met the baseline in August. On November 29, a supplier changed it. Who should have known about this, and who should have noticed it afterwards?"
+    hint: "One measure belongs to change management, and the other to the stage 'maintain'."
+    points: 4
+    choose: 2
+    options:
+      - { id: scan, text: "Automatic comparison of all configurations with the baseline every day", correct: true, why: "The difference would have been reported on November 30." }
+      - { id: change, text: "A change request with a check after the supplier's work", correct: true, why: "Somebody would have compared the configuration before closing the change." }
+      - { id: strict, text: "A stricter baseline with twice as many requirements", why: "The existing requirements were sufficient. They were not checked." }
+      - { id: new, text: "A new router of a different model", why: "It could be changed in the same way." }
+solution: |
+  **Comparison.** The switch differs in one point: port 17 is called UNUSED and is active in the user network. A description is a note and not a protection. The router differs in three: Telnet, missing source restriction, old SNMP version.
+
+  **Attacks.** SSH stops listening, the access list stops login attempts from anywhere, DHCP snooping stops false servers, BPDU guard stops foreign switches, and a closed port stops the visitor.
+
+  **Order.** Exposure decides. The router faces the internet, and the library socket is behind a bookshelf. Because the router was open for weeks, a look at the logs is part of the correction.
+
+  **Cause.** A supplier made changes without a request, and nobody compared afterwards. The baseline was good. The stage *maintain* was missing.
+mistakes:
+  - "Accepting port 17 because its description says UNUSED. Read the settings and not the label."
+  - "Regarding SSH on the router as sufficient. As long as Telnet is also permitted, the requirement is not met."
+  - "Correcting the settings without checking the logs. The router was exposed for three weeks."
+lessons: [4.1-secure-baselines, 4.1-hardening-common-targets]

@@ -1,0 +1,31 @@
+id: ot-zones
+title: Separating the office from the plant
+alt: The internet leads to the office network. A firewall separates the office from an intermediate zone with a jump server and a copy of the historian. A second firewall separates that zone from the control network with the operator screen, the historian, controllers, sensors and valves. Suppliers reach the plant only through the jump server.
+width: 760
+height: 400
+zones:
+  - { id: it, label: "OFFICE NETWORK", x: 10, y: 12, w: 214, h: 376 }
+  - { id: dmz, label: "ZONE BETWEEN", x: 272, y: 12, w: 200, h: 376, tone: three }
+  - { id: ot, label: "CONTROL NETWORK", x: 520, y: 12, w: 230, h: 376, tone: two }
+nodes:
+  - { id: pc, label: "Office computers", sub: "email, internet", x: 30, y: 48, w: 174, h: 52, tone: one }
+  - { id: sup, label: "Supplier", sub: "remote maintenance", x: 30, y: 144, w: 174, h: 52, tone: four }
+  - { id: rep, label: "Copy of the data", sub: "for reports", x: 290, y: 48, w: 164, h: 52, tone: plain }
+  - { id: jump, label: "Jump server", sub: "MFA, recorded", x: 290, y: 144, w: 164, h: 52, tone: accent }
+  - { id: hist, label: "Historian", sub: "measured values", x: 542, y: 48, w: 176, h: 52, tone: plain }
+  - { id: hmi, label: "Operator screen", sub: "HMI", x: 542, y: 144, w: 176, h: 52, tone: two }
+  - { id: plc, label: "Controller", sub: "PLC, 14 years old", x: 542, y: 236, w: 176, h: 52, tone: two }
+  - { id: act, label: "Valves and sensors", x: 542, y: 328, w: 176, h: 46, tone: plain }
+edges:
+  - { id: e1, from: pc, to: rep, both: true }
+  - { id: e2, from: hist, to: rep }
+  - { id: e3, from: sup, to: jump }
+  - { id: e4, from: jump, to: hmi }
+  - { id: e5, from: hmi, to: plc, both: true }
+  - { id: e6, from: plc, to: act, both: true }
+  - { id: e7, from: plc, to: hist, via: [[738, 262], [738, 74]] }
+steps:
+  - { title: "The process", text: "The controller reads the sensors and moves the valves. The operator watches on the screen. Many of these messages have no login at all.", show: [ot, hmi, e5, plc, e6, act] }
+  - { title: "Figures for the office", text: "The office needs production figures, not access to the controller. The historian sends a copy into the zone between, and the office reads it there.", show: [hist, e2, rep, e1, pc, dmz, e7, plc] }
+  - { title: "Remote maintenance", text: "The supplier reaches only the jump server, with a personal account and multifactor authentication. The session is recorded and is opened only for the job.", show: [sup, e3, jump, e4, hmi, dmz] }
+  - { title: "If the office is attacked", text: "Malware on an office computer finds no direct way to the controller. It would have to get through two guarded borders.", show: [it, pc, dmz, ot, plc] }

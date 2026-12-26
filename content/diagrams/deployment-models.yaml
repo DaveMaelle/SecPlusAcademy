@@ -1,0 +1,25 @@
+id: deployment-models
+title: Ownership and control
+alt: Four models from left to right with growing control by the company. BYOD, the employee's own device. CYOD, a choice from an approved list. COPE, a company device with private use. Business only, a company device without private use. Privacy concerns are greatest on the left, and device costs are greatest on the right.
+width: 760
+height: 300
+nodes:
+  - { id: byod, label: "BYOD", sub: "my own phone", x: 10, y: 30, w: 168, h: 70, tone: four }
+  - { id: cyod, label: "CYOD", sub: "I choose from your list", x: 204, y: 30, w: 168, h: 70, tone: three }
+  - { id: cope, label: "COPE", sub: "yours, I may use it too", x: 398, y: 30, w: 168, h: 70, tone: two }
+  - { id: cobo, label: "Business only", sub: "yours, for work", x: 592, y: 30, w: 158, h: 70, tone: one }
+  - { id: pri, label: "Privacy questions", sub: "agreement, container", x: 10, y: 196, w: 210, h: 62, tone: plain }
+  - { id: ctl, label: "Control by the company", sub: "full wipe, fixed models", x: 270, y: 196, w: 224, h: 62, tone: accent }
+  - { id: cost, label: "Cost of devices", sub: "bought by the company", x: 544, y: 196, w: 206, h: 62, tone: plain }
+edges:
+  - { id: e1, from: byod, to: cyod }
+  - { id: e2, from: cyod, to: cope }
+  - { id: e3, from: cope, to: cobo }
+  - { id: e4, from: pri, to: byod }
+  - { id: e5, from: ctl, to: cope }
+  - { id: e6, from: cost, to: cobo }
+steps:
+  - { title: "BYOD", text: "The employee owns the device. The company protects only its own data, in a container, and needs the employee's agreement.", show: [byod, pri, e4] }
+  - { title: "CYOD", text: "The employee chooses, but only from models that the company has tested. The word to look for is 'approved'.", show: [cyod, e1, byod] }
+  - { title: "COPE", text: "The company owns the device and permits private use. It can manage everything, and it pays for everything.", show: [cope, ctl, e5, e2] }
+  - { title: "Business only", text: "A company device for one purpose. The least freedom and the clearest rules, for example for scanners or health data.", show: [cobo, cost, e6, e3] }

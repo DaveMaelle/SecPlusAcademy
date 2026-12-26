@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Objective 4.1, security techniques for computing resources: 7 lessons, 42 questions, 50 flashcards, 2 labs, 2 PBQs, 38 full acronym entries
+- The repaired publishing is confirmed on the hosted app
 - **Fixed: nothing was published on hosted Supabase, so lesson progress was not stored.** The platform refuses an UPDATE without WHERE in API requests, and the publishing function contained four. The local stack did not have this guard. It has it now, together with the hosted time limits, and a unit test checks every migration
 - Objective 1.4, cryptography: 8 lessons, 44 questions, 54 flashcards, 2 labs, 2 PBQs, 34 full acronym entries. Domain 1 is written
 - Fixed: raw Markdown characters in lab instructions, long code values that overflowed on phones

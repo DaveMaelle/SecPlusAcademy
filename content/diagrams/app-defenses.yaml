@@ -1,0 +1,36 @@
+id: app-defenses
+title: Layers around one application
+alt: From left to right. Source code passes static analysis and a test of the running application, and is then signed and released. In operation, requests from the internet pass a web application firewall and server-side input validation before they reach the application, which runs in a sandbox with few rights. Parameterized queries lead to the database. Logs go to a separate monitoring system.
+width: 760
+height: 400
+zones:
+  - { id: dev, label: "BEFORE RELEASE", x: 10, y: 10, w: 740, h: 104 }
+  - { id: run, label: "IN OPERATION", x: 10, y: 134, w: 740, h: 256 }
+  - { id: box, label: "SANDBOX", x: 384, y: 172, w: 206, h: 118, tone: two }
+nodes:
+  - { id: code, label: "Source code", x: 30, y: 46, w: 126, h: 48, tone: plain }
+  - { id: sast, label: "Static analysis", sub: "without running it", x: 196, y: 46, w: 156, h: 48, tone: one }
+  - { id: dast, label: "Dynamic test", sub: "from outside", x: 392, y: 46, w: 146, h: 48, tone: one }
+  - { id: sign, label: "Sign and release", sub: "origin, integrity", x: 578, y: 46, w: 154, h: 48, tone: accent }
+  - { id: user, label: "Request", sub: "customer or attacker", x: 26, y: 212, w: 146, h: 56, tone: four }
+  - { id: waf, label: "WAF", sub: "known patterns", x: 210, y: 212, w: 126, h: 56, tone: three }
+  - { id: app, label: "Application", sub: "validates every input", x: 402, y: 212, w: 170, h: 56, tone: two }
+  - { id: db, label: "Database", sub: "separate parameters", x: 618, y: 212, w: 122, h: 56, tone: plain }
+  - { id: mon, label: "Monitoring", sub: "separate system", x: 402, y: 320, w: 170, h: 54, tone: accent }
+edges:
+  - { id: e1, from: code, to: sast }
+  - { id: e2, from: sast, to: dast }
+  - { id: e3, from: dast, to: sign }
+  - { id: e4, from: sign, to: app, via: [[655, 152], [487, 152]] }
+  - { id: e5, from: user, to: waf }
+  - { id: e6, from: waf, to: app }
+  - { id: e7, from: app, to: db }
+  - { id: e8, from: app, to: mon }
+  - { id: e9, from: waf, to: mon, dashed: true, via: [[273, 347]] }
+steps:
+  - { title: "1. Write and check", text: "Static analysis reads the code. A dynamic test tries the running program from outside. Errors are cheapest to correct here.", show: [dev, code, e1, sast, e2, dast] }
+  - { title: "2. Sign", text: "The signature shows where the program comes from and that nobody has changed it since.", show: [dast, e3, sign, e4, app] }
+  - { title: "3. Check input", text: "Every request is untrusted. The firewall for web applications stops known patterns, and the application checks form and meaning on the server.", show: [user, e5, waf, e6, app, run] }
+  - { title: "4. Separate commands and data", text: "Parameterized queries make sure that input is never executed as a command.", show: [app, e7, db] }
+  - { title: "5. Limit the damage", text: "If something gets through, the application can do only the little that it is permitted to do.", show: [box, app] }
+  - { title: "6. Notice it", text: "Logs go to another system. Many rejected inputs in a short time are a warning.", show: [app, e8, mon, waf, e9] }

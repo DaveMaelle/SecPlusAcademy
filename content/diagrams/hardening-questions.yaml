@@ -1,0 +1,27 @@
+id: hardening-questions
+title: Six questions for any system
+alt: A system in the middle is surrounded by six questions. What can be removed, which defaults must change, who may do what, is it up to date, is the data protected, and would I notice. Each question is linked to the system.
+width: 760
+height: 340
+nodes:
+  - { id: sys, label: "The system", sub: "attack surface", x: 296, y: 138, w: 168, h: 64, tone: accent }
+  - { id: rem, label: "1. Remove", sub: "services, ports, accounts", x: 14, y: 20, w: 210, h: 58, tone: one }
+  - { id: def, label: "2. Change defaults", sub: "passwords, open interfaces", x: 14, y: 141, w: 210, h: 58, tone: one }
+  - { id: pri, label: "3. Limit rights", sub: "people and programs", x: 14, y: 262, w: 210, h: 58, tone: one }
+  - { id: upd, label: "4. Update", sub: "or replace", x: 536, y: 20, w: 210, h: 58, tone: two }
+  - { id: enc, label: "5. Protect the data", sub: "on disk and network", x: 536, y: 141, w: 210, h: 58, tone: two }
+  - { id: log, label: "6. Notice attacks", sub: "logs kept elsewhere", x: 536, y: 262, w: 210, h: 58, tone: three }
+edges:
+  - { id: e1, from: rem, to: sys }
+  - { id: e2, from: def, to: sys }
+  - { id: e3, from: pri, to: sys }
+  - { id: e4, from: upd, to: sys }
+  - { id: e5, from: enc, to: sys }
+  - { id: e6, from: log, to: sys }
+steps:
+  - { title: "Remove", text: "What is not there cannot be attacked. This is the cheapest measure and the first one.", show: [rem, e1, sys] }
+  - { title: "Change defaults", text: "Attackers know every default password and every example page. They are in the manual.", show: [def, e2, sys] }
+  - { title: "Limit rights", text: "An intruder gets the rights of the account or program that he took over. Make them small.", show: [pri, e3, sys] }
+  - { title: "Update", text: "Install updates in good time. If a product gets no more updates, plan its replacement.", show: [upd, e4, sys] }
+  - { title: "Protect the data", text: "Assume that a disk is stolen or the network is recorded. Encryption makes both worthless.", show: [enc, e5, sys] }
+  - { title: "Notice attacks", text: "Send the logs to another system. An intruder deletes his traces first.", show: [log, e6, sys] }

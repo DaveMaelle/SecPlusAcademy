@@ -1,0 +1,108 @@
+id: pbq-4.1-release-review
+kind: pbq
+objective: "4.1"
+title: "Review a web application before its release"
+topics: [4.1/application-security, 4.1/application-security/input-validation, 4.1/application-security/secure-cookies, 4.1/application-security/static-code-analysis, 4.1/application-security/code-signing, 4.1/sandboxing, 4.1/monitoring]
+difficulty: 4
+minutes: 13
+goals:
+  - Assign findings to the technique that discovers or prevents them
+  - Judge cookies and logs
+scenario: |
+  The fictional ticket service Lantern Hall wants to release its new booking application tomorrow. You review it. All findings are synthetic.
+evidence:
+  - type: log
+    title: "Cookies after login"
+    body: |
+      Set-Cookie: sid=7f3ac91be0d84c...; Secure; HttpOnly; SameSite=Lax; Max-Age=1800
+      Set-Cookie: customer=20417
+      Set-Cookie: theme=dark
+  - type: text
+    title: "How the server uses them"
+    body: |
+      sid        identifies the session
+      customer   decides whose bookings are shown
+      theme      colors of the page
+  - type: log
+    title: "Log of the test system"
+    body: |
+      10:02:11  login ok      user=mara   password=Sunflower!9
+      10:02:40  search        date=2027-02-31   status=500  database error
+      10:03:02  login failed  user=mara
+      10:03:30  booking       seats=-3          status=200  refund created
+tasks:
+  - id: cookies
+    kind: table
+    title: "Judge the cookies"
+    instructions: "Decide for each cookie whether it is acceptable, and choose the reason."
+    guided: "Ask what somebody gains if he changes the value. If he sets **customer** to 20418, whose bookings does he see?"
+    hint: "One cookie has no protection and needs none. Another has no protection and is dangerous."
+    points: 6
+    rowHeader: "Cookie"
+    columns:
+      - { id: ok, label: "Decision", options: [{ id: yes, label: "Acceptable" }, { id: no, label: "Not acceptable" }] }
+      - { id: reason, label: "Reason", options: [{ id: full, label: "Random value and all protective attributes" }, { id: trust, label: "The user can change it, and the server believes it" }, { id: harmless, label: "Harmless even if it is read or changed" }] }
+    rows:
+      - { id: c1, label: "sid", accept: { ok: [yes], reason: [full] }, why: "It is long and random, encrypted in transit, hidden from scripts, limited to the site and limited in time." }
+      - { id: c2, label: "customer", accept: { ok: [no], reason: [trust] }, why: "Attributes would not solve it. The server has to take the customer from the session, and not from a value that the user supplies." }
+      - { id: c3, label: "theme", accept: { ok: [yes], reason: [harmless] }, why: "Whoever changes it sees different colors." }
+  - id: technique
+    kind: match
+    title: "Which technique?"
+    instructions: "Match each situation with the technique that finds or prevents it. Each is used once, and one is not needed."
+    guided: "Is the program running or not? A password in the code can be found without starting it. A wrong setting of the server can be seen only from the outside."
+    hint: "The technique that is not needed protects a phone after it has been lost."
+    points: 12
+    options:
+      - { id: sast, label: "Static code analysis" }
+      - { id: dast, label: "Dynamic analysis" }
+      - { id: inval, label: "Input validation on the server" }
+      - { id: sign, label: "Code signing" }
+      - { id: sand, label: "Sandboxing" }
+      - { id: mon, label: "Monitoring" }
+      - { id: wipe, label: "Selective wipe" }
+    items:
+      - { id: t1, text: "A password for the database is in the source code", accept: [sast], why: "The tool reads the code and names the line." }
+      - { id: t2, text: "The running test server shows internal error messages to visitors", accept: [dast], why: "It is visible only in operation, from the outside." }
+      - { id: t3, text: "A booking for -3 seats creates a refund", accept: [inval], why: "The server has to check form and meaning: 1 to 20 seats." }
+      - { id: t4, text: "Customers must be able to check that the desktop program for the box office is genuine", accept: [sign], why: "A signature shows origin and integrity." }
+      - { id: t5, text: "Uploaded posters are opened by a program that may contain errors", accept: [sand], why: "If a manipulated file takes over the program, it remains locked in." }
+      - { id: t6, text: "Hundreds of failed logins in a minute must not go unnoticed", accept: [mon], why: "It compares with normal behavior and raises an alarm." }
+  - id: log
+    kind: select
+    title: "Judge the log"
+    instructions: "Select the TWO changes that have to be made before the release."
+    guided: "Read the first line of the log to the end. Then look at line 4, and ask whether it is a problem of the log or of the application."
+    hint: "One change concerns what is written. The other one concerns what is accepted."
+    points: 4
+    choose: 2
+    options:
+      - { id: pw, text: "Passwords must not be written to the log", correct: true, why: "Everybody who may read the log would know them, and so would every thief of the log." }
+      - { id: neg, text: "Impossible dates and negative numbers must be rejected by the server", correct: true, why: "February 31 causes a database error, and -3 seats create a refund." }
+      - { id: less, text: "Failed logins should no longer be recorded, because they fill the log", why: "They are among the most important entries." }
+      - { id: usr, text: "The log should be shown to visitors, so that errors are found sooner", why: "It contains internal details that help attackers." }
+  - id: decide
+    kind: select
+    title: "Decide on the release"
+    instructions: "Select the ONE best recommendation."
+    guided: "Which findings could a visitor exploit on the first day, without special knowledge?"
+    hint: "Two findings allow access to other people's bookings or money."
+    points: 2
+    choose: 1
+    options:
+      - { id: wait, text: "Postpone the release until the customer cookie, the negative seats and the passwords in the log are corrected", correct: true, why: "All three can cause harm on the first day, and all three can be corrected quickly." }
+      - { id: go, text: "Release tomorrow, and correct the findings with the next regular version in three months", why: "Other people's bookings and refunds would be open for three months." }
+      - { id: waf, text: "Release tomorrow behind a web application firewall, which makes the corrections unnecessary", why: "The firewall does not know which bookings belong to which customer." }
+      - { id: new, text: "Stop the project, and have the application written again from the beginning", why: "The findings are limited and can be corrected." }
+solution: |
+  **Cookies.** `sid` is well protected. `theme` is harmless. `customer` is the most serious finding: the user can change it, and the server believes it. No attribute helps here. The server must take the customer from the session.
+
+  **Techniques.** Code that is not running: static analysis. A running system: dynamic analysis. Wrong values: input validation. Origin: code signing. Uncertain files: sandbox. Unusual behavior: monitoring.
+
+  **Log.** A password is in line 1. Lines 2 and 4 show missing input validation.
+
+  **Release.** Postpone it. Three findings can be exploited without special knowledge.
+mistakes:
+  - "Proposing HttpOnly and Secure for the customer cookie. The value would still be believed."
+  - "Regarding a firewall as a replacement for the correction. It does not know the rules of the business."
+lessons: [4.1-application-security]

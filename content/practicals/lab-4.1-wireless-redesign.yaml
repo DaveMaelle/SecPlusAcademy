@@ -1,0 +1,116 @@
+id: lab-4.1-wireless-redesign
+kind: lab
+objective: "4.1"
+title: "Redesign the wireless network of a small hospital"
+topics: [4.1/wireless-devices, 4.1/wireless-devices/installation-considerations, 4.1/wireless-devices/installation-considerations/site-surveys, 4.1/wireless-devices/installation-considerations/heat-maps, 4.1/wireless-security-settings, 4.1/wireless-security-settings/wi-fi-protected-access-3, 4.1/wireless-security-settings/aaa-remote-authentication-dial-in-user-service, 4.1/wireless-security-settings/cryptographic-protocols, 4.1/wireless-security-settings/authentication-protocols, 4.1/hardening-targets/iot-devices, 4.1/hardening-targets/embedded-systems]
+difficulty: 4
+minutes: 35
+goals:
+  - Interpret the results of a passive survey
+  - Assign groups of devices to suitable networks
+  - Plan the change without interrupting care
+scenario: |
+  Aldermoor Hospital is fictional. Today, everything uses one wireless network with one password. You received the results of a passive survey and a list of devices. You plan the new design. All data is synthetic.
+diagram: site-survey-steps
+evidence:
+  - type: table
+    title: "Passive survey, own network 'Aldermoor'"
+    columns: ["Place", "Strongest signal", "Remark"]
+    rows:
+      - ["Ward 1", "-54 dBm", "Good connection"]
+      - ["Ward 2, end of corridor", "-83 dBm", "Tablets lose the connection"]
+      - ["Lobby", "-58 dBm", "Three own access points on channel 6"]
+      - ["Bus stop outside", "-61 dBm", "Access point at the outer wall, full power"]
+      - ["Ward 2, room 214", "-41 dBm", "Name 'Aldermoor', no encryption, address not on the inventory list"]
+  - type: text
+    title: "How to read the values"
+    body: |
+      dBm values are negative. Closer to zero means stronger.
+      About -67 or better:   suitable for calls and mobile tablets
+      About -80 and weaker:  hardly usable
+  - type: table
+    title: "Devices"
+    columns: ["Group", "Number", "Properties"]
+    rows:
+      - ["Managed tablets and laptops", "420", "Certificates can be distributed. Access to patient data"]
+      - ["Infusion pumps", "95", "WPA2-Personal only. Need only the pump server. No changes permitted"]
+      - ["Private phones of staff", "about 300", "Not managed. Internet only"]
+      - ["Patients and visitors", "many", "Internet only. No password wanted"]
+tasks:
+  - id: survey
+    kind: table
+    title: "Interpret the survey"
+    instructions: "Choose the finding and the best measure for each place."
+    guided: "**Bus stop:** -61 dBm is stronger than what many offices have inside. That is leakage. **Lobby:** the strength is fine. Three access points on the same channel have to take turns."
+    hint: "One place needs no change. One is a security incident and not a question of planning."
+    points: 10
+    rowHeader: "Place"
+    columns:
+      - { id: find, label: "Finding", options: [{ id: good, label: "In order" }, { id: hole, label: "Coverage gap" }, { id: inter, label: "Interference" }, { id: leak, label: "Leakage" }, { id: rogue, label: "Unknown access point" }] }
+      - { id: act, label: "Measure", options: [{ id: none, label: "Nothing" }, { id: add, label: "Additional access point nearby" }, { id: chan, label: "Different channels" }, { id: low, label: "Move inwards and lower the power" }, { id: hunt, label: "Locate, disconnect, investigate" }] }
+    rows:
+      - { id: p1, label: "Ward 1", accept: { find: [good], act: [none] }, why: "-54 dBm is well suited for mobile devices." }
+      - { id: p2, label: "Ward 2, end of corridor", accept: { find: [hole], act: [add] }, why: "-83 dBm is hardly usable. More power elsewhere would not help the tablets to answer." }
+      - { id: p3, label: "Lobby", accept: { find: [inter], act: [chan] }, why: "The signal is strong, but three access points share channel 6." }
+      - { id: p4, label: "Bus stop outside", accept: { find: [leak], act: [low] }, why: "Nobody at the bus stop needs the hospital's network." }
+      - { id: p5, label: "Ward 2, room 214", accept: { find: [rogue], act: [hunt] }, why: "The same name without encryption, and an address that is not on the list. It may be an employee's answer to the gap in ward 2, or an attack." }
+  - id: networks
+    kind: match
+    title: "Assign the groups"
+    instructions: "Choose the suitable network for each group. One option can be used twice, and one is not needed."
+    guided: "Certificates can be distributed to managed devices, so the strongest login is possible. The pumps can do only WPA2-Personal. Do not lower the level for all others because of them."
+    hint: "Private phones and visitors have the same need."
+    points: 8
+    options:
+      - { id: ent, label: "WPA3-Enterprise with EAP-TLS, access to patient data" }
+      - { id: seg, label: "Separate WPA2-Personal network, only to the pump server" }
+      - { id: guest, label: "Enhanced Open guest network, internet only, clients isolated" }
+      - { id: mix, label: "One WPA2-Personal network for everybody, with a longer password" }
+    items:
+      - { id: g1, text: "Managed tablets and laptops", accept: [ent], why: "Each device has its own certificate, and a stolen tablet can be blocked on its own." }
+      - { id: g2, text: "Infusion pumps", accept: [seg], why: "The device cannot be changed, so its surroundings are: one segment with one permitted connection." }
+      - { id: g3, text: "Private phones of staff", accept: [guest], why: "They are not managed and need only the internet." }
+      - { id: g4, text: "Patients and visitors", accept: [guest], why: "The traffic is encrypted without a password, and nobody reaches internal systems." }
+  - id: login
+    kind: match
+    title: "Who does what during the login?"
+    instructions: "Match the parts of the new login with their roles. One role is not needed."
+    guided: "The tablet asks, the access point guards the door, and the server decides."
+    hint: "The role that is not needed belongs to encryption after the login."
+    points: 6
+    options:
+      - { id: sup, label: "Supplicant" }
+      - { id: aut, label: "Authenticator" }
+      - { id: srv, label: "Authentication server" }
+      - { id: ccmp, label: "Cryptographic protocol" }
+    items:
+      - { id: l1, text: "Tablet with a certificate", accept: [sup], why: "It asks for access and proves its identity." }
+      - { id: l2, text: "Access point in ward 1", accept: [aut], why: "It lets only login messages through until the server has accepted." }
+      - { id: l3, text: "RADIUS server", accept: [srv], why: "It checks the certificate and decides." }
+  - id: move
+    kind: order
+    title: "Plan the change"
+    instructions: "Put the steps in a safe order. Patient care must not be interrupted at any time."
+    guided: "The unknown access point is a current danger, so it comes first. The old network may be turned off only when nobody needs it any more."
+    hint: "Incident, server, test, move the wards, move the pumps, switch off."
+    points: 6
+    items:
+      - { id: m1, text: "Remove the unknown access point in room 214, and investigate", why: "It may be an open door at this moment." }
+      - { id: m2, text: "Set up two RADIUS servers, and distribute certificates", why: "Without them, nobody could log in to the new network. Two, so that a failure does not stop the wards." }
+      - { id: m3, text: "Test the new network with ten tablets in ward 1", why: "A small group shows errors before they affect everybody." }
+      - { id: m4, text: "Move the tablets ward by ward, with the old network still running", why: "If something fails, the tablets can go back." }
+      - { id: m5, text: "Move the pumps to their own segment together with the medical technicians", why: "Changes to medical devices need the people who are responsible for them." }
+      - { id: m6, text: "Check that nobody uses the old network, and turn it off", why: "As long as it exists, the old shared password is valid." }
+solution: |
+  **Survey.** Ward 1 is fine. Ward 2 has a gap, the lobby has interference, the bus stop has leakage, and room 214 has an unknown access point. The gap and the unknown device may belong together: where the network fails, people help themselves.
+
+  **Networks.** The strongest login goes to the devices that can use it. The pumps stay as they are, and their surroundings change. Private phones and visitors need the internet and nothing else.
+
+  **Login.** Tablet: supplicant. Access point: authenticator. RADIUS: authentication server.
+
+  **Change.** Stop the danger, prepare, test on a small group, move step by step, switch the old network off at the end. The last step is often forgotten, and then the weakest network stays for years.
+mistakes:
+  - "Reading -83 dBm as stronger than -54 dBm. Values closer to zero are stronger."
+  - "Solving the gap in ward 2 with more power. The tablets do not become louder."
+  - "Permitting WPA2-Personal for everybody because the pumps need it."
+lessons: [4.1-wireless-installation, 4.1-wireless-security, 4.1-hardening-specialized-systems]

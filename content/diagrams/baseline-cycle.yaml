@@ -1,0 +1,33 @@
+id: baseline-cycle
+title: The life of a secure baseline
+alt: A published guide is adapted, tested and approved in the establish stage. The deploy stage applies it to systems by image, policy or tool. In the maintain stage, scans compare the systems with the baseline. A difference leads to correcting the system, or to updating the baseline, which returns to the establish stage.
+width: 760
+height: 350
+zones:
+  - { id: z1, label: "ESTABLISH", x: 10, y: 10, w: 220, h: 200 }
+  - { id: z2, label: "DEPLOY", x: 266, y: 10, w: 220, h: 200 }
+  - { id: z3, label: "MAINTAIN", x: 522, y: 10, w: 228, h: 200 }
+nodes:
+  - { id: guide, label: "Published guide", sub: "CIS, vendor, checklist", x: 28, y: 46, w: 184, h: 56, tone: one }
+  - { id: base, label: "Approved baseline", sub: "adapted, tested, version 1", x: 28, y: 134, w: 184, h: 56, tone: accent }
+  - { id: how, label: "Image, policy, tool", sub: "small group first", x: 284, y: 134, w: 184, h: 56, tone: two }
+  - { id: sys, label: "Systems", sub: "all of one role", x: 284, y: 46, w: 184, h: 56, tone: plain }
+  - { id: scan, label: "Scan and compare", sub: "every week", x: 542, y: 46, w: 188, h: 56, tone: one }
+  - { id: diff, label: "Difference?", sub: "why did it change?", x: 542, y: 134, w: 188, h: 56, tone: three }
+  - { id: fix, label: "Correct the system", sub: "mistake or attack", x: 360, y: 262, w: 190, h: 56, tone: four }
+  - { id: upd, label: "Update the baseline", sub: "it no longer fits", x: 80, y: 262, w: 190, h: 56, tone: three }
+edges:
+  - { id: e1, from: guide, to: base }
+  - { id: e2, from: base, to: how }
+  - { id: e3, from: how, to: sys }
+  - { id: e4, from: sys, to: scan }
+  - { id: e5, from: scan, to: diff }
+  - { id: e6, from: diff, to: fix, via: [[636, 290]] }
+  - { id: e7, from: fix, to: upd, dashed: true }
+  - { id: e8, from: upd, to: base }
+steps:
+  - { title: "1. Establish", text: "Start from a guide that experts have written. Adapt it to one kind of system, test it, record the exceptions and get it approved.", show: [z1, guide, e1, base] }
+  - { title: "2. Deploy", text: "Apply it with a method that does not depend on memory. Begin with a small group.", show: [z2, base, e2, how, e3, sys] }
+  - { title: "3. Maintain", text: "Compare the systems with the baseline regularly. Differences appear by themselves over time. This is called drift.", show: [z3, sys, e4, scan, e5, diff] }
+  - { title: "4. Ask why", text: "A difference can be a mistake or an attack. Correct the system, and find out who or what changed it.", show: [diff, e6, fix] }
+  - { title: "5. Start again", text: "If the baseline no longer fits, change the baseline: new version, new test, new approval.", show: [fix, e7, upd, e8, base] }

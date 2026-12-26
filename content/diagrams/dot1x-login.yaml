@@ -1,0 +1,26 @@
+id: dot1x-login
+title: An 802.1X login with three roles
+alt: A laptop as supplicant, an access point as authenticator and a RADIUS server as authentication server. The access point blocks everything except login messages. The laptop and the server exchange certificates and proof of identity through the access point. The server accepts and names a network. The access point opens the way to the company network.
+width: 760
+height: 380
+zones:
+  - { id: air, label: "WIRELESS", x: 10, y: 12, w: 310, h: 220 }
+  - { id: wire, label: "MANAGEMENT NETWORK", x: 342, y: 12, w: 408, h: 220 }
+nodes:
+  - { id: sup, label: "Supplicant", sub: "laptop", x: 28, y: 96, w: 130, h: 62, tone: one }
+  - { id: aut, label: "Authenticator", sub: "access point", x: 256, y: 96, w: 150, h: 62, tone: three }
+  - { id: srv, label: "Authentication server", sub: "RADIUS", x: 552, y: 96, w: 180, h: 62, tone: accent }
+  - { id: net, label: "Company network", sub: "closed until accepted", x: 246, y: 292, w: 170, h: 62, tone: two }
+  - { id: dir, label: "User directory", sub: "accounts, certificates", x: 552, y: 292, w: 180, h: 62, tone: plain }
+edges:
+  - { id: e1, from: sup, to: aut, both: true, label: "EAP", labelAt: [207, 118] }
+  - { id: e2, from: aut, to: srv, both: true, label: "EAP inside RADIUS", labelAt: [479, 118] }
+  - { id: e3, from: srv, to: dir, both: true }
+  - { id: e4, from: aut, to: net }
+  - { id: e5, from: sup, to: srv, both: true, dashed: true, via: [[93, 64], [642, 64]], label: "tunnel: certificate, proof of identity", labelAt: [508, 52] }
+steps:
+  - { title: "1. Knock", text: "The laptop connects. The access point keeps the way to the company network closed and lets only login messages through.", show: [sup, e1, aut, net, air] }
+  - { title: "2. Pass on", text: "The access point packs the messages into RADIUS and sends them to the server. It does not judge them.", show: [aut, e2, srv, wire] }
+  - { title: "3. Prove both sides", text: "The server shows its certificate, and the laptop must check it. Then the laptop proves itself with a certificate (EAP-TLS) or with a password inside the tunnel (PEAP).", show: [sup, e5, srv, e3, dir] }
+  - { title: "4. Decide", text: "The server answers accept or reject. With an accept, it can also name the network to which this device belongs.", show: [srv, e2, aut, e3, dir] }
+  - { title: "5. Open", text: "Laptop and access point create fresh encryption keys. Now the way is open, and the session is recorded.", show: [sup, e1, aut, e4, net] }

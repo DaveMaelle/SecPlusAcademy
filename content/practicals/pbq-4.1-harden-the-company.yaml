@@ -1,0 +1,89 @@
+id: pbq-4.1-harden-the-company
+kind: pbq
+objective: "4.1"
+title: "Harden every kind of device"
+topics: [4.1/hardening-targets, 4.1/hardening-targets/workstations, 4.1/hardening-targets/servers, 4.1/hardening-targets/switches, 4.1/hardening-targets/routers, 4.1/hardening-targets/cloud-infrastructure, 4.1/hardening-targets/ics-scada, 4.1/hardening-targets/rtos, 4.1/hardening-targets/iot-devices, 4.1/hardening-targets/mobile-devices, 4.1/mobile-solutions/mobile-device-management]
+difficulty: 4
+minutes: 13
+goals:
+  - Choose the most effective measure for each kind of target
+  - Recognize measures that would do harm
+scenario: |
+  Marrow Bay Seafood is a fictional company with an office, a cooling plant, delivery vans and a web shop. An assessment has produced one finding for each kind of device. Read each finding closely, because the best measure depends on the attack.
+evidence:
+  - type: table
+    title: "Findings"
+    columns: ["#", "Target", "Finding"]
+    rows:
+      - ["1", "Office computers", "Malware from an attachment installed a driver and turned off the protection"]
+      - ["2", "Web shop server", "It also runs the salary database and a forgotten test website"]
+      - ["3", "Switch in the reception", "A visitor's laptop received an internal address"]
+      - ["4", "Internet router", "Login attempts from 40 countries"]
+      - ["5", "Cloud storage", "Delivery notes can be opened by anybody who knows the address"]
+      - ["6", "Controllers of the cooling plant", "16 years old, no updates, reachable from office computers"]
+      - ["7", "Temperature sensors with app", "The password from the manual works on all 80"]
+      - ["8", "Drivers' phones", "Two were lost this month, both without a passcode"]
+tasks:
+  - id: measures
+    kind: match
+    title: "Choose the measure"
+    instructions: "Match each finding with the most effective measure. Each is used once, and one is not needed."
+    guided: "Ask what made the attack possible. In finding 1, the malware needed high rights. In finding 6, the device cannot be updated, so the surroundings have to change."
+    hint: "The measure that is not needed would endanger the cooling plant."
+    points: 16
+    options:
+      - { id: adm, label: "Take administrator rights away from users" }
+      - { id: split, label: "Separate the roles, and remove what is not needed" }
+      - { id: dot, label: "Require an 802.1X login on ports in public areas" }
+      - { id: acl, label: "Permit management only from the management network" }
+      - { id: priv, label: "Block public access, and grant individual permissions" }
+      - { id: seg, label: "Separate the network, with a guarded entrance for maintenance" }
+      - { id: pw, label: "Change the default passwords, and give the devices their own segment" }
+      - { id: mdm, label: "Enforce a passcode and encryption by central management" }
+      - { id: scan, label: "Run an active vulnerability scan every hour" }
+    items:
+      - { id: f1, text: "1  Office computers", accept: [adm], why: "Installing drivers and stopping protection both require these rights." }
+      - { id: f2, text: "2  Web shop server", accept: [split], why: "An attack on the shop must not lead to the salaries, and a forgotten website is a door that nobody watches." }
+      - { id: f3, text: "3  Switch in the reception", accept: [dot], why: "Unknown devices no longer reach the internal network." }
+      - { id: f4, text: "4  Internet router", accept: [acl], why: "Nobody outside needs access to the management." }
+      - { id: f5, text: "5  Cloud storage", accept: [priv], why: "Permissions are always the customer's responsibility." }
+      - { id: f6, text: "6  Cooling plant", accept: [seg], why: "The device stays unchanged. Its surroundings protect it." }
+      - { id: f7, text: "7  Temperature sensors", accept: [pw], why: "Everybody knows the password in the manual." }
+      - { id: f8, text: "8  Drivers' phones", accept: [mdm], why: "The devices do not depend on the driver's decision any more, and a lost phone is unreadable." }
+  - id: harm
+    kind: select
+    title: "Recognize harmful advice"
+    instructions: "A consultant makes six proposals for the cooling plant. Select the TWO that you accept."
+    guided: "Safety and availability come first. Ask of each proposal: what happens if it takes effect at the wrong moment?"
+    hint: "Accept what listens, and what is prepared together with the operators."
+    points: 4
+    choose: 2
+    options:
+      - { id: pas, text: "Watch a copy of the network traffic for unusual connections", correct: true, why: "Listening does not affect the controllers." }
+      - { id: man, text: "Practice manual operation of the plant in case the control system fails", correct: true, why: "People have to be able to keep the plant safe without computers." }
+      - { id: act, text: "Scan all controllers during production, so that the results are realistic", why: "Unexpected packets can stop old controllers." }
+      - { id: lock, text: "Lock the operator screen for 30 minutes after three wrong passwords", why: "In an emergency, the operator could be locked out." }
+      - { id: av, text: "Install the office antivirus program on the controllers", why: "They usually cannot run it, and it could disturb the control." }
+      - { id: rst, text: "Restart the controllers every night, so that malware disappears", why: "The cooling also runs at night." }
+  - id: urgent
+    kind: order
+    title: "Set priorities"
+    instructions: "You can handle four findings today. Put them in order, with the most urgent first."
+    guided: "Who can reach it right now? The delivery notes are open to everybody, without any login. The router is attacked from everywhere, but a login still stands in the way."
+    hint: "Public without a login, attacked with a login, reachable by visitors, needs an attachment and a mistake."
+    points: 4
+    items:
+      - { id: u1, text: "Close the public cloud storage", why: "The data is exposed now, without any obstacle." }
+      - { id: u2, text: "Restrict access to the router's management", why: "It is under attack now, and only a password protects it." }
+      - { id: u3, text: "Protect the switch port in the reception", why: "An attacker has to come into the building." }
+      - { id: u4, text: "Remove administrator rights on the office computers", why: "It is very important, and it needs preparation and tests." }
+solution: |
+  **Measures.** Each finding names its cause: too many rights, too many roles, an open socket, open management, a public permission, an old device that is reachable, a known password, a missing passcode.
+
+  **Harmful advice.** Passive monitoring and practice in manual operation help. The other four apply office rules to a cooling plant.
+
+  **Priorities.** Exposure decides: first what is open to everybody without a login, then what is being attacked, then what needs presence, then what needs a mistake by a user.
+mistakes:
+  - "Choosing the hourly active scan for the cooling plant. Old controllers can fail because of it."
+  - "Placing the office computers first because malware was found there. Clean the affected computer at once. The change for everybody needs preparation."
+lessons: [4.1-hardening-common-targets, 4.1-hardening-specialized-systems, 4.1-mobile-solutions]

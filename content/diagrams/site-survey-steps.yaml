@@ -1,0 +1,30 @@
+id: site-survey-steps
+title: From the floor plan to a checked network
+alt: A predictive survey starts from the floor plan. Access points are installed at the planned positions. A passive survey listens and produces a heat map, which shows holes, leakage and unknown access points. Position, power and channel are corrected. An active survey connects and measures. The documented result is the baseline for the next survey.
+width: 760
+height: 320
+nodes:
+  - { id: plan, label: "Floor plan", sub: "walls, materials, users", x: 10, y: 30, w: 160, h: 58, tone: plain }
+  - { id: pred, label: "Predictive survey", sub: "calculate", x: 206, y: 30, w: 160, h: 58, tone: one }
+  - { id: inst, label: "Install", sub: "planned positions", x: 402, y: 30, w: 150, h: 58, tone: two }
+  - { id: pas, label: "Passive survey", sub: "walk and listen", x: 590, y: 30, w: 160, h: 58, tone: one }
+  - { id: map, label: "Heat map", sub: "holes, leaks, unknown APs", x: 566, y: 142, w: 184, h: 58, tone: accent }
+  - { id: corr, label: "Correct", sub: "position, power, channel", x: 322, y: 142, w: 184, h: 58, tone: three }
+  - { id: act, label: "Active survey", sub: "connect and measure", x: 90, y: 142, w: 170, h: 58, tone: one }
+  - { id: doc, label: "Document", sub: "baseline for next time", x: 90, y: 246, w: 170, h: 58, tone: two }
+edges:
+  - { id: e1, from: plan, to: pred }
+  - { id: e2, from: pred, to: inst }
+  - { id: e3, from: inst, to: pas }
+  - { id: e4, from: pas, to: map }
+  - { id: e5, from: map, to: corr }
+  - { id: e6, from: corr, to: act }
+  - { id: e7, from: act, to: doc }
+  - { id: e8, from: doc, to: pas, dashed: true, via: [[540, 275], [540, 116]], label: "repeat regularly", labelAt: [400, 268] }
+steps:
+  - { title: "1. Calculate", text: "Software estimates the coverage from the plan and the materials. Nobody has to visit the building.", show: [plan, e1, pred] }
+  - { title: "2. Install", text: "Mount the access points at the calculated positions, high up and towards the middle of the building.", show: [pred, e2, inst] }
+  - { title: "3. Listen", text: "Walk through all rooms and around the outside. The device only listens. It hears your network, your neighbors and access points that should not be there.", show: [inst, e3, pas, e4, map] }
+  - { title: "4. Correct", text: "Close the holes and reduce the leakage. Usually this means more access points with less power.", show: [map, e5, corr] }
+  - { title: "5. Measure", text: "Now connect and transfer data, also while walking. This shows what users will experience.", show: [corr, e6, act] }
+  - { title: "6. Document and repeat", text: "Record the positions, channels, power and all networks found. At the next survey, everything new stands out.", show: [act, e7, doc, e8, pas] }
