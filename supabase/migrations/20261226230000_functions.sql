@@ -1,12 +1,6 @@
 -- Server-side rules that must hold no matter which client is talking to the database.
 
--- New account -> profile and preferences rows.
-create function public.handle_new_user() returns trigger language plpgsql security definer set search_path = '' as $$
-begin
-  insert into public.profiles (user_id, display_name) values (new.id, coalesce(new.raw_user_meta_data->>'display_name', split_part(coalesce(new.email, ''), '@', 1)));
-  insert into public.user_preferences (user_id) values (new.id);
-  return new;
-end $$;
+-- handle_new_user() is defined in owner_and_sync, because the first account also becomes the owner.
 create trigger on_auth_user_created after insert on auth.users for each row execute function public.handle_new_user();
 
 -- The database clock owns exam time: refreshing, changing the device clock or switching browser cannot move the deadline.
@@ -59,12 +53,13 @@ begin
 end $$;
 
 -- Review + reschedule in one transaction. p_expected_reps rejects a stale device instead of overwriting newer progress.
+-- PT409 makes PostgREST answer HTTP 409. (40001 would be wrong: PostgREST retries serialization failures by itself.)
 create function public.record_flashcard_review(p_card_key text, p_rating int, p_state jsonb, p_due timestamptz, p_expected_reps int) returns int
 language plpgsql security invoker set search_path = '' as $$
 declare v_uid uuid := (select auth.uid()); s public.flashcard_schedules;
 begin
   select * into s from public.flashcard_schedules where user_id = v_uid and card_key = p_card_key for update;
-  if coalesce(s.reps, 0) <> p_expected_reps then raise exception 'stale review: this card was already reviewed elsewhere' using errcode = '40001'; end if;
+  if coalesce(s.reps, 0) <> p_expected_reps then raise exception 'stale review: this card was already reviewed elsewhere' using errcode = 'PT409'; end if;
   insert into public.flashcard_reviews (user_id, card_key, rating, state_before, state_after) values (v_uid, p_card_key, p_rating, s.state, p_state);
   insert into public.flashcard_schedules (user_id, card_key, due_at, state, reps, lapses) values (v_uid, p_card_key, p_due, p_state, 1, coalesce((p_state->>'lapses')::int, 0))
   on conflict (user_id, card_key) do update set due_at = excluded.due_at, state = excluded.state, reps = public.flashcard_schedules.reps + 1, lapses = excluded.lapses, updated_at = now();
@@ -149,4 +144,5 @@ do $$ declare f text; begin
 end $$;
 grant execute on function public.user_tables(), public.start_exam(text,text,int,jsonb,text,jsonb), public.finalize_exam(uuid,jsonb),
   public.record_flashcard_review(text,int,jsonb,timestamptz,int), public.touch_lesson(text,text,int,boolean), public.log_study(text,text,int),
-  public.export_my_data(), public.restore_my_data(jsonb), public.reset_progress(text), public.delete_my_account(text) to authenticated;
+  public.export_my_data(), public.restore_my_data(jsonb), public.reset_progress(text), public.delete_my_account(text), public.is_owner(), public.sync_content(text, jsonb) to authenticated;
+grant execute on function public.setup_open() to anon, authenticated;

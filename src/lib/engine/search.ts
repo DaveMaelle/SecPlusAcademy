@@ -14,7 +14,7 @@ export function search(docs: Doc[], query: string, limit = 40): Hit[] {
   for (const d of docs) {
     const title = d.title.toLowerCase(); const body = d.text.toLowerCase(); const tw = words(title); let score = 0; let matched = 0; let where = -1
     for (const t of ts) { let s = 0; if (tw.includes(t)) s = 12; else if (tw.some((w) => w.startsWith(t))) s = 8; const i = body.indexOf(t); if (i >= 0) { s += Math.min(4, 1 + body.split(t).length / 3); if (where < 0) where = i } if (!s && t.length > 3 && tw.some((w) => near(t, w))) s = 5
-      if (!s) for (const y of SYN[t] ?? []) { if (title.includes(y)) s = Math.max(s, 6); const k = body.indexOf(y); if (k >= 0) { s = Math.max(s, 2); if (where < 0) where = k } } if (!s && t.length > 3 && words(body.slice(0, 6000)).some((w) => near(t, w))) s = 0.6; if (s) matched++; score += s }
+      for (const y of SYN[t] ?? []) { if (title.includes(y)) s = Math.max(s, 7); const k = body.indexOf(y); if (k >= 0) { s = Math.max(s, 2); if (where < 0) where = k } } if (!s && t.length > 3 && words(body.slice(0, 6000)).some((w) => near(t, w))) s = 0.6; if (s) matched++; score += s }
     if (!matched || matched < Math.ceil(ts.length / 2)) continue; score *= matched / ts.length; if (title === query.trim().toLowerCase()) score += 20; const from = Math.max(0, where - 60); out.push({ ...d, score, snippet: `${from ? '…' : ''}${d.text.slice(from, from + 190).trim()}…` })
   }
   return out.sort((a, b) => b.score - a.score).slice(0, limit)

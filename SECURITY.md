@@ -1,0 +1,24 @@
+# Security
+
+This project tries to be an example of what it teaches. Each control below names the exam topic it shows.
+
+| Risk | Control | Tested by |
+|---|---|---|
+| Somebody else registers | First account becomes the owner; a database trigger refuses all others (*preventive*) | `security.test.ts`, browser test |
+| Reading another user's data | Row-level security on all 43 tables; child rows are tied to their parent's owner (*authorization*) | `security.test.ts` |
+| Changing exam time or score | Columns not writable by users; database clock; trigger after the deadline (*integrity*) | `security.test.ts`, browser test |
+| Rewriting history | Answers and card reviews are append-only (*accounting*) | `security.test.ts` |
+| Answer keys leaking | Server-only module, no read policy, opaque ids | `content.test.ts`, `security.test.ts` |
+| Stolen admin key | There is none in the app (*least privilege*) | By design |
+| Session theft | Cookies are HttpOnly, Secure and SameSite=Lax | Browser test |
+| Script injection | Content security policy with a new nonce for each request; React escapes output; notes are shown as plain text | Browser test (no violations) |
+| Cross-site requests | Next.js checks the origin of server actions; the study-time endpoint does the same | By framework and code |
+| SQL injection | Parameterized queries; dynamic SQL quotes identifiers taken from fixed lists | Review |
+| Open redirect after sign-in | Only paths on this site are accepted | Review |
+| Formulas in CSV exports | Risky cells are prefixed | Review |
+
+**Known limits.** The owner could send false results about their *own* practice, because grading happens in the app server and not in the database. It affects nobody else. Sign-in attempts are rate-limited by Supabase, not by this app. Multifactor login is not offered yet. No outside penetration test has been done.
+
+**This repository is public.** It contains the question bank with answers. That spoils questions for anybody who reads the files, and exposes no personal data. The app and its database stay private.
+
+**Report a problem** through GitHub's private vulnerability reporting, not in a public issue.

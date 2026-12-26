@@ -1,0 +1,38 @@
+# Testing
+
+| Suite | Count | Covers |
+|---|---|---|
+| `tests/unit` | 77 | Grading, partial credit, mastery, exam assembly, FSRS, search, coverage, and every question, lab and PBQ key |
+| `tests/db` | 19 | Row-level security, exam clock, submission, stale reviews, export, reset, restore, content updates, account deletion |
+| `tests/e2e` | 19 | The complete journey in a browser, second device, refresh, lost connection, expired exam, phone layout, database failure |
+
+```bash
+npm test                                   # unit, plus database tests if the stack is running
+STACK_BIN=~/stack npm run stack:up         # real PostgreSQL, Supabase Auth and PostgREST, no Docker
+npm run build && CHROME_PATH=/usr/bin/google-chrome npm run test:e2e
+npm run stack:down
+```
+
+`STACK_BIN` must hold two release downloads: `auth/` from github.com/supabase/auth and `postgrest` from github.com/PostgREST/postgrest. With Docker, `npx supabase start` works too: write its URL, publishable key and database URL to `/tmp/spa-stack/env`.
+
+**The browser tests delete every account in the database they use.** Point them only at the local stack.
+
+## Critical scenarios
+
+| Scenario | Where |
+|---|---|
+| Closing the browser keeps progress; another device shows it | e2e 6 |
+| One user cannot reach another's records | db |
+| Interrupted exam recovers; refresh does not reset the timer | e2e 7 |
+| Expired exam is graded from saved answers; timer submits at zero | e2e 9 and 10, db |
+| Migrations and content updates keep history | db |
+| Wrong answers are recorded | e2e 5 |
+| Card dates are right, and stale reviews are refused | unit, db, e2e 13 |
+| PBQs give partial credit | unit, e2e 8 and 11 |
+| Missing content is reported | unit |
+| Database failure explains itself | e2e 18 |
+| AI failure does not break the app | Not applicable yet: there is no AI feature |
+
+## Not tested
+
+Browsers other than Chrome, screen readers with a person, email delivery, load, and accuracy of the content by an outside expert.

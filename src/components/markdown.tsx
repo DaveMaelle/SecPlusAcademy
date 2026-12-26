@@ -13,7 +13,7 @@ const KINDS: Record<string, [string, string]> = { support: ['Supporting knowledg
 type Node = { type: string; name?: string; attributes?: Record<string, string>; children: Node[]; value?: string; data?: Record<string, unknown> }
 const directives = () => (tree: unknown) => visit(tree as never, (n: Node) => {
   if (n.type === 'containerDirective' && KINDS[n.name!]) { const label = n.children.find((c) => c.data?.directiveLabel); if (label) label.data = { ...label.data, hName: 'aside-title' }; n.data = { hName: 'aside-box', hProperties: { kind: n.name } } }
-  else if (n.type === 'leafDirective' && n.name === 'diagram') n.data = { hName: 'diagram-slot', hProperties: { ref: n.attributes?.id } }
+  else if (n.type === 'leafDirective' && n.name === 'diagram') n.data = { hName: 'diagram-slot', hProperties: { figure: n.attributes?.id } }
   else if (n.type === 'textDirective') { n.type = 'text'; n.value = `:${n.name}`; n.children = [] } // "10:30a" is a time, not a directive
 })
 const Anchor = ({ href = '', children }: React.ComponentProps<'a'>) => (href.startsWith('/') || href.startsWith('#') ? <Link href={href}>{children}</Link> : <a href={href} rel="noreferrer" target="_blank">{children}</a>)
@@ -25,7 +25,7 @@ export function Prose({ children, official, inline }: { children: string; offici
     a: Anchor, h2: heading('h2'), h3: heading('h3'), pre: (p: React.ComponentProps<'pre'>) => <pre className="log">{p.children}</pre>, table: (p: React.ComponentProps<'table'>) => <div className="tablewrap" tabIndex={0} role="region" aria-label="Table"><table>{p.children}</table></div>,
     'aside-title': (p: { children?: React.ReactNode }) => <p className="aside-title">{p.children}</p>,
     'aside-box': ({ kind, children: c }: { kind: string; children?: React.ReactNode }) => <section className="aside" style={{ '--edge': KINDS[kind][1] } as React.CSSProperties}><p className="aside-kind">{KINDS[kind][0]}</p>{c}</section>,
-    'diagram-slot': ({ node }: { node?: { properties?: { ref?: string } } }) => { const d = diagramById.get(node?.properties?.ref ?? ''); return d ? <DiagramView d={d} /> : null },
+    'diagram-slot': ({ node }: { node?: { properties?: { figure?: string } } }) => { const d = diagramById.get(node?.properties?.figure ?? ''); return d ? <DiagramView d={d} /> : null },
     ...(inline ? { p: (p: React.ComponentProps<'p'>) => <>{p.children}</> } : {}),
   } as unknown as Components
   return <Markdown remarkPlugins={[remarkGfm, remarkMath, remarkDirective, directives]} rehypePlugins={[rehypeSlug, rehypeKatex]} components={components}>{children}</Markdown>

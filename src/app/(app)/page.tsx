@@ -15,7 +15,7 @@ export default async function Dashboard() {
   const plan: [string, string, string][] = []
   if (exam) plan.push([`/exams/${exam.id}`, `Resume your ${exam.title.toLowerCase()}`, 'The clock is still running.'])
   if (due.due) plan.push(['/flashcards', `Review ${due.due} due card${due.due === 1 ? '' : 's'}`, 'They were scheduled for today or earlier.'])
-  if (weak.length) plan.push(['/practice?pick=weak&n=10', 'Practice your weakest topics', `Starting with ${topicById.get(weak[0][0])!.title}.`])
+  if (weak.length) plan.push(['/practice?pick=weak&n=10', 'Practice your weakest topics', `Starting with "${topicById.get(weak[0][0])!.title}" from objective ${topicById.get(weak[0][0])!.objective}.`])
   if (next) plan.push([`/lessons/${next.id}${current?.last_anchor ? `#${current.last_anchor}` : ''}`, current ? `Continue: ${next.title}` : `Next lesson: ${next.title}`, `Objective ${next.objective}. About ${next.minutes} minutes.`])
   if (!plan.length) plan.push(['/exams', 'Take a fresh-question exam', 'You have finished every lesson that is written so far.'])
   return <div className="space-y-8"><h1>{u.name ? `Welcome back, ${u.name}` : 'Dashboard'}</h1>

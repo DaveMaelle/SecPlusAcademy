@@ -143,6 +143,7 @@ create function public.user_tables() returns text[] language sql immutable set s
 
 do $$ declare t text; begin
   foreach t in array public.user_tables() loop
+    execute format('alter table public.%I alter column user_id set default auth.uid()', t);  -- the caller owns what the caller inserts
     execute format('alter table public.%I enable row level security', t);
     execute format('revoke all on public.%I from anon, authenticated', t);
     execute format('grant select, insert, update, delete on public.%I to authenticated', t);

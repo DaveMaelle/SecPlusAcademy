@@ -1,6 +1,6 @@
 'use client'
 import { Bookmark, BookmarkCheck, Check, Highlighter, Maximize2, Minimize2, Trash2 } from 'lucide-react'
-import { useCallback, useEffect, useRef, useState, useTransition } from 'react'
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, useTransition } from 'react'
 import { addHighlight, deleteRow, markSection, reportContent, saveNote, saveTeachBack, setBookmark } from '@/app/actions/study'
 
 export type NoteRow = { id: string; anchor: string | null; body: string; updated_at: string }; export type Mark = { id: string; anchor: string; quote: string }
@@ -18,10 +18,11 @@ export function LessonRail({ lesson, title, sections, read: initial, notes: n0, 
     <div className="mt-6"><label htmlFor="note">Notes</label><textarea id="note" className="field mt-1" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={now ? `About "${now.title}"` : ''} /><button className="btn btn-small mt-2" disabled={busy || !draft.trim()} onClick={() => act(async () => { const r = await saveNote({ lesson, anchor: here ?? null, body: draft }); setNotes([r, ...notes]); setDraft('') })}>Save note</button>
       <p role="status" className="mt-1 text-wrong">{err}</p><ul className="mt-3 space-y-3">{notes.map((n) => <li key={n.id} className="border-t border-rule pt-2"><p className="whitespace-pre-wrap">{n.body}</p><p className="mt-1 flex items-center justify-between text-sm text-soft"><span>{sections.find((s) => s.anchor === n.anchor)?.title}</span><button aria-label="Delete note" className="p-1.5 hover:text-wrong" onClick={() => act(async () => { await deleteRow('notes', n.id); setNotes(notes.filter((x) => x.id !== n.id)) })}><Trash2 size={15} aria-hidden /></button></p></li>)}</ul></div></aside>
 }
+const noop = () => () => {}
 /** Highlights use the CSS Custom Highlight API, so the lesson's own markup is never changed. */
 export function Highlights({ lesson, initial }: { lesson: string; initial: Mark[] }) {
   const [marks, setMarks] = useState(initial); const [pick, setPick] = useState<{ quote: string; anchor: string; x: number; y: number } | null>(null); const [err, setErr] = useState(''); const root = useRef<HTMLElement | null>(null)
-  const supported = typeof CSS !== 'undefined' && 'highlights' in CSS
+  const supported = useSyncExternalStore(noop, () => 'highlights' in CSS, () => false) // the server cannot know, so both sides start from false
   const paint = useCallback(() => {
     if (!supported || !root.current) return; const nodes: { n: Text; at: number }[] = []; let text = ''; const w = document.createTreeWalker(root.current, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const n = w.currentNode as Text; nodes.push({ n, at: text.length }); text += n.data }
     const find = (i: number) => { const x = nodes.findLast((k) => k.at <= i)!; return [x.n, i - x.at] as const }
@@ -53,7 +54,7 @@ function Teach({ c, lesson, past }: { c: Extract<C, { type: 'teach' }>; lesson: 
   const [v, setV] = useState(''); const [stage, setStage] = useState<'write' | 'check' | 'saved'>('write'); const [ticks, setTicks] = useState<Record<string, boolean>>({}); const [log, setLog] = useState(past); const [err, setErr] = useState(''); const got = c.checklist.filter((x) => ticks[x]).length
   return <div><label htmlFor={c.id} className="font-semibold"><span className="mr-2 text-soft">Teach it back</span>{c.prompt}</label><textarea id={c.id} className="field mt-3 min-h-40" value={v} onChange={(e) => { setV(e.target.value); if (stage === 'saved') setStage('write') }} />
     {stage === 'write' ? <button className="btn btn-small mt-2" disabled={v.trim().length < 60} onClick={() => { setTicks({}); setStage('check') }}>Check my explanation</button> : <div className="mt-4 grid gap-6 lg:grid-cols-2"><fieldset><legend className="font-semibold">Did you cover these? Tick only what you really wrote.</legend>{c.checklist.map((x) => <label key={x} className="mt-2 flex gap-2.5 font-normal"><input type="checkbox" className="mt-1.5 size-4" checked={!!ticks[x]} onChange={(e) => setTicks({ ...ticks, [x]: e.target.checked })} />{x}</label>)}<button className="btn btn-small btn-main mt-3" disabled={stage === 'saved'} onClick={async () => { try { const r = await saveTeachBack({ lesson, prompt: c.id, body: v, checklist: Object.fromEntries(c.checklist.map((x) => [x, !!ticks[x]])) }); setLog([r, ...log]); setStage('saved'); setErr('') } catch { setErr('Not saved. Try again.') } }}>{stage === 'saved' ? 'Saved' : `Save (${got} of ${c.checklist.length})`}</button><p role="status" className="text-wrong">{err}</p></fieldset><div><p className="font-semibold">One good explanation</p><div>{c.model}</div></div></div>}
-    {log.length > 0 && <details className="mt-4"><summary className="cursor-pointer font-semibold">Your earlier explanations ({log.length})</summary><ul className="mt-2 divide-y divide-rule">{log.map((l) => <li key={l.id} className="py-3"><p className="text-sm text-soft">{new Date(l.created_at).toLocaleDateString()}, {Object.values(l.checklist).filter(Boolean).length} of {Object.keys(l.checklist).length} points covered</p><p className="whitespace-pre-wrap">{l.body}</p></li>)}</ul></details>}</div>
+    {log.length > 0 && <details className="mt-4"><summary className="cursor-pointer font-semibold">Your earlier explanations ({log.length})</summary><ul className="mt-2 divide-y divide-rule">{log.map((l) => <li key={l.id} className="py-3"><p className="text-sm text-soft">{l.created_at.slice(0, 10)}, {Object.values(l.checklist).filter(Boolean).length} of {Object.keys(l.checklist).length} points covered</p><p className="whitespace-pre-wrap">{l.body}</p></li>)}</ul></details>}</div>
 }
 export function ReportButton({ kind, id }: { kind: 'lesson' | 'question' | 'practical' | 'flashcard' | 'acronym'; id: string }) {
   const [s, setS] = useState<'idle' | 'open' | 'sent' | 'error'>('idle'); const [d, setD] = useState(''); const [r, setR] = useState('Inaccurate')

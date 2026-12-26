@@ -1,0 +1,56 @@
+# Architecture
+
+```
+Browser ──HTTPS──> Next.js on Vercel ──> Supabase Auth
+   no database          server components      │ proves who is asking
+   access, no keys      and server actions ──> PostgreSQL, through PostgREST
+                                               row-level security on every table
+```
+
+## Main decisions
+
+**The browser never talks to the database.** Every read and write goes through the server, acting with the signed-in user's own session. The session cookie is hidden from scripts, and no Supabase key reaches the browser.
+
+**No admin key anywhere.** The app does not hold the Supabase service-role key, so it cannot leak it. Row-level security applies to every query. The few operations that need more rights are database functions that check the caller themselves.
+
+**Content is written in Git and copied to the database.** Files can be reviewed, compared and validated, and a mistake stops the build. After a deployment, the first request by the owner publishes the new content with `sync_content()`. Rows are matched by id, so study history survives corrections. Lessons still open if publishing fails.
+
+**Answer keys stay on the server.** They are compiled into a server-only module, and the database tables that hold them have no read policy. Choices get opaque ids and a random order for each attempt.
+
+**The database owns exam time.** Start and deadline are set by the database clock. Nothing the browser does can change them, and late answers are refused.
+
+**One task engine for labs and PBQs.** Four task types (match, order, table, select) with deterministic grading, partial credit and lists of accepted alternatives.
+
+**Diagrams are data.** Nodes, edges and steps in YAML, drawn as SVG with steps to click through. Chosen over Mermaid because each step has to explain something, and because it renders on the server without a large script.
+
+**No component library.** Native elements with a small set of styles cover what is needed, stay accessible, and keep the page small. A library can be added when a component needs one.
+
+## How mastery is calculated
+
+Implemented in `src/lib/engine/mastery.ts`, with the constants in `M`. The Analytics page shows the same text to the learner.
+
+- Evidence is every different question, lab or PBQ that touches a topic. Evidence for a subtopic also counts for its parents.
+- Weight: level 1 = 1, level 2 = 1.5, level 3 = 2.25, level 4 = 3. Labs and PBQs count 1.5 times. Guided labs do not count.
+- Only the first answer to an item counts fully. The latest repeat counts 0.3, however many there were.
+- A right answer marked as a guess earns half. Each lab hint takes away 10%.
+- Weight halves every 45 days.
+- Score = weighted credit / (total weight + 2). The added 2 starts everybody at zero.
+- Developing from 40%, proficient from 65%, mastered from 85% with at least 3 different items right and one at level 3 or 4.
+- Revision required after 30 days without success, or after two misses in a row.
+
+These numbers are design choices and have not been calibrated against real exam results.
+
+## Spaced repetition
+
+FSRS-6 through `ts-fsrs`, with its published default parameters, 90% target retention and a 180-day limit. A review is saved together with its new date in one transaction. If the card was already reviewed on another device, the older review is refused.
+
+## Exam recovery
+
+- Each answer is saved as it is given. If saving fails, it is kept and retried every 3 seconds while the tab is open.
+- Reopening an exam on any device continues at the last item, with the real time left.
+- After the deadline, the exam is graded from what was saved, at the next visit or at once if the tab is open.
+- Submitting twice changes nothing.
+
+## Costs
+
+Built for the free plans of Supabase and Vercel. A free Supabase project pauses after about a week without activity and has to be restored from its dashboard. Nothing is lost when that happens.

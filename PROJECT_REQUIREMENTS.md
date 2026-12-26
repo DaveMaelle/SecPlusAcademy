@@ -1,0 +1,29 @@
+# Requirements
+
+A condensed record of what was asked for. The order of priorities is: educational accuracy, complete objective coverage, detailed explanations, exam preparation, practical understanding, permanent storage, reliable functionality, adaptive learning, professional design.
+
+**Learner:** holds a CCNA and is new to security. Use networking knowledge as a bridge, and never assume that a security idea is already understood.
+
+**Scope:** CompTIA Security+ SY0-701, objectives version 5.0. Five domains, 28 objectives, every nested topic and every listed acronym.
+
+| Area | Target | State |
+|---|---|---|
+| Lessons | All 797 topics, textbook depth, with examples, diagrams, comparisons, checks, summary, sources | 48 topics |
+| Questions | 2,000 or more: 240 / 440 / 360 / 560 / 400 by domain, mostly level 3 and 4, a reason for every choice | 36 |
+| Labs | 50 or more, in guided, independent and assessment mode | 2 |
+| PBQs | 100 or more, with partial credit and alternative answers | 2 |
+| Flashcards | 800 or more, FSRS or SM-2, plus personal cards | 58, engine done |
+| Acronyms | All 327 with a full entry, quizzes both ways | All listed, 20 full |
+| Exam modes | Study, certification, challenge, domain, objective, custom, weak areas, fresh, marathon | Engine done. Certification needs more content |
+| Mastery | By topic, transparent, not inflated by reading or repetition | Done |
+| Mistake notebook | Grouped by misconception, with related questions | Done |
+| Ports trainer, risk calculator | Interactive | Not started |
+| Study planner | Schedule, rescheduling, calendar file | Not started |
+| AI tutor | Optional, server-side key, spending limits, the app works without it | Not started |
+| Readiness | Several indicators, never a guarantee | Not started |
+| Data | Persistent, private, exportable, restorable, resettable, deletable | Done |
+| Offline | Lessons, cards, questions, sync with conflict handling | Not started |
+| Coverage audit | Every topic against the PDF | Done |
+| Content editor | Admin screens for editing content | Not started |
+
+**Definition of complete:** every item above reaches its target, automated tests pass, security controls are tested, deployment is documented, and a qualified person has reviewed the technical content. Until then, nobody should describe the application as complete.

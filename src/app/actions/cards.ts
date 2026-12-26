@@ -9,7 +9,7 @@ export async function reviewCard(key: string, rating: number, expectedReps: numb
   const cur = await supabase.from('flashcard_schedules').select('state,reps').eq('card_key', k).maybeSingle(); if (cur.error) return { ok: false, reason: 'retry' }
   const next = review(cur.data?.state ?? null, r, new Date())
   const res = await supabase.rpc('record_flashcard_review', { p_card_key: k, p_rating: r, p_state: next.state, p_due: next.due.toISOString(), p_expected_reps: expectedReps })
-  return res.error ? { ok: false, reason: res.error.code === '40001' ? 'stale' : 'retry' } : { ok: true, due: next.due.toISOString() }
+  return res.error ? { ok: false, reason: res.error.code === 'PT409' ? 'stale' : 'retry' } : { ok: true, due: next.due.toISOString() }
 }
 export async function suspendCard(key: string, suspended: boolean) {
   const { supabase } = await requireUser(); const k = Key.parse(key); const cur = await supabase.from('flashcard_schedules').select('card_key').eq('card_key', k).maybeSingle()
