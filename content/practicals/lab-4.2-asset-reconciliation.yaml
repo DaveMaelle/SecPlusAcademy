@@ -1,0 +1,124 @@
+id: lab-4.2-asset-reconciliation
+kind: lab
+objective: "4.2"
+title: "Compare the inventory with the network"
+topics: [4.2/monitoring-asset-tracking, 4.2/monitoring-asset-tracking/inventory, 4.2/monitoring-asset-tracking/enumeration, 4.2/assignment-accounting, 4.2/assignment-accounting/ownership, 4.2/assignment-accounting/classification]
+difficulty: 3
+minutes: 30
+goals:
+  - Compare an inventory with the result of a network scan and with switch data
+  - Sort differences into harmless gaps and possible incidents
+  - Name owners and levels for assets that have none
+scenario: |
+  Quillfeather Design is a fictional agency with 40 employees. Nobody has checked its inventory for a year. You compare it with a scan of last night. All names, addresses and numbers are synthetic.
+diagram: asset-life
+evidence:
+  - type: table
+    title: "Inventory, excerpt"
+    columns: ["No.", "Name", "Kind", "Owner", "Note"]
+    rows:
+      - ["A-101", "FS-01", "File server", "Head of projects", "Customer drafts, confidential"]
+      - ["A-102", "WEB-01", "Web server", "Head of marketing", "Public website"]
+      - ["A-117", "LT-JRUIZ", "Laptop", "J. Ruiz", "In the office daily"]
+      - ["A-118", "LT-KOMAR", "Laptop", "K. Omar", "On parental leave since September"]
+      - ["A-130", "PRN-2F", "Printer", "Office management", "Second floor"]
+  - type: log
+    title: "Scan of last night: 10.20.0.0/24 and 10.30.0.0/24"
+    body: |
+      10.20.0.10   FS-01        last seen 02:10 today
+      10.20.0.11   WEB-01       last seen 02:10 today
+      10.20.0.19   TEST-CRM     last seen 02:10 today   web server, version from 2021
+      10.30.0.41   LT-JRUIZ     last seen 18:02 yesterday
+      10.30.0.77   (no name)    last seen 02:11 today   maker: small single-board computer
+      10.30.0.80   PRN-2F       last seen 02:10 today
+      10.30.0.92   LT-NEW-01    last seen 17:30 yesterday
+  - type: log
+    title: "Switch data and firewall log"
+    body: |
+      10.30.0.77   port Gi1/0/22, meeting room, first seen 9 days ago
+      10.30.0.77 -> 203.0.113.50:443   212 MB sent, 01:00-01:40, every night
+      10.20.0.19   port Gi1/0/3, server room, first seen before logs begin
+      10.30.0.92   port Gi1/0/9, reception, first seen yesterday 09:12
+  - type: text
+    title: "Answers from colleagues"
+    body: |
+      Purchasing:   One laptop was delivered yesterday, for the new receptionist.
+      IT:           TEST-CRM was set up in 2021 for a trial with real customer
+                    data. The colleague who did this left the company.
+      Meeting room: Nobody knows about a device there.
+tasks:
+  - id: sort
+    kind: match
+    title: "Sort the differences"
+    instructions: "Match each asset with the statement that describes it best. Each statement can be used more than once."
+    guided: "Take each name and look for it in both lists. **PRN-2F** appears in both, so there is no difference. **LT-KOMAR** is only in the inventory. Is there an explanation in the notes?"
+    hint: "Two devices are in the scan and not in the inventory for harmless or careless reasons. One has no explanation at all."
+    points: 12
+    options:
+      - { id: ok, label: "In both lists" }
+      - { id: gap, label: "Unknown to the inventory, with an explanation" }
+      - { id: inc, label: "Unknown to everybody: possible incident" }
+      - { id: away, label: "Not seen, with a plausible explanation" }
+    items:
+      - { id: i1, text: "FS-01", accept: [ok], why: "It is recorded and answers." }
+      - { id: i2, text: "TEST-CRM", accept: [gap], why: "It was never recorded. IT knows how it came into being." }
+      - { id: i3, text: "The device without a name at 10.30.0.77", accept: [inc], why: "Nobody knows it, it appeared nine days ago, and it sends data out every night." }
+      - { id: i4, text: "LT-NEW-01", accept: [gap], why: "It was delivered yesterday. The entry on delivery is missing." }
+      - { id: i5, text: "LT-KOMAR", accept: [away], why: "Its user is on leave. Confirm with a call that she still has the laptop." }
+      - { id: i6, text: "LT-JRUIZ", accept: [ok], why: "It was in use yesterday evening." }
+  - id: first
+    kind: order
+    title: "Decide on the order"
+    instructions: "Put the actions in order, with the most urgent first."
+    guided: "Ask where harm is happening *right now*. The unknown device sends 212 MB every night. The test server holds real customer data and has an old version, but nothing points to an attack yet."
+    hint: "Data leaving now, then data exposed, then a check by phone, then the paperwork."
+    points: 5
+    items:
+      - { id: o1, text: "Shut down switch port Gi1/0/22 and secure the unknown device as evidence", why: "It stops the flow of data at once." }
+      - { id: o2, text: "Find out which data was sent, and inform the person responsible for incidents", why: "About 212 MB for each of nine nights may have left the company." }
+      - { id: o3, text: "Limit access to TEST-CRM, and clarify whether it is still needed", why: "Real customer data on an outdated server is a serious risk." }
+      - { id: o4, text: "Call K. Omar and confirm that the laptop is at her home", why: "It is a short check that turns an assumption into knowledge." }
+      - { id: o5, text: "Record LT-NEW-01, and add the entry to the checklist for deliveries", why: "It closes the gap in the process. No harm is expected." }
+  - id: assign
+    kind: table
+    title: "Assign owner and level"
+    instructions: "Choose the owner and the level for each asset. The levels are public, internal, confidential and restricted. Customer data counts as confidential at this company."
+    guided: "The owner is the person who is responsible for the **purpose** and not the person who takes care of the machine. TEST-CRM contains real customer data. A word like *test* in the name does not change that."
+    hint: "IT is not the right owner for any of these assets."
+    points: 6
+    rowHeader: "Asset"
+    columns:
+      - { id: owner, label: "Owner", options: [{ id: it, label: "IT administrator" }, { id: sales, label: "Head of customer service" }, { id: mkt, label: "Head of marketing" }, { id: rec, label: "Head of office management" }] }
+      - { id: level, label: "Level", options: [{ id: pub, label: "Public" }, { id: int, label: "Internal" }, { id: conf, label: "Confidential" }] }
+    rows:
+      - { id: r1, label: "TEST-CRM, customer database", accept: { owner: [sales], level: [conf] }, why: "Customer service is responsible for customer data. It is real data, so it is confidential, also on a test server." }
+      - { id: r2, label: "WEB-01, public website", accept: { owner: [mkt], level: [pub] }, why: "Marketing is responsible for the content. Everybody may read it. It still has to be protected against changes." }
+      - { id: r3, label: "LT-NEW-01, reception calendar and visitor list", accept: { owner: [rec], level: [int] }, why: "Office management is responsible for the reception. The lists are only for employees." }
+  - id: prevent
+    kind: select
+    title: "Improve the process"
+    instructions: "Select the THREE measures that would have prevented or shown these findings earlier."
+    guided: "Look for the cause of each finding: no entry on delivery, no owner after somebody left, an open socket in the meeting room, no comparison for a year."
+    hint: "Each correct measure answers one of the causes. The others sound thorough and change nothing."
+    points: 6
+    choose: 3
+    options:
+      - { id: cmp, text: "Compare scan and inventory automatically every week", correct: true, why: "The unknown device would have been reported within days." }
+      - { id: hand, text: "Hand over ownership when an employee leaves", correct: true, why: "TEST-CRM would have had somebody who decides about its end." }
+      - { id: dot, text: "Require a login on network sockets in meeting rooms", correct: true, why: "An unknown device would not have been given access." }
+      - { id: price, text: "Record the purchase price of all devices to the cent", why: "It helps accounting and finds no unknown device." }
+      - { id: names, text: "Give all servers names without the word TEST", why: "The name was not the problem. The missing owner was." }
+      - { id: paper, text: "Print the inventory and keep it in the safe", why: "A printed list is out of date on the next day." }
+solution: |
+  **Differences.** Three devices are unknown to the inventory: TEST-CRM (forgotten), LT-NEW-01 (not recorded yet) and a device without a name (unexplained). LT-KOMAR has not been seen, for a plausible reason.
+
+  **Order.** The device in the meeting room sends data every night, so it comes first. Shut down the port and keep the device as evidence. Then clarify what was sent. TEST-CRM follows, because it holds real customer data. The call and the entry are quick and less urgent.
+
+  **Owner and level.** The purpose decides who owns an asset. Real customer data is confidential on a test server as well.
+
+  **Process.** A weekly comparison, a handover of ownership and a login on sockets would have shown or prevented all three findings.
+mistakes:
+  - "Treating the test server as harmless because of its name. It holds real data."
+  - "Unplugging the unknown device and throwing it away. It is evidence."
+  - "Ignoring the laptop of the employee on leave. A plausible explanation is not a confirmed one."
+lessons: [4.2-acquire-and-track]

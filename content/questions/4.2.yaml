@@ -1,0 +1,305 @@
+- id: q-4.2-001
+  topics: [4.2/acquisition-procurement-process]
+  lesson: 4.2-acquire-and-track#acquisition-and-procurement
+  style: best-answer
+  difficulty: 2
+  seconds: 60
+  scenario: "A hospital wants to buy 200 infusion pumps with a network connection. They will be used for about ten years."
+  stem: "Which requirement should be settled BEFORE the contract is signed?"
+  choices:
+    - { id: a, text: "The color of the labels for the inventory", why: "It can be decided at any time and does not affect security.", tempting: "Labels do belong to asset management.", when: "It matters when the devices are delivered." }
+    - { id: b, text: "How long the manufacturer provides security updates", correct: true, why: "If updates end after three years, the pumps are unprotected for seven. Afterwards, there is little chance to change this." }
+    - { id: c, text: "Which nurse will use which of the pumps", why: "This changes daily and is a matter for operations.", tempting: "Assignment is part of asset management.", when: "It matters when devices are issued to one person permanently." }
+    - { id: d, text: "How the pumps will be destroyed after ten years by the hospital's own technicians", why: "Return and deletion of data should be settled. The details of the work can wait.", tempting: "The end of the life of a device should be planned early.", when: "It matters during decommissioning." }
+  explanation: "Security requirements have the greatest effect during procurement, because the supplier still wants the order. The support period has to fit the planned period of use. Reporting of weaknesses, changeable passwords and data handling belong into the contract too."
+  clues: ["'BEFORE the contract is signed'", "ten years of use"]
+  misconception: security-after-purchase
+  refs: [comptia-sy0-701]
+- id: q-4.2-002
+  topics: [4.2/acquisition-procurement-process]
+  lesson: 4.2-acquire-and-track#acquisition-and-procurement
+  style: scenario
+  difficulty: 3
+  seconds: 75
+  scenario: "To save 40 percent, a purchaser orders network switches from an unknown online shop. The seals on the boxes are damaged, and two serial numbers are unknown to the manufacturer."
+  stem: "What is the MAIN security concern?"
+  choices:
+    - { id: a, text: "The switches may consume more power than expected", why: "This is a matter of cost and not of security.", tempting: "Forged devices are often of poor quality.", when: "It matters in the planning of a data center." }
+    - { id: b, text: "The company may have to pay customs duties later", why: "This is possible, and it is a financial matter.", tempting: "Unusual sources of supply can have legal consequences.", when: "It is a question for the purchasing department." }
+    - { id: c, text: "The hardware may be forged or manipulated", correct: true, why: "A manipulated device could forward traffic secretly, and nobody would provide genuine updates for it." }
+    - { id: d, text: "The switches may not have been added to the inventory yet", why: "This would be corrected quickly and is not the consequence of the damaged seals.", tempting: "Recording on delivery is a good habit.", when: "It is right for genuine devices that nobody has recorded." }
+  explanation: "Damaged seals and unknown serial numbers point to a problem in the supply chain. Do not connect the devices. Send them back, inform the manufacturer, and buy from authorized dealers."
+  clues: ["damaged seals", "serial numbers unknown to the manufacturer"]
+  misconception: security-after-purchase
+  refs: [comptia-sy0-701]
+- id: q-4.2-003
+  topics: [4.2/acquisition-procurement-process, 4.2/monitoring-asset-tracking]
+  lesson: 4.2-acquire-and-track#acquisition-and-procurement
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "An audit finds 23 online services that departments pay for by credit card. IT did not know about them. Employees say that an official request takes two months."
+  stem: "Which measure reduces the problem MOST in the long term?"
+  choices:
+    - { id: a, text: "Send a warning letter to all 23 departments", why: "The reason for going around the process remains, so people will hide it better.", tempting: "The rules were broken.", when: "It is right if somebody ignores a clear rule although there is a quick official way." }
+    - { id: b, text: "Block all online services at the firewall", why: "It would stop useful work and does not reach employees outside the office.", tempting: "It seems to solve the problem at once.", when: "A single dangerous service can be blocked." }
+    - { id: c, text: "Record the 23 services and close the case", why: "Service number 24 will be ordered tomorrow.", tempting: "An inventory entry is really necessary.", when: "It is right as the first step, not as the solution." }
+    - { id: d, text: "Create a quick approval process for small services", correct: true, why: "It removes the cause. If the official way takes two days, few will avoid it." }
+  explanation: "Shadow IT usually arises because the official way is too slow. The existing services have to be recorded and checked too. In the long term, only a process that people are willing to use helps."
+  clues: ["'takes two months' is the cause", "'in the long term'"]
+  misconception: security-after-purchase
+  refs: [comptia-sy0-701]
+- id: q-4.2-004
+  topics: [4.2/assignment-accounting/ownership, 4.2/assignment-accounting]
+  lesson: 4.2-acquire-and-track#ownership
+  style: best-answer
+  difficulty: 2
+  seconds: 60
+  scenario: "The payroll system is operated by a database administrator. The head of human resources is responsible for the payroll process. Six clerks work with the system every day."
+  stem: "Who should decide which employees get access to the payroll data?"
+  choices:
+    - { id: a, text: "The database administrator", why: "The administrator sets up the access and does not decide on it. This is the role of the custodian.", tempting: "The administrator has the technical ability to grant access.", when: "It is right when the question asks who carries out the decision." }
+    - { id: b, text: "The head of human resources", correct: true, why: "This person is responsible for the process and knows the value of the data, so this is the owner." }
+    - { id: c, text: "The six clerks together", why: "They are users. They follow the rules.", tempting: "They know best what they need for their work.", when: "Their needs are important information for the owner." }
+    - { id: d, text: "The manufacturer of the payroll software", why: "The manufacturer has no responsibility for this company's data.", tempting: "The software contains roles that the manufacturer designed.", when: "It is a source for technical questions." }
+  explanation: "The owner decides on protection and access. The custodian carries it out. Users work with the asset. The owner is usually found in the department and not in IT."
+  clues: ["'responsible for the process'", "'decide'"]
+  misconception: owner-vs-user
+  refs: [comptia-sy0-701]
+- id: q-4.2-005
+  topics: [4.2/assignment-accounting/ownership]
+  lesson: 4.2-acquire-and-track#ownership
+  style: next-action
+  difficulty: 3
+  seconds: 75
+  scenario: "A project manager who owns three servers leaves the company next week. The project continues with a small budget."
+  stem: "What has to happen to the servers NEXT, from the point of view of asset management?"
+  choices:
+    - { id: a, text: "They are switched off on the last working day", why: "The project continues, so the servers are still needed.", tempting: "Systems without an owner are a risk.", when: "It is right if nobody needs them, after a check of data and dependencies." }
+    - { id: b, text: "They are assigned to the IT team as a whole", why: "If everybody is responsible, nobody is.", tempting: "IT operates the servers anyway.", when: "The IT team can be the custodian." }
+    - { id: c, text: "A new owner is named, and the inventory is updated", correct: true, why: "Responsibility passes on without a gap, and everybody can look up who decides." }
+    - { id: d, text: "They keep their owner until the next yearly review", why: "For up to a year, nobody would decide on updates, access or exceptions.", tempting: "A review takes place anyway.", when: "The review finds cases that were overlooked." }
+  explanation: "Assets without an owner are forgotten: no updates, no monitoring, no decision about their end. The handover of ownership therefore belongs to the checklist for employees who leave."
+  clues: ["'owns three servers' and 'leaves'", "the project continues"]
+  misconception: owner-vs-user
+  refs: [comptia-sy0-701]
+- id: q-4.2-006
+  topics: [4.2/assignment-accounting/classification]
+  lesson: 4.2-acquire-and-track#classification
+  style: scenario
+  difficulty: 2
+  seconds: 60
+  scenario: "A file server stores the public brochure, the internal telephone list and files with patients' diagnoses. The levels are public, internal, confidential and restricted. Health data is restricted."
+  stem: "Which level applies to the server?"
+  choices:
+    - { id: a, text: "Public, because brochures form the largest part", why: "Quantity does not matter. A single restricted file is enough.", tempting: "Most files are harmless.", when: "It would be right if the server stored nothing else." }
+    - { id: b, text: "Internal, as an average of the levels", why: "Levels are not averaged. The patients' data would be protected too weakly.", tempting: "It looks like a fair compromise.", when: "No method calculates an average here." }
+    - { id: c, text: "Restricted, because the highest level counts", correct: true, why: "A system inherits the highest level of the data that it stores." }
+    - { id: d, text: "None, because levels are assigned only to data", why: "Systems inherit the level of their data. Otherwise, nobody would know how to protect them.", tempting: "Classification begins with the data.", when: "It would be right for a server that has not stored anything yet." }
+  explanation: "The highest level decides. It is often cheaper to separate data: move the restricted files to a well-protected system, and the file server can have a lower level."
+  clues: ["several levels on one system"]
+  misconception: label-without-rules
+  refs: [comptia-sy0-701]
+- id: q-4.2-007
+  topics: [4.2/assignment-accounting/classification]
+  lesson: 4.2-acquire-and-track#classification
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "A company introduced four classification levels a year ago. Documents carry the labels. Nevertheless, employees send confidential contracts by unencrypted email."
+  stem: "What is MOST likely missing?"
+  choices:
+    - { id: a, text: "Clear handling rules for each level", correct: true, why: "A label helps only if everybody knows what follows from it, such as 'confidential: send only encrypted'." }
+    - { id: b, text: "Three more levels for a finer distinction", why: "More levels make the choice harder and do not explain how to handle a document.", tempting: "Finer levels look more precise.", when: "It is right if two kinds of data within one level need really different protection." }
+    - { id: c, text: "A higher purchase price for the email system", why: "The price of a system says nothing about its use.", tempting: "Better systems often offer encryption.", when: "It is a question if the present system cannot encrypt at all." }
+    - { id: d, text: "A new inventory of all laptops", why: "It does not change how documents are sent.", tempting: "Inventory and classification belong together.", when: "It is right if unknown devices store the contracts." }
+  explanation: "Classification connects sensitivity with treatment. Each level needs rules for storing, sending, sharing and destroying. Technical measures, such as automatic encryption depending on the label, support them."
+  clues: ["the labels exist, and the behavior does not follow"]
+  misconception: label-without-rules
+  refs: [comptia-sy0-701]
+- id: q-4.2-008
+  topics: [4.2/monitoring-asset-tracking/inventory, 4.2/monitoring-asset-tracking]
+  lesson: 4.2-acquire-and-track#inventory
+  style: first-action
+  difficulty: 2
+  seconds: 60
+  scenario: "A severe weakness in a widely used program library was published an hour ago. Attacks have already been observed worldwide."
+  stem: "What does the security team need FIRST?"
+  choices:
+    - { id: a, text: "A complete list of the systems and programs that contain the library", correct: true, why: "Only with this list can the team decide what to update, isolate or watch." }
+    - { id: b, text: "A report on the financial losses of other companies", why: "It is interesting later and does not protect any system now.", tempting: "It could convince management of the urgency.", when: "It is useful in the report after the event." }
+    - { id: c, text: "A new contract with a different software supplier", why: "This takes months, and the library is used by many suppliers.", tempting: "The weakness came with somebody's product.", when: "It is worth considering if a supplier reacts badly again and again." }
+    - { id: d, text: "An interview with the person who discovered the weakness", why: "The published information is enough to act.", tempting: "The discoverer knows most about it.", when: "It is useful for researchers and manufacturers." }
+  explanation: "The question 'where do we have it?' comes before every other measure. A software inventory answers it within minutes, and a software bill of materials even shows components inside purchased programs."
+  clues: ["'FIRST'", "a library is a component of many programs"]
+  misconception: inventory-is-paperwork
+  refs: [comptia-sy0-701, cis-controls-navigator]
+- id: q-4.2-009
+  topics: [4.2/monitoring-asset-tracking/inventory]
+  lesson: 4.2-acquire-and-track#inventory
+  style: definition
+  difficulty: 2
+  seconds: 45
+  stem: "Which document lists the components and libraries that a program consists of?"
+  choices:
+    - { id: a, text: "Certificate of destruction", why: "It confirms that a medium was destroyed.", tempting: "It is also a document from asset management.", when: "It is right at the end of the life of a medium." }
+    - { id: b, text: "Service-level agreement", why: "It promises the quality of a service, such as its availability.", tempting: "It is also part of the contract with a supplier.", when: "It is right for questions about guaranteed response times." }
+    - { id: c, text: "Software bill of materials", correct: true, why: "It works like a list of ingredients and shows which programs contain a vulnerable component." }
+    - { id: d, text: "Data retention policy", why: "It says how long data is kept.", tempting: "It is also a list that belongs to asset management.", when: "It is right for questions about deleting data." }
+  explanation: "A software bill of materials (SBOM) names components and versions. When a weakness in a component is published, you search the lists instead of asking every supplier."
+  clues: ["'components and libraries'"]
+  misconception: inventory-is-paperwork
+  refs: [comptia-sy0-701]
+- id: q-4.2-010
+  topics: [4.2/monitoring-asset-tracking/enumeration]
+  lesson: 4.2-acquire-and-track#enumeration
+  style: control-selection
+  difficulty: 3
+  seconds: 90
+  scenario: "A factory wants to know which devices are connected to its control network. Several controllers are old and have failed during network scans in the past."
+  stem: "Which method of discovery fits BEST?"
+  choices:
+    - { id: a, text: "An active scan of all ports at full speed", why: "It is the kind of traffic that has already stopped controllers.", tempting: "It is fast and thorough in office networks.", when: "It is right for office computers and servers, with an announcement." }
+    - { id: b, text: "Installing an agent on each controller", why: "Old controllers usually cannot run additional software, and it could disturb their work.", tempting: "Agents deliver the most exact details.", when: "It is right for laptops and servers." }
+    - { id: c, text: "Reading the list of purchases of the last year", why: "Old controllers were bought long before, and the list does not show what is connected.", tempting: "Purchase records are a useful source.", when: "It is right as an addition for new devices." }
+    - { id: d, text: "Passive listening to a copy of the network traffic", correct: true, why: "It sends nothing, so it cannot disturb the devices, and it finds everything that communicates." }
+  explanation: "Passive discovery suits sensitive environments. It misses silent devices, so a walk through the plant completes the picture."
+  clues: ["'have failed during network scans'"]
+  misconception: enumeration-vs-inventory
+  refs: [comptia-sy0-701, cis-controls-navigator]
+- id: q-4.2-011
+  topics: [4.2/monitoring-asset-tracking/enumeration, 4.2/monitoring-asset-tracking/inventory]
+  lesson: 4.2-acquire-and-track#enumeration
+  style: log-interpretation
+  difficulty: 4
+  seconds: 110
+  scenario: "Result of a comparison:  \nIn both lists: 480 devices.  \nOnly found on the network: 6, among them PRN-OLD-2, five laptops from this week's delivery.  \nOnly in the inventory: 1, LT-0934, a laptop of the finance department, last seen 41 days ago. Its user works in the office every day."
+  stem: "Which finding needs attention FIRST?"
+  choices:
+    - { id: a, text: "PRN-OLD-2, because it is not in the inventory", why: "It should be recorded or removed. A known old printer is less urgent than a possible loss of data.", tempting: "Unknown devices can belong to attackers.", when: "It would be right if the device had an unknown name and talked to unknown addresses." }
+    - { id: b, text: "LT-0934, because it may be lost or stolen", correct: true, why: "The user is in the office daily, and the laptop is not. Finance data may be on it, and nobody has reported anything for 41 days." }
+    - { id: c, text: "The five new laptops, because they were not recorded on delivery", why: "The gap in the process should be closed. The devices themselves are accounted for.", tempting: "Five is the largest number among the differences.", when: "It would be right if nobody had ordered them." }
+    - { id: d, text: "None, because 480 of 487 devices agree", why: "A high rate of agreement does not make a missing laptop harmless.", tempting: "More than 98 percent sounds good.", when: "It is a useful figure for a yearly report." }
+  explanation: "A comparison has two directions. People often look only for unknown devices. A missing device can be a theft that nobody noticed. Ask the user today, check the encryption, and lock the device."
+  clues: ["'last seen 41 days ago' and 'works in the office every day'"]
+  misconception: enumeration-vs-inventory
+  refs: [comptia-sy0-701, cis-control-1]
+- id: q-4.2-012
+  topics: [4.2/disposal-decommissioning/sanitization]
+  lesson: 4.2-disposal#sanitization
+  style: control-selection
+  difficulty: 2
+  seconds: 60
+  scenario: "A company wants to donate 60 laptops with solid-state drives. The drives have been fully encrypted since the first day."
+  stem: "Which method makes the data unreadable and keeps the laptops usable?"
+  choices:
+    - { id: a, text: "Degaussing the drives", why: "Flash memory does not store data magnetically, so nothing would happen to it.", tempting: "It is a well-known method for erasing disks.", when: "It is right for magnetic tapes and hard disks that are not needed any more." }
+    - { id: b, text: "Shredding the drives", why: "The data would be gone, and so would the drives.", tempting: "It is the safest method.", when: "It is right for defective drives or extremely sensitive data." }
+    - { id: c, text: "Cryptographic erase", correct: true, why: "Destroying the key makes everything unreadable within a second, and the drive can be used again." }
+    - { id: d, text: "Quick formatting", why: "It creates a new table of contents and leaves the rest in place.", tempting: "The drive looks empty afterwards.", when: "It is right only for preparing a drive that has already been sanitized." }
+  explanation: "Cryptographic erase requires that the data was always encrypted. This condition is met here. The donation requires usable devices, which excludes destruction."
+  clues: ["'solid-state drives'", "'encrypted since the first day'", "'keeps the laptops usable'"]
+  misconception: wrong-method-for-ssd
+  refs: [comptia-sy0-701, nist-sp-800-88r2]
+- id: q-4.2-013
+  topics: [4.2/disposal-decommissioning/sanitization]
+  lesson: 4.2-disposal#why-deleting-is-not-enough
+  style: scenario
+  difficulty: 1
+  seconds: 45
+  scenario: "An employee deletes all files from a magnetic disk, empties the trash and sells the computer. The buyer restores the documents with a free program."
+  stem: "Why was this possible?"
+  choices:
+    - { id: a, text: "Deleting removed only the references, and the content stayed on the disk", correct: true, why: "The space was marked as free. The data remained until something overwrote it." }
+    - { id: b, text: "The buyer guessed the password of the former owner", why: "No password was involved. The files were restored from free space.", tempting: "Weak passwords are a frequent cause of data theft.", when: "It is right if somebody logs in to an account that still exists." }
+    - { id: c, text: "The trash keeps a hidden copy on the internet", why: "The trash is a local folder. Online storage has a separate one.", tempting: "Many systems synchronize files.", when: "It can matter with synchronized online folders." }
+    - { id: d, text: "Magnetic disks can never be erased", why: "Complete overwriting makes the data inaccessible.", tempting: "The old advice to overwrite many times suggests this.", when: "It is not right for any normal disk that still works." }
+  explanation: "Deleting and quick formatting leave the content in place. The disk should have been overwritten completely, or its key destroyed if it was encrypted."
+  clues: ["'deletes' and 'empties the trash' are not sanitization"]
+  misconception: delete-is-not-erase
+  refs: [comptia-sy0-701, nist-sp-800-88r2]
+- id: q-4.2-014
+  topics: [4.2/disposal-decommissioning/destruction]
+  lesson: 4.2-disposal#destruction
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "A magnetic disk with unencrypted patient data has failed. The computer no longer recognizes it. The manufacturer offers a free replacement if the defective disk is sent back."
+  stem: "What should the hospital do?"
+  choices:
+    - { id: a, text: "Send the disk back, because it cannot be read any more", why: "A laboratory can often read a defective disk. The computer's failure to recognize it is no protection.", tempting: "The disk seems useless, and the replacement is free.", when: "It is acceptable if the disk was always encrypted and the key is safe." }
+    - { id: b, text: "Overwrite the disk completely, and then send it back", why: "The computer does not recognize the disk, so it cannot write to it.", tempting: "Overwriting is the usual way for magnetic disks.", when: "It is right for a disk that still works." }
+    - { id: c, text: "Format the disk on another computer, and then send it back", why: "The disk has failed, and formatting does not remove content anyway.", tempting: "Another computer may behave differently.", when: "It is not suitable as a way to erase data." }
+    - { id: d, text: "Keep the disk, have it destroyed, and buy a new one", correct: true, why: "Defective media cannot be erased reliably. The price of a disk is small in comparison with the exposure of patient data." }
+  explanation: "A defective medium with sensitive data has to be destroyed. Some manufacturers offer contracts in which defective disks stay with the customer. This is a point to settle before buying."
+  clues: ["'has failed' excludes overwriting", "'unencrypted patient data'"]
+  misconception: delete-is-not-erase
+  refs: [comptia-sy0-701, nist-sp-800-88r2]
+- id: q-4.2-015
+  topics: [4.2/disposal-decommissioning/certification]
+  lesson: 4.2-disposal#certification
+  style: best-answer
+  difficulty: 2
+  seconds: 60
+  scenario: "An external company shreds 300 hard disks for a bank. An auditor will ask next year how the bank can prove that disk number 7Q-1182 no longer exists."
+  stem: "What does the bank need?"
+  choices:
+    - { id: a, text: "A photo of the shredder", why: "It shows a machine and no connection to this disk.", tempting: "Pictures look convincing.", when: "Pictures can support a certificate." }
+    - { id: b, text: "The invoice for the destruction of 300 disks", why: "It shows a payment and a number, not which disks were destroyed.", tempting: "It is an official document with a date.", when: "It is right for accounting." }
+    - { id: c, text: "A certificate of destruction with the serial numbers", correct: true, why: "It names each disk, the method, the date and the responsible person, and it can be compared with the inventory." }
+    - { id: d, text: "A verbal confirmation by the driver", why: "Nobody can check it a year later.", tempting: "The driver was present at the pickup.", when: "The pickup should be signed for, as part of the chain of custody." }
+  explanation: "Proof has to refer to the single medium. Compare the numbers with your own list on the day when you receive the certificate, not in the following year."
+  clues: ["'disk number 7Q-1182'", "'prove'"]
+  misconception: certificate-as-formality
+  refs: [comptia-sy0-701, nist-sp-800-88r2]
+- id: q-4.2-016
+  topics: [4.2/disposal-decommissioning/data-retention]
+  lesson: 4.2-disposal#the-exception-a-legal-hold
+  style: next-action
+  difficulty: 3
+  seconds: 75
+  scenario: "A company deletes emails automatically after two years. The legal department reports that a former supplier is preparing a lawsuit about a contract from 22 months ago."
+  stem: "What should be done NEXT with the emails about this contract?"
+  choices:
+    - { id: a, text: "Delete them now, so that they cannot be used in court", why: "This would be the destruction of evidence and can have severe consequences.", tempting: "Fewer documents seem to mean less trouble.", when: "It is never right when a lawsuit is expected." }
+    - { id: b, text: "Exclude them from deletion by a legal hold", correct: true, why: "Relevant data has to be preserved, although the normal period would end in two months." }
+    - { id: c, text: "Let the policy run, because the period is binding", why: "A legal hold is stronger than the retention period.", tempting: "Consistent application of the policy is usually right.", when: "It is right for all emails that have nothing to do with the dispute." }
+    - { id: d, text: "Stop the deletion of all emails in the company permanently", why: "It goes much too far. A hold covers the relevant data and ends with the dispute.", tempting: "Nothing relevant could be lost.", when: "It can be acceptable for some days, until the relevant data has been identified." }
+  explanation: "As soon as a legal dispute is expected, relevant data must not be changed or deleted. The legal department defines the scope. All other data continues to follow the retention policy."
+  clues: ["'preparing a lawsuit'", "the period would end in two months"]
+  misconception: retention-longer-is-better
+  refs: [comptia-sy0-701]
+- id: q-4.2-017
+  topics: [4.2/disposal-decommissioning/data-retention]
+  lesson: 4.2-disposal#data-retention
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "An online shop closed its customer card program eight years ago. The data of 400,000 former members is still stored 'in case we need it again'. No law requires it to be kept."
+  stem: "Which statement describes the situation BEST?"
+  choices:
+    - { id: a, text: "The data is a risk without a benefit and should be deleted", correct: true, why: "What does not exist cannot be stolen. Privacy laws often demand deletion when the purpose has ended." }
+    - { id: b, text: "The data should be kept, because storage is cheap", why: "The cost of storage is small. The cost of a data theft is not.", tempting: "It is true that storage costs little.", when: "Cost of storage matters for data that has to be kept anyway." }
+    - { id: c, text: "The data should be moved to a slower and cheaper medium", why: "The risk moves with the data, and old media are often watched less.", tempting: "Archiving is a normal step for old data.", when: "It is right for records with a legal retention period." }
+    - { id: d, text: "The data should be classified as public, because it is old", why: "Names and addresses do not lose their sensitivity through age.", tempting: "Old data seems less important.", when: "It is right for information that is really meant for everybody." }
+  explanation: "Retention has a maximum as well as a minimum. When the purpose has ended and no rule demands storage, delete the data, including the copies in backups and test systems."
+  clues: ["'No law requires it'", "'in case we need it again'"]
+  misconception: retention-longer-is-better
+  refs: [comptia-sy0-701]
+- id: q-4.2-018
+  topics: [4.2/disposal-decommissioning]
+  lesson: 4.2-disposal#decommissioning
+  style: troubleshooting
+  difficulty: 4
+  seconds: 100
+  scenario: "An old web server was switched off and shredded in March. In August, attackers use the name shop-old.example.com for a deceptive login page. The name still pointed to the address of a cloud service that had been given back in March."
+  stem: "Which step of the decommissioning was forgotten?"
+  choices:
+    - { id: a, text: "Sanitizing the storage of the server", why: "The server was shredded. The attack does not use its data.", tempting: "It is the best-known step at the end.", when: "It would be right if customer data from the disk had appeared." }
+    - { id: b, text: "Requesting a certificate for the shredding", why: "A certificate proves destruction and does not change any name entry.", tempting: "Documentation is often forgotten.", when: "It is right when an auditor asks about the disk." }
+    - { id: c, text: "Removing the name entry that belonged to the server", correct: true, why: "The entry pointed to an address that somebody else could rent. Entries, certificates, accounts and rules have to be removed together with the system." }
+    - { id: d, text: "Naming a new owner for the server", why: "The server was not needed any more. Its remains had to be cleaned up.", tempting: "A missing owner is a frequent cause of forgotten systems.", when: "It is right for systems that remain in use." }
+  explanation: "A system leaves traces outside its hardware: name entries, certificates, firewall rules, accounts, monitoring. A checklist for decommissioning therefore covers more than the disk."
+  clues: ["'The name still pointed to the address'"]
+  misconception: decommission-only-hardware
+  refs: [comptia-sy0-701]

@@ -1,0 +1,88 @@
+id: pbq-4.2-dispose-safely
+kind: pbq
+objective: "4.2"
+title: "Dispose of old equipment and data"
+topics: [4.2/disposal-decommissioning, 4.2/disposal-decommissioning/sanitization, 4.2/disposal-decommissioning/destruction, 4.2/disposal-decommissioning/certification, 4.2/disposal-decommissioning/data-retention]
+difficulty: 4
+minutes: 12
+goals:
+  - Choose a method that fits the medium, its condition and its next use
+  - Recognize data that must not be deleted yet
+  - Find what is missing in a certificate of destruction
+scenario: |
+  Larkspur Clinic is a fictional clinic that is moving to a new building. Old equipment has to leave the house. Rules of the clinic: patient data that leaves the house must withstand recovery in a laboratory. Devices that can still be used should be used again if this is safe.
+evidence:
+  - type: table
+    title: "Media"
+    columns: ["#", "Medium", "Condition and data", "Next use"]
+    rows:
+      - ["1", "Laptop, solid-state drive", "Works. Encrypted since the first day. Patient data", "Donation to a school"]
+      - ["2", "Server, magnetic disk", "Defective. Not encrypted. Patient data", "None"]
+      - ["3", "Office computer, magnetic disk", "Works. Not encrypted. Internal rosters", "Another office in the clinic"]
+      - ["4", "40 magnetic backup tapes", "Work. Not encrypted. Patient data, period ended", "None, keep whole for recycling"]
+      - ["5", "Solid-state drive", "Defective. Not encrypted. Patient data", "None"]
+      - ["6", "Mailbox archive of Dr. Venn", "Period ended last week. A patient has announced a lawsuit against her", "Deletion planned for today"]
+  - type: text
+    title: "Certificate from the disposal company (for last month's delivery)"
+    body: |
+      We confirm that we received 25 data carriers from Larkspur Clinic
+      and destroyed them properly.
+      Date: November 12
+      Signed: R. Holt, Operations
+tasks:
+  - id: method
+    kind: table
+    title: "Choose the action"
+    instructions: "Choose the best action for each item."
+    guided: "Check three things for each item, in this order: does it have to be kept, does it still work, and does it leave the clinic? **Item 1** works, was always encrypted, and leaves the clinic."
+    hint: "The strong magnet fits exactly one item. Overwriting fits exactly one too."
+    points: 18
+    rowHeader: "Item"
+    columns:
+      - { id: act, label: "Action", options: [{ id: ce, label: "Cryptographic erase" }, { id: ow, label: "Overwrite completely and verify" }, { id: deg, label: "Degauss" }, { id: shr, label: "Shred" }, { id: keep, label: "Do not delete: legal hold" }, { id: fmt, label: "Quick format" }] }
+    rows:
+      - { id: m1, label: "1  Laptop for the school", accept: { act: [ce] }, why: "It was always encrypted, so destroying the key is enough, and the laptop stays usable." }
+      - { id: m2, label: "2  Defective server disk", accept: { act: [shr] }, why: "It cannot be erased any more, and it held unencrypted patient data." }
+      - { id: m3, label: "3  Office computer", accept: { act: [ow] }, why: "It stays inside the clinic and works. Overwriting is sufficient." }
+      - { id: m4, label: "4  Backup tapes", accept: { act: [deg] }, why: "Tapes are magnetic, are not needed any more, and should remain whole for recycling." }
+      - { id: m5, label: "5  Defective solid-state drive", accept: { act: [shr] }, why: "It cannot be erased, and a magnet has no effect on flash memory. The pieces have to be small." }
+      - { id: m6, label: "6  Mailbox archive", accept: { act: [keep] }, why: "A lawsuit is expected. The hold is stronger than the period that has ended." }
+  - id: cert
+    kind: select
+    title: "Examine the certificate"
+    instructions: "Select the THREE details that are missing."
+    guided: "Imagine an auditor who points at one single disk in your inventory. Which details would you need in order to answer?"
+    hint: "Date, quantity and signature are there."
+    points: 6
+    choose: 3
+    options:
+      - { id: ser, text: "The serial number of each medium", correct: true, why: "Without it, no single disk can be proven to be destroyed." }
+      - { id: met, text: "The method of destruction", correct: true, why: "'Properly' does not say whether the disks were shredded or only formatted." }
+      - { id: chain, text: "The handover from the pickup to the destruction", correct: true, why: "The chain of custody shows that no disk disappeared on the way." }
+      - { id: dat, text: "The date of the destruction", why: "It is given as November 12." }
+      - { id: price, text: "The price of the service", why: "It belongs on the invoice." }
+      - { id: pat, text: "The names of the patients on the disks", why: "They must never appear in such a document." }
+  - id: steps
+    kind: order
+    title: "Decommission the server"
+    instructions: "Put the steps for taking the old server out of service in the right order."
+    guided: "Nothing may be destroyed before you know whether it is still needed. The record is closed last, because it contains the proof."
+    hint: "Ask, preserve, withdraw access, destroy, document."
+    points: 5
+    items:
+      - { id: s1, text: "Ask the owner whether the server and its data are still needed", why: "Somebody may depend on it." }
+      - { id: s2, text: "Move data that has to be kept, and check that the copy is complete", why: "Afterwards, there is no way back." }
+      - { id: s3, text: "Remove accounts, certificates, name entries and firewall rules", why: "They would remain as doors without a house." }
+      - { id: s4, text: "Destroy the disks", why: "Now nothing is needed from them any more." }
+      - { id: s5, text: "File the certificate and close the inventory record", why: "The record shows years later what happened." }
+solution: |
+  **Actions.** Item 1: cryptographic erase, because it was always encrypted. Items 2 and 5: shred, because defective media cannot be erased. Item 3: overwrite, because it stays in the clinic. Item 4: degauss, because tapes are magnetic. Item 6: keep, because a lawsuit is expected.
+
+  **Certificate.** Serial numbers, method and chain of custody are missing. The sentence "destroyed them properly" proves nothing about a particular disk.
+
+  **Order.** Ask, preserve, withdraw access, destroy, document.
+mistakes:
+  - "Degaussing the solid-state drive. A magnet has no effect on flash memory."
+  - "Deleting the mailbox because its period has ended. A legal hold is stronger."
+  - "Sending the defective disk away because 'it cannot be read'. A laboratory may still be able to."
+lessons: [4.2-disposal]

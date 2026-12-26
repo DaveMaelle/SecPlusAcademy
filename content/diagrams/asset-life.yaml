@@ -1,0 +1,32 @@
+id: asset-life
+title: The life of an asset
+alt: An asset is requested with security requirements, bought, recorded on delivery, assigned to an owner and classified, and used while it is tracked. Enumeration compares reality with the inventory. At the end, its data is checked for retention, it is sanitized or destroyed, the proof is filed, and the record is closed.
+width: 760
+height: 330
+zones:
+  - { id: z1, label: "ACQUIRE", x: 10, y: 10, w: 226, h: 196 }
+  - { id: z2, label: "ASSIGN AND TRACK", x: 266, y: 10, w: 226, h: 196 }
+  - { id: z3, label: "DISPOSE", x: 522, y: 10, w: 228, h: 196 }
+nodes:
+  - { id: req, label: "Requirements", sub: "support, defaults, data", x: 28, y: 44, w: 190, h: 56, tone: one }
+  - { id: buy, label: "Buy and check", sub: "trustworthy source", x: 28, y: 132, w: 190, h: 56, tone: one }
+  - { id: own, label: "Owner and level", sub: "who decides, how sensitive", x: 284, y: 132, w: 190, h: 56, tone: two }
+  - { id: use, label: "Use and maintain", sub: "baseline, updates", x: 284, y: 44, w: 190, h: 56, tone: two }
+  - { id: ret, label: "Keep or delete?", sub: "retention, legal hold", x: 540, y: 44, w: 192, h: 56, tone: three }
+  - { id: san, label: "Sanitize or destroy", sub: "and prove it", x: 540, y: 132, w: 192, h: 56, tone: four }
+  - { id: inv, label: "Inventory", sub: "the record of every asset, from delivery to proof of destruction", x: 160, y: 254, w: 440, h: 60, tone: accent }
+edges:
+  - { id: e1, from: req, to: buy }
+  - { id: e2, from: buy, to: own }
+  - { id: e3, from: own, to: use }
+  - { id: e4, from: use, to: ret }
+  - { id: e5, from: ret, to: san }
+  - { id: r1, from: buy, to: inv, dashed: true }
+  - { id: r2, from: own, to: inv, dashed: true, both: true }
+  - { id: r3, from: san, to: inv, dashed: true }
+steps:
+  - { title: "1. Acquire", text: "State the security requirements before the contract is signed. Check the delivery, and record it on the same day.", show: [z1, req, e1, buy, r1, inv] }
+  - { title: "2. Assign", text: "Name an owner who decides, and a level that determines the protection.", show: [z2, buy, e2, own, r2, inv] }
+  - { title: "3. Track", text: "While the asset is used, compare reality with the record. Unknown and missing devices both need an explanation.", show: [own, e3, use, r2, inv] }
+  - { title: "4. Dispose", text: "First ask whether data has to be kept. Then sanitize or destroy the medium.", show: [z3, use, e4, ret, e5, san] }
+  - { title: "5. Close the record", text: "File the proof. The entry stays, so that you can show years later what happened to the device.", show: [san, r3, inv] }

@@ -6,15 +6,15 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 
 | Measure | Now |
 |---|---|
-| Topics taught | 152 / 797 (19%) |
-| Objectives with every topic taught | 5 / 28 (18%) |
-| Lessons | 25 (54,218 words) |
-| Practice questions | 138 / 2000 (7%) |
-| Flashcards | 186 / 800 (23%) |
-| Performance-based questions | 7 / 100 (7%) |
-| Laboratories | 7 / 50 (14%) |
+| Topics taught | 164 / 797 (21%) |
+| Objectives with every topic taught | 6 / 28 (21%) |
+| Lessons | 27 (58,417 words) |
+| Practice questions | 156 / 2000 (8%) |
+| Flashcards | 210 / 800 (26%) |
+| Performance-based questions | 8 / 100 (8%) |
+| Laboratories | 8 / 50 (16%) |
 | Acronyms listed with official expansion | 327 / 327 (100%) |
-| Acronyms with a full encyclopedia entry | 92 / 327 (28%) |
+| Acronyms with a full encyclopedia entry | 99 / 327 (30%) |
 
 | Objective | PDF page | Status | Topics taught | Questions | Cards | PBQs | Labs |
 |---|---|---|---|---|---|---|---|
@@ -32,7 +32,7 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 | 3.3 Compare and contrast concepts and strategies to protect data. | 9 | not started | 0/30 | 0 | 0 | 0 | 0 |
 | 3.4 Explain the importance of resilience and recovery in security architecture. | 9 | not started | 0/30 | 0 | 0 | 0 | 0 |
 | 4.1 Given a scenario, apply common security techniques to computing resources. | 10 | validated | 41/41 | 42 | 50 | 2 | 2 |
-| 4.2 Explain the security implications of proper hardware, software, and data asset management. | 10 | not started | 0/12 | 0 | 0 | 0 | 0 |
+| 4.2 Explain the security implications of proper hardware, software, and data asset management. | 10 | validated | 12/12 | 18 | 24 | 1 | 1 |
 | 4.3 Explain various activities associated with vulnerability management. | 11 | not started | 0/38 | 0 | 0 | 0 | 0 |
 | 4.4 Explain security alerting and monitoring concepts and tools. | 11 | not started | 0/23 | 0 | 0 | 0 | 0 |
 | 4.5 Given a scenario, modify enterprise capabilities to enhance security. | 12 | not started | 0/33 | 0 | 0 | 0 | 0 |
@@ -66,8 +66,6 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 **3.3** (30): all topics
 
 **3.4** (30): all topics
-
-**4.2** (12): all topics
 
 **4.3** (38): all topics
 

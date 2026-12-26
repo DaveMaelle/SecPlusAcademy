@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Objective 4.2, asset management: 2 lessons, 18 questions, 24 flashcards, a reconciliation lab, a disposal PBQ, 7 full acronym entries. Based on NIST SP 800-88 Revision 2
 - Objective 4.1, security techniques for computing resources: 7 lessons, 42 questions, 50 flashcards, 2 labs, 2 PBQs, 38 full acronym entries
 - The repaired publishing is confirmed on the hosted app
 - **Fixed: nothing was published on hosted Supabase, so lesson progress was not stored.** The platform refuses an UPDATE without WHERE in API requests, and the publishing function contained four. The local stack did not have this guard. It has it now, together with the hosted time limits, and a unit test checks every migration

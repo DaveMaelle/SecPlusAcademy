@@ -1,0 +1,30 @@
+id: sanitization-decision
+title: Which method for this medium?
+alt: A decision from top to bottom. First, does data have to be kept or is there a legal hold? Then, will the medium be used again and does it still work? If not, destroy it. If yes, does it leave the company or hold sensitive data? If not, clear it. If yes, purge it, by cryptographic erase or the built-in function for flash memory. In every case, verify, document and close the record.
+width: 760
+height: 430
+nodes:
+  - { id: hold, label: "Must data be kept?", sub: "retention period, legal hold", x: 270, y: 14, w: 220, h: 58, tone: three }
+  - { id: keep, label: "Stop. Keep the data", sub: "move it or lock it", x: 556, y: 14, w: 190, h: 58, tone: four }
+  - { id: reuse, label: "Works and will be reused?", sub: "", x: 270, y: 116, w: 220, h: 50, tone: one }
+  - { id: destroy, label: "Destroy", sub: "shred, melt", x: 14, y: 236, w: 200, h: 58, tone: four }
+  - { id: leave, label: "Leaves the company?", sub: "or highly sensitive?", x: 270, y: 210, w: 220, h: 58, tone: one }
+  - { id: clear, label: "Clear", sub: "overwrite, reset", x: 556, y: 210, w: 190, h: 58, tone: two }
+  - { id: purge, label: "Purge", sub: "crypto erase, built-in function", x: 262, y: 306, w: 236, h: 48, tone: accent }
+  - { id: doc, label: "Verify, document, close the record", x: 200, y: 384, w: 360, h: 40, tone: plain }
+edges:
+  - { id: e1, from: hold, to: keep, label: "yes", labelAt: [522, 34] }
+  - { id: e2, from: hold, to: reuse, label: "no", labelAt: [396, 98] }
+  - { id: e3, from: reuse, to: destroy, via: [[114, 141]], label: "no", labelAt: [240, 132] }
+  - { id: e4, from: reuse, to: leave, label: "yes", labelAt: [398, 192] }
+  - { id: e5, from: leave, to: clear, label: "no", labelAt: [522, 230] }
+  - { id: e6, from: leave, to: purge, label: "yes", labelAt: [398, 292] }
+  - { id: e7, from: destroy, to: doc, via: [[114, 404]] }
+  - { id: e8, from: purge, to: doc }
+  - { id: e9, from: clear, to: doc, via: [[651, 404]] }
+steps:
+  - { title: "1. Ask first", text: "Deletion cannot be undone. If a retention period is running or a legal hold applies, keep the data safe before you do anything else.", show: [hold, e1, keep] }
+  - { title: "2. Reuse?", text: "If the medium is defective or is not needed any more, destroy it. A defective disk cannot be erased, but a laboratory may still read it.", show: [hold, e2, reuse, e3, destroy] }
+  - { title: "3. Where does it go?", text: "If it stays inside the company and the data is not highly sensitive, clearing is enough.", show: [reuse, e4, leave, e5, clear] }
+  - { title: "4. Purge", text: "If it leaves the company or held sensitive data, use a method that also withstands a laboratory. Never use a magnet for flash memory.", show: [leave, e6, purge] }
+  - { title: "5. Prove it", text: "Check the result, record the serial number, method and date, and close the entry in the inventory.", show: [destroy, e7, purge, e8, clear, e9, doc] }

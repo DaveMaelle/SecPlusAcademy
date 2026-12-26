@@ -1,10 +1,10 @@
 # Project status
 
-**Updated 2026-12-26. Version 0.1.0. Not complete: 5 of 28 objectives are written.**
+**Updated 2026-12-26. Version 0.1.0. Not complete: 6 of 28 objectives are written.**
 
 ## Next task
 
-1. **Objective 4.2** (hardware, software and data asset management, 12 topics), then 4.3 (vulnerability management, 38 topics), and on through Domain 4. See DEVELOPMENT_ROADMAP.md.
+1. **Objective 4.3** (vulnerability management, 38 topics), then 4.4 (alerting and monitoring, 23 topics), and on through Domain 4. See DEVELOPMENT_ROADMAP.md.
 2. **Check the main journey on the hosted app**: read a section and mark it, answer questions, take a short exam, do a lab, and review cards. Only the owner can sign in there.
 
 ## Done
@@ -12,13 +12,13 @@
 - Phase 0: manifest (797 topics, 327 acronyms), verified with two PDF engines; architecture, schema, standards, roadmap
 - Phase 1: application foundation, with tests
 - Phase 2: all four objectives of Domain 1 (111 topics) validated by the automated gates
-- Phase 5, in part: objective 4.1 (41 topics) validated by the automated gates
+- Phase 5, in part: objectives 4.1 to 4.2 (53 topics) validated by the automated gates
 - Early work from phases 7 and 8: exam engine, lab and PBQ engine, mastery, FSRS, mistake notebook, analytics
 - Code on GitHub, automatic checks on every push, deployed on Vercel behind Vercel's own login
 
 ## Not done
 
-- Domains 2, 3 and 5, and objectives 4.2 to 4.9
+- Domains 2, 3 and 5, and objectives 4.3 to 4.9
 - Study planner, readiness assessment, AI tutor, ports trainer, risk calculator, offline use, content editor
 - Technical review by a qualified person
 
@@ -27,7 +27,7 @@
 | Check | Result |
 |---|---|
 | Content gates | Pass |
-| Unit, content and migration tests | 192 of 192 |
+| Unit, content and migration tests | 212 of 212 |
 | Database tests, real PostgreSQL, Supabase Auth and PostgREST | 21 of 21, with the same update guard and time limits as the hosted platform |
 | Browser tests, production build | 20 of 20 |
 | Types, lint, GitHub checks, Vercel build | Pass |
@@ -35,6 +35,6 @@
 
 ## Content coverage
 
-See CONTENT_COVERAGE.md, generated at every build. In short: 152 of 797 topics, 138 of 2,000 questions, 186 of 800 flashcards, 7 of 50 labs, 7 of 100 PBQs, 92 of 327 full acronym entries.
+See CONTENT_COVERAGE.md, generated at every build. In short: 164 of 797 topics, 156 of 2,000 questions, 210 of 800 flashcards, 8 of 50 labs, 8 of 100 PBQs, 99 of 327 full acronym entries.
 
 Problems: KNOWN_ISSUES.md.
