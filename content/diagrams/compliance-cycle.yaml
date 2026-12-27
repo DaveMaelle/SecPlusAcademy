@@ -1,0 +1,24 @@
+id: compliance-cycle
+title: Staying compliant every day
+alt: A cycle of four steps. Know the rules, implement them, check continuously, correct and record. From checking, two arrows lead out. Internal reporting to the management for steering, and external reporting to authorities and partners as proof, with deadlines.
+width: 760
+height: 340
+nodes:
+  - { id: a, label: "Know the rules", sub: "due diligence", x: 20, y: 30, w: 190, h: 66, tone: one }
+  - { id: b, label: "Implement", sub: "due care", x: 286, y: 30, w: 190, h: 66, tone: two }
+  - { id: c, label: "Check", sub: "daily, automated, samples", x: 286, y: 220, w: 190, h: 66, tone: accent }
+  - { id: d, label: "Correct, record", sub: "name and date", x: 20, y: 220, w: 190, h: 66, tone: three }
+  - { id: i, label: "Internal report", sub: "management: steer", x: 556, y: 150, w: 190, h: 66, tone: plain }
+  - { id: e, label: "External report", sub: "authority, partner: prove", x: 556, y: 256, w: 190, h: 66, tone: four }
+edges:
+  - { id: e1, from: a, to: b }
+  - { id: e2, from: b, to: c }
+  - { id: e3, from: c, to: d }
+  - { id: e4, from: d, to: a, label: "new rules, new systems", labelAt: [200, 160] }
+  - { id: e5, from: c, to: i }
+  - { id: e6, from: c, to: e }
+steps:
+  - { title: "1. Know", text: "Which rules apply to us? Examining this is due diligence.", show: [a] }
+  - { title: "2. Implement", text: "Acting reasonably on this knowledge is due care.", show: [a, b, e1] }
+  - { title: "3. Check and correct", text: "Not once a year. A deviation in April must not wait until March.", show: [b, c, d, e2, e3, e4] }
+  - { title: "4. Report", text: "Internally in order to steer, and externally in order to prove. After a breach, deadlines run.", show: [c, i, e, e5, e6] }

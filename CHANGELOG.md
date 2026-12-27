@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Objective 5.4: two lessons on compliance and on privacy, 23 questions, 31 flashcards, a lab, a performance-based question and 12 acronym entries.
 - Objective 5.3: two lessons on assessing and selecting vendors, and on agreements and monitoring, 21 questions, 31 flashcards, a lab, a performance-based question and 8 acronym entries.
 - Objective 5.2: three lessons on analyzing risks, deciding on them, and business impact analysis, 35 questions, 49 flashcards, a lab, a performance-based question and 5 acronym entries. New risk calculator with loss and recovery calculations, twelve kinds of random exercises, and a list of terms with several meanings.
 - Objective 5.1: two lessons on policies, standards and procedures, and on external rules, structures and roles, 29 questions, 41 flashcards, a lab, a performance-based question and 12 acronym entries. The certification simulation now stays locked until every objective has questions, represents every objective, and spreads PBQs over the domains.

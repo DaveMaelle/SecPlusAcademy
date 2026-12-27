@@ -1,0 +1,387 @@
+- id: q-5.4-001
+  topics: [5.4/compliance-reporting/internal, 5.4/compliance-reporting]
+  lesson: 5.4-compliance#internal-reporting
+  style: comparison
+  difficulty: 2
+  seconds: 60
+  scenario: "Report 1 shows the management each month which requirements are open. Report 2 proves to the card company once a year that all the rules are fulfilled."
+  stem: "What are the two reports called?"
+  choices:
+    - { id: a, text: "1: external. 2: internal", why: "It is exactly the other way round here.", tempting: "Both terms are the correct ones.", when: "It is right if the recipients are exchanged." }
+    - { id: b, text: "1: internal. 2: external", correct: true, why: "The first serves for steering, and the second as proof to an outsider." }
+    - { id: c, text: "Both: attestation of an employee", why: "This would be a personal confirmation with a signature.", tempting: "Both reports confirm something.", when: "It is right for 'I certify that ...'" }
+    - { id: d, text: "Both: penetration test reports", why: "No break-in was attempted in either case.", tempting: "They are reports as well.", when: "It is right for the result of a test." }
+  explanation: "Internal reports have to be honest, because decisions depend on them. External ones contain only verified facts and usually have fixed deadlines."
+  clues: ["'the management'", "'the card company'"]
+  misconception: internal-vs-external-reporting
+  refs: [comptia-sy0-701]
+- id: q-5.4-002
+  topics: [5.4/compliance-reporting/external]
+  lesson: 5.4-compliance#external-reporting
+  style: scenario
+  difficulty: 3
+  seconds: 75
+  scenario: "A company discovers that data of customers in the EU has been stolen. The GDPR applies."
+  stem: "Within which time does the authority have to be informed, if possible?"
+  choices:
+    - { id: a, text: "Within one year", why: "This would be far too late for the people affected.", tempting: "Some reports are made yearly.", when: "It is right for regular proof." }
+    - { id: b, text: "Within 30 days", why: "This is similar to the time for answering a person's request.", tempting: "A month is a common period.", when: "It is right for requests for access." }
+    - { id: c, text: "Within 72 hours after it becomes known", correct: true, why: "If it takes longer, a reason has to be given." }
+    - { id: d, text: "Never, because only customers have to be informed", why: "The authority has to be informed in most cases.", tempting: "Customers are also informed if the risk is high.", when: "It is not right." }
+  explanation: "The period runs from the time at which the company becomes aware of it. So decide beforehand who writes, who checks, and who sends the report."
+  clues: ["'GDPR'"]
+  misconception: internal-vs-external-reporting
+  refs: [comptia-sy0-701, eu-gdpr]
+- id: q-5.4-003
+  topics: [5.4/compliance-reporting/internal]
+  lesson: 5.4-compliance#internal-reporting
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "All 40 requirements in the internal report have been green for a year. In a sample, you find two violations within an hour."
+  stem: "What is the MOST likely cause?"
+  choices:
+    - { id: a, text: "The sample was carried out on a bad day", why: "Two violations in one hour are not a coincidence of the day.", tempting: "Samples can be misleading.", when: "It is right for a single, new deviation." }
+    - { id: b, text: "Red fields are unpleasant", correct: true, why: "Then the report is worthless for steering." }
+    - { id: c, text: "The requirements do not apply to the company", why: "Then they would not be in the report.", tempting: "It would explain the violations.", when: "It is right if the check was never made." }
+    - { id: d, text: "Green means that something is not fulfilled", why: "Green usually means fulfilled.", tempting: "Colors have to be explained.", when: "It is right only with an unusual scheme." }
+  explanation: "Make red with a name and a date acceptable, and check green fields by samples, best automatically. A good report also shows unpleasant things."
+  clues: ["'all 40'", "'for a year'"]
+  misconception: compliant-means-secure
+  refs: [comptia-sy0-701]
+- id: q-5.4-004
+  topics: [5.4/consequences-of-non-compliance/fines, 5.4/consequences-of-non-compliance]
+  lesson: 5.4-compliance#fines
+  style: definition
+  difficulty: 1
+  seconds: 45
+  stem: "Which of these is a fine?"
+  choices:
+    - { id: a, text: "A customer cancels because of a data breach", why: "This is reputational damage or a contractual impact.", tempting: "It costs money as well.", when: "It is right for loss of trust." }
+    - { id: b, text: "An authority forbids the processing of certain data", why: "This is a sanction without an amount of money.", tempting: "It also comes from an authority.", when: "It is right for a condition or prohibition." }
+    - { id: c, text: "A pharmacy may no longer open", why: "This is the loss of its license.", tempting: "It is a severe consequence.", when: "It is right for the withdrawal of a permission." }
+    - { id: d, text: "An authority demands $50,000 because of a violation", correct: true, why: "It is an amount of money imposed as a penalty." }
+  explanation: "Quick reporting, cooperation and proof of reasonable measures usually reduce fines. Concealment and repetition increase them."
+  clues: ["'fine'"]
+  misconception: fines-only
+  refs: [comptia-sy0-701]
+- id: q-5.4-005
+  topics: [5.4/consequences-of-non-compliance/sanctions]
+  lesson: 5.4-compliance#sanctions
+  style: scenario
+  difficulty: 3
+  seconds: 75
+  scenario: "After a violation, a company has to be examined by outsiders every six months for three years, and may not take part in public tenders."
+  stem: "Which kind of consequence is this MAINLY?"
+  choices:
+    - { id: a, text: "Sanctions", correct: true, why: "Conditions and prohibitions are measures other than money." }
+    - { id: b, text: "Fines", why: "No amount of money to be paid is named.", tempting: "The examinations cost money too.", when: "It is right for a penalty in dollars." }
+    - { id: c, text: "Reputational damage", why: "This arises with customers and the public.", tempting: "It probably occurs in addition.", when: "It is right if customers stay away." }
+    - { id: d, text: "Loss of license", why: "The company may continue its business.", tempting: "Public tenders are lost.", when: "It is right if the permission is withdrawn." }
+  explanation: "The effort for such conditions is often more expensive than a fine. The word is also used for trade restrictions against countries, companies and persons."
+  clues: ["'has to be examined'", "'may not take part'"]
+  misconception: fines-only
+  refs: [comptia-sy0-701]
+- id: q-5.4-006
+  topics: [5.4/consequences-of-non-compliance/reputational-damage]
+  lesson: 5.4-compliance#reputational-damage
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "After a data breach, a shop pays a fine of $40,000. In the following year, its revenue drops by 20%, which is $600,000."
+  stem: "What does this example show?"
+  choices:
+    - { id: a, text: "Fines are always the greatest harm", why: "The loss of revenue is fifteen times as high.", tempting: "Fines are the most visible consequence.", when: "It is right in some cases." }
+    - { id: b, text: "Data breaches increase the revenue", why: "The revenue dropped considerably here.", tempting: "The name of the shop became better known.", when: "It is not right." }
+    - { id: c, text: "The loss of trust can cost more than the fine", correct: true, why: "A fine is paid once, and lost customers are missing every month." }
+    - { id: d, text: "The shop should have concealed the breach", why: "Concealment increases fines and destroys trust completely.", tempting: "Nobody would have known at first.", when: "It is not right in any case." }
+  explanation: "Informing early, honestly and clearly limits this harm: what happened, what does it mean for customers, what are we doing, and what can they do?"
+  clues: ["'revenue drops by 20%'"]
+  misconception: fines-only
+  refs: [comptia-sy0-701]
+- id: q-5.4-007
+  topics: [5.4/consequences-of-non-compliance/loss-of-license, 5.4/consequences-of-non-compliance/contractual-impacts]
+  lesson: 5.4-compliance#loss-of-license
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  scenario: "Case 1: the authority forbids a clinic to treat patients. Case 2: a major customer terminates the contract, because a promised certificate is missing."
+  stem: "Which consequences are these?"
+  choices:
+    - { id: a, text: "1: fine. 2: sanction", why: "No money is demanded in case 1, and case 2 comes from a customer.", tempting: "Both words describe consequences.", when: "It is right for a penalty and a condition." }
+    - { id: b, text: "1: loss of license. 2: contractual impact", correct: true, why: "The first concerns the permission, and the second a contract." }
+    - { id: c, text: "1: contractual impact. 2: loss of license", why: "It is exactly the other way round here.", tempting: "Both terms are the correct ones.", when: "It is right if the cases are exchanged." }
+    - { id: d, text: "Both: reputational damage", why: "This is about trust and not about a permission or contract.", tempting: "It will probably be added.", when: "It is right for negative press reports." }
+  explanation: "A list of all contracts in which a certain level has been promised, including the deadlines for reporting incidents, helps to avoid surprises."
+  clues: ["'forbids'", "'terminates the contract'"]
+  misconception: fines-only
+  refs: [comptia-sy0-701]
+- id: q-5.4-008
+  topics: [5.4/compliance-monitoring/due-diligence-care]
+  lesson: 5.4-compliance#due-diligence-and-due-care
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  scenario: "A company examines its service provider and finds a gap. It then insists that the gap be corrected within two weeks."
+  stem: "Which terms describe the two steps?"
+  choices:
+    - { id: a, text: "First due care, then due diligence", why: "It is exactly the other way round here.", tempting: "Both terms are the correct ones.", when: "It is right if the steps are exchanged." }
+    - { id: b, text: "First attestation, then acknowledgement", why: "Neither of the two steps is a confirmation with a signature.", tempting: "They also belong to monitoring.", when: "It is right for 'I certify' and 'I have read'." }
+    - { id: c, text: "Twice due diligence, because both are about security", why: "Acting is something different from examining.", tempting: "The words are similar.", when: "It is not right." }
+    - { id: d, text: "First due diligence, then due care", correct: true, why: "Examining and knowing comes first, and then reasonable action." }
+  explanation: "Checking the brakes is diligence, and having them repaired is care. In court, both are asked about: did you know, and did you do something reasonable?"
+  clues: ["'examines'", "'corrected'"]
+  misconception: due-care-vs-diligence
+  refs: [comptia-sy0-701]
+- id: q-5.4-009
+  topics: [5.4/compliance-monitoring/due-diligence-care]
+  lesson: 5.4-compliance#worked-examples
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  scenario: "In May, an employee reported a serious gap by mail. Nobody reacted. In September, it was used for an attack."
+  stem: "Why is this especially unfavorable for the company in a lawsuit?"
+  choices:
+    - { id: a, text: "It knew of the gap and did not act", correct: true, why: "Knowledge without a reasonable reaction is a lack of due care." }
+    - { id: b, text: "Employees may not report gaps by mail", why: "The way of reporting is not the problem.", tempting: "A form might be better.", when: "It is not right." }
+    - { id: c, text: "Attacks in September are punished more severely", why: "The month has no influence on this.", tempting: "The period between May and September is long.", when: "It is not right." }
+    - { id: d, text: "The company should have forbidden such reports", why: "Then it would not hear about gaps at all.", tempting: "The mail would not exist.", when: "It is not right in any case." }
+  explanation: "Nobody demands perfection. Reasonable and in good time are demanded, and that it is written down: report, decision, measure, date."
+  clues: ["'Nobody reacted'"]
+  misconception: due-care-vs-diligence
+  refs: [comptia-sy0-701]
+- id: q-5.4-010
+  topics: [5.4/compliance-monitoring/attestation-and-acknowledgement]
+  lesson: 5.4-compliance#attestation-and-acknowledgement
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  scenario: "Statement 1: 'I have read the policy.' Statement 2: 'I certify that all access rights in my department have been reviewed.'"
+  stem: "What are these statements called?"
+  choices:
+    - { id: a, text: "1: attestation. 2: acknowledgement", why: "It is exactly the other way round here.", tempting: "Both terms are the correct ones.", when: "It is right if the statements are exchanged." }
+    - { id: b, text: "Both: due care", why: "This is about acting reasonably.", tempting: "Reviewing is a careful action.", when: "It is right for correcting a gap." }
+    - { id: c, text: "1: acknowledgement. 2: attestation", correct: true, why: "One confirms having read something, and the other that something is true." }
+    - { id: d, text: "Both: external audit", why: "No outsider is examining anything.", tempting: "Auditors like to see such statements.", when: "It is right for an examination by an authority." }
+  explanation: "Whoever attests to something is responsible for its truth. An acknowledgement does not prove that somebody has understood the content, so a few questions help."
+  clues: ["'have read'", "'certify'"]
+  misconception: attestation-is-reading
+  refs: [comptia-sy0-701]
+- id: q-5.4-011
+  topics: [5.4/compliance-monitoring/internal-and-external, 5.4/compliance-monitoring]
+  lesson: 5.4-compliance#internal-and-external-monitoring
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "In March, a pharmacy passes its yearly external examination. In April, somebody connects a cash register to the wrong network. In September, card data is stolen."
+  stem: "What was missing?"
+  choices:
+    - { id: a, text: "A second external examination in the following March", why: "It would also have come too late.", tempting: "It would have found the mistake.", when: "It is right as a supplement." }
+    - { id: b, text: "Continuous internal monitoring", correct: true, why: "It would have found the deviation in April or May." }
+    - { id: c, text: "A larger frame for the certificate", why: "It has no effect on compliance.", tempting: "It would impress customers.", when: "It is not right." }
+    - { id: d, text: "A longer password for the cash register", why: "The register was in the wrong network.", tempting: "Passwords are a part of the rules.", when: "It is right for a guessed password." }
+  explanation: "Compliance is a state and not a date. The internal check should find mistakes before the external one does, and before an attacker does."
+  clues: ["'yearly'", "'In April'"]
+  misconception: compliant-means-secure
+  refs: [comptia-sy0-701]
+- id: q-5.4-012
+  topics: [5.4/compliance-monitoring/automation]
+  lesson: 5.4-compliance#automation
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  stem: "What can automated compliance monitoring do BEST?"
+  choices:
+    - { id: a, text: "Assess whether an emergency plan makes sense", why: "This needs people with experience and an exercise.", tempting: "It can check whether a document exists.", when: "It is right for an exercise with people." }
+    - { id: b, text: "Replace the management's responsibility", why: "Responsibility cannot be handed to a program.", tempting: "It takes over a lot of work.", when: "It is not right in any case." }
+    - { id: c, text: "Decide whether a law applies to the company", why: "This is a legal question for people.", tempting: "Rules can be stored in it.", when: "It is right for a lawyer." }
+    - { id: d, text: "Report deviating settings within minutes", correct: true, why: "For example an account without a second factor." }
+  explanation: "It also creates proof continuously. But a rule that was written incorrectly is always green, so test it now and then with a deliberate deviation."
+  clues: ["'automated'"]
+  misconception: compliant-means-secure
+  refs: [comptia-sy0-701]
+- id: q-5.4-013
+  topics: [5.4/compliance-monitoring]
+  lesson: 5.4-compliance#why-this-matters
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "A manager says: 'We are compliant, so nothing can happen to us.'"
+  stem: "What is the BEST answer?"
+  choices:
+    - { id: a, text: "Compliance is a minimum at a certain time", correct: true, why: "Attackers look for what is not covered by the rules, or has changed since then." }
+    - { id: b, text: "That is right, certified companies are never attacked", why: "Many companies with certificates have been attacked.", tempting: "Certificates do lower some risks.", when: "It is not right." }
+    - { id: c, text: "Compliance is useless and can be stopped", why: "It delivers a useful basis and avoids penalties.", tempting: "It does not solve everything.", when: "It is not right." }
+    - { id: d, text: "Only small companies are attacked", why: "Companies of every size are attacked.", tempting: "Small ones often have less protection.", when: "It is not right." }
+  explanation: "It is like a driving license: it proves the basics on one day. Aim for security every day, and derive the proof from it."
+  clues: ["'nothing can happen'"]
+  misconception: compliant-means-secure
+  refs: [comptia-sy0-701]
+- id: q-5.4-014
+  topics: [5.4/privacy]
+  lesson: 5.4-privacy#privacy
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  scenario: "An employee with valid rights looks up the medical file of her neighbor out of curiosity."
+  stem: "Which statement is correct?"
+  choices:
+    - { id: a, text: "Neither security nor privacy is affected", why: "The neighbor's rights have been violated.", tempting: "She did have an account.", when: "It is not right." }
+    - { id: b, text: "Only availability was violated", why: "The data was available the entire time.", tempting: "It is one of the three goals.", when: "It is right for a failed server." }
+    - { id: c, text: "Privacy was violated, although no control failed", correct: true, why: "Access was possible, but the purpose was not permitted." }
+    - { id: d, text: "It is permitted, because she has the rights", why: "Technical rights do not permit every purpose.", tempting: "The system let her do it.", when: "It is right for a treatment." }
+  explanation: "Security asks whether data is protected from unauthorized access. Privacy asks whether it may be collected and used for this purpose. Access logs with checks help here."
+  clues: ["'valid rights'", "'out of curiosity'"]
+  misconception: privacy-equals-security
+  refs: [comptia-sy0-701]
+- id: q-5.4-015
+  topics: [5.4/privacy/data-subject]
+  lesson: 5.4-privacy#data-subject
+  style: definition
+  difficulty: 1
+  seconds: 45
+  stem: "Who is the data subject?"
+  choices:
+    - { id: a, text: "The topic of a data analysis", why: "The word subject misleads here.", tempting: "A subject can also be a topic.", when: "It is not right in data protection." }
+    - { id: b, text: "The company that stores the data", why: "This is usually the controller.", tempting: "It has many duties.", when: "It is right for the controller." }
+    - { id: c, text: "The administrator of the database", why: "He is the custodian of the data.", tempting: "He works with the data.", when: "It is right for the technical role." }
+    - { id: d, text: "The person whom the data is about", correct: true, why: "For example a customer, patient or employee." }
+  explanation: "The person has rights such as access, rectification, erasure and objection. The first step for every request is checking the identity."
+  clues: ["'data subject'"]
+  misconception: data-subject-is-employee
+  refs: [comptia-sy0-701, eu-gdpr]
+- id: q-5.4-016
+  topics: [5.4/privacy/controller-vs-processor]
+  lesson: 5.4-privacy#controller-and-processor
+  style: next-action
+  difficulty: 4
+  seconds: 90
+  scenario: "A newsletter service discovers that addresses of a customer's members have been stolen from its system."
+  stem: "What does the service have to do FIRST as the processor?"
+  choices:
+    - { id: a, text: "Inform its customer, the controller", correct: true, why: "The controller decides on reports to the authority and the members." }
+    - { id: b, text: "Inform all the members itself", why: "This is the task of the controller.", tempting: "They are affected.", when: "It is right on the controller's instruction." }
+    - { id: c, text: "Wait until it is asked", why: "The controller's deadline would pass unnoticed.", tempting: "It acts only on instruction.", when: "It is not right." }
+    - { id: d, text: "Delete all the traces and the addresses", why: "Evidence of the break-in would be lost.", tempting: "The addresses would be gone from the system.", when: "It is not right in any case." }
+  explanation: "The contract should name a deadline, for example 24 hours. The controller needs time to fulfill its own deadline towards the authority."
+  clues: ["'as the processor'"]
+  misconception: processor-has-no-duties
+  refs: [comptia-sy0-701, eu-gdpr]
+- id: q-5.4-017
+  topics: [5.4/privacy/ownership]
+  lesson: 5.4-privacy#ownership
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "Nobody deletes the applicants' data from 2014. The IT department says: 'We did not know whether we were allowed to.'"
+  stem: "What is missing?"
+  choices:
+    - { id: a, text: "More storage space", why: "It would only allow the data to remain even longer.", tempting: "Old data takes up space.", when: "It is right for a full disk." }
+    - { id: b, text: "A named owner of this data", correct: true, why: "He decides on purpose, access and deletion." }
+    - { id: c, text: "A stronger encryption of the old files", why: "They should not be there any more at all.", tempting: "It would protect them.", when: "It is right for data that is still needed." }
+    - { id: d, text: "A new application form", why: "It concerns new applicants, and not old data.", tempting: "It could ask for less data.", when: "It is right as an improvement for the future." }
+  explanation: "Without an owner, nobody dares to delete anything. Best, the owner determines a period once, and the deletion then takes place automatically."
+  clues: ["'We did not know'"]
+  misconception: owner-vs-custodian
+  refs: [comptia-sy0-701]
+- id: q-5.4-018
+  topics: [5.4/privacy/data-inventory-and-retention]
+  lesson: 5.4-privacy#data-inventory-and-retention
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  scenario: "A customer asks which data a company has about him. Finding the answer takes eleven days, and it is incomplete."
+  stem: "Which measure helps MOST for the future?"
+  choices:
+    - { id: a, text: "A faster search engine on the file server", why: "It does not find data at service providers.", tempting: "It would speed up a part of the search.", when: "It is right as an addition." }
+    - { id: b, text: "A form for complaints", why: "A form does not find any stored data.", tempting: "It would sort requests.", when: "It is right for receiving requests." }
+    - { id: c, text: "A data inventory", correct: true, why: "It shows where copies are, including at processors." }
+    - { id: d, text: "A prohibition of such requests", why: "Many laws grant people this right.", tempting: "There would be less work.", when: "It is not right in any case." }
+  explanation: "The most useful column is the purpose. If nobody can fill it in, you have found data that you should not have at all. Update the list after every change."
+  clues: ["'eleven days'"]
+  misconception: retention-longer-is-better
+  refs: [comptia-sy0-701]
+- id: q-5.4-019
+  topics: [5.4/privacy/right-to-be-forgotten, 5.4/privacy/data-inventory-and-retention]
+  lesson: 5.4-privacy#right-to-be-forgotten
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  scenario: "A former member demands the deletion of all his data. The company has to keep his invoices for seven years for tax reasons."
+  stem: "What is the right reaction?"
+  choices:
+    - { id: a, text: "Delete everything, including the invoices", why: "A legal duty of retention would be violated.", tempting: "This is what he demands.", when: "It is right if no duty exists." }
+    - { id: b, text: "Delete nothing, because invoices exist", why: "The other data has no legal reason any more.", tempting: "There is a reason for keeping something.", when: "It is not right." }
+    - { id: c, text: "Ignore the request", why: "There are deadlines for the answer.", tempting: "It saves work at first.", when: "It is not right in any case." }
+    - { id: d, text: "Delete the rest, and explain", correct: true, why: "He learns what remains, why, and until when." }
+  explanation: "First check the identity, then use the inventory, also at processors. Document that backups will be overwritten after a fixed time."
+  clues: ["'for tax reasons'"]
+  misconception: forgotten-is-absolute
+  refs: [comptia-sy0-701, eu-gdpr]
+- id: q-5.4-020
+  topics: [5.4/privacy/right-to-be-forgotten, 5.4/privacy/data-subject]
+  lesson: 5.4-privacy#data-subject
+  style: first-action
+  difficulty: 3
+  seconds: 75
+  scenario: "By mail, from an address that has not been seen before, somebody demands: 'Send me all the data about Lena Brandt. I am Lena.'"
+  stem: "What is done FIRST?"
+  choices:
+    - { id: a, text: "Check whether the request really comes from her", correct: true, why: "Otherwise, her data goes to a stranger." }
+    - { id: b, text: "Send the data immediately, because a deadline is running", why: "The deadline does not excuse a disclosure to the wrong person.", tempting: "Deadlines are short.", when: "It is right after checking the identity." }
+    - { id: c, text: "Delete all her data", why: "This was not demanded, and the sender is unknown.", tempting: "It would solve the problem.", when: "It is right for a verified request for deletion." }
+    - { id: d, text: "Ask her friends whether the address is right", why: "This would disclose that she is a customer.", tempting: "They might know her.", when: "It is not right." }
+  explanation: "For example, ask at the address or telephone number already on file. Such requests are also used to get information about somebody, for example by a former partner."
+  clues: ["'has not been seen before'"]
+  misconception: data-subject-is-employee
+  refs: [comptia-sy0-701]
+- id: q-5.4-021
+  topics: [5.4/privacy/legal-implications/national, 5.4/privacy/legal-implications/local-regional, 5.4/privacy/legal-implications]
+  lesson: 5.4-privacy#legal-implications
+  style: comparison
+  difficulty: 4
+  seconds: 90
+  stem: "Which statement describes privacy law in the USA BEST?"
+  choices:
+    - { id: a, text: "One single federal law regulates all personal data", why: "There are several for certain areas.", tempting: "The EU works in a similar way.", when: "It is right for many other countries." }
+    - { id: b, text: "Laws for certain areas, plus laws of the states", correct: true, why: "Health, financial and children's data are regulated, for example, and many states add their own rules." }
+    - { id: c, text: "There are no rules about personal data at all", why: "Several federal and many state laws exist.", tempting: "The rules are scattered.", when: "It is not right." }
+    - { id: d, text: "Only the GDPR applies in the USA", why: "It is a law of the European Union.", tempting: "It can also apply to US companies.", when: "It is right only for certain customers." }
+  explanation: "The same information can be strictly protected with a doctor and hardly at all with an app. So the question of which law applies belongs to lawyers."
+  clues: ["'in the USA'"]
+  misconception: only-home-law
+  refs: [comptia-sy0-701]
+- id: q-5.4-022
+  topics: [5.4/privacy/legal-implications/global]
+  lesson: 5.4-privacy#global
+  style: scenario
+  difficulty: 3
+  seconds: 75
+  scenario: "A US company opens a studio in Dublin and wants to use the same member database as at home."
+  stem: "What has to be clarified above all?"
+  choices:
+    - { id: a, text: "Whether Dublin has faster internet", why: "It is a technical question without legal significance.", tempting: "The connection matters for operation.", when: "It is right for the choice of the line." }
+    - { id: b, text: "Whether the members prefer a different color scheme", why: "It has nothing to do with data protection.", tempting: "It concerns the users.", when: "It is not right." }
+    - { id: c, text: "Which rules apply to the members there", correct: true, why: "EU law applies, and data crosses borders." }
+    - { id: d, text: "Nothing, because the head office is in the USA", why: "What counts is also where the people live.", tempting: "The company is American.", when: "It is not right." }
+  explanation: "IT delivers the facts: which data, where it is stored, including backups and support access, and to whom it is passed on. Lawyers assess it."
+  clues: ["'Dublin'", "'same member database'"]
+  misconception: only-home-law
+  refs: [comptia-sy0-701, eu-gdpr]
+- id: q-5.4-023
+  topics: [5.4/privacy]
+  lesson: 5.4-privacy#worked-examples
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  scenario: "Marketing wants to use admission times that were collected for access control in order to sell sleep products."
+  stem: "What is the MOST important objection?"
+  choices:
+    - { id: a, text: "The database is too slow for this evaluation", why: "Speed is not the question here.", tempting: "Evaluations need computing power.", when: "It is right for technical planning." }
+    - { id: b, text: "Sleep products are difficult to sell", why: "This is a question for the sales department.", tempting: "It could be true.", when: "It is not right as a privacy argument." }
+    - { id: c, text: "The data should first be encrypted more strongly", why: "Encryption does not change the purpose.", tempting: "Protection is always important.", when: "It is right against a theft." }
+    - { id: d, text: "It is a new purpose that nobody agreed to", correct: true, why: "Data may be used only for what it was collected for." }
+  explanation: "In addition, an assumption about health arises from harmless times. It is better to ask the members directly whether they are interested in tips."
+  clues: ["'collected for access control'"]
+  misconception: privacy-equals-security
+  refs: [comptia-sy0-701, eu-gdpr]

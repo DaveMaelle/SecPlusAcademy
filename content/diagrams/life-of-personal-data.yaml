@@ -1,0 +1,25 @@
+id: life-of-personal-data
+title: The life of personal data
+alt: Five steps from left to right. Collect only what is necessary, use only for the stated purpose, pass on only by contract, keep only as long as necessary, delete everywhere. Below all steps lies the data inventory. Below it, the rights of the person, access, correct, object, delete.
+width: 760
+height: 300
+nodes:
+  - { id: a, label: "Collect", sub: "only if needed", x: 10, y: 30, w: 132, h: 66, tone: one }
+  - { id: b, label: "Use", sub: "stated purpose", x: 162, y: 30, w: 132, h: 66, tone: one }
+  - { id: c, label: "Pass on", sub: "by contract", x: 314, y: 30, w: 132, h: 66, tone: three }
+  - { id: d, label: "Keep", sub: "as short as possible", x: 466, y: 30, w: 132, h: 66, tone: two }
+  - { id: e, label: "Delete", sub: "everywhere", x: 618, y: 30, w: 132, h: 66, tone: four }
+  - { id: i, label: "Data inventory: what, purpose, where, owner, how long?", sub: "", x: 10, y: 140, w: 740, h: 48, tone: accent }
+  - { id: r, label: "The person's rights: access, correct, object, take along, delete", sub: "", x: 10, y: 230, w: 740, h: 48, tone: plain }
+edges:
+  - { id: e1, from: a, to: b }
+  - { id: e2, from: b, to: c }
+  - { id: e3, from: c, to: d }
+  - { id: e4, from: d, to: e }
+  - { id: e5, from: r, to: i }
+steps:
+  - { title: "1. Collect and use", text: "Is there a purpose? If not, do not collect it. A new purpose is a new question.", show: [a, b, e1] }
+  - { title: "2. Pass on", text: "Processors act on instruction. The controller remains responsible.", show: [b, c, e2] }
+  - { title: "3. Keep and delete", text: "Purpose gone, data gone, unless a law demands retention.", show: [d, e, e3, e4] }
+  - { title: "4. The inventory", text: "Without it, nobody finds all the copies.", show: [i, a, b, c, d, e] }
+  - { title: "5. Requests", text: "First check the identity, then search with the inventory, and answer in time.", show: [r, i, e5] }

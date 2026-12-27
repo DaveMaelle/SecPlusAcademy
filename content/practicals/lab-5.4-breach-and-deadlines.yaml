@@ -1,0 +1,133 @@
+id: lab-5.4-breach-and-deadlines
+kind: lab
+objective: "5.4"
+title: "A breach, five deadlines, one table"
+topics:
+  - 5.4/compliance-reporting
+  - 5.4/compliance-reporting/internal
+  - 5.4/compliance-reporting/external
+  - 5.4/consequences-of-non-compliance
+  - 5.4/consequences-of-non-compliance/contractual-impacts
+  - 5.4/compliance-monitoring
+  - 5.4/compliance-monitoring/due-diligence-care
+  - 5.4/compliance-monitoring/automation
+  - 5.4/privacy/legal-implications
+difficulty: 4
+minutes: 25
+goals:
+  - Calculate deadlines from contracts and laws, and put them in order
+  - Separate verified facts from assumptions in a report
+  - Derive monitoring that would have found the cause
+scenario: |
+  **Sagebrush Veterinary Supply** sells medicine for animals to practices in four US states and in Austria. On **Monday, November 9, at 10:00 a.m.**, the company becomes aware that a storage area with customer data was publicly reachable. All times are given in your own time zone.
+evidence:
+  - type: log
+    title: "What is known on Monday at noon"
+    body: |
+      Oct 26 14:12  storage area "exports-q3" set to PUBLIC by svc-report (script)
+      Nov 07 03:20  first download from an unknown address (203.0.113.77), 1 file
+      Nov 07 03:21  second download, 1 file: customers_q3.csv (11,400 lines)
+      Nov 09 10:00  security researcher informs us by mail
+      Nov 09 10:25  storage area set to private
+      Open: who is behind 203.0.113.77?
+      Open: were there earlier downloads? Logs before Nov 01 are missing
+  - type: table
+    title: "Contracts and laws (compiled by the lawyer)"
+    columns: ["Recipient", "Basis", "Deadline after becoming aware"]
+    rows:
+      - ["Austrian authority", "GDPR", "72 hours"]
+      - ["Large customer Vetwillow (800 practices)", "Contract, clause 14", "24 hours"]
+      - ["Insurance company", "Policy", "48 hours"]
+      - ["Affected customers in the USA", "State laws, strictest: 30 days", "30 days"]
+      - ["Own management", "Internal plan", "1 hour"]
+  - type: text
+    title: "Contents of customers_q3.csv"
+    body: |
+      Name, address, mail address and telephone number of 11,400 contact persons, 640 of them in Austria.
+      No passwords, no card data.
+tasks:
+  - kind: order
+    id: deadlines
+    title: "Who is informed first?"
+    instructions: "Sort by the end of the deadline."
+    guided: "Add each deadline to Monday, 10:00 a.m."
+    hint: "24 hours: Tuesday, 10 a.m. 72 hours: Thursday, 10 a.m."
+    points: 5
+    items:
+      - { id: d1, text: "Own management", why: "Monday, 11:00 a.m." }
+      - { id: d2, text: "Vetwillow", why: "Tuesday, November 10, 10:00 a.m." }
+      - { id: d3, text: "Insurance company", why: "Wednesday, November 11, 10:00 a.m." }
+      - { id: d4, text: "Austrian authority", why: "Thursday, November 12, 10:00 a.m." }
+      - { id: d5, text: "Affected customers in the USA", why: "At the latest December 9. Better much earlier." }
+  - kind: match
+    id: facts
+    title: "Fact, assumption or wrong?"
+    instructions: "Assess the statements for the first report."
+    guided: "Compare each one with the log. What does it really prove?"
+    hint: "Logs before November 1 are missing. What do you therefore not know?"
+    points: 5
+    options:
+      - { id: fact, label: "Verified: belongs in the report" }
+      - { id: open, label: "Open: name it as open" }
+      - { id: wrong, label: "Wrong or not provable: leave it out" }
+    items:
+      - { id: f1, text: "The storage area was public from October 26, 14:12 to November 9, 10:25", accept: [fact], why: "Both times are in the log." }
+      - { id: f2, text: "The file with 11,400 contact persons was downloaded at least once", accept: [fact], why: "November 7, 03:21. 'At least', because logs are missing." }
+      - { id: f3, text: "There were no other downloads", accept: [wrong], why: "Logs before November 1 are missing. This cannot be claimed." }
+      - { id: f4, text: "Whether there were downloads between October 26 and 31", accept: [open], why: "An honest gap is better than a wrong certainty." }
+      - { id: f5, text: "Hackers from abroad broke into our systems", accept: [wrong], why: "Nobody had to break in. The door was open." }
+  - kind: match
+    id: terms
+    title: "Assign the terms"
+    instructions: "Which term describes the situation?"
+    guided: "Examine or act? Internal or external? Which consequence?"
+    hint: "Vetwillow is a contracting party and not an authority."
+    points: 5
+    options:
+      - { id: t1, label: "Due diligence" }
+      - { id: t2, label: "Due care" }
+      - { id: t3, label: "Contractual impact" }
+      - { id: t4, label: "Internal reporting" }
+      - { id: t5, label: "External reporting" }
+      - { id: t6, label: "Loss of license" }
+    items:
+      - { id: m1, text: "Vetwillow demands $60,000 according to clause 14", accept: [t3], why: "A consequence from the contract." }
+      - { id: m2, text: "The lawyer had compiled the table of deadlines beforehand", accept: [t1], why: "Examine and know what applies." }
+      - { id: m3, text: "The storage area was closed 25 minutes after the message", accept: [t2], why: "Reasonable action, quickly." }
+      - { id: m4, text: "Message to the management at 10:40", accept: [t4], why: "For steering within the company." }
+      - { id: m5, text: "Report to the Austrian authority", accept: [t5], why: "With a deadline and verified facts." }
+  - kind: select
+    id: prevent
+    title: "What would have limited the harm?"
+    instructions: "Select the THREE measures with the best effect."
+    guided: "The storage area was public for 14 days. Who could have noticed it, and when?"
+    hint: "A yearly audit takes place in March."
+    points: 3
+    choose: 3
+    options:
+      - { id: p1, text: "Automated check: storage area public? Message within minutes, and close it automatically", correct: true, why: "14 days would have become a few minutes." }
+      - { id: p2, text: "Prohibit public storage areas in general, with an approved exception", correct: true, why: "The script could not have opened it at all." }
+      - { id: p3, text: "Delete exports automatically after 7 days, and export only necessary columns", correct: true, why: "Less data, for a shorter time." }
+      - { id: p4, text: "A second yearly audit", correct: false, why: "Between two dates, 14 days are easily overlooked." }
+      - { id: p5, text: "Report the researcher to the police", correct: false, why: "He helped. Whoever threatens researchers does not receive any more warnings." }
+solution: |
+  | Recipient | End of the deadline |
+  |---|---|
+  | Management | Mon, Nov 9, 11:00 a.m. |
+  | Vetwillow | Tue, Nov 10, 10:00 a.m. |
+  | Insurance | Wed, Nov 11, 10:00 a.m. |
+  | Austrian authority | Thu, Nov 12, 10:00 a.m. |
+  | Customers in the USA | Wed, Dec 9 |
+
+  **First report to the authority (core):** "From October 26 to November 9, a file with contact details of 11,400 people, 640 of them in Austria, was publicly reachable. It was downloaded at least once on November 7. It contains neither passwords nor payment data. Whether there were earlier downloads is being examined, because logs before November 1 are missing. The area was closed on November 9 at 10:25. We will send a supplement by November 20."
+
+  **Notice three things about it:** *at least once*, *is being examined*, and *a date for the supplement*. No excuse and no hacker from abroad.
+
+  **The missing logs** are a finding of their own: the retention was obviously shorter than 14 days for this storage. For investigations, 90 days are a sensible minimum.
+
+  **The researcher** gets a thank-you.
+mistakes:
+  - "Waiting with all reports until everything is clarified. The first two deadlines are then over."
+  - "Beginning the 72 hours on October 26. What counts is the time of becoming aware."
+  - "Writing 'no further downloads' because none can be seen."
+lessons: [5.4-compliance, 5.4-privacy]

@@ -1,0 +1,99 @@
+id: pbq-5.4-answer-the-request
+kind: pbq
+objective: "5.4"
+title: "Answer a request for deletion"
+topics:
+  - 5.4/privacy
+  - 5.4/privacy/data-subject
+  - 5.4/privacy/controller-vs-processor
+  - 5.4/privacy/data-inventory-and-retention
+  - 5.4/privacy/right-to-be-forgotten
+  - 5.4/privacy/ownership
+difficulty: 4
+minutes: 14
+goals:
+  - Decide for each item of data whether it is deleted, kept, or should never have been there
+  - Assign the roles of the parties involved
+  - Put the steps in the right order
+scenario: |
+  **Harebell Language School** receives a mail on October 5: "I ended my course in June 2024. Please delete all my data. Regards, Ines Moreau." It comes from the mail address on file. You use the data inventory.
+evidence:
+  - type: table
+    title: "Data inventory (excerpt for Ines Moreau)"
+    columns: ["No.", "Data", "Purpose", "Where?", "Retention"]
+    rows:
+      - ["1", "Name, address, telephone", "Course administration", "School system", "End of course + 1 year"]
+      - ["2", "Two invoices from 2024", "Tax law", "Accounting", "7 years"]
+      - ["3", "Mail address", "Newsletter", "Service MailPuffin", "Until unsubscribed"]
+      - ["4", "Religion", "(empty)", "School system", "(empty)"]
+      - ["5", "Photo at the summer party", "Website, with consent", "Website", "Until consent is withdrawn"]
+      - ["6", "All of the above", "Restoration", "Backup, overwritten after 60 days", "60 days"]
+tasks:
+  - kind: match
+    id: items
+    title: "What happens to each item?"
+    instructions: "Assign the decision."
+    guided: "Is there still a purpose? Is there a law that demands retention? Has a period expired?"
+    hint: "In one row, the column 'purpose' is empty."
+    points: 6
+    options:
+      - { id: del, label: "Delete now" }
+      - { id: keep, label: "Keep, and explain why and until when" }
+      - { id: never, label: "Delete, and stop collecting it in future" }
+      - { id: over, label: "Is overwritten automatically. Document it" }
+    items:
+      - { id: i1, text: "1: name, address, telephone", accept: [del], why: "The period ended in June 2025. It should have been gone long ago." }
+      - { id: i2, text: "2: invoices", accept: [keep], why: "A legal duty of retention has priority." }
+      - { id: i3, text: "3: newsletter", accept: [del], why: "The request also ends this purpose. Do not forget the service." }
+      - { id: i4, text: "4: religion", accept: [never], why: "No purpose, and especially sensitive. It should never have been asked for." }
+      - { id: i5, text: "5: photo on the website", accept: [del], why: "The request is a withdrawal of the consent." }
+      - { id: i6, text: "6: backup", accept: [over], why: "Single entries usually cannot be removed. After a restoration, she has to be deleted again." }
+  - kind: match
+    id: roles
+    title: "Who has which role?"
+    instructions: "Assign the roles."
+    guided: "Whom is the data about? Who decides on the purpose? Who acts on instruction? Who is accountable inside the school?"
+    hint: "Companies are controllers or processors. People are data subjects or owners."
+    points: 4
+    options:
+      - { id: ds, label: "Data subject" }
+      - { id: con, label: "Controller" }
+      - { id: pro, label: "Processor" }
+      - { id: own, label: "Data owner" }
+    items:
+      - { id: r1, text: "Ines Moreau", accept: [ds], why: "The data is about her." }
+      - { id: r2, text: "Harebell Language School", accept: [con], why: "It decides why and how the data is processed." }
+      - { id: r3, text: "MailPuffin", accept: [pro], why: "It sends the newsletter on behalf of the school." }
+      - { id: r4, text: "Head of course administration", accept: [own], why: "She is accountable within the school." }
+  - kind: order
+    id: steps
+    title: "Put the steps in order"
+    instructions: "What do you do, one after the other?"
+    guided: "First make sure who is asking. At the end, answer and record."
+    hint: "The answer can only name what has been deleted if it has already happened."
+    points: 6
+    items:
+      - { id: s1, text: "Check the identity", why: "The address matches the one on file. In case of doubt, ask." }
+      - { id: s2, text: "Use the inventory to find all the places", why: "Otherwise, something is forgotten." }
+      - { id: s3, text: "Decide for each item, with a reason", why: "Delete, keep, or overwritten later." }
+      - { id: s4, text: "Delete, also at MailPuffin, and have it confirmed", why: "Copies at processors count too." }
+      - { id: s5, text: "Answer Ines Moreau in clear language", why: "What is gone, what remains, why, until when." }
+      - { id: s6, text: "Record that the request was completed, and remove 'religion' from the form", why: "Proof, and the cause is corrected." }
+solution: |
+  | No. | Decision | Reason |
+  |---|---|---|
+  | 1 | Delete | Period ended in June 2025 |
+  | 2 | Keep until 2031 | Tax law |
+  | 3 | Delete, also at MailPuffin | Purpose gone |
+  | 4 | Delete, change the form | **Never had a purpose** |
+  | 5 | Delete | Consent withdrawn |
+  | 6 | Overwritten by December 4 | Documented |
+
+  **The answer could read:** "Dear Ms. Moreau, we have deleted your contact details, the entry in the newsletter and the photo. We have to keep two invoices until 2031 for tax reasons. They are used for nothing else. Copies in our backups will be overwritten by December 4."
+
+  **What this request teaches the school:** item 1 should have been deleted automatically in June 2025. And there are probably 3,000 entries with 'religion' for other people. *A single request often shows a mistake in the system.*
+mistakes:
+  - "Deleting the invoices as well, because 'all' was demanded."
+  - "Forgetting the newsletter service."
+  - "Deleting 'religion' only for this one person."
+lessons: [5.4-privacy]
