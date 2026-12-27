@@ -1,0 +1,135 @@
+id: lab-2.3-correct-the-portal
+kind: lab
+objective: "2.3"
+title: "Evaluate and correct the findings of a web portal"
+topics:
+  - 2.3/web-based/structured-query-language-injection
+  - 2.3/web-based/cross-site-scripting
+  - 2.3/application/race-conditions
+  - 2.3/misconfiguration
+  - 2.3/cryptographic
+  - 2.3/supply-chain/software-provider
+difficulty: 4
+minutes: 25
+goals:
+  - Assign findings to the right type of vulnerability
+  - Choose the correction that removes the cause
+  - Put the work in order of danger
+scenario: |
+  Stonebridge Mutual has had its customer portal examined on a test system with invented data. You receive the findings of the examiners and prepare the work for the developers.
+evidence:
+  - type: log
+    title: "Finding 1: search for contracts"
+    body: |
+      Input:     ' OR 1=1 --
+      Answer:    200 OK, 48,210 contracts (the test user has 2)
+      Code:      "SELECT * FROM contracts WHERE number = '" + input + "'"
+  - type: log
+    title: "Finding 2: messages to customer service"
+    body: |
+      Input:     Hello <script>alert('test')</script>
+      Result:    When customer service opens the message, a window with "test" appears
+  - type: log
+    title: "Finding 3: redeem a bonus"
+    body: |
+      10:15:20.114  request 1  check: bonus 5512 unused -> yes
+      10:15:20.119  request 2  check: bonus 5512 unused -> yes
+      10:15:20.207  request 1  credit $50, mark as used
+      10:15:20.211  request 2  credit $50, mark as used
+  - type: table
+    title: "Findings 4 to 6"
+    columns: ["No.", "Finding"]
+    rows:
+      - ["4", "The page /admin is reachable from the internet. The account 'demo' with the password 'demo' from the installation works"]
+      - ["5", "Passwords are stored as MD5 without a salt"]
+      - ["6", "The component 'pdf-maker 2.1' contains a known gap. Version 2.4 corrects it. Nobody knew that the component was included"]
+tasks:
+  - kind: match
+    id: types
+    title: "Which type of vulnerability?"
+    instructions: "Assign the type to each finding."
+    guided: "Where does the smuggled code run? Is the software wrong, or the setting?"
+    hint: "In finding 3, look at the four milliseconds between the first and the second line."
+    points: 6
+    options:
+      - { id: sqli, label: "SQL injection" }
+      - { id: xss, label: "Cross-site scripting (stored)" }
+      - { id: race, label: "Race condition" }
+      - { id: mis, label: "Misconfiguration" }
+      - { id: cry, label: "Cryptographic vulnerability" }
+      - { id: sup, label: "Supply chain (software provider)" }
+      - { id: ovf, label: "Buffer overflow" }
+    items:
+      - { id: f1, text: "Finding 1", accept: [sqli], why: "The input becomes part of the database command." }
+      - { id: f2, text: "Finding 2", accept: [xss], why: "The script is stored and runs in the browser of customer service." }
+      - { id: f3, text: "Finding 3", accept: [race], why: "Both requests checked before one of them had marked the bonus." }
+      - { id: f4, text: "Finding 4", accept: [mis], why: "The software works as it should. Page and account should not be there." }
+      - { id: f5, text: "Finding 5", accept: [cry], why: "MD5 is outdated and fast, and the salt is missing." }
+      - { id: f6, text: "Finding 6", accept: [sup], why: "The gap came in with a component of another manufacturer." }
+  - kind: match
+    id: fix
+    title: "Which correction removes the cause?"
+    instructions: "Assign the correction to each finding."
+    guided: "Look for the measure after which the attack is no longer possible, and not only more difficult."
+    hint: "The database can lock a row or carry out check and change in one command."
+    points: 6
+    options:
+      - { id: c1, label: "Prepared statements" }
+      - { id: c2, label: "Encode output when displaying" }
+      - { id: c3, label: "Check and mark in one indivisible step" }
+      - { id: c4, label: "Restrict access, remove the account, correct the template" }
+      - { id: c5, label: "Slow password hash with a salt" }
+      - { id: c6, label: "Update, bill of materials, automatic monitoring" }
+      - { id: c7, label: "Faster server" }
+    items:
+      - { id: g1, text: "Finding 1", accept: [c1], why: "The input can no longer become a command." }
+      - { id: g2, text: "Finding 2", accept: [c2], why: "The script is displayed as text." }
+      - { id: g3, text: "Finding 3", accept: [c3], why: "The second request then finds the bonus already marked." }
+      - { id: g4, text: "Finding 4", accept: [c4], why: "There is no patch for a setting." }
+      - { id: g5, text: "Finding 5", accept: [c5], why: "Guessing becomes expensive, and equal passwords look different." }
+      - { id: g6, text: "Finding 6", accept: [c6], why: "The update closes the gap, and the list prevents the next surprise." }
+  - kind: select
+    id: who
+    title: "Finding 2: who is in danger?"
+    instructions: "Select the TWO statements that are right."
+    guided: "In whose browser does the script run, and what rights does this person have?"
+    hint: "'alert' is only the harmless proof of the examiners."
+    points: 3
+    choose: 2
+    options:
+      - { id: w1, text: "An attacker could take over the session of an employee in customer service", correct: true, why: "The script runs in his browser and with his login." }
+      - { id: w2, text: "The harm could be greater than with an ordinary customer, because employees see many customers", correct: true, why: "The rights of the person affected decide on the harm." }
+      - { id: w3, text: "Only the attacker himself sees the script", correct: false, why: "It is stored, and runs for everybody who opens the message." }
+      - { id: w4, text: "It is harmless, because only a window with 'test' appeared", correct: false, why: "The window is the proof that any script would run." }
+  - kind: order
+    id: order
+    title: "Order of the corrections"
+    instructions: "The portal is already online for 300 pilot customers. Put the work in a sensible order."
+    guided: "What can anybody use immediately and without knowledge? What exposes all the data? What matters only after a theft?"
+    hint: "Finding 4 takes minutes and needs no programming."
+    points: 5
+    items:
+      - { id: o1, text: "Finding 4: restrict /admin, delete 'demo'", why: "Anybody could do it, it gives full access, and the correction takes minutes." }
+      - { id: o2, text: "Finding 1: prepared statements, in all queries of the program", why: "All contracts are readable with one input." }
+      - { id: o3, text: "Finding 2: encode output", why: "Employees with extensive rights are affected." }
+      - { id: o4, text: "Finding 6: update of pdf-maker", why: "The gap is known. How urgent it is depends on whether the function can be reached from outside, so check this first." }
+      - { id: o5, text: "Findings 3 and 5: lock the bonus, wrap the password hashes", why: "Limited financial harm, and a weakness that takes effect only after a theft of data." }
+solution: |
+  | Finding | Type | Correction |
+  |---|---|---|
+  | 1 | SQL injection | Prepared statements, everywhere |
+  | 2 | Stored cross-site scripting | Encode output, content security policy, HttpOnly |
+  | 3 | Race condition | Check and mark in one step |
+  | 4 | Misconfiguration | Restrict access, delete the account, correct the template |
+  | 5 | Cryptographic | Slow hash with a salt, wrap existing hashes |
+  | 6 | Supply chain | Update, bill of materials, monitoring |
+
+  **The order can be discussed.** With reasons, findings 6 and 2 can be exchanged, for example if `pdf-maker` processes files from customers. What cannot be discussed: finding 4 comes first, and finding 1 must not wait for the end.
+
+  **Do not forget:** the portal has been online. So the question is not only "How do we correct it?" but also "Has somebody already used it?" Search the logs for `demo`, for `' OR` and for unusually large answers.
+mistakes:
+  - "Correcting finding 1 only in the search field. The same pattern is usually in other places as well."
+  - "Removing the word 'script' from the input in finding 2. There are many other ways of writing it."
+  - "Checking twice in finding 3. The gap becomes smaller, but does not disappear."
+  - "Beginning with the most interesting finding in place of the most dangerous one."
+lessons: [2.3-application-vulnerabilities, 2.3-supply-chain-and-configuration]

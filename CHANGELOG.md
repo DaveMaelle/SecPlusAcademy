@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Objective 2.3: types of vulnerabilities (3 lessons, 28 questions, 33 cards, a lab and a PBQ).
 - Objective 2.2: threat vectors, attack surfaces and social engineering (3 lessons, 33 questions, 34 cards, a lab and two PBQs).
 - Objective 2.1: threat actors and motivations (2 lessons, 24 questions, 26 cards, a lab and a PBQ).
 - Objective 4.9: log data and data sources for investigations (2 lessons, 25 questions, 23 cards, a lab and a PBQ). Domain 4 is complete.

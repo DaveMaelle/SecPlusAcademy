@@ -1,0 +1,475 @@
+- id: q-2.3-001
+  topics: [2.3/application/memory-injection]
+  lesson: 2.3-application-vulnerabilities#memory-injection
+  style: scenario
+  difficulty: 3
+  seconds: 75
+  scenario: "The process of the calculator makes connections to an unknown address. The program file on the disk is unchanged, and the virus scanner finds nothing."
+  stem: "What is the MOST likely explanation?"
+  choices:
+    - { id: a, text: "Memory injection into the process of the calculator", correct: true, why: "The file remains clean, and only the memory contains the code." }
+    - { id: b, text: "The calculator has received a new function that needs the internet", why: "The file is unchanged, so there is no new function.", tempting: "Programs do receive new functions.", when: "It is right after an update by the manufacturer." }
+    - { id: c, text: "A race condition in the calculator", why: "It concerns the order of two events and not connections.", tempting: "It is also a weakness in programs.", when: "It is right for a voucher that is redeemed twice." }
+    - { id: d, text: "The clock of the computer is wrong", why: "A wrong clock does not open any connections to unknown addresses.", tempting: "It leads to strange log entries.", when: "It is right for certificate errors." }
+  explanation: "Fileless malware hides in legitimate processes. Tools that watch behavior, such as EDR, notice that a calculator should not talk to the internet. Secure the memory before you switch anything off."
+  clues: ["'program file ... is unchanged'", "'calculator makes connections'"]
+  misconception: overflow-vs-injection
+  refs: [comptia-sy0-701]
+- id: q-2.3-002
+  topics: [2.3/application/buffer-overflow, 2.3/application]
+  lesson: 2.3-application-vulnerabilities#buffer-overflow
+  style: definition
+  difficulty: 2
+  seconds: 60
+  scenario: "A program reserves space for 64 characters. An attacker enters 400 characters and overwrites neighboring areas in memory."
+  stem: "What is this called?"
+  choices:
+    - { id: a, text: "Cross-site scripting", why: "It runs a script in the browser of other visitors.", tempting: "It also begins with an input.", when: "It is right for a script in a comment." }
+    - { id: b, text: "Resource reuse", why: "It concerns remains of a previous user.", tempting: "It also has to do with memory.", when: "It is right for storage that was not erased." }
+    - { id: c, text: "Side loading", why: "It is the installation of an app from outside the store.", tempting: "It also brings in foreign code.", when: "It is right for mobile devices." }
+    - { id: d, text: "Buffer overflow", correct: true, why: "More is written into the area than fits into it." }
+  explanation: "Developers check the length, or use languages that do this by themselves. The operating system makes it harder with data execution prevention and random addresses."
+  clues: ["'space for 64 characters'", "'400 characters'"]
+  misconception: overflow-vs-injection
+  refs: [comptia-sy0-701]
+- id: q-2.3-003
+  topics: [2.3/application/buffer-overflow]
+  lesson: 2.3-application-vulnerabilities#buffer-overflow
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  scenario: "An operating system loads programs to a different place in memory at each start, so that attackers cannot predict addresses."
+  stem: "What is this protection called?"
+  choices:
+    - { id: a, text: "Data loss prevention", why: "It watches sensitive data on its way out.", tempting: "The abbreviation DLP resembles DEP.", when: "It is right against data that is sent by mistake." }
+    - { id: b, text: "Address space layout randomization", correct: true, why: "The arrangement in memory changes each time." }
+    - { id: c, text: "Input validation", why: "It checks what is entered, and not where programs lie.", tempting: "It also helps against overflows.", when: "It is right as a measure in the program itself." }
+    - { id: d, text: "Secure Boot", why: "It starts only signed software.", tempting: "It is also a protection of the operating system.", when: "It is right against manipulated firmware." }
+  explanation: "An overflow then usually leads only to a crash and not to control. ASLR does not close the gap, but makes it much harder to use. The update remains necessary."
+  clues: ["'different place in memory at each start'"]
+  misconception: overflow-vs-injection
+  refs: [comptia-sy0-701]
+- id: q-2.3-004
+  topics: [2.3/application/race-conditions, 2.3/application/race-conditions/time-of-check, 2.3/application/race-conditions/time-of-use]
+  lesson: 2.3-application-vulnerabilities#race-conditions
+  style: scenario
+  difficulty: 3
+  seconds: 90
+  scenario: "A program checks whether a file belongs to the user. A moment later, it opens the file. In between, an attacker replaces it with a link to a password file."
+  stem: "Which vulnerability is this?"
+  choices:
+    - { id: a, text: "SQL injection", why: "No database is involved in this case.", tempting: "It is also a frequent weakness.", when: "It is right for a command in an input field." }
+    - { id: b, text: "Buffer overflow", why: "No overlong input is written into memory here.", tempting: "It also misuses the rights of a program.", when: "It is right for 400 characters in a field for 64." }
+    - { id: c, text: "Race condition", correct: true, why: "The object changes between checking and using." }
+    - { id: d, text: "Zero-day", why: "This term says something about the date and not about the type.", tempting: "The weakness could also be a zero-day.", when: "It is right if no correction exists yet." }
+  explanation: "Neither the check nor the use is wrong, but the gap between them. Open the file first, and then check the opened one, or lock it in the meantime."
+  clues: ["'a moment later'", "'in between'"]
+  misconception: toc-tou-order
+  refs: [comptia-sy0-701]
+- id: q-2.3-005
+  topics: [2.3/application/race-conditions/time-of-check, 2.3/application/race-conditions/time-of-use]
+  lesson: 2.3-application-vulnerabilities#time-of-use-tou
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  scenario: "A shop checks at 10:00:01 whether a voucher is still valid, and marks it as used at 10:00:04."
+  stem: "Which assignment is right?"
+  choices:
+    - { id: a, text: "10:00:01 is the time-of-use, and 10:00:04 is the time-of-check", why: "It is exactly the other way round.", tempting: "Both terms fit the scenario.", when: "It is right if the two actions were exchanged." }
+    - { id: b, text: "10:00:01 is the time-of-check, and 10:00:04 is the time-of-use", correct: true, why: "First it is checked, and then used." }
+    - { id: c, text: "Both moments are the time-of-check", why: "The second action changes something.", tempting: "Another check would be useful.", when: "It is right if it had been checked twice." }
+    - { id: d, text: "Neither, because these terms apply only to files", why: "They apply to every check with a later use.", tempting: "Files are the classic example.", when: "It is not right." }
+  explanation: "In the three seconds, a second request can use the same voucher. The solution is one indivisible step: check and mark at the same time in the database."
+  clues: ["'checks at'", "'marks it ... at'"]
+  misconception: toc-tou-order
+  refs: [comptia-sy0-701]
+- id: q-2.3-006
+  topics: [2.3/application/race-conditions]
+  lesson: 2.3-application-vulnerabilities#worked-examples
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  scenario: "With two requests at the same time, customers withdraw twice the balance of their account."
+  stem: "Which correction removes the cause?"
+  choices:
+    - { id: a, text: "Check the balance twice in a row", why: "The gap becomes smaller, but remains.", tempting: "More checks seem safer.", when: "It is not enough under load." }
+    - { id: b, text: "Use a faster server with more processors", why: "The gap becomes shorter, but remains.", tempting: "It happens more rarely.", when: "It is not suitable as a correction." }
+    - { id: c, text: "Encrypt the requests with TLS", why: "The content was not read on the way.", tempting: "It protects the transmission.", when: "It is right against listening in." }
+    - { id: d, text: "Lock the account in between", correct: true, why: "Check and use become one indivisible step." }
+  explanation: "Databases offer transactions and locks for this purpose. The second request waits, then sees the new balance, and is refused."
+  clues: ["'at the same time'"]
+  misconception: toc-tou-order
+  refs: [comptia-sy0-701]
+- id: q-2.3-007
+  topics: [2.3/application/malicious-update]
+  lesson: 2.3-application-vulnerabilities#malicious-update
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "A website shows: 'Your video player is out of date. Install the update now.' The user is not sure."
+  stem: "What should he do?"
+  choices:
+    - { id: a, text: "Install it, because updates are always good", why: "Here, a strange page offers a file.", tempting: "Updates are in fact important.", when: "It is right for updates from the manufacturer's source." }
+    - { id: b, text: "Close it, and check in the program itself", correct: true, why: "The program or the manufacturer's page is the trustworthy source." }
+    - { id: c, text: "Install it, but turn off the virus scanner beforehand", why: "This would also remove an important protection.", tempting: "Some installers ask for it.", when: "It is not right in any case." }
+    - { id: d, text: "Send the file to a colleague for testing", why: "The colleague would be in danger.", tempting: "A second opinion is a good idea.", when: "It is right only for the security team's sandbox." }
+  explanation: "A malicious update can be a mere pretense, as here, or come from an attacked manufacturer. Check source and signature, and test on a small group first."
+  clues: ["'a website shows'"]
+  misconception: zero-day-old
+  refs: [comptia-sy0-701]
+- id: q-2.3-008
+  topics: [2.3/operating-system-based]
+  lesson: 2.3-application-vulnerabilities#operating-system-based-vulnerabilities
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "A gap in the operating system can be used over the network without a login. Malware is already spreading by itself."
+  stem: "Which measure has the highest priority?"
+  choices:
+    - { id: a, text: "Install the update for the service", correct: true, why: "It closes the gap through which the malware spreads." }
+    - { id: b, text: "Remind users not to click on links", why: "Nobody has to click for this attack to work.", tempting: "It is a frequent and useful reminder.", when: "It is right against phishing." }
+    - { id: c, text: "Extend the passwords to 20 characters", why: "No login is necessary for the attack.", tempting: "Long passwords are good.", when: "It is right against guessing." }
+    - { id: d, text: "Change the desktop background with a warning", why: "It does not close the gap in any way.", tempting: "It creates attention.", when: "It is right as accompanying information at most." }
+  explanation: "A gap in the operating system affects everything that runs on it. Until every system has the update, restrict the service and separate the networks."
+  clues: ["'without a login'", "'spreading by itself'"]
+  misconception: zero-day-old
+  refs: [comptia-sy0-701]
+- id: q-2.3-009
+  topics: [2.3/web-based/structured-query-language-injection, 2.3/web-based]
+  lesson: 2.3-application-vulnerabilities#structured-query-language-injection-sqli
+  style: log-interpretation
+  difficulty: 3
+  seconds: 75
+  scenario: "```\nPOST /login   user=' OR 1=1 --&pass=x   200 OK   \"Welcome, admin\"\n```"
+  stem: "What does the log show?"
+  choices:
+    - { id: a, text: "Cross-site scripting", why: "There is no script for the browser.", tempting: "It is also entered in a field.", when: "It is right for <script> in an input." }
+    - { id: b, text: "A forgotten password", why: "Nobody enters such characters by chance.", tempting: "A login takes place without the right password.", when: "It is right for several failures with similar passwords." }
+    - { id: c, text: "A buffer overflow", why: "The input is short and overwrites nothing.", tempting: "It also begins with an unusual input.", when: "It is right for thousands of identical characters." }
+    - { id: d, text: "A successful SQL injection", correct: true, why: "The input changed the query, and the login worked without a password." }
+  explanation: "One always equals one, so the condition is always true, and the rest is turned into a comment. Correct the query with a prepared statement, and examine what this session did."
+  clues: ["' OR 1=1 --", "'Welcome, admin'"]
+  misconception: sqli-vs-xss
+  refs: [comptia-sy0-701, owasp-sqli]
+- id: q-2.3-010
+  topics: [2.3/web-based/structured-query-language-injection]
+  lesson: 2.3-application-vulnerabilities#structured-query-language-injection-sqli
+  style: control-selection
+  difficulty: 3
+  seconds: 75
+  scenario: "A search field is vulnerable to SQL injection."
+  stem: "Which correction is the MOST effective one in the program code?"
+  choices:
+    - { id: a, text: "Remove all apostrophes from the input", why: "Number fields need none, and names such as O'Brien would be damaged.", tempting: "The best-known attack uses an apostrophe.", when: "It is not enough as protection." }
+    - { id: b, text: "Check the input with a script in the browser", why: "The attacker sends requests without the browser.", tempting: "It is convenient for users.", when: "It is right as a help for honest users." }
+    - { id: c, text: "Prepared statements with parameters", correct: true, why: "The command is fixed, and the input always remains data." }
+    - { id: d, text: "Hide the search field", why: "The address behind it can still be called.", tempting: "It reduces the number of attempts.", when: "It is not suitable as a correction." }
+  explanation: "Add input validation on the server, few rights for the database account, and neutral error messages. A web application firewall gains time until the correction."
+  clues: ["'in the program code'"]
+  misconception: filter-instead-of-parameters
+  refs: [comptia-sy0-701, owasp-sqli]
+- id: q-2.3-011
+  topics: [2.3/web-based/cross-site-scripting]
+  lesson: 2.3-application-vulnerabilities#cross-site-scripting-xss
+  style: scenario
+  difficulty: 3
+  seconds: 75
+  scenario: "After a visitor has written a comment in a forum, other readers are suddenly logged out, and strangers act under their accounts."
+  stem: "What is the MOST likely cause?"
+  choices:
+    - { id: a, text: "Stored cross-site scripting", correct: true, why: "The script lies in the comment and runs for each reader." }
+    - { id: b, text: "SQL injection that has emptied the database", why: "The forum still works, and the readers' sessions are affected.", tempting: "It is also possible through input fields.", when: "It is right for data that was read or deleted." }
+    - { id: c, text: "A VM escape on the server", why: "It would affect the host and other machines.", tempting: "It is a serious weakness.", when: "It is right for an attack on the hypervisor." }
+    - { id: d, text: "A failure of the power supply", why: "It would affect everybody and give nobody foreign accounts.", tempting: "People were logged out.", when: "It is right for a complete outage." }
+  explanation: "Encode output, so that a script is displayed as text. HttpOnly prevents scripts from reading the cookie, and a content security policy limits which scripts may run."
+  clues: ["'a comment'", "'other readers'"]
+  misconception: sqli-vs-xss
+  refs: [comptia-sy0-701, owasp-xss]
+- id: q-2.3-012
+  topics: [2.3/web-based/cross-site-scripting, 2.3/web-based/structured-query-language-injection]
+  lesson: 2.3-application-vulnerabilities#cross-site-scripting-xss
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  stem: "What is the MOST important difference between SQL injection and cross-site scripting?"
+  choices:
+    - { id: a, text: "SQL injection needs a long input, and XSS a short one", why: "The length plays no part in either of them.", tempting: "Both begin with an input.", when: "It is right for the comparison with a buffer overflow." }
+    - { id: b, text: "SQL injection works only on old servers", why: "Both occur on new systems as well.", tempting: "It has been known for a long time.", when: "It is not right." }
+    - { id: c, text: "XSS can be stopped by encrypting the connection, and SQL injection cannot", why: "Encryption stops neither of them.", tempting: "Encryption protects the transmission.", when: "It is not right." }
+    - { id: d, text: "SQL injection runs in the database, and XSS in the browser", correct: true, why: "The place where the code runs is different." }
+  explanation: "From this follow the victims and the corrections: prepared statements protect the operator's database, and encoded output protects the visitors."
+  clues: ["where the code runs"]
+  misconception: sqli-vs-xss
+  refs: [comptia-sy0-701]
+- id: q-2.3-013
+  topics: [2.3/zero-day]
+  lesson: 2.3-application-vulnerabilities#zero-day
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  scenario: "A gap in a VPN product is being used by attackers. The manufacturer has announced a patch for the day after tomorrow."
+  stem: "Which measure is BEST until then?"
+  choices:
+    - { id: a, text: "Wait, because nothing can be done without a patch", why: "There are other measures that limit the danger.", tempting: "The gap itself cannot be closed yet.", when: "It is not suitable if attacks are already taking place." }
+    - { id: b, text: "Install a patch from an unknown forum", why: "It could itself contain malware.", tempting: "It would be available sooner.", when: "It is not right in any case." }
+    - { id: c, text: "Apply the manufacturer's workaround", correct: true, why: "It reduces the attack surface until the patch is there." }
+    - { id: d, text: "Announce the gap on the company's website", why: "It would draw attention to the company.", tempting: "Openness is a value.", when: "It is right only for affected customers after an incident." }
+  explanation: "In addition, restrict access, watch closely, and search the logs of the past weeks, because a zero-day was often used before it became known. Plan who will install the patch at once."
+  clues: ["'being used'", "'day after tomorrow'"]
+  misconception: zero-day-old
+  refs: [comptia-sy0-701]
+- id: q-2.3-014
+  topics: [2.3/zero-day]
+  lesson: 2.3-application-vulnerabilities#zero-day
+  style: definition
+  difficulty: 2
+  seconds: 60
+  scenario: "A company was attacked through a gap for which an update had been available for seven months."
+  stem: "Is this a zero-day attack?"
+  choices:
+    - { id: a, text: "Yes, because the attack was successful", why: "Success says nothing about the date.", tempting: "The harm is just as great.", when: "It is not a characteristic of a zero-day." }
+    - { id: b, text: "Yes, because the company did not know the gap", why: "What counts is whether the manufacturer had a correction.", tempting: "It was unknown to the company.", when: "It is right only if nobody had a correction." }
+    - { id: c, text: "No, because a correction had existed for a long time", correct: true, why: "It was a known gap with a missing update." }
+    - { id: d, text: "No, because zero-day gaps exist only in hardware", why: "They exist in every kind of software and hardware.", tempting: "Hardware gaps are hard to correct.", when: "It is not right." }
+  explanation: "Most successful attacks use known gaps for which a correction exists. Good patch management therefore prevents more than the hunt for the unknown."
+  clues: ["'available for seven months'"]
+  misconception: zero-day-old
+  refs: [comptia-sy0-701]
+- id: q-2.3-015
+  topics: [2.3/hardware/firmware, 2.3/hardware]
+  lesson: 2.3-platform-vulnerabilities#firmware
+  style: scenario
+  difficulty: 3
+  seconds: 75
+  scenario: "Malware returns to a server after the operating system was newly installed and the disk was exchanged."
+  stem: "Where should the team look?"
+  choices:
+    - { id: a, text: "In the firmware of the mainboard", correct: true, why: "It starts before the operating system and is not on the disk." }
+    - { id: b, text: "In the recycle bin of the old disk", why: "The old disk is no longer installed.", tempting: "Deleted files can be restored.", when: "It is right for the examination of the old disk." }
+    - { id: c, text: "In the settings of the screen saver", why: "They were newly created with the installation.", tempting: "Malware does use such places.", when: "It is right for an ordinary infection." }
+    - { id: d, text: "In the user's password", why: "It does not contain any malware.", tempting: "It should be changed.", when: "It is right for a stolen account." }
+  explanation: "Install genuine firmware from the manufacturer and check its signature, or replace the device. Secure Boot and a root of trust help to prevent it."
+  clues: ["'disk was exchanged'"]
+  misconception: eol-vs-legacy
+  refs: [comptia-sy0-701]
+- id: q-2.3-016
+  topics: [2.3/hardware/end-of-life, 2.3/hardware/legacy]
+  lesson: 2.3-platform-vulnerabilities#legacy
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  scenario: "System 1: a router whose manufacturer ended support in June. System 2: a warehouse program from 2001, still maintained, that nobody can replace."
+  stem: "Which terms fit BEST?"
+  choices:
+    - { id: a, text: "1: legacy. 2: end-of-life", why: "It is exactly the other way round.", tempting: "Both systems are old.", when: "It is right if the descriptions are exchanged." }
+    - { id: b, text: "1: end-of-life. 2: legacy", correct: true, why: "The first is a decision by the manufacturer, and the second describes the situation in the company." }
+    - { id: c, text: "Both: zero-day", why: "No unknown gap without a correction is described.", tempting: "Both are at risk.", when: "It is right for gaps without a correction." }
+    - { id: d, text: "Both: firmware", why: "Neither describes the start program of a device.", tempting: "The router does contain firmware.", when: "It is right for software that is firmly installed in a device." }
+  explanation: "With end-of-life, you can plan ahead, because the date is known. With legacy, put something modern in front of it, isolate it, and document the knowledge."
+  clues: ["'ended support'", "'nobody can replace'"]
+  misconception: eol-vs-legacy
+  refs: [comptia-sy0-701]
+- id: q-2.3-017
+  topics: [2.3/virtualization/virtual-machine-escape, 2.3/virtualization]
+  lesson: 2.3-platform-vulnerabilities#virtual-machine-escape
+  style: definition
+  difficulty: 2
+  seconds: 60
+  scenario: "An attacker controls a virtual server. From there, he manages to run commands on the host and to read other virtual servers."
+  stem: "What is this called?"
+  choices:
+    - { id: a, text: "VM sprawl", why: "It means too many forgotten machines.", tempting: "It is also a problem of virtualization.", when: "It is right for 60 test servers without an owner." }
+    - { id: b, text: "Resource reuse", why: "It means remains in storage that is passed on.", tempting: "It also affects other customers.", when: "It is right if nobody had broken out." }
+    - { id: c, text: "VM escape", correct: true, why: "The code leaves the virtual machine and reaches the host." }
+    - { id: d, text: "Jailbreaking", why: "It removes the restrictions of a telephone.", tempting: "It also breaks a barrier.", when: "It is right for mobile devices." }
+  explanation: "The separation between machines is the foundation of virtualization. Patch hypervisors first, turn off unneeded connections, and place sensitive machines on hosts of their own."
+  clues: ["'commands on the host'"]
+  misconception: escape-vs-reuse
+  refs: [comptia-sy0-701]
+- id: q-2.3-018
+  topics: [2.3/virtualization/resource-reuse]
+  lesson: 2.3-platform-vulnerabilities#resource-reuse
+  style: control-selection
+  difficulty: 3
+  seconds: 75
+  scenario: "A company rents storage in the cloud. It is worried that after deleting it, the next customer could read remains."
+  stem: "Which measure can the company take ITSELF?"
+  choices:
+    - { id: a, text: "Encrypt the data, and destroy the key at the end", correct: true, why: "The remains are unreadable for everybody." }
+    - { id: b, text: "Erase the provider's disks with a magnet", why: "It has no access to the devices.", tempting: "It is a genuine method for magnetic disks.", when: "It is right for its own disks." }
+    - { id: c, text: "Install the provider's hypervisor updates", why: "This is the task of the provider alone.", tempting: "Updates are important.", when: "It is right in its own data center." }
+    - { id: d, text: "Rename the files before deleting them", why: "The contents on the medium remain the same.", tempting: "It takes little effort.", when: "It is not suitable." }
+  explanation: "In addition, ask the provider how he erases storage before passing it on. Your own encryption helps even if somebody else makes a mistake."
+  clues: ["'ITSELF'"]
+  misconception: escape-vs-reuse
+  refs: [comptia-sy0-701]
+- id: q-2.3-019
+  topics: [2.3/cloud-specific]
+  lesson: 2.3-platform-vulnerabilities#cloud-specific-vulnerabilities
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "80,000 documents were publicly readable in a cloud storage area. The manager says: 'The cloud provider has to pay for this.'"
+  stem: "What is the BEST answer?"
+  choices:
+    - { id: a, text: "He is right, because the data was with the provider", why: "The setting was made by the customer.", tempting: "The provider operates the storage.", when: "It is right for a gap in the platform itself." }
+    - { id: b, text: "Nobody is responsible, because the cloud belongs to everybody", why: "Responsibilities are regulated by contract.", tempting: "The storage was public.", when: "It is not right." }
+    - { id: c, text: "The visitors are responsible, because they looked", why: "They used what was open to everybody.", tempting: "Some of them may have acted wrongly.", when: "It is not right for the setting." }
+    - { id: d, text: "The customer decides on the settings of his storage", correct: true, why: "According to the shared responsibility model, data and settings belong to him." }
+  explanation: "The provider protects the cloud itself, and the customer protects what he puts into it. Forbid public access centrally, and check the settings automatically every day."
+  clues: ["'publicly readable'"]
+  misconception: cloud-provider-does-all
+  refs: [comptia-sy0-701]
+- id: q-2.3-020
+  topics: [2.3/mobile-device/side-loading, 2.3/mobile-device]
+  lesson: 2.3-platform-vulnerabilities#side-loading
+  style: definition
+  difficulty: 2
+  seconds: 60
+  scenario: "An employee installs an app on a company telephone from a file on a website, because it costs money in the official store."
+  stem: "What is this called?"
+  choices:
+    - { id: a, text: "Jailbreaking", why: "The operating system's protection remains in place.", tempting: "Both go around the manufacturer's rules.", when: "It is right if he had removed the restrictions of the system." }
+    - { id: b, text: "Side loading", correct: true, why: "The app comes from outside the official store." }
+    - { id: c, text: "Bluesnarfing", why: "It steals data over Bluetooth.", tempting: "It also concerns telephones.", when: "It is right for an attack by radio." }
+    - { id: d, text: "VM escape", why: "It concerns virtual machines and their host.", tempting: "It also has to do with separation.", when: "It is right for a hypervisor." }
+  explanation: "Free versions of paid apps are a popular disguise for malware. Forbid it by MDM, and distribute the company's own apps by a controlled way."
+  clues: ["'from a file on a website'"]
+  misconception: sideload-vs-jailbreak
+  refs: [comptia-sy0-701]
+- id: q-2.3-021
+  topics: [2.3/mobile-device/jailbreaking]
+  lesson: 2.3-platform-vulnerabilities#jailbreaking
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "The MDM reports a jailbreak on a telephone with access to company mail."
+  stem: "What is the BEST reaction?"
+  choices:
+    - { id: a, text: "Do nothing, because it is a private device", why: "It has access to company data.", tempting: "The device belongs to the employee.", when: "It is right for a device without any company access." }
+    - { id: b, text: "Install an additional antivirus app", why: "The foundation on which it runs is no longer trustworthy.", tempting: "It sounds like more protection.", when: "It is not enough on a changed system." }
+    - { id: c, text: "Block its access until it has been reset", correct: true, why: "Without the separation of apps, the data is no longer protected." }
+    - { id: d, text: "Turn the screen brightness down", why: "It has nothing to do with the protection.", tempting: "It saves battery.", when: "It is not a security measure." }
+  explanation: "With a jailbreak, the walls between the apps are gone, and signatures are no longer checked. Talk to the person and ask which function was missing."
+  clues: ["'jailbreak'"]
+  misconception: sideload-vs-jailbreak
+  refs: [comptia-sy0-701, nist-sp-800-124r2]
+- id: q-2.3-022
+  topics: [2.3/supply-chain/service-provider]
+  lesson: 2.3-supply-chain-and-configuration#service-provider
+  style: control-selection
+  difficulty: 3
+  seconds: 75
+  scenario: "A payroll office will process the data of all employees. The contract has not been signed yet."
+  stem: "What belongs in the contract from a security point of view?"
+  choices:
+    - { id: a, text: "The color of the office's logo", why: "It has no influence on security.", tempting: "It could be part of a design.", when: "It is not relevant here." }
+    - { id: b, text: "A duty to report incidents quickly", correct: true, why: "You can only react to what you learn about in time." }
+    - { id: c, text: "The passwords of all employees", why: "They do not belong in any contract.", tempting: "The office needs access.", when: "It is not right in any case." }
+    - { id: d, text: "The promise that there will never be an incident", why: "Nobody can seriously guarantee this.", tempting: "It would be reassuring.", when: "It is not realistic." }
+  explanation: "The contract also needs minimum requirements, and return and deletion at the end. The provider's weaknesses become yours. Check him before the contract and then every year, limit what he receives, and ask about his subcontractors."
+  clues: ["'has not been signed yet'"]
+  misconception: supplier-trust
+  refs: [comptia-sy0-701, nist-sp-800-161r1]
+- id: q-2.3-023
+  topics: [2.3/supply-chain/hardware-provider]
+  lesson: 2.3-supply-chain-and-configuration#hardware-provider
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "An unknown dealer offers 'original' network modules at 40% of the usual price."
+  stem: "What is the GREATEST security risk?"
+  choices:
+    - { id: a, text: "The modules could arrive a day late", why: "This is a problem of planning.", tempting: "Delivery times are important.", when: "It is right for a project schedule." }
+    - { id: b, text: "The modules could be louder than others", why: "It has no influence on security.", tempting: "Noise can be annoying.", when: "It is not relevant here." }
+    - { id: c, text: "The invoice could contain a calculation error", why: "It can be corrected and harms no system.", tempting: "Accounting has to check it.", when: "It is right for accounting." }
+    - { id: d, text: "The modules could be counterfeit", correct: true, why: "Manipulated firmware would see all traffic, and nobody would notice." }
+  explanation: "Buy from authorized dealers, have serial numbers confirmed by the manufacturer, and compare the hash of the firmware before connecting. A price that is too good is a warning sign."
+  clues: ["'unknown dealer'", "'40%'"]
+  misconception: supplier-trust
+  refs: [comptia-sy0-701]
+- id: q-2.3-024
+  topics: [2.3/supply-chain/software-provider, 2.3/supply-chain]
+  lesson: 2.3-supply-chain-and-configuration#software-provider
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "A serious gap in a widespread software component becomes known. The management asks: 'Where do we have it?'"
+  stem: "What answers the question MOST quickly?"
+  choices:
+    - { id: a, text: "Software bills of materials for all programs", correct: true, why: "They list every component with its version." }
+    - { id: b, text: "A call to all employees", why: "Hardly anybody knows the components of their programs.", tempting: "It reaches everybody.", when: "It is right for the question of who uses a program." }
+    - { id: c, text: "The licenses in the purchasing department", why: "They name programs, but not their components.", tempting: "They show what was bought.", when: "It is right for the question of the number of licenses." }
+    - { id: d, text: "The company's organization chart", why: "It shows people and departments.", tempting: "It helps to find responsible people.", when: "It is right for finding the person responsible for a system." }
+  explanation: "The bill of materials is like a list of ingredients. Demand it from manufacturers, create it automatically for your own programs, and monitor the components it names."
+  clues: ["'component'", "'Where do we have it?'"]
+  misconception: supplier-trust
+  refs: [comptia-sy0-701]
+- id: q-2.3-025
+  topics: [2.3/cryptographic]
+  lesson: 2.3-supply-chain-and-configuration#cryptographic-vulnerabilities
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "An application stores passwords as MD5 hashes without a salt."
+  stem: "Which improvement is BEST?"
+  choices:
+    - { id: a, text: "Encrypt the passwords, and keep the key in the program", why: "Whoever has the program has the key and thus all passwords.", tempting: "Encryption sounds stronger than hashing.", when: "It is not suitable for passwords." }
+    - { id: b, text: "Use a slow password hash with an individual salt", correct: true, why: "It makes guessing expensive, and equal passwords look different." }
+    - { id: c, text: "Apply MD5 twice", why: "It remains very fast and thus easy to guess.", tempting: "It doubles the effort.", when: "It is not enough." }
+    - { id: d, text: "Invent a method of the company's own", why: "Methods that nobody has examined almost always have mistakes.", tempting: "Nobody would know it.", when: "It is not right for any cryptography." }
+  explanation: "Argon2id, scrypt or bcrypt are made for this. Existing hashes can be wrapped in the slow method at once, and renewed at the next login."
+  clues: ["'MD5'", "'without a salt'"]
+  misconception: hash-vs-encryption
+  refs: [comptia-sy0-701]
+- id: q-2.3-026
+  topics: [2.3/cryptographic]
+  lesson: 2.3-supply-chain-and-configuration#cryptographic-vulnerabilities
+  style: scenario
+  difficulty: 3
+  seconds: 75
+  scenario: "A scan reports: 'TLS 1.0 enabled, RSA key 1024 bits, certificate signed with SHA-1.'"
+  stem: "Which category do all three findings belong to?"
+  choices:
+    - { id: a, text: "Race conditions", why: "They concern the order of events.", tempting: "They are also weaknesses.", when: "It is right for check and use at different times." }
+    - { id: b, text: "Mobile device vulnerabilities", why: "The scan concerns a server and no telephone.", tempting: "Telephones also use TLS.", when: "It is right for side loading and jailbreaking." }
+    - { id: c, text: "Cryptographic vulnerabilities", correct: true, why: "Protocol, key length and hash method are outdated." }
+    - { id: d, text: "Resource reuse", why: "It concerns remains in storage.", tempting: "It is also a weakness of platforms.", when: "It is right for storage that was not erased." }
+  explanation: "Use TLS 1.3 or 1.2, RSA with at least 2048 bits or elliptic curves, and SHA-256. Turn the old protocol off, because an attacker could otherwise force the connection back to it."
+  clues: ["'TLS 1.0'", "'1024 bits'", "'SHA-1'"]
+  misconception: longest-key-wins
+  refs: [comptia-sy0-701]
+- id: q-2.3-027
+  topics: [2.3/misconfiguration]
+  lesson: 2.3-supply-chain-and-configuration#misconfiguration
+  style: best-answer
+  difficulty: 2
+  seconds: 60
+  scenario: "A server has all patches. Nevertheless, an examiner gets in with the account 'sample' that was created during installation."
+  stem: "What is this weakness called, and what corrects it?"
+  choices:
+    - { id: a, text: "Zero-day; wait for the manufacturer's patch", why: "The software has no mistake, so there will be no patch.", tempting: "The company did not know about it.", when: "It is right for a gap without a correction." }
+    - { id: b, text: "Buffer overflow; shorten the input", why: "No overlong input is written into memory here.", tempting: "It is a well-known weakness.", when: "It is right for a crash with long names." }
+    - { id: c, text: "VM escape; patch the hypervisor", why: "Nobody broke out of a virtual machine.", tempting: "The server could be virtual.", when: "It is right for an attack on the host." }
+    - { id: d, text: "Misconfiguration; remove the account", correct: true, why: "The setting is wrong and not the software." }
+  explanation: "Correct the template, so that the next server does not have the account either. Compare all servers with the baseline automatically."
+  clues: ["'has all patches'", "'account ... created during installation'"]
+  misconception: misconfig-needs-patch
+  refs: [comptia-sy0-701]
+- id: q-2.3-028
+  topics: [2.3/misconfiguration]
+  lesson: 2.3-supply-chain-and-configuration#misconfiguration
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  scenario: "In every cloud audit, public storage areas are found again, although employees were trained each time."
+  stem: "Which measure prevents this MOST permanently?"
+  choices:
+    - { id: a, text: "Another training with the same content", why: "It has not been enough several times.", tempting: "Knowledge is a basis.", when: "It is right as an addition." }
+    - { id: b, text: "A central rule that forbids public access", correct: true, why: "The mistake can no longer happen." }
+    - { id: c, text: "A penalty for the next person", why: "It leads to concealment and not to security.", tempting: "It creates pressure.", when: "It is not suitable for mistakes." }
+    - { id: d, text: "An audit every two years in place of every year", why: "Mistakes would remain open for longer.", tempting: "It would cost less.", when: "It is not suitable here." }
+  explanation: "Such automatic limits are called guard rails. For the rare case in which public access is needed, there is a documented exception."
+  clues: ["'again, although employees were trained'"]
+  misconception: misconfig-needs-patch
+  refs: [comptia-sy0-701, owasp-top10-2025]

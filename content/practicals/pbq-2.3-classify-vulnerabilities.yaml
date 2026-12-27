@@ -1,0 +1,107 @@
+id: pbq-2.3-classify-vulnerabilities
+kind: pbq
+objective: "2.3"
+title: "Classify vulnerabilities and assign responsibility"
+topics:
+  - 2.3/hardware/firmware
+  - 2.3/hardware/end-of-life
+  - 2.3/virtualization/virtual-machine-escape
+  - 2.3/virtualization/resource-reuse
+  - 2.3/cloud-specific
+  - 2.3/mobile-device/jailbreaking
+  - 2.3/zero-day
+difficulty: 3
+minutes: 13
+goals:
+  - Assign descriptions to the right type
+  - Decide who has to act in the cloud, and what is possible without a patch
+scenario: |
+  Fircrest Analytics collects weaknesses in one list. The system runs partly in the company's own server room and partly with a cloud provider (rented virtual servers and storage). You complete the list.
+evidence:
+  - type: table
+    title: "List of weaknesses"
+    columns: ["No.", "Description"]
+    rows:
+      - ["1", "Malware on server RACK-3 returned after the disk had been exchanged"]
+      - ["2", "Router in the branch office: the manufacturer ended security support in March"]
+      - ["3", "Message from the cloud provider: code from a virtual machine could reach the host"]
+      - ["4", "Newly rented storage contained readable fragments of another customer"]
+      - ["5", "Telephone of a project manager: restrictions of the operating system removed"]
+      - ["6", "Gap in the VPN product is being used by attackers. There is no patch yet"]
+      - ["7", "Storage area 'exports' was readable by everybody for three weeks"]
+tasks:
+  - kind: match
+    id: types
+    title: "Type of vulnerability"
+    instructions: "Assign the BEST fitting type to each description."
+    guided: "Did somebody break out, or did something remain lying there? Is there no patch yet, or none any more?"
+    hint: "Numbers 2 and 6 both have no patch. But in one case it is still coming."
+    points: 7
+    options:
+      - { id: fw, label: "Firmware" }
+      - { id: eol, label: "End-of-life" }
+      - { id: esc, label: "VM escape" }
+      - { id: reu, label: "Resource reuse" }
+      - { id: jail, label: "Jailbreaking" }
+      - { id: zero, label: "Zero-day" }
+      - { id: mis, label: "Misconfiguration in the cloud" }
+    items:
+      - { id: n1, text: "Number 1", accept: [fw], why: "The malware is not on the disk and starts before the operating system." }
+      - { id: n2, text: "Number 2", accept: [eol], why: "The manufacturer has ended support. There will be no more patches." }
+      - { id: n3, text: "Number 3", accept: [esc], why: "From the virtual machine to the host: the separation is broken." }
+      - { id: n4, text: "Number 4", accept: [reu], why: "Storage was passed on without being erased." }
+      - { id: n5, text: "Number 5", accept: [jail], why: "The protection of the operating system was removed." }
+      - { id: n6, text: "Number 6", accept: [zero], why: "The gap is being used before a correction exists." }
+      - { id: n7, text: "Number 7", accept: [mis], why: "The setting was wrong and not the software." }
+  - kind: match
+    id: who
+    title: "Who has to act?"
+    instructions: "Assign the responsibility according to the shared responsibility model. The cloud service is infrastructure as a service."
+    guided: "The provider protects the cloud itself. The customer protects what he puts into it."
+    hint: "Who can install an update of the hypervisor? Who can change the setting of a storage area?"
+    points: 4
+    options:
+      - { id: prov, label: "Cloud provider" }
+      - { id: cust, label: "Fircrest Analytics" }
+    items:
+      - { id: w3, text: "Number 3: correct the hypervisor", accept: [prov], why: "Only he has access to the host." }
+      - { id: w4, text: "Number 4: erase storage before passing it on", accept: [prov], why: "It is a part of the platform. Fircrest can protect its own remains by encryption." }
+      - { id: w7, text: "Number 7: turn off public access", accept: [cust], why: "The customer decides who may read his storage." }
+      - { id: w8, text: "Updates of the operating system on the rented virtual servers", accept: [cust], why: "With infrastructure as a service, the customer looks after the operating system." }
+  - kind: match
+    id: act
+    title: "First measure"
+    instructions: "Assign the most suitable first measure to each weakness."
+    guided: "What reduces the danger today?"
+    hint: "A patch is available for none of the four."
+    points: 4
+    options:
+      - { id: a1, label: "Isolate the server, renew the firmware from a genuine source or replace the device" }
+      - { id: a2, label: "Order a replacement, restrict access until then" }
+      - { id: a3, label: "Workaround of the manufacturer, restrict access, watch the logs" }
+      - { id: a4, label: "Block access to company data, reset the device" }
+      - { id: a5, label: "Install the operating system once more" }
+    items:
+      - { id: m1, text: "Number 1", accept: [a1], why: "A new installation has already failed, because the cause lies below it." }
+      - { id: m2, text: "Number 2", accept: [a2], why: "There will be no more patches. The replacement is the solution, and restricting bridges the time." }
+      - { id: m5, text: "Number 5", accept: [a4], why: "Without the separation of apps, the data is not protected." }
+      - { id: m6, text: "Number 6", accept: [a3], why: "The patch is still to come. Until then, the attack surface becomes smaller." }
+solution: |
+  | No. | Type | Who | First measure |
+  |---|---|---|---|
+  | 1 | Firmware | Fircrest | Isolate, renew the firmware or replace the device |
+  | 2 | End-of-life | Fircrest | Order a replacement, restrict |
+  | 3 | VM escape | Provider | Read his message, restart if asked to |
+  | 4 | Resource reuse | Provider | Report it, encrypt your own data |
+  | 5 | Jailbreaking | Fircrest | Block, reset |
+  | 6 | Zero-day | Manufacturer (patch), Fircrest (bridging) | Workaround, restrict, watch |
+  | 7 | Misconfiguration | Fircrest | Close it, evaluate access logs, clarify a duty to report |
+
+  **2 and 6 compared:** neither has a patch. With a zero-day, it is *not there yet*. With end-of-life, it will *never come*. So the one needs a bridge, and the other a replacement.
+
+  **Number 7 is not finished when access has been closed.** Three weeks of public access mean: who has read it?
+mistakes:
+  - "Holding the provider responsible for number 7. He provides the lock, and the customer decides whether it is locked."
+  - "Reinstalling the operating system for number 1. This has already failed."
+  - "Calling number 4 a VM escape. Nobody broke out. The remains were simply still there."
+lessons: [2.3-platform-vulnerabilities, 2.3-application-vulnerabilities]

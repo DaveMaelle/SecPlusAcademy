@@ -6,15 +6,15 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 
 | Measure | Now |
 |---|---|
-| Topics taught | 411 / 797 (52%) |
-| Objectives with every topic taught | 15 / 28 (54%) |
-| Lessons | 59 (120,194 words) |
-| Practice questions | 451 / 2000 (23%) |
-| Flashcards | 538 / 800 (67%) |
-| Performance-based questions | 23 / 100 (23%) |
-| Laboratories | 21 / 50 (42%) |
+| Topics taught | 440 / 797 (55%) |
+| Objectives with every topic taught | 16 / 28 (57%) |
+| Lessons | 62 (126,420 words) |
+| Practice questions | 479 / 2000 (24%) |
+| Flashcards | 571 / 800 (71%) |
+| Performance-based questions | 24 / 100 (24%) |
+| Laboratories | 22 / 50 (44%) |
 | Acronyms listed with official expansion | 327 / 327 (100%) |
-| Acronyms with a full encyclopedia entry | 189 / 327 (58%) |
+| Acronyms with a full encyclopedia entry | 198 / 327 (61%) |
 
 | Objective | PDF page | Status | Topics taught | Questions | Cards | PBQs | Labs |
 |---|---|---|---|---|---|---|---|
@@ -24,7 +24,7 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 | 1.4 Explain the importance of using appropriate cryptographic solutions. | 5 | validated | 42/42 | 44 | 54 | 2 | 2 |
 | 2.1 Compare and contrast common threat actors and motivations. | 6 | validated | 22/22 | 24 | 26 | 1 | 1 |
 | 2.2 Explain common threat vectors and attack surfaces. | 6 | validated | 32/32 | 33 | 34 | 2 | 1 |
-| 2.3 Explain various types of vulnerabilities. | 7 | not started | 0/29 | 0 | 0 | 0 | 0 |
+| 2.3 Explain various types of vulnerabilities. | 7 | validated | 29/29 | 28 | 33 | 1 | 1 |
 | 2.4 Given a scenario, analyze indicators of malicious activity. | 7 | not started | 0/47 | 0 | 0 | 0 | 0 |
 | 2.5 Explain the purpose of mitigation techniques used to secure the enterprise. | 7 | not started | 0/20 | 0 | 0 | 0 | 0 |
 | 3.1 Compare and contrast security implications of different architecture models. | 8 | not started | 0/35 | 0 | 0 | 0 | 0 |
@@ -48,8 +48,6 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 | 5.6 Given a scenario, implement security awareness practices. | 16 | not started | 0/22 | 0 | 0 | 0 | 0 |
 
 ## Topics not taught yet
-
-**2.3** (29): all topics
 
 **2.4** (47): all topics
 

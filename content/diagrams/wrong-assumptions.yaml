@@ -1,0 +1,21 @@
+id: wrong-assumptions
+title: Where does the smuggled code run?
+alt: An attacker sends input to a web application. With SQL injection, the application passes it to the database as a command. With cross-site scripting, the application stores it and passes it to the browsers of other visitors. The corrections are prepared statements in front of the database and encoded output in front of the browser.
+width: 760
+height: 330
+nodes:
+  - { id: at, label: "Attacker", sub: "enters more than data", x: 10, y: 130, w: 160, h: 62, tone: four }
+  - { id: ap, label: "Web application", sub: "believes it is only text", x: 250, y: 130, w: 190, h: 62, tone: accent }
+  - { id: db, label: "Database", sub: "obeys the smuggled command", x: 530, y: 30, w: 216, h: 62, tone: one }
+  - { id: br, label: "Browsers of visitors", sub: "run the smuggled script", x: 530, y: 230, w: 216, h: 62, tone: one }
+  - { id: ps, label: "Prepared statements", sub: "input stays data", x: 250, y: 20, w: 190, h: 56, tone: two }
+  - { id: oe, label: "Encode the output", sub: "script becomes text", x: 250, y: 250, w: 190, h: 56, tone: two }
+edges:
+  - { id: e1, from: at, to: ap }
+  - { id: e2, from: ap, to: db, label: "SQL injection", labelAt: [586, 116] }
+  - { id: e3, from: ap, to: br, label: "XSS", labelAt: [560, 206] }
+steps:
+  - { title: "1. The same beginning", text: "In both cases, the attacker enters something that the application regards as harmless text.", show: [at, e1, ap] }
+  - { title: "2. SQL injection", text: "The application passes the input to the database as part of a command. The operator's data is affected.", show: [at, e1, ap, e2, db] }
+  - { title: "3. Cross-site scripting", text: "The application passes the input to other visitors. It runs in their browsers.", show: [at, e1, ap, e3, br] }
+  - { title: "4. Two corrections", text: "Prepared statements protect the database, and encoded output protects the browsers.", show: [ap, ps, db, oe, br] }

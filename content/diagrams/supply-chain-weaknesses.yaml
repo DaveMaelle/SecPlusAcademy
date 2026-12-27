@@ -1,0 +1,26 @@
+id: supply-chain-weaknesses
+title: Whose weakness is it?
+alt: Three partners bring weaknesses into the company. The service provider brings access and subcontractors, checked by contract and limited access. The hardware provider brings counterfeits and manipulated firmware, checked by authorized dealers and hash comparison. The software provider brings outdated components, checked by a bill of materials and monitoring. In the middle, the company adds its own weaknesses, misconfiguration and outdated cryptography.
+width: 760
+height: 380
+nodes:
+  - { id: sv, label: "Service provider", sub: "access, subcontractors", x: 10, y: 16, w: 210, h: 60, tone: three }
+  - { id: hw, label: "Hardware provider", sub: "counterfeits, firmware", x: 10, y: 156, w: 210, h: 60, tone: three }
+  - { id: sw, label: "Software provider", sub: "foreign components", x: 10, y: 296, w: 210, h: 60, tone: three }
+  - { id: c1, label: "Contract, few rights", sub: "check every year", x: 280, y: 16, w: 200, h: 60, tone: two }
+  - { id: c2, label: "Authorized dealer", sub: "serial number, hash", x: 280, y: 156, w: 200, h: 60, tone: two }
+  - { id: c3, label: "SBOM, monitoring", sub: "where do we have it?", x: 280, y: 296, w: 200, h: 60, tone: two }
+  - { id: co, label: "Your system", sub: "stands on all three", x: 556, y: 156, w: 194, h: 60, tone: accent }
+  - { id: ow, label: "Your own part", sub: "settings, cryptography", x: 556, y: 296, w: 194, h: 60, tone: four }
+edges:
+  - { id: e1, from: sv, to: c1 }
+  - { id: e2, from: hw, to: c2 }
+  - { id: e3, from: sw, to: c3 }
+  - { id: f1, from: c1, to: co, via: [[653, 46]] }
+  - { id: f2, from: c2, to: co }
+  - { id: f3, from: c3, to: co, via: [[516, 326], [516, 200]] }
+  - { id: g1, from: ow, to: co }
+steps:
+  - { title: "1. Three partners", text: "Each one brings something that you did not make yourself: access, devices, components.", show: [sv, hw, sw, co] }
+  - { title: "2. Three checks", text: "Contract and limited access, authorized dealers and hashes, a bill of materials and monitoring.", show: [sv, e1, c1, f1, hw, e2, c2, f2, sw, e3, c3, f3, co] }
+  - { title: "3. Your own part", text: "Even with perfect partners, wrong settings and old methods remain. For these, you alone are responsible.", show: [ow, g1, co] }

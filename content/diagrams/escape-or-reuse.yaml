@@ -1,0 +1,26 @@
+id: escape-or-reuse
+title: Break out, or find remains
+alt: On the left, a VM escape. Code from virtual machine A breaks through into the hypervisor and from there reaches virtual machine B. On the right, resource reuse. Customer A gives back storage space, it is passed on without erasing, and customer B finds remains. Protection on the left is patching the hypervisor, and on the right erasing and encryption.
+width: 760
+height: 380
+zones:
+  - { id: zl, label: "VM ESCAPE", x: 8, y: 8, w: 364, h: 364 }
+  - { id: zr, label: "RESOURCE REUSE", x: 388, y: 8, w: 364, h: 364 }
+nodes:
+  - { id: va, label: "VM A", sub: "taken over", x: 28, y: 48, w: 140, h: 60, tone: four }
+  - { id: vb, label: "VM B", sub: "other customer", x: 212, y: 48, w: 140, h: 60, tone: one }
+  - { id: hv, label: "Hypervisor", sub: "is supposed to separate", x: 28, y: 172, w: 324, h: 60, tone: accent }
+  - { id: pl, label: "Protection", sub: "patch the hypervisor first, separate hosts", x: 28, y: 290, w: 324, h: 60, tone: two }
+  - { id: ca, label: "Customer A", sub: "gives back space", x: 408, y: 48, w: 140, h: 60, tone: one }
+  - { id: cb, label: "Customer B", sub: "finds remains", x: 592, y: 48, w: 140, h: 60, tone: four }
+  - { id: st, label: "Storage space", sub: "passed on without erasing", x: 408, y: 172, w: 324, h: 60, tone: accent }
+  - { id: pr, label: "Protection", sub: "erase before reuse, encrypt your data", x: 408, y: 290, w: 324, h: 60, tone: two }
+edges:
+  - { id: a1, from: va, to: hv, label: "breaks out", labelAt: [74, 144] }
+  - { id: a2, from: hv, to: vb }
+  - { id: b1, from: ca, to: st, label: "remains", labelAt: [452, 144] }
+  - { id: b2, from: st, to: cb }
+steps:
+  - { title: "1. VM escape", text: "Code breaks out of a virtual machine into the hypervisor. From there, all other machines are reachable.", show: [zl, va, a1, hv, a2, vb] }
+  - { title: "2. Resource reuse", text: "Nobody breaks out. The remains come to the next customer because nobody erased them.", show: [zr, ca, b1, st, b2, cb] }
+  - { title: "3. Different protection", text: "Against escape, patches and separate hosts help. Against remains, erasing and encryption do.", show: [zl, pl, zr, pr] }

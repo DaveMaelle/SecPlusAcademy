@@ -1,0 +1,33 @@
+- { id: fc-2.3-01, topic: 2.3/application, kind: definition, front: "What do most application vulnerabilities have in common?", back: "An **assumption that nobody checked**, for example about length, order or content." }
+- { id: fc-2.3-02, topic: 2.3/application/memory-injection, kind: definition, front: "Memory injection", back: "Foreign code is placed in the **memory of a running process** and runs with its rights and name." }
+- { id: fc-2.3-03, topic: 2.3/application/buffer-overflow, kind: definition, front: "Buffer overflow", back: "**More data than fits** is written into a memory area and overwrites what comes next." }
+- { id: fc-2.3-04, topic: 2.3/application/buffer-overflow, kind: acronym, front: "ASLR and DEP", back: "**Address Space Layout Randomization:** random addresses. **Data Execution Prevention:** no code in data areas." }
+- { id: fc-2.3-05, topic: 2.3/application/race-conditions, kind: definition, front: "Race condition", back: "The result depends on **which event happens first**. Correction: one indivisible step." }
+- { id: fc-2.3-06, topic: 2.3/application/race-conditions/time-of-check, kind: definition, front: "Time-of-check (TOC)", back: "The moment in which a condition is **checked**." }
+- { id: fc-2.3-07, topic: 2.3/application/race-conditions/time-of-use, kind: definition, front: "Time-of-use (TOU)", back: "The later moment in which the checked object is **used**. In between, it can change." }
+- { id: fc-2.3-08, topic: 2.3/application/malicious-update, kind: definition, front: "Three ways to a malicious update", back: "**Manufacturer attacked, transmission attacked, false message on a website.**" }
+- { id: fc-2.3-09, topic: 2.3/operating-system-based, kind: scenario, front: "Why is a gap in the operating system so serious?", back: "It affects **everything that runs on it**, and often leads to higher rights." }
+- { id: fc-2.3-10, topic: 2.3/web-based, kind: comparison, front: "SQL injection or XSS: where does the code run?", back: "**SQLi:** in the database. **XSS:** in the browser of other visitors." }
+- { id: fc-2.3-11, topic: 2.3/web-based/structured-query-language-injection, kind: scenario, front: "What does the input ' OR 1=1 -- mean?", back: "An attempt at **SQL injection**. The condition is always true." }
+- { id: fc-2.3-12, topic: 2.3/web-based/structured-query-language-injection, kind: definition, front: "Best correction against SQL injection", back: "**Prepared statements** (parameterized queries)." }
+- { id: fc-2.3-13, topic: 2.3/web-based/cross-site-scripting, kind: comparison, front: "Stored or reflected XSS?", back: "**Stored:** on the server, affects every reader. **Reflected:** in a link, affects whoever clicks." }
+- { id: fc-2.3-14, topic: 2.3/web-based/cross-site-scripting, kind: definition, front: "Best correction against XSS", back: "**Encode output**, plus input validation, content security policy and HttpOnly cookies." }
+- { id: fc-2.3-15, topic: 2.3/zero-day, kind: definition, front: "Zero-day", back: "A gap that is used **before the manufacturer has a correction**." }
+- { id: fc-2.3-16, topic: 2.3/zero-day, kind: scenario, front: "What helps as long as there is no patch?", back: "**Workaround, smaller attack surface, separate networks, few rights, watching behavior.**" }
+- { id: fc-2.3-17, topic: 2.3/hardware, kind: scenario, front: "Why are hardware gaps so hard to correct?", back: "A mistake in a chip **cannot be patched**, but at most worked around." }
+- { id: fc-2.3-18, topic: 2.3/hardware/firmware, kind: scenario, front: "Malware survives a new installation and a new disk. Where is it?", back: "In the **firmware**." }
+- { id: fc-2.3-19, topic: 2.3/hardware/end-of-life, kind: definition, front: "End-of-life", back: "The manufacturer has **ended the product**. After the end of support, there are no more updates." }
+- { id: fc-2.3-20, topic: 2.3/hardware/legacy, kind: comparison, front: "End-of-life or legacy?", back: "**End-of-life:** decision by the manufacturer. **Legacy:** old, but needed, and hard to replace." }
+- { id: fc-2.3-21, topic: 2.3/virtualization, kind: definition, front: "VM sprawl", back: "Virtual machines are created quickly and **forgotten**, without updates or owner." }
+- { id: fc-2.3-22, topic: 2.3/virtualization/virtual-machine-escape, kind: definition, front: "VM escape", back: "Code **breaks out** of a virtual machine and reaches the hypervisor or other machines." }
+- { id: fc-2.3-23, topic: 2.3/virtualization/resource-reuse, kind: definition, front: "Resource reuse", back: "Memory or storage is **passed on without being erased**. The next user finds remains." }
+- { id: fc-2.3-24, topic: 2.3/cloud-specific, kind: comparison, front: "Who is responsible in the cloud?", back: "**Provider:** the cloud itself. **Customer:** what he puts into it, data, accounts and settings." }
+- { id: fc-2.3-25, topic: 2.3/supply-chain, kind: definition, front: "Three providers in the supply chain", back: "**Service provider, hardware provider, software provider.**" }
+- { id: fc-2.3-26, topic: 2.3/supply-chain/service-provider, kind: scenario, front: "What do you regulate with a service provider before the end of the contract?", back: "**Return and deletion** of your data, and the end of all access." }
+- { id: fc-2.3-27, topic: 2.3/supply-chain/hardware-provider, kind: scenario, front: "Brand-name modules at 40% of the price. What do you suspect?", back: "**Counterfeits** or manipulated firmware. Buy from authorized dealers." }
+- { id: fc-2.3-28, topic: 2.3/supply-chain/software-provider, kind: definition, front: "Software bill of materials", back: "List of **all components with their versions**. Answers \"Where do we have it?\"" }
+- { id: fc-2.3-29, topic: 2.3/cryptographic, kind: definition, front: "Outdated methods that you should recognize", back: "**DES, RC4, MD5, SHA-1, SSL, TLS 1.0 and 1.1, RSA with 1024 bits.**" }
+- { id: fc-2.3-30, topic: 2.3/misconfiguration, kind: definition, front: "Misconfiguration", back: "The software is all right, and the **setting is wrong**. No patch, but a changed setting and template." }
+- { id: fc-2.3-31, topic: 2.3/mobile-device, kind: comparison, front: "Side loading or jailbreaking?", back: "**Side loading:** app from outside the store. **Jailbreaking:** protection of the operating system removed." }
+- { id: fc-2.3-32, topic: 2.3/mobile-device/side-loading, kind: scenario, front: "When is side loading legitimate?", back: "For a **company's own apps** or tests, distributed by a **controlled way**." }
+- { id: fc-2.3-33, topic: 2.3/mobile-device/jailbreaking, kind: scenario, front: "The MDM reports a jailbreak. What do you do?", back: "**Block access** to company data, and have the device **reset**." }
