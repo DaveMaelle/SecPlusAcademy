@@ -1,0 +1,153 @@
+id: lab-3.3-classify-the-data
+kind: lab
+objective: "3.3"
+title: "Classify data and derive rules"
+topics:
+  - 3.3/data-types
+  - 3.3/data-types/regulated
+  - 3.3/data-types/trade-secret
+  - 3.3/data-types/intellectual-property
+  - 3.3/data-types/legal-information
+  - 3.3/data-types/financial-information
+  - 3.3/data-classifications
+  - 3.3/data-classifications/critical
+  - 3.3/data-classifications/public
+  - 3.3/data-classifications/restricted
+  - 3.3/general-data-considerations/data-sovereignty
+difficulty: 3
+minutes: 24
+goals:
+  - Assign type and classification to eight files
+  - Assess confidentiality, integrity and availability separately
+  - Decide in borderline cases, and justify it
+scenario: |
+  Wild Plum Cosmetics has never classified its data. You receive a list of eight files and the scheme that the management has just adopted. Your task: a first proposal that the data owners can check.
+evidence:
+  - type: table
+    title: "The scheme"
+    columns: ["Level", "Meaning", "Rules"]
+    rows:
+      - ["Public", "May be known to everybody", "Change only with approval"]
+      - ["Internal", "Employees only", "Do not send outside without a reason"]
+      - ["Confidential", "Named groups, considerable harm", "Encrypted when sent, no printouts lying around"]
+      - ["Restricted", "Names on a list, severe harm", "Special system, every access recorded"]
+      - ["+ Critical", "Additional mark: work is not possible without it", "Two copies, restoration tested quarterly"]
+  - type: table
+    title: "The eight files"
+    columns: ["No.", "File", "Content"]
+    rows:
+      - ["1", "formula_rose_v12.docx", "Exact composition of the best-selling cream. Known to four people"]
+      - ["2", "patent_us_dispenser.pdf", "Granted and published patent for the dispenser"]
+      - ["3", "allergy_study_2026.xlsx", "Names, dates of birth and skin reactions of 340 participants"]
+      - ["4", "ingredients_website.csv", "Published list of ingredients for all products. If it is wrong, people can get allergic shocks"]
+      - ["5", "lawyer_letter_brand.msg", "Assessment by the company's lawyer: 'Our chances in court are poor'"]
+      - ["6", "machine_params.db", "Settings of the filling machines. Without them, production stands still"]
+      - ["7", "canteen_menu_week52.pdf", "Menu for employees"]
+      - ["8", "q4_figures_draft.xlsx", "Quarterly figures, will be published in nine days"]
+tasks:
+  - kind: table
+    id: classify
+    title: "Type and level"
+    instructions: "Choose the type and the level for each file. File 4 and the mark 'critical' follow in the next tasks."
+    guided: "Type: what is it? Level: what would happen if everybody could read it tomorrow?"
+    hint: "One of the files is valuable intellectual property and still public."
+    points: 14
+    rowHeader: File
+    columns:
+      - id: type
+        label: "Type"
+        options:
+          - { id: secret, label: "Trade secret" }
+          - { id: ip, label: "Intellectual property (published)" }
+          - { id: reg, label: "Regulated" }
+          - { id: legal, label: "Legal information" }
+          - { id: fin, label: "Financial information" }
+          - { id: none, label: "No special type" }
+      - id: level
+        label: "Level"
+        options:
+          - { id: pub, label: "Public" }
+          - { id: int, label: "Internal" }
+          - { id: conf, label: "Confidential" }
+          - { id: res, label: "Restricted" }
+    rows:
+      - { id: r1, label: "1: formula", accept: { type: [secret], level: [res] }, why: "Its value lies in the secrecy. Four people, so names on a list." }
+      - { id: r2, label: "2: patent", accept: { type: [ip], level: [pub] }, why: "Everybody can look it up. This is the condition for a patent." }
+      - { id: r3, label: "3: study", accept: { type: [reg], level: [res] }, why: "Health data with names. Laws apply, and the harm for the participants would be severe." }
+      - { id: r5, label: "5: lawyer's letter", accept: { type: [legal], level: [conf, res] }, why: "Only for a named group. If the opponent read the letter, the case would be lost. Restricted can be justified too." }
+      - { id: r6, label: "6: machine settings", accept: { type: [none, secret], level: [int, conf] }, why: "The secrecy is not decisive here. What counts is that they are available and correct." }
+      - { id: r7, label: "7: menu", accept: { type: [none], level: [int, pub] }, why: "No harm if somebody reads it." }
+      - { id: r8, label: "8: quarterly figures", accept: { type: [fin], level: [res, conf] }, why: "For nine more days. Afterwards public. Note the date." }
+  - kind: match
+    id: three
+    title: "Three questions for two special files"
+    instructions: "Assess the harm for file 4 (ingredients) and file 6 (machine settings)."
+    guided: "Read: what if somebody reads it? Changed: what if it is wrong? Gone: what if it is missing?"
+    hint: "Think of the person with an allergy."
+    points: 5
+    options:
+      - { id: none, label: "None" }
+      - { id: sev, label: "Severe" }
+      - { id: low, label: "Low to moderate" }
+    items:
+      - { id: t1, text: "File 4: somebody reads it", accept: [none], why: "It is published on purpose." }
+      - { id: t2, text: "File 4: somebody changes it", accept: [sev], why: "A missing entry can endanger lives. This is about integrity." }
+      - { id: t3, text: "File 6: somebody reads it", accept: [low], why: "A competitor could learn something, but it is not the formula." }
+      - { id: t4, text: "File 6: somebody changes it", accept: [sev], why: "Wrong filling, faulty goods, possibly danger at the machine." }
+      - { id: t5, text: "File 6: it is gone", accept: [sev], why: "Production stands still. So: critical." }
+  - kind: select
+    id: crit
+    title: "Which files receive the mark 'critical'?"
+    instructions: "Select the TWO files."
+    guided: "Critical means: work is not possible without it, or a mistake in it is dangerous for people."
+    hint: "It has nothing to do with secrecy."
+    points: 2
+    choose: 2
+    options:
+      - { id: c4, text: "4: list of ingredients", correct: true, why: "Public and critical at the same time." }
+      - { id: c6, text: "6: machine settings", correct: true, why: "Without them, nothing is produced." }
+      - { id: c1, text: "1: formula", correct: false, why: "Most secret, but the machines have their settings. A loss of all copies would be severe, so back it up as well." }
+      - { id: c2, text: "2: patent", correct: false, why: "It can be downloaded at any time." }
+      - { id: c7, text: "7: menu", correct: false, why: "Nobody will starve." }
+  - kind: match
+    id: follow
+    title: "What follows from it?"
+    instructions: "Assign the FIRST measure to each finding."
+    guided: "Look into the rules of the scheme, and choose what fits exactly this problem."
+    hint: "For the participants abroad, a specialist question arises first."
+    points: 4
+    options:
+      - { id: m1, label: "Replace names with numbers, and store the assignment separately" }
+      - { id: m2, label: "Restrict to four names, move to the special system, record access" }
+      - { id: m3, label: "Changes only with a second person, and test the restoration" }
+      - { id: m4, label: "Clarify which country's law applies" }
+      - { id: m5, label: "Delete immediately" }
+    items:
+      - { id: n1, text: "The formula lies on the shared drive", accept: [m2], why: "This is what makes a trade secret a trade secret, also legally." }
+      - { id: n2, text: "The study evaluators need reactions, but no names", accept: [m1], why: "Segmentation within the data. The table of assignments is then restricted." }
+      - { id: n3, text: "Everybody in marketing can change the list of ingredients", accept: [m3], why: "It is about integrity. Reading may remain open." }
+      - { id: n4, text: "60 participants of the study live in Europe", accept: [m4], why: "Data sovereignty. A lawyer clarifies it, and you provide the facts." }
+solution: |
+  | File | Type | Level | Critical? |
+  |---|---|---|---|
+  | 1 Formula | Trade secret | Restricted | |
+  | 2 Patent | Intellectual property | Public | |
+  | 3 Study | Regulated (health) | Restricted | |
+  | 4 Ingredients | (published information) | Public | **Yes** |
+  | 5 Lawyer's letter | Legal information | Confidential | |
+  | 6 Machine settings | (operating data) | Internal | **Yes** |
+  | 7 Menu | None | Internal | |
+  | 8 Quarterly figures | Financial information | Restricted until publication | |
+
+  **Two pairs teach the most:**
+
+  - *1 and 2:* both intellectual property, both valuable. One is worthless as soon as it becomes known, and the other is published deliberately.
+  - *4 and 5:* the public list needs protection against **changes**, and the letter protection against **reading**. Whoever only asks "Is it secret?" overlooks the more dangerous of the two.
+
+  **Borderline cases are normal.** For 5, 6, 7 and 8, several answers are accepted. In reality, the *owner* decides, and he writes down why.
+mistakes:
+  - "Classifying the patent as restricted because it is valuable."
+  - "Leaving the list of ingredients without protection because it is public."
+  - "Marking everything as critical. Then the restoration tests can no longer be managed."
+  - "Deciding alone. IT makes proposals, and the owner decides."
+lessons: [3.3-data-types-and-classifications, 3.3-protecting-data]

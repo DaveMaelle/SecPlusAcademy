@@ -6,15 +6,15 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 
 | Measure | Now |
 |---|---|
-| Topics taught | 576 / 797 (72%) |
-| Objectives with every topic taught | 20 / 28 (71%) |
-| Lessons | 74 (152,890 words) |
-| Practice questions | 614 / 2000 (31%) |
-| Flashcards | 739 / 800 (92%) |
-| Performance-based questions | 29 / 100 (29%) |
-| Laboratories | 26 / 50 (52%) |
+| Topics taught | 606 / 797 (76%) |
+| Objectives with every topic taught | 21 / 28 (75%) |
+| Lessons | 76 (157,227 words) |
+| Practice questions | 643 / 2000 (32%) |
+| Flashcards | 779 / 800 (97%) |
+| Performance-based questions | 30 / 100 (30%) |
+| Laboratories | 27 / 50 (54%) |
 | Acronyms listed with official expansion | 327 / 327 (100%) |
-| Acronyms with a full encyclopedia entry | 237 / 327 (72%) |
+| Acronyms with a full encyclopedia entry | 253 / 327 (77%) |
 
 | Objective | PDF page | Status | Topics taught | Questions | Cards | PBQs | Labs |
 |---|---|---|---|---|---|---|---|
@@ -29,7 +29,7 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 | 2.5 Explain the purpose of mitigation techniques used to secure the enterprise. | 7 | validated | 20/20 | 24 | 27 | 1 | 1 |
 | 3.1 Compare and contrast security implications of different architecture models. | 8 | validated | 35/35 | 36 | 44 | 1 | 1 |
 | 3.2 Given a scenario, apply security principles to secure enterprise infrastructure. | 8 | validated | 34/34 | 37 | 46 | 1 | 1 |
-| 3.3 Compare and contrast concepts and strategies to protect data. | 9 | not started | 0/30 | 0 | 0 | 0 | 0 |
+| 3.3 Compare and contrast concepts and strategies to protect data. | 9 | validated | 30/30 | 29 | 40 | 1 | 1 |
 | 3.4 Explain the importance of resilience and recovery in security architecture. | 9 | not started | 0/30 | 0 | 0 | 0 | 0 |
 | 4.1 Given a scenario, apply common security techniques to computing resources. | 10 | validated | 41/41 | 42 | 50 | 2 | 2 |
 | 4.2 Explain the security implications of proper hardware, software, and data asset management. | 10 | validated | 12/12 | 18 | 24 | 1 | 1 |
@@ -48,8 +48,6 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 | 5.6 Given a scenario, implement security awareness practices. | 16 | not started | 0/22 | 0 | 0 | 0 | 0 |
 
 ## Topics not taught yet
-
-**3.3** (30): all topics
 
 **3.4** (30): all topics
 

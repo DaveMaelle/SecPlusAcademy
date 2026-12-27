@@ -1,0 +1,113 @@
+id: pbq-3.3-protect-the-data
+kind: pbq
+objective: "3.3"
+title: "The right method for each piece of data"
+topics:
+  - 3.3/general-data-considerations/data-states
+  - 3.3/methods-to-secure-data
+  - 3.3/methods-to-secure-data/encryption
+  - 3.3/methods-to-secure-data/hashing
+  - 3.3/methods-to-secure-data/masking
+  - 3.3/methods-to-secure-data/tokenization
+  - 3.3/methods-to-secure-data/geographic-restrictions
+  - 3.3/methods-to-secure-data/permission-restrictions
+difficulty: 4
+minutes: 13
+goals:
+  - Recognize the state of data in a description
+  - Choose the method that fulfills the requirement with the least visible data
+scenario: |
+  Amberfield Optics sells glasses and operates its own practice for eye tests. After a review, seven gaps have been found. You are asked to choose *one* method for each of them. Every method is to be used where it fits BEST.
+evidence:
+  - type: table
+    title: "Findings of the review"
+    columns: ["No.", "Finding", "Requirement"]
+    rows:
+      - ["1", "Service employees see the complete card number on the screen", "The last four digits are enough"]
+      - ["2", "The shop stores card numbers for repeated purchases", "No card number in our systems, but charging must remain possible"]
+      - ["3", "Passwords of customers are stored in a readable way", "Nobody, not even we, may be able to read them"]
+      - ["4", "Notebooks with eye test results are taken along to retirement homes", "Worthless in case of loss"]
+      - ["5", "Results are sent to doctors as an ordinary mail attachment", "Not readable on the way"]
+      - ["6", "All 85 employees can open the folder with test results", "Only the six opticians"]
+      - ["7", "Logins to the administration page from 31 countries, although we work only in two", "Fewer attempts from outside"]
+tasks:
+  - kind: table
+    id: methods
+    title: "State and method"
+    instructions: "Choose the data state and the best method for findings 1 to 5."
+    guided: "First ask: is the data being displayed, stored or sent? Then ask: does it have to be readable again later, and for whom?"
+    hint: "Finding 2 needs a vault. Finding 3 must have no way back."
+    points: 10
+    rowHeader: Finding
+    columns:
+      - id: state
+        label: "State"
+        options:
+          - { id: rest, label: "At rest" }
+          - { id: transit, label: "In transit" }
+          - { id: use, label: "In use" }
+      - id: method
+        label: "Method"
+        options:
+          - { id: mask, label: "Masking" }
+          - { id: token, label: "Tokenization" }
+          - { id: hash, label: "Hashing with salt" }
+          - { id: fde, label: "Disk encryption" }
+          - { id: mailenc, label: "Encrypted transfer" }
+          - { id: obf, label: "Obfuscation" }
+    rows:
+      - { id: f1, label: "1: card number on the screen", accept: { state: [use], method: [mask] }, why: "The employee needs only a part. What is not displayed cannot be photographed." }
+      - { id: f2, label: "2: stored card numbers", accept: { state: [rest], method: [token] }, why: "The payment service keeps the number, and the shop keeps the substitute." }
+      - { id: f3, label: "3: passwords", accept: { state: [rest], method: [hash] }, why: "For checking a password, a fingerprint is enough. Nobody has to read it again." }
+      - { id: f4, label: "4: notebooks", accept: { state: [rest], method: [fde] }, why: "The results have to be readable on site, but not for a thief." }
+      - { id: f5, label: "5: mail attachment", accept: { state: [transit], method: [mailenc] }, why: "The data is on its way to somebody else." }
+  - kind: match
+    id: limit
+    title: "Limit access"
+    instructions: "Choose the suitable method for findings 6 and 7, and for two additional questions."
+    guided: "Is it about WHO, about FROM WHERE, or about WHOSE LAW?"
+    hint: "A technique that only checks the country can be circumvented."
+    points: 4
+    options:
+      - { id: perm, label: "Permission restrictions by role" }
+      - { id: geo, label: "Geographic restriction plus a second factor" }
+      - { id: sov, label: "Data sovereignty: clarify the law and the storage location" }
+      - { id: seg, label: "Segmentation: a separate area for test results" }
+      - { id: crc, label: "Checksum" }
+    items:
+      - { id: g6, text: "Finding 6: all 85 employees can open the folder", accept: [perm], why: "Six opticians need it for their work." }
+      - { id: g7, text: "Finding 7: logins from 31 countries", accept: [geo], why: "The restriction removes the noise. The second factor stops those who come with a VPN." }
+      - { id: g8, text: "The cloud provider wants to store backups in another country", accept: [sov], why: "Copies are subject to the law there as well." }
+      - { id: g9, text: "If the web shop is broken into, the test results should not be affected", accept: [seg], why: "Two areas with a strict passage limit the harm." }
+  - kind: select
+    id: wrong
+    title: "What does NOT help?"
+    instructions: "Select the TWO statements that are wrong."
+    guided: "Check each one: against whom does the method protect, and in which state?"
+    hint: "Can a hash be turned back?"
+    points: 2
+    choose: 2
+    options:
+      - { id: w1, text: "If we hash the test results, the doctor can restore them with the key", correct: true, why: "Wrong. A hash has no key and no way back." }
+      - { id: w2, text: "Disk encryption prevents an employee from photographing his screen", correct: true, why: "Wrong. On the running device, the data is readable." }
+      - { id: w3, text: "A stolen database with tokens is of no use without the vault", correct: false, why: "This statement is correct." }
+      - { id: w4, text: "Test results that we do not collect cannot be lost", correct: false, why: "This statement is correct, and the cheapest protection of all." }
+solution: |
+  | Finding | State | Method | The deciding word |
+  |---|---|---|---|
+  | 1 | In use | Masking | "the last four are enough" |
+  | 2 | At rest | Tokenization | "no number, but charging possible" |
+  | 3 | At rest | Hashing with salt | "nobody may be able to read" |
+  | 4 | At rest | Disk encryption | "in case of loss" |
+  | 5 | In transit | Encrypted transfer | "on the way" |
+  | 6 | - | Permissions by role | "only six" |
+  | 7 | - | Geographic restriction | "from outside" |
+
+  **How to tell 2, 3 and 4 apart,** all of which are at rest: *who has to be able to read it again?* With 2, only the payment service. With 3, nobody. With 4, the optician, but no thief.
+
+  **For passwords,** an ordinary fast hash is not enough. A method with salt and many rounds is necessary, so that trying out takes a long time.
+mistakes:
+  - "Choosing encryption for the passwords. Then whoever has the key can read them all."
+  - "Choosing masking for finding 2. The hidden digits would be missing when charging."
+  - "Relying on the geographic restriction alone. A VPN changes the apparent country in seconds."
+lessons: [3.3-protecting-data]

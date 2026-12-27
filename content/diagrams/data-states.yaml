@@ -1,0 +1,28 @@
+id: data-states
+title: Three states, three kinds of protection
+alt: Three boxes, at rest, in transit and in use, connected by arrows, because data changes between them all the time. Below each one stand the danger and the protection. At rest, theft of the device, encrypt and restrict. In transit, eavesdropping, TLS and VPN. In use, photo of the screen and malware in memory, masking and few rights.
+width: 760
+height: 340
+nodes:
+  - { id: r, label: "At rest", sub: "disk, backup, cloud", x: 20, y: 30, w: 200, h: 66, tone: one }
+  - { id: t, label: "In transit", sub: "network, mail, copy", x: 280, y: 30, w: 200, h: 66, tone: two }
+  - { id: u, label: "In use", sub: "memory, screen", x: 540, y: 30, w: 200, h: 66, tone: three }
+  - { id: d1, label: "Stolen device", sub: "open storage area", x: 20, y: 146, w: 200, h: 62, tone: four }
+  - { id: d2, label: "Eavesdropping", sub: "changing, redirecting", x: 280, y: 146, w: 200, h: 62, tone: four }
+  - { id: d3, label: "Photo of the screen", sub: "malware in memory", x: 540, y: 146, w: 200, h: 62, tone: four }
+  - { id: p1, label: "Encrypt, restrict", sub: "key apart from the data", x: 20, y: 258, w: 200, h: 62, tone: accent }
+  - { id: p2, label: "TLS, IPSec, VPN", sub: "internally as well", x: 280, y: 258, w: 200, h: 62, tone: accent }
+  - { id: p3, label: "Mask, few rights", sub: "lock the screen", x: 540, y: 258, w: 200, h: 62, tone: accent }
+edges:
+  - { id: e1, from: r, to: t, both: true }
+  - { id: e2, from: t, to: u, both: true }
+  - { id: e3, from: r, to: d1 }
+  - { id: e4, from: t, to: d2 }
+  - { id: e5, from: u, to: d3 }
+  - { id: e6, from: d1, to: p1 }
+  - { id: e7, from: d2, to: p2 }
+  - { id: e8, from: d3, to: p3 }
+steps:
+  - { title: "1. At rest", text: "Stored data. A stolen, switched-off device is worthless if the disk is encrypted.", show: [r, d1, p1, e3, e6] }
+  - { title: "2. In transit", text: "Data on the way. The disk encryption is of no use here. The connection has to be protected.", show: [t, d2, p2, e4, e7, e1] }
+  - { title: "3. In use", text: "Processed data has to be readable. So show little, give few rights, and lock the screen.", show: [u, d3, p3, e5, e8, e2] }

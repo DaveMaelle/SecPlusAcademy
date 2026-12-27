@@ -8,12 +8,12 @@ A condensed record of what was asked for. The order of priorities is: educationa
 
 | Area | Target | State |
 |---|---|---|
-| Lessons | All 797 topics, textbook depth, with examples, diagrams, comparisons, checks, summary, sources | 576 topics |
-| Questions | 2,000 or more: 240 / 440 / 360 / 560 / 400 by domain, mostly level 3 and 4, a reason for every choice | 614 |
+| Lessons | All 797 topics, textbook depth, with examples, diagrams, comparisons, checks, summary, sources | 606 topics |
+| Questions | 2,000 or more: 240 / 440 / 360 / 560 / 400 by domain, mostly level 3 and 4, a reason for every choice | 643 |
 | Labs | 50 or more, in guided, independent and assessment mode | 7 |
 | PBQs | 100 or more, with partial credit and alternative answers | 7 |
-| Flashcards | 800 or more, FSRS or SM-2, plus personal cards | 739, engine done |
-| Acronyms | All 327 with a full entry, quizzes both ways | All listed, 237 full |
+| Flashcards | 800 or more, FSRS or SM-2, plus personal cards | 779, engine done |
+| Acronyms | All 327 with a full entry, quizzes both ways | All listed, 253 full |
 | Exam modes | Study, certification, challenge, domain, objective, custom, weak areas, fresh, marathon | Engine done. Certification needs more content |
 | Mastery | By topic, transparent, not inflated by reading or repetition | Done |
 | Mistake notebook | Grouped by misconception, with related questions | Done |
