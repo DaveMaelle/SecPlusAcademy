@@ -1,0 +1,123 @@
+id: lab-4.6-login-investigation
+kind: lab
+objective: "4.6"
+title: "Investigate suspicious logins"
+topics: [4.6/federation, 4.6/single-sign-on, 4.6/single-sign-on/open-authorization, 4.6/single-sign-on/security-assertions-markup-language, 4.6/identity-proofing, 4.6/multifactor-authentication, 4.6/multifactor-authentication/implementations/hard-soft-authentication-tokens, 4.6/multifactor-authentication/implementations/security-keys, 4.6/multifactor-authentication/factors/somewhere-you-are, 4.6/password-concepts/password-best-practices/reuse]
+difficulty: 4
+minutes: 40
+goals:
+  - Recognize different attacks on logins in a log
+  - Choose the reaction that really ends the access
+  - Choose a login method that resists the attacks
+scenario: |
+  The fictional architecture firm Saltmarsh Studio uses a central login with a second factor for 25 online services. This morning, the monitoring reports four conspicuous cases. All names, addresses and events are synthetic.
+diagram: phishing-resistance
+evidence:
+  - type: log
+    title: "Log of the identity provider"
+    body: |
+      CASE 1
+      00:41-01:20  k.meyer   password ok  push sent 34x   denied/no answer
+      01:21        k.meyer   push approved   from 203.0.113.70 (new)
+
+      CASE 2
+      09:02:10     r.costa   password ok, code ok   from 198.51.100.12 (new)
+      09:02:14     r.costa   session used from      198.51.100.12
+      note: r.costa entered password and code at 09:02 on a page
+            named "login-saltmarsh-studio.example"
+
+      CASE 3
+      10:15        t.webb    consent given: app "Plan Viewer Pro"
+                             scopes: mail.read mail.send files.read offline
+      10:40        t.webb    password changed by user
+      10:52        app "Plan Viewer Pro" read 1,200 mails of t.webb
+
+      CASE 4
+      11:00-11:06  180 accounts  1 failed attempt each, same password
+                   from 192.0.2.200
+      11:06        g.ito     password ok, no second factor registered
+  - type: text
+    title: "Call to the help desk, 11:30"
+    body: |
+      "This is Karin Meyer. My phone keeps ringing with login requests,
+      so I have switched it off. Please register my new phone right away,
+      I have an appointment in ten minutes."
+      (Caller's number: suppressed)
+tasks:
+  - id: attack
+    kind: match
+    title: "Recognize the attack"
+    instructions: "Match each case with the attack. One attack is not needed."
+    guided: "**Case 4:** 180 accounts, *one* attempt each, always the same password. Ordinary guessing would try many passwords with one account."
+    hint: "In case 3, nobody stole a password."
+    points: 12
+    options:
+      - { id: fat, label: "Push fatigue" }
+      - { id: aitm, label: "Deceptive page that passes on password and code" }
+      - { id: cons, label: "Deceptive permission for an application" }
+      - { id: spray, label: "One password tried with many accounts (spraying)" }
+      - { id: bio, label: "Forged fingerprint" }
+    items:
+      - { id: c1, text: "Case 1", accept: [fat], why: "34 requests at night, until one was approved." }
+      - { id: c2, text: "Case 2", accept: [aitm], why: "The code was genuine and was used from a foreign address within seconds." }
+      - { id: c3, text: "Case 3", accept: [cons], why: "The user gave the application permission. It uses a token." }
+      - { id: c4, text: "Case 4", accept: [spray], why: "One attempt for each account stays below the limit for locking." }
+  - id: react
+    kind: match
+    title: "End the access"
+    instructions: "Match each case with the measure that is *necessary* to end the attacker's access. Each is used once."
+    guided: "Ask what the attacker holds: a session, a token or a password? In case 3, the password was already changed, without effect."
+    hint: "In case 4, the account had only one factor."
+    points: 12
+    options:
+      - { id: w1, label: "Change the password, end all sessions, and turn on number comparison" }
+      - { id: w2, label: "End the stolen session, change the password, and block the deceptive page" }
+      - { id: w3, label: "Withdraw the application's permission in all accounts" }
+      - { id: w4, label: "Change the guessed password, and register a second factor after proofing" }
+    items:
+      - { id: d1, text: "Case 1: k.meyer", accept: [w1], why: "The attacker has the password and a session. Number comparison prevents approval in one's sleep." }
+      - { id: d2, text: "Case 2: r.costa", accept: [w2], why: "The session remains valid without password and code until it is ended." }
+      - { id: d3, text: "Case 3: t.webb", accept: [w3], why: "The token works independently of the password. 'offline' means permanent access." }
+      - { id: d4, text: "Case 4: g.ito", accept: [w4], why: "Without a second factor, one guessed password was enough." }
+  - id: call
+    kind: select
+    title: "Answer the call"
+    instructions: "Select the TWO right steps for the call at 11:30."
+    guided: "Compare the call with case 1. Who has an interest in a *new phone* for k.meyer? What does the caller use to apply pressure?"
+    hint: "Friendly, but by the rules."
+    points: 6
+    choose: 2
+    options:
+      - { id: h1, text: "Do not register anything, and call back on the number stored in the personnel system", correct: true, why: "The attacker needs a new device to keep his access." }
+      - { id: h2, text: "Report the call to the team that is investigating case 1", correct: true, why: "It is probably part of the same attack." }
+      - { id: h3, text: "Register the phone, because she knows about the requests", why: "The attacker knows about them too: he sent them." }
+      - { id: h4, text: "Ask for her date of birth, and then register the phone", why: "It can be found out easily." }
+      - { id: h5, text: "Turn off the second factor for one day, so that she can keep her appointment", why: "The attacker has the password and would be inside at once." }
+  - id: method
+    kind: table
+    title: "Choose better methods"
+    instructions: "Decide for each method whether it would have stopped the case."
+    guided: "A security key signs only for the genuine address, and there is nothing to approve or pass on. But does it prevent somebody from *giving permission* to an application?"
+    hint: "No login method stops case 3."
+    points: 8
+    rowHeader: "Method and case"
+    columns:
+      - { id: eff, label: "Stops it?", options: [{ id: y, label: "Yes" }, { id: n, label: "No" }] }
+    rows:
+      - { id: k1, label: "Security key, case 1 (push fatigue)", accept: { eff: [y] }, why: "There are no requests that somebody could approve by mistake." }
+      - { id: k2, label: "Security key, case 2 (deceptive page)", accept: { eff: [y] }, why: "The address does not match, so the key gives no answer." }
+      - { id: k3, label: "Security key, case 3 (permission)", accept: { eff: [n] }, why: "The user really logged in and then agreed. Here, only approval of applications helps." }
+      - { id: k4, label: "Longer code with 8 digits, case 2", accept: { eff: [n] }, why: "It can be passed on in the same way." }
+solution: |
+  **Attacks.** Push fatigue, deceptive page in real time, deceptive permission, password spraying.
+
+  **Reaction.** Look at what the attacker holds. Sessions and tokens survive a change of password. They have to be ended or withdrawn.
+
+  **Call.** The attacker sends the requests himself and then offers the 'solution'. Call back and report it.
+
+  **Methods.** Security keys stop cases 1, 2 and usually 4. Case 3 needs a rule that only checked applications may receive permissions.
+mistakes:
+  - "Relying on the password change in case 3. The token is still valid."
+  - "Regarding case 4 as harmless because each account had only one failed attempt."
+  - "Believing the caller because she knows details of the attack."
+lessons: [4.6-multifactor-authentication, 4.6-federation-and-sso, 4.6-account-lifecycle]

@@ -6,15 +6,15 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 
 | Measure | Now |
 |---|---|
-| Topics taught | 258 / 797 (32%) |
-| Objectives with every topic taught | 9 / 28 (32%) |
-| Lessons | 41 (85,816 words) |
-| Practice questions | 272 / 2000 (14%) |
-| Flashcards | 348 / 800 (44%) |
-| Performance-based questions | 14 / 100 (14%) |
-| Laboratories | 14 / 50 (28%) |
+| Topics taught | 299 / 797 (38%) |
+| Objectives with every topic taught | 10 / 28 (36%) |
+| Lessons | 47 (96,940 words) |
+| Practice questions | 318 / 2000 (16%) |
+| Flashcards | 398 / 800 (50%) |
+| Performance-based questions | 16 / 100 (16%) |
+| Laboratories | 16 / 50 (32%) |
 | Acronyms listed with official expansion | 327 / 327 (100%) |
-| Acronyms with a full encyclopedia entry | 149 / 327 (46%) |
+| Acronyms with a full encyclopedia entry | 166 / 327 (51%) |
 
 | Objective | PDF page | Status | Topics taught | Questions | Cards | PBQs | Labs |
 |---|---|---|---|---|---|---|---|
@@ -36,7 +36,7 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 | 4.3 Explain various activities associated with vulnerability management. | 11 | validated | 38/38 | 41 | 48 | 2 | 2 |
 | 4.4 Explain security alerting and monitoring concepts and tools. | 11 | validated | 23/23 | 30 | 33 | 2 | 2 |
 | 4.5 Given a scenario, modify enterprise capabilities to enhance security. | 12 | validated | 33/33 | 45 | 57 | 2 | 2 |
-| 4.6 Given a scenario, implement and maintain identity and access management. | 12 | not started | 0/41 | 0 | 0 | 0 | 0 |
+| 4.6 Given a scenario, implement and maintain identity and access management. | 12 | validated | 41/41 | 46 | 50 | 2 | 2 |
 | 4.7 Explain the importance of automation and orchestration related to secure operations. | 13 | not started | 0/24 | 0 | 0 | 0 | 0 |
 | 4.8 Explain appropriate incident response activities. | 13 | not started | 0/21 | 0 | 0 | 0 | 0 |
 | 4.9 Given a scenario, use data sources to support an investigation. | 13 | not started | 0/13 | 0 | 0 | 0 | 0 |
@@ -66,8 +66,6 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 **3.3** (30): all topics
 
 **3.4** (30): all topics
-
-**4.6** (41): all topics
 
 **4.7** (24): all topics
 

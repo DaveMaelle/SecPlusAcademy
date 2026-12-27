@@ -1,0 +1,31 @@
+id: access-models
+title: Who or what decides?
+alt: Five models beside each other, each with the question it asks. Mandatory asks whether the clearance fits the label. Discretionary asks what the owner has permitted. Role-based asks for the job. Rule-based asks whether the condition is met for everybody. Attribute-based asks whether all properties fit together. Below all of them lies the principle of least privilege.
+width: 760
+height: 310
+nodes:
+  - { id: q, label: "May this person open this file?", sub: "", x: 220, y: 10, w: 320, h: 44, tone: accent }
+  - { id: m, label: "Mandatory", sub: "", x: 8, y: 104, w: 138, h: 42, tone: four }
+  - { id: d, label: "Discretionary", sub: "", x: 160, y: 104, w: 138, h: 42, tone: one }
+  - { id: r, label: "Role-based", sub: "", x: 312, y: 104, w: 138, h: 42, tone: two }
+  - { id: u, label: "Rule-based", sub: "", x: 464, y: 104, w: 138, h: 42, tone: three }
+  - { id: a, label: "Attribute-based", sub: "", x: 616, y: 104, w: 138, h: 42, tone: accent }
+  - { id: m1, label: "Label", sub: "does the level fit?", x: 8, y: 160, w: 138, h: 56, tone: plain }
+  - { id: d1, label: "Owner", sub: "did she share it?", x: 160, y: 160, w: 138, h: 56, tone: plain }
+  - { id: r1, label: "Job", sub: "is it her task?", x: 312, y: 160, w: 138, h: 56, tone: plain }
+  - { id: u1, label: "Condition", sub: "same for everybody", x: 464, y: 160, w: 138, h: 56, tone: plain }
+  - { id: a1, label: "Situation", sub: "who, what, where", x: 616, y: 160, w: 138, h: 56, tone: plain }
+  - { id: l, label: "Least privilege", sub: "applies in every model: no more than the task needs", x: 160, y: 246, w: 442, h: 54, tone: two }
+edges:
+  - { id: e1, from: q, to: m }
+  - { id: e2, from: q, to: d }
+  - { id: e3, from: q, to: r }
+  - { id: e4, from: q, to: u }
+  - { id: e5, from: q, to: a }
+steps:
+  - { title: "1. Mandatory", text: "A central authority sets labels and clearances. Not even the author can pass the file on.", show: [q, e1, m, m1] }
+  - { title: "2. Discretionary", text: "The owner decides. Simple, and nobody has an overview.", show: [q, e2, d, d1] }
+  - { title: "3. Role-based", text: "The task decides. If the task changes, the role changes.", show: [q, e3, r, r1] }
+  - { title: "4. Rule-based", text: "A condition applies to everybody, as in a firewall or after five wrong passwords.", show: [q, e4, u, u1] }
+  - { title: "5. Attribute-based", text: "Several properties have to fit at the same moment: department, device, place, time.", show: [q, e5, a, a1] }
+  - { title: "6. The principle", text: "Least privilege is not a model. It applies in each one.", show: [m, d, r, u, a, l] }

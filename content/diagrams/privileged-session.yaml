@@ -1,0 +1,29 @@
+id: privileged-session
+title: One privileged task from the request to the end
+alt: An administrator with an ordinary account requests a role with a reason and a duration. It is approved, and he confirms with a security key. The role is active for two hours. The vault logs him in to the server without showing the password, and the session is recorded. Afterwards, the role expires and the password is changed. Beside this lies the break glass access in a safe, which triggers an alarm on every use.
+width: 760
+height: 330
+nodes:
+  - { id: a, label: "Administrator", sub: "ordinary account", x: 10, y: 20, w: 150, h: 60, tone: plain }
+  - { id: r, label: "Request", sub: "role, reason, 2 hours", x: 204, y: 20, w: 156, h: 60, tone: one }
+  - { id: p, label: "Approval", sub: "and security key", x: 404, y: 20, w: 146, h: 60, tone: one }
+  - { id: j, label: "Role is active", sub: "just in time", x: 594, y: 20, w: 156, h: 60, tone: accent }
+  - { id: v, label: "Vault", sub: "logs in, password unseen", x: 584, y: 140, w: 166, h: 60, tone: two }
+  - { id: s, label: "Server", sub: "session is recorded", x: 374, y: 140, w: 166, h: 60, tone: plain }
+  - { id: e, label: "End", sub: "role expires, password changes", x: 104, y: 140, w: 226, h: 60, tone: three }
+  - { id: b, label: "Break glass", sub: "in the safe, independent of all this", x: 104, y: 256, w: 270, h: 60, tone: four }
+  - { id: al, label: "Alarm on every use", sub: "then change and explain", x: 474, y: 256, w: 220, h: 60, tone: four }
+edges:
+  - { id: e1, from: a, to: r }
+  - { id: e2, from: r, to: p }
+  - { id: e3, from: p, to: j }
+  - { id: e4, from: j, to: v }
+  - { id: e5, from: v, to: s }
+  - { id: e6, from: s, to: e }
+  - { id: e7, from: b, to: al }
+steps:
+  - { title: "1. Request", text: "The administrator works with an ordinary account. For the task, he requests a role, with a reason and a duration.", show: [a, e1, r] }
+  - { title: "2. Approve", text: "Everyday tasks are checked automatically, critical ones by a second person. A security key confirms who he is.", show: [r, e2, p, e3, j] }
+  - { title: "3. Work", text: "The vault logs him in without showing the password. The session is recorded.", show: [j, e4, v, e5, s] }
+  - { title: "4. End", text: "The role expires by itself, and the password is changed. Nothing remains that somebody could steal.", show: [s, e6, e] }
+  - { title: "5. Emergency", text: "If the vault or the login fails, there is a separate way. Every use triggers an alarm.", show: [b, e7, al] }

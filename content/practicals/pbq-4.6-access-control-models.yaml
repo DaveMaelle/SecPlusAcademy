@@ -1,0 +1,85 @@
+id: pbq-4.6-access-control-models
+kind: pbq
+objective: "4.6"
+title: "Recognize the access model and the technology"
+topics: [4.6/access-controls, 4.6/access-controls/mandatory, 4.6/access-controls/discretionary, 4.6/access-controls/role-based, 4.6/access-controls/rule-based, 4.6/access-controls/attribute-based, 4.6/access-controls/least-privilege, 4.6/single-sign-on, 4.6/single-sign-on/lightweight-directory-access-protocol, 4.6/single-sign-on/open-authorization, 4.6/single-sign-on/security-assertions-markup-language, 4.6/federation, 4.6/interoperability]
+difficulty: 3
+minutes: 12
+goals:
+  - Match situations with the five access control models
+  - Match requirements with LDAP, SAML, OAuth and OpenID Connect
+  - Reduce rights to what is necessary
+scenario: |
+  The fictional city administration of Port Alder is unifying its logins and permissions. You sort the situations of its departments.
+evidence:
+  - type: table
+    title: "Situations"
+    columns: ["#", "Situation"]
+    rows:
+      - ["1", "Files of the disaster control carry the label 'Restricted'. Only cleared persons may read them, without exceptions"]
+      - ["2", "An employee shares her own draft with two colleagues"]
+      - ["3", "All clerks in the registration office may issue identity cards"]
+      - ["4", "From the visitors' network, nobody reaches the servers"]
+      - ["5", "Tax files open only on city laptops, within the country, for the responsible clerk"]
+tasks:
+  - id: model
+    kind: match
+    title: "Match the model"
+    instructions: "Match each situation with the model. Each is used once."
+    guided: "Always ask who or what decides: a label, the owner, the job, a rule for everybody, or several properties together?"
+    hint: "Situation 4 does not ask who somebody is."
+    points: 10
+    options:
+      - { id: mac, label: "Mandatory" }
+      - { id: dac, label: "Discretionary" }
+      - { id: rol, label: "Role-based" }
+      - { id: rul, label: "Rule-based" }
+      - { id: abac, label: "Attribute-based" }
+    items:
+      - { id: s1, text: "1  Label 'Restricted'", accept: [mac], why: "A central authority decides by labels and clearances." }
+      - { id: s2, text: "2  Shared draft", accept: [dac], why: "The owner decides." }
+      - { id: s3, text: "3  Clerks in the registration office", accept: [rol], why: "The job decides." }
+      - { id: s4, text: "4  Visitors' network", accept: [rul], why: "A condition applies to everybody." }
+      - { id: s5, text: "5  Tax files", accept: [abac], why: "Device, place and responsibility are checked together." }
+  - id: tech
+    kind: match
+    title: "Match the technology"
+    instructions: "Match each requirement with the technology. Each is used once."
+    guided: "Look for the task: *query*, *login between organizations with XML*, *limited permission*, *login on a website, built on OAuth*."
+    hint: "OAuth alone is not a login."
+    points: 8
+    options:
+      - { id: ldap, label: "LDAP" }
+      - { id: saml, label: "SAML" }
+      - { id: oauth, label: "OAuth" }
+      - { id: oidc, label: "OpenID Connect" }
+    items:
+      - { id: t1, text: "An internal program checks whether a user belongs to the group 'Building office'", accept: [ldap], why: "It queries the directory." }
+      - { id: t2, text: "City employees use the portal of the state with their city login. Signed XML statements are exchanged", accept: [saml], why: "Assertions between identity provider and service provider." }
+      - { id: t3, text: "A calendar application may read appointments, but not mail", accept: [oauth], why: "A limited permission, without a password." }
+      - { id: t4, text: "Citizens log in to a mobile app with an existing account. An ID token states who they are", accept: [oidc], why: "It adds identity to OAuth." }
+  - id: least
+    kind: table
+    title: "Reduce the rights"
+    instructions: "Choose the smallest right that is sufficient for each task."
+    guided: "Ask what the task really needs. A display board in the entrance hall only has to *show* appointments."
+    hint: "Nobody in this list needs administration."
+    points: 8
+    rowHeader: "Task"
+    columns:
+      - { id: right, label: "Right", options: [{ id: r, label: "Read selected data" }, { id: w, label: "Add new entries only" }, { id: rw, label: "Read and change own cases" }, { id: a, label: "Administer" }] }
+    rows:
+      - { id: l1, label: "Display board for appointments", accept: { right: [r] }, why: "It shows and changes nothing." }
+      - { id: l2, label: "Scanner that stores incoming letters", accept: { right: [w] }, why: "It does not have to read or delete anything." }
+      - { id: l3, label: "Clerk who handles applications", accept: { right: [rw] }, why: "She needs her own cases and not everybody's." }
+      - { id: l4, label: "Program for the yearly statistics", accept: { right: [r] }, why: "It evaluates and does not change." }
+solution: |
+  **Models.** Label: mandatory. Owner: discretionary. Job: role-based. Condition for everybody: rule-based. Several properties: attribute-based.
+
+  **Technology.** LDAP queries, SAML transfers signed statements, OAuth gives permission, OpenID Connect adds the login.
+
+  **Least privilege.** Programs and devices get only what their task needs, too.
+mistakes:
+  - "Mixing up role-based and rule-based. Look for a job or for a condition."
+  - "Choosing OAuth for the login of citizens. The ID token belongs to OpenID Connect."
+lessons: [4.6-access-control-models, 4.6-federation-and-sso]

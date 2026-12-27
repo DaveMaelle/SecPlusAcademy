@@ -1,0 +1,25 @@
+id: phishing-resistance
+title: A code can be passed on, a key cannot
+alt: Above, a user types password and code into a deceptive page. The attacker passes both on to the real bank and gets in. Below, the user has a security key. The browser tells the key the address of the deceptive page. The key has no matching key pair for it, so it gives no answer, and the attacker gets nothing.
+width: 760
+height: 340
+zones:
+  - { id: za, label: "ONE-TIME CODE", x: 8, y: 8, w: 744, h: 146 }
+  - { id: zb, label: "SECURITY KEY OR PASSKEY", x: 8, y: 174, w: 744, h: 158 }
+nodes:
+  - { id: u1, label: "User", sub: "", x: 24, y: 56, w: 104, h: 54, tone: plain }
+  - { id: f1, label: "Deceptive page", sub: "examp1e-bank", x: 270, y: 54, w: 170, h: 58, tone: four }
+  - { id: b1, label: "Real bank", sub: "accepts the code", x: 580, y: 54, w: 156, h: 58, tone: one }
+  - { id: u2, label: "User", sub: "with key", x: 24, y: 236, w: 104, h: 54, tone: plain }
+  - { id: k2, label: "Key checks the address", sub: "registered: example-bank", x: 214, y: 234, w: 226, h: 58, tone: two }
+  - { id: n2, label: "No match, no answer", sub: "nothing to pass on", x: 560, y: 234, w: 176, h: 58, tone: two }
+edges:
+  - { id: a1, from: u1, to: f1, label: "password, 492 817", labelAt: [198, 70] }
+  - { id: a2, from: f1, to: b1, label: "the same, at once", labelAt: [510, 70] }
+  - { id: c1, from: u2, to: k2, label: "touch", labelAt: [170, 250] }
+  - { id: c2, from: k2, to: n2, label: "examp1e-bank?", labelAt: [500, 250] }
+steps:
+  - { title: "1. Type in the code", text: "The user does not notice the wrong letter. Password and code go to the attacker.", show: [za, u1, a1, f1] }
+  - { title: "2. Pass it on", text: "Within seconds, the attacker enters both at the real bank. The code is genuine, so the bank accepts it.", show: [za, u1, a1, f1, a2, b1] }
+  - { title: "3. The key checks", text: "The browser tells the key the real address of the page. The key was registered for a different one.", show: [zb, u2, c1, k2] }
+  - { title: "4. No answer", text: "The key does not sign. There is no code that somebody could pass on. The user does not have to notice anything.", show: [zb, k2, c2, n2] }

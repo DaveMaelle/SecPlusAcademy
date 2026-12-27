@@ -1,0 +1,28 @@
+id: account-lifecycle
+title: The life of an account
+alt: The personnel system triggers all events. On joining, identity is proven, the account is created and a role is assigned. While working, permissions are attested regularly. On a change, new rights are added and old ones removed. On leaving, the account is blocked, sessions are ended, shared secrets are changed, and the account is deleted after a period.
+width: 760
+height: 296
+nodes:
+  - { id: hr, label: "Personnel system", sub: "the source of every event", x: 236, y: 12, w: 288, h: 54, tone: accent }
+  - { id: pr, label: "Prove identity", sub: "once, on the first day", x: 10, y: 118, w: 170, h: 58, tone: one }
+  - { id: cr, label: "Create and assign", sub: "role, not a colleague's copy", x: 10, y: 222, w: 170, h: 58, tone: one }
+  - { id: wk, label: "Work", sub: "", x: 236, y: 222, w: 120, h: 58, tone: plain }
+  - { id: at, label: "Attestation", sub: "still right? regularly", x: 212, y: 118, w: 168, h: 58, tone: two }
+  - { id: ch, label: "Change", sub: "add new, remove old", x: 412, y: 118, w: 156, h: 58, tone: three }
+  - { id: bl, label: "Block at once", sub: "sessions, shared secrets", x: 600, y: 118, w: 152, h: 58, tone: four }
+  - { id: de, label: "Delete later", sub: "after a period", x: 600, y: 222, w: 152, h: 58, tone: plain }
+edges:
+  - { id: h1, from: hr, to: pr, dashed: true, via: [[95, 39]] }
+  - { id: h2, from: hr, to: ch, dashed: true }
+  - { id: h3, from: hr, to: bl, dashed: true, via: [[676, 39]] }
+  - { id: e1, from: pr, to: cr }
+  - { id: e2, from: cr, to: wk }
+  - { id: e3, from: wk, to: at, both: true }
+  - { id: e4, from: ch, to: wk, both: true }
+  - { id: e5, from: bl, to: de }
+steps:
+  - { title: "1. Joining", text: "First check who the person really is. Then create the account and assign the role, not the rights of a colleague.", show: [hr, h1, pr, e1, cr, e2, wk] }
+  - { title: "2. Attestation", text: "The responsible person confirms regularly that each right is still needed. What nobody confirms is withdrawn.", show: [wk, e3, at] }
+  - { title: "3. Changing", text: "New task, new rights. The old ones are removed at the same time. Otherwise, rights collect over the years.", show: [hr, h2, ch, e4, wk] }
+  - { title: "4. Leaving", text: "Block at once, end sessions, change shared secrets. Delete only after a period, because data and evidence may still be needed.", show: [hr, h3, bl, e5, de] }

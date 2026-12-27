@@ -1,0 +1,94 @@
+id: pbq-4.6-strong-login
+kind: pbq
+objective: "4.6"
+title: "Design strong logins"
+topics: [4.6/multifactor-authentication, 4.6/multifactor-authentication/implementations, 4.6/multifactor-authentication/implementations/biometrics, 4.6/multifactor-authentication/implementations/hard-soft-authentication-tokens, 4.6/multifactor-authentication/implementations/security-keys, 4.6/multifactor-authentication/factors, 4.6/multifactor-authentication/factors/something-you-know, 4.6/multifactor-authentication/factors/something-you-have, 4.6/multifactor-authentication/factors/something-you-are, 4.6/password-concepts, 4.6/password-concepts/password-best-practices, 4.6/password-concepts/password-best-practices/length, 4.6/password-concepts/password-best-practices/complexity, 4.6/password-concepts/password-best-practices/expiration, 4.6/password-concepts/password-best-practices/age, 4.6/password-concepts/password-managers, 4.6/password-concepts/passwordless, 4.6/privileged-access-management-tools/ephemeral-credentials]
+difficulty: 4
+minutes: 14
+goals:
+  - Count factors correctly
+  - Judge the parts of a password policy
+  - Choose methods for different groups of people
+scenario: |
+  The fictional bank Millstone Savings is renewing its login rules. You check drafts and choose methods.
+evidence:
+  - type: table
+    title: "Draft of the password policy"
+    columns: ["No.", "Rule"]
+    rows:
+      - ["R1", "At least 15 characters"]
+      - ["R2", "At least one digit and one special character"]
+      - ["R3", "Change every 60 days, even without a reason"]
+      - ["R4", "New passwords are compared with a list of stolen ones"]
+      - ["R5", "Pasting into the password field is forbidden"]
+      - ["R6", "The bank provides a password manager"]
+  - type: table
+    title: "Groups"
+    columns: ["Group", "Situation"]
+    rows:
+      - ["Administrators", "Access to all systems. Must resist deceptive pages"]
+      - ["Field staff", "Phones without reception in some places"]
+      - ["Programs", "Nightly jobs in the cloud that need access for minutes"]
+      - ["Vault room", "Door for 6 people. Nobody unauthorized may get in"]
+tasks:
+  - id: count
+    kind: table
+    title: "Count the factors"
+    instructions: "Decide how many different factors each login uses."
+    guided: "Count the *kinds* and not the steps. Password and security question: two steps, one kind."
+    hint: "Three of the five use two factors."
+    points: 10
+    rowHeader: "Login"
+    columns:
+      - { id: n, label: "Different factors", options: [{ id: one, label: "One" }, { id: two, label: "Two" }] }
+    rows:
+      - { id: f1, label: "Password and PIN", accept: { n: [one] }, why: "Both are knowledge." }
+      - { id: f2, label: "Smart card and PIN", accept: { n: [two] }, why: "Possession and knowledge." }
+      - { id: f3, label: "Fingerprint and face", accept: { n: [one] }, why: "Both are features of the body." }
+      - { id: f4, label: "Password and code from a token", accept: { n: [two] }, why: "Knowledge and possession." }
+      - { id: f5, label: "Passkey on the phone, unlocked with a finger", accept: { n: [two] }, why: "Possession of the key and a feature of the body." }
+  - id: policy
+    kind: match
+    title: "Judge the rules"
+    instructions: "Decide for each rule whether it follows today's recommendations of NIST."
+    guided: "Which rules lead to patterns such as Summer2026!? Which one hinders password managers?"
+    hint: "Three rules stay, and three go."
+    points: 12
+    options:
+      - { id: keep, label: "Keep" }
+      - { id: drop, label: "Remove" }
+    items:
+      - { id: p1, text: "R1  At least 15 characters", accept: [keep], why: "Length has the greatest effect." }
+      - { id: p2, text: "R2  Digit and special character", accept: [drop], why: "It leads to predictable patterns." }
+      - { id: p3, text: "R3  Change every 60 days", accept: [drop], why: "Change on a sign of theft, and then at once." }
+      - { id: p4, text: "R4  Comparison with stolen passwords", accept: [keep], why: "It stops frequent and known passwords." }
+      - { id: p5, text: "R5  No pasting", accept: [drop], why: "It hinders password managers." }
+      - { id: p6, text: "R6  Password manager", accept: [keep], why: "It makes a different password for each service possible." }
+  - id: method
+    kind: match
+    title: "Choose the method"
+    instructions: "Match each group with the most suitable method. One method is not needed."
+    guided: "The programs have no fingers and no phone. The field staff has a phone, but not always a network. What works without reception?"
+    hint: "The method that is not needed is the weakest one."
+    points: 8
+    options:
+      - { id: fido, label: "Security key with FIDO2, and a second one in reserve" }
+      - { id: totp, label: "Authenticator application with time-based codes" }
+      - { id: eph, label: "Ephemeral credentials through a role" }
+      - { id: bio, label: "Biometric reader with a strict setting, plus a badge" }
+      - { id: sms, label: "Code by text message" }
+    items:
+      - { id: g1, text: "Administrators", accept: [fido], why: "It resists deceptive pages, and the reserve covers a loss." }
+      - { id: g2, text: "Field staff", accept: [totp], why: "The code is calculated on the phone, without a network." }
+      - { id: g3, text: "Programs", accept: [eph], why: "Nothing permanent exists that could be lost." }
+      - { id: g4, text: "Vault room", accept: [bio], why: "A strict setting lowers false acceptance, and the badge adds a second factor." }
+solution: |
+  **Factors.** Count kinds and not steps. A passkey with a finger is two factors.
+
+  **Policy.** Length, comparison list and password manager stay. Composition rules, regular change and the ban on pasting go.
+
+  **Methods.** Security keys for administrators, time-based codes without a network, ephemeral credentials for programs, strict biometrics with a badge for the vault room.
+mistakes:
+  - "Counting fingerprint and face as two factors."
+  - "Choosing text messages for the field staff. Without reception, no code arrives."
+lessons: [4.6-multifactor-authentication, 4.6-passwords-and-passwordless, 4.6-privileged-access]

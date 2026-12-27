@@ -1,0 +1,114 @@
+id: lab-4.6-access-review
+kind: lab
+objective: "4.6"
+title: "Review the access rights of a department"
+topics: [4.6/provisioning-de-provisioning-user-accounts, 4.6/permission-assignments-and-implications, 4.6/attestation, 4.6/access-controls, 4.6/access-controls/role-based, 4.6/access-controls/least-privilege, 4.6/access-controls/time-of-day-restrictions, 4.6/privileged-access-management-tools, 4.6/privileged-access-management-tools/just-in-time-permissions, 4.6/privileged-access-management-tools/password-vaulting]
+difficulty: 4
+minutes: 40
+goals:
+  - Decide for each account whether rights stay, shrink or end
+  - Recognize dangerous combinations and nested groups
+  - Design roles that replace single permissions
+scenario: |
+  The fictional tool rental company Ironwood Rentals has never reviewed its access rights. You prepare the attestation for the finance system. The head of finance decides, and you deliver the recommendation. All names and data are synthetic.
+diagram: account-lifecycle
+evidence:
+  - type: table
+    title: "Access to the finance system"
+    columns: ["Account", "Rights", "Last login", "Personnel system"]
+    rows:
+      - ["a.lund", "Create suppliers, approve payments", "Yesterday", "Accountant"]
+      - ["b.ramos", "Read reports", "Yesterday", "Head of finance"]
+      - ["c.vogel", "Create invoices, approve payments", "13 months ago", "In sales since last year"]
+      - ["d.shaw", "Create invoices", "6 days ago, 02:47", "Left on June 30"]
+      - ["admin", "Everything", "Yesterday", "Shared by 3 people, password in a document"]
+      - ["svc-export", "Everything", "Daily, 23:00", "Program that writes one daily report"]
+  - type: table
+    title: "Groups"
+    columns: ["Group", "Members", "May"]
+    rows:
+      - ["Finance-Read", "Finance-Team, All-Staff", "Read all bookings"]
+      - ["Finance-Team", "a.lund, b.ramos", "See rights above"]
+      - ["All-Staff", "210 people", "-"]
+  - type: text
+    title: "Notes"
+    body: |
+      Today is November 14.
+      The office works on weekdays from 07:00 to 19:00.
+      Payments above $10,000 have to be approved by the head of finance.
+tasks:
+  - id: decide
+    kind: table
+    title: "Recommend a decision"
+    instructions: "Choose the recommendation for each account."
+    guided: "Compare three things: the task in the personnel system, the rights, and the last login. **d.shaw** left on June 30, and the last login was six days ago at 2:47 a.m. This is more than a forgotten account."
+    hint: "One account needs an investigation and not only a correction. One needs *more* rights than it has today."
+    points: 12
+    rowHeader: "Account"
+    columns:
+      - { id: act, label: "Recommendation", options: [{ id: split, label: "Separate the two tasks" }, { id: more, label: "Add approval of large payments" }, { id: rem, label: "Remove all rights in this system" }, { id: inc, label: "Block at once, and treat as an incident" }, { id: pers, label: "Replace with personal accounts and a vault" }, { id: red, label: "Reduce to writing one report" }] }
+    rows:
+      - { id: r1, label: "a.lund", accept: { act: [split] }, why: "Whoever creates suppliers and approves payments can pay himself." }
+      - { id: r2, label: "b.ramos", accept: { act: [more] }, why: "According to the notes, the head of finance has to approve payments above $10,000." }
+      - { id: r3, label: "c.vogel", accept: { act: [rem] }, why: "New task, and no use for 13 months. This is privilege creep." }
+      - { id: r4, label: "d.shaw", accept: { act: [inc] }, why: "A login four months after the departure, at night: somebody is using this account." }
+      - { id: r5, label: "admin", accept: { act: [pers] }, why: "Nobody can say which of the three people did something." }
+      - { id: r6, label: "svc-export", accept: { act: [red] }, why: "Least privilege applies to programs too." }
+  - id: nested
+    kind: select
+    title: "Examine the groups"
+    instructions: "Select the ONE statement that describes the most serious finding in the groups."
+    guided: "Follow the membership: who is in *Finance-Read*? What does the group *All-Staff* mean for 210 people?"
+    hint: "A group within a group gives rights that nobody intended."
+    points: 4
+    choose: 1
+    options:
+      - { id: g1, text: "Because All-Staff is a member of Finance-Read, 210 people can read all bookings", correct: true, why: "Nested groups pass on rights unnoticed." }
+      - { id: g2, text: "Finance-Team has too few members", why: "The number fits the two people in the department." }
+      - { id: g3, text: "The groups have English names", why: "Names have no influence on rights." }
+      - { id: g4, text: "b.ramos is a member of a group and has rights of her own", why: "It is untidy, but far less serious." }
+  - id: roles
+    kind: match
+    title: "Design the roles"
+    instructions: "Assign each permission to one role. Each role can be used more than once."
+    guided: "Separate *creating* from *approving*. The auditor may see everything and change nothing."
+    hint: "The person who creates a supplier must not approve payments."
+    points: 10
+    options:
+      - { id: clerk, label: "Clerk" }
+      - { id: appr, label: "Approver" }
+      - { id: aud, label: "Auditor" }
+    items:
+      - { id: p1, text: "Create suppliers", accept: [clerk], why: "Creating belongs to the clerk." }
+      - { id: p2, text: "Approve payments", accept: [appr], why: "It has to be a different person from the one who creates them." }
+      - { id: p3, text: "Read all bookings and logs, change nothing", accept: [aud], why: "Whoever checks must not be able to change what is checked." }
+      - { id: p4, text: "Create invoices", accept: [clerk], why: "It belongs to daily work." }
+      - { id: p5, text: "Release payments above $10,000", accept: [appr], why: "In this company, it is the head of finance." }
+  - id: measures
+    kind: select
+    title: "Prevent it from happening again"
+    instructions: "Select the THREE measures with the greatest effect."
+    guided: "Which measure would have blocked d.shaw on June 30? Which one would have removed c.vogel's rights? Which one would have made the login at 2:47 a.m. conspicuous?"
+    hint: "Automatic blocking, regular confirmation, limited times."
+    points: 6
+    choose: 3
+    options:
+      - { id: m1, text: "Accounts are blocked automatically by the end date in the personnel system", correct: true, why: "Nobody has to remember it." }
+      - { id: m2, text: "The head of finance confirms all rights every quarter", correct: true, why: "Old rights are found within three months at the latest." }
+      - { id: m3, text: "Logins outside 07:00 to 19:00 are denied and reported", correct: true, why: "The attempt at 02:47 would have been stopped and noticed." }
+      - { id: m4, text: "All passwords are changed every 30 days", why: "It leads to weak patterns and blocks no former employee." }
+      - { id: m5, text: "The account admin gets a longer password", why: "It stays shared and permanent." }
+      - { id: m6, text: "New employees receive a copy of a.lund's rights", why: "This passes on the dangerous combination." }
+solution: |
+  **Decisions.** Separate a.lund's tasks, add the approval for b.ramos, remove c.vogel, treat d.shaw as an incident, replace admin with personal accounts and a vault, and reduce svc-export.
+
+  **Groups.** All-Staff in Finance-Read opens the bookings to 210 people.
+
+  **Roles.** Clerk creates, approver approves, auditor only reads.
+
+  **Prevention.** Automatic blocking, quarterly attestation, time-of-day restriction.
+mistakes:
+  - "Deleting d.shaw. The account is evidence. Block it and investigate."
+  - "Only removing rights. Attestation also shows missing rights, as with b.ramos."
+  - "Overlooking svc-export, because no person is behind it."
+lessons: [4.6-account-lifecycle, 4.6-access-control-models, 4.6-privileged-access]

@@ -1,0 +1,781 @@
+- id: q-4.6-001
+  topics: [4.6/provisioning-de-provisioning-user-accounts]
+  lesson: 4.6-account-lifecycle#provisioning-and-de-provisioning
+  style: first-action
+  difficulty: 2
+  seconds: 60
+  scenario: "An administrator is dismissed today. The conversation begins at 2 p.m. He has access to all servers."
+  stem: "What should happen with his accounts?"
+  choices:
+    - { id: a, text: "They are deleted at the end of the month together with all of his files", why: "For weeks, he could still log in, and evidence would be lost.", tempting: "Tidying up accounts is right in principle.", when: "Deletion is right after a period, when data and evidence are safe." }
+    - { id: b, text: "They are disabled when the conversation begins", correct: true, why: "Access ends before he can react, and data and evidence remain." }
+    - { id: c, text: "His password is changed by himself on his last day", why: "He would know the new password as well.", tempting: "A change of password is a usual measure.", when: "It is right if somebody suspects that a password was stolen." }
+    - { id: d, text: "They stay active until a successor has been found", why: "Nobody could tell who used them in the meantime.", tempting: "The successor may need information.", when: "It is not suitable. Files can be transferred without the account." }
+  explanation: "Block first, delete later. In addition, change shared secrets that he knew, and check cloud services outside the central directory."
+  clues: ["'dismissed today'", "'access to all servers'"]
+  misconception: deprovision-later
+  refs: [comptia-sy0-701, nist-sp-800-53r5]
+- id: q-4.6-002
+  topics: [4.6/provisioning-de-provisioning-user-accounts]
+  lesson: 4.6-account-lifecycle#provisioning-and-de-provisioning
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "A company often discovers accounts of former employees that are still active. The personnel department informs IT by email."
+  stem: "Which measure improves this MOST in the long term?"
+  choices:
+    - { id: a, text: "The IT department asks the personnel department by telephone once a year", why: "For up to a year, forgotten accounts would stay open.", tempting: "Regular questions are better than none.", when: "It is right as an additional check." }
+    - { id: b, text: "Former employees are asked to stop using their accounts", why: "It relies on their good will, and stolen accounts are not covered.", tempting: "Contracts often contain such a sentence.", when: "It is right as a clause in the contract." }
+    - { id: c, text: "All employees change their passwords every month", why: "It does not affect accounts that nobody uses any more.", tempting: "It concerns accounts as well.", when: "It is right for a single account after a theft." }
+    - { id: d, text: "The directory blocks accounts by the end date in the personnel system", correct: true, why: "The event itself triggers the block, and nobody has to remember it." }
+  explanation: "Automatic de-provisioning connects the source of the information with the effect. Attestation finds the cases that slipped through."
+  clues: ["'by email'", "'in the long term'"]
+  misconception: deprovision-later
+  refs: [comptia-sy0-701]
+- id: q-4.6-003
+  topics: [4.6/permission-assignments-and-implications]
+  lesson: 4.6-account-lifecycle#permission-assignments-and-implications
+  style: definition
+  difficulty: 2
+  seconds: 45
+  scenario: "In twelve years, an employee has worked in four departments. He received new rights each time and never lost any."
+  stem: "What is this called?"
+  choices:
+    - { id: a, text: "Privilege creep", correct: true, why: "Rights collect over the years, because nobody removes the old ones." }
+    - { id: b, text: "Privilege escalation", why: "An attacker gains more rights than intended, usually through a weakness.", tempting: "In both cases, somebody has too many rights.", when: "It is right for an attack in which a user becomes an administrator." }
+    - { id: c, text: "Separation of duties", why: "It divides a critical task among several people.", tempting: "It also concerns the distribution of rights.", when: "It is right for 'one person orders, another one pays'." }
+    - { id: d, text: "Federation", why: "It is trust between organizations.", tempting: "It belongs to the same objective.", when: "It is right for a login across organizations." }
+  explanation: "Privilege creep is dangerous because a single stolen account opens many areas. The remedies are removal with every change of task and a regular attestation."
+  clues: ["'never lost any'"]
+  misconception: least-privilege-once
+  refs: [comptia-sy0-701]
+- id: q-4.6-004
+  topics: [4.6/permission-assignments-and-implications]
+  lesson: 4.6-account-lifecycle#permission-assignments-and-implications
+  style: troubleshooting
+  difficulty: 3
+  seconds: 90
+  scenario: "Group 'Sales': may read and write folder /offers.  \nGroup 'Interns': access to /offers denied.  \nUser j.park is a member of both groups. He worked as an intern until last month and is now an employee in sales."
+  stem: "Why can j.park not open the folder, and what is the right solution?"
+  choices:
+    - { id: a, text: "The folder is damaged and has to be restored from the backup", why: "The other members of the group can use it.", tempting: "Files do get damaged.", when: "It is right if nobody can open the folder." }
+    - { id: b, text: "He needs a personal permission for the folder", why: "It would create a special case, and the denial would often still win.", tempting: "It sounds like the quickest way.", when: "It is not suitable as a lasting solution." }
+    - { id: c, text: "The denial wins, so he has to be removed from 'Interns'", correct: true, why: "His membership does not fit his present task any more." }
+    - { id: d, text: "The group 'Sales' needs more rights for the folder", why: "It can already read and write.", tempting: "His department cannot work.", when: "It is right if all members had the same problem." }
+  explanation: "In many systems, a denial outweighs permissions. The real mistake lies in the process: with the change of task, a group was added and the old one was not removed."
+  clues: ["member of both groups", "'denied'"]
+  misconception: direct-permissions
+  refs: [comptia-sy0-701]
+- id: q-4.6-005
+  topics: [4.6/permission-assignments-and-implications]
+  lesson: 4.6-account-lifecycle#permission-assignments-and-implications
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "In a company, one employee can create new suppliers and also approve payments to them."
+  stem: "Which risk does this combination create, and what helps?"
+  choices:
+    - { id: a, text: "The system becomes slower, so the rights should be spread over the day", why: "Rights have no effect on speed.", tempting: "Two tasks at the same time mean more work.", when: "It is not right for permissions." }
+    - { id: b, text: "The employee could pay himself, so the tasks should be separated", correct: true, why: "He could invent a supplier with his own account number. Two people make this much harder." }
+    - { id: c, text: "The employee could forget his password, so he needs a password manager", why: "This risk exists for everybody and has nothing to do with the combination.", tempting: "Password managers are recommended.", when: "It is right for many passwords." }
+    - { id: d, text: "The suppliers could log in to the system, so federation is needed", why: "The question does not mention access for suppliers.", tempting: "Suppliers are other organizations.", when: "It is right if partners need access." }
+  explanation: "Separation of duties prevents one person from carrying out and hiding a fraud alone. Check roles for dangerous combinations before you assign them."
+  clues: ["'create new suppliers and also approve payments'"]
+  misconception: direct-permissions
+  refs: [comptia-sy0-701]
+- id: q-4.6-006
+  topics: [4.6/identity-proofing]
+  lesson: 4.6-account-lifecycle#identity-proofing
+  style: definition
+  difficulty: 2
+  seconds: 60
+  scenario: "Before a bank opens an account online, it compares the applicant's identity card with a live video picture."
+  stem: "What is this step called?"
+  choices:
+    - { id: a, text: "Multifactor authentication", why: "It would need several factors of an existing account.", tempting: "A document and a face look like two factors.", when: "It is right for the later login." }
+    - { id: b, text: "Attestation", why: "It confirms existing rights regularly.", tempting: "Somebody confirms something here too.", when: "It is right for the review of permissions." }
+    - { id: c, text: "Single sign-on", why: "It is one login for several applications.", tempting: "It also happens at the beginning of a use.", when: "It is right after the account exists." }
+    - { id: d, text: "Identity proofing", correct: true, why: "It checks once who the person really is, before the account is created." }
+  explanation: "Proofing connects an account with a real person. Authentication checks later whether the same person is there again. Resets need proofing as well."
+  clues: ["'before a bank opens an account'"]
+  misconception: proofing-vs-authentication
+  refs: [comptia-sy0-701, nist-sp-800-63-4]
+- id: q-4.6-007
+  topics: [4.6/identity-proofing]
+  lesson: 4.6-account-lifecycle#identity-proofing
+  style: next-action
+  difficulty: 4
+  seconds: 90
+  scenario: "A caller says that he is a department head, that his phone was stolen, and that he urgently needs a new second factor. He knows his employee number and the name of his assistant."
+  stem: "What should the help desk do NEXT?"
+  choices:
+    - { id: a, text: "Call back on the number that is stored for him", correct: true, why: "The information he gave can be found out by others. The way back is chosen by the help desk." }
+    - { id: b, text: "Set up the new factor, because he knew the employee number", why: "Such details are often found on social networks or in stolen data.", tempting: "It looks like proof.", when: "It is right only as one of several signs." }
+    - { id: c, text: "Ask for the name of his first pet", why: "Answers to such questions can be found out or guessed.", tempting: "Security questions are widespread.", when: "It is not suitable as proof any more." }
+    - { id: d, text: "End the call without any comment", why: "A real employee would be left without help, and the stolen phone would stay active.", tempting: "It protects against deception.", when: "It is right for a caller who becomes abusive." }
+  explanation: "Attackers use exactly this way to get around a second factor. Block the stolen phone at once, because this does no harm, and prove the identity before you set up a new factor."
+  clues: ["'urgently'", "details that others can know"]
+  misconception: proofing-vs-authentication
+  refs: [comptia-sy0-701, nist-sp-800-63-4]
+- id: q-4.6-008
+  topics: [4.6/attestation]
+  lesson: 4.6-account-lifecycle#attestation
+  style: best-answer
+  difficulty: 2
+  seconds: 60
+  scenario: "Once a quarter, the head of accounting receives a list of everybody who can access the payment system and has to confirm or remove each entry."
+  stem: "What is the purpose of this process?"
+  choices:
+    - { id: a, text: "It proves to the users that the system is genuine", why: "The list is for the head and not for the users.", tempting: "Attestation sounds like proof.", when: "It is right for certificates of a server." }
+    - { id: b, text: "It creates new accounts for the department", why: "No new account is requested in this process.", tempting: "It also deals with accounts.", when: "It is right for provisioning." }
+    - { id: c, text: "It makes sure that existing rights are still needed", correct: true, why: "The responsible person confirms, and what is not confirmed is withdrawn." }
+    - { id: d, text: "It measures how fast the payment system answers", why: "Access and speed have nothing to do with each other.", tempting: "The system is mentioned.", when: "It is right for performance monitoring." }
+  explanation: "Attestation, also called access review, is the remedy for privilege creep and forgotten accounts. It works only if people really check and do not confirm everything with one click."
+  clues: ["'confirm or remove each entry'"]
+  misconception: attestation-meaning
+  refs: [comptia-sy0-701]
+- id: q-4.6-009
+  topics: [4.6/attestation]
+  lesson: 4.6-account-lifecycle#attestation
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  scenario: "In the last attestation, 40 managers confirmed 98 percent of all rights within two minutes each. Afterwards, an audit found 300 rights that nobody needed."
+  stem: "Which change improves the result MOST?"
+  choices:
+    - { id: a, text: "The managers receive the lists every week", why: "They would confirm even faster.", tempting: "More frequent checks sound better.", when: "It is right for very critical accounts with short lists." }
+    - { id: b, text: "The lists begin with new, unusual and unused rights", correct: true, why: "The managers see what needs a decision, in place of 900 cryptic lines." }
+    - { id: c, text: "The IT department confirms the rights on behalf of the managers", why: "It does not know who needs what for the work.", tempting: "It knows the technical meaning.", when: "It is right for technical accounts." }
+    - { id: d, text: "The attestation is abolished, because it had no effect", why: "Nobody would check the rights any more.", tempting: "Effort without a result should be avoided.", when: "It is not suitable, because the problem is the form." }
+  explanation: "People wave through what they do not understand. Short lists, clear descriptions, the date of last use and the right contact person turn a formality into a check."
+  clues: ["'within two minutes each'"]
+  misconception: attestation-meaning
+  refs: [comptia-sy0-701]
+- id: q-4.6-010
+  topics: [4.6/federation]
+  lesson: 4.6-federation-and-sso#federation
+  style: scenario
+  difficulty: 2
+  seconds: 60
+  scenario: "Students of a university log in to the website of a publisher with their university account. The publisher does not store any passwords for them."
+  stem: "Which role does the university have?"
+  choices:
+    - { id: a, text: "Service provider", why: "It offers the service that is used. This is the publisher.", tempting: "A university offers many services.", when: "It is right for the publisher." }
+    - { id: b, text: "Identity provider", correct: true, why: "It checks the login and confirms it to the publisher." }
+    - { id: c, text: "Certificate authority", why: "It confirms the identity of servers with certificates.", tempting: "It also makes signed statements.", when: "It is right for the certificate of the website." }
+    - { id: d, text: "Data processor", why: "It processes data on behalf of another organization.", tempting: "Personal data is involved.", when: "It is right for a question about data protection." }
+  explanation: "In a federation, the identity provider checks and signs, and the service provider trusts the statement. The password never reaches the service provider."
+  clues: ["'with their university account'"]
+  misconception: sso-vs-federation
+  refs: [comptia-sy0-701]
+- id: q-4.6-011
+  topics: [4.6/federation]
+  lesson: 4.6-federation-and-sso#federation
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  scenario: "An attacker steals the private key with which a company's identity provider signs its statements. 60 online services trust this company."
+  stem: "What can the attacker do?"
+  choices:
+    - { id: a, text: "Only read the public certificates of the services", why: "These certificates are public for everybody anyway.", tempting: "He has stolen something from the area of certificates.", when: "It is right for somebody without the key." }
+    - { id: b, text: "Crack the passwords of the employees more quickly", why: "The key signs statements and has nothing to do with hashes.", tempting: "Both belong to the login.", when: "It is right for a stolen list of hashes." }
+    - { id: c, text: "Log in only to the computer on which the key was stored", why: "The effect reaches much further.", tempting: "He had to be on this computer.", when: "It is right for a local password." }
+    - { id: d, text: "Appear at all 60 services as any employee", correct: true, why: "He can sign statements himself, and the services consider them genuine." }
+  explanation: "Trust is the strength and the greatest risk of a federation. The signing key belongs in a hardware security module, and its use has to be monitored. After a theft, replace the key at all partners."
+  clues: ["'signs its statements'", "'60 online services trust'"]
+  misconception: sso-vs-federation
+  refs: [comptia-sy0-701]
+- id: q-4.6-012
+  topics: [4.6/single-sign-on]
+  lesson: 4.6-federation-and-sso#single-sign-on-sso
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "A hospital wants to introduce single sign-on. A critic says, 'If this one login is stolen, everything is open.'"
+  stem: "Which answer fits BEST?"
+  choices:
+    - { id: a, text: "The one login gets strong protection and replaces many weak ones", correct: true, why: "The risk is real, and it is answered with a strong login. In return, there is one place for blocking." }
+    - { id: b, text: "The critic is wrong, because a single login cannot be stolen", why: "Every login can be stolen in principle.", tempting: "Single sign-on is considered secure.", when: "It is not right for any method." }
+    - { id: c, text: "The critic is right, so each application should keep its own password", why: "People reuse passwords, and on departure, accounts are forgotten.", tempting: "Separate keys sound safer.", when: "It is right for a few especially critical systems." }
+    - { id: d, text: "The password should be known only to the IT department", why: "Then nobody could say who logged in.", tempting: "Fewer people would know it.", when: "It is not suitable for personal accounts." }
+  explanation: "Single sign-on concentrates risk and protection at one place. This makes it worthwhile to protect this place very well: second factor, short validity, monitoring, redundancy."
+  clues: ["'if this one login is stolen'"]
+  misconception: sso-weakens
+  refs: [comptia-sy0-701]
+- id: q-4.6-013
+  topics: [4.6/single-sign-on/lightweight-directory-access-protocol, 4.6/single-sign-on]
+  lesson: 4.6-federation-and-sso#lightweight-directory-access-protocol-ldap
+  style: definition
+  difficulty: 2
+  seconds: 45
+  scenario: "cn=Lena Ortiz,ou=Accounting,dc=fernhill,dc=example"
+  stem: "In which kind of system does such a name appear?"
+  choices:
+    - { id: a, text: "In a firewall rule", why: "It contains addresses, ports and actions.", tempting: "It also names departments in comments.", when: "It is right for permit and deny." }
+    - { id: b, text: "In the header of an email", why: "It contains senders, recipients and signatures.", tempting: "A name and a domain appear in both.", when: "It is right for a message." }
+    - { id: c, text: "In a directory that is queried with LDAP", correct: true, why: "It is a distinguished name with person, unit and domain." }
+    - { id: d, text: "In a list of network routes", why: "It contains networks and next hops.", tempting: "It is also a list of entries.", when: "It is right for a router." }
+  explanation: "cn is the common name, ou the organizational unit, and dc a component of the domain. Applications query such directories for users and groups, today encrypted on port 636."
+  clues: ["cn, ou, dc"]
+  misconception: sso-vs-federation
+  refs: [comptia-sy0-701]
+- id: q-4.6-014
+  topics: [4.6/single-sign-on/security-assertions-markup-language]
+  lesson: 4.6-federation-and-sso#security-assertions-markup-language-saml
+  style: control-selection
+  difficulty: 3
+  seconds: 75
+  scenario: "Employees are to use a partner company's travel portal in the browser with their own company login. The portal expects signed XML statements about the login."
+  stem: "Which technology is used?"
+  choices:
+    - { id: a, text: "SAML", correct: true, why: "The identity provider sends a signed assertion in XML to the service provider." }
+    - { id: b, text: "LDAP over the internet", why: "A directory should not be exposed, and it transfers no signed statements.", tempting: "It checks logins too.", when: "It is right for internal applications." }
+    - { id: c, text: "RADIUS", why: "It is used for access to networks.", tempting: "It also transfers the result of a login.", when: "It is right for wireless networks and VPNs." }
+    - { id: d, text: "SNMPv3", why: "It monitors network devices and connects no portals.", tempting: "It also authenticates.", when: "It is right for a monitoring system." }
+  explanation: "Key words are assertion, XML, identity provider and service provider. The portal has to check the signature, the recipient and the validity."
+  clues: ["'signed XML statements'"]
+  misconception: sso-vs-federation
+  refs: [comptia-sy0-701]
+- id: q-4.6-015
+  topics: [4.6/single-sign-on/open-authorization]
+  lesson: 4.6-federation-and-sso#open-authorization-oauth
+  style: control-selection
+  difficulty: 2
+  seconds: 60
+  scenario: "A photo printing service is to read one folder in a user's online storage. The user does not want to give it her password."
+  stem: "Which technology is made for this?"
+  choices:
+    - { id: a, text: "SAML", why: "It transfers statements about logins between organizations.", tempting: "It also connects two services.", when: "It is right for the login at a partner's portal." }
+    - { id: b, text: "Kerberos", why: "It works with tickets within a domain.", tempting: "It also avoids sending the password.", when: "It is right for a Windows domain." }
+    - { id: c, text: "LDAP", why: "It queries directories with users and groups.", tempting: "It also gives applications access to data.", when: "It is right for internal lookups." }
+    - { id: d, text: "OAuth", correct: true, why: "The service receives a token with a limited permission that can be withdrawn." }
+  explanation: "OAuth is about authorization: what may this application do? The user agrees at her provider, and the token is valid only for this purpose. Check granted permissions from time to time."
+  clues: ["'read one folder'", "'does not want to give it her password'"]
+  misconception: oauth-is-login
+  refs: [comptia-sy0-701, rfc-9700]
+- id: q-4.6-016
+  topics: [4.6/single-sign-on/open-authorization]
+  lesson: 4.6-federation-and-sso#open-authorization-oauth
+  style: next-action
+  difficulty: 4
+  seconds: 100
+  scenario: "An employee gave the application 'Doc Helper' permission to read and send her mail. Deceptive messages have been sent from her mailbox since then. She has changed her password, but it does not stop."
+  stem: "What should be done NEXT?"
+  choices:
+    - { id: a, text: "Change the password again, this time to a longer one", why: "The application does not use the password.", tempting: "The first one may have been too short.", when: "It is right if a password was stolen." }
+    - { id: b, text: "Withdraw the permission of the application", correct: true, why: "The token stays valid until it is withdrawn, regardless of the password." }
+    - { id: c, text: "Turn on a second factor for the mailbox", why: "It protects the login, and the token already exists.", tempting: "It is one of the best protective measures.", when: "It is right as a general measure." }
+    - { id: d, text: "Delete the messages that were sent", why: "The recipients already have them, and new ones follow.", tempting: "It tidies up the mailbox.", when: "It is not suitable, because they are evidence." }
+  explanation: "This is a deceptive permission. The user logged in at the genuine provider and then agreed. In the future, only checked applications should be able to receive permissions."
+  clues: ["'gave the application ... permission'", "password change without effect"]
+  misconception: oauth-is-login
+  refs: [comptia-sy0-701, rfc-9700]
+- id: q-4.6-017
+  topics: [4.6/interoperability]
+  lesson: 4.6-federation-and-sso#interoperability
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "A company compares two online services for expense reports. Both have the same functions and price. Service 1 has only its own accounts. Service 2 supports SAML and creates and blocks accounts automatically."
+  stem: "Why is service 2 the better choice?"
+  choices:
+    - { id: a, text: "It needs no second factor any more", why: "The second factor remains important and applies through the central login.", tempting: "The login becomes simpler.", when: "It is not right for any service." }
+    - { id: b, text: "It stores the passwords of all employees more securely", why: "It never receives the passwords of the employees.", tempting: "Security is indeed better.", when: "It is right for a comparison of hash methods." }
+    - { id: c, text: "It fits into the existing login and its rules", correct: true, why: "Standards make sure that no island with forgotten accounts arises." }
+    - { id: d, text: "It is open source and can be checked by everybody", why: "Nothing is said about the source code.", tempting: "Open standards and open source sound similar.", when: "It is right for software whose code is published." }
+  explanation: "Interoperability means that systems of different manufacturers work together through common standards. In identity management, it decides whether access ends everywhere on the last working day."
+  clues: ["'supports SAML'", "'blocks accounts automatically'"]
+  misconception: sso-vs-federation
+  refs: [comptia-sy0-701]
+- id: q-4.6-018
+  topics: [4.6/interoperability]
+  lesson: 4.6-federation-and-sso#interoperability
+  style: troubleshooting
+  difficulty: 3
+  seconds: 75
+  scenario: "After connecting a new service to the company login, all employees have administrator rights there. The identity provider sends 'group: staff'. In the service, 'staff' means administrators."
+  stem: "What is the cause?"
+  choices:
+    - { id: a, text: "The attributes were mapped wrongly", correct: true, why: "The same word means different things on both sides, and nobody had translated it." }
+    - { id: b, text: "The signature of the statements is invalid", why: "Then nobody could log in at all.", tempting: "Signatures are part of every statement.", when: "It is right for rejected statements." }
+    - { id: c, text: "The employees chose passwords that are too short", why: "The length has no influence on rights.", tempting: "Weak passwords are a frequent finding.", when: "It is right for cracked hashes." }
+    - { id: d, text: "The service does not support a second factor", why: "It would not give anybody more rights.", tempting: "It is an important function.", when: "It is right for a missing protection of the login." }
+  explanation: "Interoperability needs an agreement on the meaning and not only on the format. Test new connections with ordinary accounts, and assign no rights by default."
+  clues: ["'staff' has two meanings"]
+  misconception: direct-permissions
+  refs: [comptia-sy0-701]
+- id: q-4.6-019
+  topics: [4.6/access-controls/mandatory, 4.6/access-controls]
+  lesson: 4.6-access-control-models#mandatory-access-control
+  style: definition
+  difficulty: 2
+  seconds: 60
+  scenario: "In an authority, files carry labels such as 'Secret'. Only persons with a suitable clearance may read them. Not even the author of a file can make exceptions."
+  stem: "Which model is this?"
+  choices:
+    - { id: a, text: "Discretionary access control", why: "There, the author as the owner could decide.", tempting: "The author is mentioned.", when: "It is right if she could share the file." }
+    - { id: b, text: "Role-based access control", why: "It would refer to tasks or departments.", tempting: "Clearances look like roles.", when: "It is right for 'all accountants may'." }
+    - { id: c, text: "Rule-based access control", why: "It would apply the same condition to everybody without labels.", tempting: "Labels are a kind of rule.", when: "It is right for a firewall." }
+    - { id: d, text: "Mandatory access control", correct: true, why: "A central authority sets labels and clearances, and nobody can bypass them." }
+  explanation: "Key words are label, clearance, classification and 'not even the owner'. In addition, a need to know is usually required."
+  clues: ["'labels'", "'not even the author'"]
+  misconception: mac-vs-dac
+  refs: [comptia-sy0-701]
+- id: q-4.6-020
+  topics: [4.6/access-controls/discretionary]
+  lesson: 4.6-access-control-models#discretionary-access-control
+  style: scenario
+  difficulty: 2
+  seconds: 60
+  scenario: "A project manager creates a document in the online storage and decides herself which colleagues may read or edit it."
+  stem: "Which model does she use?"
+  choices:
+    - { id: a, text: "Mandatory access control", why: "A central authority would decide by labels.", tempting: "Access is controlled here too.", when: "It is right for classified information." }
+    - { id: b, text: "Discretionary access control", correct: true, why: "The owner decides at her own discretion." }
+    - { id: c, text: "Attribute-based access control", why: "Several properties would be checked automatically.", tempting: "Colleagues have properties such as a department.", when: "It is right for conditions such as device and place." }
+    - { id: d, text: "Time-of-day restrictions", why: "No time is mentioned in the case.", tempting: "They are often combined with other models.", when: "It is right for access only during working hours." }
+  explanation: "This model is flexible and depends on the care of each person. A typical accident is a link that everybody in the world can open."
+  clues: ["'decides herself'"]
+  misconception: mac-vs-dac
+  refs: [comptia-sy0-701]
+- id: q-4.6-021
+  topics: [4.6/access-controls/role-based]
+  lesson: 4.6-access-control-models#role-based-access-control
+  style: control-selection
+  difficulty: 2
+  seconds: 60
+  scenario: "A supermarket chain has 9,000 employees and a high turnover. All cashiers need the same rights, and so do all warehouse workers."
+  stem: "Which model fits BEST?"
+  choices:
+    - { id: a, text: "Discretionary access control", why: "9,000 people would be managed by single owners.", tempting: "It is simple for each individual.", when: "It is right for sharing one's own documents." }
+    - { id: b, text: "Mandatory access control", why: "Labels and clearances would be far too much effort.", tempting: "It is the strictest model.", when: "It is right for classified information." }
+    - { id: c, text: "Role-based access control", correct: true, why: "The task decides, and new employees only receive a role." }
+    - { id: d, text: "One shared account for each supermarket", why: "Nobody could say afterwards who did what.", tempting: "It would need the least effort.", when: "It is not suitable in any company." }
+  explanation: "Many people with the same tasks and frequent changes are the classic case for roles. Joining and leaving mean one assignment and not dozens of single permissions."
+  clues: ["'same rights'", "'high turnover'"]
+  misconception: rbac-rubac
+  refs: [comptia-sy0-701]
+- id: q-4.6-022
+  topics: [4.6/access-controls/rule-based]
+  lesson: 4.6-access-control-models#rule-based-access-control
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  scenario: "A system locks every account for 15 minutes after five wrong passwords. It does not matter who the person is or which job she has."
+  stem: "Which kind of access control is this?"
+  choices:
+    - { id: a, text: "Rule-based", correct: true, why: "A condition applies to everybody in the same way." }
+    - { id: b, text: "Role-based", why: "The job of the person would have to matter here.", tempting: "Both are often shortened to the same letters.", when: "It is right for 'nurses may read'." }
+    - { id: c, text: "Discretionary", why: "An owner would have to decide.", tempting: "Somebody has set the number five.", when: "It is right for sharing a file." }
+    - { id: d, text: "Mandatory", why: "Labels and clearances would have to exist.", tempting: "The lock is enforced for everybody.", when: "It is right for classified files." }
+  explanation: "Rule-based and role-based are easily confused. Ask whether the text speaks of a job or of a condition. Firewalls and access lists are the best-known examples of rules."
+  clues: ["'does not matter ... which job she has'"]
+  misconception: rbac-rubac
+  refs: [comptia-sy0-701]
+- id: q-4.6-023
+  topics: [4.6/access-controls/attribute-based]
+  lesson: 4.6-access-control-models#attribute-based-access-control
+  style: scenario
+  difficulty: 3
+  seconds: 75
+  scenario: "A document can be opened only if the employee belongs to the legal department, uses a managed laptop, is in the country and has logged in with a second factor."
+  stem: "Which model is described?"
+  choices:
+    - { id: a, text: "Role-based access control", why: "It would look only at the department.", tempting: "The department is mentioned.", when: "It is right for the first condition alone." }
+    - { id: b, text: "Attribute-based access control", correct: true, why: "Properties of person, device and environment are evaluated together." }
+    - { id: c, text: "Discretionary access control", why: "Nobody decides here as the owner.", tempting: "It also concerns documents.", when: "It is right if the author chose the readers." }
+    - { id: d, text: "Mandatory access control", why: "No label or clearance is mentioned.", tempting: "The conditions are strict.", when: "It is right for 'Secret'." }
+  explanation: "Several conditions connected with 'and' point to attributes. The model is precise and reacts to the situation. Its weakness is wrong or outdated attributes."
+  clues: ["four conditions of different kinds"]
+  misconception: rbac-rubac
+  refs: [comptia-sy0-701, nist-sp-800-162]
+- id: q-4.6-024
+  topics: [4.6/access-controls/time-of-day-restrictions]
+  lesson: 4.6-access-control-models#time-of-day-restrictions
+  style: control-selection
+  difficulty: 2
+  seconds: 60
+  scenario: "In a shop, cash registers were used at 2 a.m. with stolen passwords. The shop is open from 8 a.m. to 8 p.m."
+  stem: "Which additional measure limits this MOST directly?"
+  choices:
+    - { id: a, text: "A longer password for each cash register", why: "A stolen password works regardless of its length.", tempting: "Longer passwords are better in general.", when: "It is right against guessing." }
+    - { id: b, text: "Separation of duties", why: "It distributes critical tasks among people.", tempting: "It prevents fraud by one person.", when: "It is right for orders and payments." }
+    - { id: c, text: "A second cash register", why: "It would be just as reachable at night.", tempting: "It would shorten the queues.", when: "It is right for more customers." }
+    - { id: d, text: "Time-of-day restrictions", correct: true, why: "Logins outside business hours are rejected, and each attempt triggers an alarm." }
+  explanation: "The restriction makes stolen passwords worthless at certain times and creates a clear signal. Plan exceptions, for example for the yearly inventory at night."
+  clues: ["'2 a.m.'", "'open from 8 a.m. to 8 p.m.'"]
+  misconception: least-privilege-once
+  refs: [comptia-sy0-701]
+- id: q-4.6-025
+  topics: [4.6/access-controls/least-privilege, 4.6/access-controls]
+  lesson: 4.6-access-control-models#least-privilege
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "A web application only has to read free appointments. Its account in the database may read, change and delete all tables, including patients' data."
+  stem: "Which principle is violated, and what is the consequence?"
+  choices:
+    - { id: a, text: "Least privilege: an attack would open all data", correct: true, why: "The account has far more rights than the task needs." }
+    - { id: b, text: "Availability: the application will become slow", why: "Rights do not influence the speed.", tempting: "The database is used heavily.", when: "It is right for missing capacity." }
+    - { id: c, text: "Non-repudiation: nobody can prove who asked", why: "It concerns the proof of actions and not the rights.", tempting: "A shared account is used here.", when: "It is right for a missing signature." }
+    - { id: d, text: "Obfuscation: the names of the tables are readable", why: "Concealed names would not limit the rights.", tempting: "It is also a protective measure.", when: "It is right for hidden data in tests." }
+  explanation: "Least privilege also applies to programs. The right account may read one view with free appointments. Then even a successful injection delivers only free appointments."
+  clues: ["'only has to read free appointments'"]
+  misconception: least-privilege-once
+  refs: [comptia-sy0-701, nist-sp-800-53r5]
+- id: q-4.6-026
+  topics: [4.6/multifactor-authentication, 4.6/multifactor-authentication/factors]
+  lesson: 4.6-multifactor-authentication#factors
+  style: best-answer
+  difficulty: 2
+  seconds: 60
+  stem: "Which login is multifactor authentication?"
+  choices:
+    - { id: a, text: "A password and the answer to a security question", why: "Both are knowledge, so it is only one factor.", tempting: "Two inputs are required.", when: "It is two steps with one factor." }
+    - { id: b, text: "A fingerprint and a scan of the iris", why: "Both are features of the body.", tempting: "Two modern methods are used.", when: "It is right for a higher accuracy of biometrics." }
+    - { id: c, text: "A smart card and a PIN", correct: true, why: "Possession and knowledge are two different kinds." }
+    - { id: d, text: "A password and a PIN that were sent by letter", why: "Both are knowledge, however they were delivered.", tempting: "A letter is an object that you have.", when: "It is right for the first delivery of login data." }
+  explanation: "Count the kinds and not the steps: know, have, are, somewhere. Two proofs of the same kind can be stolen in the same way."
+  clues: ["different kinds of proof"]
+  misconception: two-of-same-factor
+  refs: [comptia-sy0-701, nist-sp-800-63b-4]
+- id: q-4.6-027
+  topics: [4.6/multifactor-authentication/factors/something-you-know, 4.6/multifactor-authentication/factors/something-you-have]
+  lesson: 4.6-multifactor-authentication#something-you-have
+  style: comparison
+  difficulty: 2
+  seconds: 60
+  scenario: "An employee withdraws money at a machine with a bank card and a PIN."
+  stem: "Which factors does she use?"
+  choices:
+    - { id: a, text: "Something you know, twice", why: "The card is an object and not knowledge.", tempting: "She has to remember the PIN.", when: "It is right for password and PIN." }
+    - { id: b, text: "Something you have and something you know", correct: true, why: "The card is possession, and the PIN is knowledge." }
+    - { id: c, text: "Something you are and something you have", why: "No feature of the body is checked.", tempting: "The card belongs to a person.", when: "It is right for a fingerprint and a card." }
+    - { id: d, text: "Somewhere you are and something you know", why: "The place of the machine is not checked as proof.", tempting: "She stands at a certain place.", when: "It is right for login only from the office." }
+  explanation: "The bank card is the oldest widespread example of two factors. A thief needs both: the card alone or the PIN alone is not enough."
+  clues: ["'bank card'", "'PIN'"]
+  misconception: two-of-same-factor
+  refs: [comptia-sy0-701]
+- id: q-4.6-028
+  topics: [4.6/multifactor-authentication/factors/something-you-are, 4.6/multifactor-authentication/implementations/biometrics]
+  lesson: 4.6-multifactor-authentication#biometrics
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "A company wants to store the fingerprints of all employees in a central database, so that they can be used for all applications."
+  stem: "What is the most important objection?"
+  choices:
+    - { id: a, text: "Fingerprints change every few months", why: "They remain practically the same for life.", tempting: "Injuries can change them for a time.", when: "It is right for voices during an illness." }
+    - { id: b, text: "Fingerprints are something you have", why: "They are a feature of the body.", tempting: "You always carry them with you.", when: "It is not right for biometrics." }
+    - { id: c, text: "Fingerprints cannot be compared by computers", why: "This has been possible for decades.", tempting: "The comparison is never perfect.", when: "It is not right." }
+    - { id: d, text: "Stolen fingerprints cannot be replaced", correct: true, why: "A central database is a valuable target, and the harm is permanent." }
+  explanation: "It is better if the template stays in the device and only unlocks a key there. Then no central place has it, and the application receives only a cryptographic answer."
+  clues: ["'central database'"]
+  misconception: biometrics-secret
+  refs: [comptia-sy0-701]
+- id: q-4.6-029
+  topics: [4.6/multifactor-authentication/implementations/biometrics, 4.6/multifactor-authentication/implementations]
+  lesson: 4.6-multifactor-authentication#biometrics
+  style: calculation
+  difficulty: 4
+  seconds: 90
+  scenario: "Two fingerprint readers are compared at the same setting level:  \nReader 1: false acceptance 0.4%, false rejection 0.4%  \nReader 2: false acceptance 2%, false rejection 2%"
+  stem: "Which statement is right?"
+  choices:
+    - { id: a, text: "Reader 1 is better, because its crossover error rate is lower", correct: true, why: "Both rates are equal at 0.4 percent, which is the crossover point." }
+    - { id: b, text: "Reader 2 is better, because its crossover error rate is higher", why: "A higher rate means more errors.", tempting: "Higher numbers often stand for quality.", when: "It is right for a rate of correct matches." }
+    - { id: c, text: "Both are equal, because acceptance and rejection are the same in each", why: "The values within a reader are equal, and those of the two readers are not.", tempting: "The symmetry looks similar.", when: "It is right for two readers with the same percentages." }
+    - { id: d, text: "Reader 1 is worse, because it rejects nobody", why: "According to the figures, it rejects 0.4 percent.", tempting: "Its rejection rate is small.", when: "It is not right for these figures." }
+  explanation: "The crossover error rate is the point at which both kinds of error are equally frequent. It serves to compare systems, and low is good. Afterwards, you set the chosen one more strictly or more generously."
+  clues: ["equal rates mark the crossover point"]
+  misconception: biometrics-secret
+  refs: [comptia-sy0-701]
+- id: q-4.6-030
+  topics: [4.6/multifactor-authentication/implementations/biometrics]
+  lesson: 4.6-multifactor-authentication#biometrics
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  scenario: "At a data center, a stranger was let in by the biometric door. At a gym, members complain that the reader often does not recognize them."
+  stem: "Which error rates are concerned?"
+  choices:
+    - { id: a, text: "False rejection at the data center, false acceptance at the gym", why: "It is exactly the other way round.", tempting: "Both terms appear in both cases.", when: "It is right if the two places are exchanged." }
+    - { id: b, text: "False acceptance in both cases", why: "The members of the gym are authorized and are rejected.", tempting: "Both are errors of the reader.", when: "It is right if strangers got into both." }
+    - { id: c, text: "False acceptance at the data center, false rejection at the gym", correct: true, why: "A stranger was accepted, and authorized people are rejected." }
+    - { id: d, text: "The crossover error rate in both cases", why: "It is a value for comparing systems and not a single event.", tempting: "It belongs to the same subject.", when: "It is right for the choice of a device." }
+  explanation: "False acceptance is a security problem, and false rejection is a nuisance. A data center sets the reader strictly, and a gym sets it generously."
+  clues: ["'stranger was let in'", "'does not recognize them'"]
+  misconception: biometrics-secret
+  refs: [comptia-sy0-701]
+- id: q-4.6-031
+  topics: [4.6/multifactor-authentication/implementations/hard-soft-authentication-tokens]
+  lesson: 4.6-multifactor-authentication#hard-and-soft-authentication-tokens
+  style: comparison
+  difficulty: 2
+  seconds: 60
+  scenario: "An application on the phone shows a six-digit code that changes every 30 seconds. It also works in airplane mode."
+  stem: "How is this method described correctly?"
+  choices:
+    - { id: a, text: "Hard token with a counter", why: "It is an application, and the code changes with time.", tempting: "It also shows codes.", when: "It is right for a device with a button." }
+    - { id: b, text: "Soft token with a time-based code", correct: true, why: "It is software and calculates the code from a shared secret and the time." }
+    - { id: c, text: "Push message with number comparison", why: "It would need a connection to the network.", tempting: "It also appears on the phone.", when: "It is right for a request that you confirm." }
+    - { id: d, text: "Passkey", why: "A passkey shows no code at any time.", tempting: "It is also on the phone.", when: "It is right for a login with a finger and without a password." }
+  explanation: "TOTP stands for time-based one-time password. If the clock of the phone is wrong, the codes do not match. HOTP uses a counter in place of time."
+  clues: ["'changes every 30 seconds'", "'application'"]
+  misconception: all-mfa-equal
+  refs: [comptia-sy0-701]
+- id: q-4.6-032
+  topics: [4.6/multifactor-authentication/implementations/hard-soft-authentication-tokens, 4.6/multifactor-authentication]
+  lesson: 4.6-multifactor-authentication#the-strength-at-a-glance
+  style: next-action
+  difficulty: 3
+  seconds: 90
+  scenario: "An employee reports 40 login requests on her phone during the night. She did not confirm any. The system uses simple 'Yes or No' messages."
+  stem: "What does this mean, and what should be done NEXT?"
+  choices:
+    - { id: a, text: "The phone is defective, so it should be replaced", why: "The requests come from real login attempts.", tempting: "So many messages look like a fault.", when: "It is right for a device with other problems too." }
+    - { id: b, text: "The second factor has failed, so it should be turned off", why: "It has just prevented the access.", tempting: "It is a nuisance for the employee.", when: "It is not suitable, because the password alone would then be enough." }
+    - { id: c, text: "It was an update of the application, so nothing has to be done", why: "Updates do not trigger login requests.", tempting: "Updates often take place at night.", when: "It is right for a message about a new version." }
+    - { id: d, text: "Somebody has her password, so it should be changed at once", correct: true, why: "The request appears only after a correct password. The attacker counts on fatigue." }
+  explanation: "This attack is called MFA fatigue. After the immediate step, introduce number comparison, limit the requests, and examine where the password was lost."
+  clues: ["40 requests at night"]
+  misconception: all-mfa-equal
+  refs: [comptia-sy0-701]
+- id: q-4.6-033
+  topics: [4.6/multifactor-authentication/implementations/security-keys]
+  lesson: 4.6-multifactor-authentication#security-keys
+  style: control-selection
+  difficulty: 3
+  seconds: 75
+  scenario: "An attacker uses a deceptive page that passes passwords and codes on to the real page in real time. A company wants a method that stops this, even if the user does not notice the wrong address."
+  stem: "Which method fits BEST?"
+  choices:
+    - { id: a, text: "Security keys with FIDO2", correct: true, why: "The key signs only for the address at which it was registered." }
+    - { id: b, text: "Codes from an application", why: "The code is passed on within seconds.", tempting: "They work without a network.", when: "It is right against stolen passwords from data thefts." }
+    - { id: c, text: "Codes by text message", why: "They can be passed on too, and phone numbers can be taken over.", tempting: "They are easy to introduce.", when: "It is right if nothing better is possible." }
+    - { id: d, text: "Security questions", why: "They are knowledge that can be passed on just as easily.", tempting: "They add a further step.", when: "It is not suitable any more as a factor." }
+  explanation: "Phishing-resistant means that the method itself checks the address of the page. Security keys, passkeys and smart cards with certificates do this."
+  clues: ["'in real time'", "'even if the user does not notice'"]
+  misconception: all-mfa-equal
+  refs: [comptia-sy0-701, nist-63b-4-authenticators]
+- id: q-4.6-034
+  topics: [4.6/multifactor-authentication/implementations/security-keys]
+  lesson: 4.6-multifactor-authentication#security-keys
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  scenario: "A company gives each administrator one security key. After three months, one key is lost, and the administrator cannot work for two days."
+  stem: "What should have been planned?"
+  choices:
+    - { id: a, text: "A text message as a permanent second way for everybody", why: "Attackers would choose exactly this weaker way.", tempting: "It is quickly available.", when: "It is right for accounts with low protection needs." }
+    - { id: b, text: "The same key pair on all keys of the company", why: "The private key must not leave the device, and a loss would affect everybody.", tempting: "Every key could then replace another one.", when: "It is not possible with FIDO2 keys." }
+    - { id: c, text: "A second registered key for each person, stored safely", correct: true, why: "The reserve is as strong as the first key and is available at once." }
+    - { id: d, text: "A security key without any registration", why: "It has to be registered to be recognized.", tempting: "It would be simpler to give out.", when: "It is not right for any service." }
+  explanation: "The way back must be as strong as the login. Two keys for each person, or a reset with identity proofing in person, close the gap. Remove the lost key from the account."
+  clues: ["'one security key'", "'lost'"]
+  misconception: all-mfa-equal
+  refs: [comptia-sy0-701]
+- id: q-4.6-035
+  topics: [4.6/multifactor-authentication/factors/somewhere-you-are]
+  lesson: 4.6-multifactor-authentication#somewhere-you-are
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "A company permits access to a system with only a password if the login comes from its own country."
+  stem: "Which assessment is right?"
+  choices:
+    - { id: a, text: "The country is a strong second factor, because nobody can change it", why: "With a VPN, anybody can appear to be in the country.", tempting: "The place is one of the four factors.", when: "It is right for a connection that can be proven physically." }
+    - { id: b, text: "The country is only a supporting signal", correct: true, why: "It can be deceived. It is useful as a reason for an additional check." }
+    - { id: c, text: "The country is something you know", why: "Knowledge is a password or PIN.", tempting: "Everybody knows where she is.", when: "It is not right for this factor." }
+    - { id: d, text: "The country is useless and should never be evaluated", why: "Unusual countries are a valuable warning sign.", tempting: "It can be deceived.", when: "It is not right, because signals add up." }
+  explanation: "The place helps with decisions: known place, normal login. New place, additional check. As the only addition to the password, it is too weak."
+  clues: ["'only a password'", "'its own country'"]
+  misconception: two-of-same-factor
+  refs: [comptia-sy0-701]
+- id: q-4.6-036
+  topics: [4.6/password-concepts/password-best-practices/length, 4.6/password-concepts/password-best-practices/complexity, 4.6/password-concepts/password-best-practices]
+  lesson: 4.6-passwords-and-passwordless#length
+  style: best-answer
+  difficulty: 2
+  seconds: 60
+  scenario: "A company wants to strengthen passwords against cracking after a theft of hashes. It can change exactly one rule."
+  stem: "Which change helps MOST?"
+  choices:
+    - { id: a, text: "Increase the minimum length from 8 to 15 characters", correct: true, why: "Each additional character multiplies the number of possibilities." }
+    - { id: b, text: "Demand one additional special character within the same 8 characters", why: "People add it predictably at the end, and the length stays the same.", tempting: "More kinds of characters mean more possibilities.", when: "It is right as an addition for random passwords." }
+    - { id: c, text: "Demand a change every 30 days in place of every 90 days", why: "It leads to simple patterns and does not slow down cracking.", tempting: "A cracked password would be valid for a shorter time.", when: "It is not recommended today." }
+    - { id: d, text: "Forbid pasting into the password field", why: "It hinders password managers and has no effect on hashes.", tempting: "It seems to stop automatic tools.", when: "It is not suitable." }
+  explanation: "Length beats complexity. In addition, compare new passwords with lists of stolen ones, because a long but frequent password is worthless too."
+  clues: ["'against cracking'", "'exactly one rule'"]
+  misconception: complexity-over-length
+  refs: [comptia-sy0-701, nist-63b-4-authenticators]
+- id: q-4.6-037
+  topics: [4.6/password-concepts/password-best-practices/reuse]
+  lesson: 4.6-passwords-and-passwordless#reuse
+  style: scenario
+  difficulty: 2
+  seconds: 60
+  scenario: "An online shop loses the login data of its customers. A day later, attackers log in to the mailboxes of 300 of these customers."
+  stem: "Which habit made this possible?"
+  choices:
+    - { id: a, text: "The customers had chosen passwords that were too long", why: "A longer password never makes such a theft easier.", tempting: "Long passwords are sometimes written down.", when: "It is not right for any attack." }
+    - { id: b, text: "The customers had used the mailbox for too many years", why: "The age of the mailbox plays no role.", tempting: "Old accounts often have weak protection.", when: "It is right for accounts without a second factor." }
+    - { id: c, text: "The customers used a password manager", why: "It would have created a different password everywhere.", tempting: "All passwords are then in one place.", when: "It is right if the manager itself was attacked." }
+    - { id: d, text: "The customers used the same password in both places", correct: true, why: "The attackers simply tried the stolen data elsewhere." }
+  explanation: "This attack is called credential stuffing. The remedies are a different password for each service, a password manager and a second factor."
+  clues: ["'a day later'", "two different services"]
+  misconception: manager-single-risk
+  refs: [comptia-sy0-701]
+- id: q-4.6-038
+  topics: [4.6/password-concepts/password-best-practices/reuse, 4.6/password-concepts/password-best-practices/age]
+  lesson: 4.6-passwords-and-passwordless#age
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "A system remembers the last 10 passwords. An employee changes his password 11 times in five minutes, to be able to keep his old one."
+  stem: "Which setting prevents this?"
+  choices:
+    - { id: a, text: "A maximum password age", why: "It forces a change and does not limit the number of changes.", tempting: "It also concerns the time.", when: "It is right for enforcing a regular change." }
+    - { id: b, text: "A minimum password age", correct: true, why: "The next change is possible only after, for example, one day." }
+    - { id: c, text: "A greater minimum length", why: "The old password may be long enough.", tempting: "It is the most effective setting in general.", when: "It is right against cracking." }
+    - { id: d, text: "A lock after five failed attempts", why: "Nothing would be locked, because no attempt has failed.", tempting: "It also limits actions.", when: "It is right against guessing." }
+  explanation: "History, minimum age and maximum age belong together. The history prevents the old password, and the minimum age prevents going around the history."
+  clues: ["'11 times in five minutes'"]
+  misconception: regular-change
+  refs: [comptia-sy0-701]
+- id: q-4.6-039
+  topics: [4.6/password-concepts/password-best-practices/expiration]
+  lesson: 4.6-passwords-and-passwordless#expiration
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "A manager wants to introduce a forced change of passwords every 30 days. A second factor is in use, and there is no sign of a theft."
+  stem: "What do the current recommendations of NIST say?"
+  choices:
+    - { id: a, text: "Change every 30 days, because this is the safest interval", why: "No interval is recommended any more.", tempting: "It was common in many companies for a long time.", when: "It is right if a contract demands it." }
+    - { id: b, text: "Never change a password, not even after a theft", why: "After a theft, it has to be changed at once.", tempting: "A regular change is rejected.", when: "It is not right." }
+    - { id: c, text: "Change only if there is a sign that the password was stolen", correct: true, why: "Forced regular changes lead to weak and predictable passwords." }
+    - { id: d, text: "Change only the special characters every 30 days", why: "This is exactly the kind of pattern that attackers expect.", tempting: "It would be easy to remember.", when: "It is not suitable." }
+  explanation: "People turn Summer into Autumn. A stolen password is used at once, so a change after weeks comes too late. If a regulation demands regular changes, it has to be followed nevertheless."
+  clues: ["'current recommendations'", "'no sign of a theft'"]
+  misconception: regular-change
+  refs: [comptia-sy0-701, nist-sp-800-63b-4]
+- id: q-4.6-040
+  topics: [4.6/password-concepts/password-managers, 4.6/password-concepts]
+  lesson: 4.6-passwords-and-passwordless#password-managers
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "A colleague refuses to use a password manager: 'If it is hacked, all my passwords are gone.' He uses the same password for 30 services."
+  stem: "Which answer is BEST?"
+  choices:
+    - { id: a, text: "He is right, and he should keep using his method", why: "One theft from any of the 30 services opens all others.", tempting: "A central store does have a risk.", when: "It is not suitable, because his method is the greater risk." }
+    - { id: b, text: "A password manager can never be attacked", why: "There have been thefts from providers.", tempting: "The data is encrypted.", when: "It is not right for any product." }
+    - { id: c, text: "One well-protected vault is safer than one password in 30 places", correct: true, why: "With a long main password and a second factor, even stolen data is hardly usable." }
+    - { id: d, text: "He should write the 30 passwords into an unprotected document", why: "Whoever reads the document has everything.", tempting: "They would then at least be different.", when: "A list on paper in a safe can be suitable for a few emergencies." }
+  explanation: "Take the objection seriously and compare honestly. A manager also enters passwords only at the stored address, which gives a warning on deceptive pages."
+  clues: ["'the same password for 30 services'"]
+  misconception: manager-single-risk
+  refs: [comptia-sy0-701]
+- id: q-4.6-041
+  topics: [4.6/password-concepts/passwordless]
+  lesson: 4.6-passwords-and-passwordless#passwordless
+  style: definition
+  difficulty: 3
+  seconds: 75
+  scenario: "A website stores only a public key for each user. To log in, the user unlocks her phone with a finger, and the phone signs a random number for exactly this website."
+  stem: "What is this method called?"
+  choices:
+    - { id: a, text: "A passkey", correct: true, why: "It is a passwordless method with a key pair for each website." }
+    - { id: b, text: "A password vault", why: "It stores privileged passwords of a company.", tempting: "It also avoids typing passwords.", when: "It is right for administrator accounts." }
+    - { id: c, text: "A time-based one-time password", why: "It uses a shared secret and shows a code.", tempting: "It also works with the phone.", when: "It is right for a code that changes every 30 seconds." }
+    - { id: d, text: "Single sign-on", why: "It is one login for several applications.", tempting: "It also reduces passwords.", when: "It is right for the connection of applications." }
+  explanation: "The theft of the server's data is useless, because the public key is not secret. It resists deceptive pages, because the key belongs to the genuine address. The finger never leaves the phone."
+  clues: ["'only a public key'", "'for exactly this website'"]
+  misconception: biometrics-secret
+  refs: [comptia-sy0-701]
+- id: q-4.6-042
+  topics: [4.6/password-concepts/passwordless]
+  lesson: 4.6-passwords-and-passwordless#passwordless
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  scenario: "A bank has introduced passkeys. The function 'Lost access?' still sends a code by text message, with which anybody can set up a new passkey."
+  stem: "What is the weak point?"
+  choices:
+    - { id: a, text: "The passkeys are too short", why: "Their length is sufficient and is set by the standard.", tempting: "Length is important for passwords.", when: "It is right for passwords." }
+    - { id: b, text: "The public keys on the server could be stolen", why: "They are not secret and useless to a thief.", tempting: "Theft from servers is frequent.", when: "It is right for password hashes." }
+    - { id: c, text: "The fingerprint of the customer is sent to the bank", why: "The fingerprint stays in the device and only unlocks the key.", tempting: "It is used to unlock.", when: "It is not right for passkeys." }
+    - { id: d, text: "The way back is weaker than the login", correct: true, why: "An attacker chooses the text message and not the passkey." }
+  explanation: "A login is as strong as its weakest way in. The way back needs a second passkey, a recovery code on paper, or a personal check of identity."
+  clues: ["'still sends a code by text message'"]
+  misconception: all-mfa-equal
+  refs: [comptia-sy0-701]
+- id: q-4.6-043
+  topics: [4.6/privileged-access-management-tools/just-in-time-permissions, 4.6/privileged-access-management-tools]
+  lesson: 4.6-privileged-access#just-in-time-permissions
+  style: control-selection
+  difficulty: 3
+  seconds: 75
+  scenario: "Twelve administrators have domain administrator rights around the clock. On average, each one needs them two hours a week."
+  stem: "Which measure reduces the risk MOST?"
+  choices:
+    - { id: a, text: "A longer password for all twelve accounts", why: "The rights would still be permanent.", tempting: "Strong passwords are important for them.", when: "It is right as a basis." }
+    - { id: b, text: "Rights that are granted on request for the duration of the task", correct: true, why: "For most of the time, a stolen account would be an ordinary one." }
+    - { id: c, text: "One shared account in place of twelve", why: "Nobody could say who did what.", tempting: "The number of privileged accounts would fall.", when: "It is not suitable." }
+    - { id: d, text: "A yearly confirmation that all twelve still work in the company", why: "Between two checks, the rights remain permanent.", tempting: "Regular checks are right.", when: "It is right as an attestation in addition." }
+  explanation: "Just-in-time permissions replace a permanent state with single, recorded events. Approval must be fast, also at night. Otherwise, people find ways around it."
+  clues: ["'around the clock'", "'two hours a week'"]
+  misconception: admin-all-day
+  refs: [comptia-sy0-701]
+- id: q-4.6-044
+  topics: [4.6/privileged-access-management-tools/password-vaulting]
+  lesson: 4.6-privileged-access#password-vaulting
+  style: control-selection
+  difficulty: 3
+  seconds: 75
+  scenario: "40 network devices each have a local emergency account. The passwords are in a spreadsheet. The company wants to control who takes them out and to make them worthless after use."
+  stem: "Which tool fits BEST?"
+  choices:
+    - { id: a, text: "The password manager in the browser of each administrator", why: "It belongs to a person and controls and changes nothing.", tempting: "It stores passwords encrypted.", when: "It is right for personal logins." }
+    - { id: b, text: "A longer file name for the spreadsheet", why: "A name does not protect the content.", tempting: "Attackers search for typical names.", when: "It is not suitable." }
+    - { id: c, text: "A vault for privileged passwords", correct: true, why: "It hands them out after approval, records this and changes them afterwards." }
+    - { id: d, text: "A passkey for each network device", why: "Most network devices do not support it for local accounts.", tempting: "It is the strongest login.", when: "It is right for the login of people to web services." }
+  explanation: "Vaulting means: store, hand out, record, rotate. Many vaults log the administrator in without showing the password, and record the session."
+  clues: ["'control who takes them out'", "'worthless after use'"]
+  misconception: vault-vs-manager
+  refs: [comptia-sy0-701]
+- id: q-4.6-045
+  topics: [4.6/privileged-access-management-tools/ephemeral-credentials]
+  lesson: 4.6-privileged-access#ephemeral-credentials
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  scenario: "A program accesses a cloud storage area with an access key that was created three years ago. The key was found in the public source code today. After the key has been invalidated, the company wants to avoid such cases permanently."
+  stem: "Which solution is BEST?"
+  choices:
+    - { id: a, text: "A new permanent key that is stored in the source code in encrypted form", why: "The key for decrypting would have to be stored somewhere too.", tempting: "Encryption protects content.", when: "It is right for data and not for this problem." }
+    - { id: b, text: "A new key with administrator rights and a longer name", why: "The harm of the next loss would be even greater.", tempting: "It would be unique.", when: "It is not suitable." }
+    - { id: c, text: "A written instruction not to publish source code", why: "Mistakes happen in spite of instructions.", tempting: "Training is useful.", when: "It is right as an addition, together with automatic checks." }
+    - { id: d, text: "A role with credentials that expire after an hour", correct: true, why: "There is no permanent key any more that could be lost." }
+  explanation: "Ephemeral credentials are created for the task and are worthless shortly afterwards. In addition, limit the role to this storage area, and search for keys before each upload."
+  clues: ["'created three years ago'", "'permanently'"]
+  misconception: admin-all-day
+  refs: [comptia-sy0-701]
+- id: q-4.6-046
+  topics: [4.6/privileged-access-management-tools]
+  lesson: 4.6-privileged-access#emergency-access
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  scenario: "The login service and the vault run on the same server cluster. It fails at night. No administrator can log in to repair it."
+  stem: "What was missing?"
+  choices:
+    - { id: a, text: "An independent emergency access", correct: true, why: "A break glass account in the safe, monitored and tested, leads in when all else fails." }
+    - { id: b, text: "A second vault on the same server cluster", why: "It would have failed together with the first one.", tempting: "Redundancy is right in principle.", when: "It is right on a separate system at another place." }
+    - { id: c, text: "Permanent administrator rights for all employees", why: "It would be a constant danger to solve a rare problem.", tempting: "Somebody would certainly have been able to log in.", when: "It is not suitable." }
+    - { id: d, text: "A longer validity of the sessions of all users", why: "Existing sessions would perhaps last longer, but nobody could rely on this.", tempting: "Logged-in users could continue to work.", when: "It is not suitable as an emergency plan." }
+  explanation: "Every protection of access needs a planned way for its own failure. Each use of the emergency account triggers an alarm, and afterwards its password is changed. Test it twice a year."
+  clues: ["'on the same server cluster'"]
+  misconception: vault-vs-manager
+  refs: [comptia-sy0-701]

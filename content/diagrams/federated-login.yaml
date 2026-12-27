@@ -1,0 +1,21 @@
+id: federated-login
+title: A login across organizations
+alt: A student opens the publisher's website, which is the service provider. It sends her to the university, which is the identity provider. She logs in there with password and second factor. The university returns a signed statement. The student's browser brings it to the publisher, which checks the signature and grants access. The two organizations agreed on trust and exchanged keys beforehand.
+width: 760
+height: 340
+nodes:
+  - { id: u, label: "Student", sub: "with her browser", x: 14, y: 132, w: 170, h: 66, tone: plain }
+  - { id: sp, label: "Publisher", sub: "service provider", x: 536, y: 14, w: 210, h: 66, tone: two }
+  - { id: idp, label: "University", sub: "identity provider", x: 536, y: 252, w: 210, h: 66, tone: accent }
+edges:
+  - { id: s1, from: u, to: sp, via: [[99, 47]], label: "1. open, 2. 'log in at home'", labelAt: [316, 34] }
+  - { id: s3, from: u, to: idp, via: [[99, 285]], label: "3. password and second factor", labelAt: [316, 272] }
+  - { id: s4, from: idp, to: u, label: "4. signed statement", labelAt: [446, 210], dashed: true }
+  - { id: s5, from: u, to: sp, label: "5. bring the statement", labelAt: [446, 124] }
+  - { id: t, from: sp, to: idp, both: true, dashed: true, label: "trust, keys", labelAt: [688, 168] }
+steps:
+  - { title: "1. Trust beforehand", text: "The two organizations agreed on this and exchanged keys. Without this step, no statement would be accepted.", show: [sp, t, idp] }
+  - { title: "2. Redirect", text: "The student opens the publisher's page. It sends her to her own university for the login.", show: [u, s1, sp] }
+  - { title: "3. Login at home", text: "She enters her password and second factor at the university. The publisher sees nothing of this.", show: [u, s3, idp] }
+  - { title: "4. Signed statement", text: "The university confirms: this is a student of ours. It signs this and limits the validity to a few minutes.", show: [idp, s4, u] }
+  - { title: "5. Access", text: "The browser brings the statement to the publisher. It checks the signature, the recipient and the time, and then grants access.", show: [u, s5, sp, t, idp] }
