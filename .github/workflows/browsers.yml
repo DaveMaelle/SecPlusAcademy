@@ -1,0 +1,32 @@
+# The complete journey in the engines of Chrome, Firefox and Safari, against a throw-away database on the runner.
+name: Browsers
+on: { push: { branches: [main, browsers] }, workflow_dispatch: {} }
+permissions: { contents: read }
+concurrency: { group: "browsers-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  journey:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy: { fail-fast: false, matrix: { browser: [chromium, firefox, webkit] } }
+    env: { STACK_BIN: /tmp/stack, BROWSER: "${{ matrix.browser }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Fetch Supabase Auth, PostgREST and safeupdate (fixed versions, checked)
+        run: |
+          mkdir -p $STACK_BIN/auth && cd $STACK_BIN
+          curl -fsSL -o auth.tar.gz https://github.com/supabase/auth/releases/download/v2.200.0/auth-v2.200.0-x86.tar.gz
+          curl -fsSL -o rest.tar.xz https://github.com/PostgREST/postgrest/releases/download/v14.1/postgrest-v14.1-linux-static-x86-64.tar.xz
+          echo "84447339cac18d6932a2fb849e021056c9e0a8a74a65c433cde9af16851dafe1  auth.tar.gz
+          bdab6ab3389ca0d6c1f3b8363491674dbca71875c3f30261d92d8fecdde35277  rest.tar.xz" | sha256sum -c
+          tar xzf auth.tar.gz -C auth && tar xJf rest.tar.xz
+          sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-server-dev-16
+          git clone -q https://github.com/eradman/pg-safeupdate && cd pg-safeupdate && git checkout -q 37dbc9c4acf5e2504adf2b218e9c6b41751022f3
+          make PG_CONFIG=/usr/lib/postgresql/16/bin/pg_config && cp safeupdate.so $STACK_BIN/
+      - run: npm run stack:up
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npx playwright test
