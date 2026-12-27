@@ -12,40 +12,40 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 | Practice questions | 2000 / 2000 (100%) |
 | Flashcards | 1032 / 800 (129%) |
 | Performance-based questions | 100 / 100 (100%) |
-| Laboratories | 38 / 50 (76%) |
+| Laboratories | 50 / 50 (100%) |
 | Acronyms listed with official expansion | 327 / 327 (100%) |
 | Acronyms with a full encyclopedia entry | 327 / 327 (100%) |
 
 | Objective | PDF page | Status | Topics taught | Questions | Cards | PBQs | Labs |
 |---|---|---|---|---|---|---|---|
 | 1.1 Compare and contrast various types of security controls. | 4 | validated | 12/12 | 37 | 14 | 2 | 1 |
-| 1.2 Summarize fundamental security concepts. | 4 | validated | 36/36 | 63 | 44 | 3 | 1 |
-| 1.3 Explain the importance of change management processes and the impact to security. | 5 | validated | 21/21 | 48 | 24 | 3 | 1 |
+| 1.2 Summarize fundamental security concepts. | 4 | validated | 36/36 | 63 | 44 | 3 | 2 |
+| 1.3 Explain the importance of change management processes and the impact to security. | 5 | validated | 21/21 | 48 | 24 | 3 | 2 |
 | 1.4 Explain the importance of using appropriate cryptographic solutions. | 5 | validated | 42/42 | 92 | 54 | 4 | 2 |
 | 2.1 Compare and contrast common threat actors and motivations. | 6 | validated | 22/22 | 67 | 26 | 3 | 1 |
-| 2.2 Explain common threat vectors and attack surfaces. | 6 | validated | 32/32 | 94 | 34 | 4 | 1 |
-| 2.3 Explain various types of vulnerabilities. | 7 | validated | 29/29 | 85 | 33 | 4 | 1 |
+| 2.2 Explain common threat vectors and attack surfaces. | 6 | validated | 32/32 | 94 | 34 | 4 | 2 |
+| 2.3 Explain various types of vulnerabilities. | 7 | validated | 29/29 | 85 | 33 | 4 | 2 |
 | 2.4 Given a scenario, analyze indicators of malicious activity. | 7 | validated | 47/47 | 121 | 51 | 5 | 2 |
-| 2.5 Explain the purpose of mitigation techniques used to secure the enterprise. | 7 | validated | 20/20 | 73 | 27 | 4 | 1 |
-| 3.1 Compare and contrast security implications of different architecture models. | 8 | validated | 35/35 | 102 | 44 | 4 | 1 |
+| 2.5 Explain the purpose of mitigation techniques used to secure the enterprise. | 7 | validated | 20/20 | 73 | 27 | 4 | 2 |
+| 3.1 Compare and contrast security implications of different architecture models. | 8 | validated | 35/35 | 102 | 44 | 4 | 2 |
 | 3.2 Given a scenario, apply security principles to secure enterprise infrastructure. | 8 | validated | 34/34 | 95 | 46 | 4 | 2 |
-| 3.3 Compare and contrast concepts and strategies to protect data. | 9 | validated | 30/30 | 80 | 40 | 4 | 1 |
-| 3.4 Explain the importance of resilience and recovery in security architecture. | 9 | validated | 30/30 | 83 | 44 | 4 | 1 |
+| 3.3 Compare and contrast concepts and strategies to protect data. | 9 | validated | 30/30 | 80 | 40 | 4 | 2 |
+| 3.4 Explain the importance of resilience and recovery in security architecture. | 9 | validated | 30/30 | 83 | 44 | 4 | 2 |
 | 4.1 Given a scenario, apply common security techniques to computing resources. | 10 | validated | 41/41 | 78 | 50 | 4 | 2 |
-| 4.2 Explain the security implications of proper hardware, software, and data asset management. | 10 | validated | 12/12 | 37 | 24 | 3 | 1 |
+| 4.2 Explain the security implications of proper hardware, software, and data asset management. | 10 | validated | 12/12 | 37 | 24 | 3 | 2 |
 | 4.3 Explain various activities associated with vulnerability management. | 11 | validated | 38/38 | 72 | 48 | 4 | 2 |
 | 4.4 Explain security alerting and monitoring concepts and tools. | 11 | validated | 23/23 | 60 | 33 | 4 | 2 |
 | 4.5 Given a scenario, modify enterprise capabilities to enhance security. | 12 | validated | 33/33 | 78 | 57 | 5 | 2 |
 | 4.6 Given a scenario, implement and maintain identity and access management. | 12 | validated | 41/41 | 82 | 50 | 5 | 2 |
-| 4.7 Explain the importance of automation and orchestration related to secure operations. | 13 | validated | 24/24 | 49 | 28 | 3 | 1 |
+| 4.7 Explain the importance of automation and orchestration related to secure operations. | 13 | validated | 24/24 | 49 | 28 | 3 | 2 |
 | 4.8 Explain appropriate incident response activities. | 13 | validated | 21/21 | 58 | 29 | 4 | 2 |
 | 4.9 Given a scenario, use data sources to support an investigation. | 13 | validated | 13/13 | 46 | 23 | 3 | 1 |
 | 5.1 Summarize elements of effective security governance. | 14 | validated | 36/36 | 77 | 41 | 3 | 1 |
 | 5.2 Explain elements of the risk management process. | 14 | validated | 38/38 | 81 | 49 | 3 | 2 |
 | 5.3 Explain the processes associated with third-party risk assessment and management. | 15 | validated | 20/20 | 62 | 31 | 3 | 1 |
-| 5.4 Summarize elements of effective security compliance. | 15 | validated | 24/24 | 63 | 31 | 3 | 1 |
+| 5.4 Summarize elements of effective security compliance. | 15 | validated | 24/24 | 63 | 31 | 3 | 2 |
 | 5.5 Explain types and purposes of audits and assessments. | 15 | validated | 21/21 | 59 | 26 | 3 | 1 |
-| 5.6 Given a scenario, implement security awareness practices. | 16 | validated | 22/22 | 58 | 31 | 2 | 1 |
+| 5.6 Given a scenario, implement security awareness practices. | 16 | validated | 22/22 | 58 | 31 | 2 | 2 |
 
 ## Topics not taught yet
 

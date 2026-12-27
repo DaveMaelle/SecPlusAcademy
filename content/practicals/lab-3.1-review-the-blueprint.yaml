@@ -1,0 +1,314 @@
+id: lab-3.1-review-the-blueprint
+kind: lab
+objective: '3.1'
+title: Review a blueprint written as code
+topics:
+- 3.1/architecture-and-infrastructure-concepts
+- 3.1/architecture-and-infrastructure-concepts/infrastructure-as-code
+- 3.1/architecture-and-infrastructure-concepts/microservices
+- 3.1/architecture-and-infrastructure-concepts/containerization
+- 3.1/architecture-and-infrastructure-concepts/serverless
+- 3.1/architecture-and-infrastructure-concepts/network-infrastructure/software-defined-networking
+- 3.1/architecture-and-infrastructure-concepts/network-infrastructure/logical-segmentation
+- 3.1/architecture-and-infrastructure-concepts/high-availability
+- 3.1/architecture-and-infrastructure-concepts/centralized-vs-decentralized
+- 3.1/considerations
+- 3.1/considerations/availability
+- 3.1/considerations/scalability
+- 3.1/considerations/ease-of-recovery
+- 3.1/considerations/responsiveness
+- 3.1/considerations/cost
+- 3.1/considerations/risk-transference
+difficulty: 4
+minutes: 24
+goals:
+- Find weaknesses in infrastructure code
+- Calculate availability
+- Compare two designs against weighted requirements
+scenario: |
+  **Sunfish Learning** wants to offer online courses for 40 school districts. The team submits its blueprint for review. You decide what may go into operation.
+evidence:
+- type: log
+  title: network.tf
+  body: |
+    1  network  "prod"       10.40.0.0/16
+    2  subnet   "web"        10.40.1.0/24   public
+    3  subnet   "db"         10.40.2.0/24   public
+    4  rule     "db-in"      from 0.0.0.0/0  port 5432
+    5  rule     "web-in"     from 0.0.0.0/0  port 443
+- type: log
+  title: app.tf
+  body: |
+    6  service  "course"     image "sunfish/course:latest"   user root    copies 1
+    7  service  "video"      image "sunfish/video:3.4.1"     user app     copies 3
+    8  function "thumbnail"  role  "read upload, write thumbs"
+    9  secret   db_password = "sunfish2026"
+- type: table
+  title: Two designs, points from 1 to 5
+  columns:
+  - Requirement
+  - Weight
+  - 'Design A: own servers'
+  - 'Design B: cloud'
+  rows:
+  - - Works during a peak at the start of school
+    - '5'
+    - '2'
+    - '5'
+  - - Cost
+    - '3'
+    - '4'
+    - '3'
+  - - Recovery after a failure
+    - '4'
+    - '2'
+    - '4'
+  - - Data stays in the country
+    - '4'
+    - '5'
+    - '4'
+tasks:
+- kind: match
+  id: line
+  title: Judge the lines
+  instructions: Assign the judgment.
+  guided: Who may reach it? As whom does it run? What is in the text?
+  hint: Four lines have to be changed.
+  points: 7
+  options:
+  - id: ok
+    label: Good
+  - id: open
+    label: Open to the whole internet, and must not be
+  - id: root
+    label: Too many rights, and only one copy
+  - id: sec
+    label: A secret in the code
+  - id: pub
+    label: Belongs into a private network
+  items:
+  - id: i1
+    text: Line 3
+    accept:
+    - pub
+    why: A database needs no public address.
+  - id: i2
+    text: Line 4
+    accept:
+    - open
+    why: Only the web servers should be allowed.
+  - id: i3
+    text: Line 5
+    accept:
+    - ok
+    why: This is what a public website is for.
+  - id: i4
+    text: Line 6
+    accept:
+    - root
+    why: 'Root, "latest", one copy: three problems in one line.'
+  - id: i5
+    text: Line 7
+    accept:
+    - ok
+    why: Fixed version, ordinary user, three copies.
+  - id: i6
+    text: Line 8
+    accept:
+    - ok
+    why: Exactly the rights that the task needs.
+  - id: i7
+    text: Line 9
+    accept:
+    - sec
+    why: Whoever reads the code has the database.
+- kind: match
+  id: effect
+  title: Why does it matter?
+  instructions: Assign the reason.
+  guided: Which mistake shows itself only later?
+  hint: '"latest" is not a version.'
+  points: 4
+  options:
+  - id: rep
+    label: Nobody knows which version is running, and a rebuild can give a different result
+  - id: esc
+    label: After an escape, the attacker is root on the host
+  - id: hist
+    label: It stays in the history even after it has been deleted
+  - id: spof
+    label: One failure, and the courses are gone
+  items:
+  - id: i1
+    text: Image "latest"
+    accept:
+    - rep
+    why: Tomorrow, it can be a different one.
+  - id: i2
+    text: User root
+    accept:
+    - esc
+    why: All the containers share the kernel.
+  - id: i3
+    text: Password in the code
+    accept:
+    - hist
+    why: Therefore it has to be changed, and not only deleted.
+  - id: i4
+    text: One copy
+    accept:
+    - spof
+    why: The other services have three.
+- kind: match
+  id: calc
+  title: Calculate the availability
+  instructions: One copy is available 99% of the time. Assign the value.
+  guided: Failure × failure, then subtract from 100%.
+  hint: 1% of 1% is a very small number.
+  points: 4
+  options:
+  - id: a99
+    label: 99%
+  - id: a9999
+    label: 99.99%
+  - id: a9801
+    label: 98.01%
+  - id: h88
+    label: About 88 hours
+  - id: m53
+    label: About 53 minutes
+  items:
+  - id: i1
+    text: Two independent copies, one is enough
+    accept:
+    - a9999
+    why: 0.01 × 0.01 = 0.0001.
+  - id: i2
+    text: Downtime per year with one copy
+    accept:
+    - h88
+    why: 1% of 8,760 hours.
+  - id: i3
+    text: Downtime per year with two copies
+    accept:
+    - m53
+    why: 0.01% of 8,760 hours.
+  - id: i4
+    text: Course service and database are both needed, each with 99%
+    accept:
+    - a9801
+    why: 0.99 × 0.99. Chains become weaker.
+- kind: match
+  id: sum
+  title: Compare the designs
+  instructions: Assign the sum.
+  guided: Weight × points, and then add.
+  hint: 'A: 10 + 12 + 8 + 20.'
+  points: 3
+  options:
+  - id: s50
+    label: '50'
+  - id: s66
+    label: '66'
+  - id: s11
+    label: '11'
+  - id: s16
+    label: '16'
+  items:
+  - id: i1
+    text: Design A
+    accept:
+    - s50
+    why: 10 + 12 + 8 + 20.
+  - id: i2
+    text: Design B
+    accept:
+    - s66
+    why: 25 + 9 + 16 + 16.
+  - id: i3
+    text: Difference
+    accept:
+    - s16
+    why: 66 − 50.
+- kind: select
+  id: dec
+  title: Your decision
+  instructions: Select the THREE conditions before the start.
+  guided: What must be corrected, and what may follow later?
+  hint: A review ends with clear conditions.
+  points: 3
+  choose: 3
+  options:
+  - id: o1
+    text: Lines 3, 4, 6 and 9 are corrected, and the password is changed
+    correct: true
+    why: These are open doors.
+  - id: o2
+    text: Automatic checks reject public databases and secrets in the code from now on
+    correct: true
+    why: The next mistake does not reach the review.
+  - id: o3
+    text: 'The recovery is tested once: delete everything, and build it again from the code'
+    correct: true
+    why: This is the great advantage of code.
+  - id: o4
+    text: The video service gets a more beautiful name
+    correct: false
+    why: This can wait.
+  - id: o5
+    text: The code is deleted after the start, so that nobody can read it
+    correct: false
+    why: Then the advantage would be gone.
+- kind: match
+  id: plane
+  title: One more question from the team
+  instructions: Assign the term.
+  guided: Deciding, forwarding, or splitting up?
+  hint: Terms from the network and from the application.
+  points: 4
+  options:
+  - id: ctl
+    label: Control plane
+  - id: dat
+    label: Data plane
+  - id: mic
+    label: Microservices
+  - id: srv
+    label: Serverless
+  items:
+  - id: i1
+    text: The place where the rules of the network are set centrally
+    accept:
+    - ctl
+    why: It needs the best protection.
+  - id: i2
+    text: The switches that carry the packets
+    accept:
+    - dat
+    why: They carry out what was decided.
+  - id: i3
+    text: Course, video and login as separate small programs
+    accept:
+    - mic
+    why: Each one can be changed on its own.
+  - id: i4
+    text: '"thumbnail" runs only when a picture arrives'
+    accept:
+    - srv
+    why: And costs nothing in between.
+solution: |
+  **To be corrected:** 3 (private network), 4 (only the web servers), 6 (fixed version, ordinary user, two or more copies), 9 (secret into a vault, new password).
+
+  **Availability:** two copies 99.99%, about 53 minutes a year in place of 88 hours. But course and database one after the other give only 98.01%.
+
+  **Comparison:** B wins with 66 to 50. If the weight for "data stays in the country" were higher, the result could change. Therefore weigh first, and rate afterwards.
+
+  All four mistakes were visible in the text before a single server was running. This is the value of a review.
+mistakes:
+- Deleting the password from the code and continuing to use it
+- Regarding the database as protected because it has a password
+- Choosing the design first and the weights afterwards
+lessons:
+- 3.1-cloud-and-deployment-models
+- 3.1-choosing-an-architecture
+- 3.1-networks-and-special-systems

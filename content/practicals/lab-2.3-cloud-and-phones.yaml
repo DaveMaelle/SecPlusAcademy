@@ -1,0 +1,308 @@
+id: lab-2.3-cloud-and-phones
+kind: lab
+objective: '2.3'
+title: Examine a cloud account and the company phones
+topics:
+- 2.3/cloud-specific
+- 2.3/misconfiguration
+- 2.3/virtualization
+- 2.3/virtualization/virtual-machine-escape
+- 2.3/virtualization/resource-reuse
+- 2.3/mobile-device
+- 2.3/mobile-device/side-loading
+- 2.3/mobile-device/jailbreaking
+- 2.3/supply-chain
+- 2.3/supply-chain/service-provider
+- 2.3/supply-chain/hardware-provider
+- 2.3/supply-chain/software-provider
+- 2.3/cryptographic
+- 2.3/zero-day
+- 2.3/hardware/firmware
+difficulty: 4
+minutes: 24
+goals:
+- Read cloud policies
+- Tell tenant and provider risks apart
+- Judge mobile devices
+- Follow a component through the supply chain
+scenario: |
+  **Blackberry Lane Bakery Supplies** delivers to 900 bakeries. The shop runs in the cloud, and the drivers use company phones. After a hint from a customer, you examine both.
+evidence:
+- type: log
+  title: Storage policy "invoices"
+  body: |
+    { "Effect": "Allow", "Principal": "*", "Action": "read", "Resource": "invoices/*" }
+- type: log
+  title: Role "report-job"
+  body: |
+    { "Effect": "Allow", "Action": "*", "Resource": "*" }
+- type: log
+  title: Virtual server "shop-1"
+  body: |
+    management port 22 open to 0.0.0.0/0     login: password     disk: not encrypted
+- type: table
+  title: Company phones
+  columns:
+  - No.
+  - State
+  - Owner
+  rows:
+  - - H1
+    - App "RouteFree" from a website, system unchanged
+    - Driver
+  - - H2
+    - Limits of the system removed, root rights
+    - Driver
+  - - H3
+    - System two years old, no updates from the manufacturer any more
+    - Warehouse
+  - - H4
+    - Current, apps only from the store
+    - Office
+- type: log
+  title: Component list of the shop, excerpt
+  body: |
+    payment-widget   2.1.0   publisher: known     signature: valid
+    image-tools      0.9.3   publisher: unknown   last change: 5 years ago
+    crypto-lite      1.0     algorithm: DES       key: in the source code
+tasks:
+- kind: match
+  id: pol
+  title: Read the policies
+  instructions: Assign the meaning.
+  guided: The star stands for everything or everybody.
+  hint: Principal = who, Action = what, Resource = where.
+  points: 3
+  options:
+  - id: all
+    label: Everybody on the internet can read all invoices
+  - id: god
+    label: A small job may do everything in the account
+  - id: ssh
+    label: Everybody can try passwords against the server
+  - id: ok
+    label: Nothing unusual
+  items:
+  - id: i1
+    text: Policy "invoices"
+    accept:
+    - all
+    why: '"Principal": "*" means everybody, without a login.'
+  - id: i2
+    text: Role "report-job"
+    accept:
+    - god
+    why: Every action on every resource.
+  - id: i3
+    text: Server "shop-1"
+    accept:
+    - ssh
+    why: Port 22, open to the world, with a password.
+- kind: match
+  id: fix
+  title: Correct them
+  instructions: Assign the correction.
+  guided: As narrow as the task.
+  hint: The job only reads one table and writes one file.
+  points: 4
+  options:
+  - id: priv
+    label: Only the shop's role may read, public access blocked for the whole account
+  - id: min
+    label: Read this table, write this folder, nothing else
+  - id: key
+    label: Management only through the VPN, login with a key
+  - id: enc
+    label: Encrypt with a key of your own
+  items:
+  - id: i1
+    text: '"invoices"'
+    accept:
+    - priv
+    why: The block for the account prevents the next mistake as well.
+  - id: i2
+    text: '"report-job"'
+    accept:
+    - min
+    why: Whoever takes over the job gets one table.
+  - id: i3
+    text: Port 22
+    accept:
+    - key
+    why: Nobody can guess any more.
+  - id: i4
+    text: Disk of "shop-1"
+    accept:
+    - enc
+    why: Protects against finds after resources are reused.
+- kind: match
+  id: who
+  title: Provider or customer?
+  instructions: Assign the responsible side.
+  guided: Who can correct it at all?
+  hint: You cannot patch the hypervisor.
+  points: 4
+  options:
+  - id: us
+    label: The customer
+  - id: pro
+    label: The provider
+  items:
+  - id: i1
+    text: An escape from one virtual machine to the host becomes known
+    accept:
+    - pro
+    why: The hypervisor belongs to the provider.
+  - id: i2
+    text: Remains of old data on storage that is assigned again
+    accept:
+    - pro
+    why: It has to overwrite. You can protect yourself additionally by encryption.
+  - id: i3
+    text: A public storage area
+    accept:
+    - us
+    why: A setting of the customer.
+  - id: i4
+    text: A missing update in the operating system of the rented server
+    accept:
+    - us
+    why: With rented servers, this is the customer's task.
+- kind: table
+  id: ph
+  title: Judge the phones
+  instructions: Choose the term and the reaction.
+  guided: Strange app, or broken protection?
+  hint: On one phone, no app can trust the other ones any more.
+  points: 8
+  rowHeader: Phone
+  columns:
+  - id: term
+    label: Term
+    options:
+    - id: side
+      label: Side loading
+    - id: jail
+      label: Jailbreak
+    - id: eol
+      label: End of life
+    - id: none
+      label: Nothing
+  - id: act
+    label: Reaction
+    options:
+    - id: app
+      label: Remove and check the app
+    - id: 'off'
+      label: Shut out, set up again
+    - id: rep
+      label: Replace
+    - id: ok
+      label: None
+  rows:
+  - id: r1
+    label: H1
+    accept:
+      term:
+      - side
+      act:
+      - app
+    why: An unchecked app in an intact system.
+  - id: r2
+    label: H2
+    accept:
+      term:
+      - jail
+      act:
+      - 'off'
+    why: The basis of the protection is missing.
+  - id: r3
+    label: H3
+    accept:
+      term:
+      - eol
+      act:
+      - rep
+    why: New gaps stay open forever.
+  - id: r4
+    label: H4
+    accept:
+      term:
+      - none
+      act:
+      - ok
+    why: This is how it should be.
+- kind: match
+  id: sup
+  title: The supply chain in the code
+  instructions: Assign the judgment.
+  guided: Origin, care, method.
+  hint: One of them is a cryptographic problem.
+  points: 3
+  options:
+  - id: ok
+    label: Acceptable, watch for updates
+  - id: gone
+    label: 'Replace: nobody looks after it'
+  - id: cry
+    label: 'Replace: outdated method and a published key'
+  items:
+  - id: i1
+    text: payment-widget
+    accept:
+    - ok
+    why: Known, signed, current.
+  - id: i2
+    text: image-tools
+    accept:
+    - gone
+    why: A gap would never be closed.
+  - id: i3
+    text: crypto-lite
+    accept:
+    - cry
+    why: DES is too weak, and the key is known to everybody with the code.
+- kind: select
+  id: zero
+  title: 'A message at 4 p.m.: "Unknown gap in payment-widget is being exploited"'
+  instructions: Select the THREE right steps for today.
+  guided: No update exists yet.
+  hint: The list of components now pays off.
+  points: 3
+  choose: 3
+  options:
+  - id: o1
+    text: Look in the list whether and where it is used
+    correct: true
+    why: This takes one minute.
+  - id: o2
+    text: Switch off the widget, or put a filter in front of it
+    correct: true
+    why: Customers can pay by invoice for a day.
+  - id: o3
+    text: Search the logs for signs of an attack
+    correct: true
+    why: It could already have happened.
+  - id: o4
+    text: Wait for the update, because without it nothing can be done
+    correct: false
+    why: Limiting and watching is always possible.
+  - id: o5
+    text: Buy the widget from an unknown dealer who promises a corrected version
+    correct: false
+    why: This would be the next supply chain problem.
+solution: |
+  **Policies:** invoices public, a job with all rights, server open to the world. All three are **misconfigurations**: no update corrects them.
+
+  **Responsibility:** hypervisor and reuse of storage: provider. Settings, rights, systems: customer.
+
+  **Phones:** H2 is the most dangerous one. After a jailbreak, the separation of the apps is gone.
+
+  **Components:** replace image-tools and crypto-lite. The list of components turned the question at 4 p.m. from days into one minute.
+mistakes:
+- Waiting for the provider to correct your own policies
+- Treating side loading and jailbreak in the same way
+- Regarding "zero-day" as a reason to do nothing
+lessons:
+- 2.3-platform-vulnerabilities
+- 2.3-supply-chain-and-configuration

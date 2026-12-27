@@ -156,9 +156,9 @@ tasks:
 - kind: select
   id: proc
   title: The GPS service provider
-  instructions: It works for you, and now wants to sell the tracks.
-  guided: Select the TWO right statements.
-  hint: Who decides on the purpose?
+  instructions: It works for you, and now wants to sell the tracks. Select the TWO right statements.
+  guided: Who decides on the purpose?
+  hint: Storing data gives no right to use it.
   points: 2
   choose: 2
   options:

@@ -1,0 +1,341 @@
+id: lab-5.4-privacy-cleanup
+kind: lab
+objective: '5.4'
+title: Bring a database in line with privacy law
+topics:
+- 5.4/privacy
+- 5.4/privacy/data-inventory-and-retention
+- 5.4/privacy/data-subject
+- 5.4/privacy/controller-vs-processor
+- 5.4/privacy/right-to-be-forgotten
+- 5.4/privacy/ownership
+- 5.4/privacy/legal-implications
+- 5.4/compliance-monitoring
+- 5.4/compliance-monitoring/automation
+- 5.4/compliance-monitoring/internal-and-external
+- 5.4/compliance-monitoring/due-diligence-care
+- 5.4/compliance-monitoring/attestation-and-acknowledgement
+- 5.4/compliance-reporting
+- 5.4/compliance-reporting/internal
+- 5.4/compliance-reporting/external
+- 5.4/consequences-of-non-compliance
+- 5.4/consequences-of-non-compliance/fines
+- 5.4/consequences-of-non-compliance/reputational-damage
+difficulty: 4
+minutes: 24
+goals:
+- Complete a data inventory
+- Set periods for deletion
+- Carry out a request for deletion in all systems
+- Build a check that keeps it this way
+scenario: |
+  **Mossy Creek Camps** runs summer camps for children. Nobody has looked at the data for twelve years. An authority asks for the data inventory within 30 days.
+evidence:
+- type: table
+  title: What you find
+  columns:
+  - No.
+  - Data
+  - Where
+  - Since
+  rows:
+  - - D1
+    - Names and addresses of 61,000 children
+    - Main system
+    - '2014'
+  - - D2
+    - Allergies and medication
+    - Main system, printed lists in the camps
+    - '2014'
+  - - D3
+    - Photos of all the camps
+    - Cloud storage, link known to parents
+    - '2012'
+  - - D4
+    - Applications of camp counselors
+    - Mailbox "jobs"
+    - '2015'
+  - - D5
+    - Invoices
+    - Accounting
+    - '2014'
+  - - D6
+    - '"Friends of the child", names and phone numbers'
+    - Main system
+    - '2016'
+- type: text
+  title: Letter from Mrs. Ferro
+  body: |
+    "My son Luca was at your camp in 2019. Please delete everything about him, and tell me
+    who has received his data."
+tasks:
+- kind: match
+  id: need
+  title: Is it needed?
+  instructions: Assign the judgment.
+  guided: Purpose first, then the period.
+  hint: '"It could be useful" is not a purpose.'
+  points: 4
+  options:
+  - id: camp
+    label: Needed only until some weeks after the camp
+  - id: law
+    label: Must be kept for a period prescribed by law
+  - id: con
+    label: Only with consent, and until it is withdrawn
+  - id: 'no'
+    label: 'No purpose: delete, and stop collecting'
+  items:
+  - id: i1
+    text: D2
+    accept:
+    - camp
+    why: Afterwards, health data is only a risk.
+  - id: i2
+    text: D5
+    accept:
+    - law
+    why: Tax law.
+  - id: i3
+    text: D3
+    accept:
+    - con
+    why: Parents decide on pictures of their children.
+  - id: i4
+    text: D6
+    accept:
+    - 'no'
+    why: Nobody ever used it, and these people never agreed.
+- kind: table
+  id: inv
+  title: Complete the inventory
+  instructions: Choose the period and the owner.
+  guided: Who in the business can answer for it?
+  hint: IT is not the owner of any of these rows.
+  points: 8
+  rowHeader: Data
+  columns:
+  - id: p
+    label: Period
+    options:
+    - id: w8
+      label: 8 weeks after the camp
+    - id: y7
+      label: 7 years
+    - id: m6
+      label: 6 months after the decision
+    - id: y1
+      label: 1 year after the last camp
+  - id: o
+    label: Owner
+    options:
+    - id: med
+      label: Head of medical care
+    - id: acc
+      label: Head of accounting
+    - id: hr
+      label: Head of HR
+    - id: cam
+      label: Camp director
+  rows:
+  - id: r1
+    label: Allergies and medication
+    accept:
+      p:
+      - w8
+      o:
+      - med
+    why: Long enough for questions after the camp.
+  - id: r2
+    label: Invoices
+    accept:
+      p:
+      - y7
+      o:
+      - acc
+    why: The legal period of this example.
+  - id: r3
+    label: Applications
+    accept:
+      p:
+      - m6
+      o:
+      - hr
+    why: Long enough for objections.
+  - id: r4
+    label: Names and addresses
+    accept:
+      p:
+      - y1
+      o:
+      - cam
+    why: For the invitation next summer.
+- kind: match
+  id: calc
+  title: What does it achieve?
+  instructions: Of the 61,000 children, 5,200 were at a camp in the last year. Assign the number.
+  guided: What remains after the new period?
+  hint: Subtract, and then divide by 61,000.
+  points: 3
+  options:
+  - id: n55
+    label: 55,800
+  - id: p91
+    label: About 91%
+  - id: n5
+    label: 5,200
+  items:
+  - id: i1
+    text: Records that remain
+    accept:
+    - n5
+    why: Children of the last year.
+  - id: i2
+    text: Records that are deleted
+    accept:
+    - n55
+    why: 61,000 − 5,200.
+  - id: i3
+    text: Reduction of the possible damage by a breach
+    accept:
+    - p91
+    why: 55,800 of 61,000.
+- kind: order
+  id: req
+  title: Handle the request
+  instructions: Put the steps in order. The identity comes first, and the answer to Mrs. Ferro comes last.
+  guided: Search before you delete.
+  hint: Printed lists and providers belong to it.
+  points: 5
+  items:
+  - id: s1
+    text: Check that the letter really comes from his mother
+    why: Otherwise, a stranger would decide about Luca.
+  - id: s2
+    text: 'Search all the places: main system, photos, printed lists, mailboxes, providers'
+    why: The inventory shows where.
+  - id: s3
+    text: Separate what must be kept by law, and block it
+    why: The invoice of 2019.
+  - id: s4
+    text: Delete the rest, and instruct the photo provider to delete as well
+    why: Copies count, too.
+  - id: s5
+    text: 'Answer: what was deleted, what stays and why, who had received data'
+    why: Within the legal period.
+- kind: match
+  id: role
+  title: The photo provider
+  instructions: Assign the right word.
+  guided: Who decides, who carries out?
+  hint: The provider also offers calendars with the pictures.
+  points: 4
+  options:
+  - id: con
+    label: Controller
+  - id: pro
+    label: Processor
+  - id: sub
+    label: Data subject
+  items:
+  - id: i1
+    text: Mossy Creek decides that photos are stored for the parents
+    accept:
+    - con
+    why: Purpose and means.
+  - id: i2
+    text: The provider stores them on its behalf
+    accept:
+    - pro
+    why: On instructions.
+  - id: i3
+    text: The provider prints the pictures in its own advertising calendar
+    accept:
+    - con
+    why: A purpose of its own, without a basis.
+  - id: i4
+    text: Luca in the picture
+    accept:
+    - sub
+    why: It is about him.
+- kind: select
+  id: keep
+  title: How does it stay clean?
+  instructions: Select the THREE measures that have a lasting effect.
+  guided: Rules that work without remembering.
+  hint: Twelve years passed because nobody was responsible.
+  points: 3
+  choose: 3
+  options:
+  - id: o1
+    text: An automatic deletion at the end of each period, with a report
+    correct: true
+    why: The machine does not forget.
+  - id: o2
+    text: 'A question in every new form: "What for, how long, who answers for it?"'
+    correct: true
+    why: Unnecessary data is not collected at all.
+  - id: o3
+    text: A check once a year by somebody outside the team
+    correct: true
+    why: Independent eyes.
+  - id: o4
+    text: A poster "Privacy matters to us"
+    correct: false
+    why: It deletes nothing.
+  - id: o5
+    text: A larger database, so that there is enough space
+    correct: false
+    why: The opposite of the aim.
+- kind: match
+  id: rep
+  title: Reports
+  instructions: Assign the kind.
+  guided: Who reads it?
+  hint: One report goes to the authority.
+  points: 4
+  options:
+  - id: int
+    label: Internal compliance report
+  - id: ext
+    label: External compliance report
+  - id: att
+    label: Attestation
+  - id: cont
+    label: Consequence of non-compliance
+  items:
+  - id: i1
+    text: 'To the management: "4 of 6 data types cleaned up, 2 still open"'
+    accept:
+    - int
+    why: For decisions.
+  - id: i2
+    text: 'To the authority: the data inventory, within 30 days'
+    accept:
+    - ext
+    why: Demanded from outside.
+  - id: i3
+    text: '"I confirm that the deletion was carried out. Signed: camp director"'
+    accept:
+    - att
+    why: A statement with responsibility.
+  - id: i4
+    text: Parents cancel, because the newspaper has written about old health lists
+    accept:
+    - cont
+    why: Damage to the reputation.
+solution: |
+  **Inventory:** health data 8 weeks, names one year, applications six months, invoices by law, "friends of the child" not at all.
+
+  **Effect:** 55,800 of 61,000 records disappear, about 91%. No firewall reduces the possible damage as much.
+
+  **Mrs. Ferro:** check, search, separate, delete, answer. The invoice stays and is blocked, and she is told so.
+
+  **Lasting:** automatic deletion, a question in every form, an outside look once a year. The periods in this lab are examples. The real ones follow from the law of the country and from legal advice.
+mistakes:
+- Deleting before all the places have been found
+- Forgetting printed lists and mailboxes
+- Naming IT as the owner because the data is stored there
+lessons:
+- 5.4-privacy
+- 5.4-compliance

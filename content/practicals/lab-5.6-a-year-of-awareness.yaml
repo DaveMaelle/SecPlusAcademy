@@ -1,0 +1,339 @@
+id: lab-5.6-a-year-of-awareness
+kind: lab
+objective: '5.6'
+title: Plan a year of awareness
+topics:
+- 5.6/development
+- 5.6/execution
+- 5.6/reporting-and-monitoring
+- 5.6/reporting-and-monitoring/initial
+- 5.6/reporting-and-monitoring/recurring
+- 5.6/user-guidance-and-training
+- 5.6/user-guidance-and-training/policy-handbooks
+- 5.6/user-guidance-and-training/situational-awareness
+- 5.6/user-guidance-and-training/insider-threat
+- 5.6/user-guidance-and-training/password-management
+- 5.6/user-guidance-and-training/removable-media-and-cables
+- 5.6/user-guidance-and-training/social-engineering
+- 5.6/user-guidance-and-training/operational-security
+- 5.6/user-guidance-and-training/hybrid-remote-work-environments
+- 5.6/phishing
+- 5.6/phishing/campaigns
+difficulty: 3
+minutes: 23
+goals:
+- Derive subjects from incidents
+- Fit content to groups
+- Build a fair campaign
+- Measure an effect
+scenario: |
+  **Sandpiper Toys** has 420 employees: 150 in the office, 230 in the factory, 40 who travel. The budget is enough for one person, one day a week. You plan the year.
+evidence:
+- type: table
+  title: Incidents of last year
+  columns:
+  - Kind
+  - Number
+  - Damage
+  rows:
+  - - Forged invoices paid
+    - '3'
+    - $186,000
+  - - Passwords entered on forged pages
+    - '14'
+    - $21,000
+  - - Lost laptops and phones
+    - '9'
+    - $13,000
+  - - Strangers in the building
+    - '2'
+    - $4,000
+  - - Viruses from USB sticks
+    - '1'
+    - $2,000
+- type: table
+  title: Results, 190 people with email
+  columns:
+  - Campaign
+  - Clicked
+  - Reported
+  - First report
+  rows:
+  - - February (before the training)
+    - '38'
+    - '9'
+    - 5 h
+  - - June
+    - '27'
+    - '48'
+    - 40 min
+  - - November
+    - '19'
+    - '95'
+    - 4 min
+tasks:
+- kind: match
+  id: pri
+  title: Set the priorities
+  instructions: Assign the priority.
+  guided: Damage first, then number.
+  hint: Forged invoices cause more than 80% of the damage.
+  points: 4
+  options:
+  - id: one
+    label: First quarter
+  - id: two
+    label: Second quarter
+  - id: three
+    label: Later, with little effort
+  items:
+  - id: i1
+    text: Forged invoices
+    accept:
+    - one
+    why: Three cases, $186,000.
+  - id: i2
+    text: Forged login pages
+    accept:
+    - two
+    why: The most frequent incident.
+  - id: i3
+    text: Lost devices
+    accept:
+    - two
+    why: Easy to teach to a small group.
+  - id: i4
+    text: USB sticks
+    accept:
+    - three
+    why: One poster and one sentence.
+- kind: match
+  id: grp
+  title: Fit the content to the groups
+  instructions: Assign the content.
+  guided: Where does the group make decisions?
+  hint: The factory has no company email.
+  points: 4
+  options:
+  - id: acc
+    label: 'Exercise: a forged change of an account number, and the call back'
+  - id: tra
+    label: Hotel, train, lost device, privacy filter
+  - id: fac
+    label: 'Talk at the start of the shift: strangers, sticks, open doors'
+  - id: all
+    label: 'One minute: how do I report something?'
+  items:
+  - id: i1
+    text: Eight people in accounting
+    accept:
+    - acc
+    why: Most of the damage happens there.
+  - id: i2
+    text: 40 people who travel
+    accept:
+    - tra
+    why: Their office is a train.
+  - id: i3
+    text: 230 people in the factory
+    accept:
+    - fac
+    why: In person, five minutes.
+  - id: i4
+    text: Everybody
+    accept:
+    - all
+    why: The most important sentence of the year.
+- kind: match
+  id: word
+  title: Name the subject
+  instructions: Assign the term from the exam objectives.
+  guided: Which chapter of the handbook is it?
+  hint: Several small facts together can be a secret.
+  points: 6
+  options:
+  - id: ops
+    label: Operational security
+  - id: sit
+    label: Situational awareness
+  - id: ins
+    label: Insider threat
+  - id: pas
+    label: Password management
+  - id: rem
+    label: Removable media and cables
+  - id: hyb
+    label: Hybrid and remote work
+  items:
+  - id: i1
+    text: No photos of the new machine before the trade fair
+    accept:
+    - ops
+    why: What would a competitor learn from it?
+  - id: i2
+    text: Somebody without a badge holds a ladder and smiles
+    accept:
+    - sit
+    why: Notice, and ask kindly.
+  - id: i3
+    text: A colleague who has given notice copies plans at night
+    accept:
+    - ins
+    why: Report it, and do not investigate yourself.
+  - id: i4
+    text: A manager for all the long, different passwords
+    accept:
+    - pas
+    why: Easier and safer.
+  - id: i5
+    text: Do not use charging cables that somebody has left behind
+    accept:
+    - rem
+    why: A cable can be a computer.
+  - id: i6
+    text: Calls with customer names not in the café
+    accept:
+    - hyb
+    why: Others listen.
+- kind: select
+  id: camp
+  title: Plan the first practice campaign
+  instructions: Select the THREE right rules.
+  guided: Learn, do not expose.
+  hint: The first campaign shows the starting value.
+  points: 3
+  choose: 3
+  options:
+  - id: o1
+    text: Before the training, so that there is a starting value
+    correct: true
+    why: Without it, no effect can be shown.
+  - id: o2
+    text: After a click, a kind page with the signs of this message
+    correct: true
+    why: The best moment for learning.
+  - id: o3
+    text: Results only as numbers per department, without names
+    correct: true
+    why: Trust brings reports.
+  - id: o4
+    text: 'The bait: "Dismissals in your department, see the list"'
+    correct: false
+    why: It hurts people and destroys trust.
+  - id: o5
+    text: Whoever clicks loses his bonus
+    correct: false
+    why: Then nobody reports anything any more.
+- kind: match
+  id: calc
+  title: Evaluate the year
+  instructions: Assign the value.
+  guided: Number ÷ 190.
+  hint: 19 of 190 is easy.
+  points: 4
+  options:
+  - id: p20
+    label: 20%
+  - id: p10
+    label: 10%
+  - id: p50
+    label: 50%
+  - id: p5
+    label: About 5%
+  items:
+  - id: i1
+    text: Clicks in February
+    accept:
+    - p20
+    why: 38 of 190.
+  - id: i2
+    text: Clicks in November
+    accept:
+    - p10
+    why: 19 of 190.
+  - id: i3
+    text: Reports in February
+    accept:
+    - p5
+    why: 9 of 190.
+  - id: i4
+    text: Reports in November
+    accept:
+    - p50
+    why: 95 of 190.
+- kind: match
+  id: say
+  title: What do you report?
+  instructions: Assign the judgment to each sentence.
+  guided: What do the figures support?
+  hint: Two forged invoices arrived this year, and none was paid.
+  points: 4
+  options:
+  - id: good
+    label: Supported by the figures
+  - id: weak
+    label: Proves little
+  - id: 'no'
+    label: Wrong
+  items:
+  - id: i1
+    text: '"Half of the people report, and the first report comes after four minutes."'
+    accept:
+    - good
+    why: This is the best sentence of the year.
+  - id: i2
+    text: '"98% have completed the course."'
+    accept:
+    - weak
+    why: Attendance is not behavior.
+  - id: i3
+    text: '"Nobody will ever be deceived again."'
+    accept:
+    - 'no'
+    why: One in ten still clicks.
+  - id: i4
+    text: '"Accounting called back in both cases, and $0 was lost."'
+    accept:
+    - good
+    why: Behavior in a real case.
+- kind: select
+  id: next
+  title: Next year
+  instructions: Select the TWO best steps.
+  guided: Keep what works, and look at what remains.
+  hint: A program never ends.
+  points: 2
+  choose: 2
+  options:
+  - id: o1
+    text: Short repetitions all year, and new examples from real incidents
+    correct: true
+    why: Knowledge fades after some months.
+  - id: o2
+    text: 'Technical help for the remaining 10%: phishing-resistant logins, filters'
+    correct: true
+    why: People alone are not a wall.
+  - id: o3
+    text: End the program, because the goal has been reached
+    correct: false
+    why: The old values would return.
+  - id: o4
+    text: Double the length of the course
+    correct: false
+    why: Length was not the reason for the success.
+solution: |
+  **Priorities:** forged invoices first, because they caused 82% of the damage ($186,000 of $226,000).
+
+  **Groups:** accounting practices the call back, travelers learn about trains and hotels, the factory hears a talk at the start of the shift.
+
+  **Year:** clicks from 20% to 10%, reports from 5% to 50%, first report from 5 hours to 4 minutes. And, most important of all, two forged invoices were noticed by a phone call.
+
+  One person, one day a week was enough, because the effort went where the damage was.
+mistakes:
+- Giving everybody the same two-hour course
+- Using cruel baits to get high click rates
+- Presenting the attendance as a success
+lessons:
+- 5.6-awareness-program
+- 5.6-guidance-for-users
+- 5.6-phishing-and-anomalous-behavior

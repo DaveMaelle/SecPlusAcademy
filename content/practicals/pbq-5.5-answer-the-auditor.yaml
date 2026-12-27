@@ -146,7 +146,7 @@ tasks:
 - kind: select
   id: react
   title: What do you do about the findings?
-  instructions: Select the THREE right steps.
+  instructions: The credit union had 60 leavers this year. Select the THREE right steps.
   guided: Close, look further, correct the cause.
   hint: The sample had four names, and the company had 60 leavers.
   points: 3

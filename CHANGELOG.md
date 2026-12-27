@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 12 more labs. The planned 50 are complete. Nine exercises now show every number they need outside the hints.
 - 39 more performance-based questions. The planned 100 are complete.
 - Question bank: 146 more questions. It now has its planned 2,000, weighted like the exam.
 - Question bank: 91 more questions for domain 4.

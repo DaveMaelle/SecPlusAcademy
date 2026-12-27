@@ -112,9 +112,9 @@ tasks:
 - kind: select
   id: tune
   title: 120 of the 160 come from the backup server
-  instructions: Its service password expired.
-  guided: Select the TWO right steps.
-  hint: Correct the cause, and do not hide it.
+  instructions: Its service password expired. Select the TWO right steps.
+  guided: Correct the cause, and do not hide it.
+  hint: A narrow exception would only be the second-best way.
   points: 2
   choose: 2
   options:

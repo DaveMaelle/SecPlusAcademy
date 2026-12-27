@@ -126,9 +126,9 @@ tasks:
 - kind: match
   id: cost
   title: Calculate
-  instructions: Assign the value.
-  guided: 20 releases a month, 3 hours each, $60 an hour.
-  hint: Building costs $18,000, and maintenance $400 a month.
+  instructions: One release by hand takes 3 hours at $60 an hour. The pipeline costs $18,000 to build and $400 a month to maintain. Assign the value.
+  guided: 20 releases a month × 3 hours × $60.
+  hint: First the work, then the maintenance, then the division.
   points: 3
   options:
   - id: s3600

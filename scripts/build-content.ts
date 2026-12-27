@@ -128,6 +128,8 @@ const practicals: S.Practical[] = files('practicals', '.yaml').map((f) => { cons
 unique(practicals, 'practicals')
 for (const p of practicals) {
   const w = `practical ${p.id}`; p.topics.forEach((t) => topicRef(w, t)); p.lessons.forEach((l) => lessonLink(w, l)); if (p.diagram) { usedDiagrams.add(p.diagram); if (!diaIds.has(p.diagram)) err(w, `unknown diagram ${p.diagram}`) }
+  // Outside guided mode only the instructions are visible, so they have to say how many answers to select.
+  for (const t of p.tasks) if (t.kind === 'select' && !new RegExp(`\\b${['', 'ONE', 'TWO', 'THREE', 'FOUR', 'FIVE'][t.choose]}\\b`).test(t.instructions)) err(w, `task ${t.id}: the instructions do not say how many to select`)
   plainText(w, { title: p.title, ...Object.fromEntries([...p.goals.map((g, i) => [`goal ${i + 1}`, g]), ...p.mistakes.map((m, i) => [`mistake ${i + 1}`, m])]) })
   for (const t of p.tasks) {
     plainText(`${w} ${t.id}`, { title: t.title, ...Object.fromEntries((t.kind === 'match' ? [...t.options.map((o) => [o.id, o.label]), ...t.items.map((i) => [i.id, i.text])] : t.kind === 'table' ? [...t.rows.map((r) => [r.id, r.label]), ...t.columns.flatMap((c) => c.options.map((o) => [`${c.id}/${o.id}`, o.label]))] : t.kind === 'order' ? t.items.map((i) => [i.id, i.text]) : t.options.map((o) => [o.id, o.text]))) })

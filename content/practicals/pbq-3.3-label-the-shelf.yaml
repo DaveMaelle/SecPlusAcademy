@@ -23,7 +23,7 @@ goals:
 - Determine type and classification separately
 - Derive handling rules
 scenario: |
-  **Juniper & Finch Perfumes** has never classified its data. You begin with seven examples.
+  **Juniper & Finch Perfumes** has never classified its data. You begin with six examples.
 evidence:
 - type: table
   title: Levels of the company

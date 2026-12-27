@@ -173,7 +173,7 @@ tasks:
 - kind: match
   id: calc
   title: Calculate ticket 4
-  instructions: Assign the right values.
+  instructions: The attacker's request has 8 bytes. Assign the right values.
   guided: The answers have 440 bytes, and the question has 8 bytes.
   hint: 440 ÷ 8, and then 9.4 Gbit/s divided by it.
   points: 3

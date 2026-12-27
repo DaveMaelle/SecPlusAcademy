@@ -1,0 +1,321 @@
+id: lab-3.3-stop-the-leak
+kind: lab
+objective: '3.3'
+title: Find and stop a data leak
+topics:
+- 3.3/data-types
+- 3.3/data-types/regulated
+- 3.3/data-types/financial-information
+- 3.3/data-types/human-and-non-human-readable
+- 3.3/data-classifications
+- 3.3/data-classifications/restricted
+- 3.3/data-classifications/confidential
+- 3.3/general-data-considerations
+- 3.3/general-data-considerations/data-states
+- 3.3/general-data-considerations/geolocation
+- 3.3/general-data-considerations/data-sovereignty
+- 3.3/methods-to-secure-data
+- 3.3/methods-to-secure-data/geographic-restrictions
+- 3.3/methods-to-secure-data/hashing
+- 3.3/methods-to-secure-data/tokenization
+- 3.3/methods-to-secure-data/masking
+- 3.3/methods-to-secure-data/obfuscation
+- 3.3/methods-to-secure-data/segmentation
+- 3.3/methods-to-secure-data/permission-restrictions
+difficulty: 4
+minutes: 24
+goals:
+- Trace data through several systems
+- Judge protection methods by their real effect
+- Redesign a data flow
+scenario: |
+  A journalist sends **Wisteria Insurance** ten genuine customer records and asks for a comment. You have to find out where they came from.
+evidence:
+- type: table
+  title: The ten records
+  columns:
+  - Property
+  - Finding
+  rows:
+  - - Fields
+    - Name, birthday, policy number, "risk_class_v2"
+  - - Card numbers
+    - Not included
+  - - Newest entry
+    - March 14
+  - - Text encoding
+    - Export of the analysis tool
+- type: table
+  title: Places with customer data
+  columns:
+  - Place
+  - Contains
+  - Protection
+  rows:
+  - - Main database
+    - All fields, no "risk_class_v2"
+    - Encrypted disk, 12 people
+  - - Analysis copy
+    - All fields with "risk_class_v2", refreshed on the 14th of each month
+    - 85 people, export allowed
+  - - Archive
+    - Data until December
+    - Offline
+  - - Partner file
+    - Name and policy number only
+    - Sent monthly by SFTP
+- type: log
+  title: Exports from the analysis copy, March 14 to 20
+  body: |
+    Mar 15  10:12  user h.bose     400 rows     from Denver
+    Mar 16  23:48  user n.vance    88,000 rows  from an address in a foreign country
+    Mar 18  14:30  user h.bose     650 rows     from Denver
+    Access rule: "login only from the USA"   applies to: main database
+tasks:
+- kind: match
+  id: src
+  title: Where did it come from?
+  instructions: Assign the judgment.
+  guided: Which field exists only in one place? Which date fits?
+  hint: '"risk_class_v2" is a fingerprint.'
+  points: 4
+  options:
+  - id: 'yes'
+    label: Fits
+  - id: 'no'
+    label: Ruled out
+  items:
+  - id: i1
+    text: Main database
+    accept:
+    - 'no'
+    why: The field "risk_class_v2" does not exist there.
+  - id: i2
+    text: Analysis copy
+    accept:
+    - 'yes'
+    why: Field, date and format fit.
+  - id: i3
+    text: Archive
+    accept:
+    - 'no'
+    why: The newest entry would be from December.
+  - id: i4
+    text: Partner file
+    accept:
+    - 'no'
+    why: Birthdays are missing there.
+- kind: match
+  id: eff
+  title: What does the protection really do?
+  instructions: Assign the real effect.
+  guided: Against whom does it help?
+  hint: The database was running all the time.
+  points: 4
+  options:
+  - id: theft
+    label: Helps against a stolen disk only
+  - id: guess
+    label: Can be found out by trying
+  - id: hide
+    label: Only makes reading a little harder
+  - id: real
+    label: Useless for a thief without the vault
+  items:
+  - id: i1
+    text: Encrypted disk of the main database
+    accept:
+    - theft
+    why: Whoever logs in sees everything in plain text.
+  - id: i2
+    text: Birthdays as a simple hash
+    accept:
+    - guess
+    why: There are only about 40,000 possible birthdays.
+  - id: i3
+    text: Column names renamed to a1, a2, a3
+    accept:
+    - hide
+    why: The content explains itself.
+  - id: i4
+    text: Card numbers replaced with tokens
+    accept:
+    - real
+    why: This is why the journalist has none.
+- kind: match
+  id: calc
+  title: How quickly can a birthday hash be found out?
+  instructions: Assume birthdays from the last 110 years, and an attacker who tries ten million hashes per second. Assign the value.
+  guided: 110 years × 365 days.
+  hint: Then divide by the attempts per second.
+  points: 3
+  options:
+  - id: c40
+    label: About 40,000
+  - id: t0
+    label: Less than a second
+  - id: y5
+    label: About 5 years
+  - id: c365
+    label: '365'
+  items:
+  - id: i1
+    text: Possible birthdays
+    accept:
+    - c40
+    why: 110 × 365 is about 40,150.
+  - id: i2
+    text: Time to try them all
+    accept:
+    - t0
+    why: 40,000 of 10 million per second.
+  - id: i3
+    text: Possible days if the year is already known
+    accept:
+    - c365
+    why: Even fewer.
+- kind: match
+  id: log
+  title: Read the exports
+  instructions: Assign the judgment.
+  guided: Amount, time, place.
+  hint: The rule existed, but not where it was needed.
+  points: 3
+  options:
+  - id: nor
+    label: Normal
+  - id: sus
+    label: Suspicious, clarify at once
+  - id: gap
+    label: This is the gap
+  items:
+  - id: i1
+    text: h.bose, 400 and 650 rows
+    accept:
+    - nor
+    why: Usual amounts, usual place.
+  - id: i2
+    text: n.vance, 88,000 rows
+    accept:
+    - sus
+    why: Amount, time and place do not fit. It can be a stolen account.
+  - id: i3
+    text: The rule by country applies only to the main database
+    accept:
+    - gap
+    why: The copy had weaker protection than the original.
+- kind: match
+  id: new
+  title: Redesign the analysis copy
+  instructions: Assign the method.
+  guided: What do the analysts really need?
+  hint: An analysis needs groups, and hardly ever names.
+  points: 4
+  options:
+  - id: tok
+    label: Replace name and policy number with tokens
+  - id: age
+    label: Show the age group in place of the birthday
+  - id: per
+    label: Only 9 named analysts, reviewed quarterly
+  - id: seg
+    label: Own segment, export only after approval
+  - id: ok
+    label: Leave as it is
+  items:
+  - id: i1
+    text: Names and policy numbers
+    accept:
+    - tok
+    why: Records can still be connected with each other.
+  - id: i2
+    text: Birthdays
+    accept:
+    - age
+    why: '"40 to 49" is enough for statistics.'
+  - id: i3
+    text: 85 people with access
+    accept:
+    - per
+    why: Only a few of them use it.
+  - id: i4
+    text: Free export
+    accept:
+    - seg
+    why: 88,000 rows would have been noticed.
+- kind: select
+  id: now
+  title: What happens today?
+  instructions: Select the FOUR right steps.
+  guided: Stop, preserve, clarify, inform.
+  hint: The clock for reports is running.
+  points: 4
+  choose: 4
+  options:
+  - id: o1
+    text: Lock the account n.vance, and call the person on a known number
+    correct: true
+    why: Perhaps she knows nothing about it.
+  - id: o2
+    text: Stop exports from the analysis copy
+    correct: true
+    why: Until the new rules apply.
+  - id: o3
+    text: Preserve the logs of March
+    correct: true
+    why: They are the evidence.
+  - id: o4
+    text: Have the legal department check who must be informed until when
+    correct: true
+    why: Personal data of customers has been published.
+  - id: o5
+    text: Ask the journalist to delete everything and say nothing
+    correct: false
+    why: He will write about exactly this.
+  - id: o6
+    text: Delete the analysis copy, so that no more data leaks out
+    correct: false
+    why: The evidence would be gone as well.
+- kind: match
+  id: law
+  title: A question from the lawyer
+  instructions: '"The customers live in three countries, and the copy is stored in a fourth one." Assign the term.'
+  guided: Place of a person, place of the data, or applicable law?
+  hint: Two terms are often mixed up.
+  points: 3
+  options:
+  - id: sov
+    label: Data sovereignty
+  - id: geo
+    label: Geolocation
+  - id: reg
+    label: Regulated data
+  items:
+  - id: i1
+    text: Which law applies to the stored copy?
+    accept:
+    - sov
+    why: Storage places data under a country's law.
+  - id: i2
+    text: From where did n.vance log in?
+    accept:
+    - geo
+    why: Estimated from the address.
+  - id: i3
+    text: Do special rules apply to insurance data about health?
+    accept:
+    - reg
+    why: Laws prescribe the protection.
+solution: |
+  **Source:** the analysis copy. The field "risk_class_v2", the date of March 14 and the format exist only there. Look for such fingerprints in every leak.
+
+  **The pattern:** the original was protected well, and the copy was not. 12 people had access to one, and 85 to the other. **Copies need the same protection, or less content.**
+
+  **New design:** tokens, age groups, 9 people, own segment, export with approval. The analysts can do the same work, and a leak would contain nothing that harms anybody.
+mistakes:
+- Accusing n.vance publicly before the account has been checked
+- Praising the encrypted disk of the database
+- Protecting the copy better but leaving the unnecessary fields in it
+lessons:
+- 3.3-protecting-data
+- 3.3-data-types-and-classifications

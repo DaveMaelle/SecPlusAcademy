@@ -1,0 +1,311 @@
+id: lab-1.2-walk-the-building
+kind: lab
+objective: '1.2'
+title: Walk through a building
+topics:
+- 1.2/physical-security
+- 1.2/physical-security/bollards
+- 1.2/physical-security/access-control-vestibule
+- 1.2/physical-security/fencing
+- 1.2/physical-security/video-surveillance
+- 1.2/physical-security/security-guard
+- 1.2/physical-security/access-badge
+- 1.2/physical-security/lighting
+- 1.2/physical-security/sensors
+- 1.2/physical-security/sensors/infrared
+- 1.2/physical-security/sensors/pressure
+- 1.2/physical-security/sensors/microwave
+- 1.2/physical-security/sensors/ultrasonic
+- 1.2/gap-analysis
+- 1.2/deception-and-disruption-technology/honeyfile
+- 1.2/deception-and-disruption-technology/honeytoken
+difficulty: 3
+minutes: 22
+goals:
+- Find physical weaknesses on a tour
+- Choose sensors by their physics
+- Do a gap analysis
+- Evaluate a door log
+scenario: |
+  You accompany the facility manager of **Marsh Hawk Pharmaceuticals** on an evening tour. Afterwards, you write the report.
+evidence:
+- type: table
+  title: Notes from the tour
+  columns:
+  - Place
+  - Observation
+  rows:
+  - - Gate
+    - Fence is 7 feet high, and a stack of pallets stands next to it
+  - - Entrance
+    - Glass front, trucks turn 20 feet away from it
+  - - Main door
+    - Opens with a badge, and three people walk in behind one
+  - - Yard
+    - Camera records, and the picture is black at night
+  - - Laboratory
+    - Valuable samples in a showcase, no alarm
+  - - Ventilation room
+    - Air is always moving, motion sensor reports 14 times a night
+- type: log
+  title: Door log, main door, 18:00 to 19:00
+  body: |
+    18:02:10  badge 2204  in
+    18:02:14  (door contact: open 11 s)
+    18:31:40  badge 1180  in       badge 1180 reported lost at 16:20
+    18:44:05  badge 2204  in       no "out" since 18:02
+- type: table
+  title: Standard of the group, 8 requirements
+  columns:
+  - No.
+  - Requirement
+  - State
+  rows:
+  - - '1'
+    - Fence without climbing aids
+    - 'no'
+  - - '2'
+    - Visitors are accompanied
+    - 'yes'
+  - - '3'
+    - Lost badges are blocked within 15 minutes
+    - 'no'
+  - - '4'
+    - Cameras usable at night
+    - 'no'
+  - - '5'
+    - Alarm in rooms with samples
+    - 'no'
+  - - '6'
+    - Vehicle barrier
+    - 'no'
+  - - '7'
+    - Guard at all times
+    - 'yes'
+  - - '8'
+    - Yearly check of the locks
+    - partly
+tasks:
+- kind: match
+  id: fix
+  title: Correct the weaknesses
+  instructions: Assign the best measure to each place.
+  guided: 'What is the danger: climbing, driving, following, or darkness?'
+  hint: A camera needs light.
+  points: 4
+  options:
+  - id: pal
+    label: Keep a clear strip on both sides of the fence
+  - id: bol
+    label: Bollards
+  - id: ves
+    label: Access control vestibule
+  - id: lig
+    label: Lighting with a motion switch
+  - id: grd
+    label: A guard at the desk of the canteen
+  items:
+  - id: i1
+    text: Gate
+    accept:
+    - pal
+    why: The pallets are a staircase.
+  - id: i2
+    text: Entrance
+    accept:
+    - bol
+    why: They stop vehicles, and people walk through.
+  - id: i3
+    text: Main door
+    accept:
+    - ves
+    why: Only one person at a time, and the second door opens after the first one has closed.
+  - id: i4
+    text: Yard
+    accept:
+    - lig
+    why: The camera is good, only the light is missing.
+- kind: match
+  id: sen
+  title: Choose the sensors
+  instructions: Assign the suitable sensor.
+  guided: Heat, weight, radio echo, or sound echo?
+  hint: Moving air disturbs sound.
+  points: 4
+  options:
+  - id: pre
+    label: Pressure sensor
+  - id: inf
+    label: Infrared sensor
+  - id: mic
+    label: Microwave sensor
+  - id: ult
+    label: Ultrasonic sensor
+  items:
+  - id: i1
+    text: Someone stands in front of the showcase in the laboratory
+    accept:
+    - pre
+    why: A mat in the floor measures the weight.
+  - id: i2
+    text: The sensor in the ventilation room that gives false alarms
+    accept:
+    - ult
+    why: Moving air changes the sound echo.
+  - id: i3
+    text: A large warehouse, movement is to be noticed over 150 feet
+    accept:
+    - mic
+    why: Radio waves have a long range.
+  - id: i4
+    text: A quiet corridor without heaters, warm bodies are to be noticed
+    accept:
+    - inf
+    why: It reacts to heat that moves.
+- kind: match
+  id: log
+  title: Read the door log
+  instructions: Assign the interpretation.
+  guided: Who should not be able to do what?
+  hint: One line needs action within minutes.
+  points: 3
+  options:
+  - id: tail
+    label: Probably several people came in
+  - id: lost
+    label: Somebody is using a lost badge
+  - id: pass
+    label: The badge was probably passed on
+  - id: ok
+    label: Normal
+  items:
+  - id: i1
+    text: Door open for 11 seconds after one badge
+    accept:
+    - tail
+    why: One person needs about three seconds.
+  - id: i2
+    text: '18:31:40'
+    accept:
+    - lost
+    why: The badge should have been blocked at 16:20.
+  - id: i3
+    text: '18:44:05'
+    accept:
+    - pass
+    why: The same person cannot come in twice without going out.
+- kind: match
+  id: gap
+  title: Gap analysis
+  instructions: Assign the value.
+  guided: Count, and do not judge yet.
+  hint: '"Partly" is not "yes".'
+  points: 3
+  options:
+  - id: n2
+    label: '2'
+  - id: n5
+    label: '5'
+  - id: n1
+    label: '1'
+  - id: p25
+    label: 25%
+  - id: p63
+    label: 63%
+  items:
+  - id: i1
+    text: Completely fulfilled requirements
+    accept:
+    - n2
+    why: Numbers 2 and 7.
+  - id: i2
+    text: Requirements not fulfilled at all
+    accept:
+    - n5
+    why: Numbers 1, 3, 4, 5 and 6.
+  - id: i3
+    text: Share of completely fulfilled requirements
+    accept:
+    - p25
+    why: 2 of 8.
+- kind: select
+  id: first
+  title: What comes first?
+  instructions: Select the THREE measures for this week.
+  guided: Quick, cheap, effective.
+  hint: Building takes longer than tidying up.
+  points: 3
+  choose: 3
+  options:
+  - id: o1
+    text: Remove the pallets from the fence
+    correct: true
+    why: An hour of work.
+  - id: o2
+    text: Block badge 1180, and introduce a rule for lost badges
+    correct: true
+    why: The danger is present.
+  - id: o3
+    text: Switch on the light in the yard at night
+    correct: true
+    why: The camera then becomes useful.
+  - id: o4
+    text: Build an access control vestibule
+    correct: false
+    why: It is right, and it takes months.
+  - id: o5
+    text: Replace all the cameras
+    correct: false
+    why: They are in order. The light was missing.
+- kind: match
+  id: dec
+  title: Two traps
+  instructions: The company also wants to notice intruders in the network. Assign the term.
+  guided: A file on a server, or an invented piece of data?
+  hint: One of them works outside as well.
+  points: 3
+  options:
+  - id: hf
+    label: Honeyfile
+  - id: ht
+    label: Honeytoken
+  - id: hp
+    label: Honeypot
+  items:
+  - id: i1
+    text: A file "formula_final.docx" that nobody needs, with an alarm on opening
+    accept:
+    - hf
+    why: A file as bait.
+  - id: i2
+    text: An invented customer with an address that is used nowhere else
+    accept:
+    - ht
+    why: Data as bait.
+  - id: i3
+    text: A server that looks like an old laboratory computer
+    accept:
+    - hp
+    why: A whole system as bait.
+solution: |
+  | Place | Measure |
+  |---|---|
+  | Gate | Clear strip at the fence |
+  | Entrance | Bollards |
+  | Main door | Vestibule |
+  | Yard | Light |
+  | Showcase | Pressure sensor |
+
+  **Door log:** the lost badge at 18:31 is the urgent finding. Somebody is in the building with it.
+
+  **Gap analysis:** 2 of 8 fulfilled (25%), 5 not, 1 partly. It says how far away the target is. What comes first is decided by danger and effort.
+
+  Three of the five gaps can be closed this week without a budget. A good report begins with them.
+mistakes:
+- Buying new cameras for a dark yard
+- Counting "partly" as fulfilled
+- Overlooking the lost badge in the log because the door worked normally
+lessons:
+- 1.2-physical-security
+- 1.2-gap-analysis
+- 1.2-deception

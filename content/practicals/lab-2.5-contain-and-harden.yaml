@@ -1,0 +1,259 @@
+id: lab-2.5-contain-and-harden
+kind: lab
+objective: '2.5'
+title: From the outbreak to the hardened network
+topics:
+- 2.5/segmentation
+- 2.5/access-control
+- 2.5/access-control/access-control-list
+- 2.5/access-control/permissions
+- 2.5/application-allow-list
+- 2.5/isolation
+- 2.5/patching
+- 2.5/least-privilege
+- 2.5/monitoring
+- 2.5/configuration-enforcement
+- 2.5/hardening-techniques
+- 2.5/hardening-techniques/host-based-firewall
+- 2.5/hardening-techniques/disabling-ports-protocols
+- 2.5/hardening-techniques/default-password-changes
+difficulty: 4
+minutes: 25
+goals:
+- Stop a spread with the network
+- Write rules in the right order
+- Correct rights
+- Plan the mitigation of the next 30 days
+scenario: |
+  Monday, 7:40 a.m., **Larch Valley Schools**. A program is spreading between classroom computers. You have a switch, a firewall and a clear head.
+evidence:
+- type: log
+  title: Endpoint console
+  body: |
+    07:31  room 12  PC-1207   unknown program  tcp/445 to 10.12.0.0/16
+    07:33  room 12  9 computers infected
+    07:36  room 14  6 computers infected
+    07:39  library  1 computer infected
+    Servers 10.20.0.0/24: no signs yet      Teachers 10.30.0.0/24: no signs yet
+- type: log
+  title: New access list on the firewall (first match counts), draft
+  body: |
+    10 permit ip   10.12.0.0/16  any
+    20 deny   tcp  10.12.0.0/16  10.20.0.0/24 eq 445
+    30 permit tcp  10.30.0.0/24  10.20.0.0/24 eq 443
+    40 deny   ip   any any
+- type: log
+  title: Rights on the server, folder "Worksheets"
+  body: |
+    Everyone            Full control
+    Teachers            Change
+    Domain Admins       Full control
+    service account "print-svc": member of Domain Admins
+tasks:
+- kind: order
+  id: stop
+  title: The first ten minutes
+  instructions: Put the steps in order. First the way, then the devices, then the evidence, then the message.
+  guided: The program needs port 445.
+  hint: Do not switch the computers off.
+  points: 4
+  items:
+  - id: s1
+    text: Block port 445 between the segments and toward the servers
+    why: One rule protects everybody at once.
+  - id: s2
+    text: Isolate the infected rooms at the switches
+    why: Rooms 12, 14 and the library.
+  - id: s3
+    text: Secure memory and the file from one computer
+    why: One is enough to begin with.
+  - id: s4
+    text: 'Inform the headmasters: no computers in class today'
+    why: With a time for the next message.
+- kind: match
+  id: acl
+  title: Check the draft
+  instructions: Assign the result.
+  guided: From top to bottom.
+  hint: Line 20 is a good idea in the wrong place.
+  points: 3
+  options:
+  - id: l10
+    label: Permitted by line 10
+  - id: l20
+    label: Denied by line 20
+  - id: l30
+    label: Permitted by line 30
+  - id: l40
+    label: Denied by line 40
+  items:
+  - id: i1
+    text: Classroom 10.12.7.3 to server, port 445
+    accept:
+    - l10
+    why: Line 10 is above line 20. The protection has no effect.
+  - id: i2
+    text: Teacher 10.30.0.9 to server, port 443
+    accept:
+    - l30
+    why: As intended.
+  - id: i3
+    text: Teacher 10.30.0.9 to server, port 445
+    accept:
+    - l40
+    why: No rule permits it.
+- kind: select
+  id: aclfix
+  title: Correct the list
+  instructions: Select the TWO right changes.
+  guided: Specific above general, and as little as possible.
+  hint: Classrooms need the web, not everything.
+  points: 2
+  choose: 2
+  options:
+  - id: o1
+    text: Put line 20 above line 10
+    correct: true
+    why: Then the prohibition takes effect.
+  - id: o2
+    text: Replace line 10 by the services that classrooms need, for example web and printing
+    correct: true
+    why: '"Permit ip any" was too much from the beginning.'
+  - id: o3
+    text: Delete line 40, so that nothing is forgotten
+    correct: false
+    why: Then everything would be allowed that nobody has thought of.
+  - id: o4
+    text: Permit port 445 for the teachers as well, for fairness
+    correct: false
+    why: This opens the next way.
+- kind: match
+  id: right
+  title: Correct the rights
+  instructions: Assign the correction.
+  guided: Who has to do what?
+  hint: Pupils read, teachers write.
+  points: 3
+  options:
+  - id: read
+    label: Read only
+  - id: keep
+    label: Leave as it is
+  - id: out
+    label: Remove from this group, and grant only printing
+  - id: del
+    label: Delete the folder
+  items:
+  - id: i1
+    text: Everyone
+    accept:
+    - read
+    why: Full control would have let the program change every file.
+  - id: i2
+    text: Teachers
+    accept:
+    - keep
+    why: They write worksheets.
+  - id: i3
+    text: print-svc
+    accept:
+    - out
+    why: A print service as a domain administrator is an invitation.
+- kind: match
+  id: plan
+  title: The next 30 days
+  instructions: Assign the technique to each measure.
+  guided: Cause, spread, recurrence.
+  hint: Each one fits once.
+  points: 6
+  options:
+  - id: pat
+    label: Patching
+  - id: seg
+    label: Segmentation
+  - id: hfw
+    label: Host-based firewall
+  - id: allow
+    label: Application allow list
+  - id: enf
+    label: Configuration enforcement
+  - id: mon
+    label: Monitoring
+  items:
+  - id: i1
+    text: The gap that the program used is closed on all the computers
+    accept:
+    - pat
+    why: The cause.
+  - id: i2
+    text: Every school gets its own zone, with rules in between
+    accept:
+    - seg
+    why: Next time, one school is affected and not all.
+  - id: i3
+    text: Classroom computers no longer accept connections from each other
+    accept:
+    - hfw
+    why: The spread within a room ends.
+  - id: i4
+    text: Only 25 known programs start on classroom computers
+    accept:
+    - allow
+    why: The unknown program would not have started.
+  - id: i5
+    text: Settings are checked and restored every night
+    accept:
+    - enf
+    why: So that it stays this way.
+  - id: i6
+    text: An alarm when a computer contacts more than 50 others in a minute
+    accept:
+    - mon
+    why: Then you will know at 07:32.
+- kind: match
+  id: min
+  title: How long did it take?
+  instructions: Assign the value.
+  guided: 07:31 to 07:39.
+  hint: 1 + 9 + 6 ...
+  points: 3
+  options:
+  - id: n16
+    label: '16'
+  - id: m8
+    label: 8 minutes
+  - id: m1
+    label: 1 minute
+  - id: n25
+    label: '25'
+  items:
+  - id: i1
+    text: Infected computers at 07:39
+    accept:
+    - n16
+    why: 9 + 6 + 1. PC-1207 is among the nine.
+  - id: i2
+    text: Time between the first sign and the third room
+    accept:
+    - m8
+    why: 07:31 to 07:39.
+  - id: i3
+    text: Time to the alarm with the new rule from the plan
+    accept:
+    - m1
+    why: More than 50 contacts within one minute.
+solution: |
+  **First ten minutes:** take away the way (port 445), isolate rooms, secure evidence, inform.
+
+  **Access list:** line 10 permitted everything, so line 20 was without effect. The general rule must not stand above the special one.
+
+  **Rights:** everyone read, teachers change, print service without administrator rights.
+
+  **30 days:** patch, segments, host firewall, allow list, enforcement, monitoring. Any one of these would have made the Monday shorter. Together, they turn 16 computers into one.
+mistakes:
+- Switching off all the computers and losing the evidence
+- Adding a prohibition below a general permission
+- Only patching, and leaving the open network as it was
+lessons:
+- 2.5-limit-and-separate
+- 2.5-maintain-and-harden

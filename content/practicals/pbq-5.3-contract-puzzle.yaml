@@ -106,8 +106,8 @@ tasks:
 - kind: match
   id: calc
   title: Calculate the SLA
-  instructions: Assign the right value.
-  guided: A month has 720 hours.
+  instructions: Calculate with a month of 720 hours. Assign the right value.
+  guided: How much does the promise leave open?
   hint: 99.5% leave 0.5%.
   points: 4
   options:

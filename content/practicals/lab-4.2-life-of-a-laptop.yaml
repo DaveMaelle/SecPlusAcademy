@@ -1,0 +1,306 @@
+id: lab-4.2-life-of-a-laptop
+kind: lab
+objective: '4.2'
+title: From the order to the shredder
+topics:
+- 4.2/acquisition-procurement-process
+- 4.2/assignment-accounting
+- 4.2/assignment-accounting/ownership
+- 4.2/assignment-accounting/classification
+- 4.2/monitoring-asset-tracking
+- 4.2/monitoring-asset-tracking/inventory
+- 4.2/monitoring-asset-tracking/enumeration
+- 4.2/disposal-decommissioning
+- 4.2/disposal-decommissioning/sanitization
+- 4.2/disposal-decommissioning/destruction
+- 4.2/disposal-decommissioning/certification
+- 4.2/disposal-decommissioning/data-retention
+difficulty: 3
+minutes: 22
+goals:
+- Compare offers by security
+- Keep the inventory over the whole life
+- Handle loss, transfer and disposal
+- Calculate the state of a fleet
+scenario: |
+  **Honeybee Surveyors** buys 120 laptops. You accompany them for four years: order, use, loss, end.
+evidence:
+- type: table
+  title: Offers
+  columns:
+  - Criterion
+  - Offer A
+  - Offer B
+  - Offer C
+  rows:
+  - - Price per laptop
+    - $940
+    - $880
+    - $690
+  - - Firmware updates
+    - 6 years
+    - 2 years
+    - '"as needed"'
+  - - Security chip (TPM)
+    - 'Yes'
+    - 'Yes'
+    - 'No'
+  - - Origin
+    - Authorized dealer
+    - Authorized dealer
+    - Unknown online shop
+  - - Serial numbers before delivery
+    - 'Yes'
+    - 'No'
+    - 'No'
+- type: table
+  title: Comparison after two years
+  columns:
+  - List
+  - Number
+  rows:
+  - - Inventory
+    - '120'
+  - - Seen in the network in the last 30 days
+    - '109'
+  - - In both lists
+    - '106'
+- type: log
+  title: Three events in the third year
+  body: |
+    E1  L. Frost loses LT-044 on the train. Encrypted, switched off.
+    E2  R. Yoon moves from accounting to field service, keeps LT-071 with 3 GB of payroll files.
+    E3  T. Abel leaves the company. LT-090 lies in a drawer, still logged in to the cloud storage.
+tasks:
+- kind: match
+  id: offer
+  title: Compare the offers
+  instructions: Assign the judgment.
+  guided: 'Four years of use: who still delivers updates at the end?'
+  hint: The cheapest one raises the most questions.
+  points: 3
+  options:
+  - id: best
+    label: Fits the planned four years
+  - id: short
+    label: Updates end after half of the time
+  - id: risk
+    label: Origin and content cannot be checked
+  items:
+  - id: i1
+    text: Offer A
+    accept:
+    - best
+    why: Updates, chip, known origin, serial numbers.
+  - id: i2
+    text: Offer B
+    accept:
+    - short
+    why: From the third year on, gaps would stay open.
+  - id: i3
+    text: Offer C
+    accept:
+    - risk
+    why: It saves $30,000, and nobody knows what is inside.
+- kind: order
+  id: start
+  title: The first day of a laptop
+  instructions: Put the steps in order. The laptop is in the inventory before anything is installed, and the user gets it last.
+  guided: First known, then safe, then handed over.
+  hint: The signature comes with the handover.
+  points: 4
+  items:
+  - id: s1
+    text: Enter the serial number in the inventory
+    why: From now on, it exists.
+  - id: s2
+    text: Install the approved image, with encryption
+    why: Every device begins in the same way.
+  - id: s3
+    text: Check that it reports to the management console
+    why: What does not report is not managed.
+  - id: s4
+    text: Hand it over, and have the user sign
+    why: User and owner are known.
+- kind: match
+  id: calc
+  title: Calculate
+  instructions: Assign the value.
+  guided: Subtract the common part.
+  hint: 109 − 106, and 120 − 106.
+  points: 3
+  options:
+  - id: n3
+    label: '3'
+  - id: n14
+    label: '14'
+  - id: n11
+    label: '11'
+  - id: p88
+    label: About 88%
+  items:
+  - id: i1
+    text: Devices in the network that are not in the inventory
+    accept:
+    - n3
+    why: 109 − 106. Examine them first.
+  - id: i2
+    text: Laptops in the inventory that nobody has seen
+    accept:
+    - n14
+    why: 120 − 106.
+  - id: i3
+    text: Share of the inventory that has been seen
+    accept:
+    - p88
+    why: 106 of 120.
+- kind: match
+  id: ev
+  title: React to the events
+  instructions: Assign the reaction.
+  guided: Device, data, account.
+  hint: In one case, the laptop stays and the data has to go.
+  points: 3
+  options:
+  - id: wipe
+    label: Lock and wipe remotely, revoke the certificate, report the loss
+  - id: move
+    label: Remove the old data and rights, note the new owner of the costs
+  - id: end
+    label: End all the sessions, close the account, set the laptop up again
+  - id: none
+    label: Only note it
+  items:
+  - id: i1
+    text: E1
+    accept:
+    - wipe
+    why: 'Encrypted and off: the data is safe, and access has to end all the same.'
+  - id: i2
+    text: E2
+    accept:
+    - move
+    why: Payroll data has no business in field service.
+  - id: i3
+    text: E3
+    accept:
+    - end
+    why: Whoever opens the drawer is in the cloud storage.
+- kind: table
+  id: end
+  title: The end of the fleet
+  instructions: Choose the method and what the inventory says.
+  guided: Which medium, which condition?
+  hint: A defective SSD cannot be erased by a command.
+  points: 4
+  rowHeader: Devices
+  columns:
+  - id: m
+    label: Method
+    options:
+    - id: key
+      label: Erase the key
+    - id: shr
+      label: Shred
+    - id: ow
+      label: Overwrite once
+    - id: mag
+      label: Strong magnet
+  - id: s
+    label: Entry in the inventory
+    options:
+    - id: sold
+      label: Sold, with evidence of erasure
+    - id: dest
+      label: Destroyed, with certificate
+    - id: lost
+      label: Lost, case closed
+  rows:
+  - id: r1
+    label: 98 working laptops with encrypted SSDs, for sale
+    accept:
+      m:
+      - key
+      s:
+      - sold
+    why: Quick, and suitable for SSDs.
+  - id: r2
+    label: 9 laptops with a defective SSD
+    accept:
+      m:
+      - shr
+      s:
+      - dest
+    why: The command would not reach all the cells.
+- kind: select
+  id: ret
+  title: Before the erasure
+  instructions: Select the THREE questions that have to be answered.
+  guided: Law, lawsuit, license.
+  hint: What has been erased does not come back.
+  points: 3
+  choose: 3
+  options:
+  - id: o1
+    text: Are there survey data on the devices that must be kept by law?
+    correct: true
+    why: Then copy them to the archive first.
+  - id: o2
+    text: Is there a legal hold for one of the users?
+    correct: true
+    why: Then this device is not touched.
+  - id: o3
+    text: Which licenses, certificates and accounts are connected with the devices?
+    correct: true
+    why: They have to be ended as well.
+  - id: o4
+    text: Which laptop had the most beautiful background picture?
+    correct: false
+    why: This plays no part.
+  - id: o5
+    text: Can the buyers get the old passwords?
+    correct: false
+    why: Never. The devices are handed over empty.
+- kind: match
+  id: cert
+  title: 'The certificate says: "9 SSDs destroyed"'
+  instructions: Assign the judgment to each version.
+  guided: What would convince an auditor?
+  hint: Number, method, date, serial numbers.
+  points: 3
+  options:
+  - id: good
+    label: Sufficient
+  - id: thin
+    label: Not sufficient
+  items:
+  - id: i1
+    text: '"9 SSDs destroyed, thank you for your order."'
+    accept:
+    - thin
+    why: Which nine? How? When?
+  - id: i2
+    text: List of 9 serial numbers, method, particle size, date, signature
+    accept:
+    - good
+    why: It can be compared with the inventory.
+  - id: i3
+    text: Photo of a container with metal parts
+    accept:
+    - thin
+    why: It could be anything.
+solution: |
+  **Offer A.** Over four years, the difference to C is less than $65 per laptop and year.
+
+  **After two years:** 3 unknown devices, 14 not seen. Clarify the three first.
+
+  **Events:** a lost laptop that is encrypted and switched off is mainly a loss of property. The laptop in the drawer that is still logged in was the greater danger.
+
+  **End:** 98 sold with erased keys, 9 shredded with a certificate, the rest accounted for as lost. In the end, 120 entries have a final state. An inventory is good if nothing disappears silently.
+mistakes:
+- Buying the cheapest offer without knowing its origin
+- Deleting lost devices from the inventory so that the numbers match
+- Forgetting accounts and sessions when a device is returned
+lessons:
+- 4.2-acquire-and-track
+- 4.2-disposal

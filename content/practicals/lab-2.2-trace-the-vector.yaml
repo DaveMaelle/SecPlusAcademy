@@ -1,0 +1,303 @@
+id: lab-2.2-trace-the-vector
+kind: lab
+objective: '2.2'
+title: Which way did they come in?
+topics:
+- 2.2/message-based
+- 2.2/message-based/email
+- 2.2/file-based
+- 2.2/image-based
+- 2.2/voice-call
+- 2.2/removable-device
+- 2.2/vulnerable-software
+- 2.2/vulnerable-software/client-based-vs-agentless
+- 2.2/unsupported-systems-and-applications
+- 2.2/unsecure-networks
+- 2.2/unsecure-networks/wired
+- 2.2/unsecure-networks/wireless
+- 2.2/open-service-ports
+- 2.2/default-credentials
+- 2.2/supply-chain
+- 2.2/supply-chain/managed-service-providers
+- 2.2/human-vectors-social-engineering
+- 2.2/human-vectors-social-engineering/watering-hole
+difficulty: 4
+minutes: 24
+goals:
+- Derive the vector from traces
+- Rule out other ways
+- Reduce the attack surface with the greatest effect
+scenario: |
+  At **Rosewater Hotels**, five hotels had an incident in the same month. The group asks: was it one attacker, or five different ways? You receive the traces.
+evidence:
+- type: log
+  title: Hotel 1
+  body: |
+    09:12  mail "Reservation" with picture only, QR code
+    09:14  phone of reception opens  rosewater-login.example
+    09:20  login to the mailbox from a foreign country
+- type: log
+  title: Hotel 2
+  body: |
+    02:40  admin login on "backup-box" 10.2.0.5, first attempt, password from the manual
+    02:41  source: 203.0.113.70 -> public address, port 8443
+- type: log
+  title: Hotel 3
+  body: |
+    03:05  remote tool of "HotelCare IT" starts a script on 14 computers
+    03:05  the same script runs at 22 other customers of HotelCare IT
+- type: log
+  title: Hotel 4
+  body: |
+    13:30  new device in conference room, socket 12, name "raspberrypi"
+    13:35  scan of the whole internal network from this device
+- type: log
+  title: Hotel 5
+  body: |
+    10:02  three employees visit the site of the regional hotel association
+    10:02  each of them receives a file "browser_update.js"
+- type: table
+  title: Attack surface of the group
+  columns:
+  - Item
+  - Number
+  - Remark
+  rows:
+  - - Services reachable from the internet
+    - '31'
+    - 12 without a known purpose
+  - - Computers with an operating system without support
+    - '9'
+    - Key card systems
+  - - Network sockets in public rooms
+    - '140'
+    - 110 unused
+  - - Service providers with permanent access
+    - '6'
+    - 1 uses it daily
+tasks:
+- kind: match
+  id: vec
+  title: Name the vector
+  instructions: Assign the vector to each hotel.
+  guided: Message, password, provider, socket, or website?
+  hint: The provider was attacked, and not the hotel.
+  points: 5
+  options:
+  - id: img
+    label: Image-based message with a QR code
+  - id: def
+    label: Default credentials on an open port
+  - id: msp
+    label: Managed service provider
+  - id: wir
+    label: Unsecured wired network
+  - id: wat
+    label: Watering hole
+  items:
+  - id: i1
+    text: Hotel 1
+    accept:
+    - img
+    why: The address was inside the picture, so the filter found nothing.
+  - id: i2
+    text: Hotel 2
+    accept:
+    - def
+    why: Reachable from outside, and with the factory password.
+  - id: i3
+    text: Hotel 3
+    accept:
+    - msp
+    why: 22 other customers were hit in the same second.
+  - id: i4
+    text: Hotel 4
+    accept:
+    - wir
+    why: A socket in a public room led inside.
+  - id: i5
+    text: Hotel 5
+    accept:
+    - wat
+    why: The employees went to an infected genuine site.
+- kind: match
+  id: fix
+  title: Close the way
+  instructions: Assign the measure that closes exactly this way.
+  guided: Before the next attack, not after it.
+  hint: One measure concerns a contract.
+  points: 5
+  options:
+  - id: qr
+    label: Filter that reads pictures, and a login that is resistant to phishing
+  - id: port
+    label: Take the device off the internet, and change factory passwords
+  - id: acc
+    label: Provider access only on request, limited and recorded
+  - id: dot
+    label: Switch off unused sockets, 802.1X for the others
+  - id: web
+    label: Web filter, and updates only from the central tool
+  items:
+  - id: i1
+    text: Hotel 1
+    accept:
+    - qr
+    why: Even a scanned code then leads to nothing.
+  - id: i2
+    text: Hotel 2
+    accept:
+    - port
+    why: Two mistakes, two corrections.
+  - id: i3
+    text: Hotel 3
+    accept:
+    - acc
+    why: The provider's problem no longer becomes your own automatically.
+  - id: i4
+    text: Hotel 4
+    accept:
+    - dot
+    why: A foreign device gets no access.
+  - id: i5
+    text: Hotel 5
+    accept:
+    - web
+    why: A file from a website is not an update.
+- kind: match
+  id: calc
+  title: Calculate the reduction
+  instructions: Assign the number that remains.
+  guided: Subtract what nobody needs.
+  hint: Look at the remarks.
+  points: 3
+  options:
+  - id: n19
+    label: '19'
+  - id: n30
+    label: '30'
+  - id: n1
+    label: '1'
+  - id: n9
+    label: '9'
+  - id: n110
+    label: '110'
+  items:
+  - id: i1
+    text: Services after switching off those without a purpose
+    accept:
+    - n19
+    why: 31 − 12.
+  - id: i2
+    text: Active sockets in public rooms
+    accept:
+    - n30
+    why: 140 − 110.
+  - id: i3
+    text: Providers with permanent access
+    accept:
+    - n1
+    why: The other five receive access on request.
+- kind: match
+  id: old
+  title: The nine key card computers
+  instructions: Assign the judgment to each proposal.
+  guided: No updates, and replacement only in spring.
+  hint: They must open doors, and nothing else.
+  points: 3
+  options:
+  - id: good
+    label: Good until the replacement
+  - id: bad
+    label: Bad
+  - id: later
+    label: Right, but only in spring
+  items:
+  - id: i1
+    text: Own segment, only the connection to the door system
+    accept:
+    - good
+    why: Hardly anybody can reach them.
+  - id: i2
+    text: Install a second virus scanner, and leave everything as it is
+    accept:
+    - bad
+    why: It closes no gap.
+  - id: i3
+    text: Replace them with supported devices
+    accept:
+    - later
+    why: The final solution.
+- kind: match
+  id: mon
+  title: A tool for monitoring
+  instructions: Two offers for 300 computers. Assign the property.
+  guided: A program on each device, or logins from a central place?
+  hint: Both have an attack surface.
+  points: 3
+  options:
+  - id: ag
+    label: Agent on each computer
+  - id: al
+    label: Without an agent, one account logs in everywhere
+  items:
+  - id: i1
+    text: A gap in the program concerns 300 computers
+    accept:
+    - ag
+    why: The code runs everywhere.
+  - id: i2
+    text: Whoever steals one password gets into 300 computers
+    accept:
+    - al
+    why: The attack surface lies in the account.
+  - id: i3
+    text: Sees laptops that are on the road as well
+    accept:
+    - ag
+    why: It collects and delivers later.
+- kind: select
+  id: ans
+  title: What do you answer to the group?
+  instructions: Select the TWO sentences that are supported by the traces.
+  guided: One attacker or five?
+  hint: Be careful with what you do not know.
+  points: 2
+  choose: 2
+  options:
+  - id: o1
+    text: The five hotels were attacked in five different ways
+    correct: true
+    why: The traces show this clearly.
+  - id: o2
+    text: Hotel 3 was hit through its provider together with others
+    correct: true
+    why: Same second, same script, 22 other customers.
+  - id: o3
+    text: The same group was certainly behind all five
+    correct: false
+    why: Nothing connects the cases so far.
+  - id: o4
+    text: The employees are to blame in all five cases
+    correct: false
+    why: In three hotels, no employee was involved at all.
+solution: |
+  | Hotel | Vector | Closes the way |
+  |---|---|---|
+  | 1 | Picture with QR code | Filter for pictures, phishing-resistant login |
+  | 2 | Default password, open port | Off the internet, new password |
+  | 3 | Service provider | Access on request |
+  | 4 | Wired network | 802.1X, unused sockets off |
+  | 5 | Watering hole | Web filter, central updates |
+
+  **Attack surface:** 31 → 19 services, 140 → 30 sockets, 6 → 1 permanent accesses. All of this without a single new product.
+
+  "One attacker or five?" cannot be answered from these lines. Say so. It is an honest and useful answer.
+mistakes:
+- Looking for one single cause
+- Blaming the employees of hotel 3
+- Buying a new tool before unnecessary doors have been closed
+lessons:
+- 2.2-technical-vectors
+- 2.2-message-and-file-vectors
+- 2.2-social-engineering

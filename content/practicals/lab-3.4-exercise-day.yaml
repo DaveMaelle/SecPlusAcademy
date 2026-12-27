@@ -1,0 +1,308 @@
+id: lab-3.4-exercise-day
+kind: lab
+objective: '3.4'
+title: Lead an emergency exercise
+topics:
+- 3.4/high-availability
+- 3.4/site-considerations
+- 3.4/site-considerations/hot
+- 3.4/site-considerations/warm
+- 3.4/site-considerations/geographic-dispersion
+- 3.4/continuity-of-operations
+- 3.4/capacity-planning
+- 3.4/capacity-planning/people
+- 3.4/capacity-planning/technology
+- 3.4/capacity-planning/infrastructure
+- 3.4/testing
+- 3.4/testing/tabletop-exercises
+- 3.4/testing/fail-over
+- 3.4/testing/simulation
+- 3.4/testing/parallel-processing
+- 3.4/backups
+- 3.4/backups/recovery
+- 3.4/backups/replication
+- 3.4/backups/onsite-offsite
+- 3.4/power
+- 3.4/power/generators
+- 3.4/power/uninterruptible-power-supply
+difficulty: 4
+minutes: 25
+goals:
+- Choose kinds of tests
+- Compare measured times with requirements
+- Find the bottleneck
+- Write an improvement plan
+scenario: |
+  **Kestrel Freight** promises delivery within 24 hours. Once a year, you lead the emergency day. This year's case: a water pipe floods the main data center at 6 a.m.
+evidence:
+- type: table
+  title: Measured on Saturday
+  columns:
+  - System
+  - Required (RTO)
+  - Measured
+  - 'Data: allowed loss'
+  - Real loss
+  rows:
+  - - Route planning
+    - 1 h
+    - 40 min
+    - 15 min
+    - 5 min
+  - - Customer website
+    - 4 h
+    - 3 h 30 min
+    - 1 h
+    - 6 h
+  - - Payroll
+    - 72 h
+    - 20 h
+    - 24 h
+    - 10 h
+  - - Telephone system
+    - 30 min
+    - 2 h 10 min
+    - '-'
+    - '-'
+- type: log
+  title: Notes of the observers
+  body: |
+    22:04  UPS took over
+    22:05  generator started, 22:12 generator off: "fuel filter blocked, last service 2023"
+    22:20  UPS empty
+    22:50  second location: 60 workplaces, 85 people arrived
+    23:30  the only person who knows the telephone system is on vacation
+    23:40  emergency manual is on the server that was switched off
+tasks:
+- kind: match
+  id: kind
+  title: Plan the day
+  instructions: Assign the kind of test.
+  guided: Talk, act as if, run at the same time, or switch over?
+  hint: Customers must not notice anything in the morning.
+  points: 4
+  options:
+  - id: tab
+    label: Tabletop exercise
+  - id: sim
+    label: Simulation
+  - id: par
+    label: Parallel processing
+  - id: fail
+    label: Failover test
+  items:
+  - id: i1
+    text: '08:00: the management talks through the case at a table'
+    accept:
+    - tab
+    why: Decisions and messages.
+  - id: i2
+    text: '10:00: the technicians receive invented alarms and act in a test network'
+    accept:
+    - sim
+    why: Hands and tools.
+  - id: i3
+    text: '13:00: both locations calculate the same routes, and the results are compared'
+    accept:
+    - par
+    why: Without risk for the operation.
+  - id: i4
+    text: 'Saturday 22:00: the main location is really switched off'
+    accept:
+    - fail
+    why: The only proof.
+- kind: match
+  id: res
+  title: Evaluate the measurements
+  instructions: Assign the result.
+  guided: 'Two questions for each system: quick enough, and little enough lost?'
+  hint: One system fails at one question only.
+  points: 4
+  options:
+  - id: ok
+    label: Both requirements met
+  - id: rto
+    label: Too slow
+  - id: rpo
+    label: Too much data lost
+  items:
+  - id: i1
+    text: Route planning
+    accept:
+    - ok
+    why: 40 minutes, 5 minutes.
+  - id: i2
+    text: Customer website
+    accept:
+    - rpo
+    why: Quick enough, but 6 hours of orders are missing.
+  - id: i3
+    text: Payroll
+    accept:
+    - ok
+    why: Far within the limits.
+  - id: i4
+    text: Telephone system
+    accept:
+    - rto
+    why: 130 minutes instead of 30.
+- kind: match
+  id: cap
+  title: Find the bottlenecks
+  instructions: Assign the area.
+  guided: People, technology, building?
+  hint: A manual belongs somewhere, too.
+  points: 4
+  options:
+  - id: ppl
+    label: People
+  - id: inf
+    label: Infrastructure
+  - id: tec
+    label: Technology
+  - id: doc
+    label: Planning and documents
+  items:
+  - id: i1
+    text: Generator stops after seven minutes
+    accept:
+    - inf
+    why: Power belongs to the building.
+  - id: i2
+    text: 85 people, 60 workplaces
+    accept:
+    - inf
+    why: Rooms and desks.
+  - id: i3
+    text: Only one person knows the telephone system
+    accept:
+    - ppl
+    why: Knowledge is a capacity, too.
+  - id: i4
+    text: The manual cannot be reached
+    accept:
+    - doc
+    why: Print it, and keep it at both places.
+- kind: match
+  id: calc
+  title: Calculate
+  instructions: The tank holds 180 gallons, and the generator uses 6 an hour. Assign the value.
+  guided: Fuel ÷ consumption, people − desks.
+  hint: The UPS ran from 22:04 to 22:20.
+  points: 4
+  options:
+  - id: h30
+    label: 30 hours
+  - id: p25
+    label: '25'
+  - id: m16
+    label: 16 minutes
+  - id: g252
+    label: 252 gallons
+  - id: h72
+    label: 72 hours
+  items:
+  - id: i1
+    text: Running time with a full tank
+    accept:
+    - h30
+    why: 180 ÷ 6.
+  - id: i2
+    text: People without a desk
+    accept:
+    - p25
+    why: 85 − 60. They could work from home.
+  - id: i3
+    text: Running time of the UPS on this evening
+    accept:
+    - m16
+    why: 22:04 to 22:20.
+  - id: i4
+    text: Additional fuel for 72 hours
+    accept:
+    - g252
+    why: 72 × 6 = 432, minus 180.
+- kind: match
+  id: fix
+  title: Correct the causes
+  instructions: Assign the measure.
+  guided: One measure for each cause.
+  hint: The website loses six hours because of its backup.
+  points: 5
+  options:
+  - id: jour
+    label: Copy changes to the second location every 15 minutes
+  - id: serv
+    label: Yearly service, and a monthly test under load
+  - id: two
+    label: Train a second person, and write a short guide
+  - id: print
+    label: Manual on paper and in the cloud
+  - id: home
+    label: 25 people work from home, and the VPN is prepared for it
+  items:
+  - id: i1
+    text: Website loses 6 hours
+    accept:
+    - jour
+    why: The interval decides on the loss.
+  - id: i2
+    text: Generator
+    accept:
+    - serv
+    why: It would have been noticed at the first test under load.
+  - id: i3
+    text: Telephone system
+    accept:
+    - two
+    why: Then the vacation is no problem.
+  - id: i4
+    text: Manual
+    accept:
+    - print
+    why: Reachable without your own systems.
+  - id: i5
+    text: Too few desks
+    accept:
+    - home
+    why: Cheaper than a larger building.
+- kind: select
+  id: dist
+  title: The second location
+  instructions: It is 9 miles away in the same valley. Select the TWO right statements.
+  guided: Which dangers do both share?
+  hint: The burst pipe was an indoor problem.
+  points: 2
+  choose: 2
+  options:
+  - id: o1
+    text: For this case, a burst pipe, the distance is sufficient
+    correct: true
+    why: It hits one building.
+  - id: o2
+    text: For a flood or a failure of the power grid in the valley, it is not
+    correct: true
+    why: Both locations share river and grid.
+  - id: o3
+    text: The distance never matters, as long as the data is copied
+    correct: false
+    why: Copies help little if both places are under water.
+  - id: o4
+    text: It would be best to move it into the same building
+    correct: false
+    why: Then even the pipe would hit both.
+solution: |
+  **Tests:** tabletop, simulation, parallel, failover. From easy to real.
+
+  **Result:** route planning and payroll passed. The website loses too much data (RPO), and the telephone system is back too late (RTO).
+
+  **Causes:** fuel filter, one single person, desks, the manual on the switched-off server. None of them was in the plan, and all of them were found in one evening.
+
+  **The most important sentence of the report:** "We found five gaps on a Saturday, and not on the day of the flood." Date of the next test: in six months, with the telephone system first.
+mistakes:
+- Presenting the exercise as failed because gaps were found
+- Confusing RTO and RPO
+- Buying technology where a second person and a printed page are missing
+lessons:
+- 3.4-backups-testing-and-power
+- 3.4-availability-sites-and-capacity

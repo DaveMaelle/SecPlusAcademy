@@ -107,9 +107,9 @@ tasks:
 - kind: table
   id: acl
   title: Write the rule for the kiln controller
-  instructions: Complete the two rules.
+  instructions: Only the computer for the orders, 10.7.1.5, has to reach the controller. Complete the two rules.
   guided: First the permission, and then the denial.
-  hint: The computer for the orders has the address 10.7.1.5.
+  hint: The first match counts, so the narrow rule comes first.
   points: 4
   rowHeader: Rule
   columns:

@@ -1,0 +1,290 @@
+id: lab-4.7-write-the-playbook
+kind: lab
+objective: '4.7'
+title: Turn an alarm into a playbook
+topics:
+- 4.7/benefits
+- 4.7/benefits/reaction-time
+- 4.7/benefits/workforce-multiplier
+- 4.7/benefits/efficiency-time-saving
+- 4.7/other-considerations
+- 4.7/other-considerations/complexity
+- 4.7/other-considerations/cost
+- 4.7/other-considerations/single-point-of-failure
+- 4.7/other-considerations/ongoing-supportability
+- 4.7/use-cases-of-automation-and-scripting
+- 4.7/use-cases-of-automation-and-scripting/escalation
+- 4.7/use-cases-of-automation-and-scripting/ticket-creation
+- 4.7/use-cases-of-automation-and-scripting/enabling-disabling-services-and-access
+- 4.7/use-cases-of-automation-and-scripting/integrations-and-application-programming-interfaces
+- 4.7/use-cases-of-automation-and-scripting/guard-rails
+difficulty: 4
+minutes: 24
+goals:
+- Decide which steps a machine carries out
+- Order an automation
+- Test it with cases
+- Calculate its benefit
+scenario: |
+  The security team of **Juniper Trail Airlines** (four people) handles 300 reported emails a week by hand. Each one takes 12 minutes. You build a playbook that prepares the work.
+evidence:
+- type: log
+  title: How a colleague does it today
+  body: |
+    1  opens the reported email, copies the sender and links            2 min
+    2  looks up the links in two reputation services                    3 min
+    3  searches all the mailboxes for the same message                  3 min
+    4  decides: harmless, spam or phishing                              1 min
+    5  deletes the message from the mailboxes, if it is phishing        2 min
+    6  thanks the person who reported it                                1 min
+- type: table
+  title: Test cases
+  columns:
+  - No.
+  - Case
+  - Result of the playbook
+  rows:
+  - - T1
+    - Known phishing, 3 mailboxes
+    - Deleted automatically, 40 seconds
+  - - T2
+    - Newsletter of the canteen, reported by mistake
+    - Deleted in 1,100 mailboxes
+  - - T3
+    - New phishing page, both services answer "unknown"
+    - Closed as harmless
+  - - T4
+    - Reputation service does not answer
+    - Playbook stops, no message
+- type: log
+  title: Rights of the playbook
+  body: |
+    mailbox:   full access to all mailboxes, all functions
+    firewall:  administrator
+    key:       in the script, valid without an end
+tasks:
+- kind: match
+  id: who
+  title: Machine or person?
+  instructions: Assign who does the step.
+  guided: How clear is the rule, how large the effect?
+  hint: Deleting in 900 mailboxes cannot be undone easily.
+  points: 5
+  options:
+  - id: auto
+    label: Fully automatic
+  - id: pers
+    label: The machine prepares, a person confirms
+  items:
+  - id: i1
+    text: 'Steps 1 and 2: copy and look up'
+    accept:
+    - auto
+    why: Nothing is changed.
+  - id: i2
+    text: 'Step 3: search in the mailboxes'
+    accept:
+    - auto
+    why: Reading only, with narrow rights.
+  - id: i3
+    text: 'Step 5: delete a message that is in more than 50 mailboxes'
+    accept:
+    - pers
+    why: A mistake would hit many people.
+  - id: i4
+    text: 'Step 5: delete a message that two services know as phishing, in fewer than 5 mailboxes'
+    accept:
+    - auto
+    why: Clear, and a small effect.
+  - id: i5
+    text: 'Step 6: say thank you'
+    accept:
+    - auto
+    why: A template is enough, with the result of the check.
+- kind: order
+  id: flow
+  title: Put the playbook in order
+  instructions: From the report to the end. The ticket comes first, so that everything is recorded in it, and the thanks come last.
+  guided: Record, collect, judge, act, answer.
+  hint: Without a judgment, no deletion.
+  points: 6
+  items:
+  - id: s1
+    text: Open a ticket
+    why: Everything that follows is written there.
+  - id: s2
+    text: Read the sender, links and attachments
+    why: The facts.
+  - id: s3
+    text: Query the reputation services, and search the mailboxes
+    why: How bad, and how many?
+  - id: s4
+    text: Judge by the rules, or present it to a person
+    why: The decision.
+  - id: s5
+    text: Delete the message and block the address, if it is phishing
+    why: The effect.
+  - id: s6
+    text: Thank the reporter, and close the ticket
+    why: The end.
+- kind: match
+  id: test
+  title: Evaluate the tests
+  instructions: Assign the necessary change.
+  guided: What should have happened?
+  hint: '"Unknown" does not mean "good".'
+  points: 4
+  options:
+  - id: ok
+    label: Works as planned
+  - id: lim
+    label: Limit by number, and a list of own senders
+  - id: unk
+    label: '"Unknown" always goes to a person'
+  - id: esc
+    label: Time limit, then escalate to the person on duty
+  items:
+  - id: i1
+    text: T1
+    accept:
+    - ok
+    why: From 12 minutes to 40 seconds.
+  - id: i2
+    text: T2
+    accept:
+    - lim
+    why: 1,100 mailboxes must never be touched without a confirmation.
+  - id: i3
+    text: T3
+    accept:
+    - unk
+    why: Good attackers use new addresses.
+  - id: i4
+    text: T4
+    accept:
+    - esc
+    why: An automation that fails silently is worse than none.
+- kind: match
+  id: calc
+  title: Calculate the benefit
+  instructions: Assign the value.
+  guided: 300 × 12 minutes.
+  hint: Afterwards, 60 cases need 5 minutes each.
+  points: 4
+  options:
+  - id: h60
+    label: 60 hours a week
+  - id: h5
+    label: 5 hours a week
+  - id: h55
+    label: 55 hours a week
+  - id: w9
+    label: After about 9 weeks
+  - id: w3
+    label: After about 3 weeks
+  items:
+  - id: i1
+    text: Work today
+    accept:
+    - h60
+    why: 3,600 minutes.
+  - id: i2
+    text: 'Work afterwards: 60 emails that a person looks at, 5 minutes each'
+    accept:
+    - h5
+    why: 300 minutes.
+  - id: i3
+    text: Saving
+    accept:
+    - h55
+    why: 60 − 5.
+  - id: i4
+    text: The building takes 480 hours. When has the time been recovered?
+    accept:
+    - w9
+    why: 480 ÷ 55 = 8.7.
+- kind: select
+  id: sec
+  title: Secure the playbook itself
+  instructions: Select the FOUR right changes.
+  guided: It is the most powerful user of the company.
+  hint: What does it really need?
+  points: 4
+  choose: 4
+  options:
+  - id: o1
+    text: 'Mailboxes: only search and delete of messages by their id'
+    correct: true
+    why: No reading of content, no sending.
+  - id: o2
+    text: 'Firewall: only add entries to one block list'
+    correct: true
+    why: No administrator.
+  - id: o3
+    text: Key from a vault, changed automatically
+    correct: true
+    why: Not in the script.
+  - id: o4
+    text: Every action is logged, and unusual numbers trigger an alarm
+    correct: true
+    why: Somebody could take it over.
+  - id: o5
+    text: Remove the logs, because they contain email addresses
+    correct: false
+    why: Then nobody would notice misuse.
+  - id: o6
+    text: Give a copy of the key to each of the four colleagues
+    correct: false
+    why: Four additional ways to lose it.
+- kind: match
+  id: run
+  title: Keep it alive
+  instructions: Assign the consideration.
+  guided: What happens in two years?
+  hint: Key words from the exam objectives.
+  points: 4
+  options:
+  - id: spof
+    label: Single point of failure
+  - id: cost
+    label: Cost
+  - id: sup
+    label: Ongoing supportability
+  - id: comp
+    label: Complexity
+  items:
+  - id: i1
+    text: The platform fails for a day, and nobody remembers how it is done by hand
+    accept:
+    - spof
+    why: Practice it by hand once a quarter.
+  - id: i2
+    text: Only one colleague understands the code
+    accept:
+    - sup
+    why: Second person, documentation, tests.
+  - id: i3
+    text: The playbook has grown to 70 branches
+    accept:
+    - comp
+    why: Divide it, and remove what is not needed.
+  - id: i4
+    text: License, maintenance and training every year
+    accept:
+    - cost
+    why: They belong in the calculation from the beginning.
+solution: |
+  **Division:** reading and searching automatically. Deleting automatically only with a clear result and a small effect.
+
+  **Tests** are the heart of the lab: T2 needs a limit, T3 a person, T4 an escalation. All three mistakes would have happened in the first week.
+
+  **Benefit:** 60 hours become 5. The four colleagues win 55 hours a week for work that needs their heads. Paid off after about nine weeks.
+
+  **The playbook itself** gets narrow rights, a vault and logs. Whoever takes it over must not get the whole company with it.
+mistakes:
+- Automating the deletion without a limit
+- Treating "unknown" as harmless
+- Forgetting the work by hand, so that nobody can do it any more
+lessons:
+- 4.7-use-cases
+- 4.7-benefits-and-limits
