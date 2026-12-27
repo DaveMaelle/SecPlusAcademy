@@ -1,0 +1,425 @@
+- id: q-4.9-001
+  topics: [4.9/log-data]
+  lesson: 4.9-log-data#log-data
+  style: best-answer
+  difficulty: 2
+  seconds: 60
+  scenario: "An analyst has only an IP address from a firewall log. She has to find out which device used it on Saturday at 11 p.m."
+  stem: "Which log helps BEST?"
+  choices:
+    - { id: a, text: "The DHCP log", correct: true, why: "It records which device had which address at which time." }
+    - { id: b, text: "The IDS log", why: "It names signatures and addresses, but not devices.", tempting: "It also contains IP addresses.", when: "It is right for recognized attack patterns." }
+    - { id: c, text: "The application log of the shop", why: "It shows requests to the shop and not the assignment of addresses.", tempting: "It records addresses of visitors.", when: "It is right for actions in the shop." }
+    - { id: d, text: "The vulnerability scan of last week", why: "Addresses can change, and the scan shows only its own moment.", tempting: "It lists addresses and devices together.", when: "It is right for finding open gaps." }
+  explanation: "Addresses from a pool change. Without the DHCP log, the trail often ends at an address. Keep it for at least as long as the firewall log."
+  clues: ["'which device used it'", "'on Saturday at 11 p.m.'"]
+  misconception: one-log-is-enough
+  refs: [comptia-sy0-701]
+- id: q-4.9-002
+  topics: [4.9/log-data/firewall-logs]
+  lesson: 4.9-log-data#firewall-logs
+  style: log-interpretation
+  difficulty: 3
+  seconds: 75
+  scenario: "```\n2026-06-13 23:54:02 action=allow proto=tcp\n  src=10.4.7.22:51544 dst=203.0.113.61:443\n  sent=2147483648 rule=OUT-WEB\n```"
+  stem: "What does this line prove?"
+  choices:
+    - { id: a, text: "An employee copied confidential files to a competitor", why: "Neither the person nor the content nor the recipient can be recognized.", tempting: "The quantity and the time are striking.", when: "It is a possible explanation that further sources would have to support." }
+    - { id: b, text: "The computer 10.4.7.22 sent about 2 GB to 203.0.113.61 over port 443", correct: true, why: "Source, destination, port and quantity are in the line." }
+    - { id: c, text: "The firewall stopped the transfer because of its size", why: "The action is 'allow', so it was permitted.", tempting: "2 GB is unusually large.", when: "It is right for a line with 'deny'." }
+    - { id: d, text: "The transfer was harmless, because a rule permitted it", why: "The rule checks the port and not the intention.", tempting: "The rule OUT-WEB permits web traffic.", when: "It is not a conclusion that a firewall log permits." }
+  explanation: "A firewall log shows connections and quantities. For the content, the program and the user, you need the endpoint, the file server and the DHCP log."
+  clues: ["'action=allow'", "'sent=2147483648'"]
+  misconception: allowed-means-legitimate
+  refs: [comptia-sy0-701]
+- id: q-4.9-003
+  topics: [4.9/log-data/firewall-logs]
+  lesson: 4.9-log-data#firewall-logs
+  style: log-interpretation
+  difficulty: 3
+  seconds: 75
+  scenario: "Every 5 minutes, the firewall log shows this entry:\n\n```\naction=deny proto=tcp src=10.8.3.40 dst=198.51.100.77:4444 rule=DEFAULT\n```"
+  stem: "What is the BEST interpretation?"
+  choices:
+    - { id: a, text: "Nothing needs to be done, because the firewall blocks it", why: "The cause on the computer remains.", tempting: "The connection was indeed stopped.", when: "It is right for random scans from the internet." }
+    - { id: b, text: "Somebody on the internet is attacking the computer 10.8.3.40", why: "The source is the internal address, and not the external one.", tempting: "An external address is involved.", when: "It is right if source and destination were exchanged." }
+    - { id: c, text: "A program on 10.8.3.40 keeps trying to reach the outside", correct: true, why: "The regular attempts from the inside suggest malware." }
+    - { id: d, text: "The rule DEFAULT is wrong and should be deleted", why: "It did exactly what it should.", tempting: "It is the reason for the block.", when: "It is right only if a necessary service is blocked." }
+  explanation: "Denied connections from the inside to the outside are a valuable sign. Isolate and examine the computer, and search for the same destination address in the logs of all others."
+  clues: ["'every 5 minutes'", "src is internal"]
+  misconception: blocked-means-harmless
+  refs: [comptia-sy0-701]
+- id: q-4.9-004
+  topics: [4.9/log-data/application-logs]
+  lesson: 4.9-log-data#application-logs
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "Normal responses of the page /item have about 4,100 bytes. The log shows:\n\n```\n\"GET /item?id=7%27%20OR%201=1-- HTTP/1.1\" 200 88214\n```"
+  stem: "What is the MOST likely meaning?"
+  choices:
+    - { id: a, text: "A visitor made a typing error in the address", why: "The pattern with a quotation mark and OR 1=1 is typical of an attack.", tempting: "Addresses are often typed wrongly.", when: "It is right for a request with status 404." }
+    - { id: b, text: "An SQL injection was attempted and refused", why: "A refusal would show for example 403 or 400 and a small response.", tempting: "The attempt can be clearly recognized.", when: "It is right for the status 403." }
+    - { id: c, text: "The web server was overloaded and gave an error", why: "An error in the server has a status such as 500 or 503.", tempting: "A large response takes time.", when: "It is right for status codes that begin with 5." }
+    - { id: d, text: "An SQL injection was probably successful", correct: true, why: "Status 200 and a response 20 times larger suggest that data was returned." }
+  explanation: "Read three things together: the pattern in the request, the status and the size. The database log then shows which query was carried out and how many rows it returned."
+  clues: ["'200'", "'88214' in place of 4,100"]
+  misconception: alert-means-success
+  refs: [comptia-sy0-701]
+- id: q-4.9-005
+  topics: [4.9/log-data/application-logs]
+  lesson: 4.9-log-data#application-logs
+  style: best-answer
+  difficulty: 2
+  seconds: 60
+  scenario: "A customer record was deleted in the sales program. The manager wants to know which user did it."
+  stem: "Which log should be checked FIRST?"
+  choices:
+    - { id: a, text: "The log of the sales program", correct: true, why: "It records actions of users within the program." }
+    - { id: b, text: "The firewall log", why: "It shows connections, but not actions in a program.", tempting: "It shows who had a connection to the server.", when: "It is right for the question of whether a connection existed." }
+    - { id: c, text: "The switch log", why: "It shows ports and devices, and not actions in programs.", tempting: "The user's computer is connected to it.", when: "It is right for a disconnected cable." }
+    - { id: d, text: "The log of the antivirus program", why: "It shows malware that was found.", tempting: "It also runs on the user's computer.", when: "It is right for an infected file." }
+  explanation: "The closer the log is to the action, the more useful it is. If the program does not record deletions, note this as a gap and have it changed."
+  clues: ["'in the sales program'", "'which user'"]
+  misconception: one-log-is-enough
+  refs: [comptia-sy0-701]
+- id: q-4.9-006
+  topics: [4.9/log-data/endpoint-logs]
+  lesson: 4.9-log-data#endpoint-logs
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\n03:12:44 host=WS-0118 user=j.reed\n  process=powershell.exe parent=winword.exe\n  args=\"-enc SQBFAFgA...\"\n```"
+  stem: "What is suspicious about this entry?"
+  choices:
+    - { id: a, text: "PowerShell is always malware and should not exist", why: "It is an ordinary tool for administrators.", tempting: "It is often misused.", when: "It is not right as a general statement." }
+    - { id: b, text: "The user has a first initial and a last name", why: "This is a usual form of account names.", tempting: "Attackers also use real accounts.", when: "It is not a sign of anything." }
+    - { id: c, text: "Word started PowerShell with an encoded command at night", correct: true, why: "This chain is typical of a malicious macro in a document." }
+    - { id: d, text: "The computer has a number in its name", why: "This is a usual naming convention.", tempting: "Unknown computers can be suspicious.", when: "It is right for a name that does not follow the convention." }
+  explanation: "The relationship between parent process and child process is often more telling than the program itself. Isolate the computer, find the document, and search for the same command everywhere."
+  clues: ["'parent=winword.exe'", "'-enc'", "3:12 a.m."]
+  misconception: one-log-is-enough
+  refs: [comptia-sy0-701]
+- id: q-4.9-007
+  topics: [4.9/log-data/endpoint-logs]
+  lesson: 4.9-log-data#endpoint-logs
+  style: control-selection
+  difficulty: 3
+  seconds: 75
+  scenario: "An attacker with administrator rights deleted the logs on a server. The company wants to make sure that this destroys no evidence next time."
+  stem: "Which measure fits BEST?"
+  choices:
+    - { id: a, text: "Send log entries to a separate system immediately", correct: true, why: "The copy lies outside the attacker's reach." }
+    - { id: b, text: "Store the logs on the same server in a second folder", why: "The attacker can delete this folder as well.", tempting: "There would be two copies.", when: "It is right against accidental deletion." }
+    - { id: c, text: "Increase the size of the log file on the server", why: "A larger file can be deleted just as easily.", tempting: "Older entries would be kept for longer.", when: "It is right if entries are overwritten too early." }
+    - { id: d, text: "Tell administrators not to delete any logs", why: "The attacker does not follow instructions.", tempting: "A rule for administrators is useful.", when: "It is right against careless administrators." }
+  explanation: "Central, write-protected storage makes logs reliable. Add an alert for a source that suddenly becomes silent, because the gap itself is a sign."
+  clues: ["'with administrator rights'", "'next time'"]
+  misconception: one-log-is-enough
+  refs: [comptia-sy0-701, nist-sp-800-92]
+- id: q-4.9-008
+  topics: [4.9/log-data/os-specific-security-logs]
+  lesson: 4.9-log-data#operating-system-security-logs
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nsshd: Failed password for root from 203.0.113.88\nsshd: Accepted password for backup from 203.0.113.88\nsudo: backup : COMMAND=/usr/sbin/useradd support2\n```"
+  stem: "What happened here?"
+  choices:
+    - { id: a, text: "A backup ran as planned and created a report", why: "A backup does not log in from an external address and does not create users.", tempting: "The account is called 'backup'.", when: "It is right for an entry from the internal backup server." }
+    - { id: b, text: "An outsider logged in and added an account", correct: true, why: "The same external address failed as root, succeeded as backup, and created support2." }
+    - { id: c, text: "The administrator root changed his password", why: "The line shows a failed login and no change.", tempting: "The word 'password' appears twice.", when: "It is right for an entry of the program passwd." }
+    - { id: d, text: "The attack was stopped after the first attempt", why: "The second line shows a successful login.", tempting: "The first attempt did fail.", when: "It is right if only the first line existed." }
+  explanation: "A failure, then a success from the same address, and then a new account form a pattern. Block both accounts, isolate the server, and check what else was done under them."
+  clues: ["'Accepted password'", "'useradd'"]
+  misconception: one-log-is-enough
+  refs: [comptia-sy0-701]
+- id: q-4.9-009
+  topics: [4.9/log-data/os-specific-security-logs]
+  lesson: 4.9-log-data#operating-system-security-logs
+  style: log-interpretation
+  difficulty: 3
+  seconds: 75
+  scenario: "In 40 minutes, a log shows 1,900 failed logins, one or two for each of 1,100 accounts, all from 12 addresses."
+  stem: "Which attack is this?"
+  choices:
+    - { id: a, text: "Brute force against a single account", why: "There would be very many attempts on one account.", tempting: "There are also many failures.", when: "It is right for 1,900 attempts on 'admin'." }
+    - { id: b, text: "Phishing by email", why: "It would show itself in the mail log.", tempting: "It also aims at passwords.", when: "It is right for a deceptive link." }
+    - { id: c, text: "Password spraying", correct: true, why: "A few common passwords are tried on very many accounts." }
+    - { id: d, text: "A denial-of-service attack", why: "1,900 logins in 40 minutes do not overload a server.", tempting: "There are many requests.", when: "It is right for millions of requests a minute." }
+  explanation: "The attacker stays below the limit at which accounts are locked. Look for a success afterwards, and count failures by source and not only by account."
+  clues: ["'one or two for each of 1,100 accounts'"]
+  misconception: one-log-is-enough
+  refs: [comptia-sy0-701, ms-audit-logon]
+- id: q-4.9-010
+  topics: [4.9/log-data/ips-ids-logs]
+  lesson: 4.9-log-data#ids-and-ips-logs
+  style: log-interpretation
+  difficulty: 3
+  seconds: 75
+  scenario: "```\n02:11:09 sid=20417 msg=\"SQL injection attempt\"\n  src=203.0.113.88 dst=10.9.1.5:443\n  severity=high action=alert\n```"
+  stem: "Which statement is right?"
+  choices:
+    - { id: a, text: "The attack was recognized, but not stopped", correct: true, why: "The action is 'alert' and not 'drop'." }
+    - { id: b, text: "The attack was blocked by the system", why: "This would show as 'drop' or 'block'.", tempting: "The system did react.", when: "It is right for an IPS with action=drop." }
+    - { id: c, text: "The attack was successful", why: "The entry shows an attempt and no result.", tempting: "The severity is high.", when: "It is right only if the target's logs confirm it." }
+    - { id: d, text: "The web server attacked another computer", why: "10.9.1.5 is the destination and not the source.", tempting: "Both addresses are in the line.", when: "It is right if source and destination were exchanged." }
+  explanation: "An IDS reports what it recognizes. Next, look at the log of the web server at the same second: status and size of the response show whether the attempt worked."
+  clues: ["'action=alert'", "'attempt'"]
+  misconception: alert-means-success
+  refs: [comptia-sy0-701]
+- id: q-4.9-011
+  topics: [4.9/log-data/ips-ids-logs]
+  lesson: 4.9-log-data#worked-examples
+  style: next-action
+  difficulty: 3
+  seconds: 75
+  scenario: "An IDS reports an attack on a web server. The management asks: 'Did they get anything?'"
+  stem: "Where should the analyst look NEXT?"
+  choices:
+    - { id: a, text: "In the list of all signatures of the IDS", why: "It describes patterns and not results.", tempting: "It explains what the alert means.", when: "It is right for understanding the signature." }
+    - { id: b, text: "In the DHCP log of the office network", why: "The attacker comes from outside.", tempting: "It connects addresses with devices.", when: "It is right for an internal source address." }
+    - { id: c, text: "In the application and database logs of the server", correct: true, why: "They show what the server answered and which data was read." }
+    - { id: d, text: "In the dashboard with the number of all alerts", why: "It shows a total and no details.", tempting: "It gives an overview.", when: "It is right for the question of whether there are more alerts than usual." }
+  explanation: "An IDS says that somebody tried, and the target says what happened. Compare the size of the response with normal responses, and the number of rows that the database returned."
+  clues: ["'Did they get anything?'"]
+  misconception: alert-means-success
+  refs: [comptia-sy0-701]
+- id: q-4.9-012
+  topics: [4.9/log-data/network-logs]
+  lesson: 4.9-log-data#network-logs
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "A computer sends hundreds of DNS queries an hour, such as a8f3k2m9x7q1.data.example and p4z8w1n6c3t5.data.example. Each name is different."
+  stem: "What should the analyst suspect?"
+  choices:
+    - { id: a, text: "A slow internet connection", why: "Slow connections repeat the same name.", tempting: "Many queries could be repetitions.", when: "It is right if the same query appears again and again." }
+    - { id: b, text: "Data smuggled out in DNS queries", correct: true, why: "Long, random, constantly new names below one domain can contain data." }
+    - { id: c, text: "A normal visit to a news website", why: "It would look up several known names.", tempting: "Modern websites use many names.", when: "It is right for names of well-known advertising and content providers." }
+    - { id: d, text: "A wrong DHCP lease", why: "It would show itself in a missing or wrong address.", tempting: "It is also a network service.", when: "It is right for a computer without a connection." }
+  explanation: "DNS is permitted almost everywhere, and is therefore popular as a hidden channel. Check who owns the domain, which process asks, and how long the names are."
+  clues: ["random names", "'hundreds ... an hour'"]
+  misconception: allowed-means-legitimate
+  refs: [comptia-sy0-701]
+- id: q-4.9-013
+  topics: [4.9/log-data/metadata]
+  lesson: 4.9-log-data#metadata
+  style: definition
+  difficulty: 2
+  seconds: 60
+  scenario: "A contract is dated May 2. The properties of the file show: created on June 11."
+  stem: "What kind of information shows the contradiction?"
+  choices:
+    - { id: a, text: "A packet capture", why: "It records network traffic, and not the properties of a file.", tempting: "It also shows technical details.", when: "It is right for the content of a transfer." }
+    - { id: b, text: "A vulnerability scan", why: "It looks for known gaps in systems.", tempting: "It examines files on servers.", when: "It is right for missing patches." }
+    - { id: c, text: "A firewall rule", why: "It permits or denies connections.", tempting: "It is also stored with a date.", when: "It is right for network traffic." }
+    - { id: d, text: "Metadata", correct: true, why: "It describes the circumstances of the file, such as its creation time." }
+  explanation: "Metadata is data about data: creator, time, place, program. It can be forged, so confirm it with a second source, for example the log of the file server."
+  clues: ["'the properties of the file'"]
+  misconception: metadata-is-harmless
+  refs: [comptia-sy0-701]
+- id: q-4.9-014
+  topics: [4.9/log-data/metadata]
+  lesson: 4.9-log-data#metadata
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "The content of a transfer was encrypted and cannot be read. The team wants to know whether it is suspicious."
+  stem: "What helps MOST?"
+  choices:
+    - { id: a, text: "Breaking the encryption with a password list", why: "Modern transport encryption cannot be broken in this way.", tempting: "It would show the content.", when: "It is right for weak passwords of archives." }
+    - { id: b, text: "Time, quantity, destination and sending program", correct: true, why: "These circumstances often answer the question without the content." }
+    - { id: c, text: "Nothing, because encrypted traffic cannot be assessed", why: "The circumstances remain visible.", tempting: "The content does remain hidden.", when: "It is right for the wording of a message." }
+    - { id: d, text: "Blocking all encrypted traffic in the company", why: "Almost every website and program uses it.", tempting: "It would make everything visible.", when: "It is not suitable for any company." }
+  explanation: "2 GB at midnight, to an address never seen before, sent by a compression program: this is enough reason to investigate. The content is often not needed for it."
+  clues: ["'cannot be read'"]
+  misconception: metadata-is-harmless
+  refs: [comptia-sy0-701]
+- id: q-4.9-015
+  topics: [4.9/log-data]
+  lesson: 4.9-log-data#worked-examples
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  scenario: "A server normally writes about 200 log entries an hour. Between 1:10 and 4:55 a.m., there are none. The firewall shows that the server had connections during this time."
+  stem: "What is the BEST conclusion?"
+  choices:
+    - { id: a, text: "Nothing happened on the server during this time", why: "The firewall log proves that the server was active.", tempting: "The log is empty.", when: "It is right for a server that was switched off." }
+    - { id: b, text: "The firewall log is wrong and can be ignored", why: "It is independent of the server and therefore more reliable here.", tempting: "The two contradict each other.", when: "It is right only if its clock or configuration is faulty." }
+    - { id: c, text: "Recording was stopped or the log cleared", correct: true, why: "The server was running, and yet the entries are missing." }
+    - { id: d, text: "The server had no users, so it wrote no entries", why: "Backups and scheduled tasks write entries at night as well.", tempting: "Few people work at night.", when: "It is right for a program that is used only during the day." }
+  explanation: "A gap is a finding. Look for an entry about the clearing of the log, check who was logged in, and set an alert for sources that become silent."
+  clues: ["'normally ... 200'", "'had connections'"]
+  misconception: one-log-is-enough
+  refs: [comptia-sy0-701, ms-events-to-monitor]
+- id: q-4.9-016
+  topics: [4.9/data-sources/vulnerability-scans]
+  lesson: 4.9-data-sources#vulnerability-scans
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "An attacker came in through a certain gap in a web server. The team wants to know which other servers could be affected in the same way."
+  stem: "Which source gives the QUICKEST overview?"
+  choices:
+    - { id: a, text: "The latest vulnerability scan", correct: true, why: "It lists all systems on which this gap was found." }
+    - { id: b, text: "A packet capture of the affected web server", why: "It shows only the traffic of this one server.", tempting: "It shows the attack in detail.", when: "It is right for the exact course of the attack." }
+    - { id: c, text: "The building's access system", why: "It shows doors and people, and no gaps in servers.", tempting: "It is also a data source.", when: "It is right for the question of who was in the building." }
+    - { id: d, text: "The metadata of a photograph", why: "It has nothing to do with servers.", tempting: "Metadata is often helpful.", when: "It is right for the place and time of the photograph." }
+  explanation: "The scan shows where the attack would be possible, and the logs of these servers then show whether it took place. The scan may be some days old, so repeat it if in doubt."
+  clues: ["'which other servers could be affected'"]
+  misconception: scan-shows-attack
+  refs: [comptia-sy0-701]
+- id: q-4.9-017
+  topics: [4.9/data-sources/vulnerability-scans]
+  lesson: 4.9-data-sources#vulnerability-scans
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  scenario: "A report says: 'The scan found a critical gap on WEB-04. So WEB-04 was attacked.'"
+  stem: "What is wrong with this statement?"
+  choices:
+    - { id: a, text: "A scan can only find gaps on office computers", why: "Scanners check servers as well.", tempting: "Office computers are often scanned.", when: "It is not right for common scanners." }
+    - { id: b, text: "Critical gaps are always false alarms", why: "Many of them are real and are used by attackers.", tempting: "False alarms do occur.", when: "It is right only for findings that were checked and refuted." }
+    - { id: c, text: "Nothing, because a gap is proof of an attack", why: "An open window is not proof of a burglar.", tempting: "Both occur together often.", when: "It is not right for any scan." }
+    - { id: d, text: "A gap shows only what was possible", correct: true, why: "Only logs or traces on the system can prove an attack." }
+  explanation: "The scan is a good reason to look closely at WEB-04. Search its logs for the whole time since the gap has existed, and look for unusual files and accounts."
+  clues: ["'So WEB-04 was attacked'"]
+  misconception: scan-shows-attack
+  refs: [comptia-sy0-701]
+- id: q-4.9-018
+  topics: [4.9/data-sources/automated-reports]
+  lesson: 4.9-data-sources#automated-reports
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "A server transferred 71 GB last night. The analyst does not know whether this is unusual for it."
+  stem: "Which source helps BEST?"
+  choices:
+    - { id: a, text: "A packet capture that starts now", why: "It shows the traffic from now on, and not what was usual.", tempting: "It is very detailed.", when: "It is right for analyzing a connection that is still running." }
+    - { id: b, text: "The nightly reports of the last weeks", correct: true, why: "They show the usual quantity and the first unusual day." }
+    - { id: c, text: "The list of all user passwords", why: "It has nothing to do with the question and should not exist.", tempting: "It sounds like powerful information.", when: "It is not suitable for any investigation." }
+    - { id: d, text: "The signature list of the IDS", why: "It describes attack patterns and not quantities.", tempting: "It belongs to the monitoring.", when: "It is right for the meaning of an alert." }
+  explanation: "Without normal values, no value is unusual. Regular reports provide them, provided that somebody configured them beforehand."
+  clues: ["'whether this is unusual'"]
+  misconception: one-log-is-enough
+  refs: [comptia-sy0-701]
+- id: q-4.9-019
+  topics: [4.9/data-sources/dashboards]
+  lesson: 4.9-data-sources#dashboards
+  style: definition
+  difficulty: 1
+  seconds: 45
+  scenario: "A screen in the operations center shows alerts, load and logins at a glance, in real time."
+  stem: "What is it called?"
+  choices:
+    - { id: a, text: "Packet capture", why: "It records traffic with its contents.", tempting: "It also shows data in real time.", when: "It is right for the analysis of single packets." }
+    - { id: b, text: "Dashboard", correct: true, why: "It summarizes important values for a quick overview." }
+    - { id: c, text: "Chain of custody", why: "It records who had a piece of evidence.", tempting: "It is also a record.", when: "It is right for the transfer of evidence." }
+    - { id: d, text: "Forensic image", why: "It is a bit-by-bit copy of a medium.", tempting: "An image sounds like something visible.", when: "It is right for the examination of a disk." }
+  explanation: "A dashboard shows that something changes, and when, but not why. Take the time from it, and look for the reason in the logs of exactly these minutes."
+  clues: ["'at a glance'", "'in real time'"]
+  misconception: one-log-is-enough
+  refs: [comptia-sy0-701]
+- id: q-4.9-020
+  topics: [4.9/data-sources/dashboards]
+  lesson: 4.9-data-sources#dashboards
+  style: troubleshooting
+  difficulty: 3
+  seconds: 75
+  scenario: "All tiles of a dashboard are green, although users report a failure. The analyst finds that a sensor has not sent any data for six hours."
+  stem: "Which improvement is BEST?"
+  choices:
+    - { id: a, text: "Remove the dashboard, because it cannot be trusted", why: "The overview would be missing completely.", tempting: "It did give a false sense of security.", when: "It is right for a dashboard that nobody uses." }
+    - { id: b, text: "Add more colors, so that the tiles are easier to see", why: "The color shows wrong information, however visible it is.", tempting: "Good design helps when reading.", when: "It is right for tiles that are hard to read." }
+    - { id: c, text: "Ask users not to report failures any more", why: "Their report was the only correct signal.", tempting: "It would avoid contradictions.", when: "It is not suitable in any case." }
+    - { id: d, text: "Show missing data as a separate warning", correct: true, why: "Silence is then no longer displayed as 'everything is fine'." }
+  explanation: "Green only means that the last known values were in the normal range. Every display needs the time of its last data, and an alert if a source becomes silent."
+  clues: ["'has not sent any data for six hours'"]
+  misconception: one-log-is-enough
+  refs: [comptia-sy0-701]
+- id: q-4.9-021
+  topics: [4.9/data-sources/packet-captures]
+  lesson: 4.9-data-sources#packet-captures
+  style: best-answer
+  difficulty: 2
+  seconds: 60
+  scenario: "An analyst has to find out exactly which command was sent to a server over an unencrypted connection. The traffic was recorded."
+  stem: "Which source shows it?"
+  choices:
+    - { id: a, text: "The dashboard", why: "It shows summarized values, and no single commands.", tempting: "It gives a quick overview.", when: "It is right for finding the time." }
+    - { id: b, text: "The NetFlow data", why: "They show addresses, times and quantities, but no content.", tempting: "They also describe the connection.", when: "It is right if only the quantity matters." }
+    - { id: c, text: "The packet capture", correct: true, why: "It contains the packets with their content." }
+    - { id: d, text: "The vulnerability scan", why: "It shows gaps in systems, and no traffic.", tempting: "It shows how the attack was possible.", when: "It is right for the way in." }
+  explanation: "Tools such as Wireshark display it. With an encrypted connection, only the circumstances would be visible. And what was not recorded cannot be recorded afterwards."
+  clues: ["'exactly which command'", "'unencrypted'"]
+  misconception: one-log-is-enough
+  refs: [comptia-sy0-701]
+- id: q-4.9-022
+  topics: [4.9/data-sources/packet-captures]
+  lesson: 4.9-data-sources#packet-captures
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\n01:47:02  POST /upload  (invoice.php)          200 OK\n01:47:09  GET  /files/invoice.php?c=whoami     200 OK\n```\n\nBoth requests come from the same source."
+  stem: "What does the capture show?"
+  choices:
+    - { id: a, text: "A customer sent an invoice and looked at it", why: "An invoice is not a program, and customers do not append commands.", tempting: "The file is called 'invoice'.", when: "It is right for a file named invoice.pdf without parameters." }
+    - { id: b, text: "A program was uploaded and then used to run commands", correct: true, why: "The ending .php and the parameter c=whoami show a web shell." }
+    - { id: c, text: "The server refused the upload", why: "The status 200 means that it was accepted.", tempting: "Uploads are often checked.", when: "It is right for the status 403 or 415." }
+    - { id: d, text: "A port scan of the web server", why: "It would show many ports one after another.", tempting: "It is often the first step of an attack.", when: "It is right for connections to many different ports." }
+  explanation: "Isolate the server, secure its memory, and look for everything that was carried out through this file. Prevent it by checking the type of uploaded files, and by storing them where they cannot be run."
+  clues: ["'invoice.php'", "'c=whoami'"]
+  misconception: alert-means-success
+  refs: [comptia-sy0-701]
+- id: q-4.9-023
+  topics: [4.9/data-sources/packet-captures]
+  lesson: 4.9-data-sources#packet-captures
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "Management wants to know how much data went to a certain address during the last three months. No packets were recorded."
+  stem: "Which source is MOST suitable?"
+  choices:
+    - { id: a, text: "A packet capture that is started today", why: "It cannot show anything that happened before today.", tempting: "It is the most detailed source.", when: "It is right for traffic from now on." }
+    - { id: b, text: "A vulnerability scan of the address", why: "It shows gaps and no quantities, and it may not be permitted on external systems.", tempting: "It would show something about the address.", when: "It is right for your own systems." }
+    - { id: c, text: "A photograph of the network cabinet", why: "It shows cables and devices, but no traffic.", tempting: "It documents the structure.", when: "It is right for the inventory." }
+    - { id: d, text: "The stored NetFlow data or firewall logs", correct: true, why: "They keep addresses and quantities for long periods." }
+  explanation: "Complete captures are too large for months. Data on the circumstances is small, and answers questions about how much and where to."
+  clues: ["'last three months'", "'how much'"]
+  misconception: metadata-is-harmless
+  refs: [comptia-sy0-701]
+- id: q-4.9-024
+  topics: [4.9/data-sources]
+  lesson: 4.9-data-sources#combining-sources
+  style: calculation
+  difficulty: 4
+  seconds: 120
+  scenario: "```\nFirewall    UTC                          06:51  transfer\nWeb server  local time (UTC-5)           01:47  upload\nCamera      local time, 6 minutes slow   01:39  door opens\n```"
+  stem: "In which order did the events take place?"
+  choices:
+    - { id: a, text: "Upload, transfer, door", why: "The camera is slow, so the real time is 01:45, before the upload.", tempting: "The upload did come before the transfer.", when: "It is right if the camera were 6 minutes fast and the door later." }
+    - { id: b, text: "Transfer, upload, door", why: "06:51 UTC is 01:51 local time, and therefore after the upload.", tempting: "The number 06:51 is confusing.", when: "It is not right after converting the times." }
+    - { id: c, text: "Door, upload, transfer", correct: true, why: "01:45, 01:47 and 01:51 local time." }
+    - { id: d, text: "Door, transfer, upload", why: "The transfer took place at 01:51, and the upload at 01:47.", tempting: "The door did come first.", when: "It is right if the upload had been at 01:55." }
+  explanation: "Convert everything into one time zone, and correct clocks that are wrong. A slow clock shows an earlier time than the real one, so you add the difference. Closeness in time alone does not prove a connection."
+  clues: ["'UTC'", "'6 minutes slow'"]
+  misconception: time-zones-ignored
+  refs: [comptia-sy0-701]
+- id: q-4.9-025
+  topics: [4.9/data-sources]
+  lesson: 4.9-data-sources#combining-sources
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  scenario: "Under the account of an employee, customer data was sent to a private mailbox at 4:20 p.m. The access system shows that he left the building at 3:55 p.m."
+  stem: "What is the BEST wording for the report?"
+  choices:
+    - { id: a, text: "It took place under his account, after he had left the building", correct: true, why: "It names both findings, and leaves the question of the person open." }
+    - { id: b, text: "The employee sent the customer data to his private mailbox", why: "The access system contradicts this.", tempting: "The account belongs to him.", when: "It is right only if further sources prove it." }
+    - { id: c, text: "The access system must be faulty, because the account proves everything", why: "An account is not proof of a person.", tempting: "Systems can be faulty.", when: "It is right if a check shows a fault." }
+    - { id: d, text: "Nothing can be said, so the report is not necessary", why: "Both findings are important and lead to further steps.", tempting: "There is a contradiction.", when: "It is not right, because contradictions belong in a report." }
+  explanation: "Two independent sources that contradict each other are a reason to continue: who had access to the unlocked computer or the password? Look at cameras and logins from other devices."
+  clues: ["'under the account'", "'left the building at 3:55'"]
+  misconception: one-log-is-enough
+  refs: [comptia-sy0-701]

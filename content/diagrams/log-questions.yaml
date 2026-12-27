@@ -1,0 +1,30 @@
+id: log-questions
+title: One attack, six witnesses
+alt: An attacker outside reaches a web server through a firewall. The firewall log shows the connection, the intrusion detection log the recognized pattern, the application log the request and the answer, the operating system log the login and the new account, the endpoint log the started program, and the network log the name lookup and the address assignment.
+width: 760
+height: 400
+nodes:
+  - { id: at, label: "Attacker", sub: "203.0.113.88", x: 10, y: 20, w: 140, h: 56, tone: four }
+  - { id: fw, label: "Firewall", sub: "", x: 208, y: 20, w: 130, h: 56, tone: one }
+  - { id: id, label: "IDS", sub: "", x: 396, y: 20, w: 120, h: 56, tone: one }
+  - { id: sv, label: "Web server", sub: "", x: 574, y: 20, w: 176, h: 56, tone: accent }
+  - { id: l1, label: "Firewall log", sub: "allow, port 443, 2 GB", x: 180, y: 140, w: 176, h: 56, tone: plain }
+  - { id: l2, label: "IDS log", sub: "pattern found, alert", x: 370, y: 140, w: 176, h: 56, tone: plain }
+  - { id: l3, label: "Application log", sub: "request, status 200", x: 574, y: 140, w: 176, h: 56, tone: two }
+  - { id: l4, label: "System security log", sub: "login, new account", x: 574, y: 222, w: 176, h: 56, tone: two }
+  - { id: l5, label: "Endpoint log", sub: "program started", x: 574, y: 304, w: 176, h: 56, tone: two }
+  - { id: l6, label: "Network logs", sub: "DNS names, DHCP addresses", x: 180, y: 260, w: 210, h: 56, tone: three }
+  - { id: tl, label: "Timeline", sub: "only together a story", x: 10, y: 320, w: 160, h: 60, tone: accent }
+edges:
+  - { id: a1, from: at, to: fw }
+  - { id: a2, from: fw, to: id }
+  - { id: a3, from: id, to: sv }
+  - { id: b1, from: fw, to: l1 }
+  - { id: b2, from: id, to: l2 }
+  - { id: b3, from: sv, to: l3 }
+steps:
+  - { title: "1. At the border", text: "The firewall sees the connection and the quantity, but not the content of an encrypted transfer.", show: [at, a1, fw, b1, l1] }
+  - { title: "2. The pattern", text: "The IDS recognizes an attempt. It does not know whether it succeeded.", show: [fw, a2, id, b2, l2] }
+  - { title: "3. On the server", text: "The application log shows the answer, the operating system the login, and the endpoint log the program.", show: [id, a3, sv, b3, l3, l4, l5] }
+  - { title: "4. In the network", text: "DNS shows which name was looked up, and DHCP which device had the address.", show: [l6] }
+  - { title: "5. Together", text: "Only the timeline of all sources gives a story that you can rely on.", show: [l1, l2, l3, l4, l5, l6, tl] }

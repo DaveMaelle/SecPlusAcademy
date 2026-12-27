@@ -152,3 +152,10 @@
 - { id: pull-the-plug-first, label: "Switching off an affected computer immediately", remedy: "The contents of the memory are lost. Isolate it from the network first, and secure volatile data.", lesson: 4.8-digital-forensics#acquisition }
 - { id: work-on-original, label: "Examining the original medium", remedy: "Work on a verified copy. The original stays sealed and unchanged.", lesson: 4.8-digital-forensics#preservation }
 - { id: legal-hold-vs-custody, label: "Mixing up legal hold and chain of custody", remedy: "Legal hold: nothing may be deleted. Chain of custody: who had the evidence, and when.", lesson: 4.8-digital-forensics#chain-of-custody }
+- { id: one-log-is-enough, label: "Answering a question from a single log", remedy: "Each source sees only a part. Confirm an important statement with a second, independent source.", lesson: 4.9-data-sources#combining-sources }
+- { id: blocked-means-harmless, label: "Regarding a blocked connection as unimportant", remedy: "The connection was stopped, but the computer that tried it may be infected.", lesson: 4.9-log-data#firewall-logs }
+- { id: allowed-means-legitimate, label: "Regarding a permitted connection as harmless", remedy: "The firewall checks rules and not intentions. Malware also uses port 443.", lesson: 4.9-log-data#firewall-logs }
+- { id: alert-means-success, label: "Reading an IDS alert as a successful attack", remedy: "An alert shows an attempt. Whether it worked is shown by the logs of the target.", lesson: 4.9-log-data#ids-and-ips-logs }
+- { id: metadata-is-harmless, label: "Regarding metadata as unimportant because the content is missing", remedy: "Who, when, where from and how much often tell the whole story.", lesson: 4.9-log-data#metadata }
+- { id: scan-shows-attack, label: "Using a vulnerability scan as proof of an attack", remedy: "It shows what was possible. Logs show what happened.", lesson: 4.9-data-sources#vulnerability-scans }
+- { id: time-zones-ignored, label: "Combining logs without checking the clocks", remedy: "Bring all times into one time zone first, and note any difference.", lesson: 4.9-data-sources#combining-sources }

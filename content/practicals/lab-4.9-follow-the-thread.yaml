@@ -1,0 +1,162 @@
+id: lab-4.9-follow-the-thread
+kind: lab
+objective: "4.9"
+title: "Follow the thread through seven sources"
+topics:
+  - 4.9/log-data
+  - 4.9/log-data/firewall-logs
+  - 4.9/log-data/endpoint-logs
+  - 4.9/log-data/network-logs
+  - 4.9/data-sources
+difficulty: 4
+minutes: 24
+goals:
+  - Connect address, device, account and program through several logs
+  - Convert different times into one time zone
+  - Separate what is proven from what is assumed
+scenario: |
+  Back to Hartwell Foods: "Did anybody copy our recipes at the weekend?" You receive extracts from seven sources. The company's local time is 4 hours behind UTC. All systems record local time, **except the firewall, which records UTC**.
+evidence:
+  - type: log
+    title: "1. Firewall (UTC)"
+    body: |
+      2026-06-14 03:31:07 allow tcp 198.51.100.23:49811 -> 192.0.2.10:443     rule=VPN-IN   sent=18K
+      2026-06-14 03:54:02 allow tcp 10.4.7.22:51544 -> 203.0.113.61:443      rule=OUT-WEB  sent=2.1G
+      2026-06-14 03:58:40 deny  tcp 10.4.7.22:51602 -> 203.0.113.61:22       rule=DEFAULT  sent=0
+  - type: log
+    title: "2. VPN server"
+    body: |
+      2026-06-13 23:31:09 login ok user=m.ortiz src=198.51.100.23 mfa=push,approved device=unknown
+  - type: log
+    title: "3. DHCP server"
+    body: |
+      2026-06-13 07:58:04 lease 10.4.7.22 mac 3c:52:82:aa:10:4e host LT-0419 (8 days)
+  - type: log
+    title: "4. Security log of LT-0419"
+    body: |
+      2026-06-13 23:36:40 4624 login successful  user=m.ortiz  type=remote  from=VPN pool 10.99.0.14
+  - type: log
+    title: "5. File server"
+    body: |
+      2026-06-13 23:40:02 user=m.ortiz host=LT-0419 open  R:\Recipes\*  (340 files in 95 s)
+  - type: log
+    title: "6. Endpoint protection on LT-0419"
+    body: |
+      2026-06-13 23:52:18 process=C:\Temp\7z.exe parent=powershell.exe
+                          args="a -p out.7z R:\Recipes\*"
+      2026-06-13 23:53:30 process=C:\Temp\sync.exe parent=powershell.exe
+  - type: log
+    title: "7. DNS server"
+    body: |
+      2026-06-13 23:53:57 client 10.4.7.22 query backup-sync.example A -> 203.0.113.61
+  - type: text
+    title: "Conversation with Ms. Ortiz, Monday, 9:20 a.m."
+    body: |
+      "I was at my sister's wedding on Saturday. My laptop is in the office, it's always running. Around half past eleven, my telephone asked me four or five times whether I was logging in. At some point, I pressed 'Approve', so that it would stop."
+tasks:
+  - kind: match
+    id: times
+    title: "Convert the times"
+    instructions: "Assign the local time to each firewall entry."
+    guided: "Local time is 4 hours behind UTC, so subtract 4 hours. The date can change."
+    hint: "03:31 minus 4 hours is still the previous day."
+    points: 3
+    options:
+      - { id: t1, label: "June 13, 23:31" }
+      - { id: t2, label: "June 13, 23:54" }
+      - { id: t3, label: "June 13, 23:58" }
+      - { id: t4, label: "June 14, 07:31" }
+      - { id: t5, label: "June 14, 07:54" }
+    items:
+      - { id: f1, text: "03:31:07 UTC, connection to the VPN", accept: [t1], why: "03:31 − 4 hours = 23:31 on June 13. Two seconds later, the VPN server records the login." }
+      - { id: f2, text: "03:54:02 UTC, 2.1 GB sent", accept: [t2], why: "03:54 − 4 hours = 23:54 on June 13, five seconds after the DNS query." }
+      - { id: f3, text: "03:58:40 UTC, denied", accept: [t3], why: "03:58 − 4 hours = 23:58 on June 13." }
+  - kind: match
+    id: source
+    title: "Which source proves it?"
+    instructions: "Assign the source that supports each statement MOST directly."
+    guided: "Ask for each statement: which system saw exactly this?"
+    hint: "Only one source connects the address 10.4.7.22 with a device name and a MAC address."
+    points: 6
+    options:
+      - { id: s1, label: "Firewall" }
+      - { id: s2, label: "VPN server" }
+      - { id: s3, label: "DHCP server" }
+      - { id: s5, label: "File server" }
+      - { id: s6, label: "Endpoint protection" }
+      - { id: s7, label: "DNS server" }
+    items:
+      - { id: a1, text: "10.4.7.22 belonged to the laptop LT-0419", accept: [s3], why: "The lease names address, MAC address and device." }
+      - { id: a2, text: "2.1 GB left the company", accept: [s1], why: "Only the firewall records the quantity at the border." }
+      - { id: a3, text: "The login came from an unknown device and was approved by push message", accept: [s2], why: "The entry shows mfa=push,approved and device=unknown." }
+      - { id: a4, text: "340 recipe files were opened", accept: [s5], why: "The file server sees each access." }
+      - { id: a5, text: "The files were packed with a password", accept: [s6], why: "The arguments of 7z.exe show the folder and -p." }
+      - { id: a6, text: "The program looked for backup-sync.example", accept: [s7], why: "The DNS server records the query and the answer 203.0.113.61." }
+  - kind: order
+    id: story
+    title: "Build the timeline"
+    instructions: "Put the events in the order in which they took place."
+    guided: "Use only local times."
+    hint: "The packing comes between opening the files and the transfer."
+    points: 6
+    items:
+      - { id: e1, text: "Login to the VPN from 198.51.100.23, approved on the telephone", why: "23:31" }
+      - { id: e2, text: "Remote login to LT-0419", why: "23:36" }
+      - { id: e3, text: "340 recipe files opened", why: "23:40" }
+      - { id: e4, text: "Files packed with a password", why: "23:52" }
+      - { id: e5, text: "Transfer of 2.1 GB to 203.0.113.61", why: "23:54" }
+      - { id: e6, text: "Attempt over port 22 denied", why: "23:58" }
+  - kind: select
+    id: conclude
+    title: "What may you write in the report?"
+    instructions: "Select the THREE statements that the evidence supports."
+    guided: "An account is not a person. A name is not an owner. And packed does not mean seen."
+    hint: "What do you know about the content of the archive, and what do you only conclude?"
+    points: 4
+    choose: 3
+    options:
+      - { id: r1, text: "The account m.ortiz was used from an address outside the company", correct: true, why: "Firewall and VPN server agree on address and time." }
+      - { id: r2, text: "Ms. Ortiz copied the recipes", correct: false, why: "The evidence shows her account. The unknown device and her statement speak for another person." }
+      - { id: r3, text: "Shortly after the recipes were packed, 2.1 GB were transferred to 203.0.113.61", correct: true, why: "Endpoint protection and firewall support this independently of each other." }
+      - { id: r4, text: "The approval of a push message by the owner of the account fits the pattern of push fatigue", correct: true, why: "Her statement about several requests and the entry mfa=push,approved fit together. This has to be confirmed with the log of the login service." }
+      - { id: r5, text: "A competitor is behind backup-sync.example", correct: false, why: "Nothing in the evidence says anything about the owner of the name." }
+      - { id: r6, text: "Nothing was lost, because the firewall denied the last connection", correct: false, why: "This was the attempt over port 22. The transfer over port 443 had been permitted before." }
+  - kind: select
+    id: next
+    title: "What do you do next?"
+    instructions: "Select the THREE most urgent measures."
+    guided: "Containment, evidence, scope."
+    hint: "The laptop is still running in the office."
+    points: 3
+    choose: 3
+    options:
+      - { id: n1, text: "End all sessions of the account, change the password and register the second factor anew", correct: true, why: "The attacker has the password, and perhaps still a session." }
+      - { id: n2, text: "Isolate LT-0419 and secure its memory", correct: true, why: "sync.exe may still be running, and the password of the archive may be in the memory." }
+      - { id: n3, text: "Search all logs for 198.51.100.23, 203.0.113.61 and backup-sync.example", correct: true, why: "It shows whether further accounts and devices are affected." }
+      - { id: n4, text: "Reinstall LT-0419 at once, so that Ms. Ortiz can work", correct: false, why: "This would destroy the most important evidence. Give her a replacement device." }
+      - { id: n5, text: "Issue Ms. Ortiz a written warning", correct: false, why: "She reported openly what happened. Whoever is punished for it reports nothing next time." }
+solution: |
+  **The story in local time:**
+
+  | Time | Event | Source |
+  |---|---|---|
+  | 23:31 | Login to the VPN from outside, push approved, unknown device | Firewall, VPN server, statement |
+  | 23:36 | Remote login to LT-0419 | Security log |
+  | 23:40 | 340 recipe files opened | File server |
+  | 23:52 | Files packed with a password | Endpoint protection |
+  | 23:53 | `sync.exe` started, name looked up | Endpoint protection, DNS |
+  | 23:54 | 2.1 GB sent to 203.0.113.61 | Firewall |
+  | 23:58 | Attempt over port 22, denied | Firewall |
+
+  **The thread:** account `m.ortiz` → VPN → device LT-0419 → address 10.4.7.22 (DHCP) → name (DNS) → destination 203.0.113.61 (firewall).
+
+  **Answer to the manager:** "Yes, very probably. Under Ms. Ortiz's account, but probably not by her. On Saturday night, the recipe folder was packed, and shortly afterwards 2.1 GB left the company. Which files the archive contained in detail, we will examine on the laptop."
+
+  **Why "very probably"?** Nobody has seen the content of the encrypted transfer. The packed folder, the quantity and the 32 seconds between the start of `sync.exe` and the transfer make any other explanation unlikely, but they are a conclusion.
+
+  **Improvement:** number matching or, better, a method that resists phishing in place of simple push messages. An alert for unknown devices, and for 340 files in 95 seconds.
+mistakes:
+  - "Overlooking UTC. Then the transfer seems to have taken place at 3:54 a.m., four hours after the packing, and the thread breaks."
+  - "Accusing Ms. Ortiz. Her account was used, from an address and a device that do not belong to her."
+  - "Taking the denied connection as proof that the protection worked. The data was already outside."
+lessons: [4.9-log-data, 4.9-data-sources]

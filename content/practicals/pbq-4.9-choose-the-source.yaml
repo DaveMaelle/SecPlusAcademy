@@ -1,0 +1,107 @@
+id: pbq-4.9-choose-the-source
+kind: pbq
+objective: "4.9"
+title: "Read log lines and choose the right source"
+topics:
+  - 4.9/log-data/application-logs
+  - 4.9/log-data/os-specific-security-logs
+  - 4.9/log-data/ips-ids-logs
+  - 4.9/data-sources/packet-captures
+  - 4.9/data-sources/dashboards
+difficulty: 3
+minutes: 12
+goals:
+  - Assign log lines to their source and their meaning
+  - Choose the source that answers a question most quickly
+scenario: |
+  The operations center of Cedar Ridge Books collects lines from many systems. Unfortunately, the names of the sources were lost during a move. You assign them again and answer questions from three departments.
+evidence:
+  - type: log
+    title: "Lines without a source"
+    body: |
+      A  02:11:09 sid=20417 "SQL injection attempt" 203.0.113.88 -> 10.9.1.5:443 action=alert
+      B  02:11:09 203.0.113.88 "GET /item?id=7%27%20OR%201=1-- HTTP/1.1" 200 88214
+      C  02:11:08 allow tcp 203.0.113.88:40102 -> 10.9.1.5:443 rule=IN-WEB
+      D  02:20:44 sshd: Accepted password for backup from 203.0.113.88 port 40118
+      E  02:24:10 process=/tmp/.x/upd parent=/bin/sh user=backup sha256=71c0...9be2
+      F  02:26:31 client 10.9.1.5 query a8f3k2m9x7q1.files.example TXT
+tasks:
+  - kind: table
+    id: lines
+    title: "Source and meaning"
+    instructions: "Choose the source and the meaning for each line."
+    guided: "Look for typical words: sid and action=alert, a status code, allow and rule, sshd, process and parent, query."
+    hint: "Lines A, B and C describe the same event from three points of view."
+    points: 6
+    rowHeader: "Line"
+    columns:
+      - id: src
+        label: "Source"
+        options:
+          - { id: ids, label: "IDS log" }
+          - { id: app, label: "Application log (web server)" }
+          - { id: fw, label: "Firewall log" }
+          - { id: os, label: "Security log of the operating system" }
+          - { id: ep, label: "Endpoint log" }
+          - { id: dns, label: "Network log (DNS)" }
+      - id: mean
+        label: "Meaning"
+        options:
+          - { id: m1, label: "A known pattern was recognized, but not stopped" }
+          - { id: m2, label: "The server answered with an unusually large response" }
+          - { id: m3, label: "The connection was permitted" }
+          - { id: m4, label: "Somebody logged in successfully from outside" }
+          - { id: m5, label: "An unknown program was started from a hidden temporary folder" }
+          - { id: m6, label: "A random-looking name was looked up" }
+    rows:
+      - { id: la, label: "A", accept: { src: [ids], mean: [m1] }, why: "sid is the number of the signature, and action=alert means: reported only." }
+      - { id: lb, label: "B", accept: { src: [app], mean: [m2] }, why: "Request, status 200 and 88,214 bytes are typical of the log of a web server." }
+      - { id: lc, label: "C", accept: { src: [fw], mean: [m3] }, why: "allow, addresses with ports and the name of a rule belong to a firewall." }
+      - { id: ld, label: "D", accept: { src: [os], mean: [m4] }, why: "sshd records the login. The address lies outside the company." }
+      - { id: le, label: "E", accept: { src: [ep], mean: [m5] }, why: "Process, parent process and hash come from the endpoint. The folder /tmp/.x is hidden." }
+      - { id: lf, label: "F", accept: { src: [dns], mean: [m6] }, why: "client and query come from the DNS server. Such names can carry commands or data." }
+  - kind: match
+    id: ask
+    title: "Questions from the departments"
+    instructions: "Assign the source that answers each question MOST quickly."
+    guided: "Overview, trend, possibility or exact content?"
+    hint: "For the past, only what was recorded helps."
+    points: 5
+    options:
+      - { id: dash, label: "Dashboard" }
+      - { id: rep, label: "Automated reports" }
+      - { id: scan, label: "Vulnerability scan" }
+      - { id: pcap, label: "Packet capture" }
+      - { id: meta, label: "Metadata of the file" }
+    items:
+      - { id: q1, text: "Is the number of attacks still rising at this moment?", accept: [dash], why: "It shows the current state at a glance." }
+      - { id: q2, text: "Which of our other servers have the same gap?", accept: [scan], why: "It lists the gap for all systems." }
+      - { id: q3, text: "Is 9 GB a night normal for the database?", accept: [rep], why: "The reports of the past weeks show the usual value." }
+      - { id: q4, text: "Which text did the attacker send over the unencrypted connection? The traffic was recorded.", accept: [pcap], why: "Only the capture contains the content." }
+      - { id: q5, text: "With which program and when was this document created?", accept: [meta], why: "Creator, time and program are properties of the file." }
+  - kind: select
+    id: judge
+    title: "What happened on 10.9.1.5?"
+    instructions: "Select the TWO statements that the lines support."
+    guided: "Follow the address 203.0.113.88 and the account backup."
+    hint: "The IDS did not stop anything."
+    points: 3
+    choose: 2
+    options:
+      - { id: j1, text: "The IDS prevented the attack", correct: false, why: "action=alert means that it was only reported." }
+      - { id: j2, text: "The same external address first attacked the website and then logged in as backup", correct: true, why: "Lines B and D show 203.0.113.88 within ten minutes." }
+      - { id: j3, text: "After the login, a program ran under the account backup, and the server then made an unusual DNS query", correct: true, why: "Lines E and F follow within six minutes." }
+      - { id: j4, text: "The password of backup was demonstrably in the database", correct: false, why: "This is a plausible assumption, because the large response came nine minutes before the login. The lines do not prove it." }
+solution: |
+  **Lines:** A is the IDS (signature number), B the web server (status and size), C the firewall (rule), D the security log (sshd), E the endpoint (parent process, hash), F the DNS log (query).
+
+  **The story:** at 02:11, an injection was attempted and was probably successful (88,214 bytes). At 02:20, the *same* address logged in as `backup`. At 02:24, a program was started from a hidden folder. At 02:26, the server asked for a random-looking name.
+
+  **Assumption, not proof:** the attacker might have read the password of `backup` from the database. To confirm it, look in the database log at what the query returned, and whether the password was stored there.
+
+  **What next?** Isolate 10.9.1.5 without switching it off, block `backup`, search for the hash from line E on all other systems, and for `files.example` in all DNS logs.
+mistakes:
+  - "Reading action=alert as 'blocked'. Only drop or block stops something."
+  - "Writing down the assumption about the password as a fact. It has to be confirmed in the database log."
+  - "Starting a packet capture for a question about last month. It shows only what happens from now on."
+lessons: [4.9-log-data, 4.9-data-sources]

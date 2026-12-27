@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Objective 4.9: log data and data sources for investigations (2 lessons, 25 questions, 23 cards, a lab and a PBQ). Domain 4 is complete.
 - Objective 4.8: incident response, exercises, root cause analysis, threat hunting and digital forensics (3 lessons, 27 questions, 29 cards, a lab and two PBQs).
 - Objective 4.7: automation and orchestration (2 lessons, 24 questions, 28 cards, a lab and a PBQ). Long text evidence in labs now wraps.
 - Objective 4.6, identity and access management: 6 lessons, 46 questions, 50 flashcards, 2 labs, 2 PBQs, 17 full acronym entries. Password advice follows NIST SP 800-63B-4
