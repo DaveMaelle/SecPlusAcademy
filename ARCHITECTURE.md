@@ -15,6 +15,10 @@ Browser ──HTTPS──> Next.js on Vercel ──> Supabase Auth
 
 **Content is written in Git and copied to the database.** Files can be reviewed, compared and validated, and a mistake stops the build. After a deployment, the first request by the owner publishes the new content with `sync_content()`. Rows are matched by id, so study history survives corrections. Lessons still open if publishing fails.
 
+**Corrections lie on top of the content in Git.** The app cannot write to Git, and the owner should not need to. A correction from the content editor is a row in `content_corrections`. Every server instance asks for the version of the live corrections with each request and applies them to its lists in memory (`overlay()` in `src/lib/server/content.ts`), so all pages, exams and the offline package see the same content. Items are checked by the same functions as in the build (`src/lib/content/rules.ts`). If a later release changes the same item, the owner's version stays and the editor says so. If a correction no longer passes the checks, the version from Git is shown. `npm run corrections` writes exported corrections into `/content`.
+
+**Publishing goes in parts.** The content has more than 12 MB, so `sync_content()` receives it in several requests of at most about 3 MB. A release counts only when its last part has arrived.
+
 **Answer keys stay on the server.** They are compiled into a server-only module, and the database tables that hold them have no read policy. Choices get opaque ids and a random order for each attempt. The one exception is a domain that the learner downloads for offline practice. That package contains the answers, so it is refused while a timed exam runs.
 
 **The database owns exam time.** Start and deadline are set by the database clock. Nothing the browser does can change them, and late answers are refused.

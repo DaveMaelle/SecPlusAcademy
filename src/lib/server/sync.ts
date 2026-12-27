@@ -1,6 +1,7 @@
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { flashcards, lessons, manifest, practicals, questions, references, release, topics } from './content'
+import { refreshCorrections } from './corrections'
+import { corrected, flashcards, lessons, manifest, practicals, questions, references, release, topics } from './content'
 
 let verified = '' // per server instance: once the database matches this build there is no need to ask again
 
@@ -30,12 +31,27 @@ function payload() {
   }
 }
 
-/** After a deployment, brings the database's copy of the content up to date using the owner's own session. */
-export async function ensureContent(supabase: SupabaseClient): Promise<'current' | 'published' | 'behind'> {
-  if (verified === release.hash) return 'current'
-  const latest = await supabase.from('content_releases').select('content_hash').order('id', { ascending: false }).limit(1).maybeSingle()
-  if (!latest.error && latest.data?.content_hash === release.hash) { verified = release.hash; return 'current' }
-  const r = await supabase.rpc('sync_content', { p_hash: release.hash, p: payload() })
-  if (r.error) { console.error('content sync:', r.error.code, r.error.message); return 'behind' }
-  verified = release.hash; return 'published'
+type Part = Record<string, unknown[]>
+/** The content is over 12 MB, so it goes in several requests. The first one has every row that others refer to. The last one repeats the main rows, because each request marks everything as retired that it does not contain. */
+function parts(revisions: 'all' | 'corrected'): Part[] {
+  const p = payload() as Part; const pick = (...names: string[]) => Object.fromEntries(names.map((n) => [n, p[n]])); const main = ['lessons', 'questions', 'practicals', 'flashcards']; const answers = Object.keys(p).filter((n) => n.startsWith('question_'))
+  const versions: unknown[][] = [[]]; let size = 0
+  for (const r of p.content_revisions as { kind: string; content_id: string }[]) { if (revisions === 'corrected' && !corrected.has(`${r.kind}/${r.content_id}`)) continue; const n = JSON.stringify(r).length; if (size + n > 1_500_000) { versions.push([]); size = 0 } versions.at(-1)!.push(r); size += n }
+  return [pick(...Object.keys(p).filter((n) => !answers.includes(n) && !/^(content_revisions|practical_)/.test(n))), pick(...answers), { ...pick('practical_topics', 'practical_scoring'), content_revisions: versions[0] }, ...versions.slice(1).map((v) => ({ content_revisions: v })), pick(...main)]
+}
+/** A release is stored as build, build.corrections, or either of them with #part while it is being published. */
+const build = (hash: string) => hash.split(/[.#]/)[0]; let running: Promise<'published' | 'behind'> | null = null
+async function publish(supabase: SupabaseClient, target: string, stored: string | undefined): Promise<'published' | 'behind'> {
+  const list = parts(stored && !stored.includes('#') && build(stored) === build(target) ? 'corrected' : 'all')
+  for (const [i, p] of list.entries()) { const r = await supabase.rpc('sync_content', { p_hash: i + 1 < list.length ? `${target}#${i + 1}` : target, p }); if (r.error) { console.error('content sync:', `part ${i + 1} of ${list.length}`, r.error.code, r.error.message); return 'behind' } }
+  verified = target; return 'published'
+}
+/** After a deployment or a correction, brings the database's copy of the content up to date using the owner's own session. */
+export async function ensureContent(supabase: SupabaseClient, now = false): Promise<'current' | 'published' | 'behind'> {
+  await refreshCorrections(supabase, now); const target = release.hash; if (verified === target) return 'current'
+  const latest = await supabase.from('content_releases').select('content_hash').order('id', { ascending: false }).limit(1).maybeSingle(); const stored = latest.data?.content_hash as string | undefined
+  // During a deployment, a server with the previous build may still be running. It must not put its older content back.
+  if (!latest.error && (stored === target || (verified && stored && build(stored) !== build(target)))) { verified = target; return 'current' }
+  if (running) { const r = await running; return r === 'behind' ? r : ensureContent(supabase) } // several requests arrive together after a deployment, and one of them is enough
+  running = publish(supabase, target, stored); try { return await running } finally { running = null }
 }

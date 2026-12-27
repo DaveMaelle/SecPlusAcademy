@@ -1,15 +1,15 @@
 import Link from 'next/link'
 import GithubSlugger from 'github-slugger'
 import { search, type Doc } from '@/lib/engine/search'
-import { acronymEntries, lessons, manifest, practicals, protocols, topics } from '@/lib/server/content'
+import { acronymEntries, lessons, manifest, practicals, protocols, release, topics } from '@/lib/server/content'
 import { requireUser } from '@/lib/server/session'
 import { must } from '@/lib/server/supabase'
 
 export const metadata = { title: 'Search' }
 const plain = (s: string) => s.replace(/^::+.*$/gm, ' ').replace(/[*_`|#>]/g, ' ').replace(/\]\([^)]*\)/g, ' ').replace(/\[/g, '').replace(/-{3,}/g, ' ').replace(/\s+/g, ' ')
-let docs: Doc[] | undefined
+let docs: Doc[] | undefined; let made = ''
 function index(): Doc[] {
-  if (docs) return docs; const entries = new Map(acronymEntries.map((e) => [e.id, e])); const taught = new Set(lessons.flatMap((l) => Object.keys(l.topics)))
+  if (docs && made === release.hash) return docs; made = release.hash; const entries = new Map(acronymEntries.map((e) => [e.id, e])); const taught = new Set(lessons.flatMap((l) => Object.keys(l.topics)))
   docs = [...lessons.flatMap((l) => { const s = new GithubSlugger(); return l.body.split(/^(?=##+ )/m).filter((x) => x.startsWith('##')).map((x) => { const t = x.match(/^##+ (.+)/)![1].replace(/[*_`]/g, ''); return { kind: 'Lesson', title: t, text: `${l.title}. ${plain(x.slice(x.indexOf('\n') + 1))}`, href: `/lessons/${l.id}#${s.slug(t)}`, objective: l.objective } }) }),
     ...topics.filter((t) => !taught.has(t.id)).map((t) => ({ kind: 'Topic, not written yet', title: t.title, text: `Objective ${t.objective}, topic ${t.number}.`, href: `/curriculum/${t.objective}`, objective: t.objective })), ...manifest.acronyms.map((a) => ({ kind: 'Acronym', title: a.acronym, text: `${a.officialExpansion}. ${entries.get(a.id)?.definition ?? ''}`, href: '/acronyms' })), ...protocols.map((p) => ({ kind: 'Protocol', title: `${p.name}${p.ports.length ? ` (${[...new Set(p.ports.map((x) => `${x.transport} ${x.port}`))].join(', ')})` : ''}`, text: `${p.full}. ${p.purpose} ${p.protection}`, href: `/ports?q=${encodeURIComponent(p.name.split(' ')[0])}` })),
     ...practicals.map((p) => ({ kind: p.kind === 'lab' ? 'Lab' : 'PBQ', title: p.title, text: p.goals.join('. '), href: `/labs/${p.id}`, objective: p.objective }))]; return docs

@@ -4,7 +4,7 @@ import { gradeQuestion } from '@/lib/engine/grade'
 import { Batch, type Pack, type Status } from '@/lib/offline/types'
 import { diagramById, flashcards, lessonById, lessons, manifest, questionById, questions, release } from '@/lib/server/content'
 import { history, lessonProgress, schedules } from '@/lib/server/progress'
-import { requireUser } from '@/lib/server/session'
+import { requireUser, timedExamRunning } from '@/lib/server/session'
 import { must } from '@/lib/server/supabase'
 
 const owner = (id: string) => createHash('sha256').update(id).digest('hex').slice(0, 24)
@@ -14,8 +14,7 @@ const json = (body: unknown, status = 200) => Response.json(body, { status, head
 export async function GET(request: Request) {
   const { supabase, id } = await requireUser(); const d = manifest.domains.find((x) => x.id[0] === new URL(request.url).searchParams.get('domain')); if (!d) return json({ error: 'Unknown domain' }, 404)
   // The package contains the answers of the questions, so it is not available during a timed exam.
-  const open = must(await supabase.from('exam_attempts').select('id,expires_at').eq('status', 'in_progress')) as { id: string; expires_at: string | null }[]
-  if (open.some((e) => e.expires_at && Date.parse(e.expires_at) > Date.now())) return json({ error: 'A timed exam is running. The package contains answers, so finish the exam first.' }, 409)
+  if (await timedExamRunning()) return json({ error: 'A timed exam is running. The package contains answers, so finish the exam first.' }, 409)
   const [lp, h, sc, own] = await Promise.all([lessonProgress(), history(), schedules(), supabase.from('user_flashcards').select('id,objective_id,front,back')]); const read = new Map(lp.map((l) => [l.lesson_id, l.sections_read])); const plan = new Map(sc.map((s) => [s.card_key, s])); const mine = (o: string) => o[0] === d.id[0]
   const ls = lessons.filter((l) => mine(l.objective)); const figures = new Set(ls.flatMap((l) => [...l.body.matchAll(/::diagram\{#([\w-]+)\}/g)].map((m) => m[1])))
   const cards = [...flashcards.filter((c) => mine(c.objective)).map((c) => ({ key: `c:${c.id}`, objective: c.objective as string | null, front: c.front, back: c.back })), ...(must(own) as { id: string; objective_id: string | null; front: string; back: string }[]).filter((c) => (c.objective_id ? mine(c.objective_id) : d.id[0] === '1')).map((c) => ({ key: `u:${c.id}`, objective: c.objective_id, front: c.front, back: c.back }))]

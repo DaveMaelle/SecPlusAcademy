@@ -1,6 +1,7 @@
 'use client'
 import { Bookmark, BookmarkCheck, Check, Highlighter, Maximize2, Minimize2, Trash2 } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, useTransition } from 'react'
+import { EditLink } from './owner'
 import { addHighlight, deleteRow, markSection, reportContent, saveNote, saveTeachBack, setBookmark } from '@/app/actions/study'
 
 export type NoteRow = { id: string; anchor: string | null; body: string; updated_at: string }; export type Mark = { id: string; anchor: string; quote: string }
@@ -58,6 +59,6 @@ function Teach({ c, lesson, past }: { c: Extract<C, { type: 'teach' }>; lesson: 
 }
 export function ReportButton({ kind, id }: { kind: 'lesson' | 'question' | 'practical' | 'flashcard' | 'acronym'; id: string }) {
   const [s, setS] = useState<'idle' | 'open' | 'sent' | 'error'>('idle'); const [d, setD] = useState(''); const [r, setR] = useState('Inaccurate')
-  if (s === 'sent') return <p role="status" className="text-sm text-soft">Report saved. You can find it in Settings under your data export.</p>; if (s === 'idle') return <button className="text-sm text-soft underline" onClick={() => setS('open')}>Report a mistake</button>
+  if (s === 'sent') return <p role="status" className="text-sm text-soft">Report saved. The owner of this app can see it in the content editor.</p>; if (s === 'idle') return <p className="flex flex-wrap gap-x-5"><button className="text-sm text-soft underline" onClick={() => setS('open')}>Report a mistake</button><EditLink kind={kind} id={id} /></p>
   return <form className="panel max-w-lg space-y-3" onSubmit={async (e) => { e.preventDefault(); try { await reportContent({ kind, id, reason: r, detail: d }); setS('sent') } catch { setS('error') } }}><label className="block">What is wrong?<select className="field mt-1 font-normal" value={r} onChange={(e) => setR(e.target.value)}>{['Inaccurate', 'Ambiguous', 'Two answers could be right', 'Out of date', 'Typing mistake', 'Other'].map((x) => <option key={x}>{x}</option>)}</select></label><label className="block">Details<textarea className="field mt-1 font-normal" value={d} onChange={(e) => setD(e.target.value)} /></label><button className="btn btn-small btn-main">Save report</button>{s === 'error' && <p role="status" className="text-wrong">Not saved. Try again.</p>}</form>
 }

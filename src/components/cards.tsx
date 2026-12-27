@@ -1,5 +1,6 @@
 'use client'
 import { useCallback, useEffect, useState } from 'react'
+import { ReportButton } from './lesson-tools'
 import { reviewCard, suspendCard } from '@/app/actions/cards'
 import { deleteRow, saveCard } from '@/app/actions/study'
 import { interval } from '@/lib/engine/schedule'
@@ -15,7 +16,7 @@ export function CardRunner({ cards, now }: { cards: Card[]; now: number }) {
   if (!c) return <div className="panel max-w-xl"><h2>{done ? `${done} review${done === 1 ? '' : 's'} saved` : 'Nothing is due'}</h2><p className="mt-1 text-soft">{done ? 'Each card has a new date, based on how well you knew it.' : 'Cards return here when it is time to recall them.'}</p></div>
   return <div className="max-w-2xl"><p className="mb-3 flex justify-between text-soft"><span>{queue.length} left</span><span>{c.objective ? `Objective ${c.objective}` : 'Your own card'}{c.reps ? '' : ', new'}</span></p><div className="panel min-h-60 !p-7"><div className="read !text-xl font-semibold">{c.front}</div>{open && <div className="read mt-6 border-t border-rule pt-6 !text-[1.15rem]">{c.back}</div>}</div>
     <p role="status" className="min-h-6 pt-2 text-wrong">{msg}</p>{open ? <div className="grid grid-cols-4 gap-2">{RATE.map((l, i) => <button key={l} className="btn flex-col !gap-0" disabled={busy} onClick={() => rate(i + 1)}><span>{l}</span><span className="num text-sm font-normal text-soft">{interval(c.next[i], now)}</span></button>)}</div> : <button className="btn btn-main w-full" onClick={() => setOpen(true)}>Show answer</button>}
-    <p className="mt-4 flex justify-between text-sm text-soft"><span>Keys: space shows the answer, 1 to 4 rate it.</span><button className="underline" onClick={async () => { try { await suspendCard(c.key, true); setQueue(queue.slice(1)); setOpen(false) } catch { setMsg('That was not saved.') } }}>Suspend this card</button></p></div>
+    <p className="mt-4 flex justify-between text-sm text-soft"><span>Keys: space shows the answer, 1 to 4 rate it.</span><button className="underline" onClick={async () => { try { await suspendCard(c.key, true); setQueue(queue.slice(1)); setOpen(false) } catch { setMsg('That was not saved.') } }}>Suspend this card</button></p>{open && c.key.startsWith('c:') && <div className="mt-4"><ReportButton key={c.key} kind="flashcard" id={c.key.slice(2)} /></div>}</div>
 }
 export type Own = { id: string; front: string; back: string; tags: string[]; objective_id: string | null }
 export function OwnCards({ cards, objectives, suspended }: { cards: Own[]; objectives: string[]; suspended: { key: string; label: string }[] }) {

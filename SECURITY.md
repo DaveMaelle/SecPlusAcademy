@@ -5,11 +5,13 @@ This project tries to be an example of what it teaches. Each control below names
 | Risk | Control | Tested by |
 |---|---|---|
 | Somebody else registers | First account becomes the owner; a database trigger refuses all others (*preventive*) | `security.test.ts`, browser test |
-| Reading another user's data | Row-level security on all 43 tables; child rows are tied to their parent's owner (*authorization*) | `security.test.ts` |
+| Reading another user's data | Row-level security on all 45 tables; child rows are tied to their parent's owner (*authorization*) | `security.test.ts` |
 | Changing exam time or score | Columns not writable by users; database clock; trigger after the deadline (*integrity*) | `security.test.ts`, browser test |
 | Rewriting history | Answers and card reviews are append-only (*accounting*) | `security.test.ts` |
 | Answer keys leaking | Server-only module, no read policy, opaque ids | `content.test.ts`, `security.test.ts` |
 | Stolen admin key | There is none in the app (*least privilege*) | By design |
+| Somebody else changes content | Only the owner can write drafts, and only database functions can publish them. Links are hidden for others, but the server and the database decide (*authorization*) | `security.test.ts` |
+| A harmful or broken correction | Imported and edited items pass the same checks as the build. Text is shown without raw HTML. Every version is kept, with a note (*change management*) | `editor.test.ts`, browser test |
 | Session theft | Cookies are HttpOnly, Secure and SameSite=Lax | Browser test |
 | Data left on a device | Offline storage holds study material and results only, never cookies or tokens. Signing out and deleting the account remove it | Browser test, `offline.test.ts` |
 | Script injection | Content security policy with a new nonce for each request; React escapes output; notes are shown as plain text | Browser test (no violations) |

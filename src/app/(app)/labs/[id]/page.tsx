@@ -16,7 +16,7 @@ import { must } from '@/lib/server/supabase'
 
 const MODES: [Mode, string, string][] = [['guided', 'Guided', 'Every task comes with step-by-step help. Good for a first try. It does not count toward mastery.'], ['independent', 'Independent', 'Only the goals and the evidence. Hints are available, and each one lowers what the result says about your mastery.'], ['assessment', 'Assessment', 'No hints and no solution until you submit.']]
 export default async function Practical({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ attempt?: string }> }) {
-  const p = practicalById.get((await params).id); if (!p) notFound(); const { attempt } = await searchParams; const { supabase, timeZone } = await requireUser()
+  const { supabase, timeZone } = await requireUser(); const p = practicalById.get((await params).id); if (!p) notFound(); const { attempt } = await searchParams
   const head = <div><Crumbs trail={[['Labs and PBQs', '/labs'], [p.title]]} /><h1>{p.title}</h1><p className="mt-1 text-soft">Simulation. Objective {p.objective}. About {p.minutes} minutes.</p></div>
   const row = attempt && /^[0-9a-f-]{36}$/.test(attempt) ? (await supabase.from('practical_attempts').select('*').eq('id', attempt).eq('practical_id', p.id).maybeSingle()).data : null
   if (!row) { const past = (await practicalAttempts()).filter((a) => a.practical_id === p.id)

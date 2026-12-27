@@ -34,6 +34,15 @@ Never claim to know what is on the real exam.
 
 The gates check structure. They cannot judge whether a sentence is true, so read every lesson again for accuracy.
 
+## Corrections in the app
+
+The content editor is for the owner. It lists reported mistakes, and edits lessons, questions, cards, labs, PBQs and acronyms.
+
+- A correction passes the same gates as the build. A lesson must also keep every official topic and every section that something links to.
+- Say in the note what changed and why, and name the source. Old versions stay in the history of the item.
+- Import only material that you wrote or may use. Imported items start as drafts.
+- **Bring corrections back into Git now and then:** export them in the editor, run `npm run corrections -- corrections.json`, read `git diff`, run the tests, and commit. The editor then shows that the app contains them, and you can withdraw your copy.
+
 ## Status
 
 | Status | Means |

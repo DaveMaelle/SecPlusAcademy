@@ -22,7 +22,7 @@ To let one more person in, run this in the SQL editor: `insert into private.allo
 
 ## Updates
 
-Push to `main`. Your progress is not touched. New content is published the next time the owner opens the app. Apply new migrations before pushing code that needs them.
+Push to `main`. Your progress is not touched. New content is published the next time the owner opens the app. Apply new migrations before pushing code that needs them. The app works without `20261227160000_editor_and_tutor.sql`, but the content editor and the AI tutor stay closed until it is applied.
 
 ## Backups
 

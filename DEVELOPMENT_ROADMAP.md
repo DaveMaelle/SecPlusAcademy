@@ -9,13 +9,13 @@
 | 4 | Domain 3 (129 topics) | **Done** |
 | 5 | Domain 4 (246 topics) | **Done** |
 | 6 | Domain 5 (161 topics), with the risk calculator | **Done** |
-| 7 | Larger bank, certification simulation, offline use, content editor | Done except for the content editor |
+| 7 | Larger bank, certification simulation, offline use, content editor | **Done** |
 | 8 | Study planner, readiness, AI tutor | **Planner and readiness done.** Mastery, FSRS and mistake notebook done early. The AI tutor is optional and not started |
 | 9 | Full audit, outside technical review, final tests | Not started |
 
-## Next: phase 7
+## Next: phase 8
 
-All five domains are written. The certification simulation is available since 5.6. The question bank has its planned 2,000 questions (240, 440, 360, 560 and 400 by domain). All 50 labs and 100 PBQs are written. Next comes the content editor.
+All five domains are written. The certification simulation is available since 5.6. The question bank has its planned 2,000 questions (240, 440, 360, 560 and 400 by domain). All 50 labs and 100 PBQs are written. The content editor is done. Next comes the AI tutor.
 
 ## Tools that come with their content
 

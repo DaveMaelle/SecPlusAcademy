@@ -1,6 +1,6 @@
 # Database schema
 
-43 tables in `public`, all with row-level security, and 2 in `private`, which the API cannot reach. The migrations in `supabase/migrations` are the authority.
+45 tables in `public`, all with row-level security, and 2 in `private`, which the API cannot reach. The migrations in `supabase/migrations` are the authority.
 
 ## Content (written only by `sync_content()`)
 
@@ -10,6 +10,8 @@
 - **Questions:** `questions`, `question_choices`, `question_topics`, and, unreadable for users, `question_answer_keys` and `question_explanations`
 - **Labs and PBQs:** `practicals`, `practical_topics`, and, unreadable, `practical_scoring`
 - **Other:** `flashcards`, `exam_templates`, `content_releases`, and, unreadable, `content_revisions` (every version ever published)
+
+**Corrections:** `content_corrections` holds drafts, live corrections and their history. Only the owner can read it, and only drafts can be written directly. Everything else goes through functions.
 
 Removed content is marked `retired` and never deleted, because history points at it.
 
@@ -25,7 +27,8 @@ Removed content is marked `retired` and never deleted, because history points at
 | Time | `study_sessions` |
 | Feedback | `content_reports` |
 | Planning | `study_plans` (settings only, one row in use) |
-| For later phases, still empty | `daily_goals`, `achievements`, `tutor_conversations`, `tutor_messages` |
+| AI tutor | `tutor_conversations`, `tutor_messages`, `tutor_usage` (cost of every request, written only by functions) |
+| Not used yet | `daily_goals`, `achievements` |
 
 Topic mastery is calculated from the evidence and not stored, so it can never disagree with it.
 
@@ -42,6 +45,10 @@ Topic mastery is calculated from the evidence and not stored, so it can never di
 | `export_my_data`, `restore_my_data`, `reset_progress`, `delete_my_account` | Data control |
 | `setup_open`, `is_owner`, `guard_signup` (trigger) | First account becomes the owner, then registration closes |
 | `sync_content` | Publishes content. Owner only |
+| `live_corrections` | Gives every signed-in user the corrected items, or only the version if nothing changed |
+| `publish_correction`, `end_correction` | Make a draft live, or bring the original back. Owner only |
+| `reports_to_review`, `resolve_report` | Reported mistakes, without the name of the person. Owner only |
+| `tutor_reserve`, `tutor_settle` | Check the limits and book the highest possible cost before a request, then the real one. Owner only |
 
 ## Changing the schema
 

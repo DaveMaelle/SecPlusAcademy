@@ -25,6 +25,6 @@ A condensed record of what was asked for. The order of priorities is: educationa
 | Data | Persistent, private, exportable, restorable, resettable, deletable | Done |
 | Offline | Lessons, cards, questions, sync with conflict handling | Done: installable app, download by domain, automatic sync that keeps newer results. Labs and exams need internet |
 | Coverage audit | Every topic against the PDF | Done |
-| Content editor | Admin screens for editing content | Not started |
+| Content editor | Admin screens for reviewing, editing, importing and correcting content, with versions | Done: reported mistakes, forms for questions, cards and acronyms, text for lessons and labs, drafts, import, history, export into Git |
 
 **Definition of complete:** every item above reaches its target, automated tests pass, security controls are tested, deployment is documented, and a qualified person has reviewed the technical content. Until then, nobody should describe the application as complete.

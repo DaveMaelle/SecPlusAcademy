@@ -12,5 +12,6 @@
 | Calendar export is a file | Changes reach the calendar only after a new import | Accepted. A subscription would need a secret public address |
 | Offline study leaves out labs, exams, notes and search | They need internet. A dropped connection during a lab or exam loses nothing | Accepted |
 | Offline study was tested in Chrome only | Safari may delete stored data after about a week without a visit, unless the app is on the Home Screen | Test on a real iPhone |
-| No multifactor login | A stolen password is enough to sign in | Phase 7 |
+| No multifactor login | A stolen password is enough to sign in | Not planned yet. Vercel's own login protects the address as well |
+| Labs and lessons are edited as text files | The editor has forms only for questions, cards and acronyms | Accepted |
 | The local test stack is not the hosted platform | Differences are possible. One of them stopped publishing on the first day | Check the hosted app after each migration |

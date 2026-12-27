@@ -11,7 +11,7 @@ import { must } from '@/lib/server/supabase'
 type Props = { params: Promise<{ id: string }> }
 export async function generateMetadata({ params }: Props) { return { title: lessonById.get((await params).id)?.title ?? 'Lesson' } }
 export default async function LessonPage({ params }: Props) {
-  const l = lessonById.get((await params).id); if (!l) notFound(); const { supabase } = await requireUser()
+  const { supabase } = await requireUser(); const l = lessonById.get((await params).id); if (!l) notFound() // in this order, because a correction may just have arrived
   const [lp, notes, marks, bm, tb] = await Promise.all([supabase.from('lesson_progress').select('sections_read').eq('lesson_id', l.id).maybeSingle(), supabase.from('notes').select('id,anchor,body,updated_at').eq('lesson_id', l.id).order('created_at', { ascending: false }), supabase.from('highlights').select('id,anchor,quote').eq('lesson_id', l.id).order('created_at'),
     supabase.from('bookmarks').select('id').match({ kind: 'lesson', ref: l.id, anchor: '' }).maybeSingle(), supabase.from('teach_backs').select('id,body,checklist,created_at').eq('lesson_id', l.id).order('created_at', { ascending: false }).limit(20)])
   if (lp.error) must(lp); const i = lessons.indexOf(l); const prev = lessons[i - 1]; const next = lessons[i + 1]; const d = manifest.domains.find((x) => x.id[0] === l.objective[0])!; const cov = coverage.objectives.find((o) => o.id === l.objective)!
