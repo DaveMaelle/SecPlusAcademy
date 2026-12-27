@@ -1,0 +1,26 @@
+id: deception-techniques
+title: Sort the techniques by one question
+alt: Three groups. The first group asks by which channel the message comes, phishing by email, smishing by text message, vishing by voice. The second group asks what is faked, a person with impersonation, a story with pretexting, a business mailbox with business email compromise, a brand's appearance with brand impersonation, an address with typosquatting. The third group asks where the victim goes by himself, watering hole, and what is spread, misinformation and disinformation.
+width: 760
+height: 420
+zones:
+  - { id: z1, label: "WHICH CHANNEL?", x: 8, y: 8, w: 236, h: 404 }
+  - { id: z2, label: "WHAT IS FAKED?", x: 256, y: 8, w: 248, h: 404 }
+  - { id: z3, label: "NO DIRECT MESSAGE?", x: 516, y: 8, w: 236, h: 404 }
+nodes:
+  - { id: ph, label: "Phishing", sub: "email or other message", x: 24, y: 48, w: 204, h: 60, tone: one }
+  - { id: sm, label: "Smishing", sub: "text message", x: 24, y: 128, w: 204, h: 60, tone: one }
+  - { id: vi, label: "Vishing", sub: "voice", x: 24, y: 208, w: 204, h: 60, tone: one }
+  - { id: im, label: "Impersonation", sub: "a person or role", x: 272, y: 44, w: 216, h: 56, tone: three }
+  - { id: pr, label: "Pretexting", sub: "a story", x: 272, y: 116, w: 216, h: 56, tone: three }
+  - { id: be, label: "Business email compromise", sub: "a business mailbox, for money", x: 272, y: 188, w: 216, h: 56, tone: four }
+  - { id: br, label: "Brand impersonation", sub: "the appearance", x: 272, y: 260, w: 216, h: 56, tone: three }
+  - { id: ty, label: "Typosquatting", sub: "the address", x: 272, y: 332, w: 216, h: 56, tone: three }
+  - { id: wa, label: "Watering hole", sub: "infected page of the group", x: 532, y: 48, w: 204, h: 60, tone: two }
+  - { id: mi, label: "Misinformation", sub: "false, but believed", x: 532, y: 128, w: 204, h: 60, tone: two }
+  - { id: di, label: "Disinformation", sub: "false, on purpose", x: 532, y: 208, w: 204, h: 60, tone: two }
+edges: []
+steps:
+  - { title: "1. Which channel?", text: "Message, text message or voice: this gives phishing, smishing or vishing.", show: [z1, ph, sm, vi] }
+  - { title: "2. What is faked?", text: "Person, story, business mailbox, appearance or address. This is where the exam likes to compare.", show: [z2, im, pr, be, br, ty] }
+  - { title: "3. Without a direct message", text: "The victims visit an infected page by themselves, or false information spreads.", show: [z3, wa, mi, di] }

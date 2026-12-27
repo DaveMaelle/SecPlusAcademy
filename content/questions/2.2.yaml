@@ -1,0 +1,562 @@
+- id: q-2.2-001
+  topics: [2.2/message-based]
+  lesson: 2.2-message-and-file-vectors#threat-vectors-and-attack-surface
+  style: comparison
+  difficulty: 2
+  seconds: 60
+  scenario: "A consultant writes: 'The attack came by an email attachment. In total, the company has 61 ways by which an attack would be possible.'"
+  stem: "Which terms belong to the two sentences?"
+  choices:
+    - { id: a, text: "First: attack surface. Second: threat vector", why: "It is exactly the other way round.", tempting: "Both terms fit the subject.", when: "It is right if the sentences are exchanged." }
+    - { id: b, text: "First: motivation. Second: capability", why: "These are properties of the attacker.", tempting: "They also belong to Domain 2.", when: "It is right for the description of a threat actor." }
+    - { id: c, text: "First: threat vector. Second: attack surface", correct: true, why: "The vector is the way that was used, and the surface is the sum of all ways." }
+    - { id: d, text: "First: vulnerability. Second: patch", why: "The email is a way and not a gap in software.", tempting: "Gaps are often used by attachments.", when: "It is right for a mistake in a program and its correction." }
+  explanation: "Reduce the attack surface by removing ways that nobody needs, and watch the ones that remain. A way that does not exist needs no protection."
+  clues: ["'came by'", "'in total ... 61 ways'"]
+  misconception: vector-vs-surface
+  refs: [comptia-sy0-701]
+- id: q-2.2-002
+  topics: [2.2/message-based/email]
+  lesson: 2.2-message-and-file-vectors#email
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "An email without link and attachment asks an accountant to transfer money by noon today. The filter let it through."
+  stem: "Why did the filter find nothing, and what helps?"
+  choices:
+    - { id: a, text: "The filter was turned off, and has to be turned on", why: "It worked, but there was nothing that it could recognize as malware.", tempting: "It is a simple explanation.", when: "It is right if other malware also gets through." }
+    - { id: b, text: "There is no malware in it; a second approval for payments helps", correct: true, why: "The attack is aimed at a person, and a procedure stops it." }
+    - { id: c, text: "The mail was encrypted, and encryption has to be forbidden", why: "Nothing suggests this, and forbidding it would do harm.", tempting: "Filters cannot read encrypted content.", when: "It is right for encrypted archives." }
+    - { id: d, text: "The accountant's antivirus is out of date and needs an update", why: "It looks for malicious files, and there are none here.", tempting: "Updates are always useful.", when: "It is right for an infected attachment." }
+  explanation: "Text alone can cause great harm. Combine filters with procedures: call back on a known number, and two people for payments."
+  clues: ["'without link and attachment'"]
+  misconception: phishing-only-stupid
+  refs: [comptia-sy0-701, cisa-phishing-guidance]
+- id: q-2.2-003
+  topics: [2.2/message-based/short-message-service, 2.2/human-vectors-social-engineering/smishing]
+  lesson: 2.2-message-and-file-vectors#short-message-service-sms
+  style: definition
+  difficulty: 1
+  seconds: 45
+  scenario: "A text message says: 'Your parcel is waiting. Pay a customs fee of $1.99 here,' followed by a link."
+  stem: "What is this attack called?"
+  choices:
+    - { id: a, text: "Smishing", correct: true, why: "It is phishing by text message." }
+    - { id: b, text: "Vishing", why: "It uses the voice, for example in a call.", tempting: "Both reach you on the telephone.", when: "It is right for a forged call from the bank." }
+    - { id: c, text: "Whaling", why: "It is aimed at the management.", tempting: "It is also a form of phishing.", when: "It is right for a targeted mail to the director." }
+    - { id: d, text: "Watering hole", why: "It infects a website that the victims visit by themselves.", tempting: "A website is also involved here.", when: "It is right for an infected industry portal." }
+  explanation: "On a telephone, you hardly see the address, and the company's filters do not check the message. Open the parcel service's app yourself in place of using the link."
+  clues: ["'text message'"]
+  misconception: phishing-only-stupid
+  refs: [comptia-sy0-701]
+- id: q-2.2-004
+  topics: [2.2/message-based/instant-messaging]
+  lesson: 2.2-message-and-file-vectors#instant-messaging-im
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "In the internal chat, a colleague asks for a file with customer data, because he 'can't get into the system'. The message really comes from his account."
+  stem: "What is the BEST reaction?"
+  choices:
+    - { id: a, text: "Send the file, because the account is genuine", why: "The account may have been taken over.", tempting: "The message really does come from it.", when: "It is right only after a confirmation and with an approved way." }
+    - { id: b, text: "Send only half of the file", why: "Half of the customer data is a data breach as well.", tempting: "It would reduce the harm.", when: "It is not suitable." }
+    - { id: c, text: "Ignore the message and tell nobody", why: "The attacker would continue to write to others.", tempting: "No data would be lost.", when: "It is not enough if an account may have been taken over." }
+    - { id: d, text: "Confirm it by another way, for example by a call", correct: true, why: "If somebody else is behind it, it will be noticed immediately." }
+  explanation: "In an internal chat, people trust more quickly. The second way must be independent of the first, so do not ask in the same chat."
+  clues: ["'really comes from his account'"]
+  misconception: phishing-only-stupid
+  refs: [comptia-sy0-701]
+- id: q-2.2-005
+  topics: [2.2/image-based]
+  lesson: 2.2-message-and-file-vectors#image-based
+  style: definition
+  difficulty: 2
+  seconds: 60
+  scenario: "A sticker with a different QR code was stuck over the code on a parking meter. It leads to a forged payment page."
+  stem: "Which type of vector is this?"
+  choices:
+    - { id: a, text: "Removable device", why: "Nothing is plugged into a computer here.", tempting: "The sticker is also a physical object.", when: "It is right for a prepared stick." }
+    - { id: b, text: "Image-based", correct: true, why: "The attack is contained in a picture whose address you cannot see beforehand." }
+    - { id: c, text: "Voice call", why: "No conversation takes place in this case.", tempting: "It also bypasses the mail filter.", when: "It is right for forged calls." }
+    - { id: d, text: "Open service port", why: "It concerns services of a computer.", tempting: "The payment page also runs on a server.", when: "It is right for a reachable remote maintenance service." }
+  explanation: "Look at the address that is displayed after scanning, or use the app of the operator. The same trick works in letters and in emails, whose filters read text but often no pictures."
+  clues: ["'QR code'"]
+  misconception: only-exe-dangerous
+  refs: [comptia-sy0-701]
+- id: q-2.2-006
+  topics: [2.2/file-based]
+  lesson: 2.2-message-and-file-vectors#file-based
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "The gateway blocks all files with the extension .exe. Nevertheless, malware arrives by email."
+  stem: "Which explanation is MOST likely?"
+  choices:
+    - { id: a, text: "Only files with the extension .exe can contain malware, so the gateway is broken", why: "Many other types can carry an attack.", tempting: "The extension .exe is the best-known one.", when: "It is not right for any gateway." }
+    - { id: b, text: "The malware came in through the power supply", why: "Power supplies do not carry malware into mail systems.", tempting: "Not all ways are known.", when: "It is not right here." }
+    - { id: c, text: "It was in a document with macros or in an archive with a password", correct: true, why: "Neither ends in .exe, and the filter cannot look into the archive." }
+    - { id: d, text: "The gateway checks only outgoing messages", why: "Then .exe files would arrive as well.", tempting: "Direction is an important setting.", when: "It is right if nothing at all is blocked." }
+  explanation: "Block dangerous types, macros from the internet and archives that cannot be checked. An application allow list also stops what still gets through."
+  clues: ["'all files with the extension .exe'"]
+  misconception: only-exe-dangerous
+  refs: [comptia-sy0-701]
+- id: q-2.2-007
+  topics: [2.2/voice-call, 2.2/human-vectors-social-engineering/vishing]
+  lesson: 2.2-message-and-file-vectors#voice-call
+  style: first-action
+  difficulty: 3
+  seconds: 75
+  scenario: "A caller says that he is from the bank. The number on the display is right. He reports a suspicious transfer and asks for the code that has just been sent."
+  stem: "What should the person called do FIRST?"
+  choices:
+    - { id: a, text: "Read out the code, because the number is right", why: "The displayed number can be forged.", tempting: "It does look genuine.", when: "It is not right in any situation." }
+    - { id: b, text: "Hang up, and call the number on the bank card", correct: true, why: "In this way, the person called chooses the connection himself." }
+    - { id: c, text: "Ask the caller for his name and employee number", why: "A fraudster has prepared these as well.", tempting: "It sounds like a check.", when: "It is not enough as the only check." }
+    - { id: d, text: "Ask the caller to send an email as proof", why: "An email can be forged by the same person as well.", tempting: "A second way is a good idea.", when: "It is right only if you choose the way yourself." }
+  explanation: "Nobody genuine asks for a code. With vishing, time pressure does the work, so interrupting the conversation is the strongest countermeasure."
+  clues: ["'the number ... is right'", "'asks for the code'"]
+  misconception: phishing-only-stupid
+  refs: [comptia-sy0-701]
+- id: q-2.2-008
+  topics: [2.2/removable-device]
+  lesson: 2.2-message-and-file-vectors#removable-device
+  style: scenario
+  difficulty: 2
+  seconds: 60
+  scenario: "A control network without any connection to other networks is infected with malware."
+  stem: "Which vector is MOST likely?"
+  choices:
+    - { id: a, text: "An email with an attachment", why: "No mail arrives in this network.", tempting: "It is the most common vector in general.", when: "It is right for an office network." }
+    - { id: b, text: "A typing error in a web address", why: "There is no internet access in this network.", tempting: "It leads to forged pages.", when: "It is right for computers with a browser and internet access." }
+    - { id: c, text: "An open wireless network in a café", why: "The control network is not located there.", tempting: "It is an unsecure network.", when: "It is right for a laptop that was used while traveling." }
+    - { id: d, text: "A technician's USB stick", correct: true, why: "It crosses the gap between the networks." }
+  explanation: "Isolation makes many ways impossible, but not people with storage media. Block ports, permit only certain media, and check them on a transfer computer first."
+  clues: ["'without any connection'"]
+  misconception: vector-vs-surface
+  refs: [comptia-sy0-701]
+- id: q-2.2-009
+  topics: [2.2/removable-device]
+  lesson: 2.2-message-and-file-vectors#removable-device
+  style: control-selection
+  difficulty: 3
+  seconds: 75
+  scenario: "In the parking lot, employees find sticks labeled 'Salaries'. In a test, 11 of 30 were plugged in."
+  stem: "Which TWO measures fit BEST? Select TWO."
+  select: 2
+  choices:
+    - { id: a, text: "Block unknown storage devices technically", correct: true, why: "The stick then has no effect, even if somebody plugs it in." }
+    - { id: b, text: "Train people to hand in sticks that they find", correct: true, why: "Curiosity gets a harmless outlet, and security learns of it." }
+    - { id: c, text: "Encrypt the wireless network more strongly", why: "The stick does not use the wireless network.", tempting: "It is an important measure.", when: "It is right against listening in." }
+    - { id: d, text: "Shorten the lock time of the screen", why: "It does not prevent anybody from plugging something in himself.", tempting: "It protects computers that are left alone.", when: "It is right against strangers at an unattended computer." }
+    - { id: e, text: "Forbid employees to use the parking lot", why: "The sticks could then lie anywhere else.", tempting: "It was the place where they were found.", when: "It is not a sensible measure." }
+  explanation: "Technology and training complement each other. Some prepared sticks pretend to be a keyboard, so a block on storage alone does not cover everything."
+  clues: ["'plugged in'"]
+  misconception: phishing-only-stupid
+  refs: [comptia-sy0-701]
+- id: q-2.2-010
+  topics: [2.2/vulnerable-software]
+  lesson: 2.2-technical-vectors#vulnerable-software
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "A manufacturer publishes an update for a serious gap. An administrator says: 'We have time. The gap has only just become known.'"
+  stem: "What is the BEST answer?"
+  choices:
+    - { id: a, text: "He is right, because attackers need months for this", why: "Often it takes only days, and sometimes hours.", tempting: "Development does take time.", when: "It is right for gaps that are very difficult to use." }
+    - { id: b, text: "The race starts now, because attackers examine the update", correct: true, why: "The update shows what was wrong." }
+    - { id: c, text: "Updates should always be installed only once a year", why: "The gap would be open for up to a year.", tempting: "It means less work.", when: "It is not suitable for security updates." }
+    - { id: d, text: "The gap disappears when nobody talks about it", why: "It remains until it is corrected.", tempting: "Attention attracts attackers.", when: "It is not right for any gap." }
+  explanation: "Sort by danger: reachable from the internet and already used in attacks comes first. An inventory shows where the software is running at all."
+  clues: ["'only just become known'"]
+  misconception: eol-still-works
+  refs: [comptia-sy0-701, nist-sp-800-40r4]
+- id: q-2.2-011
+  topics: [2.2/vulnerable-software/client-based-vs-agentless]
+  lesson: 2.2-technical-vectors#client-based-and-agentless
+  style: comparison
+  difficulty: 4
+  seconds: 90
+  scenario: "A company replaces management software that ran as a program on every device. The new one logs in to all devices from a central server."
+  stem: "How does the attack surface change?"
+  choices:
+    - { id: a, text: "It disappears, because nothing is installed any more", why: "The central access is a new and valuable target.", tempting: "No agent has to be updated any more.", when: "It is not right for any solution." }
+    - { id: b, text: "It stays exactly the same, because the functions are the same", why: "The location of the risk changes.", tempting: "The tasks are the same.", when: "It is right only for the scope of the functions." }
+    - { id: c, text: "It only gets smaller, because servers cannot be attacked", why: "Servers are attacked as well, and this one holds many keys.", tempting: "A server is easier to protect than 4,000 devices.", when: "It is not right as a general statement." }
+    - { id: d, text: "It shifts to the central server and its access data", correct: true, why: "Whoever takes it over reaches all devices." }
+  explanation: "With an agent, a gap exists on every device. Without one, a single account opens all devices. Protect it with a vault, second factor, restricted source and monitoring."
+  clues: ["'logs in to all devices from a central server'"]
+  misconception: agentless-no-surface
+  refs: [comptia-sy0-701]
+- id: q-2.2-012
+  topics: [2.2/unsupported-systems-and-applications]
+  lesson: 2.2-technical-vectors#unsupported-systems-and-applications
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "A laboratory device runs an operating system without support. It cannot be replaced for two years, and there is no extended support."
+  stem: "Which measure is BEST until then?"
+  choices:
+    - { id: a, text: "Install the manufacturer's monthly patches", why: "There are none any more, because support has ended.", tempting: "Patches are normally the first choice.", when: "It is right for supported systems." }
+    - { id: b, text: "Isolate it with only the necessary connections", correct: true, why: "The gaps remain, but hardly anybody reaches them." }
+    - { id: c, text: "Leave it as it is, because it still works", why: "New gaps remain open forever, and the danger grows.", tempting: "Nothing has happened so far.", when: "It is not suitable without a documented decision." }
+    - { id: d, text: "Rename it, so that attackers do not recognize it", why: "Scanners recognize the system by its behavior.", tempting: "The name does reveal something.", when: "It is not suitable as protection." }
+  explanation: "This is a compensating measure. Add blocked ports, monitoring for every unusual connection, a backup, and a documented decision with an end date."
+  clues: ["'without support'", "'cannot be replaced'"]
+  misconception: eol-still-works
+  refs: [comptia-sy0-701]
+- id: q-2.2-013
+  topics: [2.2/unsupported-systems-and-applications]
+  lesson: 2.2-technical-vectors#unsupported-systems-and-applications
+  style: definition
+  difficulty: 1
+  seconds: 45
+  stem: "What does it mean for security when a product is no longer supported?"
+  choices:
+    - { id: a, text: "It stops working on that day", why: "It usually continues to run without any change.", tempting: "It sounds like an end.", when: "It is right for some cloud services that are turned off." }
+    - { id: b, text: "It is automatically replaced by the successor", why: "Somebody has to plan and carry it out.", tempting: "Some manufacturers offer it.", when: "It is right only for some subscriptions." }
+    - { id: c, text: "Newly discovered gaps are no longer corrected", correct: true, why: "The danger increases with every month." }
+    - { id: d, text: "It must no longer be mentioned in the inventory", why: "It is especially important there.", tempting: "It is an old product.", when: "It is right only after the disposal." }
+  explanation: "In addition, updates for the successor show attackers where the old version is probably vulnerable. Plan the replacement before the end of support."
+  clues: ["'no longer supported'"]
+  misconception: eol-still-works
+  refs: [comptia-sy0-701]
+- id: q-2.2-014
+  topics: [2.2/unsecure-networks/wireless]
+  lesson: 2.2-technical-vectors#wireless
+  style: scenario
+  difficulty: 2
+  seconds: 60
+  scenario: "In a hotel lobby, two wireless networks have the name 'Hotel-Guest'. One of them comes from a laptop at the next table."
+  stem: "What is the danger?"
+  choices:
+    - { id: a, text: "The laptop could be intercepting the traffic", correct: true, why: "Anybody can choose this name, so it may be a trap." }
+    - { id: b, text: "Two networks with the same name destroy the telephone", why: "This does not cause any damage to devices.", tempting: "Interference is possible.", when: "It is not right." }
+    - { id: c, text: "The hotel has more bandwidth than necessary", why: "The second network does not belong to the hotel.", tempting: "Hotels do have several access points with one name.", when: "It is right for real, additional access points." }
+    - { id: d, text: "The laptop provides better encryption than the hotel", why: "Nothing is known about it, and it would not be a reason for trust.", tempting: "Encryption is important.", when: "It is not right here." }
+  explanation: "This is called an evil twin. Use your own mobile connection or a VPN, pay attention to certificate warnings, and ask the staff for the right name."
+  clues: ["'comes from a laptop'"]
+  misconception: vector-vs-surface
+  refs: [comptia-sy0-701, nist-sp-800-153]
+- id: q-2.2-015
+  topics: [2.2/unsecure-networks/wired, 2.2/unsecure-networks]
+  lesson: 2.2-technical-vectors#wired
+  style: control-selection
+  difficulty: 3
+  seconds: 75
+  scenario: "In the waiting room of a practice, there is a network socket. A visitor connects his laptop and sees the file server."
+  stem: "Which measure addresses the cause MOST directly?"
+  choices:
+    - { id: a, text: "A longer password for the wireless network", why: "The visitor uses a cable and not the radio network.", tempting: "It protects the other way.", when: "It is right for access by radio." }
+    - { id: b, text: "A sign 'Please do not use'", why: "It is only a request and stops no attacker.", tempting: "It informs honest visitors.", when: "It is right as an addition." }
+    - { id: c, text: "Require a login at every port", correct: true, why: "A strange device then gets no access." }
+    - { id: d, text: "A better mail filter", why: "The visitor sends no mail, so it has no effect.", tempting: "It is a common measure.", when: "It is right against phishing." }
+  explanation: "Wired networks seem safe because the cable is visible. What counts is who gets to the socket. Login with 802.1X, separate networks and locked cabinets belong together."
+  clues: ["'network socket'", "'waiting room'"]
+  misconception: vector-vs-surface
+  refs: [comptia-sy0-701]
+- id: q-2.2-016
+  topics: [2.2/unsecure-networks/bluetooth]
+  lesson: 2.2-technical-vectors#bluetooth
+  style: definition
+  difficulty: 2
+  seconds: 60
+  scenario: "Over a gap in an old telephone, an attacker nearby copies the address book by Bluetooth, without the owner noticing."
+  stem: "What is this called?"
+  choices:
+    - { id: a, text: "Bluejacking", why: "Only unwanted messages are sent.", tempting: "The names are very similar.", when: "It is right for a strange message on the display." }
+    - { id: b, text: "Bluesnarfing", correct: true, why: "Data is stolen over Bluetooth." }
+    - { id: c, text: "Typosquatting", why: "It uses similar web addresses and no radio.", tempting: "It is also a strange word.", when: "It is right for wrongly typed web addresses." }
+    - { id: d, text: "Wardriving", why: "It is driving around in search of wireless networks.", tempting: "It also uses radio.", when: "It is right for mapping access points." }
+  explanation: "Turn Bluetooth off when you do not need it, install updates, and confirm only pairings that you started yourself. A good antenna extends the range considerably."
+  clues: ["'copies the address book'"]
+  misconception: vector-vs-surface
+  refs: [comptia-sy0-701]
+- id: q-2.2-017
+  topics: [2.2/open-service-ports]
+  lesson: 2.2-technical-vectors#open-service-ports
+  style: first-action
+  difficulty: 3
+  seconds: 75
+  scenario: "A scan from outside shows port 3389 on a server. Nobody knows why it is open."
+  stem: "What should be done FIRST?"
+  choices:
+    - { id: a, text: "Close the port, and then find the reason", correct: true, why: "Remote Desktop, open to everybody, is a popular way in." }
+    - { id: b, text: "Wait for the monthly meeting of the network team", why: "The port would be open for weeks.", tempting: "Changes should be coordinated.", when: "It is right for planned changes without danger." }
+    - { id: c, text: "Rename the server, so that it stands out less", why: "The port remains reachable under any name.", tempting: "Names can reveal something.", when: "It is not suitable as protection." }
+    - { id: d, text: "Move the service to port 3390", why: "Scanners find it there as well.", tempting: "It reduces the number of simple attempts.", when: "It is not enough as the only measure." }
+  explanation: "Then examine the logs of the server for successful logins from outside, because it may already have been found. If remote access is needed: over a VPN with a second factor."
+  clues: ["'nobody knows why'", "3389"]
+  misconception: vector-vs-surface
+  refs: [comptia-sy0-701]
+- id: q-2.2-018
+  topics: [2.2/default-credentials]
+  lesson: 2.2-technical-vectors#default-credentials
+  style: best-answer
+  difficulty: 2
+  seconds: 60
+  scenario: "200 new cameras are to be connected. All of them have the password from the manual."
+  stem: "When should the passwords be changed?"
+  choices:
+    - { id: a, text: "At the first yearly audit", why: "The devices could be found within hours.", tempting: "Audits do check passwords.", when: "It is right as an additional check." }
+    - { id: b, text: "After the first attack", why: "The harm would already have been done.", tempting: "It would then be urgent.", when: "It is not suitable." }
+    - { id: c, text: "Before the cameras are connected to the network", correct: true, why: "There is then no moment at which the known password works." }
+    - { id: d, text: "Never, because the manual is not public", why: "Manuals can be found on the internet.", tempting: "Only customers receive the paper version.", when: "It is not right for common products." }
+  explanation: "Give each device its own password, record it in a vault, and scan regularly for factory passwords. Also ask before buying whether the manufacturer still delivers common passwords at all."
+  clues: ["'password from the manual'"]
+  misconception: vector-vs-surface
+  refs: [comptia-sy0-701, cisa-default-passwords]
+- id: q-2.2-019
+  topics: [2.2/supply-chain, 2.2/supply-chain/managed-service-providers]
+  lesson: 2.2-technical-vectors#managed-service-providers
+  style: scenario
+  difficulty: 3
+  seconds: 75
+  scenario: "In one night, 40 companies are encrypted. They have nothing in common, except that the same company maintains their computers remotely."
+  stem: "Which vector was used?"
+  choices:
+    - { id: a, text: "40 different phishing mails that happened to work on the same night", why: "The common maintenance company is a far more probable explanation.", tempting: "Phishing is frequent.", when: "It is right without a common feature." }
+    - { id: b, text: "A supply chain attack through a managed service provider", correct: true, why: "His access opened the way to all customers." }
+    - { id: c, text: "A power failure at the 40 companies", why: "A power failure does not encrypt any data.", tempting: "It would also hit many at once.", when: "It is right for an environmental threat." }
+    - { id: d, text: "Shadow IT in all 40 companies", why: "The maintenance was commissioned officially.", tempting: "It is often overlooked.", when: "It is right for unapproved services." }
+  explanation: "One successful attack opens many doors. Demand a second factor, personal accounts, few rights and recorded access, and practice cutting off the provider."
+  clues: ["'the same company maintains their computers remotely'"]
+  misconception: supplier-trust
+  refs: [comptia-sy0-701, nist-sp-800-161r1]
+- id: q-2.2-020
+  topics: [2.2/supply-chain/managed-service-providers]
+  lesson: 2.2-technical-vectors#managed-service-providers
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  scenario: "A provider maintains 60 laptops of a company. He uses one shared account with domain administrator rights, around the clock."
+  stem: "Which change reduces the risk MOST?"
+  choices:
+    - { id: a, text: "Personal accounts, a second factor and few rights", correct: true, why: "It limits who gets in, what he may do, and when." }
+    - { id: b, text: "A longer password for the shared account", why: "It would remain shared and all-powerful.", tempting: "It makes guessing harder.", when: "It is right as a first step within the hour." }
+    - { id: c, text: "A friendly conversation about the importance of security", why: "It changes nothing technically.", tempting: "A good relationship helps.", when: "It is right as an accompanying measure." }
+    - { id: d, text: "A second provider with the same rights", why: "The attack surface would double.", tempting: "It would reduce dependence.", when: "It is right against the failure of a provider." }
+  explanation: "Three questions: who is it, what may he do, when may he do it? The contract adds a duty to report incidents. All of this protects the provider as well, because he can prove what he did."
+  clues: ["'one shared account'", "'domain administrator'"]
+  misconception: supplier-trust
+  refs: [comptia-sy0-701]
+- id: q-2.2-021
+  topics: [2.2/supply-chain/vendors]
+  lesson: 2.2-technical-vectors#vendors
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  scenario: "The signed update of an accounting program contained malware, because the manufacturer had been attacked. The signature was valid."
+  stem: "Which statement is right?"
+  choices:
+    - { id: a, text: "A valid signature guarantees that software is harmless", why: "It shows who signed, and that nothing was changed afterwards.", tempting: "It is an important check.", when: "It is right for the origin and integrity after signing." }
+    - { id: b, text: "Updates should be avoided from now on", why: "The known gaps would remain open.", tempting: "The update brought the malware.", when: "It is not suitable as a general rule." }
+    - { id: c, text: "The signature must have been forged", why: "It was valid, because the manufacturer signed the malware himself.", tempting: "Forged signatures would be an explanation.", when: "It is right if the check had failed." }
+    - { id: d, text: "The update was manipulated before it was signed", correct: true, why: "The attack took place at the manufacturer's, in his development." }
+  explanation: "Install updates on a test group first, limit what the program can reach in the network, and watch its behavior. A software bill of materials helps to find affected components quickly."
+  clues: ["'signature was valid'"]
+  misconception: supplier-trust
+  refs: [comptia-sy0-701]
+- id: q-2.2-022
+  topics: [2.2/supply-chain/suppliers]
+  lesson: 2.2-technical-vectors#suppliers
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  scenario: "A company maintains the heating of a department store and has remote access to the building control for this purpose."
+  stem: "Which statement fits BEST?"
+  choices:
+    - { id: a, text: "It is not a risk, because heating is not IT", why: "Its access leads into a network.", tempting: "It does not process any customer data.", when: "It is right for a company without any access." }
+    - { id: b, text: "It is a supplier, and its access belongs in a separate network", correct: true, why: "It delivers a service for the business and is a possible way in." }
+    - { id: c, text: "It is a managed service provider, because it has remote access", why: "It does not operate the department store's IT.", tempting: "Remote access is typical of providers.", when: "It is right for a company that looks after servers." }
+    - { id: d, text: "It is a nation-state actor, because it controls infrastructure", why: "It is a business partner and not a government.", tempting: "Building control is infrastructure.", when: "It is not right here." }
+  explanation: "Suppliers outside IT are often overlooked. Keep a list of all external access, separate their devices, and let access expire by itself."
+  clues: ["'heating'", "'remote access'"]
+  misconception: supplier-trust
+  refs: [comptia-sy0-701, nist-sp-800-161r1]
+- id: q-2.2-023
+  topics: [2.2/human-vectors-social-engineering/phishing]
+  lesson: 2.2-social-engineering#phishing
+  style: comparison
+  difficulty: 2
+  seconds: 60
+  scenario: "The head of finance receives a personal email that mentions the current audit by name and asks him to log in."
+  stem: "Which term is MOST precise?"
+  choices:
+    - { id: a, text: "Smishing", why: "It would come as a text message.", tempting: "It is also a form of phishing.", when: "It is right for a message on the telephone." }
+    - { id: b, text: "Watering hole", why: "He was contacted directly, and no website was infected.", tempting: "It is also targeted.", when: "It is right for an infected professional website." }
+    - { id: c, text: "Whaling", correct: true, why: "It is targeted phishing aimed at the management." }
+    - { id: d, text: "Misinformation", why: "It is spread unknowingly, and not in a targeted mail.", tempting: "The content is false.", when: "It is right for a wrong rumor." }
+  explanation: "It is also spear phishing, because it is targeted. Whaling is the narrower term if somebody from the management is the target. In the exam, take the more precise answer."
+  clues: ["'head of finance'", "'personal'"]
+  misconception: phishing-only-stupid
+  refs: [comptia-sy0-701]
+- id: q-2.2-024
+  topics: [2.2/human-vectors-social-engineering/vishing]
+  lesson: 2.2-social-engineering#vishing
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  scenario: "A caller tells the help desk: 'I'm the sales manager, my telephone was stolen, I have to present in ten minutes. Please reset my second factor.'"
+  stem: "Which rule protects BEST?"
+  choices:
+    - { id: a, text: "Help managers especially quickly, because their time is expensive", why: "Exactly this is what the attacker uses.", tempting: "Good service is a goal.", when: "It is not suitable as a security rule." }
+    - { id: b, text: "Ask for the date of birth and the name of the department", why: "Both can often be found on the internet.", tempting: "These are common questions.", when: "It is not enough as proof of identity." }
+    - { id: c, text: "Check the identity by a fixed second way, without exceptions", correct: true, why: "The check does not depend on pressure or rank." }
+    - { id: d, text: "Refuse all calls to the help desk", why: "Employees really do lose their telephones.", tempting: "It would stop the attack.", when: "It is not suitable in practice." }
+  explanation: "For example: call back on the recorded number, confirmation by the superior, or a video call with a badge. The rule has to protect the employee at the help desk who says no."
+  clues: ["'in ten minutes'", "'sales manager'"]
+  misconception: pretext-vs-impersonation
+  refs: [comptia-sy0-701]
+- id: q-2.2-025
+  topics: [2.2/human-vectors-social-engineering/misinformation-disinformation]
+  lesson: 2.2-social-engineering#misinformation-and-disinformation
+  style: comparison
+  difficulty: 2
+  seconds: 60
+  scenario: "A competitor invents the report that a bank is insolvent. A customer believes it and passes it on to friends out of concern."
+  stem: "Which assignment is right?"
+  choices:
+    - { id: a, text: "Competitor: misinformation. Customer: disinformation", why: "It is exactly the other way round.", tempting: "Both terms are present.", when: "It is right if intention and belief are exchanged." }
+    - { id: b, text: "Both: disinformation", why: "The customer does not want to deceive anybody.", tempting: "The content is the same.", when: "It is right only for the competitor." }
+    - { id: c, text: "Both: phishing", why: "Nobody is supposed to reveal access data.", tempting: "False messages are also involved.", when: "It is right for a forged message from the bank." }
+    - { id: d, text: "Competitor: disinformation. Customer: misinformation", correct: true, why: "One deceives on purpose, and the other one believes it." }
+  explanation: "The content is the same, and the intention makes the difference. Memory aid: disinformation is deliberate. An official channel and a quick correction help against both."
+  clues: ["'invents'", "'believes it'"]
+  misconception: misinfo-vs-disinfo
+  refs: [comptia-sy0-701]
+- id: q-2.2-026
+  topics: [2.2/human-vectors-social-engineering/impersonation, 2.2/human-vectors-social-engineering/pretexting]
+  lesson: 2.2-social-engineering#pretexting
+  style: comparison
+  difficulty: 4
+  seconds: 90
+  scenario: "A caller explains in detail that he is preparing the annual accounts with Ms. Tran, that she is on vacation this week, and that only the list of accounts is missing. He never gives his own name."
+  stem: "Which term describes the technique BEST?"
+  choices:
+    - { id: a, text: "Impersonation", why: "He does not claim to be a certain person.", tempting: "He does suggest a role.", when: "It is right if he pretended to be a certain auditor." }
+    - { id: b, text: "Pretexting", correct: true, why: "The prepared, invented situation makes the request believable." }
+    - { id: c, text: "Typosquatting", why: "It concerns similar web addresses.", tempting: "It also relies on inattentiveness.", when: "It is right for a wrongly typed address." }
+    - { id: d, text: "Brand impersonation", why: "No appearance of a brand is copied.", tempting: "It is also a deception.", when: "It is right for a copied page of a bank." }
+  explanation: "Impersonation is who somebody pretends to be, and pretexting is the story. They often occur together, so look at what the scenario emphasizes."
+  clues: ["'explains in detail'", "'never gives his own name'"]
+  misconception: pretext-vs-impersonation
+  refs: [comptia-sy0-701]
+- id: q-2.2-027
+  topics: [2.2/human-vectors-social-engineering/impersonation]
+  lesson: 2.2-social-engineering#impersonation
+  style: scenario
+  difficulty: 2
+  seconds: 60
+  scenario: "A man in the uniform of an elevator company with a toolbox is let into the server room without anybody asking. He does not belong to the company."
+  stem: "Which technique did he use?"
+  choices:
+    - { id: a, text: "Impersonation", correct: true, why: "He pretended to be somebody with a legitimate task." }
+    - { id: b, text: "Smishing", why: "No text message was sent in this case.", tempting: "It is also social engineering.", when: "It is right for deceptive text messages." }
+    - { id: c, text: "Watering hole", why: "No infected website was involved here.", tempting: "He came to a place where he was expected.", when: "It is right for an infected website." }
+    - { id: d, text: "Disinformation", why: "He did not spread any false reports.", tempting: "He did deceive people.", when: "It is right for deliberately invented news." }
+  explanation: "Clothing and self-confident behavior replace a badge if nobody asks. Visitors need an announcement, a badge and an escort, and employees need the backing to ask."
+  clues: ["'uniform'", "'without anybody asking'"]
+  misconception: pretext-vs-impersonation
+  refs: [comptia-sy0-701]
+- id: q-2.2-028
+  topics: [2.2/human-vectors-social-engineering/business-email-compromise]
+  lesson: 2.2-social-engineering#business-email-compromise
+  style: first-action
+  difficulty: 4
+  seconds: 90
+  scenario: "An hour ago, a company transferred $140,000 to a new account, because the genuine mailbox of a supplier had asked for it. A call reveals: the supplier's mailbox was taken over."
+  stem: "What should be done FIRST?"
+  choices:
+    - { id: a, text: "Write a report about the training needs of the accounting department", why: "It can wait, and the money cannot.", tempting: "It helps in the future.", when: "It is right in the lessons-learned step." }
+    - { id: b, text: "Reply to the mail, and demand the money back", why: "The attacker reads and answers.", tempting: "It is the known contact.", when: "It is not suitable." }
+    - { id: c, text: "Reinstall the computer of the accountant", why: "Her computer was not affected.", tempting: "It is a typical step with malware.", when: "It is right if malware had been found." }
+    - { id: d, text: "Call the company's bank, and have the transfer stopped", correct: true, why: "In the first hours, money can sometimes still be held." }
+  explanation: "Then inform the police and the supplier, and secure the messages. For the future: change bank details only after calling a number from your own records, and with a second approval."
+  clues: ["'an hour ago'"]
+  misconception: phishing-only-stupid
+  refs: [comptia-sy0-701, aba-ic3-2025]
+- id: q-2.2-029
+  topics: [2.2/human-vectors-social-engineering/business-email-compromise]
+  lesson: 2.2-social-engineering#business-email-compromise
+  style: control-selection
+  difficulty: 3
+  seconds: 75
+  scenario: "A company wants to prevent forged changes of suppliers' bank details."
+  stem: "Which measure is MOST effective?"
+  choices:
+    - { id: a, text: "Call the number in your own records first", correct: true, why: "The confirmation comes by a way that the attacker does not control." }
+    - { id: b, text: "Reply to the email, and ask whether it is right", why: "The answer goes to the attacker.", tempting: "It is a question.", when: "It is not suitable, because it is the same way." }
+    - { id: c, text: "Call the number that stands in the email", why: "The attacker wrote it there, so he would answer.", tempting: "A call is a good idea.", when: "It is right only with a number from another source." }
+    - { id: d, text: "Check whether the email contains spelling mistakes", why: "Good forgeries have none, and here the mailbox may even be genuine.", tempting: "It used to be a common sign.", when: "It is not enough as a check." }
+  explanation: "A second way is only worth something if it is independent. A second approval in the system makes sure that nobody skips the call."
+  clues: ["'bank details'"]
+  misconception: phishing-only-stupid
+  refs: [comptia-sy0-701]
+- id: q-2.2-030
+  topics: [2.2/human-vectors-social-engineering/watering-hole]
+  lesson: 2.2-social-engineering#watering-hole
+  style: scenario
+  difficulty: 3
+  seconds: 75
+  scenario: "Within a week, computers at five aircraft suppliers are infected. Nobody received a suspicious message. All those affected had visited the website of the same industry association."
+  stem: "Which attack is MOST likely?"
+  choices:
+    - { id: a, text: "Spear phishing", why: "Nobody received a message of any kind.", tempting: "It is also targeted.", when: "It is right for a targeted mail." }
+    - { id: b, text: "Brand impersonation", why: "The website was the genuine one of the association.", tempting: "A website is involved.", when: "It is right for a copied page at a different address." }
+    - { id: c, text: "Watering hole", correct: true, why: "A legitimate page was infected in order to reach a certain group." }
+    - { id: d, text: "Typosquatting", why: "The visitors were on the right page.", tempting: "A wrong page would also explain it.", when: "It is right for a similar address." }
+  explanation: "'Visit only well-known pages' does not help here. Updated or isolated browsers, web filters and endpoint protection do. Inform the association, so that the page is cleaned."
+  clues: ["'same industry association'", "'nobody received a ... message'"]
+  misconception: typo-vs-brand
+  refs: [comptia-sy0-701]
+- id: q-2.2-031
+  topics: [2.2/human-vectors-social-engineering/brand-impersonation, 2.2/human-vectors-social-engineering/typosquatting]
+  lesson: 2.2-social-engineering#typosquatting
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  scenario: "Case 1: exmaple.com shows a login page to people who mistyped example.com. Case 2: At secure-login-448.example, there is a perfect copy of a bank's page with its logo."
+  stem: "Which assignment is right?"
+  choices:
+    - { id: a, text: "1: typosquatting. 2: brand impersonation", correct: true, why: "The first uses a similar address, and the second the copied appearance." }
+    - { id: b, text: "1: brand impersonation. 2: typosquatting", why: "It is exactly the other way round.", tempting: "Both lead to forged pages.", when: "It is right if the cases are exchanged." }
+    - { id: c, text: "1: watering hole. 2: vishing", why: "Neither a genuine infected page nor a call is involved.", tempting: "A website occurs in the first one.", when: "It is not right here." }
+    - { id: d, text: "Both: typosquatting", why: "The second address is not similar to that of the bank.", tempting: "Both use a wrong address.", when: "It is right if the second one were, for example, bnak.example." }
+  explanation: "Typosquatting is about the address, and brand impersonation about the appearance. A password manager helps against both, because it does not fill in anything on the wrong address."
+  clues: ["'mistyped'", "'perfect copy'"]
+  misconception: typo-vs-brand
+  refs: [comptia-sy0-701]
+- id: q-2.2-032
+  topics: [2.2/human-vectors-social-engineering]
+  lesson: 2.2-social-engineering#human-vectors-and-social-engineering
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "After a successful fraud, the management wants to publish the name of the employee concerned 'as a deterrent'."
+  stem: "What is the BEST advice?"
+  choices:
+    - { id: a, text: "Publish it, so that everybody is more careful", why: "The next person will conceal a mistake.", tempting: "It creates attention.", when: "It is not suitable for improving security." }
+    - { id: b, text: "Leave it out, and change the procedure", correct: true, why: "Nobody should be able to cause such harm alone." }
+    - { id: c, text: "Dismiss her, because she is a risk", why: "The next person would work with the same weak procedure.", tempting: "It would be a clear signal.", when: "It is right only for intentional acts." }
+    - { id: d, text: "Do nothing, because it was bad luck", why: "The same thing can happen again tomorrow.", tempting: "Not every incident can be prevented.", when: "It is not suitable after a fraud." }
+  explanation: "Fear costs the most valuable time: the first minutes after a mistake. Tell the story without a name, and show which procedure stops it from now on."
+  clues: ["'as a deterrent'"]
+  misconception: phishing-only-stupid
+  refs: [comptia-sy0-701]
+- id: q-2.2-033
+  topics: [2.2/human-vectors-social-engineering]
+  lesson: 2.2-social-engineering#human-vectors-and-social-engineering
+  style: scenario
+  difficulty: 2
+  seconds: 60
+  scenario: "'This is the director. I need the vouchers within the next 20 minutes. Please tell nobody, it's a surprise.'"
+  stem: "Which levers does this message use?"
+  choices:
+    - { id: a, text: "Only helpfulness", why: "It is present, but the others are stronger.", tempting: "The recipient is supposed to help.", when: "It is right for 'I'm new here, could you help me?'" }
+    - { id: b, text: "Scarcity and reward", why: "Nothing is offered, and nothing is limited in number.", tempting: "Vouchers are a kind of reward.", when: "It is right for 'Only three left'." }
+    - { id: c, text: "Fear of a blocked account", why: "Nobody is threatened with a disadvantage.", tempting: "Pressure is present.", when: "It is right for 'Your account will be blocked'." }
+    - { id: d, text: "Authority, urgency and secrecy", correct: true, why: "Director, 20 minutes, tell nobody." }
+  explanation: "Two levers at once are a warning sign, and three are an alarm. Secrecy is particularly treacherous, because it prevents people from asking a colleague."
+  clues: ["'director'", "'20 minutes'", "'tell nobody'"]
+  misconception: phishing-only-stupid
+  refs: [comptia-sy0-701]

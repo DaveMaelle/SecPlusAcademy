@@ -1,0 +1,108 @@
+id: pbq-2.2-name-the-technique
+kind: pbq
+objective: "2.2"
+title: "Name the social engineering technique"
+topics:
+  - 2.2/human-vectors-social-engineering
+  - 2.2/human-vectors-social-engineering/pretexting
+  - 2.2/human-vectors-social-engineering/business-email-compromise
+  - 2.2/human-vectors-social-engineering/watering-hole
+  - 2.2/human-vectors-social-engineering/typosquatting
+difficulty: 3
+minutes: 12
+goals:
+  - Choose the most precise term among similar techniques
+  - Assign the measure that stops each technique MOST directly
+scenario: |
+  The reporting mailbox of Fernhill Construction contains eight reports from last week. You sort them for the monthly report to the management.
+evidence:
+  - type: table
+    title: "Reports"
+    columns: ["No.", "Report"]
+    rows:
+      - ["1", "Text message: 'Your tax refund of $412 is ready. Confirm your account here.'"]
+      - ["2", "Call: 'This is your bank. Please read me the code that you have just received.'"]
+      - ["3", "From the genuine mailbox of a concrete supplier: 'Please transfer invoice 8841 to our new account.'"]
+      - ["4", "Three site managers were infected after they had visited the page of the regional builders' association"]
+      - ["5", "A page at fernhi11-construction.example shows our login form (with the digits 1 and 1 in place of l and l)"]
+      - ["6", "Call: a long, detailed story about an insurance audit, Ms. Ruiz's vacation and a deadline, in order to obtain the list of all vehicles"]
+      - ["7", "Mail with the logo and colors of a well-known parcel service, sender address: info@delivery-7731.example"]
+      - ["8", "An invented report that our bridge at Mill Road is about to collapse, published by a fake news page"]
+tasks:
+  - kind: match
+    id: tech
+    title: "Technique"
+    instructions: "Assign the MOST precise term to each report."
+    guided: "Which channel, what is faked, and does the victim go there by himself?"
+    hint: "In reports 5 and 7, compare the address with the genuine one. In which case is it similar?"
+    points: 8
+    options:
+      - { id: smi, label: "Smishing" }
+      - { id: vis, label: "Vishing" }
+      - { id: bec, label: "Business email compromise" }
+      - { id: wat, label: "Watering hole" }
+      - { id: typ, label: "Typosquatting" }
+      - { id: pre, label: "Pretexting" }
+      - { id: bra, label: "Brand impersonation" }
+      - { id: dis, label: "Disinformation" }
+    items:
+      - { id: r1, text: "Report 1", accept: [smi], why: "Phishing by text message." }
+      - { id: r2, text: "Report 2", accept: [vis], why: "Phishing by voice, with the aim of getting the code." }
+      - { id: r3, text: "Report 3", accept: [bec], why: "A genuine business mailbox and a payment." }
+      - { id: r4, text: "Report 4", accept: [wat], why: "A legitimate page that the group visits anyway was infected." }
+      - { id: r5, text: "Report 5", accept: [typ], why: "The address looks like the genuine one." }
+      - { id: r6, text: "Report 6", accept: [pre], why: "The invented, detailed situation is the actual tool. That it came by telephone also makes it vishing, but the story stands out." }
+      - { id: r7, text: "Report 7", accept: [bra], why: "Logo and colors are copied, but the address is not similar." }
+      - { id: r8, text: "Report 8", accept: [dis], why: "False and deliberately spread." }
+  - kind: match
+    id: control
+    title: "The most direct measure"
+    instructions: "Assign the measure that would stop the attack MOST directly."
+    guided: "At which point does the chain break, even if the person believes everything?"
+    hint: "Payment, login, website and reputation need four different measures."
+    points: 4
+    options:
+      - { id: c1, label: "Call the number from your own records before changing bank details" }
+      - { id: c2, label: "Login with a security key, bound to the genuine address" }
+      - { id: c3, label: "Updated, isolated browser and web filter" }
+      - { id: c4, label: "Official statement over a known channel" }
+      - { id: c5, label: "Longer passwords" }
+    items:
+      - { id: q3, text: "Report 3, supplier", accept: [c1], why: "The way of confirmation lies outside the attacker's control." }
+      - { id: q5, text: "Report 5, forged login form", accept: [c2], why: "The key does not answer on the wrong address. A longer password would be entered there just the same." }
+      - { id: q4, text: "Report 4, builders' association", accept: [c3], why: "Nobody could recognize that the genuine page was infected. So technology has to limit the harm." }
+      - { id: q8, text: "Report 8, bridge", accept: [c4], why: "Against false reports, a quick, factual correction helps." }
+  - kind: select
+    id: levers
+    title: "Levers in report 6"
+    instructions: "The caller said: 'I have to hand it in by 3 p.m., otherwise you'll lose the insurance cover. Ms. Ruiz said that you would surely help me.' Select the THREE levers that he uses."
+    guided: "Which feeling is each part of the sentence supposed to trigger?"
+    hint: "Time, consequence, and a familiar name."
+    points: 3
+    choose: 3
+    options:
+      - { id: l1, text: "Urgency", correct: true, why: "'by 3 p.m.'" }
+      - { id: l2, text: "Fear", correct: true, why: "'otherwise you'll lose the insurance cover'" }
+      - { id: l3, text: "Familiarity", correct: true, why: "'Ms. Ruiz said' uses the name of a colleague." }
+      - { id: l4, text: "Scarcity", correct: false, why: "Nothing is offered in limited numbers." }
+      - { id: l5, text: "Secrecy", correct: false, why: "He does not ask for silence." }
+solution: |
+  | Report | Technique | Decisive sign |
+  |---|---|---|
+  | 1 | Smishing | Text message |
+  | 2 | Vishing | Voice, code |
+  | 3 | Business email compromise | Genuine business mailbox, payment |
+  | 4 | Watering hole | Genuine page of the industry |
+  | 5 | Typosquatting | Similar address |
+  | 6 | Pretexting | Detailed story |
+  | 7 | Brand impersonation | Copied appearance, address not similar |
+  | 8 | Disinformation | Deliberately false |
+
+  **5 or 7?** In both cases, a page or mail looks genuine. In report 5, the *address* deceives (1 in place of l). In report 7, nobody would confuse the address, and the *logo* deceives.
+
+  **For the management:** eight reports are *good* news. They show that people notice something and report it.
+mistakes:
+  - "Calling all eight cases phishing. This is not wrong for several of them, but it does not help to choose the measure."
+  - "Longer passwords against a forged login form. The attacker receives every password that is entered, regardless of its length."
+  - "Regarding report 3 as harmless because the mailbox is genuine. This is exactly what makes it dangerous."
+lessons: [2.2-social-engineering]

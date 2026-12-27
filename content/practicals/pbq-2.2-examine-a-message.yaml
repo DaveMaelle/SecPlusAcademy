@@ -1,0 +1,103 @@
+id: pbq-2.2-examine-a-message
+kind: pbq
+objective: "2.2"
+title: "Examine a suspicious message"
+topics:
+  - 2.2/message-based/email
+  - 2.2/file-based
+  - 2.2/human-vectors-social-engineering/phishing
+  - 2.2/human-vectors-social-engineering/typosquatting
+difficulty: 4
+minutes: 12
+goals:
+  - Find the signs of deception in a message
+  - Take the right steps in the right order
+scenario: |
+  An employee of Harborline Freight forwards you a message. She writes: "I opened the attachment, but nothing happened. Then I logged in through the link. Is that bad?" The company's genuine domain is `harborline.example`.
+evidence:
+  - type: log
+    title: "Header (extract)"
+    body: |
+      From:         "IT Service Desk" <servicedesk@harborIine.example>
+      Reply-To:     support.harborline@mailbox-free.example
+      Received:     from vps-771.hosting.example (198.51.100.204)
+      Authentication-Results: spf=pass (harborIine.example) dkim=none dmarc=none
+      Date:         Fri, 12 Jun 2026 16:47:03
+      Attachment:   Password_Policy.pdf.lnk
+  - type: text
+    title: "Body"
+    body: |
+      Dear colleague,
+
+      your password expires TODAY at 6 p.m. Without renewal, your mailbox will be deleted, including all messages.
+
+      Renew now:  https://harborline.example.login-check.example/renew
+
+      The new policy is attached.
+
+      IT Service Desk
+  - type: text
+    title: "Note"
+    body: |
+      In the domain of the sender, there is a capital I in place of the small l: harborIine. In many fonts, the two look the same.
+tasks:
+  - kind: match
+    id: signs
+    title: "What does each detail show?"
+    instructions: "Assign the meaning to each detail."
+    guided: "Read a web address from right to left up to the first slash: the end decides whom it belongs to."
+    hint: "spf=pass refers to the domain that the sender himself chose."
+    points: 5
+    options:
+      - { id: m1, label: "Typosquatting: the domain only looks like the genuine one" }
+      - { id: m2, label: "The page belongs to login-check.example" }
+      - { id: m3, label: "A shortcut that starts a command, disguised as a document" }
+      - { id: m4, label: "The check was passed for the attacker's own domain" }
+      - { id: m5, label: "Answers go to a mailbox outside the company" }
+      - { id: m6, label: "Proof that the message is genuine" }
+    items:
+      - { id: s1, text: "servicedesk@harborIine.example", accept: [m1], why: "A capital I replaces the small l." }
+      - { id: s2, text: "harborline.example.login-check.example", accept: [m2], why: "What stands at the end counts. In front of it, the attacker can write anything, including your name." }
+      - { id: s3, text: "Password_Policy.pdf.lnk", accept: [m3], why: "The last extension counts. .lnk is a shortcut and can start any program." }
+      - { id: s4, text: "spf=pass", accept: [m4], why: "SPF confirms that the server may send for harborIine.example. The domain belongs to the attacker. This says nothing about honesty." }
+      - { id: s5, text: "Reply-To: ...@mailbox-free.example", accept: [m5], why: "Answers go to the attacker and not to the service desk." }
+  - kind: select
+    id: levers
+    title: "Which levers are used?"
+    instructions: "Select the THREE levers in the text."
+    guided: "Who is writing, until when, and what is threatened?"
+    hint: "There is no reward and no request for silence."
+    points: 3
+    choose: 3
+    options:
+      - { id: l1, text: "Authority (IT Service Desk)", correct: true, why: "The message pretends to come from a responsible department." }
+      - { id: l2, text: "Urgency (today, 6 p.m.)", correct: true, why: "Friday, 4:47 p.m., with a deadline in just over an hour." }
+      - { id: l3, text: "Fear (mailbox will be deleted)", correct: true, why: "A great loss is threatened." }
+      - { id: l4, text: "Reward", correct: false, why: "Nothing is promised." }
+      - { id: l5, text: "Secrecy", correct: false, why: "She is not asked to remain silent." }
+  - kind: order
+    id: react
+    title: "What do you do now?"
+    instructions: "Put the steps in the right order."
+    guided: "She opened the attachment AND entered her password. So a computer and an account are affected. First stop, then examine, then look at others, then learn."
+    hint: "\"Nothing happened\" does not mean that nothing happened."
+    points: 5
+    items:
+      - { id: a1, text: "Thank her, isolate the computer, end the account's sessions and change the password", why: "Both ways of the attacker are closed at once. Thanking takes one sentence and makes sure that the next person reports it too." }
+      - { id: a2, text: "Examine the computer: what did the shortcut start?", why: "Now nothing spreads any more, and the traces are still there." }
+      - { id: a3, text: "Search all mailboxes and the DNS log for the domain, and delete the message", why: "Others may have received it or clicked on it." }
+      - { id: a4, text: "Contact everybody who opened the link, and treat them in the same way", why: "The list from the logs shows who is affected." }
+      - { id: a5, text: "Improve: block .lnk attachments, introduce security keys, register similar domains", why: "Lasting measures follow when the case is under control." }
+solution: |
+  **Signs:** a similar domain (capital I), a misleading web address (the end counts: `login-check.example`), a shortcut with a double extension, a foreign reply address, and pressure.
+
+  **Why does spf=pass not mean anything here?** The attacker registered his *own* similar domain and set up SPF correctly for it. The check answers "may this server send for this domain?" and not "is this domain honest?".
+
+  **Two ways are affected:** the password (link) *and* the computer (attachment). Whoever changes only the password overlooks what the shortcut started. "Nothing happened" often means: it ran in the background.
+
+  **What would have stopped it technically?** Blocking `.lnk` at the gateway, and a security key that does not work on `login-check.example`.
+mistakes:
+  - "Changing only the password. The attachment may have started a program that reads the new one too."
+  - "Regarding spf=pass as a sign that the message is genuine."
+  - "Reproaching the employee. She reported it after minutes, and this is what makes a quick reaction possible."
+lessons: [2.2-social-engineering, 2.2-message-and-file-vectors]

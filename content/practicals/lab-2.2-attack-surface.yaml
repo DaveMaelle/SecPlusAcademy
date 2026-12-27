@@ -1,0 +1,124 @@
+id: lab-2.2-attack-surface
+kind: lab
+objective: "2.2"
+title: "Reduce the attack surface of a small company"
+topics:
+  - 2.2/open-service-ports
+  - 2.2/default-credentials
+  - 2.2/unsupported-systems-and-applications
+  - 2.2/supply-chain/managed-service-providers
+  - 2.2/vulnerable-software
+difficulty: 4
+minutes: 24
+goals:
+  - Assign findings to the right vector
+  - Put measures in order of danger and effort
+  - Reassess the result after the measures
+scenario: |
+  Meadowlark Furniture (45 employees) has ordered an examination of its attack surface. You have scanned from outside, looked around inside, and read the contract with the service provider. Now you evaluate the results.
+evidence:
+  - type: table
+    title: "Scan from outside, 203.0.113.0/28"
+    columns: ["Address", "Port", "Service", "Remark"]
+    rows:
+      - ["203.0.113.2", "443", "Website", "Current version, orders from customers"]
+      - ["203.0.113.2", "3306", "Database", "Belongs to the website, answers to everybody"]
+      - ["203.0.113.4", "3389", "Remote Desktop", "Server ACCT-01 (accounting)"]
+      - ["203.0.113.5", "25", "Mail", "Current version, required"]
+      - ["203.0.113.9", "80", "Camera system", "Login page: accepts the password from the manual"]
+  - type: table
+    title: "Inside"
+    columns: ["Object", "Finding"]
+    rows:
+      - ["Saw control (production)", "Operating system without support since 2020. The manufacturer offers no successor. In the same network as the office"]
+      - ["Wireless network 'Meadowlark'", "WPA2 with one password for employees and visitors, unchanged since 2019"]
+      - ["Exhibition hall", "Two network sockets, active, reach the office network"]
+      - ["24 laptops", "Current, encrypted, automatic updates"]
+  - type: text
+    title: "Service provider"
+    body: |
+      Contract: maintenance of laptops and printers.
+      Actual access: account "msp", domain administrator, no second factor, used by about ten technicians, active day and night.
+      Last login: today, 03:12, from an address in a data center. The provider says: "That was our automatic inventory."
+tasks:
+  - kind: match
+    id: vector
+    title: "Assign the vectors"
+    instructions: "Assign the BEST fitting vector to each finding."
+    guided: "What would an attacker use here first?"
+    hint: "With the camera, it is not the port alone. Which mistake makes it completely open?"
+    points: 6
+    options:
+      - { id: port, label: "Open service port" }
+      - { id: def, label: "Default credentials" }
+      - { id: uns, label: "Unsupported system" }
+      - { id: wl, label: "Unsecure wireless network" }
+      - { id: wd, label: "Unsecure wired network" }
+      - { id: sup, label: "Supply chain (service provider)" }
+    items:
+      - { id: f1, text: "Database reachable by everybody", accept: [port], why: "It is needed only by the web server itself and has no reason to answer to the internet." }
+      - { id: f2, text: "Camera system with the password from the manual", accept: [def], why: "The known password opens it without any gap. The open port makes it even easier." }
+      - { id: f3, text: "Saw control", accept: [uns], why: "New gaps are never closed any more." }
+      - { id: f4, text: "One wireless password for all since 2019", accept: [wl], why: "Hundreds of former visitors and employees know it." }
+      - { id: f5, text: "Sockets in the exhibition hall", accept: [wd], why: "Every visitor can connect a device to the office network." }
+      - { id: f6, text: "Account 'msp'", accept: [sup], why: "Whoever attacks the provider gets the highest rights here." }
+  - kind: select
+    id: legit
+    title: "What has to remain open?"
+    instructions: "Select the TWO services that have a legitimate reason to be reachable from the internet."
+    guided: "Who has to reach the service from outside?"
+    hint: "Customers and other mail servers."
+    points: 2
+    choose: 2
+    options:
+      - { id: o1, text: "Website on port 443", correct: true, why: "Customers order there." }
+      - { id: o2, text: "Mail on port 25", correct: true, why: "Other mail servers deliver messages there." }
+      - { id: o3, text: "Database on port 3306", correct: false, why: "Only the web server needs it, and it runs on the same computer." }
+      - { id: o4, text: "Remote Desktop on port 3389", correct: false, why: "If remote work is needed, then over a VPN with a second factor." }
+      - { id: o5, text: "Camera system on port 80", correct: false, why: "Nobody outside needs it. For access while traveling, use the VPN." }
+  - kind: order
+    id: order
+    title: "Order of the first measures"
+    instructions: "Put the measures in a sensible order."
+    guided: "First what can be used from the internet right now and takes minutes. Then the mightiest account. Then the inside. Projects come last."
+    hint: "Three firewall rules take ten minutes and close three ways."
+    points: 5
+    items:
+      - { id: m1, text: "Close ports 3306, 3389 and 80 at the firewall", why: "Minutes of work, and three ways that anybody in the world can use disappear." }
+      - { id: m2, text: "Second factor and personal accounts for the provider, block 'msp', and check the login at 03:12", why: "The account has the highest rights. The strange login has to be confirmed by more than a statement." }
+      - { id: m3, text: "Check the logs of ACCT-01 and the camera system for successful logins from outside", why: "They were open for a long time. Perhaps somebody was already there." }
+      - { id: m4, text: "Turn off the sockets in the hall, and separate a guest network", why: "An attacker would have to be on site, so it is less urgent than ways from the internet." }
+      - { id: m5, text: "Move the saw control into its own network", why: "It needs planning and an interruption of production." }
+  - kind: select
+    id: saw
+    title: "Saw control"
+    instructions: "Select the TWO statements that are right."
+    guided: "What does isolation do, and what does it not do?"
+    hint: "The gap remains, but the way to it disappears."
+    points: 3
+    choose: 2
+    options:
+      - { id: s1, text: "Isolation reduces the probability that somebody uses the gaps", correct: true, why: "Fewer systems and people reach the control." }
+      - { id: s2, text: "The risk that remains has to be documented and accepted by a person responsible", correct: true, why: "Otherwise, nobody knows later why the system is still running, and until when." }
+      - { id: s3, text: "After isolation, the gaps are closed", correct: false, why: "They remain. Only the way to them has become narrower." }
+      - { id: s4, text: "Installing an antivirus program makes up for the missing updates", correct: false, why: "It can help but does not close any gap, and the manufacturer may forbid it." }
+solution: |
+  **The most dangerous finding** is not the oldest system but the combination *reachable from the internet* + *without a second factor*. That is why Remote Desktop, database and cameras come first.
+
+  **The provider:** the explanation "our automatic inventory" may be true. **Have it proven:** which address, which program, which log entry on his side? A statement by telephone is not enough for an account with these rights.
+
+  **Attack surface before and after:**
+
+  | | Before | After |
+  |---|---|---|
+  | Services reachable from the internet | 5 | 2 |
+  | People who can use the account 'msp' | about 10, and every thief | 0 |
+  | Ways for visitors into the office network | 2 sockets and the wireless network | 0 |
+  | Ways from the office to the saw | All | 1, watched |
+
+  **What it cost:** mostly working time. Closing and separating is often more effective than buying something new.
+mistakes:
+  - "Beginning with the saw control because it is the oldest. It cannot be reached from the internet."
+  - "Changing only the camera password and leaving the port open. The next gap in the camera's software would be reachable again."
+  - "Closing the ports and not checking whether somebody has already been there."
+lessons: [2.2-technical-vectors, 2.2-message-and-file-vectors]

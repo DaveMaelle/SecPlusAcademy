@@ -1,0 +1,32 @@
+id: vector-map
+title: Many ways in, and where they bypass the filter
+alt: Eight vectors lead to a person or a device. Email passes the mail filter. Text messages, calls, QR codes, chats and removable devices pass beside the filter. Behind the person stand three safeguards that work for every way, a second factor, few rights and quick reporting.
+width: 760
+height: 420
+nodes:
+  - { id: em, label: "Email", sub: "link, attachment, text", x: 10, y: 14, w: 170, h: 52, tone: one }
+  - { id: gw, label: "Mail filter", sub: "protects this one way", x: 236, y: 14, w: 170, h: 52, tone: two }
+  - { id: im, label: "Chat (IM)", sub: "account taken over", x: 10, y: 84, w: 170, h: 52, tone: four }
+  - { id: sm, label: "Text message (SMS)", sub: "private telephone", x: 10, y: 150, w: 170, h: 52, tone: four }
+  - { id: vo, label: "Voice call", sub: "time pressure", x: 10, y: 216, w: 170, h: 52, tone: four }
+  - { id: ig, label: "Image, QR code", sub: "address is hidden", x: 10, y: 282, w: 170, h: 52, tone: four }
+  - { id: us, label: "Removable device", sub: "stick in the parking lot", x: 10, y: 348, w: 170, h: 52, tone: four }
+  - { id: pe, label: "Person", sub: "clicks, answers, plugs in", x: 300, y: 180, w: 180, h: 60, tone: accent }
+  - { id: s1, label: "Second factor", sub: "best: security key", x: 566, y: 92, w: 180, h: 56, tone: two }
+  - { id: s2, label: "Few rights, allow list", sub: "limits the harm", x: 566, y: 182, w: 180, h: 56, tone: two }
+  - { id: s3, label: "Quick reporting", sub: "without fear", x: 566, y: 272, w: 180, h: 56, tone: two }
+edges:
+  - { id: e1, from: em, to: gw }
+  - { id: e2, from: gw, to: pe, label: "the rest", labelAt: [400, 122] }
+  - { id: e3, from: im, to: pe }
+  - { id: e4, from: sm, to: pe }
+  - { id: e5, from: vo, to: pe }
+  - { id: e6, from: ig, to: pe }
+  - { id: e7, from: us, to: pe, via: [[390, 374]] }
+  - { id: f1, from: pe, to: s1 }
+  - { id: f2, from: pe, to: s2 }
+  - { id: f3, from: pe, to: s3 }
+steps:
+  - { title: "1. The secured way", text: "Email passes a filter. It stops a lot, but not everything.", show: [em, e1, gw, e2, pe] }
+  - { title: "2. The other ways", text: "Chat, text message, call, QR code and stick do not pass the mail filter at all.", show: [im, e3, sm, e4, vo, e5, ig, e6, us, e7, pe] }
+  - { title: "3. Protection behind the person", text: "Second factor, few rights and quick reporting work regardless of the way.", show: [pe, f1, s1, f2, s2, f3, s3] }

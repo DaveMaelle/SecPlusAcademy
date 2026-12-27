@@ -1,0 +1,24 @@
+id: supply-chain-paths
+title: One attack, many victims
+alt: An attacker does not attack the companies directly but a managed service provider, a vendor and a supplier. The provider's administrator access, the vendor's signed update and the supplier's genuine mailbox lead to many companies at once. At each company stands a control point with a second factor, few rights, a test group and confirmation by telephone.
+width: 760
+height: 380
+nodes:
+  - { id: at, label: "Attacker", sub: "looks for the weakest", x: 10, y: 158, w: 150, h: 60, tone: four }
+  - { id: ms, label: "Service provider (MSP)", sub: "operates your IT", x: 218, y: 24, w: 196, h: 60, tone: three }
+  - { id: ve, label: "Vendor", sub: "sells products", x: 218, y: 158, w: 196, h: 60, tone: three }
+  - { id: su, label: "Supplier", sub: "delivers parts, services", x: 218, y: 292, w: 196, h: 60, tone: three }
+  - { id: c1, label: "Second factor, few rights", sub: "access recorded, limited in time", x: 520, y: 24, w: 226, h: 60, tone: two }
+  - { id: c2, label: "Test group first", sub: "limit what it can reach", x: 520, y: 158, w: 226, h: 60, tone: two }
+  - { id: c3, label: "Own network, call back", sub: "confirm new bank details", x: 520, y: 292, w: 226, h: 60, tone: two }
+edges:
+  - { id: a1, from: at, to: ms, via: [[188, 188], [188, 54]] }
+  - { id: a2, from: at, to: ve }
+  - { id: a3, from: at, to: su, via: [[188, 188], [188, 322]] }
+  - { id: b1, from: ms, to: c1, label: "admin access", labelAt: [467, 42] }
+  - { id: b2, from: ve, to: c2, label: "signed update", labelAt: [467, 176] }
+  - { id: b3, from: su, to: c3, label: "genuine mailbox", labelAt: [467, 310] }
+steps:
+  - { title: "1. The detour", text: "The attacker does not attack you, but somebody whom you trust.", show: [at, a1, ms, a2, ve, a3, su] }
+  - { title: "2. Trusted ways", text: "Administrator access, a signed update, a genuine mailbox: all three look right.", show: [ms, b1, ve, b2, su, b3, c1, c2, c3] }
+  - { title: "3. Your control points", text: "Trust is good, but every way gets a limit: few rights, a test group, confirmation by telephone.", show: [c1, c2, c3] }
