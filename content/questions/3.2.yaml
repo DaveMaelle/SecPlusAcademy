@@ -1,0 +1,625 @@
+- id: q-3.2-001
+  topics: [3.2/infrastructure-considerations/device-placement, 3.2/infrastructure-considerations]
+  lesson: 3.2-placement-and-failure#device-placement
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  scenario: "A company bought an IPS to protect its web server. After a successful attack from the internet, the IPS had reported nothing. The network:\n\n```\nInternet -- Firewall -- Web server -- Switch -- IPS -- Office\n```"
+  stem: "What is the MOST likely reason?"
+  choices:
+    - { id: a, text: "The IPS stands behind the target", correct: true, why: "The attack never passed by it." }
+    - { id: b, text: "The IPS was too expensive", why: "The price has no influence on what it sees.", tempting: "It was a large investment.", when: "It is right when comparing costs." }
+    - { id: c, text: "The office has too many computers", why: "They have nothing to do with the attack on the web server.", tempting: "The IPS does stand in front of the office.", when: "It is right for planning its power." }
+    - { id: d, text: "Web servers cannot be attacked", why: "They are among the most frequent targets.", tempting: "It would explain the silence.", when: "It is not right in any case." }
+  explanation: "A device protects only what passes by it. It belongs between firewall and web server, and with encrypted traffic behind the point at which decryption takes place."
+  clues: ["position in the drawing"]
+  misconception: inline-vs-tap
+  refs: [comptia-sy0-701, nist-sp-800-94]
+- id: q-3.2-002
+  topics: [3.2/infrastructure-considerations/security-zones]
+  lesson: 3.2-placement-and-failure#security-zones
+  style: best-answer
+  difficulty: 2
+  seconds: 60
+  scenario: "A public web server and its customer database are to be placed in the network."
+  stem: "Which arrangement is the BEST?"
+  choices:
+    - { id: a, text: "Both in the screened subnet", why: "The database would stand next to the most attacked system.", tempting: "They work closely together.", when: "It is not suitable for sensitive data." }
+    - { id: b, text: "Both in the office network", why: "An attack on the web server would reach the office.", tempting: "It would be simple.", when: "It is not suitable for public systems." }
+    - { id: c, text: "Web server in the screened subnet, database inside", correct: true, why: "Only the port of the database is permitted between them." }
+    - { id: d, text: "Web server inside, database in the screened subnet", why: "It is exactly the wrong way round.", tempting: "The two zones are correct.", when: "It is not right." }
+  explanation: "What has to be reachable from the internet does not stand next to the data. A break-in into the web server then does not mean that everything is open."
+  clues: ["'public'", "'customer database'"]
+  misconception: dmz-is-trusted
+  refs: [comptia-sy0-701, nist-sp-800-41r1]
+- id: q-3.2-003
+  topics: [3.2/infrastructure-considerations/attack-surface]
+  lesson: 3.2-placement-and-failure#attack-surface
+  style: first-action
+  difficulty: 3
+  seconds: 75
+  scenario: "A scan of a company's own public addresses shows an open remote desktop port. Nobody can say what it is needed for."
+  stem: "What is the BEST next measure?"
+  choices:
+    - { id: a, text: "Give it a more complicated name", why: "The port would remain open and could be found.", tempting: "It would look less conspicuous.", when: "It is not right." }
+    - { id: b, text: "Close it, and find out who opened it", correct: true, why: "What nobody needs does not have to be reachable." }
+    - { id: c, text: "Install a second screen on the server", why: "This has nothing to do with the opening.", tempting: "Remote desktop shows a screen.", when: "It is not right." }
+    - { id: d, text: "Wait until somebody complains", why: "It can be attacked during this time.", tempting: "Somebody could need it.", when: "It is right only for harmless changes." }
+  explanation: "Removing comes before restricting and hardening. If it is needed after all, it goes behind the VPN with a second factor. The exception gets an end date."
+  clues: ["'Nobody can say what it is needed for'"]
+  misconception: port-equals-security
+  refs: [comptia-sy0-701]
+- id: q-3.2-004
+  topics: [3.2/infrastructure-considerations/attack-surface]
+  lesson: 3.2-placement-and-failure#attack-surface
+  style: definition
+  difficulty: 1
+  seconds: 45
+  stem: "What does the term attack surface mean?"
+  choices:
+    - { id: a, text: "The size of the data center", why: "It is not about the area of a building.", tempting: "The word surface suggests an area.", when: "It is right for planning a building." }
+    - { id: b, text: "The number of attacks each day", why: "This is a figure about events.", tempting: "Both have to do with attacks.", when: "It is right for a report about incidents." }
+    - { id: c, text: "The surface of a firewall program", why: "This would be the user interface.", tempting: "The word surface is used for it as well.", when: "It is not right." }
+    - { id: d, text: "All points open to attack", correct: true, why: "Ports, accounts, interfaces, devices, people and buildings belong to it." }
+  explanation: "The smaller it is, the less has to be patched and monitored. It grows by itself with every new service, so look at your own network from outside regularly."
+  clues: ["'attack surface'"]
+  misconception: port-equals-security
+  refs: [comptia-sy0-701]
+- id: q-3.2-005
+  topics: [3.2/infrastructure-considerations/connectivity]
+  lesson: 3.2-placement-and-failure#connectivity
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  scenario: "A company has two internet lines from two providers. During construction work in the street, both fail at the same time."
+  stem: "What was MOST likely overlooked?"
+  choices:
+    - { id: a, text: "Both lines used the same trench", correct: true, why: "Two providers do not help if the way is the same." }
+    - { id: b, text: "The lines were too fast", why: "The speed has nothing to do with the failure.", tempting: "High speeds are demanding.", when: "It is not right." }
+    - { id: c, text: "The firewall was missing a rule", why: "A rule does not cut any cable.", tempting: "Rules can interrupt connections.", when: "It is right if only certain services fail." }
+    - { id: d, text: "The providers knew each other", why: "This does not cause a failure by itself.", tempting: "Providers sometimes share networks.", when: "It is not right in this form." }
+  explanation: "Redundancy has to go all the way: different providers, different ways into the building, different power supply. A mobile connection as a third way is independent of cables."
+  clues: ["'construction work'", "'both'"]
+  misconception: resilience-vs-availability
+  refs: [comptia-sy0-701]
+- id: q-3.2-006
+  topics: [3.2/infrastructure-considerations/failure-modes/fail-closed, 3.2/infrastructure-considerations/failure-modes]
+  lesson: 3.2-placement-and-failure#fail-closed
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "A firewall stands in front of a database with card data. The company would rather accept an interruption than unchecked access."
+  stem: "Which failure mode should be set?"
+  choices:
+    - { id: a, text: "Fail-open", why: "Everything would pass unchecked during a failure.", tempting: "The operation would continue.", when: "It is right if an interruption is worse." }
+    - { id: b, text: "Fail-closed", correct: true, why: "Nothing passes until the device works again." }
+    - { id: c, text: "Fail-safe for people", why: "This is about doors and escape routes.", tempting: "The word safe fits well.", when: "It is right for an emergency exit." }
+    - { id: d, text: "No setting, since it never fails", why: "Every device fails some day, and then the factory setting decides.", tempting: "Good devices are reliable.", when: "It is not right in any case." }
+  explanation: "The sentence in the question decides: interruption is accepted, and unchecked access is not. A second device reduces how often this happens."
+  clues: ["'would rather accept an interruption'"]
+  misconception: fail-open-vs-closed
+  refs: [comptia-sy0-701, nist-sp-800-41r1]
+- id: q-3.2-007
+  topics: [3.2/infrastructure-considerations/failure-modes/fail-open]
+  lesson: 3.2-placement-and-failure#fail-open
+  style: scenario
+  difficulty: 3
+  seconds: 75
+  scenario: "An inline monitoring device stands in the network of an intensive care unit. If it fails, the doctors must continue to see the patients' values."
+  stem: "Which setting is right?"
+  choices:
+    - { id: a, text: "Fail-closed, because patient data is sensitive", why: "The doctors would no longer see an emergency.", tempting: "Confidentiality is important in a hospital.", when: "It is right in front of the archive with patient files." }
+    - { id: b, text: "Switch off the monitoring permanently", why: "There would be no protection any more.", tempting: "It could then not fail.", when: "It is not right." }
+    - { id: c, text: "Fail-open, with an immediate alert", correct: true, why: "Life comes before the check, and the alert makes the gap visible." }
+    - { id: d, text: "Restart the network every hour", why: "This would cause the interruptions that are to be avoided.", tempting: "Restarts sometimes help.", when: "It is not right." }
+  explanation: "Whether open or closed is right depends on what is worse at this place. Where lives depend on operation, open is the right choice."
+  clues: ["'intensive care unit'", "'must continue'"]
+  misconception: fail-open-always-bad
+  refs: [comptia-sy0-701]
+- id: q-3.2-008
+  topics: [3.2/infrastructure-considerations/failure-modes]
+  lesson: 3.2-placement-and-failure#failure-modes
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  scenario: "The door to a server room has an electric lock. The fire department demands that people inside can always get out. Security demands that nobody gets in during a power failure."
+  stem: "Which solution fulfills both?"
+  choices:
+    - { id: a, text: "The door opens on both sides without power", why: "During a power failure, anybody could get in.", tempting: "People could get out.", when: "It is right for an emergency exit without protected rooms." }
+    - { id: b, text: "The door stays locked on both sides", why: "People inside would be trapped.", tempting: "Nobody could get in.", when: "It is not permitted." }
+    - { id: c, text: "The lock is removed", why: "Then everybody could get in at any time.", tempting: "The conflict would disappear.", when: "It is not right for a server room." }
+    - { id: d, text: "Locked outside, handle inside", correct: true, why: "Outside, protection counts, and inside, human life." }
+  explanation: "Human life always comes first. A handle on the inside solves the conflict without giving up the protection of the room against people from outside."
+  clues: ["'always get out'", "'nobody gets in'"]
+  misconception: fail-open-vs-closed
+  refs: [comptia-sy0-701]
+- id: q-3.2-009
+  topics: [3.2/infrastructure-considerations/device-attribute/inline-vs-tap-monitor]
+  lesson: 3.2-placement-and-failure#inline-or-tap-and-monitor
+  style: comparison
+  difficulty: 2
+  seconds: 60
+  scenario: "A device receives a copy of the traffic from a network tap. A manager asks why it does not stop attacks."
+  stem: "What is the BEST answer?"
+  choices:
+    - { id: a, text: "It only sees a copy", correct: true, why: "The original packet reaches its destination regardless." }
+    - { id: b, text: "It needs a faster processor", why: "Even the fastest device cannot stop anything at a tap.", tempting: "Slow devices overlook packets.", when: "It is right if packets are lost." }
+    - { id: c, text: "It is switched off at night", why: "The question is about its fundamental abilities.", tempting: "It would explain gaps.", when: "It is not right." }
+    - { id: d, text: "Attacks cannot be stopped by any device", why: "An inline IPS can discard packets.", tempting: "No device stops everything.", when: "It is not right in this general form." }
+  explanation: "Only whoever stands in the way can stop something. In return, a device at a tap disturbs nothing, and its failure does not interrupt anything."
+  clues: ["'copy'", "'tap'"]
+  misconception: inline-vs-tap
+  refs: [comptia-sy0-701, nist-sp-800-94]
+- id: q-3.2-010
+  topics: [3.2/infrastructure-considerations/device-attribute/active-vs-passive, 3.2/infrastructure-considerations/device-attribute]
+  lesson: 3.2-placement-and-failure#active-or-passive
+  style: control-selection
+  difficulty: 3
+  seconds: 75
+  scenario: "In a chemical plant, unknown connections are to be noticed. Under no circumstances may the operation be disturbed."
+  stem: "Which device fits BEST?"
+  choices:
+    - { id: a, text: "An active vulnerability scanner in continuous operation", why: "Its requests can cause old controls to fail.", tempting: "It finds unknown devices.", when: "It is right in the office network." }
+    - { id: b, text: "An inline IPS that blocks everything unknown", why: "A false alarm could interrupt a command.", tempting: "It could stop an attack.", when: "It is right in front of a web server." }
+    - { id: c, text: "A passive sensor at a tap", correct: true, why: "It only listens and sends nothing into the network." }
+    - { id: d, text: "A load balancer in front of the controls", why: "It distributes requests and does not recognize anything.", tempting: "It increases availability.", when: "It is right for web servers." }
+  explanation: "Passive devices observe without being noticed. In plants, this is the usual first step, because availability and the safety of people come first."
+  clues: ["'Under no circumstances'"]
+  misconception: active-vs-passive-device
+  refs: [comptia-sy0-701, nist-sp-800-82r3]
+- id: q-3.2-011
+  topics: [3.2/infrastructure-considerations/network-appliances/jump-server, 3.2/infrastructure-considerations/network-appliances]
+  lesson: 3.2-appliances-and-firewalls#jump-server
+  style: control-selection
+  difficulty: 2
+  seconds: 60
+  scenario: "60 servers accept remote access for administrators from the entire office network. The company wants a single, well-guarded and recorded way."
+  stem: "Which device fits BEST?"
+  choices:
+    - { id: a, text: "A forward proxy", why: "It fetches websites on behalf of employees.", tempting: "It also stands in between.", when: "It is right for filtering websites." }
+    - { id: b, text: "A jump server", correct: true, why: "Administrators log in to it, and the servers accept access only from there." }
+    - { id: c, text: "A load balancer", why: "It distributes requests to several servers.", tempting: "It also has one address for many servers.", when: "It is right for sharing the load." }
+    - { id: d, text: "A honeypot", why: "It is supposed to attract attackers.", tempting: "It also records everything.", when: "It is right for detecting intruders." }
+  explanation: "The jump server needs a second factor, quick patches and no other programs. Whoever has it is close to everything, so it is protected better than the servers behind it."
+  clues: ["'single, well-guarded and recorded way'"]
+  misconception: jump-vs-proxy
+  refs: [comptia-sy0-701]
+- id: q-3.2-012
+  topics: [3.2/infrastructure-considerations/network-appliances/jump-server]
+  lesson: 3.2-appliances-and-firewalls#jump-server
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "Administrators read their mail and surf on the jump server."
+  stem: "Why is this a problem?"
+  choices:
+    - { id: a, text: "The mails take up too much space", why: "Space is not the security risk.", tempting: "Mailboxes become large.", when: "It is right when planning storage." }
+    - { id: b, text: "Mail programs on servers are forbidden by law", why: "There is no such law that applies in general.", tempting: "It sounds strict.", when: "It is not right." }
+    - { id: c, text: "The jump server becomes too slow for mails", why: "Speed is not the core of the problem.", tempting: "Many programs need power.", when: "It is right for overload." }
+    - { id: d, text: "Malware there could reach all servers", correct: true, why: "The advantage of the single entrance turns into its opposite." }
+  explanation: "Mail and surfing are the most frequent ways in. A jump server has no access to the internet and permits only approved programs."
+  clues: ["'mail and surf'"]
+  misconception: admin-all-day
+  refs: [comptia-sy0-701]
+- id: q-3.2-013
+  topics: [3.2/infrastructure-considerations/network-appliances/proxy-server]
+  lesson: 3.2-appliances-and-firewalls#proxy-server
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  scenario: "Customers reach a web shop over a device that ends the encryption, hides the real servers and passes the requests on."
+  stem: "What is this device called?"
+  choices:
+    - { id: a, text: "Reverse proxy", correct: true, why: "It stands in front of the servers and speaks on their behalf." }
+    - { id: b, text: "Forward proxy", why: "It would stand in front of the users.", tempting: "Both pass requests on.", when: "It is right for employees who surf." }
+    - { id: c, text: "Jump server", why: "People log in to it in order to administer.", tempting: "It also stands in between.", when: "It is right for administrators." }
+    - { id: d, text: "Network tap", why: "It only delivers a copy of the traffic.", tempting: "It also stands at the cable.", when: "It is right for an IDS sensor." }
+  explanation: "Ask whom the device speaks for. Forward: for those who ask. Reverse: for those who answer. A web application firewall is often operated as a reverse proxy."
+  clues: ["'Customers'", "'hides the real servers'"]
+  misconception: jump-vs-proxy
+  refs: [comptia-sy0-701]
+- id: q-3.2-014
+  topics: [3.2/infrastructure-considerations/network-appliances/load-balancer]
+  lesson: 3.2-appliances-and-firewalls#load-balancer
+  style: scenario
+  difficulty: 2
+  seconds: 60
+  scenario: "A shop has three web servers. One of them crashes at night. No customer notices it."
+  stem: "Which function of the load balancer is responsible?"
+  choices:
+    - { id: a, text: "Session affinity", why: "It keeps a customer with the same server.", tempting: "It is a function of load balancers.", when: "It is right for shopping carts." }
+    - { id: b, text: "Encryption", why: "It protects the content and does not recognize failures.", tempting: "Load balancers can end encryption.", when: "It is right for confidentiality." }
+    - { id: c, text: "Health check", correct: true, why: "It notices that a server does not answer and sends nothing there any more." }
+    - { id: d, text: "Port security", why: "It controls who may connect to a switch.", tempting: "It also belongs to this objective.", when: "It is right for sockets in the office." }
+  explanation: "The balancer asks each server regularly. So it increases not only speed but also availability. However, it needs a second one itself, so that it does not become the weak point."
+  clues: ["'crashes'", "'No customer notices'"]
+  misconception: load-balancer-security
+  refs: [comptia-sy0-701]
+- id: q-3.2-015
+  topics: [3.2/infrastructure-considerations/network-appliances/load-balancer]
+  lesson: 3.2-appliances-and-firewalls#load-balancer
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "A manager says: 'Since we have a load balancer, SQL injections can no longer harm us.'"
+  stem: "What is the BEST answer?"
+  choices:
+    - { id: a, text: "That is right, it checks all the content", why: "By itself, it does not check any content.", tempting: "It sees all requests.", when: "It is right only for models with a built-in WAF." }
+    - { id: b, text: "It passes injections on like other requests", correct: true, why: "A WAF and corrected code are needed for this." }
+    - { id: c, text: "Injections only concern routers", why: "They concern databases behind applications.", tempting: "Load balancers belong to the network.", when: "It is not right." }
+    - { id: d, text: "It divides the injection into three harmless parts", why: "A request goes completely to one server.", tempting: "It distributes the load.", when: "It is not right." }
+  explanation: "Some products combine load balancing and WAF. Then the WAF is what protects. The gap is closed only by prepared statements in the code."
+  clues: ["'load balancer'", "'SQL injections'"]
+  misconception: load-balancer-security
+  refs: [comptia-sy0-701]
+- id: q-3.2-016
+  topics: [3.2/infrastructure-considerations/network-appliances/intrusion-prevention-system-intrusion-detection-system]
+  lesson: 3.2-appliances-and-firewalls#intrusion-prevention-system-ips-and-intrusion-detection-system-ids
+  style: next-action
+  difficulty: 3
+  seconds: 75
+  scenario: "A company installs a new inline IPS in front of its order system. It is afraid that legitimate orders could be blocked."
+  stem: "What is the BEST way to begin?"
+  choices:
+    - { id: a, text: "Block everything immediately and wait for complaints", why: "Orders would be lost, and with them customers.", tempting: "It would be the strictest protection.", when: "It is not suitable for an order system." }
+    - { id: b, text: "Leave it switched off permanently", why: "It would then protect nothing.", tempting: "No order would be blocked.", when: "It is not right." }
+    - { id: c, text: "Connect it only at weekends", why: "Attacks take place at any time.", tempting: "There are fewer orders then.", when: "It is not right." }
+    - { id: d, text: "Only report at first, and then block step by step", correct: true, why: "False alarms are found before they do harm." }
+  explanation: "After some weeks of observation, rules that never raise a false alarm are switched to blocking. The failure mode is determined beforehand as well."
+  clues: ["'afraid that legitimate orders could be blocked'"]
+  misconception: ids-vs-ips
+  refs: [comptia-sy0-701, nist-sp-800-94]
+- id: q-3.2-017
+  topics: [3.2/infrastructure-considerations/network-appliances/sensors]
+  lesson: 3.2-appliances-and-firewalls#sensors
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "Two virtual machines on the same host exchange data. The physical sensor at the switch does not see any of it."
+  stem: "Why?"
+  choices:
+    - { id: a, text: "The traffic does not leave the host", correct: true, why: "It stays in the virtual switch, so a sensor is needed there." }
+    - { id: b, text: "Virtual machines do not send any packets", why: "They send ordinary packets, but inside the host.", tempting: "The word virtual suggests it.", when: "It is not right." }
+    - { id: c, text: "The sensor sees only encrypted traffic", why: "It sees all traffic that passes by it.", tempting: "Encryption hides content.", when: "It is right for unreadable content." }
+    - { id: d, text: "The host has no network card", why: "Then it would not be reachable from outside.", tempting: "It would explain the silence.", when: "It is not right." }
+  explanation: "When planning sensors, ask: which passages exist, and what do I not see so far? Traffic between machines on one host is a frequent blind spot."
+  clues: ["'on the same host'"]
+  misconception: inline-vs-tap
+  refs: [comptia-sy0-701]
+- id: q-3.2-018
+  topics: [3.2/infrastructure-considerations/port-security/802-1x, 3.2/infrastructure-considerations/port-security]
+  lesson: 3.2-appliances-and-firewalls#8021x
+  style: definition
+  difficulty: 2
+  seconds: 60
+  stem: "Which three roles take part in an 802.1X login?"
+  choices:
+    - { id: a, text: "Client, router, web server, all of them in the same network", why: "These are parts of an ordinary web access.", tempting: "A client takes part.", when: "It is right for opening a website." }
+    - { id: b, text: "Supplicant, authenticator, authentication server", correct: true, why: "Device, switch or access point, and usually a RADIUS server." }
+    - { id: c, text: "Sender, receiver, certificate authority", why: "These belong to encryption with certificates.", tempting: "Certificates are often used.", when: "It is right for signed mails." }
+    - { id: d, text: "Owner, custodian, user", why: "These are roles in dealing with data.", tempting: "They are three roles too.", when: "It is right for data governance." }
+  explanation: "The switch does not decide itself. It keeps the port shut, passes the messages on to the server and carries out its answer, for example a certain VLAN."
+  clues: ["'802.1X'"]
+  misconception: nac-vs-firewall
+  refs: [comptia-sy0-701]
+- id: q-3.2-019
+  topics: [3.2/infrastructure-considerations/port-security/802-1x]
+  lesson: 3.2-appliances-and-firewalls#worked-examples
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\n10:47:50 SW-3 Gi0/14 link up\n10:47:51 SW-3 Gi0/14 dot1x start\n10:48:21 SW-3 Gi0/14 dot1x timeout, no supplicant answer\n10:48:21 SW-3 Gi0/14 authorize guest vlan=90\n```"
+  stem: "What happened?"
+  choices:
+    - { id: a, text: "A company laptop logged in with its certificate", why: "Then there would be a message about an acceptance.", tempting: "A login was started.", when: "It is right for 'RADIUS accept'." }
+    - { id: b, text: "The switch failed", why: "It carried out its task correctly.", tempting: "The word timeout appears.", when: "It is right if all ports fail." }
+    - { id: c, text: "A device without a login got guest access", correct: true, why: "It did not answer the login, so it was assigned VLAN 90." }
+    - { id: d, text: "An attacker guessed a password", why: "No password was entered at all.", tempting: "It is a device without a login.", when: "It is right for many rejected attempts." }
+  explanation: "This is the desired behavior: whoever cannot identify himself gets internet at most. Port 14 leads the next company laptop into its own network again."
+  clues: ["'no supplicant answer'", "'guest vlan'"]
+  misconception: nac-vs-firewall
+  refs: [comptia-sy0-701]
+- id: q-3.2-020
+  topics: [3.2/infrastructure-considerations/port-security/extensible-authentication-protocol]
+  lesson: 3.2-appliances-and-firewalls#extensible-authentication-protocol-eap
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  scenario: "A company wants a login to the network in which no password exists that could be guessed or phished. Certificates can be distributed to all devices."
+  stem: "Which method fits BEST?"
+  choices:
+    - { id: a, text: "PEAP", why: "It transfers a password within a tunnel.", tempting: "It is widespread and uses a certificate on the server.", when: "It is right if no certificates can be distributed to clients." }
+    - { id: b, text: "Limiting hardware addresses", why: "They can be copied, and it is not a login.", tempting: "No password is needed.", when: "It is right as an additional simple hurdle." }
+    - { id: c, text: "An open network", why: "Everybody nearby could connect to it.", tempting: "No password is needed here either.", when: "It is right for a guest network without access to the company." }
+    - { id: d, text: "EAP-TLS", correct: true, why: "Both sides identify themselves with certificates." }
+  explanation: "EAP is a framework, and the method decides on the strength. The effort of EAP-TLS lies in distributing and renewing the certificates."
+  clues: ["'no password'", "'Certificates'"]
+  misconception: eap-methods
+  refs: [comptia-sy0-701, rfc-9190]
+- id: q-3.2-021
+  topics: [3.2/infrastructure-considerations/port-security]
+  lesson: 3.2-appliances-and-firewalls#port-security
+  style: first-action
+  difficulty: 2
+  seconds: 60
+  scenario: "In a public waiting room, there are six network sockets. They lead into the office network and are not used."
+  stem: "What should be done FIRST?"
+  choices:
+    - { id: a, text: "Switch off the ports", correct: true, why: "It costs nothing and acts immediately." }
+    - { id: b, text: "Put up a sign that says 'Do not use'", why: "It does not stop anybody with bad intentions.", tempting: "It would inform honest people.", when: "It is right as an addition." }
+    - { id: c, text: "Order 802.1X for the whole building", why: "It takes weeks, and the sockets stay open until then.", tempting: "It is the best permanent solution.", when: "It is right as a next step." }
+    - { id: d, text: "Paint the sockets in the color of the wall", why: "They would still work for anybody who finds them.", tempting: "They would be less conspicuous.", when: "It is not right." }
+  explanation: "What is not used is switched off. For ports that are needed, 802.1X decides who gets in and into which network. It is the next step after switching off."
+  clues: ["'not used'", "FIRST"]
+  misconception: port-equals-security
+  refs: [comptia-sy0-701]
+- id: q-3.2-022
+  topics: [3.2/infrastructure-considerations/firewall-types/web-application-firewall, 3.2/infrastructure-considerations/firewall-types]
+  lesson: 3.2-appliances-and-firewalls#web-application-firewall-waf
+  style: control-selection
+  difficulty: 2
+  seconds: 60
+  scenario: "A web shop has a gap for cross-site scripting. The manufacturer will deliver a correction in three weeks. The shop has to stay online."
+  stem: "Which measure bridges the time BEST?"
+  choices:
+    - { id: a, text: "A layer 4 firewall in front of the shop", why: "It sees only addresses and ports, and port 443 has to be open.", tempting: "It stands in front of the shop as well.", when: "It is right for closing ports." }
+    - { id: b, text: "A web application firewall (WAF)", correct: true, why: "It recognizes the attack pattern in the web request and discards it." }
+    - { id: c, text: "A faster server", why: "The gap would remain just as open as before.", tempting: "It could process more orders.", when: "It is right for high load." }
+    - { id: d, text: "802.1X on the server's port", why: "Customers do not log in at the switch.", tempting: "It is strong protection for connections.", when: "It is right for sockets in the office." }
+  explanation: "This is called virtual patching. The WAF does not repair the application itself, so the correction still has to be installed when it arrives."
+  clues: ["'cross-site scripting'", "'three weeks'"]
+  misconception: waf-vs-ngfw
+  refs: [comptia-sy0-701]
+- id: q-3.2-023
+  topics: [3.2/infrastructure-considerations/firewall-types/unified-threat-management]
+  lesson: 3.2-appliances-and-firewalls#unified-threat-management-utm
+  style: best-answer
+  difficulty: 2
+  seconds: 60
+  scenario: "A tax office with 12 people has no IT staff. It needs firewall, web filter, virus scan and VPN at one surface."
+  stem: "Which solution fits BEST?"
+  choices:
+    - { id: a, text: "Four separate products by four manufacturers", why: "Nobody there could look after all of them.", tempting: "Each could be the best of its kind.", when: "It is right for large companies with a team." }
+    - { id: b, text: "A WAF", why: "It protects only one web application.", tempting: "It contains the word firewall.", when: "It is right for a web shop." }
+    - { id: c, text: "A UTM device", correct: true, why: "It unites many functions with one surface." }
+    - { id: d, text: "A jump server", why: "It is an entrance for administrators.", tempting: "It is also a single place.", when: "It is right for administering many servers." }
+  explanation: "The disadvantages: a single point of failure, and less speed when everything is switched on. So compare the figure with all functions active."
+  clues: ["'no IT staff'", "'one surface'"]
+  misconception: waf-vs-ngfw
+  refs: [comptia-sy0-701]
+- id: q-3.2-024
+  topics: [3.2/infrastructure-considerations/firewall-types/next-generation-firewall]
+  lesson: 3.2-appliances-and-firewalls#next-generation-firewall-ngfw
+  style: scenario
+  difficulty: 3
+  seconds: 75
+  scenario: "The rule is supposed to be: 'Marketing may use the video platform, but not its file upload. All others may not use it.' Everything runs over TCP port 443."
+  stem: "Which firewall can carry this out?"
+  choices:
+    - { id: a, text: "A next-generation firewall", correct: true, why: "It recognizes user, application and function." }
+    - { id: b, text: "A stateless packet filter", why: "It sees only addresses and ports.", tempting: "It is very quick.", when: "It is right for simple rules by port." }
+    - { id: c, text: "A layer 4 firewall", why: "For it, everything on port 443 is the same.", tempting: "It knows connections.", when: "It is right for rules by port." }
+    - { id: d, text: "A WAF in front of the web server", why: "It protects one's own application and not surfing.", tempting: "It understands web content.", when: "It is right for the company's own shop." }
+  explanation: "The NGFW gets the user from the directory and recognizes the application from the traffic. For functions within an application, it usually has to decrypt."
+  clues: ["'Marketing'", "'not its file upload'"]
+  misconception: waf-vs-ngfw
+  refs: [comptia-sy0-701, nist-sp-800-41r1]
+- id: q-3.2-025
+  topics: [3.2/infrastructure-considerations/firewall-types/layer-4-layer-7]
+  lesson: 3.2-appliances-and-firewalls#layer-4-and-layer-7
+  style: comparison
+  difficulty: 2
+  seconds: 60
+  stem: "What can a layer 7 firewall see that a layer 4 firewall cannot?"
+  choices:
+    - { id: a, text: "The port number", why: "A layer 4 firewall sees it as well.", tempting: "It belongs to both.", when: "It is right for layer 4." }
+    - { id: b, text: "The source address", why: "Both kinds of firewall see it.", tempting: "It is an important criterion.", when: "It is right for layers 3 and 4." }
+    - { id: c, text: "Whether TCP or UDP is used as the protocol", why: "This is information from layer 4.", tempting: "It is a feature of a connection.", when: "It is right for layer 4." }
+    - { id: d, text: "The content of a request", correct: true, why: "It opens the letter in place of reading only the envelope." }
+  explanation: "In return, layer 7 needs more computing power and is blind if the content is encrypted and may not be decrypted. So a quick layer 4 check often comes first."
+  clues: ["'layer 7'"]
+  misconception: waf-vs-ngfw
+  refs: [comptia-sy0-701]
+- id: q-3.2-026
+  topics: [3.2/secure-communication-access/virtual-private-network, 3.2/secure-communication-access]
+  lesson: 3.2-secure-communication#virtual-private-network-vpn
+  style: comparison
+  difficulty: 2
+  seconds: 60
+  scenario: "A warehouse and the head office are to be connected permanently. The employees should not notice anything of it."
+  stem: "Which kind of VPN fits BEST?"
+  choices:
+    - { id: a, text: "Remote access VPN on every computer", why: "Every employee would have to connect.", tempting: "It also protects the way.", when: "It is right for the home office." }
+    - { id: b, text: "Site-to-site VPN", correct: true, why: "Two gateways hold the tunnel for the entire network." }
+    - { id: c, text: "Split tunnel on the phones", why: "It describes what goes through a tunnel.", tempting: "It is a term from the same area.", when: "It is right for relieving a gateway." }
+    - { id: d, text: "Public Wi-Fi with a password", why: "It does not connect locations.", tempting: "It is a wireless connection.", when: "It is not right." }
+  explanation: "Site-to-site connects networks, and remote access connects single devices. Between locations, IPSec in tunnel mode is the usual choice."
+  clues: ["'permanently'", "'should not notice'"]
+  misconception: vpn-makes-trusted
+  refs: [comptia-sy0-701, nist-sp-800-77r1]
+- id: q-3.2-027
+  topics: [3.2/secure-communication-access/virtual-private-network]
+  lesson: 3.2-secure-communication#virtual-private-network-vpn
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  scenario: "The laptop of an employee at home is infected. She connects over a VPN with full access to the network. The malware spreads in the company."
+  stem: "Which statement about the VPN is correct?"
+  choices:
+    - { id: a, text: "Its encryption was too weak", why: "Nobody broke the encryption in this case.", tempting: "The attack came through the VPN.", when: "It is right if data was read along the way." }
+    - { id: b, text: "It should have recognized the malware", why: "Recognizing malware is not the task of a VPN.", tempting: "It stands in the way of the traffic.", when: "It is right for an IPS or a detection program." }
+    - { id: c, text: "It protects only the way", correct: true, why: "Whatever comes from the laptop travels along, well encrypted." }
+    - { id: d, text: "It would not have happened with a longer key", why: "The key was never attacked in this case.", tempting: "Longer keys are stronger.", when: "It is right against guessing the key." }
+  explanation: "Checking the state of the device, a second factor, and access only to single applications would have limited the incident."
+  clues: ["'infected'", "'full access'"]
+  misconception: vpn-makes-trusted
+  refs: [comptia-sy0-701, cisa-network-access]
+- id: q-3.2-028
+  topics: [3.2/secure-communication-access/virtual-private-network]
+  lesson: 3.2-secure-communication#virtual-private-network-vpn
+  style: control-selection
+  difficulty: 3
+  seconds: 75
+  scenario: "A company wants its web filter and its logs to capture ALL the traffic of its laptops, even in a hotel."
+  stem: "Which setting is necessary?"
+  choices:
+    - { id: a, text: "Split tunnel", why: "Private traffic would go past the filter.", tempting: "It also uses a VPN.", when: "It is right for relieving the gateway." }
+    - { id: b, text: "No VPN, but a longer password", why: "The traffic would not be seen at all.", tempting: "Passwords protect accounts.", when: "It is not right here." }
+    - { id: c, text: "Site-to-site VPN with the hotel", why: "The hotel is not a location of the company.", tempting: "It is a permanent connection.", when: "It is right for branches." }
+    - { id: d, text: "Full tunnel", correct: true, why: "Everything goes through the company first." }
+  explanation: "The price is the detour and the load on the gateway. A SASE service can deliver the same without the detour over the office."
+  clues: ["'ALL the traffic'"]
+  misconception: vpn-makes-trusted
+  refs: [comptia-sy0-701]
+- id: q-3.2-029
+  topics: [3.2/secure-communication-access/remote-access]
+  lesson: 3.2-secure-communication#remote-access
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "A service provider has to look after one machine in the production network twice a year."
+  stem: "Which kind of access is the BEST?"
+  choices:
+    - { id: a, text: "On request, for a limited time, recorded", correct: true, why: "The entrance is closed for the rest of the year." }
+    - { id: b, text: "A permanent VPN connection to the entire network", why: "It would be open for 363 days without a purpose.", tempting: "He could help immediately.", when: "It is right for locations of one's own." }
+    - { id: c, text: "Remote desktop directly from the internet", why: "Such ports are attacked all the time.", tempting: "It would need no VPN.", when: "It is not right in any case." }
+    - { id: d, text: "The administrator's password by mail", why: "It gives access to everything and to everybody who reads along.", tempting: "It would be simple.", when: "It is not right in any case." }
+  explanation: "In addition: a second factor, an account of his own, and a person at the machine who starts and ends the access. Whatever is not needed all the time is not open all the time."
+  clues: ["'one machine'", "'twice a year'"]
+  misconception: supplier-trust
+  refs: [comptia-sy0-701]
+- id: q-3.2-030
+  topics: [3.2/secure-communication-access/tunneling]
+  lesson: 3.2-secure-communication#tunneling
+  style: definition
+  difficulty: 3
+  seconds: 75
+  stem: "Which statement about tunneling is correct?"
+  choices:
+    - { id: a, text: "Every tunnel is encrypted", why: "GRE, for example, only wraps the packets.", tempting: "Many well-known tunnels are encrypted.", when: "It is right for IPSec with ESP." }
+    - { id: b, text: "One packet travels inside another", correct: true, why: "Encryption can be added, but it is not automatic." }
+    - { id: c, text: "Tunnels exist only between two computers", why: "They often connect entire networks.", tempting: "Two ends always exist.", when: "It is right for transport mode." }
+    - { id: d, text: "Attackers cannot use tunnels", why: "They hide data in DNS queries, for example.", tempting: "Tunnels are a protective measure.", when: "It is not right." }
+  explanation: "Wrapping and encrypting are two different things. This is why GRE, which can carry almost anything, is often combined with IPSec, which encrypts."
+  clues: ["'correct'"]
+  misconception: ah-vs-esp
+  refs: [comptia-sy0-701]
+- id: q-3.2-031
+  topics: [3.2/secure-communication-access/tunneling/internet-protocol-security, 3.2/secure-communication-access/tunneling]
+  lesson: 3.2-secure-communication#internet-protocol-security-ipsec
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  scenario: "Two locations are to be connected with IPSec. Nobody on the way may read the content OR see the internal addresses."
+  stem: "Which combination is right?"
+  choices:
+    - { id: a, text: "AH in transport mode", why: "AH does not encrypt, and the addresses stay visible.", tempting: "AH belongs to IPSec.", when: "It is right for proof of origin without confidentiality." }
+    - { id: b, text: "ESP in transport mode", why: "The content is protected, but the addresses stay visible.", tempting: "ESP does encrypt.", when: "It is right from computer to computer." }
+    - { id: c, text: "ESP in tunnel mode", correct: true, why: "The entire original packet is encrypted and gets a new address." }
+    - { id: d, text: "AH in tunnel mode", why: "Everything is wrapped, but readable.", tempting: "The mode is correct.", when: "It is not right if confidentiality is demanded." }
+  explanation: "Two decisions: encryption leads to ESP, and hidden internal addresses lead to tunnel mode. AH is ruled out as soon as confidentiality is demanded."
+  clues: ["'read the content'", "'internal addresses'"]
+  misconception: transport-vs-tunnel
+  refs: [comptia-sy0-701, nist-sp-800-77r1]
+- id: q-3.2-032
+  topics: [3.2/secure-communication-access/tunneling/internet-protocol-security]
+  lesson: 3.2-secure-communication#worked-examples
+  style: config-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\ntype        = tunnel\nike         = version 1, aggressive\nencryption  = 3DES\nintegrity   = MD5\nkey         = \"hotel\"   # the same for all nine hotels\n```"
+  stem: "Which TWO changes are the most urgent? (Select TWO.)"
+  select: 2
+  choices:
+    - { id: a, text: "Set the type to transport", why: "Tunnel mode is right between locations.", tempting: "It is a different setting.", when: "It is right from computer to computer." }
+    - { id: b, text: "Use certificates, or a long key for each location", correct: true, why: "'hotel' is guessed within seconds and opens all nine." }
+    - { id: c, text: "Write the key in capital letters", why: "'HOTEL' is guessed just as quickly.", tempting: "It would be a small change.", when: "It is not right." }
+    - { id: d, text: "Switch to IKEv2 with AES and SHA-256", correct: true, why: "Version 1, 3DES and MD5 are outdated." }
+    - { id: e, text: "Remove the comment", why: "It does reveal something, but the key itself is the problem.", tempting: "The comment is indeed informative.", when: "It is right as an addition." }
+  explanation: "The connection works, but it is not secure. Those are two different tests. In addition, restrict the networks that may be reached."
+  clues: ["'aggressive'", "'3DES'", "'the same for all nine'"]
+  misconception: ah-vs-esp
+  refs: [comptia-sy0-701, nist-sp-800-77r1]
+- id: q-3.2-033
+  topics: [3.2/secure-communication-access/tunneling/transport-layer-security]
+  lesson: 3.2-secure-communication#transport-layer-security-tls
+  style: scenario
+  difficulty: 3
+  seconds: 75
+  scenario: "Employees on business trips cannot connect to the IPSec VPN in many hotels, because only web traffic works there."
+  stem: "Which solution fits BEST?"
+  choices:
+    - { id: a, text: "Ask every hotel for a new firewall rule", why: "This is not practical on trips.", tempting: "It would solve the cause.", when: "It is not suitable." }
+    - { id: b, text: "A longer IPSec key", why: "The connection is blocked and not guessed.", tempting: "It would be stronger.", when: "It is right for a weak key." }
+    - { id: c, text: "Work without a VPN there", why: "The data would be unprotected or not reachable.", tempting: "It would work immediately.", when: "It is not right." }
+    - { id: d, text: "A VPN over TLS on port 443", correct: true, why: "It looks like an ordinary secure website on the way." }
+  explanation: "TLS VPNs get through almost everywhere and can open single applications in place of the whole network. The client has to check the certificate of the gateway."
+  clues: ["'only web traffic works'"]
+  misconception: transport-vs-tunnel
+  refs: [comptia-sy0-701]
+- id: q-3.2-034
+  topics: [3.2/secure-communication-access/software-defined-wide-area-network]
+  lesson: 3.2-secure-communication#software-defined-wide-area-network-sd-wan
+  style: scenario
+  difficulty: 3
+  seconds: 75
+  scenario: "A chain with 80 shops pays a lot for rented lines. It wants to use two cheap internet lines for each shop. Telephone calls should automatically take the better one."
+  stem: "Which technology fits BEST?"
+  choices:
+    - { id: a, text: "SD-WAN", correct: true, why: "A central controller chooses the way for each application." }
+    - { id: b, text: "CASB", why: "It controls the use of cloud services.", tempting: "It is also managed centrally.", when: "It is right for an overview of cloud services." }
+    - { id: c, text: "802.1X", why: "It is a login at the network connection.", tempting: "It belongs to the network too.", when: "It is right for sockets and Wi-Fi." }
+    - { id: d, text: "Screened subnet", why: "It is a zone for public servers.", tempting: "It is a part of the network plan.", when: "It is right for web servers." }
+  explanation: "Since every shop then has its own way to the internet, it also needs protection on site or from the cloud. This is why SD-WAN is often extended to SASE."
+  clues: ["'two cheap internet lines'", "'automatically take the better one'"]
+  misconception: sdwan-vs-sase
+  refs: [comptia-sy0-701, nist-sp-800-215]
+- id: q-3.2-035
+  topics: [3.2/secure-communication-access/secure-access-service-edge]
+  lesson: 3.2-secure-communication#secure-access-service-edge-sase
+  style: definition
+  difficulty: 3
+  seconds: 75
+  stem: "Which statement describes SASE BEST?"
+  choices:
+    - { id: a, text: "A particularly fast rented line", why: "It is a service made of network and security.", tempting: "It has to do with connections.", when: "It is right for MPLS." }
+    - { id: b, text: "Network and security from the cloud", correct: true, why: "Users connect to the nearest point, where their traffic is checked." }
+    - { id: c, text: "A backup in the cloud", why: "It does not store any copies of files.", tempting: "It also comes from the cloud.", when: "It is right for data protection." }
+    - { id: d, text: "A method for encrypting the disks of laptops", why: "It protects connections and access.", tempting: "Both have to do with security.", when: "It is right for lost devices." }
+  explanation: "It includes SD-WAN, a secure web gateway, a CASB, a firewall as a service and Zero Trust access. The disadvantage is the strong dependence on one provider."
+  clues: ["'SASE'"]
+  misconception: sdwan-vs-sase
+  refs: [comptia-sy0-701, nist-sp-800-215]
+- id: q-3.2-036
+  topics: [3.2/selection-of-effective-controls]
+  lesson: 3.2-secure-communication#selection-of-effective-controls
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  scenario: "Malware reached the company over an infected private laptop through the VPN. The budget is limited."
+  stem: "Which proposal would have been INEFFECTIVE against exactly this incident?"
+  choices:
+    - { id: a, text: "Managed company laptops without rights to install programs", why: "The malware would hardly have got onto the device.", tempting: "It costs more than other measures.", when: "It is effective here." }
+    - { id: b, text: "Check the device's state before each connection", why: "The infected laptop would probably have been turned away.", tempting: "It needs somebody to look after it.", when: "It is effective here." }
+    - { id: c, text: "Stronger encryption for the VPN", correct: true, why: "The encryption was not broken. The malware traveled along inside it." }
+    - { id: d, text: "Access only to single applications", why: "The spread would have been limited.", tempting: "It does not prevent the infection.", when: "It is effective here." }
+  explanation: "The first question is always: which risk exactly, and does the control act at this place? A measure can sound right because it has to do with the same device."
+  clues: ["'INEFFECTIVE'", "'exactly this incident'"]
+  misconception: encryption-stops-all
+  refs: [comptia-sy0-701]
+- id: q-3.2-037
+  topics: [3.2/selection-of-effective-controls]
+  lesson: 3.2-secure-communication#selection-of-effective-controls
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  stem: "Which question should be asked FIRST when selecting a control?"
+  choices:
+    - { id: a, text: "Which product is the newest?", why: "New does not automatically mean suitable.", tempting: "New products have more functions.", when: "It is right only for a comparison at the end." }
+    - { id: b, text: "Which one costs the most?", why: "The price says nothing about the effect.", tempting: "Expensive often seems good.", when: "It is not right." }
+    - { id: c, text: "What does the competition use?", why: "Its risks may be different from ours.", tempting: "It is a useful clue.", when: "It is right as an addition." }
+    - { id: d, text: "Which risk should it reduce?", correct: true, why: "Without this answer, no effect can be judged." }
+  explanation: "Then follow place, cost over the lifetime, disturbance, failure mode and proof of effect. Several different layers are better than one strong one."
+  clues: ["FIRST"]
+  misconception: mitigation-means-closed
+  refs: [comptia-sy0-701]

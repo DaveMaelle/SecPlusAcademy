@@ -1,0 +1,135 @@
+id: pbq-3.2-place-the-devices
+kind: pbq
+objective: "3.2"
+title: "Place the devices"
+topics:
+  - 3.2/infrastructure-considerations/device-placement
+  - 3.2/infrastructure-considerations/security-zones
+  - 3.2/infrastructure-considerations/failure-modes
+  - 3.2/infrastructure-considerations/failure-modes/fail-open
+  - 3.2/infrastructure-considerations/failure-modes/fail-closed
+  - 3.2/infrastructure-considerations/device-attribute/inline-vs-tap-monitor
+  - 3.2/infrastructure-considerations/network-appliances
+  - 3.2/infrastructure-considerations/firewall-types/web-application-firewall
+difficulty: 4
+minutes: 14
+goals:
+  - Place devices in a network plan so that they see what they are supposed to protect
+  - Decide on connection and failure mode for each device
+scenario: |
+  Foxglove Museum sells tickets online. It has an office with 70 people, a data center in the basement, and 40 climate sensors for the paintings. You are given the network plan with **seven free positions** and the requirements.
+
+  The network administrator adds: "If the ticket shop stands still for an hour, it is annoying. If somebody reads the customers' card data, we can close. But the climate control for the paintings must *never* be interrupted. A painting for $4 million does not forgive that."
+evidence:
+  - type: log
+    title: "Network plan with positions 1 to 7"
+    body: |
+      Internet
+         |
+        [1]
+         |
+         +---- [2] ---- Ticket shop (web server)      SCREENED SUBNET
+         |
+        [3]
+         |
+         +---- [4] ---- Office, 70 clients            INTERNAL
+         |
+         +---- [5] ---- Database with card data       DATA
+         |
+         +---- [6] ---- Administration of servers     MANAGEMENT
+         |
+         +---- [7] ---- Climate control, 40 sensors   BUILDING TECHNOLOGY
+  - type: table
+    title: "Requirements"
+    columns: ["No.", "Requirement"]
+    rows:
+      - ["A", "Only port 443 may get from the internet to the ticket shop"]
+      - ["B", "Attacks on the forms of the ticket shop are stopped"]
+      - ["C", "Only the ticket shop may address the database"]
+      - ["D", "Administrators reach servers only through one recorded entrance"]
+      - ["E", "The office's web access is filtered"]
+      - ["F", "Unusual connections of the climate control are noticed, without disturbing anything"]
+tasks:
+  - kind: match
+    id: place
+    title: "Which device belongs at which position?"
+    instructions: "Choose the device for each position."
+    guided: "For each position, ask: what passes by here? And which requirement (A to F) is about it?"
+    hint: "Positions 1 and 3 separate the large areas from each other. Position 7 must not be able to disturb anything."
+    points: 7
+    options:
+      - { id: fwx, label: "External firewall" }
+      - { id: waf, label: "Web application firewall" }
+      - { id: fwi, label: "Internal firewall between the zones" }
+      - { id: prox, label: "Forward proxy with web filter" }
+      - { id: dbfw, label: "Rule: only the ticket shop, only the database port" }
+      - { id: jump, label: "Jump server" }
+      - { id: ids, label: "IDS sensor at a tap" }
+      - { id: lb, label: "Load balancer" }
+    items:
+      - { id: p1, text: "Position 1", accept: [fwx], why: "Requirement A: the first passage from the internet." }
+      - { id: p2, text: "Position 2", accept: [waf], why: "Requirement B: directly in front of the web server, it checks the forms." }
+      - { id: p3, text: "Position 3", accept: [fwi], why: "It separates the screened subnet from everything inside." }
+      - { id: p4, text: "Position 4", accept: [prox], why: "Requirement E: all requests for websites from the office pass here." }
+      - { id: p5, text: "Position 5", accept: [dbfw], why: "Requirement C: one single permitted connection." }
+      - { id: p6, text: "Position 6", accept: [jump], why: "Requirement D: the one recorded entrance." }
+      - { id: p7, text: "Position 7", accept: [ids], why: "Requirement F: a copy is enough, and nothing is disturbed." }
+  - kind: table
+    id: modes
+    title: "Connection and failure mode"
+    instructions: "Choose for each device how it is connected, and what should happen to the traffic when it fails."
+    guided: "Read the administrator's sentence again. For each device, ask what is worse: interruption or unchecked traffic?"
+    hint: "A device at a tap does not stand in the way. If it fails, the traffic continues by itself."
+    points: 8
+    rowHeader: Device
+    columns:
+      - id: conn
+        label: "Connection"
+        options:
+          - { id: inline, label: "Inline" }
+          - { id: tap, label: "Tap (copy)" }
+      - id: fail
+        label: "When it fails"
+        options:
+          - { id: closed, label: "Nothing passes (fail-closed)" }
+          - { id: open, label: "Traffic continues" }
+    rows:
+      - { id: m1, label: "External firewall", accept: { conn: [inline], fail: [closed] }, why: "Without it, everything would be reachable. An hour of standstill is 'annoying'." }
+      - { id: m2, label: "Web application firewall in front of the shop", accept: { conn: [inline], fail: [closed] }, why: "It is supposed to stop attacks, and card data is behind the shop." }
+      - { id: m3, label: "Firewall in front of the database", accept: { conn: [inline], fail: [closed] }, why: "'If somebody reads the card data, we can close.'" }
+      - { id: m4, label: "Sensor at the climate control", accept: { conn: [tap], fail: [open] }, why: "It must never interrupt the climate control. At a tap, it cannot do this at all." }
+  - kind: select
+    id: gaps
+    title: "What is still missing?"
+    instructions: "Select the THREE most sensible additions."
+    guided: "Which weak points does the plan have even with all seven devices?"
+    hint: "What happens if a single device fails? And who hears the sensor?"
+    points: 3
+    choose: 3
+    options:
+      - { id: g1, text: "A second firewall that takes over, so that fail-closed hardly ever occurs", correct: true, why: "With high availability, the hour of standstill disappears too." }
+      - { id: g2, text: "Alerts from sensor, WAF and firewalls to one place, with a person responsible", correct: true, why: "A sensor without a reader is useless." }
+      - { id: g3, text: "A second factor on the jump server", correct: true, why: "It is the way to all servers." }
+      - { id: g4, text: "A copy of the database in the screened subnet, so that the shop is faster", correct: false, why: "The card data would then stand next to the most attacked system." }
+      - { id: g5, text: "Direct access from the internet to the climate control for the manufacturer", correct: false, why: "It would lead around all seven positions." }
+solution: |
+  | Position | Device | Connection | Failure |
+  |---|---|---|---|
+  | 1 | External firewall | Inline | Closed |
+  | 2 | Web application firewall | Inline | Closed |
+  | 3 | Internal firewall | Inline | Closed |
+  | 4 | Forward proxy | Inline | Closed (surfing can wait) |
+  | 5 | Rule for the database | Inline | Closed |
+  | 6 | Jump server | People log in to it | Emergency way necessary |
+  | 7 | IDS sensor | Tap | Traffic continues |
+
+  **Why no IPS at position 7?** It could stop attacks, but also a legitimate command. Here, an interruption is the worst thing that can happen. So: listen, and raise an alert that a person evaluates.
+
+  **Why the WAF after decryption?** The shop is encrypted with TLS. Either the WAF ends the encryption itself, or a reverse proxy does it in front of it. Otherwise, it would see only noise.
+
+  **Positions 3 and 5** can be the same device with two rules. What counts is that a passage exists at which somebody checks.
+mistakes:
+  - "Placing the WAF at position 1. There, a lot of traffic passes that is not web traffic, and a firewall is necessary anyway."
+  - "Connecting the sensor of the climate control inline, because it could then 'stop something'."
+  - "Setting fail-open everywhere, so that nobody complains."
+lessons: [3.2-placement-and-failure, 3.2-appliances-and-firewalls]

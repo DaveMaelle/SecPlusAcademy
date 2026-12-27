@@ -1,0 +1,30 @@
+id: three-connections
+title: Three situations, three kinds of connection
+alt: At the top, two locations are connected by a site-to-site VPN with IPSec. In the middle, a laptop at home is connected with the company by a remote access VPN with TLS. At the bottom, users and branches connect to the nearest SASE point in the cloud, where traffic is checked, and from there to cloud applications and the company.
+width: 760
+height: 420
+zones:
+  - { id: z1, label: "LOCATION TO LOCATION", x: 8, y: 8, w: 744, h: 112 }
+  - { id: z2, label: "PERSON TO COMPANY", x: 8, y: 132, w: 744, h: 112 }
+  - { id: z3, label: "EVERYONE TO THE CLOUD AND THE COMPANY", x: 8, y: 256, w: 744, h: 156 }
+nodes:
+  - { id: a1, label: "Hotel 3", sub: "gateway", x: 28, y: 44, w: 150, h: 58, tone: one }
+  - { id: a2, label: "Head office", sub: "gateway", x: 582, y: 44, w: 150, h: 58, tone: two }
+  - { id: b1, label: "Laptop at home", sub: "second factor, checked", x: 28, y: 168, w: 170, h: 58, tone: one }
+  - { id: b2, label: "VPN gateway", sub: "only accounting", x: 582, y: 168, w: 150, h: 58, tone: two }
+  - { id: c1, label: "User anywhere", sub: "", x: 28, y: 290, w: 150, h: 44, tone: one }
+  - { id: c2, label: "Branch", sub: "", x: 28, y: 352, w: 150, h: 44, tone: one }
+  - { id: c3, label: "SASE point", sub: "web filter, firewall, CASB, access", x: 268, y: 312, w: 230, h: 62, tone: accent }
+  - { id: c4, label: "Cloud application", sub: "", x: 582, y: 290, w: 150, h: 44, tone: three }
+  - { id: c5, label: "Company", sub: "", x: 582, y: 352, w: 150, h: 44, tone: two }
+edges:
+  - { id: e1, from: a1, to: a2, label: "IPSec, ESP, tunnel mode, permanent", labelAt: [380, 64], both: true }
+  - { id: e2, from: b1, to: b2, label: "TLS, port 443, started by the user", labelAt: [390, 188], both: true }
+  - { id: e3, from: c1, to: c3 }
+  - { id: e4, from: c2, to: c3 }
+  - { id: e5, from: c3, to: c4 }
+  - { id: e6, from: c3, to: c5 }
+steps:
+  - { title: "1. Location to location", text: "Two gateways hold the tunnel. Users notice nothing of it.", show: [z1, a1, a2, e1] }
+  - { title: "2. Person to company", text: "The device logs in with a second factor and reaches only what the person needs.", show: [z2, b1, b2, e2] }
+  - { title: "3. SASE", text: "The nearest point in the cloud checks the traffic and passes it on. The detour over the office disappears.", show: [z3, c1, c2, c3, c4, c5, e3, e4, e5, e6] }

@@ -1,10 +1,10 @@
 # Project status
 
-**Updated 2026-12-26. Version 0.1.0. Not complete: 19 of 28 objectives are written.**
+**Updated 2026-12-26. Version 0.1.0. Not complete: 20 of 28 objectives are written.**
 
 ## Next task
 
-1. **Objective 3.2** (securing the infrastructure: device placement, firewalls, VPN and other secure connections). See DEVELOPMENT_ROADMAP.md.
+1. **Objective 3.3** (protecting data: types, classifications, states and methods). See DEVELOPMENT_ROADMAP.md.
 2. **Check the main journey on the hosted app**: read a section and mark it, answer questions, take a short exam, do a lab, and review cards. Only the owner can sign in there.
 
 ## Done
@@ -13,7 +13,7 @@
 - Phase 1: application foundation, with tests
 - Phase 2: all four objectives of Domain 1 (111 topics) validated by the automated gates
 - Phase 5: all nine objectives of Domain 4 (246 topics) validated by the automated gates
-- Phase 4, in part: objective 3.1 (35 topics) validated by the automated gates
+- Phase 4, in part: objectives 3.1 to 3.2 (69 topics) validated by the automated gates
 - Phase 3: objectives 2.1 to 2.5 (150 topics) validated by the automated gates
 - Ports trainer: 34 protocols, a quiz and 12 exercises
 - Early work from phases 7 and 8: exam engine, lab and PBQ engine, mastery, FSRS, mistake notebook, analytics
@@ -21,7 +21,7 @@
 
 ## Not done
 
-- Domain 5, and objectives 3.2 to 3.4
+- Domain 5, and objectives 3.3 to 3.4
 - Study planner, readiness assessment, AI tutor, risk calculator, offline use, content editor
 - Technical review by a qualified person
 
@@ -30,7 +30,7 @@
 | Check | Result |
 |---|---|
 | Content gates | Pass |
-| Unit, content and migration tests | 673 of 673 |
+| Unit, content and migration tests | 712 of 712 |
 | Database tests, real PostgreSQL, Supabase Auth and PostgREST | 21 of 21, with the same update guard and time limits as the hosted platform |
 | Browser tests, production build | 21 of 21 |
 | Types, lint, GitHub checks, Vercel build | Pass |
@@ -38,6 +38,6 @@
 
 ## Content coverage
 
-See CONTENT_COVERAGE.md, generated at every build. In short: 542 of 797 topics, 577 of 2,000 questions, 693 of 800 flashcards, 25 of 50 labs, 28 of 100 PBQs, 222 of 327 full acronym entries.
+See CONTENT_COVERAGE.md, generated at every build. In short: 576 of 797 topics, 614 of 2,000 questions, 739 of 800 flashcards, 26 of 50 labs, 29 of 100 PBQs, 237 of 327 full acronym entries.
 
 Problems: KNOWN_ISSUES.md.

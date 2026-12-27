@@ -1,0 +1,154 @@
+id: lab-3.2-secure-the-connections
+kind: lab
+objective: "3.2"
+title: "Connect locations, people and providers"
+topics:
+  - 3.2/secure-communication-access
+  - 3.2/secure-communication-access/virtual-private-network
+  - 3.2/secure-communication-access/remote-access
+  - 3.2/secure-communication-access/tunneling/transport-layer-security
+  - 3.2/secure-communication-access/tunneling/internet-protocol-security
+  - 3.2/secure-communication-access/software-defined-wide-area-network
+  - 3.2/infrastructure-considerations/port-security/802-1x
+  - 3.2/infrastructure-considerations/port-security/extensible-authentication-protocol
+  - 3.2/selection-of-effective-controls
+difficulty: 4
+minutes: 26
+goals:
+  - Choose a suitable connection for four situations
+  - Find weak points in the configuration of a VPN
+  - Read a login log for 802.1X
+  - Compare controls by effect and cost
+scenario: |
+  Larch Valley Veterinary Group has taken over three practices. All of them are supposed to work with the patient files at the head office. You take over the planning. The predecessor left a configuration that "has always worked".
+evidence:
+  - type: table
+    title: "Who needs what?"
+    columns: ["Situation", "Description"]
+    rows:
+      - ["1", "Three practices, each with two internet lines (fiber and mobile). X-ray images are large, telephone calls sensitive to delay. Central administration is desired"]
+      - ["2", "Nine employees sometimes work from home with company laptops. They need only the program for patient files"]
+      - ["3", "The manufacturer of the X-ray device maintains it twice a year"]
+      - ["4", "Practice 2 has a direct connection to a laboratory (another company). Only results are transferred, from there to here"]
+  - type: log
+    title: "Configuration of the old connection, practice 2"
+    body: |
+      connection practice-2
+        mode          = tunnel
+        ike           = version 1, aggressive
+        encryption    = 3DES
+        integrity     = SHA-256
+        auth          = pre-shared key "larch2019"
+        local_net     = 10.0.0.0/8
+        remote_net    = 10.2.0.0/24
+        lifetime      = 8 hours
+  - type: log
+    title: "Login log of the switch in practice 1, Monday"
+    body: |
+      07:58:02 SW-P1 Gi0/3  RADIUS accept  host/VET-LT-07  EAP-TLS  vlan=20
+      08:01:44 SW-P1 Gi0/5  RADIUS accept  host/VET-PC-02  EAP-TLS  vlan=20
+      08:14:10 SW-P1 Gi0/9  dot1x timeout, no supplicant answer
+      08:14:10 SW-P1 Gi0/9  mac-bypass accept 02:00:5e:10:44:a1 (printer)  vlan=60
+      12:31:27 SW-P1 Gi0/9  link down
+      12:33:05 SW-P1 Gi0/9  link up
+      12:33:36 SW-P1 Gi0/9  mac-bypass accept 02:00:5e:10:44:a1 (printer)  vlan=60
+      12:33:52 SW-P1 Gi0/9  vlan=60 host sends DHCP hostname "kali"
+      12:34:20 FW-P1 deny   vlan=60 -> 10.0.0.20:445  (1 of 212)
+tasks:
+  - kind: match
+    id: choose
+    title: "Choose the connections"
+    instructions: "Assign the BEST connection to each situation."
+    guided: "Is it about networks or about single people? Permanently or now and then? How much do they need to reach?"
+    hint: "Two lines with automatic choice: which technology is made for this?"
+    points: 4
+    options:
+      - { id: sdwan, label: "SD-WAN with encrypted connections" }
+      - { id: ztna, label: "Access to a single application, second factor, checked device" }
+      - { id: jit, label: "Access on request, limited in time, recorded" }
+      - { id: s2s, label: "Site-to-site VPN that permits only one direction and one port" }
+      - { id: rdp, label: "Remote desktop directly from the internet" }
+      - { id: full, label: "Permanent full access to the network" }
+    items:
+      - { id: c1, text: "1: three practices with two lines each", accept: [sdwan], why: "It chooses the better line for telephone calls, and is administered centrally." }
+      - { id: c2, text: "2: nine employees at home, one program", accept: [ztna], why: "They need an application, and not a network." }
+      - { id: c3, text: "3: manufacturer, twice a year", accept: [jit], why: "The entrance is closed on the other 363 days." }
+      - { id: c4, text: "4: laboratory, results in one direction", accept: [s2s], why: "Two networks permanently, but a foreign company. So only what is necessary." }
+  - kind: select
+    id: config
+    title: "Find the weak points in the configuration"
+    instructions: "Select the FOUR lines that have to be changed."
+    guided: "Go through line by line: is the method up to date? Is the proof strong? How much is reachable?"
+    hint: "One of the methods for integrity is still good today."
+    points: 4
+    choose: 4
+    options:
+      - { id: k1, text: "ike = version 1, aggressive", correct: true, why: "Outdated. The common key can be guessed offline. Version 2 is right." }
+      - { id: k2, text: "encryption = 3DES", correct: true, why: "Outdated. AES with 256 bits is right." }
+      - { id: k3, text: "auth = pre-shared key \"larch2019\"", correct: true, why: "Company name and year. Certificates, or a long random key." }
+      - { id: k4, text: "local_net = 10.0.0.0/8", correct: true, why: "The practice reaches everything. It only needs the server with the patient files." }
+      - { id: k5, text: "mode = tunnel", correct: false, why: "This is right between locations." }
+      - { id: k6, text: "integrity = SHA-256", correct: false, why: "This method is still good." }
+      - { id: k7, text: "lifetime = 8 hours", correct: false, why: "Keys are renewed regularly. The value is common." }
+  - kind: match
+    id: log
+    title: "Read the login log"
+    instructions: "Assign the correct answer to each question."
+    guided: "Compare port 9 at 08:14 and at 12:33. What is the same, and what is different?"
+    hint: "Printers do not call themselves 'kali', and do not address 212 file shares."
+    points: 5
+    options:
+      - { id: l1, label: "Certificates on both sides (EAP-TLS)" }
+      - { id: l2, label: "By its hardware address, because it knows no 802.1X" }
+      - { id: l3, label: "Somebody unplugged the printer and copied its address" }
+      - { id: l4, label: "The separate network with its rules" }
+      - { id: l5, label: "Switch off port 9, secure the device, look for the person" }
+      - { id: l6, label: "The printer received a software update" }
+    items:
+      - { id: g1, text: "How do the company devices log in?", accept: [l1], why: "The log names the method: EAP-TLS." }
+      - { id: g2, text: "How does the printer get in?", accept: [l2], why: "mac-bypass is the weak way for devices without a login." }
+      - { id: g3, text: "What happened at 12:31 to 12:33?", accept: [l3], why: "The same address, but a different host name and a completely different behavior." }
+      - { id: g4, text: "What stopped the attacker?", accept: [l4], why: "VLAN 60 permits printing only. All 212 attempts were denied." }
+      - { id: g5, text: "What do you do first?", accept: [l5], why: "The person was in the building at 12:33. Every minute counts." }
+  - kind: select
+    id: effective
+    title: "Select effective controls"
+    instructions: "$6,000 are available. Select the THREE measures with the best effect for these findings."
+    guided: "For each one: does it act against one of the weak points found? What does it cost?"
+    hint: "One proposal is expensive and solves a problem that you do not have."
+    points: 3
+    choose: 3
+    options:
+      - { id: e1, text: "Convert the VPN to IKEv2, AES and certificates ($800 of work)", correct: true, why: "It corrects three weak points at once." }
+      - { id: e2, text: "Alert when a printer behaves like a computer: new host name, denied connections ($600)", correct: true, why: "The log showed it, and nobody was notified." }
+      - { id: e3, text: "Lock for the room with the printer, sockets not used switched off ($900)", correct: true, why: "The attacker could work at the socket undisturbed." }
+      - { id: e4, text: "A faster fiber line ($5,400 a year)", correct: false, why: "None of the findings has to do with speed." }
+      - { id: e5, text: "A third virus scanner on all computers ($2,000)", correct: false, why: "It does not act at any of the weak points found." }
+solution: |
+  **Connections:** SD-WAN for the practices, access to a single application for the home office, access on request for the manufacturer, a narrow site-to-site connection for the laboratory. *Nobody gets "the network".*
+
+  **Configuration, corrected:**
+
+  ```
+  connection practice-2
+    mode          = tunnel
+    ike           = version 2
+    encryption    = AES-256
+    integrity     = SHA-256
+    auth          = certificates
+    local_net     = 10.0.5.20/32      # only the server with the patient files
+    remote_net    = 10.2.0.0/24
+    lifetime      = 8 hours
+  ```
+
+  **Login log:** at 12:31, somebody unplugged the printer. At 12:33, a computer with the *copied hardware address* was connected and got in as "the printer". The name `kali` belongs to an operating system for security tests. Because printers have a network of their own with narrow rules, all 212 attempts to reach the file server ended at the firewall.
+
+  **That is defense in depth:** one layer failed (hardware address), and the next one held (segmentation). And the third one, *noticing it*, was missing.
+
+  **Selection:** $800 + $600 + $900 = **$2,300**. The remaining $3,700 stay in reserve, for example for printers that know 802.1X at the next purchase.
+mistakes:
+  - "Changing tunnel mode to transport mode because everything in the file seems suspicious."
+  - "Concluding from 'accept' that the device really was the printer."
+  - "Spending the whole budget because it is there."
+  - "Giving the laboratory the same access as one's own practices."
+lessons: [3.2-secure-communication, 3.2-appliances-and-firewalls]

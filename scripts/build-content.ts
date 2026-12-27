@@ -43,6 +43,7 @@ const portDrills = (yaml('port-drills.yaml') as unknown[]).map((r, i) => check(S
 const diagrams = files('diagrams', '.yaml').map((f) => check(S.Diagram, yaml('diagrams', f), `diagrams/${f}`)).filter((x) => x !== null)
 const diaIds = unique(diagrams, 'diagrams')
 for (const d of diagrams) {
+  for (const e of d.edges) if (e.label && !e.labelAt) err(`diagrams/${d.id}`, `edge ${e.id} has a label but no labelAt, so the label would not be drawn`)
   const ids = new Set([...d.zones, ...d.nodes, ...d.edges].map((x) => x.id)); const nodeIds = new Set(d.nodes.map((n) => n.id))
   for (const e of d.edges) if (!nodeIds.has(e.from) || !nodeIds.has(e.to)) err(`diagram ${d.id}`, `edge ${e.id} has an unknown end`)
   for (const s of d.steps) for (const x of s.show) if (!ids.has(x)) err(`diagram ${d.id}`, `step "${s.title}" shows unknown ${x}`)

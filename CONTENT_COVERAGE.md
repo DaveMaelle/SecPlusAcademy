@@ -6,15 +6,15 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 
 | Measure | Now |
 |---|---|
-| Topics taught | 542 / 797 (68%) |
-| Objectives with every topic taught | 19 / 28 (68%) |
-| Lessons | 71 (146,063 words) |
-| Practice questions | 577 / 2000 (29%) |
-| Flashcards | 693 / 800 (87%) |
-| Performance-based questions | 28 / 100 (28%) |
-| Laboratories | 25 / 50 (50%) |
+| Topics taught | 576 / 797 (72%) |
+| Objectives with every topic taught | 20 / 28 (71%) |
+| Lessons | 74 (152,890 words) |
+| Practice questions | 614 / 2000 (31%) |
+| Flashcards | 739 / 800 (92%) |
+| Performance-based questions | 29 / 100 (29%) |
+| Laboratories | 26 / 50 (52%) |
 | Acronyms listed with official expansion | 327 / 327 (100%) |
-| Acronyms with a full encyclopedia entry | 222 / 327 (68%) |
+| Acronyms with a full encyclopedia entry | 237 / 327 (72%) |
 
 | Objective | PDF page | Status | Topics taught | Questions | Cards | PBQs | Labs |
 |---|---|---|---|---|---|---|---|
@@ -28,7 +28,7 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 | 2.4 Given a scenario, analyze indicators of malicious activity. | 7 | validated | 47/47 | 38 | 51 | 2 | 1 |
 | 2.5 Explain the purpose of mitigation techniques used to secure the enterprise. | 7 | validated | 20/20 | 24 | 27 | 1 | 1 |
 | 3.1 Compare and contrast security implications of different architecture models. | 8 | validated | 35/35 | 36 | 44 | 1 | 1 |
-| 3.2 Given a scenario, apply security principles to secure enterprise infrastructure. | 8 | not started | 0/34 | 0 | 0 | 0 | 0 |
+| 3.2 Given a scenario, apply security principles to secure enterprise infrastructure. | 8 | validated | 34/34 | 37 | 46 | 1 | 1 |
 | 3.3 Compare and contrast concepts and strategies to protect data. | 9 | not started | 0/30 | 0 | 0 | 0 | 0 |
 | 3.4 Explain the importance of resilience and recovery in security architecture. | 9 | not started | 0/30 | 0 | 0 | 0 | 0 |
 | 4.1 Given a scenario, apply common security techniques to computing resources. | 10 | validated | 41/41 | 42 | 50 | 2 | 2 |
@@ -48,8 +48,6 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 | 5.6 Given a scenario, implement security awareness practices. | 16 | not started | 0/22 | 0 | 0 | 0 | 0 |
 
 ## Topics not taught yet
-
-**3.2** (34): all topics
 
 **3.3** (30): all topics
 

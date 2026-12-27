@@ -1,0 +1,30 @@
+id: appliance-chooser
+title: Which appliance for which task?
+alt: Six tasks on the left with the suitable appliance on the right. Administer servers from one place, jump server. Filter the surfing of employees, forward proxy. Hide and protect web servers, reverse proxy with web application firewall. Share the load, load balancer. Recognize without disturbing, IDS sensor. Stop attacks in the traffic, IPS.
+width: 760
+height: 410
+nodes:
+  - { id: a1, label: "Administer 60 servers", sub: "one guarded place", x: 8, y: 8, w: 280, h: 54, tone: plain }
+  - { id: b1, label: "Jump server", sub: "people log in to it", x: 400, y: 8, w: 350, h: 54, tone: three }
+  - { id: a2, label: "Employees open websites", sub: "filter and record", x: 8, y: 76, w: 280, h: 54, tone: plain }
+  - { id: b2, label: "Forward proxy", sub: "speaks on behalf of users", x: 400, y: 76, w: 350, h: 54, tone: one }
+  - { id: a3, label: "Customers open our shop", sub: "hide servers, check forms", x: 8, y: 144, w: 280, h: 54, tone: plain }
+  - { id: b3, label: "Reverse proxy with WAF", sub: "speaks on behalf of servers", x: 400, y: 144, w: 350, h: 54, tone: one }
+  - { id: a4, label: "Three servers share the work", sub: "one may fail", x: 8, y: 212, w: 280, h: 54, tone: plain }
+  - { id: b4, label: "Load balancer", sub: "distributes, asks who is still there", x: 400, y: 212, w: 350, h: 54, tone: two }
+  - { id: a5, label: "Recognize without disturbing", sub: "for example in a plant", x: 8, y: 280, w: 280, h: 54, tone: plain }
+  - { id: b5, label: "IDS sensor", sub: "copy, reports only", x: 400, y: 280, w: 350, h: 54, tone: accent }
+  - { id: a6, label: "Stop attacks at once", sub: "on the way to the server", x: 8, y: 348, w: 280, h: 54, tone: plain }
+  - { id: b6, label: "IPS", sub: "inline, needs a failure mode", x: 400, y: 348, w: 350, h: 54, tone: four }
+edges:
+  - { id: e1, from: a1, to: b1 }
+  - { id: e2, from: a2, to: b2 }
+  - { id: e3, from: a3, to: b3 }
+  - { id: e4, from: a4, to: b4 }
+  - { id: e5, from: a5, to: b5 }
+  - { id: e6, from: a6, to: b6 }
+steps:
+  - { title: "1. For administrators", text: "All administration goes through one place that is guarded well.", show: [a1, b1, e1] }
+  - { title: "2. Two kinds of proxies", text: "The forward proxy speaks for those who ask, and the reverse proxy for those who answer.", show: [a2, b2, e2, a3, b3, e3] }
+  - { title: "3. Load", text: "The load balancer shares out requests and notices failed servers. It does not check content.", show: [a4, b4, e4] }
+  - { title: "4. Watch or stop", text: "The IDS sees a copy. The IPS stands in the way and can discard packets.", show: [a5, b5, e5, a6, b6, e6] }

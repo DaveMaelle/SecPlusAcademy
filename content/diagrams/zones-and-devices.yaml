@@ -1,0 +1,35 @@
+id: zones-and-devices
+title: Zones and the devices between them
+alt: From left to right, the internet, an external firewall with an inline intrusion prevention system, the screened subnet with web server and VPN gateway, an internal firewall, and behind it the office, the data zone and the management zone. A passive sensor receives a copy of the traffic behind the internal firewall.
+width: 760
+height: 400
+zones:
+  - { id: z1, label: "UNTRUSTED", x: 8, y: 8, w: 118, h: 384 }
+  - { id: z2, label: "SCREENED SUBNET", x: 276, y: 8, w: 168, h: 384 }
+  - { id: z3, label: "INTERNAL ZONES", x: 588, y: 8, w: 164, h: 384 }
+nodes:
+  - { id: net, label: "Internet", sub: "everybody", x: 18, y: 160, w: 98, h: 60, tone: four }
+  - { id: f1, label: "Firewall 1", sub: "+ inline IPS", x: 146, y: 160, w: 112, h: 60, tone: accent }
+  - { id: web, label: "Web server", sub: "port 443", x: 292, y: 60, w: 136, h: 60, tone: one }
+  - { id: vpn, label: "VPN gateway", sub: "second factor", x: 292, y: 260, w: 136, h: 60, tone: one }
+  - { id: f2, label: "Firewall 2", sub: "few rules", x: 462, y: 160, w: 108, h: 60, tone: accent }
+  - { id: off, label: "Office", sub: "clients, printers", x: 604, y: 50, w: 132, h: 60, tone: two }
+  - { id: data, label: "Data", sub: "database", x: 604, y: 160, w: 132, h: 60, tone: three }
+  - { id: mgmt, label: "Management", sub: "jump server", x: 604, y: 270, w: 132, h: 60, tone: three }
+  - { id: ids, label: "IDS sensor", sub: "copy only", x: 454, y: 320, w: 124, h: 56, tone: plain }
+edges:
+  - { id: e1, from: net, to: f1, both: true }
+  - { id: e2, from: f1, to: web, both: true }
+  - { id: e3, from: f1, to: vpn, both: true }
+  - { id: e4, from: web, to: f2, both: true }
+  - { id: e5, from: vpn, to: f2, both: true }
+  - { id: e6, from: f2, to: off }
+  - { id: e7, from: f2, to: data }
+  - { id: e8, from: f2, to: mgmt }
+  - { id: e9, from: f2, to: ids, dashed: true }
+steps:
+  - { title: "1. From outside", text: "Firewall 1 lets only port 443 and the VPN through. The IPS stands inline and can stop attacks.", show: [z1, net, f1, e1] }
+  - { title: "2. The screened subnet", text: "What the internet has to reach stands here, and nothing else.", show: [z2, web, vpn, f1, e2, e3] }
+  - { title: "3. Second passage", text: "Firewall 2 permits only a few connections inward, for example from the web server to the database port.", show: [f2, web, vpn, e4, e5] }
+  - { title: "4. Internal zones", text: "Office, data and management are separated from each other too.", show: [z3, f2, off, data, mgmt, e6, e7, e8] }
+  - { title: "5. A passive sensor", text: "It receives a copy. It reports what should not exist here, and cannot stop anything.", show: [f2, ids, e9] }
