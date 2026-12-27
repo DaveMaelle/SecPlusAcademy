@@ -1,0 +1,127 @@
+id: lab-2.5-mitigation-plan
+kind: lab
+objective: "2.5"
+title: "Mitigation plan after an attack"
+topics:
+  - 2.5/patching
+  - 2.5/segmentation
+  - 2.5/least-privilege
+  - 2.5/decommissioning
+  - 2.5/hardening-techniques/host-based-firewall
+  - 2.5/hardening-techniques/default-password-changes
+  - 2.5/monitoring
+difficulty: 4
+minutes: 25
+goals:
+  - Assign the technique that would have broken the chain to each step of an attack
+  - Put measures in order of effect and effort
+  - Name what a measure does not achieve
+scenario: |
+  You advise Tamarack Outdoor after an attack. The response team has finished its work, and all systems have been rebuilt. Now the management asks: "How do we make sure that this does not happen again?" You have the report and the state of the network.
+evidence:
+  - type: table
+    title: "Course of the attack"
+    columns: ["Step", "What happened"]
+    rows:
+      - ["1", "Way in: known gap in the web server. The patch had been available for four months"]
+      - ["2", "From the web server, the attacker reached the office network directly. Both were in the same network"]
+      - ["3", "On an office computer, he read the password of the local administrator. It was the same on 40 computers"]
+      - ["4", "He connected from computer to computer over port 445"]
+      - ["5", "He found the old file server FS-OLD with 200,000 documents. It had been replaced in 2022, but never switched off"]
+      - ["6", "He was discovered after 19 days, because the internet bill was unusually high"]
+  - type: text
+    title: "Conditions"
+    body: |
+      - Two administrators, both with full calendars
+      - Switches and firewall can do VLANs. This function is not used
+      - Group policies are available. Computers are Windows devices with a built-in firewall, currently switched off
+      - A central log server exists. Nobody looks at it
+      - Management: "Please begin with what costs little and helps a lot."
+tasks:
+  - kind: match
+    id: chain
+    title: "Where would the chain have broken?"
+    instructions: "Assign the technique that would have stopped or considerably hindered each step."
+    guided: "One technique for each step. Look for the one that acts exactly at this place."
+    hint: "Step 4 took place between neighbors in the same section. Which firewall sees this?"
+    points: 6
+    options:
+      - { id: pat, label: "Patching with deadlines" }
+      - { id: seg, label: "Segmentation: web server in its own section" }
+      - { id: pwd, label: "A random local administrator password for each computer" }
+      - { id: hfw, label: "Host-based firewall: deny incoming connections" }
+      - { id: dec, label: "Decommissioning" }
+      - { id: mon, label: "Monitoring with alerts" }
+      - { id: enc, label: "Disk encryption" }
+    items:
+      - { id: s1, text: "Step 1: known gap", accept: [pat], why: "Without the gap, this way in would not have existed." }
+      - { id: s2, text: "Step 2: from the web server into the office", accept: [seg], why: "A controlled passage would have stopped the direct way." }
+      - { id: s3, text: "Step 3: one password for 40 computers", accept: [pwd], why: "He would have had one computer and not forty." }
+      - { id: s4, text: "Step 4: from computer to computer", accept: [hfw], why: "Only a firewall on the computers themselves sees traffic between neighbors." }
+      - { id: s5, text: "Step 5: forgotten file server", accept: [dec], why: "What no longer exists cannot be stolen." }
+      - { id: s6, text: "Step 6: 19 days unnoticed", accept: [mon], why: "The entries were on the log server. Only nobody was notified." }
+  - kind: order
+    id: order
+    title: "Order of implementation"
+    instructions: "Put the measures in the order that you recommend to the management."
+    guided: "Little effort and great effect first. What needs planning and an interruption comes later."
+    hint: "Switching off a server that nobody needs takes an hour. Rebuilding the network takes weeks."
+    points: 6
+    items:
+      - { id: o1, text: "Switch off FS-OLD: check whether anybody still needs it, erase the data, remove all entries", why: "One hour of work, a large risk disappears, and it saves money." }
+      - { id: o2, text: "Random administrator passwords and host-based firewall by group policy", why: "Two policies for all computers. Test on five computers first." }
+      - { id: o3, text: "Five alerts on the existing log server, with a person responsible for each day", why: "Everything is there already. One day of work." }
+      - { id: o4, text: "Patch deadlines: 7 days for systems reachable from the internet, 30 for all others, with a report", why: "It needs an agreement and maintenance windows, and then it works permanently." }
+      - { id: o5, text: "Divide the network: web server, office, servers, guests, with rules at the passages", why: "Great effect, but it needs planning, tests and an interruption." }
+  - kind: select
+    id: limits
+    title: "What do you say honestly?"
+    instructions: "Select the THREE statements that belong in your report to the management."
+    guided: "Which measures have limits, and what remains?"
+    hint: "Be careful with 'never' and 'completely'."
+    points: 3
+    choose: 3
+    options:
+      - { id: l1, text: "Patching does not help against gaps for which there is no patch yet. This is why we need several layers", correct: true, why: "Zero-days remain possible." }
+      - { id: l2, text: "Without somebody who looks at the alerts every day, monitoring is worthless", correct: true, why: "This was exactly the problem: the entries existed." }
+      - { id: l3, text: "The measures reduce the probability and the harm. A remaining risk stays", correct: true, why: "The management has to know and accept it." }
+      - { id: l4, text: "After these measures, an attack is impossible", correct: false, why: "Nobody can promise this." }
+      - { id: l5, text: "Segmentation closes the gap in the web server", correct: false, why: "It limits the consequences. Only the patch closes the gap." }
+  - kind: match
+    id: measure
+    title: "How do you measure success?"
+    instructions: "Assign the figure that shows whether each measure works."
+    guided: "A good figure can be measured every month and has a target."
+    hint: "'No incidents' is not a good figure, because it can also be luck."
+    points: 4
+    options:
+      - { id: f1, label: "Average days until a critical patch is installed" }
+      - { id: f2, label: "Hours until an exercise attack is noticed" }
+      - { id: f3, label: "Number of devices without an owner in the inventory" }
+      - { id: f4, label: "Computers on which the policy is not active" }
+      - { id: f5, label: "Number of virus scanners bought" }
+    items:
+      - { id: k1, text: "Patching", accept: [f1], why: "Today about 120 days, target 7." }
+      - { id: k2, text: "Monitoring", accept: [f2], why: "Test it with a harmless exercise, for example a new administrator account." }
+      - { id: k3, text: "Decommissioning", accept: [f3], why: "Devices without an owner are the FS-OLDs of tomorrow." }
+      - { id: k4, text: "Host-based firewall and passwords", accept: [f4], why: "Enforcement shows which computers deviate." }
+solution: |
+  **Six steps, six techniques.** Each single one would have made the attack smaller or stopped it. None of them needs a new product.
+
+  | Measure | Effort | Effect |
+  |---|---|---|
+  | Switch off FS-OLD | 1 hour | 200,000 documents less at risk |
+  | Passwords and host firewall by policy | 1 to 2 days with a test | Spread from computer to computer stopped |
+  | Five alerts | 1 day, then 30 minutes daily | From 19 days to hours |
+  | Patch deadlines | Agreement, permanently | Way in closed |
+  | Segmentation | 2 to 4 weeks | Web server and office separated |
+
+  **The order can be discussed.** Alerts could also come before the policies. What matters is the principle: quick, cheap and effective first, and the large project carefully afterwards. Until then, *one* firewall rule between web server and office can already bridge the gap.
+
+  **What the management has to provide:** time. Two administrators with full calendars will not manage the daily half hour if nobody takes something else off their hands.
+mistakes:
+  - "Beginning with the network project because it is the 'proper' solution. For weeks, nothing would then get better."
+  - "Buying a product. Not a single step of the attack failed because of a missing product."
+  - "Recommending disk encryption. It is sensible, but it would not have stopped a single step here, because all systems were running."
+  - "Promising that it will never happen again."
+lessons: [2.5-maintain-and-harden, 2.5-limit-and-separate]

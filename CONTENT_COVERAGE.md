@@ -6,15 +6,15 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 
 | Measure | Now |
 |---|---|
-| Topics taught | 487 / 797 (61%) |
-| Objectives with every topic taught | 17 / 28 (61%) |
-| Lessons | 66 (135,194 words) |
-| Practice questions | 517 / 2000 (26%) |
-| Flashcards | 622 / 800 (78%) |
-| Performance-based questions | 26 / 100 (26%) |
-| Laboratories | 23 / 50 (46%) |
+| Topics taught | 507 / 797 (64%) |
+| Objectives with every topic taught | 18 / 28 (64%) |
+| Lessons | 68 (139,432 words) |
+| Practice questions | 541 / 2000 (27%) |
+| Flashcards | 649 / 800 (81%) |
+| Performance-based questions | 27 / 100 (27%) |
+| Laboratories | 24 / 50 (48%) |
 | Acronyms listed with official expansion | 327 / 327 (100%) |
-| Acronyms with a full encyclopedia entry | 206 / 327 (63%) |
+| Acronyms with a full encyclopedia entry | 209 / 327 (64%) |
 
 | Objective | PDF page | Status | Topics taught | Questions | Cards | PBQs | Labs |
 |---|---|---|---|---|---|---|---|
@@ -26,7 +26,7 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 | 2.2 Explain common threat vectors and attack surfaces. | 6 | validated | 32/32 | 33 | 34 | 2 | 1 |
 | 2.3 Explain various types of vulnerabilities. | 7 | validated | 29/29 | 28 | 33 | 1 | 1 |
 | 2.4 Given a scenario, analyze indicators of malicious activity. | 7 | validated | 47/47 | 38 | 51 | 2 | 1 |
-| 2.5 Explain the purpose of mitigation techniques used to secure the enterprise. | 7 | not started | 0/20 | 0 | 0 | 0 | 0 |
+| 2.5 Explain the purpose of mitigation techniques used to secure the enterprise. | 7 | validated | 20/20 | 24 | 27 | 1 | 1 |
 | 3.1 Compare and contrast security implications of different architecture models. | 8 | not started | 0/35 | 0 | 0 | 0 | 0 |
 | 3.2 Given a scenario, apply security principles to secure enterprise infrastructure. | 8 | not started | 0/34 | 0 | 0 | 0 | 0 |
 | 3.3 Compare and contrast concepts and strategies to protect data. | 9 | not started | 0/30 | 0 | 0 | 0 | 0 |
@@ -48,8 +48,6 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 | 5.6 Given a scenario, implement security awareness practices. | 16 | not started | 0/22 | 0 | 0 | 0 | 0 |
 
 ## Topics not taught yet
-
-**2.5** (20): all topics
 
 **3.1** (35): all topics
 

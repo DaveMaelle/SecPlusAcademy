@@ -1,0 +1,35 @@
+id: hardening-order
+title: A new device on its way into the network
+alt: Left to right, a new device passes three stages. In the separate setup network, unnecessary software is removed, patches are installed, default passwords are changed, ports and protocols are disabled. Then protection is switched on, host-based firewall, endpoint protection with HIPS, and encryption. Then it is checked against the baseline, and only then does it enter the production network, where enforcement keeps it that way.
+width: 760
+height: 340
+zones:
+  - { id: z1, label: "SETUP NETWORK, NO INTERNET", x: 8, y: 8, w: 508, h: 324 }
+  - { id: z2, label: "PRODUCTION", x: 530, y: 8, w: 222, h: 324, tone: accent }
+nodes:
+  - { id: a1, label: "Remove software", sub: "only what is needed", x: 24, y: 44, w: 216, h: 52, tone: four }
+  - { id: a2, label: "Install patches", sub: "from an internal source", x: 24, y: 114, w: 216, h: 52, tone: four }
+  - { id: a3, label: "Default passwords", sub: "different for each device", x: 24, y: 184, w: 216, h: 52, tone: four }
+  - { id: a4, label: "Ports, protocols off", sub: "Telnet, SMB 1, USB", x: 24, y: 254, w: 216, h: 52, tone: four }
+  - { id: b1, label: "Host-based firewall", sub: "deny incoming", x: 284, y: 44, w: 216, h: 52, tone: two }
+  - { id: b2, label: "Endpoint protection, HIPS", sub: "reports centrally", x: 284, y: 114, w: 216, h: 52, tone: two }
+  - { id: b3, label: "Encryption", sub: "key stored centrally", x: 284, y: 184, w: 216, h: 52, tone: two }
+  - { id: ch, label: "Check", sub: "scan against the baseline", x: 284, y: 254, w: 216, h: 52, tone: three }
+  - { id: p, label: "In operation", sub: "one task per server", x: 546, y: 254, w: 190, h: 52, tone: plain }
+  - { id: en, label: "Enforcement", sub: "corrects deviations", x: 546, y: 149, w: 190, h: 52, tone: one }
+  - { id: mo, label: "Monitoring", sub: "reports silence as well", x: 546, y: 44, w: 190, h: 52, tone: one }
+edges:
+  - { id: e0, from: a1, to: a2 }
+  - { id: e1, from: a2, to: a3 }
+  - { id: e2, from: a3, to: a4 }
+  - { id: e3, from: a4, to: b1, via: [[262, 280], [262, 70]] }
+  - { id: e4, from: b1, to: b2 }
+  - { id: e5, from: b2, to: b3 }
+  - { id: e6, from: b3, to: ch }
+  - { id: e7, from: ch, to: p }
+  - { id: e8, from: en, to: p }
+steps:
+  - { title: "1. Make it smaller", text: "First remove, patch, change passwords and turn off what is not needed.", show: [z1, a1, e0, a2, e1, a3, e2, a4] }
+  - { title: "2. Switch protection on", text: "Then add firewall, endpoint protection and encryption.", show: [z1, a4, e3, b1, e4, b2, e5, b3] }
+  - { title: "3. Check, then move", text: "Only a device that passes the check enters the production network.", show: [b3, e6, ch, e7, p, z2] }
+  - { title: "4. Keep it that way", text: "Enforcement and monitoring make sure that it is still true next year.", show: [z2, p, en, e8, mo] }

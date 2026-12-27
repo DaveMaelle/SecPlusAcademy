@@ -1,0 +1,121 @@
+id: pbq-2.5-harden-a-workstation
+kind: pbq
+objective: "2.5"
+title: "Harden a workstation and read its rules"
+topics:
+  - 2.5/hardening-techniques
+  - 2.5/hardening-techniques/disabling-ports-protocols
+  - 2.5/hardening-techniques/removal-of-unnecessary-software
+  - 2.5/hardening-techniques/host-based-firewall
+  - 2.5/access-control/access-control-list
+  - 2.5/access-control/permissions
+difficulty: 4
+minutes: 14
+goals:
+  - Assign findings on a computer to the right hardening technique
+  - Find mistakes in a rule list and in permissions
+scenario: |
+  Juniper Architects wants to hand out 60 new computers. You check the first one before it becomes the template. The computer needs: office programs, the drawing program, access to the file server (10.40.0.10, port 445), and web access. It is managed from 10.90.0.0/24.
+evidence:
+  - type: table
+    title: "Findings of the check"
+    columns: ["No.", "Finding"]
+    rows:
+      - ["1", "Installed: trial version of a virus scanner, 3 games, an FTP server, the drawing program, office programs"]
+      - ["2", "Services running: Telnet, SMB version 1, remote registry"]
+      - ["3", "Local administrator: password 'Welcome2026', the same on all computers"]
+      - ["4", "Disk: not encrypted"]
+      - ["5", "Updates: 14 missing, two of them critical"]
+      - ["6", "Project folder: 'Everyone: full control'"]
+  - type: log
+    title: "Host-based firewall, incoming (first match counts)"
+    body: |
+      10  allow  any             any port
+      20  allow  10.90.0.0/24    port 5986   (management)
+      30  deny   any             any port    log
+tasks:
+  - kind: match
+    id: tech
+    title: "Which technique corrects it?"
+    instructions: "Assign the technique to each finding."
+    guided: "One technique for each finding."
+    hint: "Finding 6 is not one of the seven hardening techniques, but belongs to access control."
+    points: 6
+    options:
+      - { id: rem, label: "Removal of unnecessary software" }
+      - { id: dis, label: "Disabling ports and protocols" }
+      - { id: pwd, label: "Default password change, different for each device" }
+      - { id: enc, label: "Encryption" }
+      - { id: pat, label: "Patching" }
+      - { id: per, label: "Permissions according to least privilege" }
+      - { id: seg, label: "Segmentation" }
+    items:
+      - { id: f1, text: "Finding 1", accept: [rem], why: "Games, trial version and FTP server are not needed. The trial version is replaced by the company's own protection." }
+      - { id: f2, text: "Finding 2", accept: [dis], why: "None of the three services is needed, and all are popular targets." }
+      - { id: f3, text: "Finding 3", accept: [pwd], why: "One computer would be enough to open all 60." }
+      - { id: f4, text: "Finding 4", accept: [enc], why: "A stolen computer would reveal all drawings." }
+      - { id: f5, text: "Finding 5", accept: [pat], why: "Two critical gaps are open." }
+      - { id: f6, text: "Finding 6", accept: [per], why: "Rights belong to the project group and not to everybody." }
+  - kind: select
+    id: acl
+    title: "Read the firewall rules"
+    instructions: "Select the TWO statements that are right."
+    guided: "Go through the rules with an example: a neighboring computer connects to port 445."
+    hint: "How often is rule 30 reached?"
+    points: 3
+    choose: 2
+    options:
+      - { id: a1, text: "Rule 10 permits everything, so rules 20 and 30 are never reached", correct: true, why: "The first match counts, and rule 10 matches everything." }
+      - { id: a2, text: "Without rule 10, only the management network could establish connections to the computer", correct: true, why: "Rule 20 permits 10.90.0.0/24, and rule 30 denies the rest." }
+      - { id: a3, text: "Rule 30 protects the computer from its neighbors", correct: false, why: "It would, if it were ever reached." }
+      - { id: a4, text: "Without rule 10, the user could no longer open files on the file server", correct: false, why: "These connections are OUTGOING. The rules concern incoming ones. Answers to connections of one's own are permitted." }
+  - kind: match
+    id: perm
+    title: "Rights for the project folder"
+    instructions: "Assign the right that each group should receive."
+    guided: "What does the group need for its work, and not more?"
+    hint: "Interns are supposed to look at drawings, but not to change them."
+    points: 4
+    options:
+      - { id: rw, label: "Read and write" }
+      - { id: r, label: "Read" }
+      - { id: no, label: "No access" }
+      - { id: full, label: "Full control" }
+    items:
+      - { id: g1, text: "Project team", accept: [rw], why: "They work on the drawings. Changing permissions is not part of it." }
+      - { id: g2, text: "Interns of the project", accept: [r], why: "They only look at them." }
+      - { id: g3, text: "Accounting", accept: [no], why: "No task requires access." }
+      - { id: g4, text: "Two named administrators of the file server", accept: [full], why: "They assign rights, with separate administrator accounts." }
+  - kind: order
+    id: roll
+    title: "From the first computer to all 60"
+    instructions: "Put the steps in the right order."
+    guided: "First make it right, then check, then multiply, then keep it that way."
+    hint: "The template is created only when the check has been passed."
+    points: 5
+    items:
+      - { id: o1, text: "Remove software and services, install updates, set passwords, firewall, encryption and rights", why: "The first computer reaches the target state." }
+      - { id: o2, text: "Check with a scan against the baseline", why: "It shows what was forgotten." }
+      - { id: o3, text: "Let three users test it for a week", why: "It shows whether people can work with it." }
+      - { id: o4, text: "Create the template, and set up the other computers with it", why: "All 60 are identical, and nothing is forgotten." }
+      - { id: o5, text: "Include them in patch management and configuration enforcement", why: "So that they still look like this in a year." }
+solution: |
+  **Findings:** software, protocols, passwords, encryption, patches, permissions. Six findings, six techniques.
+
+  **Firewall:** delete rule 10. Then only management comes in. File server and web still work, because the user's computer establishes these connections *itself*.
+
+  | Before | After |
+  |---|---|
+  | 10 allow any | deleted |
+  | 20 allow 10.90.0.0/24 port 5986 | remains |
+  | 30 deny any, log | remains, and now takes effect |
+
+  **How did rule 10 get there?** Probably somebody wanted to "quickly test something". This is why the check belongs in the procedure, and enforcement after it.
+
+  **Why three users for a week?** The strictest computer is useless if the drawing program does not start. Better to find that out on three computers than on 60.
+mistakes:
+  - "Placing rule 30 further up. Then management would be excluded as well."
+  - "Adding a rule for port 445 incoming. The computer is a client and does not offer any files."
+  - "Giving the project team 'full control'. They could then change the permissions themselves."
+  - "Creating the template before the check. Every mistake would exist 60 times."
+lessons: [2.5-maintain-and-harden, 2.5-limit-and-separate]

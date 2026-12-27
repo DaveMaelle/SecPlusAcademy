@@ -1,0 +1,26 @@
+id: mitigation-against-steps
+title: Where does each technique break the chain?
+alt: Four steps of an attack from left to right, get in, start, gain rights, spread and take data. Below each step stand the mitigation techniques that make it harder. Getting in is made harder by patching, disabled ports and changed default passwords. Starting is made harder by the application allow list and endpoint protection. Gaining rights is made harder by least privilege and permissions. Spreading is made harder by segmentation, isolation and host-based firewalls. Monitoring runs along below all of them.
+width: 760
+height: 360
+nodes:
+  - { id: s1, label: "1. Get in", sub: "gap, open port", x: 10, y: 14, w: 170, h: 58, tone: four }
+  - { id: s2, label: "2. Start", sub: "run malware", x: 202, y: 14, w: 170, h: 58, tone: four }
+  - { id: s3, label: "3. Gain rights", sub: "administrator", x: 394, y: 14, w: 170, h: 58, tone: four }
+  - { id: s4, label: "4. Spread, take data", sub: "to further systems", x: 586, y: 14, w: 166, h: 58, tone: four }
+  - { id: m1, label: "Patching", sub: "ports, default passwords", x: 10, y: 124, w: 170, h: 58, tone: two }
+  - { id: m2, label: "Allow list", sub: "endpoint protection", x: 202, y: 124, w: 170, h: 58, tone: two }
+  - { id: m3, label: "Least privilege", sub: "permissions", x: 394, y: 124, w: 170, h: 58, tone: two }
+  - { id: m4, label: "Segmentation", sub: "isolation, host firewall", x: 586, y: 124, w: 166, h: 58, tone: two }
+  - { id: n1, label: "Decommissioning", sub: "what is gone needs no protection", x: 10, y: 212, w: 362, h: 52, tone: one }
+  - { id: n2, label: "Encryption", sub: "stolen data remains unreadable", x: 394, y: 212, w: 358, h: 52, tone: one }
+  - { id: mo, label: "Monitoring and configuration enforcement", sub: "notice when a step succeeds or a protection disappears", x: 10, y: 294, w: 742, h: 52, tone: accent }
+edges:
+  - { id: e1, from: s1, to: s2 }
+  - { id: e2, from: s2, to: s3 }
+  - { id: e3, from: s3, to: s4 }
+steps:
+  - { title: "1. The attack", text: "Almost every attack goes through these steps. One broken link is enough.", show: [s1, e1, s2, e2, s3, e3, s4] }
+  - { title: "2. One technique for each step", text: "Close ways in, stop unknown programs, limit rights, separate networks.", show: [s1, m1, s2, m2, s3, m3, s4, m4] }
+  - { title: "3. Before and after", text: "What has been switched off cannot be attacked. What is encrypted remains unreadable after a theft.", show: [n1, n2] }
+  - { title: "4. Keep watching", text: "Monitoring notices what gets through, and enforcement brings settings back.", show: [mo, m1, m2, m3, m4] }

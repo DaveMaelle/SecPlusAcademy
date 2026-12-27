@@ -1,0 +1,406 @@
+- id: q-2.5-001
+  topics: [2.5/segmentation]
+  lesson: 2.5-limit-and-separate#segmentation
+  style: control-selection
+  difficulty: 3
+  seconds: 75
+  scenario: "A worm spread from reception to production, the telephones and the backup within 30 minutes. All of them were in one network."
+  stem: "Which measure would have limited the harm MOST?"
+  choices:
+    - { id: a, text: "Network sections with rules at the passages", correct: true, why: "The worm would have found only the computers of its own section." }
+    - { id: b, text: "A faster internet connection", why: "The spread took place inside the company.", tempting: "It would make work easier.", when: "It is right for slow downloads." }
+    - { id: c, text: "A longer password for the wireless network", why: "The worm used a gap and no password.", tempting: "It protects against strangers.", when: "It is right against foreign devices." }
+    - { id: d, text: "A block list for websites", why: "No website was involved in the spread.", tempting: "It stops known malicious pages.", when: "It is right against phishing pages." }
+  explanation: "Segmentation consists of dividing and controlling. If everything is permitted between the sections, the worm needs only one hop more. The gap itself still has to be closed."
+  clues: ["'in one network'", "'spread'"]
+  misconception: segmentation-vs-isolation
+  refs: [comptia-sy0-701]
+- id: q-2.5-002
+  topics: [2.5/segmentation, 2.5/isolation]
+  lesson: 2.5-limit-and-separate#isolation
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  scenario: "System 1 has to deliver data to exactly one server. System 2 is used to examine malware, and must have no connection to anything."
+  stem: "Which measures fit?"
+  choices:
+    - { id: a, text: "1: isolation. 2: segmentation", why: "It is exactly the other way round.", tempting: "Both techniques separate.", when: "It is right if the requirements are exchanged." }
+    - { id: b, text: "Both: encryption", why: "It does not separate systems from each other.", tempting: "It protects the transfer.", when: "It is right for confidentiality on the way." }
+    - { id: c, text: "1: segmentation. 2: isolation", correct: true, why: "The first needs a controlled passage, and the second none." }
+    - { id: d, text: "Both: decommissioning", why: "Both systems are still needed.", tempting: "It would remove every risk.", when: "It is right for systems that nobody needs." }
+  explanation: "Segmentation is a building with doors and badges, and isolation a room without a door. Neither closes a gap, but both make the way to it harder."
+  clues: ["'exactly one server'", "'no connection to anything'"]
+  misconception: segmentation-vs-isolation
+  refs: [comptia-sy0-701]
+- id: q-2.5-003
+  topics: [2.5/isolation]
+  lesson: 2.5-limit-and-separate#isolation
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "A laptop was infected with malware. The team wants to examine it later."
+  stem: "What is the BEST immediate measure?"
+  choices:
+    - { id: a, text: "Decommission it, and dispose of it", why: "The evidence would be destroyed.", tempting: "It would be gone from the network.", when: "It is right for devices that are no longer needed." }
+    - { id: b, text: "Isolate it, and leave it switched on", correct: true, why: "It can no longer spread anything, and the memory is kept." }
+    - { id: c, text: "Give it to another employee", why: "The malware would move along with it.", tempting: "The device would still be used.", when: "It is not right in any case." }
+    - { id: d, text: "Encrypt its disk", why: "The malware would continue to run.", tempting: "Encryption is a protective measure.", when: "It is right against loss and theft." }
+  explanation: "Isolation is both a permanent measure for systems that cannot be protected and an immediate one in an incident. Think of cable and wireless."
+  clues: ["'infected'", "'examine it later'"]
+  misconception: pull-the-plug-first
+  refs: [comptia-sy0-701]
+- id: q-2.5-004
+  topics: [2.5/access-control/access-control-list, 2.5/access-control]
+  lesson: 2.5-limit-and-separate#access-control-list-acl
+  style: config-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\n10 permit tcp 10.20.0.0/24 any eq 443\n20 deny   tcp host 10.20.0.15 any eq 443\n30 deny   ip  any any\n```\n\nThe computer 10.20.0.15 is not supposed to have access to websites, but it does."
+  stem: "What is the reason?"
+  choices:
+    - { id: a, text: "Rule 30 permits everything that is left over", why: "It denies everything that is left over.", tempting: "The word 'any' appears twice.", when: "It is right for 'permit ip any any'." }
+    - { id: b, text: "A computer cannot be named in an access list", why: "The word 'host' names exactly one computer.", tempting: "Often whole networks are named.", when: "It is not right." }
+    - { id: c, text: "Port 443 cannot be denied", why: "Every port can be denied by a rule.", tempting: "It is needed almost everywhere.", when: "It is not right." }
+    - { id: d, text: "Rule 10 matches first, so rule 20 is never reached", correct: true, why: "The list is processed from top to bottom, and the first match counts." }
+  explanation: "The more specific rule has to come first: put rule 20 in front of rule 10. Rules that can never match are a sign of an order that has grown over time."
+  clues: ["order of the rules"]
+  misconception: allow-any-convenience
+  refs: [comptia-sy0-701]
+- id: q-2.5-005
+  topics: [2.5/access-control/permissions]
+  lesson: 2.5-limit-and-separate#permissions
+  style: config-interpretation
+  difficulty: 3
+  seconds: 75
+  scenario: "```\n-rwxrwxrwx  1 app  app  9120  config.php\n```\n\nThe file contains the password for the database."
+  stem: "What is the problem, and what is the BEST correction?"
+  choices:
+    - { id: a, text: "The file is too large; compress it", why: "The size is not a security problem.", tempting: "It contains 9,120 bytes.", when: "It is right for a lack of space." }
+    - { id: b, text: "Everybody may read and change it; use 640", correct: true, why: "777 opens the file to every account on the server." }
+    - { id: c, text: "The owner has no rights; give him 777", why: "He already has all the rights.", tempting: "The owner is named.", when: "It is not right in any case." }
+    - { id: d, text: "The file is hidden; rename it", why: "It is visible, as the listing shows.", tempting: "Names of hidden files begin with a dot.", when: "It is not right here." }
+  explanation: "600 or 640 fit here. In addition, a password belongs in a vault and not in a file. Whoever sets 777 because something does not work has not found the missing right."
+  clues: ["'rwxrwxrwx'"]
+  misconception: least-privilege-once
+  refs: [comptia-sy0-701]
+- id: q-2.5-006
+  topics: [2.5/access-control]
+  lesson: 2.5-limit-and-separate#access-control
+  style: definition
+  difficulty: 1
+  seconds: 45
+  stem: "Which statement describes the purpose of access control as a mitigation technique BEST?"
+  choices:
+    - { id: a, text: "It speeds up the network by reducing the number of users", why: "It has no influence on the speed of a network.", tempting: "Fewer users could mean less load.", when: "It is right for more bandwidth." }
+    - { id: b, text: "It repairs damaged files", why: "This is the task of a backup and restoration.", tempting: "It protects files from changes.", when: "It is right for a restoration." }
+    - { id: c, text: "It decides who may do what with which object", correct: true, why: "A mistake or a break-in then reaches only part of the data." }
+    - { id: d, text: "It removes gaps from software", why: "This is done by patches from the manufacturer.", tempting: "Both reduce risks.", when: "It is right for patching." }
+  explanation: "Access control lists and permissions are the tools with which the decision is carried out on the network and in the file system."
+  clues: ["'purpose'"]
+  misconception: mitigation-means-closed
+  refs: [comptia-sy0-701]
+- id: q-2.5-007
+  topics: [2.5/application-allow-list]
+  lesson: 2.5-limit-and-separate#application-allow-list
+  style: control-selection
+  difficulty: 3
+  seconds: 75
+  scenario: "Cash registers are supposed to run one single program. New malware that no scanner knows yet must not be able to start."
+  stem: "Which technique fits BEST?"
+  choices:
+    - { id: a, text: "Application allow list", correct: true, why: "Whatever is not approved does not start, whether it is known or not." }
+    - { id: b, text: "Block list with known malware", why: "New malware is not on the list yet.", tempting: "It stops many known programs.", when: "It is right for computers on which many programs are tried out." }
+    - { id: c, text: "Monitoring with a monthly report", why: "It does not prevent anything and comes late.", tempting: "It would show the start of a program.", when: "It is right for recognizing something afterwards." }
+    - { id: d, text: "Encryption of the disk", why: "Malware starts on an open disk as well.", tempting: "It protects data in case of theft.", when: "It is right for a stolen device." }
+  explanation: "The fewer programs a device needs, the easier an allow list is to maintain. Also restrict permitted tools that can be misused, such as command lines."
+  clues: ["'one single program'", "'no scanner knows yet'"]
+  misconception: allow-vs-block-list
+  refs: [comptia-sy0-701, nist-sp-800-167]
+- id: q-2.5-008
+  topics: [2.5/application-allow-list]
+  lesson: 2.5-limit-and-separate#worked-examples
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  scenario: "A company switched on an allow list for all 80 computers in one day. The design department cannot work any more."
+  stem: "What would have been the better procedure?"
+  choices:
+    - { id: a, text: "Permit all programs for all computers", why: "The list would then have no effect.", tempting: "Nobody would complain.", when: "It is not suitable." }
+    - { id: b, text: "Forbid the design department to complain", why: "The work would still not get done.", tempting: "It would be quiet.", when: "It is not right." }
+    - { id: c, text: "Introduce the list only on the manager's computer", why: "The other computers would remain unprotected.", tempting: "It would be a small beginning.", when: "It is right as a first test, but not as the final state." }
+    - { id: d, text: "First only record what would be blocked", correct: true, why: "Then approve what is needed, and switch it on step by step." }
+  explanation: "A quick way of requesting new programs belongs with it. Otherwise, people look for ways around the list, and shadow IT arises."
+  clues: ["'in one day'"]
+  misconception: allow-vs-block-list
+  refs: [comptia-sy0-701]
+- id: q-2.5-009
+  topics: [2.5/least-privilege]
+  lesson: 2.5-limit-and-separate#least-privilege
+  style: scenario
+  difficulty: 3
+  seconds: 75
+  scenario: "An SQL injection in a shop's search field allows an attacker to delete all orders."
+  stem: "Which measure would have prevented the DELETION, even with the gap still open?"
+  choices:
+    - { id: a, text: "A longer password for the database", why: "The application is already logged in.", tempting: "It protects against guessing.", when: "It is right against foreign logins." }
+    - { id: b, text: "A database account for the search that may only read", correct: true, why: "The attacker has only the rights of the account." }
+    - { id: c, text: "A larger disk", why: "It has no influence on rights.", tempting: "It would offer space for backups.", when: "It is right for a lack of space." }
+    - { id: d, text: "A second web server", why: "It would use the same database.", tempting: "It increases availability.", when: "It is right for more load." }
+  explanation: "Least privilege limits the harm of every attack, including those that nobody has thought of. The gap still has to be corrected with prepared statements."
+  clues: ["'even with the gap still open'"]
+  misconception: least-privilege-once
+  refs: [comptia-sy0-701]
+- id: q-2.5-010
+  topics: [2.5/least-privilege]
+  lesson: 2.5-limit-and-separate#least-privilege
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "An administrator uses his administrator account for email and surfing as well, because it is more convenient."
+  stem: "What is the MAIN risk?"
+  choices:
+    - { id: a, text: "He receives more advertising", why: "This has nothing to do with rights.", tempting: "He uses the internet more.", when: "It is not a security risk of this kind." }
+    - { id: b, text: "His mailbox becomes full more quickly", why: "The size does not depend on rights.", tempting: "He receives many messages.", when: "It is not a security risk." }
+    - { id: c, text: "Malware would get administrator rights", correct: true, why: "It could turn off protection and spread further." }
+    - { id: d, text: "The internet becomes slower", why: "Rights have no influence on speed.", tempting: "He does cause traffic.", when: "It is not a security risk." }
+  explanation: "Two accounts are the solution: an ordinary one for daily work, and a separate one for administration, with a second factor and without mail."
+  clues: ["'administrator account for email'"]
+  misconception: least-privilege-once
+  refs: [comptia-sy0-701]
+- id: q-2.5-011
+  topics: [2.5/patching]
+  lesson: 2.5-maintain-and-harden#patching
+  style: best-answer
+  difficulty: 2
+  seconds: 60
+  stem: "Which mitigation technique removes the CAUSE of a known software gap?"
+  choices:
+    - { id: a, text: "Monitoring", why: "It notices the use of the gap.", tempting: "It reduces the harm.", when: "It is right for recognizing attacks." }
+    - { id: b, text: "Segmentation", why: "It makes the way to the gap harder.", tempting: "It limits the spread.", when: "It is right if no patch exists." }
+    - { id: c, text: "Encryption", why: "It protects data and does not change the program.", tempting: "It reduces the consequences of theft.", when: "It is right for confidentiality." }
+    - { id: d, text: "Patching", correct: true, why: "The faulty part of the program is replaced." }
+  explanation: "The other techniques reduce probability or harm. If a patch is not possible, they are the right substitute, but the gap remains open."
+  clues: ["'CAUSE'"]
+  misconception: mitigation-means-closed
+  refs: [comptia-sy0-701, nist-sp-800-40r4]
+- id: q-2.5-012
+  topics: [2.5/patching]
+  lesson: 2.5-maintain-and-harden#patching
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  scenario: "The patch management reports that an update was distributed to 200 servers. A scan still finds the gap on 38 of them."
+  stem: "What should be checked FIRST?"
+  choices:
+    - { id: a, text: "Whether the servers were restarted", correct: true, why: "Distributed does not mean installed and effective." }
+    - { id: b, text: "Whether the scanner should be switched off", why: "It found a genuine difference.", tempting: "Scanners do make mistakes.", when: "It is right only if a mistake has been proven." }
+    - { id: c, text: "Whether the 38 servers should be renamed", why: "The name has no influence on the update.", tempting: "It would change the report.", when: "It is not suitable." }
+    - { id: d, text: "Whether the update should be uninstalled everywhere", why: "The 162 others would become vulnerable again.", tempting: "Updates can cause problems.", when: "It is right if the update does harm." }
+  explanation: "Many updates take effect only after a restart of the system or service. A new scan after the deadline belongs to every round of patches."
+  clues: ["'distributed'", "'still finds'"]
+  misconception: mitigation-means-closed
+  refs: [comptia-sy0-701]
+- id: q-2.5-013
+  topics: [2.5/encryption, 2.5/hardening-techniques/encryption]
+  lesson: 2.5-maintain-and-harden#encryption
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "All laptops have full disk encryption. The management asks which danger is reduced by it."
+  stem: "What is the BEST answer?"
+  choices:
+    - { id: a, text: "Ransomware can no longer encrypt any files", why: "It works on the open system and encrypts them once more.", tempting: "The word encryption appears in both.", when: "It is not right." }
+    - { id: b, text: "The data of a lost, switched-off laptop is unreadable", correct: true, why: "Without the key, the disk contains only meaningless characters." }
+    - { id: c, text: "Employees can no longer delete files by mistake", why: "Deletion is still possible for every user.", tempting: "It protects the data.", when: "It is right for a backup." }
+    - { id: d, text: "Phishing messages are recognized", why: "It has nothing to do with messages.", tempting: "It is a protective measure.", when: "It is right for a mail filter." }
+  explanation: "While the device is running and unlocked, the data is open. So a short lock time belongs with it, and a central place for the recovery keys."
+  clues: ["'full disk encryption'"]
+  misconception: encryption-stops-all
+  refs: [comptia-sy0-701]
+- id: q-2.5-014
+  topics: [2.5/monitoring]
+  lesson: 2.5-maintain-and-harden#monitoring
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "An attacker was in a network for 19 days. All of his actions are in the logs, but nobody looked at them."
+  stem: "What was missing?"
+  choices:
+    - { id: a, text: "More disk space for the logs", why: "The entries were there and complete.", tempting: "Logs need space.", when: "It is right if entries are overwritten too early." }
+    - { id: b, text: "Encryption of the logs", why: "It would not have made anybody look.", tempting: "Logs should be protected.", when: "It is right against reading by strangers." }
+    - { id: c, text: "Alerts that somebody follows up", correct: true, why: "Recording alone does not notice anything." }
+    - { id: d, text: "A second internet connection", why: "It has no influence on recognition.", tempting: "It increases availability.", when: "It is right against the failure of a line." }
+  explanation: "Monitoring does not prevent the attack, but it shortens the time, and with it the harm. A few good alerts are better than hundreds that nobody reads."
+  clues: ["'nobody looked at them'"]
+  misconception: mitigation-means-closed
+  refs: [comptia-sy0-701]
+- id: q-2.5-015
+  topics: [2.5/configuration-enforcement]
+  lesson: 2.5-maintain-and-harden#configuration-enforcement
+  style: scenario
+  difficulty: 3
+  seconds: 75
+  scenario: "A user turns off the firewall on his laptop. Half an hour later, it is on again without anybody having intervened, and the IT department receives a message."
+  stem: "Which technique is at work?"
+  choices:
+    - { id: a, text: "Decommissioning", why: "The laptop is still in use and is not disposed of.", tempting: "It changes the state of a device.", when: "It is right for disposal." }
+    - { id: b, text: "Application allow list", why: "It controls the start of programs.", tempting: "It also limits users.", when: "It is right for unapproved programs." }
+    - { id: c, text: "Segmentation", why: "It divides networks and does not reset settings.", tempting: "The firewall belongs to the network.", when: "It is right for limiting spread." }
+    - { id: d, text: "Configuration enforcement", correct: true, why: "The deviation from the target state is corrected automatically." }
+  explanation: "The baseline is the plan, and enforcement makes sure that it is kept to. The message matters as well: ask why the user did it."
+  clues: ["'on again without anybody'"]
+  misconception: baseline-finished
+  refs: [comptia-sy0-701]
+- id: q-2.5-016
+  topics: [2.5/decommissioning]
+  lesson: 2.5-maintain-and-harden#decommissioning
+  style: first-action
+  difficulty: 4
+  seconds: 90
+  scenario: "A scan finds a server that nobody knows. It has had no updates for four years, and is connected to the network."
+  stem: "Which procedure is BEST?"
+  choices:
+    - { id: a, text: "Look for the owner, and separate it for now", correct: true, why: "It reduces the risk at once, and nothing that is needed is destroyed." }
+    - { id: b, text: "Switch it off and throw it away at once", why: "Something could depend on it, and the data would not have been erased.", tempting: "The risk would be gone.", when: "It is right after the waiting period and a proper erasure." }
+    - { id: c, text: "Leave it alone, because it still works", why: "It is an easy way in for attackers.", tempting: "Nobody has complained.", when: "It is not suitable." }
+    - { id: d, text: "Install all updates, and forget it again", why: "Nobody would be responsible any more tomorrow either.", tempting: "It would close the gaps for the moment.", when: "It is right if it is needed and gets an owner." }
+  explanation: "If nobody calls within two weeks, dispose of it properly. Also remove DNS entries, firewall rules, accounts and certificates. Decommissioning is the only protection that costs less afterwards."
+  clues: ["'nobody knows'", "'four years'"]
+  misconception: mitigation-means-closed
+  refs: [comptia-sy0-701]
+- id: q-2.5-017
+  topics: [2.5/hardening-techniques/installation-of-endpoint-protection]
+  lesson: 2.5-maintain-and-harden#installation-of-endpoint-protection
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "Of 300 computers, 287 report to the central console of the endpoint protection."
+  stem: "What should be done about the other 13?"
+  choices:
+    - { id: a, text: "Nothing, because 96% is a good value", why: "Attackers need only one unprotected computer.", tempting: "The value is high.", when: "It is right for a comparison with other companies at most." }
+    - { id: b, text: "Find them, and determine why they do not report", correct: true, why: "They could be unprotected, forgotten or already attacked." }
+    - { id: c, text: "Remove them from the list, so that the value reaches 100%", why: "The number would be better, and the risk the same.", tempting: "The report would look good.", when: "It is right only for devices that have been disposed of." }
+    - { id: d, text: "Remove the protection from the 287 as well", why: "All would then be unprotected.", tempting: "All would be treated equally.", when: "It is not right." }
+  explanation: "Silence is a sign. Compare the console with the inventory every week, and trigger an alert if a device no longer reports."
+  clues: ["'287 of 300'"]
+  misconception: mitigation-means-closed
+  refs: [comptia-sy0-701]
+- id: q-2.5-018
+  topics: [2.5/hardening-techniques/host-based-firewall]
+  lesson: 2.5-maintain-and-harden#host-based-firewall
+  style: control-selection
+  difficulty: 3
+  seconds: 75
+  scenario: "Malware spreads between office computers in the same network section. The firewall at the internet connection does not record anything."
+  stem: "Which technique stops this spread MOST directly?"
+  choices:
+    - { id: a, text: "A second firewall at the internet connection", why: "The traffic between neighbors never gets there.", tempting: "Two seem better than one.", when: "It is right against the failure of the first." }
+    - { id: b, text: "An email filter", why: "The spread runs directly from computer to computer.", tempting: "It stops a frequent way in.", when: "It is right for the first infection by mail." }
+    - { id: c, text: "A host-based firewall on each computer", correct: true, why: "It denies incoming connections directly at the target." }
+    - { id: d, text: "A longer lock time of the screen", why: "It has no influence on the network.", tempting: "It is a well-known setting.", when: "It is right for computers that are left alone, and then shorter." }
+  explanation: "Office computers have hardly anything to offer each other, so deny all incoming connections except from the management network. The rule also protects in a hotel or at home."
+  clues: ["'in the same network section'"]
+  misconception: internal-needs-no-hostfw
+  refs: [comptia-sy0-701]
+- id: q-2.5-019
+  topics: [2.5/hardening-techniques/host-based-intrusion-prevention-system, 2.5/hardening-techniques/host-based-firewall]
+  lesson: 2.5-maintain-and-harden#host-based-intrusion-prevention-system-hips
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  scenario: "Tool 1 denies a connection to port 445. Tool 2 stops a program that writes into the memory of another one."
+  stem: "Which tools are these?"
+  choices:
+    - { id: a, text: "1: HIPS. 2: host-based firewall", why: "It is exactly the other way round.", tempting: "Both run on the computer.", when: "It is right if the actions are exchanged." }
+    - { id: b, text: "1: antivirus. 2: router", why: "A router does not see the memory of a computer.", tempting: "Both are protective tools.", when: "It is not right here." }
+    - { id: c, text: "Both: application allow list", why: "It decides about the start of programs.", tempting: "It also limits programs.", when: "It is right for an unapproved program." }
+    - { id: d, text: "1: host-based firewall. 2: HIPS", correct: true, why: "The first decides by address and port, and the second by behavior." }
+  explanation: "Today, both are often a part of endpoint protection. Let a HIPS only report at first, because installation programs also behave suspiciously."
+  clues: ["'port 445'", "'writes into the memory'"]
+  misconception: internal-needs-no-hostfw
+  refs: [comptia-sy0-701]
+- id: q-2.5-020
+  topics: [2.5/hardening-techniques/disabling-ports-protocols]
+  lesson: 2.5-maintain-and-harden#disabling-ports-and-protocols
+  style: control-selection
+  difficulty: 2
+  seconds: 60
+  scenario: "A switch permits management over Telnet and SSH. Only SSH is used."
+  stem: "What is the BEST measure?"
+  choices:
+    - { id: a, text: "Turn off Telnet", correct: true, why: "An unused, unencrypted service disappears." }
+    - { id: b, text: "Assign a longer password for Telnet", why: "It would still be transmitted in readable form.", tempting: "It makes guessing harder.", when: "It is not enough with an unencrypted protocol." }
+    - { id: c, text: "Move Telnet to port 2323", why: "Scanners find it, and it remains unencrypted.", tempting: "It reduces the number of simple attempts.", when: "It is not suitable." }
+    - { id: d, text: "Leave it on, in case SSH fails", why: "The console port is available for emergencies.", tempting: "A second way seems sensible.", when: "It is right only with a protected second way." }
+  explanation: "A service that is not running cannot be attacked. Turn off the service itself and do not only block the port, because a rule can be changed again."
+  clues: ["'only SSH is used'"]
+  misconception: hide-vs-close
+  refs: [comptia-sy0-701]
+- id: q-2.5-021
+  topics: [2.5/hardening-techniques/default-password-changes]
+  lesson: 2.5-maintain-and-harden#default-password-changes
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  scenario: "On 400 computers, the local administrator has the same password. It is long and random."
+  stem: "Why is this a problem all the same?"
+  choices:
+    - { id: a, text: "Long passwords are easier to guess", why: "It is exactly the other way round.", tempting: "People like to write them down.", when: "It is not right." }
+    - { id: b, text: "Local administrators must not have a password", why: "Without one, it would be worse.", tempting: "The account could be deactivated.", when: "It is right to deactivate the account if it is not needed." }
+    - { id: c, text: "Whoever learns it from one computer has all 400", correct: true, why: "The length does not protect against reuse." }
+    - { id: d, text: "Random passwords are not permitted", why: "They are expressly recommended for such accounts.", tempting: "They are hard to remember.", when: "It is not right." }
+  explanation: "Tools give each computer its own random password, store it centrally and change it regularly. The same applies to switches, cameras and management cards."
+  clues: ["'the same password'"]
+  misconception: least-privilege-once
+  refs: [comptia-sy0-701]
+- id: q-2.5-022
+  topics: [2.5/hardening-techniques/removal-of-unnecessary-software, 2.5/hardening-techniques]
+  lesson: 2.5-maintain-and-harden#removal-of-unnecessary-software
+  style: best-answer
+  difficulty: 2
+  seconds: 60
+  scenario: "A file server contains a web server, a database and a video player that nobody uses."
+  stem: "Why should they be removed?"
+  choices:
+    - { id: a, text: "Because they slow down the internet connection", why: "Unused programs hardly cause any traffic.", tempting: "They do use memory.", when: "It is right for programs that load data." }
+    - { id: b, text: "Because each program can have gaps and needs updates", correct: true, why: "Fewer programs mean a smaller attack surface." }
+    - { id: c, text: "Because file servers may not contain more than one program", why: "There is no such rule, but one task for each server is good practice.", tempting: "Few programs are better.", when: "It is not right as a ban." }
+    - { id: d, text: "Because removed programs increase the security of the passwords", why: "There is no connection between the two.", tempting: "Both are part of hardening.", when: "It is not right." }
+  explanation: "The list of patches also becomes shorter. Best of all, unnecessary software is not installed in the first place, because the template does not contain it."
+  clues: ["'that nobody uses'"]
+  misconception: hide-vs-close
+  refs: [comptia-sy0-701]
+- id: q-2.5-023
+  topics: [2.5/hardening-techniques]
+  lesson: 2.5-maintain-and-harden#worked-examples
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  scenario: "A new server is to be hardened. At which point should it be connected to the production network?"
+  stem: "Which order is BEST?"
+  choices:
+    - { id: a, text: "Connect it, and harden it in the course of the next weeks", why: "It would be vulnerable during this time.", tempting: "It could be used sooner.", when: "It is not suitable." }
+    - { id: b, text: "Connect it, install patches from the internet, and then look for default passwords", why: "A device with a default password can be found within hours.", tempting: "Patches are important.", when: "It is right only in a separate network." }
+    - { id: c, text: "Never connect it, because it is only secure in this way", why: "Nobody could use the server for its task.", tempting: "It would indeed be hard to attack.", when: "It is right for special isolated systems." }
+    - { id: d, text: "Install and harden it in a separate network, check it, and then connect it", correct: true, why: "It is never vulnerable in the production network." }
+  explanation: "Remove, patch, change passwords, turn off, protect, encrypt, check. Do it once as a template, and nobody forgets a step any more."
+  clues: ["'at which point'"]
+  misconception: baseline-finished
+  refs: [comptia-sy0-701, cis-benchmarks]
+- id: q-2.5-024
+  topics: [2.5/monitoring, 2.5/patching, 2.5/segmentation]
+  lesson: 2.5-maintain-and-harden#worked-examples
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  scenario: "A manager says: 'We have an excellent virus scanner, so we can save ourselves updates and network separation.'"
+  stem: "What is the BEST answer?"
+  choices:
+    - { id: a, text: "Agree, because one good layer is enough", why: "No scanner recognizes everything.", tempting: "A good scanner stops a lot.", when: "It is not right for any product." }
+    - { id: b, text: "Agree, but buy a second virus scanner", why: "Both would have similar gaps and disturb each other.", tempting: "Two seem safer.", when: "It is not right as a replacement for other layers." }
+    - { id: c, text: "Disagree: every single layer has gaps", correct: true, why: "Several cover each other: if one fails, the next is still there." }
+    - { id: d, text: "Disagree: virus scanners are always useless", why: "They stop a great deal of known malware.", tempting: "They do not recognize everything.", when: "It is not right." }
+  explanation: "This is called defense in depth. The layers should be of different kinds, so that their gaps do not lie in the same place."
+  clues: ["'so we can save ourselves'"]
+  misconception: mitigation-means-closed
+  refs: [comptia-sy0-701]
