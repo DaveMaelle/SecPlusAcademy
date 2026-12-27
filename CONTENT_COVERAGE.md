@@ -9,7 +9,7 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 | Topics taught | 797 / 797 (100%) |
 | Objectives with every topic taught | 28 / 28 (100%) |
 | Lessons | 92 (190,626 words) |
-| Practice questions | 1493 / 2000 (75%) |
+| Practice questions | 1617 / 2000 (81%) |
 | Flashcards | 1032 / 800 (129%) |
 | Performance-based questions | 61 / 100 (61%) |
 | Laboratories | 38 / 50 (76%) |
@@ -22,11 +22,11 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 | 1.2 Summarize fundamental security concepts. | 4 | validated | 36/36 | 39 | 44 | 2 | 1 |
 | 1.3 Explain the importance of change management processes and the impact to security. | 5 | validated | 21/21 | 28 | 24 | 2 | 1 |
 | 1.4 Explain the importance of using appropriate cryptographic solutions. | 5 | validated | 42/42 | 65 | 54 | 3 | 2 |
-| 2.1 Compare and contrast common threat actors and motivations. | 6 | validated | 22/22 | 42 | 26 | 1 | 1 |
-| 2.2 Explain common threat vectors and attack surfaces. | 6 | validated | 32/32 | 62 | 34 | 3 | 1 |
-| 2.3 Explain various types of vulnerabilities. | 7 | validated | 29/29 | 54 | 33 | 2 | 1 |
-| 2.4 Given a scenario, analyze indicators of malicious activity. | 7 | validated | 47/47 | 80 | 51 | 3 | 2 |
-| 2.5 Explain the purpose of mitigation techniques used to secure the enterprise. | 7 | validated | 20/20 | 45 | 27 | 2 | 1 |
+| 2.1 Compare and contrast common threat actors and motivations. | 6 | validated | 22/22 | 63 | 26 | 1 | 1 |
+| 2.2 Explain common threat vectors and attack surfaces. | 6 | validated | 32/32 | 86 | 34 | 3 | 1 |
+| 2.3 Explain various types of vulnerabilities. | 7 | validated | 29/29 | 77 | 33 | 2 | 1 |
+| 2.4 Given a scenario, analyze indicators of malicious activity. | 7 | validated | 47/47 | 112 | 51 | 3 | 2 |
+| 2.5 Explain the purpose of mitigation techniques used to secure the enterprise. | 7 | validated | 20/20 | 69 | 27 | 2 | 1 |
 | 3.1 Compare and contrast security implications of different architecture models. | 8 | validated | 35/35 | 57 | 44 | 2 | 1 |
 | 3.2 Given a scenario, apply security principles to secure enterprise infrastructure. | 8 | validated | 34/34 | 58 | 46 | 2 | 2 |
 | 3.3 Compare and contrast concepts and strategies to protect data. | 9 | validated | 30/30 | 45 | 40 | 2 | 1 |

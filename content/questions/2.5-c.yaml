@@ -1,0 +1,393 @@
+- id: q-2.5-046
+  topics: [2.5/segmentation]
+  lesson: 2.5-limit-and-separate#segmentation
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "A hotel uses one network for guests, card terminals, cameras and the office. Which measure lowers the risk for the card terminals MOST?"
+  choices:
+    - { id: a, text: "A longer Wi-Fi password that is printed on the key cards", why: "Every guest still receives it and is in the same network.", tempting: "Long passwords are more secure.", when: "Right against neighbors who are not guests." }
+    - { id: b, text: "A faster internet connection, so that attacks are finished sooner", why: "Speed does not protect anything.", tempting: "The network is busy.", when: "Right in no case." }
+    - { id: c, text: "A segment of their own with rules for the few necessary connections", correct: true, why: "A guest's infected laptop can then no longer reach the terminals." }
+    - { id: d, text: "A virus scanner on the office computers next to the terminals", why: "The terminals and the guests remain in the same network.", tempting: "Office computers could be infected too.", when: "Right as an addition for the office." }
+  explanation: "Segmentation puts systems with the same need for protection together and controls the crossings. Card terminals need the payment provider and nothing else. This also makes the PCI DSS examination smaller."
+  clues: ["one network", "card terminals"]
+  misconception: segmentation-vs-isolation
+  refs: [comptia-sy0-701]
+- id: q-2.5-047
+  topics: [2.5/segmentation]
+  lesson: 2.5-limit-and-separate#segmentation
+  style: config-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nFrom        To          Port    Action\nOffice      Servers     443     allow\nOffice      Machines    any     allow\nServers     Machines    4840    allow\nMachines    any         any     deny\n```"
+  stem: "Which rule weakens this segmentation MOST?"
+  choices:
+    - { id: a, text: "Office to Servers, port 443", why: "One service is open, and people need it for their work.", tempting: "The office is the most dangerous network.", when: "Right if the port were not needed." }
+    - { id: b, text: "Servers to Machines, port 4840", why: "It is a narrow rule for one protocol.", tempting: "Servers have many rights.", when: "Right if the servers never talked to the machines." }
+    - { id: c, text: "Machines to any, deny", why: "This is a protective rule: the machines start nothing themselves.", tempting: "\"Any\" looks dangerous.", when: "Right in no case, because it denies." }
+    - { id: d, text: "Office to Machines, any port", correct: true, why: "Malware from the office reaches every service of the machines." }
+  explanation: "An \"any\" in an allow rule between two segments nearly removes the border. Route the office's access through a server or a jump host, and permit only the protocol that is needed."
+  clues: ["Office Machines any allow"]
+  misconception: segmentation-vs-isolation
+  refs: [comptia-sy0-701]
+- id: q-2.5-048
+  topics: [2.5/isolation]
+  lesson: 2.5-limit-and-separate#isolation
+  style: first-action
+  difficulty: 3
+  seconds: 70
+  stem: "The endpoint console reports that a laptop is contacting a known control server of attackers. What is the BEST first measure?"
+  choices:
+    - { id: a, text: "Isolate it from the network, but leave it on", correct: true, why: "The connection ends, and the evidence in memory is kept." }
+    - { id: b, text: "Switch the laptop off, so that nothing can happen any more", why: "The content of the memory would be lost.", tempting: "It stops the malware immediately.", when: "Right only if it is destroying data and cannot be isolated." }
+    - { id: c, text: "Reinstall the laptop, so that the user can work again soon", why: "All the traces would be gone before anybody has seen them.", tempting: "It removes the malware.", when: "Right after the evidence has been secured." }
+    - { id: d, text: "Watch it for a week, in order to learn about the attacker", why: "He would use the week as well.", tempting: "More knowledge helps the defense.", when: "Right in rare cases, with a decision by the management." }
+  explanation: "Isolation limits the damage without destroying evidence. Good endpoint tools cut every connection except the one to the console. Then follow memory, disk, and the question of who else contacts this server."
+  clues: ["known control server", "BEST first"]
+  misconception: segmentation-vs-isolation
+  refs: [comptia-sy0-701]
+- id: q-2.5-049
+  topics: [2.5/access-control/access-control-list]
+  lesson: 2.5-limit-and-separate#access-control-list-acl
+  style: config-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\n10 permit tcp 10.4.0.0/16 host 10.8.0.20 eq 22\n20 deny   tcp 10.4.7.0/24 host 10.8.0.20 eq 22\n30 permit tcp any         host 10.8.0.20 eq 443\n```\nThe interns' network 10.4.7.0/24 must not reach SSH."
+  stem: "Why can the interns still use SSH?"
+  choices:
+    - { id: a, text: "Line 30 permits every protocol from every address to the server", why: "It permits only port 443 and not SSH.", tempting: "It contains \"any\".", when: "Right if the port were missing in line 30." }
+    - { id: b, text: "Line 10 matches first, because 10.4.7.0/24 is a part of 10.4.0.0/16", correct: true, why: "The list is read from top to bottom, and the first match counts." }
+    - { id: c, text: "Line 20 uses the wrong protocol, because SSH runs over UDP", why: "SSH runs over TCP port 22, so the line is written correctly.", tempting: "The line has no effect.", when: "Right in no case." }
+    - { id: d, text: "An access list cannot filter by network, only by single hosts", why: "Lines 10 and 20 both filter by network.", tempting: "Line 20 seems to be ignored.", when: "Right in no case." }
+  explanation: "Specific rules belong above general ones. Move line 20 above line 10. Then check with a test from the interns' network, and look at the hit counters of both lines."
+  clues: ["10.4.7.0/24", "line 10"]
+  misconception: segmentation-vs-isolation
+  refs: [comptia-sy0-701]
+- id: q-2.5-050
+  topics: [2.5/access-control/permissions]
+  lesson: 2.5-limit-and-separate#permissions
+  style: config-interpretation
+  difficulty: 3
+  seconds: 80
+  scenario: "```\n$ ls -l /srv/payroll\n-rw-rw-r-- 1 pay payteam 88210 salaries.csv\n```"
+  stem: "Who can read this file on the server?"
+  choices:
+    - { id: a, text: "Only the user pay, because the file belongs to him", why: "The group and all the others also have the right to read.", tempting: "He is the owner.", when: "Right with the permission -rw-------." }
+    - { id: b, text: "Only the members of payteam, because the group is named", why: "The last three characters give all the others the right to read, too.", tempting: "The group is written there.", when: "Right with the permission -rw-rw----." }
+    - { id: c, text: "Everybody with an account on the server", correct: true, why: "The last group of three characters, r--, applies to all the others." }
+    - { id: d, text: "Nobody, because the x for execution is missing everywhere", why: "Reading needs r, and x concerns programs and folders.", tempting: "One letter is missing.", when: "Right in no case." }
+  explanation: "Read permissions in three groups: owner, group, others. For salaries, the last group should be empty: chmod 640 or 600. Check the permission of the folder as well."
+  clues: ["rw-rw-r--"]
+  misconception: mitigation-means-closed
+  refs: [comptia-sy0-701]
+- id: q-2.5-051
+  topics: [2.5/application-allow-list]
+  lesson: 2.5-limit-and-separate#application-allow-list
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nAllow list rule: C:\\Program Files\\*            allow\n                 C:\\Tools\\*                    allow\nFolder rights:   C:\\Tools                      Users: write\n```"
+  stem: "How can an attacker get around this allow list?"
+  choices:
+    - { id: a, text: "He deletes the list with an ordinary user account", why: "Users have no right to change the list according to this excerpt.", tempting: "Without a list, there would be no limits.", when: "Right if the list itself were writable." }
+    - { id: b, text: "He renames his program to look like a system file elsewhere", why: "The path decides here, and not the name.", tempting: "Names can be faked easily.", when: "Right for a rule that checks only the file name." }
+    - { id: c, text: "He cannot, because an allow list permits only known programs", why: "This one permits places and not programs.", tempting: "Allow lists are strong.", when: "Right for rules with a hash or a signature." }
+    - { id: d, text: "He copies his program into C:\\Tools", correct: true, why: "Users can write there, and everything in this folder is permitted to run." }
+  explanation: "Path rules are only as strong as the rights on the path. Users must never have write access to a permitted folder. Rules by signature or hash are safer, and need more care with updates."
+  clues: ["Users: write", "C:\\Tools"]
+  misconception: allow-vs-block-list
+  refs: [comptia-sy0-701]
+- id: q-2.5-052
+  topics: [2.5/application-allow-list]
+  lesson: 2.5-limit-and-separate#application-allow-list
+  style: comparison
+  difficulty: 3
+  seconds: 70
+  stem: "For which system is an application allow list easiest to operate?"
+  choices:
+    - { id: a, text: "A ticket machine that always runs the same three programs", correct: true, why: "The list is short and changes only with an official update." }
+    - { id: b, text: "A developer's computer with new tools every day", why: "The list would have to be changed all the time.", tempting: "Developers have many rights.", when: "Right with rules by signature and a quick approval." }
+    - { id: c, text: "A lecturer's private laptop with different software for each course", why: "It does not belong to the company, and the software changes often.", tempting: "It connects to the network.", when: "Right in no case." }
+    - { id: d, text: "A test laboratory in which unknown programs are examined", why: "Unknown programs are the purpose of the laboratory.", tempting: "The danger is high there.", when: "Right in no case." }
+  explanation: "The fewer programs and changes, the better an allow list works: cash registers, kiosks, controls, servers with one task. There, it stops even unknown malware, because the unknown is forbidden."
+  clues: ["easiest", "same three programs"]
+  misconception: allow-vs-block-list
+  refs: [comptia-sy0-701]
+- id: q-2.5-053
+  topics: [2.5/least-privilege]
+  lesson: 2.5-limit-and-separate#least-privilege
+  style: scenario
+  difficulty: 3
+  seconds: 70
+  stem: "A backup program runs with the rights of a domain administrator. An attacker takes over the backup server. What is the consequence?"
+  choices:
+    - { id: a, text: "He can only read the backups, because the program does nothing else", why: "The rights of the account count, and not the habit of the program.", tempting: "The program only makes copies.", when: "Right with an account that may only read." }
+    - { id: b, text: "He controls the whole domain", correct: true, why: "The program's account opens everything, although it needs only to read files." }
+    - { id: c, text: "Nothing, because programs cannot be used by people", why: "Whoever controls the server uses the account of the program.", tempting: "Nobody logs in with it.", when: "Right in no case." }
+    - { id: d, text: "He has to guess the administrator's password first", why: "The account is already active on this server.", tempting: "Passwords protect accounts.", when: "Right if he had come to a different server." }
+  explanation: "Service accounts often have far too many rights, because \"it did not work otherwise\". Find out which rights are really needed, grant only these, and forbid interactive logins with these accounts."
+  clues: ["domain administrator", "backup program"]
+  misconception: mitigation-means-closed
+  refs: [comptia-sy0-701]
+- id: q-2.5-054
+  topics: [2.5/least-privilege, 2.5/access-control]
+  lesson: 2.5-limit-and-separate#least-privilege
+  style: next-action
+  difficulty: 3
+  seconds: 70
+  stem: "A review shows that 48 of 60 people have local administrator rights \"because of one old program\". What is the BEST next step?"
+  choices:
+    - { id: a, text: "Leave the rights, because the old program is important for the work", why: "The program needs something, and hardly all the rights.", tempting: "The work must go on.", when: "Right only for a short, documented period." }
+    - { id: b, text: "Remove all the rights today, and wait for the complaints", why: "The work of 48 people could stand still.", tempting: "It is quick and thorough.", when: "Right during an active attack." }
+    - { id: c, text: "Grant what the program needs, and remove the rights", correct: true, why: "Often it is one folder or one key in the registry." }
+    - { id: d, text: "Give the other 12 people the rights as well, for equal treatment", why: "This only increases the problem further.", tempting: "Everybody would have the same.", when: "Right in no case." }
+  explanation: "Least privilege needs a little detective work. Tools show which access fails. Afterwards, malware that a user starts can no longer change the system, switch off the protection or read other people's passwords."
+  clues: ["48 of 60", "one old program"]
+  misconception: mitigation-means-closed
+  refs: [comptia-sy0-701]
+- id: q-2.5-055
+  topics: [2.5/patching]
+  lesson: 2.5-maintain-and-harden#patching
+  style: first-action
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nA  VPN gateway on the internet     CVSS 8.8   exploited in the wild: yes\nB  Test server without a network   CVSS 9.8   exploited in the wild: yes\nC  Internal print server           CVSS 9.1   exploited in the wild: no\n```"
+  stem: "Which system is patched FIRST?"
+  choices:
+    - { id: a, text: "B", why: "The highest value counts little when nobody can reach the server.", tempting: "9.8 is the highest number.", when: "Right as soon as it is connected to a network." }
+    - { id: b, text: "C", why: "It is internal, and no attacks are known so far.", tempting: "9.1 is higher than 8.8.", when: "Right as the second system." }
+    - { id: c, text: "All three at exactly the same time", why: "With limited time, the danger decides on the order.", tempting: "All three are critical.", when: "Right with enough people and maintenance windows." }
+    - { id: d, text: "A", correct: true, why: "Everybody on the internet can reach it, and the gap is being used in attacks right now." }
+  explanation: "Priority = severity × exposure × real attacks × importance. The CVSS value alone is not an order of work. The list of known exploited gaps by CISA helps to find the urgent ones."
+  clues: ["on the internet", "exploited: yes"]
+  misconception: internal-needs-no-hostfw
+  refs: [comptia-sy0-701]
+- id: q-2.5-056
+  topics: [2.5/patching]
+  lesson: 2.5-maintain-and-harden#patching
+  style: next-action
+  difficulty: 3
+  seconds: 70
+  stem: "An urgent update for the hospital's radiology system may be installed only by the manufacturer, in five days. What is done UNTIL then?"
+  choices:
+    - { id: a, text: "Limit the network access, and monitor it closely", correct: true, why: "The gap remains, but fewer people can reach it, and an attack is noticed." }
+    - { id: b, text: "Install the update without the manufacturer, tonight", why: "The device could fail, and the approval could be lost.", tempting: "The gap would be closed.", when: "Right in no case for an approved medical device." }
+    - { id: c, text: "Wait, because the appointment has already been made", why: "Five days without protection are too long for an urgent gap.", tempting: "A solution is in sight.", when: "Right in no case." }
+    - { id: d, text: "Switch off the radiology department completely for the five days", why: "Patients would be in danger without it.", tempting: "Nobody could attack it.", when: "Right only if an attack is already running." }
+  explanation: "Between the news and the patch, compensating measures help: segmentation, rules, monitoring, switched-off functions. Write down what was done and when it ends, so that it does not become permanent."
+  clues: ["in five days", "UNTIL"]
+  misconception: mitigation-means-closed
+  refs: [comptia-sy0-701]
+- id: q-2.5-057
+  topics: [2.5/encryption, 2.5/hardening-techniques/encryption]
+  lesson: 2.5-maintain-and-harden#encryption
+  style: comparison
+  difficulty: 3
+  seconds: 70
+  stem: "Against which event does full disk encryption protect?"
+  choices:
+    - { id: a, text: "A user opens a malicious attachment while he is working", why: "The disk is unlocked then, and the malware reads what the user reads.", tempting: "The data is encrypted.", when: "Right in no case." }
+    - { id: b, text: "A switched-off laptop is stolen from a car", correct: true, why: "Without the key, the thief sees only unreadable data." }
+    - { id: c, text: "A colleague copies files from an unlocked laptop", why: "The system decrypts everything for whoever sits in front of it.", tempting: "The files are on the encrypted disk.", when: "Right if the laptop had been switched off." }
+    - { id: d, text: "An attacker reads the traffic in a public wireless network", why: "Data on its way needs its own encryption.", tempting: "Both cases are about reading data.", when: "Right for TLS or a VPN." }
+  explanation: "Ask in which state the data is. Disk encryption protects data at rest, when the device is off. For data in transit, use TLS or a VPN. Against malware, rights and endpoint protection help."
+  clues: ["full disk encryption"]
+  misconception: encryption-stops-all
+  refs: [comptia-sy0-701]
+- id: q-2.5-058
+  topics: [2.5/monitoring]
+  lesson: 2.5-maintain-and-harden#monitoring
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nsensor-agent  host db-04   last contact: 9 days ago\nsensor-agent  host db-05   last contact: 2 min ago\nDashboard \"Database servers\": no alarms\n```"
+  stem: "How should the \"no alarms\" be understood?"
+  choices:
+    - { id: a, text: "Both servers are secure, because there are no alarms", why: "One of them has not reported anything for nine days.", tempting: "Green is a good sign.", when: "Right if both sensors were active." }
+    - { id: b, text: "db-05 is in danger, because it contacts the sensor so often", why: "Regular contact is exactly the desired state.", tempting: "Two minutes sounds hectic.", when: "Right in no case." }
+    - { id: c, text: "For db-04, nobody knows, because its sensor is silent", correct: true, why: "No alarm and no data look the same on a dashboard." }
+    - { id: d, text: "The dashboard is broken, because it shows two servers together", why: "A summary is normal. The missing contact should be shown there.", tempting: "The display is misleading.", when: "Right in no case." }
+  explanation: "Monitor the monitoring: a silent sensor needs its own alarm. Attackers often switch off sensors first. \"Since when has it been silent?\" also tells you when to look for traces."
+  clues: ["9 days ago", "no alarms"]
+  misconception: mitigation-means-closed
+  refs: [comptia-sy0-701]
+- id: q-2.5-059
+  topics: [2.5/configuration-enforcement]
+  lesson: 2.5-maintain-and-harden#configuration-enforcement
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "Administrators keep switching on remote access for tests and forget to switch it off again. Which measure solves this BEST?"
+  choices:
+    - { id: a, text: "A reminder by mail to all the administrators each Friday", why: "Reminders are forgotten as well.", tempting: "It costs nothing.", when: "Right as an addition for a short time." }
+    - { id: b, text: "A yearly audit of the settings of all the servers", why: "The access would stay open for up to twelve months.", tempting: "It finds the deviations.", when: "Right as an independent check." }
+    - { id: c, text: "A ban on all tests, which applies to all the administrators", why: "Tests are necessary for safe changes.", tempting: "Without tests, nobody switches anything on.", when: "Right in no case." }
+    - { id: d, text: "A tool that restores the approved settings regularly", correct: true, why: "Deviations disappear by themselves, and a message shows who caused them." }
+  explanation: "Configuration enforcement compares the actual state with the desired state and corrects it. For tests, there is a path: a temporary exception with an end time, or a separate test environment."
+  clues: ["forget to switch it off"]
+  misconception: mitigation-means-closed
+  refs: [comptia-sy0-701]
+- id: q-2.5-060
+  topics: [2.5/decommissioning]
+  lesson: 2.5-maintain-and-harden#decommissioning
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  scenario: "A company shut down its old web shop in March. In August, visitors of shop-old.example.com see a page with malware. The DNS entry still points to a cloud address that the company gave back in March."
+  stem: "What happened?"
+  choices:
+    - { id: a, text: "Somebody else received the released address", correct: true, why: "The forgotten DNS entry sends visitors to a stranger's server." }
+    - { id: b, text: "The old shop has started again by itself", why: "The company gave the server back. It no longer exists.", tempting: "The name is the same.", when: "Right if the server had only been paused." }
+    - { id: c, text: "The visitors' computers have been infected since March", why: "Then only some visitors would see the page.", tempting: "Malware is on the page.", when: "Right in no case." }
+    - { id: d, text: "The company's new web shop was attacked over the network", why: "The page is shown under the old name and at a foreign address.", tempting: "Both belong to the company.", when: "Right if the new shop showed the malware." }
+  explanation: "Decommissioning includes everything around the server: DNS entries, certificates, firewall rules, accounts, licenses, monitoring, backups. A checklist prevents names without an owner."
+  clues: ["DNS entry still points", "gave back"]
+  misconception: mitigation-means-closed
+  refs: [comptia-sy0-701]
+- id: q-2.5-061
+  topics: [2.5/hardening-techniques/host-based-firewall]
+  lesson: 2.5-maintain-and-harden#host-based-firewall
+  style: scenario
+  difficulty: 3
+  seconds: 70
+  stem: "Inside an office network, laptops do not have to talk to each other. What does a host-based firewall achieve here?"
+  choices:
+    - { id: a, text: "It protects the servers in the data center from the internet", why: "This is the task of the network firewall.", tempting: "Both are firewalls.", when: "Right for a firewall at the border." }
+    - { id: b, text: "An infected laptop cannot reach the other laptops directly", correct: true, why: "It denies incoming connections on every device, even inside the same segment." }
+    - { id: c, text: "It makes the network firewall at the border unnecessary", why: "The two protect at different places.", tempting: "It filters the same protocols.", when: "Right in no case." }
+    - { id: d, text: "It removes malware from the infected laptop automatically", why: "It filters connections and does not clean anything.", tempting: "It is part of the protection of the laptop.", when: "Right for the endpoint protection." }
+  explanation: "The network firewall does not see traffic within a segment. The host firewall closes this gap. Especially SMB and RDP between laptops are hardly ever needed, and attackers love them."
+  clues: ["do not have to talk to each other"]
+  misconception: internal-needs-no-hostfw
+  refs: [comptia-sy0-701]
+- id: q-2.5-062
+  topics: [2.5/hardening-techniques/host-based-intrusion-prevention-system]
+  lesson: 2.5-maintain-and-harden#host-based-intrusion-prevention-system-hips
+  style: comparison
+  difficulty: 3
+  seconds: 70
+  stem: "What can a host-based IPS do that a network-based IPS can NOT do?"
+  choices:
+    - { id: a, text: "Protect devices on which no software can be installed", why: "This is a strength of the network-based system.", tempting: "It protects devices.", when: "Right for cameras and printers, with a network IPS." }
+    - { id: b, text: "Watch the traffic of 1,000 computers at one place", why: "This is a strength of the network-based system, too.", tempting: "It watches traffic.", when: "Right for a network IPS at the crossing." }
+    - { id: c, text: "See what a program does on the computer itself", correct: true, why: "It sits where the data is decrypted and the program runs." }
+    - { id: d, text: "Work without any updates or adjustments", why: "Both need updates and regular care.", tempting: "It works automatically.", when: "Right in no case." }
+  explanation: "Host-based: deep view into one device. Network-based: wide view over many devices. Encryption and work outside the office make the host's view more and more important."
+  clues: ["NOT", "network-based"]
+  misconception: internal-needs-no-hostfw
+  refs: [comptia-sy0-701]
+- id: q-2.5-063
+  topics: [2.5/hardening-techniques/disabling-ports-protocols]
+  lesson: 2.5-maintain-and-harden#disabling-ports-and-protocols
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\n$ ss -tln   (web server, only HTTPS and SSH are needed)\n0.0.0.0:22     sshd\n0.0.0.0:443    nginx\n0.0.0.0:3306   mariadb\n127.0.0.1:6379 redis\n```"
+  stem: "Which line should be corrected FIRST?"
+  choices:
+    - { id: a, text: "0.0.0.0:443", why: "This is the purpose of the server.", tempting: "It is open to everybody.", when: "Right in no case for a public web server." }
+    - { id: b, text: "127.0.0.1:6379", why: "It can be reached only from the server itself.", tempting: "It is a third service.", when: "Right if 0.0.0.0 stood there." }
+    - { id: c, text: "0.0.0.0:22", why: "It is needed. Limiting it to the administrators' network would be a good second step.", tempting: "SSH is attacked often.", when: "Right as the second improvement." }
+    - { id: d, text: "0.0.0.0:3306", correct: true, why: "The database listens on all the addresses, although only the web server itself needs it." }
+  explanation: "0.0.0.0 means reachable over every network card, and 127.0.0.1 means only locally. Bind services to the smallest address that is enough, and close the rest in the host firewall as well."
+  clues: ["only HTTPS and SSH are needed", "3306"]
+  misconception: internal-needs-no-hostfw
+  refs: [comptia-sy0-701]
+- id: q-2.5-064
+  topics: [2.5/hardening-techniques/default-password-changes]
+  lesson: 2.5-maintain-and-harden#default-password-changes
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "A company installs 900 smart thermostats. How does it deal BEST with the factory passwords?"
+  choices:
+    - { id: a, text: "Every device gets its own password during installation", correct: true, why: "The known password disappears, and one stolen password does not open 899 others." }
+    - { id: b, text: "All the devices get the same new password, which is long", why: "One stolen or opened device would give the key to all of them.", tempting: "The factory password is gone.", when: "Right only as a short temporary solution." }
+    - { id: c, text: "The factory passwords stay, because the devices are internal", why: "They are printed in every manual on the internet.", tempting: "They cannot be reached from outside.", when: "Right in no case." }
+    - { id: d, text: "The passwords are switched off, so that nobody can steal them", why: "Then everybody could change the devices.", tempting: "Without a password, there is nothing to guess.", when: "Right in no case." }
+  explanation: "Factory passwords are the first thing that attackers try. With many devices, generate passwords in a management system during installation, and store them there. Then check with a scan whether one was forgotten."
+  clues: ["900", "factory passwords"]
+  misconception: mitigation-means-closed
+  refs: [comptia-sy0-701]
+- id: q-2.5-065
+  topics: [2.5/hardening-techniques/removal-of-unnecessary-software]
+  lesson: 2.5-maintain-and-harden#removal-of-unnecessary-software
+  style: best-answer
+  difficulty: 2
+  seconds: 60
+  stem: "Why does unused software on a server increase the risk, even if nobody starts it?"
+  choices:
+    - { id: a, text: "It makes the server's disk so full that attackers get in", why: "A full disk causes failures and no intrusion.", tempting: "Unused things take up space.", when: "Right in no case." }
+    - { id: b, text: "It can contain gaps and serve attackers as a tool", correct: true, why: "It has to be patched as well, and often nobody thinks of it." }
+    - { id: c, text: "It sends its license number to every other server on its own", why: "Unused programs do not do this.", tempting: "Programs often contact their manufacturer.", when: "Right in no case." }
+    - { id: d, text: "It does not, because only running programs can be attacked", why: "Attackers start existing tools themselves.", tempting: "What does not run seems harmless.", when: "Right in no case." }
+  explanation: "What is not there needs no patch, no monitoring and no explanation. Begin with a minimal installation, and add only what the task needs. Compilers and scanners do not belong on a web server."
+  clues: ["unused"]
+  misconception: allow-vs-block-list
+  refs: [comptia-sy0-701]
+- id: q-2.5-066
+  topics: [2.5/hardening-techniques/installation-of-endpoint-protection]
+  lesson: 2.5-maintain-and-harden#installation-of-endpoint-protection
+  style: next-action
+  difficulty: 3
+  seconds: 70
+  stem: "Endpoint protection has been bought for 450 devices. After the rollout, the console shows 431. What follows?"
+  choices:
+    - { id: a, text: "Nothing, because 96% is a very good result", why: "The gaps are the interesting part.", tempting: "Few projects reach 100%.", when: "Right in no case." }
+    - { id: b, text: "Buy 19 additional licenses, so that the numbers match", why: "Licenses for 450 devices exist already.", tempting: "Something is missing.", when: "Right if 469 devices existed." }
+    - { id: c, text: "Find the 19 missing devices, and block them until then", correct: true, why: "Attackers need only one device without protection." }
+    - { id: d, text: "Remove the 19 devices from the inventory list", why: "Then the list would look right, and the devices would still be unprotected.", tempting: "Perhaps they no longer exist.", when: "Right after proof that they have been disposed of." }
+  explanation: "Compare the inventory with the console regularly. Missing devices are switched off, forgotten, broken or already attacked. Network access control can demand active protection before a device gets access."
+  clues: ["450", "431"]
+  misconception: mitigation-means-closed
+  refs: [comptia-sy0-701]
+- id: q-2.5-067
+  topics: [2.5/hardening-techniques]
+  lesson: 2.5-maintain-and-harden#hardening-techniques
+  style: scenario
+  difficulty: 4
+  seconds: 90
+  stem: "A new file server is to go into operation. Which order is BEST?"
+  choices:
+    - { id: a, text: "Connect, wait for the first users, then patch and harden", why: "Automatic scans find a new server within minutes.", tempting: "Users can work sooner.", when: "Right in no case." }
+    - { id: b, text: "Harden, connect, then patch in the next maintenance window", why: "Known gaps would be open until then.", tempting: "Hardening came first.", when: "Right in no case." }
+    - { id: c, text: "Check, connect, then install the software that is needed", why: "A check before the installation examines nothing.", tempting: "The check comes first.", when: "Right in no case." }
+    - { id: d, text: "Install in a protected network, patch, harden, check, then connect", correct: true, why: "The server is never reachable while it is still weak." }
+  explanation: "From the first second on the network, a server has to be able to protect itself. A finished image with patches and a baseline makes the order automatic. Then a scan confirms the result."
+  clues: ["order", "go into operation"]
+  misconception: internal-needs-no-hostfw
+  refs: [comptia-sy0-701]
+- id: q-2.5-068
+  topics: [2.5/segmentation, 2.5/least-privilege, 2.5/patching]
+  lesson: 2.5-limit-and-separate#segmentation
+  style: comparison
+  difficulty: 4
+  seconds: 90
+  scenario: "Incident report: \"The attacker used an old gap in the visitor kiosk, reached the file server directly from there, and used an account with rights for all the shares.\""
+  stem: "Which three mitigation techniques were missing, in this order?"
+  choices:
+    - { id: a, text: "Patching, segmentation, least privilege", correct: true, why: "Old gap, direct way, too many rights: each sentence names one missing barrier." }
+    - { id: b, text: "Encryption, monitoring, decommissioning", why: "The report mentions none of these three subjects.", tempting: "They are all mitigation techniques.", when: "Right in no case." }
+    - { id: c, text: "Segmentation, least privilege, patching", why: "The right three, but the old gap comes first in the report.", tempting: "All three terms fit.", when: "Right in a different order of events." }
+    - { id: d, text: "Allow list, isolation, encryption", why: "An allow list might have helped at the kiosk, and the other two do not fit the report.", tempting: "The first one is a good idea.", when: "Right in no case." }
+  explanation: "Read incident reports like this: at each step, ask which barrier would have stopped it. One of the three would have been enough. This is the idea of defense in depth."
+  clues: ["old gap", "directly", "rights for all the shares"]
+  misconception: mitigation-means-closed
+  refs: [comptia-sy0-701]
+- id: q-2.5-069
+  topics: [2.5/encryption]
+  lesson: 2.5-maintain-and-harden#encryption
+  style: scenario
+  difficulty: 3
+  seconds: 70
+  stem: "Ransomware has encrypted the file server. The manager is surprised: \"But our files were encrypted already!\" What is the BEST explanation?"
+  choices:
+    - { id: a, text: "The encryption was too weak, and a longer key would have helped", why: "The malware did not break any key.", tempting: "Longer keys are stronger.", when: "Right in no case." }
+    - { id: b, text: "The malware worked with the rights of a user and encrypted the files a second time", correct: true, why: "Encryption keeps strangers from reading, and it does not stop changes." }
+    - { id: c, text: "The files were not really encrypted before", why: "Nothing points to this, and it would not have changed anything.", tempting: "They could be damaged after all.", when: "Right in no case." }
+    - { id: d, text: "Encrypted files are the favorite target of ransomware", why: "Ransomware takes every file that it can change.", tempting: "Encrypted files are valuable.", when: "Right in no case." }
+  explanation: "Encryption protects confidentiality. Against ransomware, what helps is integrity and availability: few rights to write, backups that cannot be changed, and quick isolation."
+  clues: ["encrypted already"]
+  misconception: encryption-stops-all
+  refs: [comptia-sy0-701]
