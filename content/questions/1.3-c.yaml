@@ -1,0 +1,228 @@
+- id: q-1.3-029
+  topics: [1.3/business-processes-impacting-security-operation/approval-process]
+  lesson: 1.3-change-process#approval-process
+  style: scenario
+  difficulty: 3
+  seconds: 70
+  stem: "An administrator changes a firewall rule at noon \"because it was only one line\". The phones of a branch stop working. Which step would have revealed the connection MOST likely?"
+  choices:
+    - { id: a, text: "A second administrator who types the line", why: "Two people would have made the same mistake.", tempting: "Four eyes see more.", when: "Right against typing errors." }
+    - { id: b, text: "A change request in which others examine the effects", correct: true, why: "Somebody from the telephone team would have recognized the port." }
+    - { id: c, text: "A faster firewall that processes rules more quickly", why: "The rule itself was wrong, and not the speed.", tempting: "Firewalls influence phones.", when: "Right in no case." }
+    - { id: d, text: "A longer lunch break, so that nobody makes phone calls", why: "The phones would have failed afterwards.", tempting: "Fewer people would have noticed.", when: "Right in no case." }
+  explanation: "The length of a change says nothing about its effect. A short request with purpose, effect, test, way back and time takes ten minutes. Without it, a branch without phones takes hours."
+  clues: ["only one line"]
+  misconception: approval-vs-testing
+  refs: [comptia-sy0-701]
+- id: q-1.3-030
+  topics: [1.3/business-processes-impacting-security-operation/ownership, 1.3/business-processes-impacting-security-operation/stakeholders]
+  lesson: 1.3-change-process#ownership
+  style: comparison
+  difficulty: 2
+  seconds: 60
+  stem: "The payroll system is to be updated. The head of payroll decides about the date, and the employees want their salary on time. Who has which role?"
+  choices:
+    - { id: a, text: "The employees are the owners, because the money belongs to them", why: "They do not decide about the system.", tempting: "It is their salary.", when: "Right in no case." }
+    - { id: b, text: "The head of payroll is a stakeholder only, because IT does the work", why: "She decides about the date, so she is more than affected.", tempting: "IT carries out the change.", when: "Right if somebody else decided." }
+    - { id: c, text: "The head of payroll is the owner, and the employees are stakeholders", correct: true, why: "One is responsible and decides, and the others are affected and should be informed." }
+    - { id: d, text: "Nobody has a role, because it is only an update", why: "Updates also have effects and need a responsible person.", tempting: "Updates are everyday work.", when: "Right in no case." }
+  explanation: "Owner: decides and answers for it. Stakeholder: is affected and gets heard. Ask both before the change, because stakeholders know the bad days: here, the day of the payment."
+  clues: ["decides", "want their salary"]
+  misconception: owner-vs-stakeholder
+  refs: [comptia-sy0-701]
+- id: q-1.3-031
+  topics: [1.3/business-processes-impacting-security-operation/impact-analysis]
+  lesson: 1.3-change-process#impact-analysis
+  style: control-selection
+  difficulty: 3
+  seconds: 80
+  stem: "Which question belongs to the impact analysis of a change?"
+  choices:
+    - { id: a, text: "Who gets the praise if the change is successful?", why: "It has nothing to do with the consequences.", tempting: "Projects have winners.", when: "Right in no case." }
+    - { id: b, text: "What color will the new user interface have?", why: "This is only a question of design.", tempting: "Users notice it first.", when: "Right in no case." }
+    - { id: c, text: "How many changes did the team make last year?", why: "It is only a figure for a report.", tempting: "Experience is useful.", when: "Right for the evaluation of the process." }
+    - { id: d, text: "Which systems and people will be affected if it goes wrong?", correct: true, why: "The analysis looks at the consequences before anything is changed." }
+  explanation: "Ask: who uses it, what depends on it, what happens in the worst case, how long would that last? The answers decide on the test, the time and the approval."
+  clues: ["impact analysis"]
+  misconception: dependency-blindness
+  refs: [comptia-sy0-701]
+- id: q-1.3-032
+  topics: [1.3/business-processes-impacting-security-operation/test-results]
+  lesson: 1.3-change-process#test-results
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nTest result: \"OK\"     environment: 5 users, version 11 of the database\nProduction:           4,000 users, version 9 of the database\n```"
+  stem: "After the update, production fails. What was wrong with the test?"
+  choices:
+    - { id: a, text: "The test environment did not resemble production", correct: true, why: "Different version, different load: \"OK\" was true only for the laboratory." }
+    - { id: b, text: "The test should have been left out, because it brought nothing", why: "Without it, even fewer mistakes would be found.", tempting: "It did not prevent the failure.", when: "Right in no case." }
+    - { id: c, text: "The test took place before the change and not after it", why: "Before is exactly the right moment.", tempting: "The failure came afterwards.", when: "Right in no case." }
+    - { id: d, text: "The result should have been written in more words", why: "The length of the text does not find a mistake.", tempting: "\"OK\" says very little.", when: "Right as a hint that details were missing." }
+  explanation: "A test result needs its conditions: versions, amount of data, number of users, who tested. Where production cannot be copied, roll out in small groups, and watch each one."
+  clues: ["version 11", "version 9", "4,000"]
+  misconception: approval-vs-testing
+  refs: [comptia-sy0-701]
+- id: q-1.3-033
+  topics: [1.3/business-processes-impacting-security-operation/backout-plan]
+  lesson: 1.3-change-process#backout-plan
+  style: calculation
+  difficulty: 4
+  seconds: 90
+  stem: "The maintenance window lasts from 22:00 to 02:00. Going back takes 50 minutes, and checking afterwards takes 20 minutes. By when must the decision to go back be made at the latest?"
+  choices:
+    - { id: a, text: "01:10", why: "Here the check of 20 minutes was forgotten.", tempting: "Going back takes 50 minutes.", when: "Right without the check afterwards." }
+    - { id: b, text: "00:50", correct: true, why: "02:00 minus 50 minutes minus 20 minutes." }
+    - { id: c, text: "01:40", why: "Here only the check was considered.", tempting: "The number 20 was subtracted.", when: "Right in no case." }
+    - { id: d, text: "02:00", why: "Then the system would come back only at 03:10.", tempting: "This is the end of the window.", when: "Right in no case." }
+  explanation: "Write this time into the plan as a fixed point: \"At 00:50 we decide.\" During the night, nobody likes to give up. A time that was agreed on in advance makes the decision easy."
+  clues: ["at the latest"]
+  misconception: backout-vs-backup
+  refs: [comptia-sy0-701]
+- id: q-1.3-034
+  topics: [1.3/business-processes-impacting-security-operation/maintenance-window]
+  lesson: 1.3-change-process#maintenance-window
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  scenario: "```\nUsage of the ticket shop (visitors per hour)\nMon-Thu  02-04: 40     Fri 02-04: 60     Sat 20-22: 9,000     Sun 02-04: 35\nStaff available:       Mon-Fri at any time, weekends only by phone\n```"
+  stem: "Which maintenance window is BEST for a risky update?"
+  choices:
+    - { id: a, text: "Sunday, 02:00 to 04:00", why: "The visitors are fewest, but help is available only by phone.", tempting: "35 is the smallest number.", when: "Right for a harmless change." }
+    - { id: b, text: "Saturday, 20:00 to 22:00", why: "This is the busiest time of the week.", tempting: "Many visitors would test the update.", when: "Right in no case." }
+    - { id: c, text: "Tuesday, 02:00 to 04:00", correct: true, why: "Few visitors, and the whole team is available for help." }
+    - { id: d, text: "Friday, 16:00 to 18:00", why: "Mistakes would be noticed on the weekend, without the team.", tempting: "The working week ends then.", when: "Right in no case for a risky update." }
+  explanation: "Two conditions: few users and enough helpers. The night before a normal working day is often better than the weekend, because a mistake can still be repaired with everybody at work."
+  clues: ["risky", "Staff available"]
+  misconception: emergency-skips-process
+  refs: [comptia-sy0-701]
+- id: q-1.3-035
+  topics: [1.3/business-processes-impacting-security-operation/standard-operating-procedure]
+  lesson: 1.3-change-process#standard-operating-procedure
+  style: best-answer
+  difficulty: 2
+  seconds: 60
+  stem: "How can you tell that a standard operating procedure is good?"
+  choices:
+    - { id: a, text: "It was written by the most experienced administrator alone", why: "Experts often leave out what is obvious to them.", tempting: "Experience is valuable.", when: "Right if somebody else has tested it." }
+    - { id: b, text: "It is at least thirty pages long and contains all the theory", why: "Theory slows people down during the work.", tempting: "Long texts seem complete.", when: "Right for training material." }
+    - { id: c, text: "It has not been changed for ten years", why: "Systems have changed in the meantime.", tempting: "Stability is a good sign.", when: "Right in no case." }
+    - { id: d, text: "A colleague can carry out the task with it without asking", correct: true, why: "It contains every step, every value and what to do in case of a mistake." }
+  explanation: "Test each procedure with somebody who does not know the task. Every question he asks is a missing sentence. Give it a version, an owner and a date."
+  clues: ["good"]
+  misconception: docs-after-the-fact
+  refs: [comptia-sy0-701]
+- id: q-1.3-036
+  topics: [1.3/technical-implications/allow-lists-deny-lists]
+  lesson: 1.3-technical-implications#allow-lists-and-deny-lists
+  style: config-interpretation
+  difficulty: 3
+  seconds: 80
+  scenario: "```\noutbound rules, web server\nallow  tcp 443  updates.vendor.example\nallow  tcp 53   dns.internal\ndeny   any      any\n```"
+  stem: "After a change, the web server needs a new payment service at pay.example. What happens without a new rule?"
+  choices:
+    - { id: a, text: "The connection is refused, because only listed targets are allowed", correct: true, why: "The last line forbids everything that is not named above it." }
+    - { id: b, text: "The connection works, because payment uses port 443 as well", why: "The rule names a different target.", tempting: "The port is the same.", when: "Right with the target \"any\" in line 1." }
+    - { id: c, text: "The connection works, because outbound traffic is always allowed", why: "Here it is limited explicitly.", tempting: "Many firewalls permit it by default.", when: "Right without the last line." }
+    - { id: d, text: "The server refuses to start until the rule exists", why: "The firewall does not influence the start.", tempting: "Something is missing.", when: "Right in no case." }
+  explanation: "With an allow list, every new connection is a part of the change. Put \"Which new connections does it need?\" into the form for change requests, and test with the same rules as in production."
+  clues: ["deny any any"]
+  misconception: allow-vs-deny-default
+  refs: [comptia-sy0-701]
+- id: q-1.3-037
+  topics: [1.3/technical-implications/restricted-activities]
+  lesson: 1.3-technical-implications#restricted-activities
+  style: next-action
+  difficulty: 3
+  seconds: 70
+  stem: "The approved change says: \"Do not restart the storage system.\" At 3 a.m., the only solution seems to be exactly this restart. What does the technician do?"
+  choices:
+    - { id: a, text: "He restarts it, because nobody can be disturbed at night", why: "The limit applies at night as well.", tempting: "He wants to finish.", when: "Right in no case." }
+    - { id: b, text: "He calls the responsible person and waits for a decision", correct: true, why: "Somebody has written down the limit for a reason that he may not know." }
+    - { id: c, text: "He restarts it, and writes it into the report the next day", why: "The damage could already be done.", tempting: "Honesty is good.", when: "Right in no case." }
+    - { id: d, text: "He goes home, and leaves the system in its present state", why: "Then the shop could stay closed in the morning.", tempting: "He breaks no rule.", when: "Right in no case." }
+  explanation: "Restricted activities mark a border. If the plan no longer fits, there are two ways: the backout plan, or a new decision by the person in charge. Both need a phone number in the plan."
+  clues: ["Do not restart"]
+  misconception: emergency-skips-process
+  refs: [comptia-sy0-701]
+- id: q-1.3-038
+  topics: [1.3/technical-implications/service-restart, 1.3/technical-implications/application-restart, 1.3/technical-implications/downtime]
+  lesson: 1.3-technical-implications#service-restart
+  style: comparison
+  difficulty: 3
+  seconds: 70
+  stem: "A new certificate becomes active only when the web service reads its files again. The service can do this without ending connections (\"reload\"). Which choice is BEST?"
+  choices:
+    - { id: a, text: "Restart the service", why: "It works as well, and it ends all the current connections.", tempting: "It certainly reads the files again.", when: "Right if a reload does not take over the change." }
+    - { id: b, text: "Restart the whole server", why: "All the services on it would be missing for minutes.", tempting: "Afterwards, everything is fresh.", when: "Right after an update of the kernel." }
+    - { id: c, text: "Reload the service", correct: true, why: "The certificate becomes active, and no visitor is thrown out." }
+    - { id: d, text: "Wait until the server is restarted some day", why: "The old certificate could expire before that.", tempting: "Nothing would be disturbed.", when: "Right in no case." }
+  explanation: "Choose the smallest step that is enough: reload, restart the service, restart the application, restart the server. Each step up means more downtime and more dependencies."
+  clues: ["without ending connections"]
+  misconception: restart-scope
+  refs: [comptia-sy0-701]
+- id: q-1.3-039
+  topics: [1.3/technical-implications/legacy-applications, 1.3/technical-implications/dependencies]
+  lesson: 1.3-technical-implications#legacy-applications
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nChange: TLS 1.0 switched off on \"gateway\"\nAfterwards:  web shop ok, app ok, label printer \"LP-3\" offline\nLP-3: firmware 2011, supports TLS 1.0 only\n```"
+  stem: "What was forgotten, and what is a good solution?"
+  choices:
+    - { id: a, text: "The web shop depended on the printer: switch TLS 1.0 on again for everybody", why: "This would weaken all the connections because of one printer.", tempting: "Everything worked before.", when: "Right for a few hours, as a backout." }
+    - { id: b, text: "The printer is broken: open a ticket with the manufacturer of the web shop", why: "It works, and only cannot speak the newer version.", tempting: "The printer is offline.", when: "Right in no case." }
+    - { id: c, text: "Nothing was forgotten: somebody else will notice the missing labels", why: "Somebody will notice, when no parcel can be sent.", tempting: "Printers fail often.", when: "Right in no case." }
+    - { id: d, text: "An old device depended on the old version: connect it through a separate, protected way", correct: true, why: "The gateway stays secure, and the printer gets a special solution with an end date." }
+  explanation: "Before switching something off, measure who still uses it: the gateway's log shows the versions of all the clients. Legacy devices are the most frequent surprise in changes."
+  clues: ["supports TLS 1.0 only"]
+  misconception: dependency-blindness
+  refs: [comptia-sy0-701]
+- id: q-1.3-040
+  topics: [1.3/documentation/updating-diagrams, 1.3/documentation]
+  lesson: 1.3-technical-implications#updating-diagrams
+  style: next-action
+  difficulty: 3
+  seconds: 70
+  stem: "A server was moved to a new network segment. The change was successful at 23:40. When is the network diagram updated?"
+  choices:
+    - { id: a, text: "As a part of the change, before it is closed", correct: true, why: "During the next incident, people will rely on this diagram." }
+    - { id: b, text: "At the end of the year, together with all the other changes", why: "Until then, everybody works with a wrong map.", tempting: "It saves a lot of time.", when: "Right in no case." }
+    - { id: c, text: "As soon as somebody notices that it is wrong", why: "This is usually in the middle of an incident.", tempting: "Then it is certainly necessary.", when: "Right in no case." }
+    - { id: d, text: "Never, because the administrators know the network", why: "People forget, go on vacation and leave the company.", tempting: "They do know it today.", when: "Right in no case." }
+  explanation: "Make documentation a condition for closing the ticket. Diagram, address list, monitoring, backup, firewall rules, emergency plan: a short checklist is enough."
+  clues: ["successful", "When"]
+  misconception: docs-after-the-fact
+  refs: [comptia-sy0-701]
+- id: q-1.3-041
+  topics: [1.3/documentation/updating-policies-procedures, 1.3/version-control]
+  lesson: 1.3-technical-implications#updating-policies-and-procedures
+  style: comparison
+  difficulty: 3
+  seconds: 70
+  stem: "A team stores its firewall configurations in a version control system. Which question can it answer that a normal nightly backup can NOT?"
+  choices:
+    - { id: a, text: "What did the configuration look like last night?", why: "A nightly backup also shows this.", tempting: "Both keep old states.", when: "Right in no case as a difference." }
+    - { id: b, text: "Who changed line 88, when, and for what reason?", correct: true, why: "Every change is stored with a name, a time and a comment." }
+    - { id: c, text: "Does the firewall have enough memory at the moment?", why: "This is a question for monitoring.", tempting: "It concerns the same device.", when: "Right for a monitoring system." }
+    - { id: d, text: "Will the next change work without a mistake?", why: "Nobody can guarantee this in advance.", tempting: "Reviews reduce mistakes.", when: "Right in no case." }
+  explanation: "Backup: a copy of a moment. Version control: a story with reasons. It allows reviews before the change and a precise way back to one line. You still need a backup of the version control system."
+  clues: ["NOT", "nightly backup"]
+  misconception: version-control-vs-backup
+  refs: [comptia-sy0-701]
+- id: q-1.3-042
+  topics: [1.3/business-processes-impacting-security-operation, 1.3/technical-implications]
+  lesson: 1.3-change-process#why-a-process
+  style: scenario
+  difficulty: 4
+  seconds: 90
+  stem: "A gap is being attacked worldwide, and the patch must be installed tonight. What does an emergency change process look like?"
+  choices:
+    - { id: a, text: "No approval, no test, no record, because there is no time for them", why: "Then nobody knows tomorrow what was changed, and mistakes hit everybody.", tempting: "Speed is important.", when: "Right in no case." }
+    - { id: b, text: "The normal process with a meeting of the change board in nine days", why: "The attackers would have nine days.", tempting: "It is the correct process for normal changes.", when: "Right for changes without time pressure." }
+    - { id: c, text: "Quick approval by a named person, a short test, a way back, and the full record afterwards", correct: true, why: "The steps are shortened and not skipped." }
+    - { id: d, text: "The patch is installed by each user on his own as he likes", why: "Many would forget it, and nobody would know who.", tempting: "Many hands work fast.", when: "Right in no case." }
+  explanation: "Plan the emergency before it happens: who may approve at night, what is the minimum test, where is it recorded? In the days afterwards, the board looks at it and learns from it."
+  clues: ["tonight", "emergency change"]
+  misconception: emergency-skips-process
+  refs: [comptia-sy0-701]

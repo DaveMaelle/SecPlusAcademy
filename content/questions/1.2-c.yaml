@@ -1,0 +1,276 @@
+- id: q-1.2-040
+  topics: [1.2/confidentiality-integrity-and-availability]
+  lesson: 1.2-cia-and-non-repudiation#the-three-goals
+  style: scenario
+  difficulty: 3
+  seconds: 70
+  stem: "A hospital introduces a login with a second factor that takes two minutes on the emergency room's computers. Doctors start sharing one open session. Which statement describes this BEST?"
+  choices:
+    - { id: a, text: "The control harmed availability, and people got around it", correct: true, why: "Security that is too slow for the situation creates new gaps." }
+    - { id: b, text: "The control was too weak, so a third factor is needed", why: "Even more steps would make the problem worse.", tempting: "More factors sound more secure.", when: "Right in no case here." }
+    - { id: c, text: "The doctors violate confidentiality on purpose, so they must be dismissed", why: "They want to help patients quickly, and the design does not permit it.", tempting: "Sharing a session is a violation.", when: "Right in no case." }
+    - { id: d, text: "Availability does not matter in a hospital, as long as data is protected", why: "In an emergency, missing data can cost a life.", tempting: "Health data is confidential.", when: "Right in no case." }
+  explanation: "The three goals compete. The right balance depends on the place: a badge with a quick tap and a short PIN fits an emergency room better than a code on the phone. Watch how people really work."
+  clues: ["two minutes", "emergency room"]
+  misconception: availability-overlooked
+  refs: [comptia-sy0-701]
+- id: q-1.2-041
+  topics: [1.2/confidentiality-integrity-and-availability]
+  lesson: 1.2-cia-and-non-repudiation#the-three-goals
+  style: log-interpretation
+  difficulty: 3
+  seconds: 80
+  scenario: "```\n03:12 user=svc_import  UPDATE prices SET amount = amount * 0.1   4,210 rows\n03:13 backup job       ok\n```"
+  stem: "No customer data was read, and the shop is running. Which goal was violated?"
+  choices:
+    - { id: a, text: "Confidentiality", why: "Nobody read anything secret, and prices are public.", tempting: "An account was abused.", when: "Right if data had been copied." }
+    - { id: b, text: "Integrity", correct: true, why: "4,210 prices were changed without authorization." }
+    - { id: c, text: "Availability", why: "The shop is running all the time.", tempting: "The shop will make losses.", when: "Right if the shop had failed." }
+    - { id: d, text: "None, because the backup worked", why: "The backup now contains the wrong prices, too.", tempting: "The data is saved.", when: "Right in no case." }
+  explanation: "Integrity means: correct and changed only by authorized people. It is often noticed late, because everything seems to work. Checks for unusual changes and older backups help."
+  clues: ["UPDATE", "amount * 0.1"]
+  misconception: integrity-vs-confidentiality
+  refs: [comptia-sy0-701]
+- id: q-1.2-042
+  topics: [1.2/non-repudiation]
+  lesson: 1.2-cia-and-non-repudiation#non-repudiation
+  style: control-selection
+  difficulty: 3
+  seconds: 80
+  stem: "A customer denies having ordered 40 machines by email. What would have proven the order BEST?"
+  choices:
+    - { id: a, text: "A common password that both sides add to each email", why: "Both sides know it, so either one could have written the order.", tempting: "It proves some connection.", when: "Right against outsiders only." }
+    - { id: b, text: "A copy of the email in the seller's own mailbox", why: "The seller could have written or changed it.", tempting: "It is written evidence.", when: "Right as a weak hint." }
+    - { id: c, text: "A digital signature with a key that only the customer has", correct: true, why: "Nobody else could have created it, and the text cannot be changed unnoticed." }
+    - { id: d, text: "A hash of the email, calculated by the seller", why: "Everybody can calculate a hash of any text.", tempting: "It shows changes.", when: "Right for noticing later changes." }
+  explanation: "Non-repudiation needs something that only one person can do, and a neutral way to check it. In addition: a time stamp, and a key that is protected well, for example on a card with a PIN."
+  clues: ["denies having ordered"]
+  misconception: mac-gives-non-repudiation
+  refs: [comptia-sy0-701]
+- id: q-1.2-043
+  topics: [1.2/authentication-authorization-and-accounting]
+  lesson: 1.2-aaa#the-three-questions
+  style: log-interpretation
+  difficulty: 3
+  seconds: 80
+  scenario: "```\n11:02:10 radius: user=c.nolan  Access-Accept  vlan=30\n11:02:44 file server: user=c.nolan  \\\\fs\\board   ACCESS DENIED\n11:02:44 log server: entry stored\n```"
+  stem: "Which statement assigns the three lines correctly?"
+  choices:
+    - { id: a, text: "Authorization succeeded, authentication refused the folder, accounting recorded it", why: "The person was already known in the first line.", tempting: "Something was accepted and something refused.", when: "Right in no case." }
+    - { id: b, text: "Accounting succeeded, authorization stored the entry, authentication refused the folder", why: "Storing entries is accounting.", tempting: "All three terms are used.", when: "Right in no case." }
+    - { id: c, text: "Authentication failed three times, and so nothing was recorded at all", why: "The first line says \"Accept\", and the third one stores an entry.", tempting: "One line contains \"DENIED\".", when: "Right in no case." }
+    - { id: d, text: "Authentication succeeded, authorization refused the folder, accounting recorded it", correct: true, why: "Who are you, what may you do, and what did you do." }
+  explanation: "A successful login gives no right to a particular folder. When somebody says \"I cannot get in\", find out first which of the first two steps failed. The answer decides who has to help."
+  clues: ["Access-Accept", "ACCESS DENIED", "entry stored"]
+  misconception: authn-vs-authz
+  refs: [comptia-sy0-701]
+- id: q-1.2-044
+  topics: [1.2/authentication-authorization-and-accounting/authenticating-people]
+  lesson: 1.2-aaa#authenticating-people
+  style: comparison
+  difficulty: 2
+  seconds: 60
+  stem: "Which login uses TWO different factors?"
+  choices:
+    - { id: a, text: "A PIN and a smart card", correct: true, why: "One is something you know, and the other something you have." }
+    - { id: b, text: "A password and the answer to a secret question", why: "Both are things that you know.", tempting: "There are two steps.", when: "Right as an example of two steps with one factor." }
+    - { id: c, text: "A fingerprint and a scan of the face", why: "Both are things that belong to your body.", tempting: "Two scans are necessary.", when: "Right as an example of one factor twice." }
+    - { id: d, text: "A smart card and a hardware token", why: "Both are things that you have.", tempting: "Two devices are needed.", when: "Right as an example of one factor twice." }
+  explanation: "Count kinds, not steps: know, have, are, and sometimes where you are. Two of the same kind can often be stolen in the same way. A card and a PIN need two different thefts."
+  clues: ["TWO different factors"]
+  misconception: factor-counting
+  refs: [comptia-sy0-701]
+- id: q-1.2-045
+  topics: [1.2/authentication-authorization-and-accounting/authenticating-systems]
+  lesson: 1.2-aaa#authenticating-systems
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "A company wants to make sure that a server accepts data only from its own 600 sensors. Which method fits BEST?"
+  choices:
+    - { id: a, text: "A common password that is the same in all 600 sensors", why: "One opened sensor reveals the password of all.", tempting: "It is quick to set up.", when: "Right in no case for so many devices." }
+    - { id: b, text: "A certificate for each sensor, with its own private key", correct: true, why: "Each device proves its identity, and a single stolen one can be shut out." }
+    - { id: c, text: "The network addresses of the sensors in a list", why: "Network addresses can be forged.", tempting: "Each sensor has its own.", when: "Right as an additional filter." }
+    - { id: d, text: "The name that the sensor sends at the beginning", why: "Everybody can send any name he likes.", tempting: "Names tell devices apart.", when: "Right in no case." }
+  explanation: "Devices need an identity just like people. Certificates can be issued automatically and revoked one by one. A security chip in the sensor protects the key when somebody opens the housing."
+  clues: ["only from its own 600 sensors"]
+  misconception: device-vs-user-identity
+  refs: [comptia-sy0-701]
+- id: q-1.2-046
+  topics: [1.2/authentication-authorization-and-accounting/authorization-models]
+  lesson: 1.2-aaa#authorization-models
+  style: scenario
+  difficulty: 3
+  seconds: 70
+  stem: "In a warehouse system, everybody with the role \"Shift leader\" may approve returns. When somebody becomes a shift leader, he gets the role. Which model is this?"
+  choices:
+    - { id: a, text: "Discretionary access control", why: "There, the owner of a file decides who may use it.", tempting: "Somebody assigns the role.", when: "Right for a user who shares his own folder." }
+    - { id: b, text: "Mandatory access control", why: "There, labels and clearance levels decide, set centrally.", tempting: "The rules are fixed.", when: "Right for \"secret\" and \"top secret\"." }
+    - { id: c, text: "Role-based access control", correct: true, why: "The rights belong to the role, and people receive the role." }
+    - { id: d, text: "Attribute-based access control", why: "There, a rule evaluates several properties at the moment of the request.", tempting: "The position is a property, too.", when: "Right if time, place and device also counted." }
+  explanation: "RBAC follows the organization: positions change, roles stay. Watch out for too many roles, and for people who collect roles when they change positions."
+  clues: ["role \"Shift leader\""]
+  misconception: authorization-model-mixup
+  refs: [comptia-sy0-701]
+- id: q-1.2-047
+  topics: [1.2/gap-analysis]
+  lesson: 1.2-gap-analysis#what-a-gap-analysis-is
+  style: next-action
+  difficulty: 3
+  seconds: 70
+  stem: "A gap analysis shows 22 requirements that are not fulfilled. What is the best NEXT step?"
+  choices:
+    - { id: a, text: "Close them in the order in which they appear in the standard", why: "The order of the text says nothing about the danger.", tempting: "It is systematic.", when: "Right in no case." }
+    - { id: b, text: "Write a new standard that fits the present state of the company", why: "Then the gaps would disappear only on paper.", tempting: "All the requirements would be fulfilled.", when: "Right in no case." }
+    - { id: c, text: "Repeat the analysis until fewer gaps are found", why: "The gaps do not disappear through counting.", tempting: "Mistakes are possible.", when: "Right after measures have been taken." }
+    - { id: d, text: "Rank the gaps by risk and effort, with an owner and a date for each", correct: true, why: "Not all of them are equally important, and not all at the same time." }
+  explanation: "A gap analysis compares the present state with the target. It becomes useful only through a plan: what first, who, until when, how much. Later, the same analysis shows the progress."
+  clues: ["22 requirements"]
+  misconception: gap-vs-risk
+  refs: [comptia-sy0-701]
+- id: q-1.2-048
+  topics: [1.2/zero-trust/control-plane/policy-engine, 1.2/zero-trust/control-plane/policy-administrator, 1.2/zero-trust/data-plane/policy-enforcement-point]
+  lesson: 1.2-zero-trust#policy-engine
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nA  08:30:01  request from laptop L-77 held, asked for a decision\nB  08:30:01  device compliant, user risk low -> GRANT\nC  08:30:02  session key issued, gateway told to open the way\n```"
+  stem: "Which components wrote A, B and C?"
+  choices:
+    - { id: a, text: "Enforcement point, engine, administrator", correct: true, why: "One stops and asks, one decides, and one carries the decision to the gateway." }
+    - { id: b, text: "Engine, administrator, enforcement point", why: "The engine does not hold any traffic, and it is the one that decides.", tempting: "All three names are right.", when: "Right in no case." }
+    - { id: c, text: "Administrator, enforcement point, engine", why: "The administrator does not decide on risk.", tempting: "The names sound alike.", when: "Right in no case." }
+    - { id: d, text: "Engine, enforcement point, administrator", why: "The enforcement point does not calculate any risk.", tempting: "C is assigned correctly.", when: "Right in no case." }
+  explanation: "Remember the sentence: the engine decides, the administrator arranges, the enforcement point opens or closes. The first two belong to the control plane, and the third stands in the way of the data."
+  clues: ["held", "GRANT", "session key"]
+  misconception: pe-pa-pep
+  refs: [comptia-sy0-701]
+- id: q-1.2-049
+  topics: [1.2/zero-trust/control-plane/adaptive-identity]
+  lesson: 1.2-zero-trust#adaptive-identity
+  style: scenario
+  difficulty: 3
+  seconds: 70
+  stem: "A user usually logs in from her managed laptop without any further question. Today, she uses an unknown tablet at an airport and has to confirm with her security key. What is the principle?"
+  choices:
+    - { id: a, text: "Implicit trust: known users never have to prove anything again", why: "She did have to prove something.", tempting: "She is a known user.", when: "Right as a description of the old network model." }
+    - { id: b, text: "Adaptive identity: the demands grow with the risk of the situation", correct: true, why: "Device, place and behavior are evaluated each time." }
+    - { id: c, text: "Accounting: every login of the user is recorded in a log", why: "Recording does not explain the additional question.", tempting: "Logins are recorded.", when: "Right for the traces afterwards." }
+    - { id: d, text: "Role-based access: her position at the company has changed today", why: "Nothing in the case speaks of this.", tempting: "Rights depend on many things.", when: "Right in no case." }
+  explanation: "Adaptive means convenient when everything fits, and strict when something does not. This is why good systems disturb people rarely and attackers often."
+  clues: ["unknown tablet", "security key"]
+  misconception: zt-location-trust
+  refs: [comptia-sy0-701]
+- id: q-1.2-050
+  topics: [1.2/zero-trust/control-plane/threat-scope-reduction, 1.2/zero-trust/data-plane/implicit-trust-zones]
+  lesson: 1.2-zero-trust#threat-scope-reduction
+  style: best-answer
+  difficulty: 3
+  seconds: 70
+  stem: "Why does Zero Trust avoid large zones of implicit trust?"
+  choices:
+    - { id: a, text: "Large zones need more electricity than several small zones", why: "Power has nothing to do with trust.", tempting: "Large networks cost more.", when: "Right in no case." }
+    - { id: b, text: "Users in large zones forget their passwords more frequently", why: "There is no connection between the two.", tempting: "People do forget passwords.", when: "Right in no case." }
+    - { id: c, text: "An attacker who gets into such a zone can reach everything in it", correct: true, why: "Without further checks, the first stolen computer opens all the others." }
+    - { id: d, text: "Large zones are forbidden by law in most countries", why: "There is no such law in general.", tempting: "Rules demand separation in some sectors.", when: "Right in no case." }
+  explanation: "\"Inside\" is not a proof. Smaller zones and a check at each access reduce what a single mistake can do. This is what is meant by reducing the threat scope."
+  clues: ["implicit trust"]
+  misconception: zt-location-trust
+  refs: [comptia-sy0-701]
+- id: q-1.2-051
+  topics: [1.2/physical-security/bollards, 1.2/physical-security/fencing, 1.2/physical-security/access-control-vestibule]
+  lesson: 1.2-physical-security#bollards
+  style: comparison
+  difficulty: 3
+  seconds: 70
+  scenario: "Goal 1: No car may drive into the entrance hall.\nGoal 2: Nobody may slip in behind an employee.\nGoal 3: The site is to have a visible border all around."
+  stem: "Which measures fit?"
+  choices:
+    - { id: a, text: "1 fence, 2 bollards, 3 access control vestibule", why: "People simply walk around bollards.", tempting: "All three are physical controls.", when: "Right in no case." }
+    - { id: b, text: "1 access control vestibule, 2 fence, 3 bollards", why: "A vestibule is made for people and not for cars.", tempting: "A vestibule is an entrance.", when: "Right in no case." }
+    - { id: c, text: "1 bollards, 2 fence, 3 access control vestibule", why: "A fence does not count people at a door.", tempting: "The first one is right.", when: "Right in no case." }
+    - { id: d, text: "1 bollards, 2 access control vestibule, 3 fence", correct: true, why: "Each measure answers exactly one of the goals." }
+  explanation: "Vehicle, person, border: these are three different attackers. A vestibule lets the second door open only when the first one is closed and only one person is inside."
+  clues: ["car", "slip in behind", "border"]
+  misconception: vestibule-vs-badge
+  refs: [comptia-sy0-701]
+- id: q-1.2-052
+  topics: [1.2/physical-security/video-surveillance, 1.2/physical-security/security-guard, 1.2/physical-security/lighting]
+  lesson: 1.2-physical-security#video-surveillance
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "A parking lot has cameras that nobody watches at night. A company wants to be able to intervene DURING an incident. What is missing?"
+  choices:
+    - { id: a, text: "A person who sees the pictures and can act", correct: true, why: "Cameras record, and only people come and help." }
+    - { id: b, text: "More cameras of the same kind on the parking lot", why: "There would be more recordings that nobody watches.", tempting: "More pictures, more safety.", when: "Right against blind spots." }
+    - { id: c, text: "Longer storage of the recordings on the server", why: "It helps an investigation weeks later.", tempting: "Evidence remains available.", when: "Right for a later investigation." }
+    - { id: d, text: "A warning sign next to each of the cameras", why: "It deters some people, and it does not intervene.", tempting: "It is often required.", when: "Right as a deterrent in addition." }
+  explanation: "Detection without reaction is only a film. Combine: light, camera with motion alarm, a control room, a guard with a short way. Ask how many minutes pass between the alarm and the arrival."
+  clues: ["DURING", "nobody watches"]
+  misconception: vestibule-vs-badge
+  refs: [comptia-sy0-701]
+- id: q-1.2-053
+  topics: [1.2/physical-security/access-badge]
+  lesson: 1.2-physical-security#access-badge
+  style: next-action
+  difficulty: 3
+  seconds: 70
+  stem: "An employee reports at 9 a.m. that she lost her badge yesterday evening. What does security do FIRST?"
+  choices:
+    - { id: a, text: "Print a second badge with the same number, so that she can work", why: "The lost one would stay valid.", tempting: "She needs to get in.", when: "Right in no case." }
+    - { id: b, text: "Block the badge, and then check the door log since yesterday evening", correct: true, why: "Whoever finds it can no longer use it, and the log shows whether somebody already has." }
+    - { id: c, text: "Wait until the evening, because badges are often found again", why: "Until then, a stranger could walk through the building.", tempting: "It is often in a jacket.", when: "Right in no case." }
+    - { id: d, text: "Give her the master badge of the guard for this day", why: "It opens far more than she may enter.", tempting: "It works at once.", when: "Right in no case." }
+  explanation: "A badge is something you have, so losing it has to be reported quickly. A PIN in addition makes a found badge worthless. Praise the report, otherwise the next one comes too late."
+  clues: ["lost", "yesterday evening"]
+  misconception: accounting-vs-authorization
+  refs: [comptia-sy0-701]
+- id: q-1.2-054
+  topics: [1.2/physical-security/sensors/infrared, 1.2/physical-security/sensors/pressure, 1.2/physical-security/sensors/microwave, 1.2/physical-security/sensors/ultrasonic]
+  lesson: 1.2-physical-security#infrared-sensors
+  style: comparison
+  difficulty: 3
+  seconds: 80
+  stem: "Which sensor reacts to the weight of a person who steps in front of a showcase?"
+  choices:
+    - { id: a, text: "An infrared sensor on the ceiling", why: "It reacts to the heat of a body and not to its weight.", tempting: "It would notice the person, too.", when: "Right for warmth that moves." }
+    - { id: b, text: "A microwave sensor behind the wall", why: "It reacts to movement by reflected radio waves, even through thin walls.", tempting: "It notices movement.", when: "Right for large areas." }
+    - { id: c, text: "A pressure sensor in the floor", correct: true, why: "It measures the force of the step." }
+    - { id: d, text: "An ultrasonic sensor in the corner", why: "It reacts to movement by reflected sound.", tempting: "It notices movement in rooms.", when: "Right for closed rooms without moving air." }
+  explanation: "Remember the measured quantity: infrared = heat, pressure = weight, microwave = radio echo, ultrasonic = sound echo. From it follow the false alarms: heaters, animals, vehicles behind the wall, moving air."
+  clues: ["weight"]
+  misconception: sensor-mixup
+  refs: [comptia-sy0-701]
+- id: q-1.2-055
+  topics: [1.2/deception-and-disruption-technology/honeyfile, 1.2/deception-and-disruption-technology/honeytoken]
+  lesson: 1.2-deception#honeyfile
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "A company wants an alarm as soon as somebody uses stolen customer data outside its own network. What fits BEST?"
+  choices:
+    - { id: a, text: "A server that pretends to have old gaps", why: "It attracts attackers in one's own network.", tempting: "It is a deception, too.", when: "Right for a honeypot." }
+    - { id: b, text: "A network of ten decoy computers", why: "It shows how attackers move, and not where data is used.", tempting: "It collects a lot of knowledge.", when: "Right for a honeynet." }
+    - { id: c, text: "A document called \"Passwords\" on a file share", why: "It reports opening on one's own server.", tempting: "It gives an alarm as well.", when: "Right for a honeyfile." }
+    - { id: d, text: "An invented customer whose email address is used nowhere else", correct: true, why: "As soon as a message arrives there, the data has been stolen and used." }
+  explanation: "A honeytoken is data without a real use: an address, an account, a key. Every use is an alarm. Because it travels along with the stolen data, it works outside as well."
+  clues: ["outside its own network"]
+  misconception: honey-mixup
+  refs: [comptia-sy0-701]
+- id: q-1.2-056
+  topics: [1.2/deception-and-disruption-technology/honeypot, 1.2/deception-and-disruption-technology/honeynet]
+  lesson: 1.2-deception#honeypot
+  style: best-answer
+  difficulty: 3
+  seconds: 70
+  stem: "What must be guaranteed when a company operates a honeypot?"
+  choices:
+    - { id: a, text: "An attacker cannot get from there into the real network", correct: true, why: "Otherwise the bait becomes a bridge." }
+    - { id: b, text: "The honeypot contains real customer data, so that it looks genuine", why: "Then a success of the attacker would be a real leak.", tempting: "Genuine data is more convincing.", when: "Right in no case." }
+    - { id: c, text: "All the employees know its name and its address", why: "Then it creates false alarms, and insiders are warned.", tempting: "Openness is good.", when: "Right in no case." }
+    - { id: d, text: "The honeypot blocks every attack against the company", why: "It observes and does not protect other systems.", tempting: "It belongs to security.", when: "Right in no case." }
+  explanation: "Honeypots deliver knowledge and early warnings, no protection. Use an isolated zone, invented data, limited outgoing connections and close monitoring. Every contact is suspicious, because nobody has any business there."
+  clues: ["must be guaranteed"]
+  misconception: honeypot-prevents
+  refs: [comptia-sy0-701]

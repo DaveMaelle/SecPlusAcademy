@@ -1,0 +1,342 @@
+- id: q-1.4-066
+  topics: [1.4/public-key-infrastructure/public-key, 1.4/public-key-infrastructure/private-key]
+  lesson: 1.4-asymmetric-and-key-exchange#public-key
+  style: comparison
+  difficulty: 2
+  seconds: 60
+  stem: "Somebody wants to send you a secret file. Which key does he need, and which one do you need to read it?"
+  choices:
+    - { id: a, text: "He needs your private key, and you need your public key", why: "You never hand out your private key.", tempting: "Both keys belong to you.", when: "Right in no case." }
+    - { id: b, text: "He needs his private key, and you need his public key", why: "This is the way of a signature: everybody could read the file.", tempting: "Both keys belong together.", when: "Right for proving who the sender is." }
+    - { id: c, text: "He needs your public key, and you need your private key", correct: true, why: "What was encrypted with one key of the pair can be read only with the other one." }
+    - { id: d, text: "Both need the same secret key", why: "This would be symmetric encryption, and the key would have to be exchanged first.", tempting: "Both work on the same file.", when: "Right for symmetric encryption." }
+  explanation: "Secrecy: the receiver's public key. Signature: the sender's private key. Whoever remembers these two sentences can answer most of the questions about key pairs."
+  clues: ["send you a secret file"]
+  misconception: wrong-key
+  refs: [comptia-sy0-701]
+- id: q-1.4-067
+  topics: [1.4/encryption/symmetric, 1.4/encryption/asymmetric]
+  lesson: 1.4-symmetric-encryption#symmetric-encryption
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "Two programs want to exchange 80 GB of data and have never been in contact. Which combination is usual?"
+  choices:
+    - { id: a, text: "Asymmetric encryption for all of the 80 GB", why: "This would be extremely slow for 80 GB.", tempting: "No common key would be needed.", when: "Right only for very small amounts." }
+    - { id: b, text: "Symmetric encryption with a key that is sent along in plain text", why: "Whoever listens has the key as well.", tempting: "It is very fast.", when: "Right in no case." }
+    - { id: c, text: "A hash of the 80 GB, which is sent in place of the data", why: "Nobody can get the data back from a hash.", tempting: "It is very small.", when: "Right for checking the data after the transfer." }
+    - { id: d, text: "An asymmetric exchange for a key, and then symmetric encryption for the data", correct: true, why: "One solves the problem of the first contact, and the other one is fast." }
+  explanation: "This is exactly what TLS does: key exchange first, then AES or ChaCha20. In questions, look for \"large amounts\" (symmetric) and \"never met before\" (asymmetric)."
+  clues: ["80 GB", "never been in contact"]
+  misconception: longest-key-wins
+  refs: [comptia-sy0-701]
+- id: q-1.4-068
+  topics: [1.4/encryption/key-exchange]
+  lesson: 1.4-asymmetric-and-key-exchange#key-exchange
+  style: scenario
+  difficulty: 3
+  seconds: 80
+  stem: "Two routers agree on a key with Diffie-Hellman, without checking each other. An attacker sits between them. What can he do?"
+  choices:
+    - { id: a, text: "Agree on a separate key with each of them, and read everything", correct: true, why: "The exchange creates a secret, but it does not show with whom." }
+    - { id: b, text: "Nothing, because the common key is never sent over the line", why: "He does not need to listen. He takes part in the exchange himself.", tempting: "It is true that the key is not sent.", when: "Right for an attacker who only listens." }
+    - { id: c, text: "Calculate the private key of both routers from the exchange", why: "This is practically impossible with suitable parameters.", tempting: "He sees all the messages.", when: "Right with far too small parameters." }
+    - { id: d, text: "Only slow down the connection a little", why: "He can do much more than this.", tempting: "He stands in the middle.", when: "Right in no case as a complete answer." }
+  explanation: "Key exchange and authentication are two tasks. Certificates, signatures or a pre-shared key add the second one. Without it, you have a perfectly encrypted connection to a stranger."
+  clues: ["without checking each other"]
+  misconception: exchange-authenticates
+  refs: [comptia-sy0-701]
+- id: q-1.4-069
+  topics: [1.4/certificates/certificate-signing-request-generation]
+  lesson: 1.4-certificates#certificate-signing-request
+  style: config-interpretation
+  difficulty: 3
+  seconds: 80
+  scenario: "```\nA  -----BEGIN CERTIFICATE REQUEST-----\nB  -----BEGIN PRIVATE KEY-----\nC  -----BEGIN CERTIFICATE-----\n```"
+  stem: "Which of these files is sent to the certificate authority, and which one never leaves the server?"
+  choices:
+    - { id: a, text: "B is sent, and A stays", why: "With the private key, others could pretend to be the server.", tempting: "The authority needs a key.", when: "Right in no case." }
+    - { id: b, text: "A is sent, and B stays", correct: true, why: "The request contains the public key and the names. The private key is nobody else's business." }
+    - { id: c, text: "C is sent, and A stays", why: "C is the result, and it comes from the authority.", tempting: "It contains the word certificate.", when: "Right in no case." }
+    - { id: d, text: "A and B are sent, and C stays", why: "The authority never needs the private key.", tempting: "Then it would have everything.", when: "Right in no case." }
+  explanation: "Order: create the key pair, create the request, send the request, receive the certificate, install it. If somebody asks for your private key, the conversation is over."
+  clues: ["CERTIFICATE REQUEST", "PRIVATE KEY"]
+  misconception: csr-private-key
+  refs: [comptia-sy0-701]
+- id: q-1.4-070
+  topics: [1.4/certificates/certificate-authorities, 1.4/certificates/root-of-trust]
+  lesson: 1.4-certificates#certificate-authorities
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nopenssl s_client -connect shop.example:443\n 0 s:CN=shop.example          i:CN=Harbor Intermediate CA\nverify error: unable to get local issuer certificate\n```"
+  stem: "Browsers of some visitors show a warning. What is MOST likely missing?"
+  choices:
+    - { id: a, text: "The private key of the root authority on the server", why: "This key must never be on the server.", tempting: "The root is the basis of trust.", when: "Right in no case." }
+    - { id: b, text: "A longer key for the shop's certificate", why: "The error concerns the issuer and not the length.", tempting: "Long keys are better.", when: "Right for the message \"key too small\"." }
+    - { id: c, text: "The intermediate certificate in the server's answer", correct: true, why: "The chain from the shop to the trusted root has a gap." }
+    - { id: d, text: "A new domain name for the shop", why: "The name in the certificate is correct.", tempting: "The name is in the message.", when: "Right with a name mismatch." }
+  explanation: "A server sends its own certificate and all the intermediate ones. The root is already on the visitor's device. Some browsers fetch missing parts themselves, and so the mistake appears only for some visitors."
+  clues: ["unable to get local issuer"]
+  misconception: padlock-honest
+  refs: [comptia-sy0-701]
+- id: q-1.4-071
+  topics: [1.4/certificates/self-signed, 1.4/certificates/third-party]
+  lesson: 1.4-certificates#self-signed-certificates
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "For which use is a certificate from a public authority necessary?"
+  choices:
+    - { id: a, text: "A test server that only one developer uses", why: "He can check and trust a self-signed certificate himself.", tempting: "A test should be realistic.", when: "Right if strangers were to test it." }
+    - { id: b, text: "A connection between two of the company's own servers", why: "An internal authority is enough for this.", tempting: "Encryption is needed here as well.", when: "Right in no case as a necessity." }
+    - { id: c, text: "A printer in the company's own network", why: "The company can distribute its own trust.", tempting: "Printers show warnings, too.", when: "Right in no case as a necessity." }
+    - { id: d, text: "An online shop for customers from everywhere", correct: true, why: "Strangers' browsers trust only authorities that they already know." }
+  explanation: "The strength of the encryption is the same. The difference is who vouches for the identity, and who believes him. Public for strangers, internal for your own devices, self-signed for tests."
+  clues: ["necessary", "public authority"]
+  misconception: self-signed-weak
+  refs: [comptia-sy0-701]
+- id: q-1.4-072
+  topics: [1.4/certificates/wildcard]
+  lesson: 1.4-certificates#wildcard-certificates
+  style: scenario
+  difficulty: 3
+  seconds: 70
+  stem: "A company uses *.firm.example on 25 servers, among them a badly maintained test server. The test server is hacked. What follows?"
+  choices:
+    - { id: a, text: "The attacker can pretend to be any of the 25 servers", correct: true, why: "They all use the same certificate and the same private key." }
+    - { id: b, text: "Only the test server is affected, because each server has its own name", why: "The names are different, but the key is the same.", tempting: "Only one server was attacked.", when: "Right with a separate certificate for each server." }
+    - { id: c, text: "The certificate becomes invalid automatically in this case", why: "Nobody knows about it until it is revoked.", tempting: "The key is known now.", when: "Right in no case." }
+    - { id: d, text: "The domain firm.example belongs to the attacker from now on", why: "A certificate gives no rights to the domain.", tempting: "He can use the names.", when: "Right in no case." }
+  explanation: "Wildcards are convenient and spread the risk. Use single certificates with automatic renewal, or keep the wildcard key only in one well-protected place, for example on the load balancer."
+  clues: ["*.firm.example", "hacked"]
+  misconception: wildcard-scope
+  refs: [comptia-sy0-701]
+- id: q-1.4-073
+  topics: [1.4/certificates/certificate-revocation-lists, 1.4/certificates/online-certificate-status-protocol]
+  lesson: 1.4-certificate-problems#certificate-revocation-lists
+  style: comparison
+  difficulty: 3
+  seconds: 70
+  stem: "How do a CRL and OCSP differ?"
+  choices:
+    - { id: a, text: "A CRL renews certificates, and OCSP deletes them from the server", why: "Both only tell whether a certificate has been revoked.", tempting: "Both concern the end of a certificate.", when: "Right in no case." }
+    - { id: b, text: "A CRL is a complete list, and OCSP answers for a single certificate", correct: true, why: "The list can be stored for later, and the single question needs a connection." }
+    - { id: c, text: "A CRL works only with email, and OCSP works only with websites", why: "Both can be used with every kind of certificate.", tempting: "Websites often use OCSP.", when: "Right in no case." }
+    - { id: d, text: "A CRL is secret, and OCSP is open to everybody", why: "The lists are public as well as the answers.", tempting: "Lists of revoked certificates sound confidential.", when: "Right in no case." }
+  explanation: "List: large, works offline, can be out of date. Question: small, current, needs a connection, and tells the authority which page you visit. Some public authorities have returned to lists."
+  clues: ["differ"]
+  misconception: crl-vs-ocsp
+  refs: [comptia-sy0-701]
+- id: q-1.4-074
+  topics: [1.4/encryption/level/full-disk, 1.4/encryption/level/file]
+  lesson: 1.4-encryption-levels#full-disk-encryption
+  style: scenario
+  difficulty: 3
+  seconds: 80
+  stem: "An employee copies a confidential file from her encrypted laptop to a USB stick, and then loses the stick. Was the file protected?"
+  choices:
+    - { id: a, text: "Yes, because the file came from an encrypted disk", why: "The encryption belongs to the disk and not to the file.", tempting: "The laptop is encrypted.", when: "Right with an encryption of the file itself." }
+    - { id: b, text: "Yes, because USB sticks encrypt all files automatically", why: "Ordinary sticks do not do this.", tempting: "Some models can do it.", when: "Right for a stick with built-in encryption." }
+    - { id: c, text: "No, because disk encryption ends when a file leaves the disk", correct: true, why: "The stick received the readable file." }
+    - { id: d, text: "No, because the laptop's key was too short", why: "The length of the key does not matter here.", tempting: "Longer keys are stronger.", when: "Right in no case." }
+  explanation: "Levels: full disk protects a lost device, a volume or partition protects a part, file encryption travels along with the file. Ask where the data goes, and choose the level by this."
+  clues: ["USB stick", "loses"]
+  misconception: disk-encryption-scope
+  refs: [comptia-sy0-701]
+- id: q-1.4-075
+  topics: [1.4/encryption/level/database, 1.4/encryption/level/record]
+  lesson: 1.4-encryption-levels#database-encryption
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "A clinic group stores the patients of 12 clinics in one table. Staff of one clinic must not be able to read other clinics' records, even with direct access to the database. Which level fits?"
+  choices:
+    - { id: a, text: "Encryption of the whole disk of the database server", why: "While the server is running, everything is readable.", tempting: "It covers all the records.", when: "Right against a stolen disk." }
+    - { id: b, text: "Encryption of the whole database with one key", why: "The key would open the records of all the clinics.", tempting: "It is encrypted at the right place.", when: "Right against copied database files." }
+    - { id: c, text: "Encryption of the connection between staff and server", why: "It protects the way and not the stored records.", tempting: "Data is transferred to the clinics.", when: "Right against listening on the network." }
+    - { id: d, text: "Encryption of single records, with a key for each clinic", correct: true, why: "Whoever has one key reads only the records of this clinic." }
+  explanation: "The finer the level, the finer the separation, and the more work with keys and searching. Choose the coarsest level that still fulfills the requirement."
+  clues: ["one table", "12 clinics"]
+  misconception: disk-encryption-scope
+  refs: [comptia-sy0-701]
+- id: q-1.4-076
+  topics: [1.4/hashing, 1.4/salting]
+  lesson: 1.4-hashing-and-signatures#hashing
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nA  user1  $argon2id$v=19$m=65536,t=3$9fK2...$c1...\nB  user2  5f4dcc3b5aa765d61d8327deb882cf99\n```"
+  stem: "What do these two entries show?"
+  choices:
+    - { id: a, text: "A is salted and slow to test, B is a plain fast hash", correct: true, why: "B has 32 characters without a salt, and finished lists contain it." }
+    - { id: b, text: "A is encrypted and can be read with a key, B is a random number", why: "Neither of them can be read back.", tempting: "A looks complicated.", when: "Right in no case." }
+    - { id: c, text: "A and B are equally strong, because both are hashes", why: "The method and the salt make an enormous difference.", tempting: "Neither shows the password.", when: "Right in no case." }
+    - { id: d, text: "B is stronger, because it does not reveal the method that was used", why: "Its length gives the method away at once.", tempting: "A shows its settings openly.", when: "Right in no case." }
+  explanation: "With a good method, everything except the password may be known: method, settings, salt. Move old entries over at the next login of each user, and delete the old hashes."
+  clues: ["$argon2id", "32 characters"]
+  misconception: salt-vs-stretching
+  refs: [comptia-sy0-701]
+- id: q-1.4-077
+  topics: [1.4/key-stretching]
+  lesson: 1.4-hashing-and-signatures#key-stretching
+  style: calculation
+  difficulty: 4
+  seconds: 90
+  stem: "An attacker tests 8 billion fast hashes per second. A company changes to a method that allows him only 8,000 per second. How long does he need now for a list that used to take 1 second?"
+  choices:
+    - { id: a, text: "About 17 minutes", why: "This would be a factor of 1,000.", tempting: "1,000 seconds are about 17 minutes.", when: "Right with 8 million attempts per second." }
+    - { id: b, text: "About 11.6 days", correct: true, why: "He is a million times slower, and one million seconds are just that." }
+    - { id: c, text: "Exactly the same time, because the list has the same length", why: "Each single attempt takes much longer now.", tempting: "The list was not changed.", when: "Right in no case." }
+    - { id: d, text: "About 8,000 seconds", why: "This number is the speed and not the factor.", tempting: "It is in the question.", when: "Right in no case." }
+  explanation: "Key stretching makes every attempt expensive: a tenth of a second for a user does not matter, and for an attacker it is fatal. It does not save a password that is among his first guesses."
+  clues: ["8 billion", "8,000"]
+  misconception: salt-vs-stretching
+  refs: [comptia-sy0-701]
+- id: q-1.4-078
+  topics: [1.4/digital-signatures]
+  lesson: 1.4-hashing-and-signatures#digital-signatures
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nfile:       contract.pdf\nsignature:  valid key, but \"digest mismatch\"\n```"
+  stem: "What does this message mean?"
+  choices:
+    - { id: a, text: "The signer has used a wrong password", why: "Signatures contain no password.", tempting: "Something does not fit.", when: "Right in no case." }
+    - { id: b, text: "The file is encrypted and cannot be opened", why: "It can be read. Only the check fails.", tempting: "Both work with keys.", when: "Right in no case." }
+    - { id: c, text: "The file was changed after it had been signed", correct: true, why: "The hash in the signature does not fit the hash of the present file." }
+    - { id: d, text: "The certificate of the signer has expired", why: "Then the message would concern the certificate.", tempting: "Certificates do expire.", when: "Right for the message \"certificate expired\"." }
+  explanation: "A signature is a hash that was signed with the private key. The check answers two questions: is the key right, and is the hash the same? Here, the first answer is yes, and the second one no."
+  clues: ["digest mismatch"]
+  misconception: hash-vs-encryption
+  refs: [comptia-sy0-701]
+- id: q-1.4-079
+  topics: [1.4/tools/trusted-platform-module, 1.4/tools/hardware-security-module]
+  lesson: 1.4-key-protection#trusted-platform-module
+  style: comparison
+  difficulty: 3
+  seconds: 70
+  scenario: "Need 1: Each of 500 laptops is to protect the key of its own disk.\nNeed 2: A payment company signs thousands of transactions per second with one key."
+  stem: "What fits?"
+  choices:
+    - { id: a, text: "1 HSM, 2 TPM", why: "500 expensive devices for laptops, and a slow chip for thousands of signatures.", tempting: "Both protect keys.", when: "Right in no case." }
+    - { id: b, text: "1 key escrow, 2 steganography", why: "One stores copies of keys, and the other hides messages.", tempting: "Both terms belong to this objective.", when: "Right in no case." }
+    - { id: c, text: "1 blockchain, 2 salting", why: "Neither of them protects a private key.", tempting: "Both use cryptography.", when: "Right in no case." }
+    - { id: d, text: "1 TPM, 2 HSM", correct: true, why: "One is a small chip in each device, and the other one a fast device for a data center." }
+  explanation: "TPM: built in, for one device, cheap, also proves the state at startup. HSM: separate or as a service, for many applications, fast, tested. In both, the key never leaves the hardware."
+  clues: ["500 laptops", "thousands of transactions"]
+  misconception: tpm-vs-hsm
+  refs: [comptia-sy0-701]
+- id: q-1.4-080
+  topics: [1.4/tools/key-management-system]
+  lesson: 1.4-key-protection#key-management-system
+  style: next-action
+  difficulty: 3
+  seconds: 70
+  stem: "A program needs a key to decrypt its database. At present, the key is in the program's configuration file. What is the BEST improvement?"
+  choices:
+    - { id: a, text: "The program fetches the key at the start from a key management system", correct: true, why: "Access is checked, logged and can be withdrawn." }
+    - { id: b, text: "The key is moved to the last line of the same file", why: "Whoever reads the file finds it there as well.", tempting: "It is less obvious.", when: "Right in no case." }
+    - { id: c, text: "The key is written into the program code", why: "Everybody with the code has the key, and a change needs a new version.", tempting: "The file no longer contains it.", when: "Right in no case." }
+    - { id: d, text: "The key is stored in the database itself", why: "It would lie in the box that it opens.", tempting: "Databases are protected.", when: "Right in no case." }
+  explanation: "Keys and data belong in different places with different rights. A key management system also does the renewal, and it tells after an incident who fetched which key, and when."
+  clues: ["configuration file"]
+  misconception: key-beside-data
+  refs: [comptia-sy0-701]
+- id: q-1.4-081
+  topics: [1.4/public-key-infrastructure/key-escrow]
+  lesson: 1.4-key-protection#key-escrow
+  style: scenario
+  difficulty: 3
+  seconds: 70
+  stem: "An employee leaves suddenly, and important files are encrypted with his key. What would have helped, and for which key must it NOT be used?"
+  choices:
+    - { id: a, text: "Escrow of his signing key, but not of his encryption key", why: "The two are swapped here. The files need the encryption key.", tempting: "One of the two must stay alone.", when: "Right in no case." }
+    - { id: b, text: "Escrow of his encryption key, but not of his signing key", correct: true, why: "With a copy of the signing key, others could sign in his name." }
+    - { id: c, text: "A longer key, which he would have been able to remember better", why: "Nobody remembers cryptographic keys.", tempting: "Length is a common subject.", when: "Right in no case." }
+    - { id: d, text: "A certificate revocation list with all of his former files", why: "Such lists contain certificates and no files.", tempting: "He has left the company.", when: "Right for revoking his certificate." }
+  explanation: "Escrow: a trusted place keeps a copy of the key, with strict rules for its release, for example two people. For signatures, the owner must remain the only one."
+  clues: ["NOT", "encrypted with his key"]
+  misconception: escrow-signing-key
+  refs: [comptia-sy0-701]
+- id: q-1.4-082
+  topics: [1.4/obfuscation/steganography, 1.4/obfuscation/tokenization, 1.4/obfuscation/data-masking]
+  lesson: 1.4-obfuscation-and-blockchain#steganography
+  style: comparison
+  difficulty: 3
+  seconds: 70
+  stem: "A message is hidden in the background noise of a music file. How is this called, and what distinguishes it from encryption?"
+  choices:
+    - { id: a, text: "Data masking: it replaces a part of the message with stars", why: "Nothing is replaced for a display here.", tempting: "Something becomes invisible.", when: "Right for card numbers on a screen." }
+    - { id: b, text: "Tokenization: it replaces the message with a random value", why: "No value in a vault is involved.", tempting: "The real content is somewhere else.", when: "Right for card numbers in a shop." }
+    - { id: c, text: "Steganography: it hides that there is a message at all", correct: true, why: "Encryption hides the content, and everybody sees that something is encrypted." }
+    - { id: d, text: "Hashing: it makes the message shorter and unreadable", why: "The message can be taken out again.", tempting: "It is no longer readable.", when: "Right for checking changes." }
+  explanation: "Attackers use it to smuggle data out: the picture looks normal. Hints are unusually large files, many uploads of pictures, and tools for it on a computer. Often, the hidden message is encrypted as well."
+  clues: ["background noise"]
+  misconception: obfuscation-mixup
+  refs: [comptia-sy0-701]
+- id: q-1.4-083
+  topics: [1.4/blockchain, 1.4/open-public-ledger]
+  lesson: 1.4-obfuscation-and-blockchain#blockchain
+  style: best-answer
+  difficulty: 3
+  seconds: 70
+  stem: "What does a blockchain guarantee for a supply chain, and what does it NOT?"
+  choices:
+    - { id: a, text: "Every entry is true, but anybody can change it at any time", why: "Both parts of the sentence are wrong.", tempting: "Truth is often promised.", when: "Right in no case." }
+    - { id: b, text: "All the entries are secret, but they can be deleted by the owner", why: "In an open ledger, everybody can read, and nobody can simply delete.", tempting: "Cryptography suggests secrecy.", when: "Right in no case." }
+    - { id: c, text: "The goods cannot be stolen, but the entries can be", why: "A database does not protect a truck.", tempting: "Goods and entries belong together.", when: "Right in no case." }
+    - { id: d, text: "Entries can hardly be changed later, but a false entry remains false", correct: true, why: "The chain protects the history and not the truth." }
+  explanation: "Each block contains the hash of the block before it, and many participants have copies. This gives integrity after the entry. Who enters what is still a question of trust, sensors and control."
+  clues: ["NOT"]
+  misconception: blockchain-guarantees
+  refs: [comptia-sy0-701]
+- id: q-1.4-084
+  topics: [1.4/encryption/algorithms, 1.4/encryption/key-length]
+  lesson: 1.4-symmetric-encryption#algorithms
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "Which statement about key lengths is correct?"
+  choices:
+    - { id: a, text: "128 bits with AES are stronger than 1,024 bits with RSA", correct: true, why: "The numbers of different methods cannot be compared directly." }
+    - { id: b, text: "The method with the longest key is always the strongest one", why: "A weak or old method stays weak, and asymmetric keys need far more bits.", tempting: "Within one method, longer is stronger.", when: "Right only within the same method." }
+    - { id: c, text: "Keys above 100 bits are forbidden for companies in general", why: "Such a rule would forbid nearly all of today's encryption.", tempting: "There were export limits in the past.", when: "Right in no case." }
+    - { id: d, text: "The length of the key plays no role as long as it is secret", why: "A short key can simply be tried out.", tempting: "Secrecy is decisive.", when: "Right in no case." }
+  explanation: "Rule of thumb: AES-128 corresponds to RSA with 3,072 bits and to elliptic curves with 256 bits. Therefore, first choose a current method, and then a recommended length."
+  clues: ["correct", "key lengths"]
+  misconception: longest-key-wins
+  refs: [comptia-sy0-701]
+- id: q-1.4-085
+  topics: [1.4/encryption/transport-communication]
+  lesson: 1.4-asymmetric-and-key-exchange#transport-encryption
+  style: log-interpretation
+  difficulty: 3
+  seconds: 80
+  scenario: "```\nHandshake 1:  TLS_RSA_WITH_AES_128_CBC_SHA          (TLS 1.2)\nHandshake 2:  TLS_AES_256_GCM_SHA384, ECDHE x25519   (TLS 1.3)\n```"
+  stem: "The server's private key is stolen next year. Which recorded connection can the attacker then read?"
+  choices:
+    - { id: a, text: "Only the second one", why: "ECDHE stands for a temporary exchange, which protects exactly against this.", tempting: "Newer methods have more parts.", when: "Right in no case." }
+    - { id: b, text: "Only the first one", correct: true, why: "There, the session key was encrypted with the server's key. The second one used a temporary key that no longer exists." }
+    - { id: c, text: "Both, because the server's key opens every connection", why: "This is true only without a temporary exchange.", tempting: "It is the same server.", when: "Right if both had used RSA for the exchange." }
+    - { id: d, text: "Neither, because both of them use AES", why: "AES is not the problem, but the way of the key.", tempting: "AES is a strong method.", when: "Right in no case." }
+  explanation: "This property is called forward secrecy. The letters E in DHE and ECDHE stand for ephemeral. In TLS 1.3, it is always there. The server's key then serves only to prove its identity."
+  clues: ["TLS_RSA", "ECDHE"]
+  misconception: forward-secrecy-scope
+  refs: [comptia-sy0-701]
+- id: q-1.4-086
+  topics: [1.4/public-key-infrastructure, 1.4/certificates]
+  lesson: 1.4-certificates#public-key-infrastructure
+  style: next-action
+  difficulty: 4
+  seconds: 90
+  stem: "The private key of a mail server was found in a public code repository. The certificate is valid for another seven months. What is right?"
+  choices:
+    - { id: a, text: "Renew the certificate with the same key for another year", why: "The attacker would have a valid pair for even longer.", tempting: "A renewal sounds like a fresh start.", when: "Right in no case." }
+    - { id: b, text: "Delete the file from the repository, and leave the rest as it is", why: "Copies and the history remain.", tempting: "The key is no longer visible.", when: "Right in no case as the only step." }
+    - { id: c, text: "New key pair, new certificate, revoke the old one, and look for misuse", correct: true, why: "The old key is known, whatever is done with the certificate." }
+    - { id: d, text: "Wait for seven months, until the certificate expires", why: "The attacker can read or pretend until then.", tempting: "The problem ends by itself.", when: "Right in no case." }
+  explanation: "Renew = same identity, more time. Revoke = no longer trust. After a leak, both the key and the certificate must be replaced. Then find out how the key got into the repository, and scan for others."
+  clues: ["public code repository"]
+  misconception: renew-vs-revoke
+  refs: [comptia-sy0-701]

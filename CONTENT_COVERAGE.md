@@ -9,7 +9,7 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 | Topics taught | 797 / 797 (100%) |
 | Objectives with every topic taught | 28 / 28 (100%) |
 | Lessons | 92 (190,626 words) |
-| Practice questions | 1704 / 2000 (85%) |
+| Practice questions | 1768 / 2000 (88%) |
 | Flashcards | 1032 / 800 (129%) |
 | Performance-based questions | 61 / 100 (61%) |
 | Laboratories | 38 / 50 (76%) |
@@ -18,10 +18,10 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 
 | Objective | PDF page | Status | Topics taught | Questions | Cards | PBQs | Labs |
 |---|---|---|---|---|---|---|---|
-| 1.1 Compare and contrast various types of security controls. | 4 | validated | 12/12 | 19 | 14 | 1 | 1 |
-| 1.2 Summarize fundamental security concepts. | 4 | validated | 36/36 | 39 | 44 | 2 | 1 |
-| 1.3 Explain the importance of change management processes and the impact to security. | 5 | validated | 21/21 | 28 | 24 | 2 | 1 |
-| 1.4 Explain the importance of using appropriate cryptographic solutions. | 5 | validated | 42/42 | 65 | 54 | 3 | 2 |
+| 1.1 Compare and contrast various types of security controls. | 4 | validated | 12/12 | 31 | 14 | 1 | 1 |
+| 1.2 Summarize fundamental security concepts. | 4 | validated | 36/36 | 56 | 44 | 2 | 1 |
+| 1.3 Explain the importance of change management processes and the impact to security. | 5 | validated | 21/21 | 42 | 24 | 2 | 1 |
+| 1.4 Explain the importance of using appropriate cryptographic solutions. | 5 | validated | 42/42 | 86 | 54 | 3 | 2 |
 | 2.1 Compare and contrast common threat actors and motivations. | 6 | validated | 22/22 | 63 | 26 | 1 | 1 |
 | 2.2 Explain common threat vectors and attack surfaces. | 6 | validated | 32/32 | 86 | 34 | 3 | 1 |
 | 2.3 Explain various types of vulnerabilities. | 7 | validated | 29/29 | 77 | 33 | 2 | 1 |

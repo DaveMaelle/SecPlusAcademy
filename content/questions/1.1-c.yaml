@@ -1,0 +1,195 @@
+- id: q-1.1-020
+  topics: [1.1/categories/physical, 1.1/control-types/deterrent]
+  lesson: 1.1-control-categories#physical-controls
+  style: scenario
+  difficulty: 2
+  seconds: 60
+  stem: "A bright floodlight switches on when somebody walks across a storage yard. It stops nobody and records nothing. Which type of control is it MAINLY?"
+  choices:
+    - { id: a, text: "Deterrent", correct: true, why: "The intruder feels seen and may give up, although nothing holds him back." }
+    - { id: b, text: "Preventive", why: "He can still walk on, so the light does not stop him.", tempting: "Some burglars do turn round.", when: "Right for a fence or a lock." }
+    - { id: c, text: "Corrective", why: "Nothing is repaired or restored after an incident.", tempting: "It reacts to an event.", when: "Right for restoring a backup." }
+    - { id: d, text: "Compensating", why: "It does not replace a different, required control here.", tempting: "It supports other measures.", when: "Right if it stood in for a demanded control." }
+  explanation: "Ask what the control does to the attacker: it stops him (preventive), makes him hesitate (deterrent), notices him (detective), or repairs the damage (corrective). With a camera next to it, the light would also support detection."
+  clues: ["stops nobody", "records nothing"]
+  misconception: deterrent-vs-preventive
+  refs: [comptia-sy0-701]
+- id: q-1.1-021
+  topics: [1.1/control-types/detective, 1.1/categories/operational]
+  lesson: 1.1-control-types#detective-controls
+  style: comparison
+  difficulty: 3
+  seconds: 70
+  stem: "A guard walks through the building every two hours and writes down what he sees. How is this classified?"
+  choices:
+    - { id: a, text: "Technical category, preventive type", why: "No system does this work, and walking past stops nothing by itself.", tempting: "It protects the building.", when: "Right for a firewall rule." }
+    - { id: b, text: "Operational category, detective type", correct: true, why: "People carry it out, and its purpose is to notice things." }
+    - { id: c, text: "Managerial category, directive type", why: "It is not a plan or an instruction, but work that is carried out.", tempting: "Somebody has ordered the walks.", when: "Right for the policy that prescribes the walks." }
+    - { id: d, text: "Physical category, corrective type", why: "Nothing is restored. The report comes first.", tempting: "It takes place in the building.", when: "Right for repairing a broken fence." }
+  explanation: "Two questions, two answers. Category: who or what implements it (technology, management, people, things)? Type: what is its purpose? Guards are often counted as operational, because people do the work."
+  clues: ["writes down what he sees"]
+  misconception: category-vs-type
+  refs: [comptia-sy0-701]
+- id: q-1.1-022
+  topics: [1.1/control-types/corrective]
+  lesson: 1.1-control-types#corrective-controls
+  style: best-answer
+  difficulty: 2
+  seconds: 60
+  stem: "Which control is corrective?"
+  choices:
+    - { id: a, text: "An alarm that reports an infected computer", why: "It notices the infection and does not repair it.", tempting: "It comes after the infection.", when: "Right as an example of a detective control." }
+    - { id: b, text: "A filter that blocks malicious attachments", why: "It works before anything happens.", tempting: "It deals with malware.", when: "Right as an example of a preventive control." }
+    - { id: c, text: "Reinstalling an infected computer from a clean image", correct: true, why: "It removes the damage and brings back the normal state." }
+    - { id: d, text: "A rule that forbids private USB sticks", why: "It only tells people what to do.", tempting: "It concerns the same danger.", when: "Right as an example of a directive control." }
+  explanation: "Think of the timeline. Before: directive, deterrent, preventive. During: detective. After: corrective. Compensating controls can stand anywhere, because they replace another one."
+  clues: ["corrective"]
+  misconception: detective-vs-preventive
+  refs: [comptia-sy0-701]
+- id: q-1.1-023
+  topics: [1.1/control-types/compensating]
+  lesson: 1.1-control-types#compensating-controls
+  style: control-selection
+  difficulty: 3
+  seconds: 80
+  stem: "A rule demands that every server has an antivirus agent. A medical server must not be changed. Which measure is a suitable COMPENSATING control?"
+  choices:
+    - { id: a, text: "An exception on paper, without any other measure", why: "The protection would be missing, and nothing would replace it.", tempting: "Exceptions have to be documented.", when: "Right as a part of the solution." }
+    - { id: b, text: "A backup that restores the server after an infection", why: "This repairs the damage and does not replace the missing prevention.", tempting: "It helps the same server.", when: "Right as a corrective control." }
+    - { id: c, text: "A notice on the server that viruses are forbidden", why: "A notice has no effect on malware.", tempting: "It mentions the danger.", when: "Right in no case." }
+    - { id: d, text: "An own network segment with strict filtering", correct: true, why: "Together they reach a similar protection in a different way." }
+  explanation: "A compensating control must serve the same purpose as the missing one, be comparably strong, and be documented with a reason. It is temporary whenever the original control becomes possible again."
+  clues: ["must not be changed", "COMPENSATING"]
+  misconception: compensating-vs-corrective
+  refs: [comptia-sy0-701]
+- id: q-1.1-024
+  topics: [1.1/control-types/directive]
+  lesson: 1.1-control-types#directive-controls
+  style: definition
+  difficulty: 1
+  seconds: 40
+  stem: "What is typical of a directive control?"
+  choices:
+    - { id: a, text: "It tells people what they should do", correct: true, why: "Policies, signs and training instructions are examples." }
+    - { id: b, text: "It blocks an action technically", why: "This describes a preventive technical control.", tempting: "Both influence behavior.", when: "Right for a firewall or a lock." }
+    - { id: c, text: "It searches log files for unusual events", why: "This describes a detective control.", tempting: "Somebody directs the search.", when: "Right for a monitoring system." }
+    - { id: d, text: "It restores data after an incident", why: "This describes a corrective control.", tempting: "A plan directs the steps.", when: "Right for a restore from a backup." }
+  explanation: "Directive controls depend on people following them. So they are combined with others: the policy says \"lock the screen\", the system locks it after five minutes, and the review shows where it does not work."
+  clues: ["directive"]
+  misconception: directive-vs-preventive
+  refs: [comptia-sy0-701]
+- id: q-1.1-025
+  topics: [1.1/categories/managerial, 1.1/categories/technical, 1.1/categories/operational]
+  lesson: 1.1-control-categories#managerial-controls
+  style: config-interpretation
+  difficulty: 3
+  seconds: 80
+  scenario: "```\nA  yearly risk assessment, signed by the management\nB  password rules enforced by the directory server\nC  weekly check of the visitors' list by the reception\n```"
+  stem: "Which categories are these, in this order?"
+  choices:
+    - { id: a, text: "Operational, managerial, technical", why: "The directory server is no management, and the reception is no technology.", tempting: "All three terms are used.", when: "Right in no case." }
+    - { id: b, text: "Managerial, technical, operational", correct: true, why: "Planning and deciding, a system, and people in daily work." }
+    - { id: c, text: "Managerial, operational, technical", why: "B is enforced by a system, and C is done by people.", tempting: "The first one is right.", when: "Right in a different order." }
+    - { id: d, text: "Technical, technical, physical", why: "A signature under an assessment is not technology.", tempting: "The reception is in the building.", when: "Right in no case." }
+  explanation: "Managerial: decides and plans. Operational: people carry it out. Technical: systems carry it out. Physical: things that can be touched. The same subject, such as passwords, can occur in all of them."
+  clues: ["signed by the management", "enforced by", "weekly check"]
+  misconception: managerial-vs-operational
+  refs: [comptia-sy0-701]
+- id: q-1.1-026
+  topics: [1.1/control-types/preventive, 1.1/control-types/detective]
+  lesson: 1.1-control-types#preventive-controls
+  style: scenario
+  difficulty: 4
+  seconds: 90
+  scenario: "Card fraud in a shop chain: the cash registers were protected by firewalls, encryption and strong passwords. The theft was noticed after eight months, by the bank."
+  stem: "What kind of control was missing MOST?"
+  choices:
+    - { id: a, text: "More preventive controls of the same kind", why: "No prevention is perfect, and nobody looked at whether it held.", tempting: "They obviously failed.", when: "Right if none had existed." }
+    - { id: b, text: "Deterrent controls such as signs", why: "Attackers from far away do not see any signs.", tempting: "Every shop has some.", when: "Right against shoplifters." }
+    - { id: c, text: "Detective controls", correct: true, why: "Nobody noticed the attackers for eight months, so nothing was watching." }
+    - { id: d, text: "Directive controls such as a new policy", why: "Attackers do not read policies.", tempting: "Rules are the basis.", when: "Right if employees had acted wrongly." }
+  explanation: "Prevention buys time, and detection uses it. Look for the gap in the row: preventive, detective, corrective. In this case, monitoring of the registers and unusual connections would have shortened eight months to days."
+  clues: ["after eight months, by the bank"]
+  misconception: detective-vs-preventive
+  refs: [comptia-sy0-701]
+- id: q-1.1-027
+  topics: [1.1/control-types, 1.1/categories]
+  lesson: 1.1-control-types#the-timeline-of-an-incident
+  style: comparison
+  difficulty: 3
+  seconds: 80
+  stem: "Which pair names one CATEGORY and one TYPE, in this order?"
+  choices:
+    - { id: a, text: "Detective, corrective", why: "Both words are types of controls.", tempting: "Both words describe controls.", when: "Right as an example of two types." }
+    - { id: b, text: "Technical, managerial", why: "Both words are categories of controls.", tempting: "Both words describe controls.", when: "Right as an example of two categories." }
+    - { id: c, text: "Deterrent, operational", why: "The order is wrong here: a type and then a category.", tempting: "One of each is named.", when: "Right in the opposite order." }
+    - { id: d, text: "Physical, detective", correct: true, why: "A motion sensor would be an example of this pair." }
+  explanation: "Four categories: technical, managerial, operational, physical. Six types: preventive, deterrent, detective, corrective, compensating, directive. Every control has one answer from each list, and sometimes several types."
+  clues: ["CATEGORY", "TYPE", "order"]
+  misconception: category-vs-type
+  refs: [comptia-sy0-701]
+- id: q-1.1-028
+  topics: [1.1/control-types/preventive, 1.1/categories/technical]
+  lesson: 1.1-control-types#preventive-controls
+  style: best-answer
+  difficulty: 3
+  seconds: 70
+  stem: "A door with a badge reader keeps strangers out and records every opening. How should this be described BEST?"
+  choices:
+    - { id: a, text: "Its main purpose is preventive, and its log is detective", correct: true, why: "One system can serve several purposes at the same time." }
+    - { id: b, text: "It must have exactly one type, so it is only preventive", why: "The log clearly helps to notice misuse.", tempting: "The main purpose is obvious.", when: "Right if the reader had no log." }
+    - { id: c, text: "It is only detective, because it records openings", why: "It also stops people without a badge.", tempting: "Logs are detective.", when: "Right for a camera without a door." }
+    - { id: d, text: "It is corrective, because it opens the door again", why: "Opening a door does not repair any damage.", tempting: "The door returns to its state.", when: "Right in no case." }
+  explanation: "In questions, the word MAINLY or the described effect decides. \"Keeps out\" points to preventive, \"records\" to detective. Without such a hint, choose the main purpose."
+  clues: ["keeps strangers out", "records"]
+  misconception: category-vs-type
+  refs: [comptia-sy0-701]
+- id: q-1.1-029
+  topics: [1.1/control-types/deterrent, 1.1/control-types/preventive]
+  lesson: 1.1-control-types#deterrent-controls
+  style: comparison
+  difficulty: 3
+  seconds: 70
+  scenario: "Sign 1 at a fence: \"Video surveillance. Violators will be prosecuted.\"\nDevice 2 at the gate: a turnstile that opens only with a badge."
+  stem: "Which types are these?"
+  choices:
+    - { id: a, text: "1 preventive, 2 deterrent", why: "The two are swapped here. A sign holds nobody back.", tempting: "Both keep people away.", when: "Right in the opposite order." }
+    - { id: b, text: "1 deterrent, 2 preventive", correct: true, why: "One threatens consequences, and the other one physically stops." }
+    - { id: c, text: "1 directive, 2 corrective", why: "The sign threatens and gives no instruction, and a turnstile repairs nothing.", tempting: "Signs often give instructions.", when: "Right for a sign \"Please register here\"." }
+    - { id: d, text: "Both detective", why: "Neither of them reports a person.", tempting: "The sign mentions a camera.", when: "Right for the camera itself." }
+  explanation: "Test: what happens if somebody does not care? He walks past a sign, but not through a turnstile. That is the difference between influencing a decision and stopping an action."
+  clues: ["prosecuted", "opens only with a badge"]
+  misconception: deterrent-vs-preventive
+  refs: [comptia-sy0-701]
+- id: q-1.1-030
+  topics: [1.1/control-types/corrective, 1.1/control-types/compensating]
+  lesson: 1.1-control-types#corrective-controls
+  style: next-action
+  difficulty: 3
+  seconds: 80
+  stem: "A backup power supply for a server room breaks and will be replaced in six weeks. Until then, a rented generator stands in the yard. Which type is the generator?"
+  choices:
+    - { id: a, text: "Corrective", why: "The repair of the broken supply would be corrective. The generator only stands in for it.", tempting: "It is there because something broke.", when: "Right for the replacement in six weeks." }
+    - { id: b, text: "Detective", why: "The generator does not notice any event.", tempting: "It starts when the power fails.", when: "Right for a sensor that reports the failure." }
+    - { id: c, text: "Compensating", correct: true, why: "It temporarily replaces a control that is missing at the moment." }
+    - { id: d, text: "Directive", why: "It gives nobody any instruction.", tempting: "Somebody ordered it.", when: "Right for the emergency plan." }
+  explanation: "Corrective: brings something back into order. Compensating: fills a gap in a different way until, or because, the original is not possible. \"Instead of\" and \"until then\" are typical words."
+  clues: ["Until then", "rented"]
+  misconception: compensating-vs-corrective
+  refs: [comptia-sy0-701]
+- id: q-1.1-031
+  topics: [1.1/categories/physical, 1.1/categories/operational, 1.1/categories/technical, 1.1/categories/managerial]
+  lesson: 1.1-control-categories#physical-controls
+  style: scenario
+  difficulty: 3
+  seconds: 80
+  stem: "A company wants to protect its server room with one control of EACH category. Which set does this?"
+  choices:
+    - { id: a, text: "Lock, fence, wall, bollard", why: "All four belong to the physical category.", tempting: "They protect a room very well.", when: "Right for several physical layers." }
+    - { id: b, text: "Firewall, encryption, antivirus, backup software", why: "All four belong to the technical category.", tempting: "They are the best known controls.", when: "Right for several technical layers." }
+    - { id: c, text: "Policy, risk assessment, budget plan, audit plan", why: "All four belong to the managerial category.", tempting: "Planning is the basis.", when: "Right in no case for one of each." }
+    - { id: d, text: "Lock, badge system software, guard's round, risk assessment", correct: true, why: "Physical, technical, operational, managerial." }
+  explanation: "Layers of different kinds protect better than many of the same kind. A lock does not help against a wrong decision, and a policy does not help against a crowbar."
+  clues: ["EACH category"]
+  misconception: category-vs-type
+  refs: [comptia-sy0-701]
