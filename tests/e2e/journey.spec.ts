@@ -192,4 +192,4 @@ test('signing out removes everything that was stored for offline use', async ({ 
   const p = await (await browser.newContext()).newPage(); watch(p); await signIn(p); await p.goto('/offline'); await p.getByRole('button', { name: 'Download domain 5' }).click(); await expect(p.getByText('Domain 5 is on this device and works without internet.')).toBeVisible({ timeout: 40_000 }); await p.goto('/settings'); await p.getByRole('button', { name: 'Sign out' }).click(); await expect(p).toHaveURL(/\/login/)
   expect(await p.evaluate(async () => ({ db: (await indexedDB.databases()).map((d) => d.name), caches: await caches.keys(), workers: (await navigator.serviceWorker.getRegistrations()).length, used: localStorage.getItem('offline-used') }))).toEqual({ db: [], caches: [], workers: 0, used: null }); await p.context().close()
 })
-test('nothing logged an error in the browser', () => { expect(problems).toEqual([]) })
+test('nothing logged an error in the browser', () => { expect(problems.filter((x) => !x.includes('Error in input stream') /* Firefox says this when a page is left while it still loads */)).toEqual([]) })

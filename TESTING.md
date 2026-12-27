@@ -4,7 +4,7 @@
 |---|---|---|
 | `tests/unit` | 2300 | Grading, partial credit, mastery, exam assembly, FSRS, search, coverage, and every question, lab and PBQ key |
 | `tests/db` | 25 | Row-level security, exam clock, submission, stale reviews, export, reset, restore, content updates and corrections, tutor limits, account deletion |
-| `tests/e2e` | 34 | The complete journey in a browser, ports trainer, second device, refresh, lost connection, expired exam, phone layout, content editor, AI tutor with a stand-in, database failure |
+| `tests/e2e` | 34 | The complete journey in the engines of Chrome, Firefox and Safari, ports trainer, second device, refresh, lost connection, expired exam, phone layout, content editor, AI tutor with a stand-in, database failure |
 
 ```bash
 npm test                                   # unit, plus database tests if the stack is running
@@ -16,6 +16,8 @@ npm run stack:down
 `STACK_BIN` must hold `safeupdate.so`, built from github.com/eradman/pg-safeupdate against the headers of the local PostgreSQL version, because hosted Supabase uses it. It must also hold two release downloads: `auth/` from github.com/supabase/auth and `postgrest` from github.com/PostgREST/postgrest. With Docker, `npx supabase start` works too: write its URL, publishable key and database URL to `/tmp/spa-stack/env`.
 
 **The browser tests delete every account in the database they use.** Point them only at the local stack.
+
+GitHub runs all three suites on every push to `main`, each time with a fresh database (`.github/workflows/browsers.yml`). `BROWSER=webkit` or `BROWSER=firefox` chooses the engine. Playwright's WebKit is the engine of Safari on a computer, and not a real iPhone.
 
 ## Critical scenarios
 
@@ -38,4 +40,4 @@ npm run stack:down
 
 ## Not tested
 
-The real Claude API, dictation with a microphone, browsers other than Chrome, screen readers with a person, email delivery, load, and accuracy of the content by an outside expert.
+The real Claude API, dictation with a microphone, real iPhones and Android phones, screen readers with a person, email delivery, load, and accuracy of the content by an outside expert.

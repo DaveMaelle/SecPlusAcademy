@@ -25,7 +25,7 @@ This project tries to be an example of what it teaches. Each control below names
 
 **Known limits.** The owner could send false results about their *own* practice, because grading happens in the app server and not in the database. It affects nobody else. Sign-in attempts are rate-limited by Supabase, not by this app. Multifactor login is not offered yet. No outside penetration test has been done.
 
-**Supabase advisor.** It reports two kinds of finding, and both are intended. Four tables have row-level security and no policy, because they hold answer keys that nobody may read. Some functions run with the owner's rights: each one checks the caller first, and `setup_open()` reveals only whether an owner exists.
+**Supabase advisor** (checked 2026-12-27). It reports three kinds of finding. Two are intended. Four tables have row-level security and no policy, because they hold answer keys that nobody may read. Some functions run with the owner's rights: each one checks the caller first, and `setup_open()` reveals only whether an owner exists. The third is a setting: Supabase can refuse passwords that appear in known leaks. It is off, and it needs a paid Supabase plan. Choose a long password that you use nowhere else.
 
 **This repository is public.** It contains the question bank with answers. That spoils questions for anybody who reads the files, and exposes no personal data. The app and its database stay private.
 

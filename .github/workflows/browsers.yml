@@ -1,6 +1,6 @@
 # The complete journey in the engines of Chrome, Firefox and Safari, against a throw-away database on the runner.
 name: Browsers
-on: { push: { branches: [main, browsers] }, workflow_dispatch: {} }
+on: { push: { branches: [main] }, workflow_dispatch: {} }
 permissions: { contents: read }
 concurrency: { group: "browsers-${{ github.ref }}", cancel-in-progress: true }
 jobs:

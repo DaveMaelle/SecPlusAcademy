@@ -11,11 +11,19 @@
 | 6 | Domain 5 (161 topics), with the risk calculator | **Done** |
 | 7 | Larger bank, certification simulation, offline use, content editor | **Done** |
 | 8 | Study planner, readiness, AI tutor | **Done.** The AI tutor is optional, and off until a key is set |
-| 9 | Full audit, outside technical review, final tests | Not started |
+| 9 | Full audit, outside technical review, final tests | Audit and automated tests done. Open: the outside review, and the journey on the hosted app |
 
-## Next: phase 9
+## Phase 9
 
-All five domains are written. The certification simulation is available since 5.6. The question bank has its planned 2,000 questions (240, 440, 360, 560 and 400 by domain). All 50 labs and 100 PBQs are written. The content editor and the AI tutor are done. Next comes the full audit.
+**Done:** every requirement checked against the app, and missing parts built (exam modes, charts, milestones, evidence console). Automatic accessibility checks on 27 pages in light and dark. The complete journey in the engines of Chrome, Firefox and Safari. Security headers, access without sign-in, secrets in the browser code, dependencies, and the advisor of Supabase. Response time and page weight (pages of 220 to 370 KB). About 1,500 weak wrong answers replaced. Random samples of questions, lessons, labs and PBQs read again, without a factual error.
+
+**Open, and only a person can do it:**
+
+1. A qualified reviewer reads the technical content. The result goes into `content/reviews.yaml` (see CONTENT_STANDARDS.md).
+2. The owner goes through the main journey on the hosted app.
+3. The migration `20261227160000_editor_and_tutor.sql` is applied to the hosted database.
+4. A few questions to the AI tutor with a real key.
+5. Offline study on a real phone.
 
 ## Tools that come with their content
 
