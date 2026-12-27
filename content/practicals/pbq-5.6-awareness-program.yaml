@@ -1,0 +1,132 @@
+id: pbq-5.6-awareness-program
+kind: pbq
+objective: "5.6"
+title: "Plan and measure an awareness program"
+topics:
+  - 5.6/development
+  - 5.6/execution
+  - 5.6/reporting-and-monitoring
+  - 5.6/reporting-and-monitoring/initial
+  - 5.6/reporting-and-monitoring/recurring
+  - 5.6/user-guidance-and-training
+  - 5.6/user-guidance-and-training/policy-handbooks
+  - 5.6/user-guidance-and-training/situational-awareness
+  - 5.6/user-guidance-and-training/insider-threat
+  - 5.6/user-guidance-and-training/password-management
+  - 5.6/user-guidance-and-training/removable-media-and-cables
+  - 5.6/user-guidance-and-training/social-engineering
+  - 5.6/user-guidance-and-training/operational-security
+  - 5.6/user-guidance-and-training/hybrid-remote-work-environments
+difficulty: 4
+minutes: 14
+goals:
+  - Assign subjects of guidance to real incidents
+  - Suit content to roles
+  - Evaluate figures without being misled
+scenario: |
+  **Bluebonnet Toys** (400 employees) wants to replace its annual course. You receive the incidents of the past year and the first figures of the new program.
+evidence:
+  - type: table
+    title: "Incidents of the past year"
+    columns: ["No.", "Incident", "Group"]
+    rows:
+      - ["1", "Payment of $47,000 after a call from the 'director'", "Accounts department"]
+      - ["2", "Laptop stolen from a car, reported after 2 days", "Field sales"]
+      - ["3", "USB stick from a trade fair installed malware", "Purchasing"]
+      - ["4", "Photo of the new toy on a whiteboard posted before the launch", "Marketing"]
+      - ["5", "Stranger followed somebody into the warehouse", "Warehouse"]
+      - ["6", "Same password used at work and in a hacked shop", "Several"]
+  - type: table
+    title: "Figures of the new program (practice message, always difficulty 3)"
+    columns: ["", "Before start", "Q1", "Q2", "Q3"]
+    rows:
+      - ["Course completed", "-", "96%", "94%", "93%"]
+      - ["Clicked", "20%", "16%", "12%", "8%"]
+      - ["Reported", "5%", "14%", "22%", "30%"]
+      - ["Reported, warehouse only", "4%", "5%", "4%", "6%"]
+tasks:
+  - kind: match
+    id: subjects
+    title: "Which subject of guidance fits?"
+    instructions: "Assign the most suitable subject to each incident. Each subject fits once."
+    guided: "What should the person have known in the decisive second?"
+    hint: "Incident 4 did not involve any secret document, only a photo."
+    points: 6
+    options:
+      - { id: soc, label: "Social engineering" }
+      - { id: rem, label: "Hybrid and remote work" }
+      - { id: usb, label: "Removable media and cables" }
+      - { id: ops, label: "Operational security" }
+      - { id: sit, label: "Situational awareness" }
+      - { id: pwd, label: "Password management" }
+    items:
+      - { id: i1, text: "1: call from the director", accept: [soc], why: "A permitted way out: calling back on the known number." }
+      - { id: i2, text: "2: laptop in the car", accept: [rem], why: "Do not leave it alone, and report a loss at once." }
+      - { id: i3, text: "3: stick from the fair", accept: [usb], why: "Gifts too are foreign media." }
+      - { id: i4, text: "4: photo with whiteboard", accept: [ops], why: "What does this photo tell a competitor?" }
+      - { id: i5, text: "5: stranger in the warehouse", accept: [sit], why: "Who came in behind me?" }
+      - { id: i6, text: "6: same password", accept: [pwd], why: "A different one everywhere, with a password manager." }
+  - kind: match
+    id: phases
+    title: "Development, execution, or measurement?"
+    instructions: "Assign the phase to each activity."
+    guided: "Planning and creating, carrying out, or comparing?"
+    hint: "'Before start' in the table is one of them."
+    points: 6
+    options:
+      - { id: dev, label: "Development" }
+      - { id: exe, label: "Execution" }
+      - { id: ini, label: "Initial measurement" }
+      - { id: rec, label: "Recurring measurement" }
+    items:
+      - { id: p1, text: "Evaluate the incidents of the past year", accept: [dev], why: "The need determines the content." }
+      - { id: p2, text: "Try out a video with eight people", accept: [dev], why: "Improve it before everybody sees it." }
+      - { id: p3, text: "Column 'Before start'", accept: [ini], why: "Baseline for comparison." }
+      - { id: p4, text: "Three-minute subject in the monthly team meeting", accept: [exe], why: "Short and frequent." }
+      - { id: p5, text: "Show new employees the reporting button on their first day", accept: [exe], why: "Before the first access." }
+      - { id: p6, text: "Same practice message level every quarter", accept: [rec], why: "Same method, fixed interval." }
+  - kind: select
+    id: report
+    title: "Which statements are correct?"
+    instructions: "Select the THREE statements that the figures support."
+    guided: "Compare 'Before start' with Q3. Then look at the last row."
+    hint: "Participation is not effect."
+    points: 3
+    choose: 3
+    options:
+      - { id: r1, text: "Reports rose to six times the starting value", correct: true, why: "30% ÷ 5% = 6." }
+      - { id: r2, text: "Since Q2, more people report than click", correct: true, why: "22% to 12%. In Q1, it was still 14% to 16%." }
+      - { id: r3, text: "The warehouse has not been reached yet", correct: true, why: "From 4% to 6%. Ask why: perhaps there are no computers of their own there." }
+      - { id: r4, text: "The program is failing, because participation has fallen from 96% to 93%", correct: false, why: "Behavior has clearly improved." }
+      - { id: r5, text: "Attacks are no longer possible, because only 8% click", correct: false, why: "8% of 400 are 32 people." }
+  - kind: match
+    id: roles
+    title: "What fits which role?"
+    instructions: "Assign the most effective measure to each group."
+    guided: "Suit it to the work and the place."
+    hint: "The warehouse has two shared computers and a shift handover."
+    points: 4
+    options:
+      - { id: m1, label: "Practice calls, and a rule: call back from $5,000" }
+      - { id: m2, label: "Two minutes at the shift handover, and a report button on the shared computer" }
+      - { id: m3, label: "Checklist before publishing: badge, screen, whiteboard, date" }
+      - { id: m4, label: "Card with an emergency number in the wallet" }
+      - { id: m5, label: "60-minute course for everybody in November" }
+    items:
+      - { id: g1, text: "Accounts department", accept: [m1], why: "Procedure and practice together." }
+      - { id: g2, text: "Warehouse", accept: [m2], why: "Bring it to where the people are." }
+      - { id: g3, text: "Marketing", accept: [m3], why: "Four questions take one minute." }
+      - { id: g4, text: "Field sales", accept: [m4], why: "The number must not only be on the stolen laptop." }
+solution: |
+  **Subjects:** 1 social engineering, 2 remote work, 3 removable media, 4 operational security, 5 situational awareness, 6 passwords.
+
+  **The report in three sentences:** "Less than half as many people click as before (from 20% to 8%), and six times as many report. We have not reached the warehouse yet, and the reason is probably the working conditions. From next month, we will do it at the shift handover."
+
+  **Beware of the first line of the table.** 96%, 94%, 93% looks like a decline. It is only the number of those who sat through something.
+
+  **A detail that many people overlook:** all figures have the *same difficulty*. Only because of this may you compare them.
+mistakes:
+  - "Assigning incident 5 to social engineering. This is defensible, but the best match here is attention at the door."
+  - "Reporting participation as success."
+  - "Blaming the warehouse, without asking about computers and time."
+lessons: [5.6-awareness-program, 5.6-guidance-for-users]

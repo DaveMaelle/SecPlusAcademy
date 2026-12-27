@@ -2,10 +2,9 @@
 
 | Issue | Effect | Plan |
 |---|---|---|
-| 1 of 28 objectives have no lessons | The app cannot prepare anybody for the whole exam yet | Phases 2 to 6 |
 | No outside expert has reviewed the content | Errors may remain. No objective is marked complete | Needs a qualified reviewer |
-| Certification simulation is locked | It needs enough questions in every domain, and will not fake the mix | Unlocks by itself when the bank is large enough |
-| Small question bank | Fresh questions run out after about two exams | Phases 2 to 7 |
+| The simulation repeats questions sooner than intended | With 824 of 2,000 planned questions, some objectives have only 18 to 25 | Phase 7 |
+| Small question bank | After about nine simulations, no fresh questions remain. In small objectives, it happens earlier | Phase 7 |
 | Difficulty and mastery are not calibrated | Labels are the author's judgment | Review when there is real data |
 | Highlights need a recent browser | Older browsers show lessons without highlighting | Accepted |
 | Highlight across a corrected passage | The highlight stays in the list but is no longer painted | Accepted |

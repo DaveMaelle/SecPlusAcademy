@@ -1,0 +1,30 @@
+id: reported-message
+title: What happens after a message has been reported
+alt: A person reports a message. The security team first thanks him and checks it. If it is harmless, he receives an answer. If it is malicious, the team searches for the same message in all mailboxes and removes it, finds out who clicked, protects these accounts, blocks sender and link, and tells everybody the result.
+width: 760
+height: 400
+zones: []
+nodes:
+  - { id: r, label: "Report", sub: "one click, no blame", x: 20, y: 30, w: 170, h: 64, tone: accent }
+  - { id: c, label: "Check", sub: "sender, link, attachment", x: 270, y: 30, w: 200, h: 64, tone: one }
+  - { id: h, label: "Harmless", sub: "say thank you anyway", x: 560, y: 30, w: 180, h: 64, tone: two }
+  - { id: f, label: "Remove everywhere", sub: "who else received it?", x: 270, y: 162, w: 200, h: 64, tone: four }
+  - { id: w, label: "Who clicked?", sub: "who entered something?", x: 20, y: 162, w: 180, h: 64, tone: four }
+  - { id: b, label: "Block", sub: "sender, address, file", x: 560, y: 162, w: 180, h: 64, tone: three }
+  - { id: p, label: "Protect accounts", sub: "password, sessions, rules", x: 20, y: 304, w: 200, h: 64, tone: three }
+  - { id: a, label: "Answer everybody", sub: "what it was, what happened", x: 420, y: 304, w: 220, h: 64, tone: two }
+edges:
+  - { id: e1, from: r, to: c }
+  - { id: e2, from: c, to: h }
+  - { id: e3, from: c, to: f, label: "malicious", labelAt: [412, 130] }
+  - { id: e4, from: f, to: w }
+  - { id: e5, from: f, to: b }
+  - { id: e6, from: w, to: p }
+  - { id: e7, from: p, to: a }
+  - { id: e8, from: b, to: a }
+steps:
+  - { title: "1. Report", text: "One button is enough. Whoever reports is thanked, even if he had clicked before.", show: [r, c, e1] }
+  - { title: "2. Harmless?", text: "The reporter receives an answer all the same. Otherwise he will not report the next one.", show: [c, h, e2] }
+  - { title: "3. Malicious: clean up", text: "The same message is probably in 40 other mailboxes. Remove it everywhere, and block sender and address.", show: [c, f, b, e3, e5] }
+  - { title: "4. Who was affected?", text: "Whoever clicked or entered a password needs help, not a lecture: new password, end sessions, check forwarding rules.", show: [f, w, p, e4, e6] }
+  - { title: "5. Answer everybody", text: "One short message with a picture is the best training of the month.", show: [p, b, a, e7, e8] }

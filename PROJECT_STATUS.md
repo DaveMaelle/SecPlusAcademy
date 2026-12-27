@@ -1,10 +1,10 @@
 # Project status
 
-**Updated 2026-12-26. Version 0.1.0. Not complete: 27 of 28 objectives are written.**
+**Updated 2026-12-26. Version 0.1.0. All 28 objectives are written. The question bank, labs, PBQs and several tools are not complete.**
 
 ## Next task
 
-1. **Objective 5.6** (security awareness). See DEVELOPMENT_ROADMAP.md.
+1. **Phase 7** (larger question bank, more labs and PBQs). See DEVELOPMENT_ROADMAP.md.
 2. **Check the main journey on the hosted app**: read a section and mark it, answer questions, take a short exam, do a lab, and review cards. Only the owner can sign in there.
 
 ## Done
@@ -13,16 +13,18 @@
 - Phase 1: application foundation, with tests
 - Phase 2: all four objectives of Domain 1 (111 topics) validated by the automated gates
 - Phase 5: all nine objectives of Domain 4 (246 topics) validated by the automated gates
-- Phase 6, in part: objectives 5.1 to 5.5 (139 topics) validated by the automated gates
+- Phase 6: objectives 5.1 to 5.6 (161 topics) validated by the automated gates
 - Phase 4: objectives 3.1 to 3.4 (129 topics) validated by the automated gates
 - Phase 3: objectives 2.1 to 2.5 (150 topics) validated by the automated gates
 - Ports trainer: 34 protocols, a quiz and 12 exercises
+- Certification simulation: 90 items, official domain weights, every objective represented, up to four PBQs
+- Risk calculator with step-by-step explanations and random exercises
 - Early work from phases 7 and 8: exam engine, lab and PBQ engine, mastery, FSRS, mistake notebook, analytics
 - Code on GitHub, automatic checks on every push, deployed on Vercel behind Vercel's own login
 
 ## Not done
 
-- Objective 5.6
+- About 1,180 of 2,000 questions, 16 of 50 labs and 63 of 100 PBQs are still missing
 - Study planner, readiness assessment, AI tutor, offline use, content editor
 - Technical review by a qualified person
 
@@ -31,14 +33,14 @@
 | Check | Result |
 |---|---|
 | Content gates | Pass |
-| Unit, content and migration tests | 933 of 933 |
+| Unit, content and migration tests | 957 of 957 |
 | Database tests, real PostgreSQL, Supabase Auth and PostgREST | 21 of 21, with the same update guard and time limits as the hosted platform |
-| Browser tests, production build | 21 of 21 |
+| Browser tests, production build | 23 of 23 |
 | Types, lint, GitHub checks, Vercel build | Pass |
 | Hosted app | Sign-up and sign-in work. Publishing failed at first. It was repaired and confirmed on 2026-12-26: 797 topics, 18 lessons and 96 questions in the hosted database, and no errors in the logs. The full journey is not tested there yet |
 
 ## Content coverage
 
-See CONTENT_COVERAGE.md, generated at every build. In short: 775 of 797 topics, 802 of 2,000 questions, 1001 of 800 flashcards, 33 of 50 labs, 36 of 100 PBQs, 315 of 327 full acronym entries.
+See CONTENT_COVERAGE.md, generated at every build. In short: 797 of 797 topics, 824 of 2,000 questions, 1032 of 800 flashcards, 34 of 50 labs, 37 of 100 PBQs, 327 of 327 full acronym entries.
 
 Problems: KNOWN_ISSUES.md.

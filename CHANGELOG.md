@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Objective 5.6: security awareness. Three lessons, 22 questions, 31 flashcards, one lab, one performance-based question, the last 12 acronym entries. All 797 topics of the official list are now taught, and the certification simulation is available.
 - Objective 5.5: audits, attestation and penetration testing. Two lessons, 19 questions, 26 flashcards, one lab, one performance-based question, 12 acronym entries.
 - Objective 5.4: two lessons on compliance and on privacy, 23 questions, 31 flashcards, a lab, a performance-based question and 12 acronym entries.
 - Objective 5.3: two lessons on assessing and selecting vendors, and on agreements and monitoring, 21 questions, 31 flashcards, a lab, a performance-based question and 8 acronym entries.

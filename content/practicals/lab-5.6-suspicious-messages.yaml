@@ -1,0 +1,146 @@
+id: lab-5.6-suspicious-messages
+kind: lab
+objective: "5.6"
+title: "Handle reported messages"
+topics:
+  - 5.6/phishing
+  - 5.6/phishing/campaigns
+  - 5.6/phishing/recognizing-a-phishing-attempt
+  - 5.6/phishing/responding-to-reported-suspicious-messages
+  - 5.6/anomalous-behavior-recognition
+  - 5.6/anomalous-behavior-recognition/risky
+  - 5.6/anomalous-behavior-recognition/unexpected
+  - 5.6/anomalous-behavior-recognition/unintentional
+difficulty: 3
+minutes: 22
+goals:
+  - Judge reported messages by sender, address and demand
+  - Put the steps after a real attack in the right order
+  - Recognize who was affected from logs, and answer suitably
+scenario: |
+  It is Friday, 5:05 p.m., at **Copperkettle Foods** (domain `copperkettle.example`, 260 employees). You are on duty in the security team. In the last hour, four messages were reported.
+evidence:
+  - type: table
+    title: "Reported messages"
+    columns: ["No.", "Sender", "Text (short)", "Link or attachment"]
+    rows:
+      - ["M1", "support@copperkettle-it.example.net", "Mailbox full, extend by 6 p.m. today", "https://copperkettle.example.mail-extend.example/login"]
+      - ["M2", "hr@copperkettle.example", "Vacation plan is online, please check by the end of the month", "https://intranet.copperkettle.example/vacation"]
+      - ["M3", "Director <m.hale77@freemail.example>", "Are you at your desk? Need 5 gift cards, please discreet", "none"]
+      - ["M4", "news@bakingweekly.example", "Spring recipes, unsubscribe below", "https://bakingweekly.example/spring"]
+  - type: log
+    title: "Mail and web filter: M1"
+    body: |
+      16:48  mail from support@copperkettle-it.example.net  delivered to 17 mailboxes
+      16:51  GET  mail-extend.example/login   user c.ramos     (page opened)
+      16:55  GET  mail-extend.example/login   user d.okafor    (page opened)
+      16:56  POST mail-extend.example/login   user d.okafor    (form sent)
+      16:57  report button: c.ramos
+  - type: log
+    title: "Login log: d.okafor"
+    body: |
+      08:02  login ok    office            second factor ok
+      17:01  login ok    203.0.113.90      second factor ok (code)
+      17:02  rule created "Invoices": forward to box77@freemail.example
+tasks:
+  - kind: match
+    id: judge
+    title: "Judge the four messages"
+    instructions: "Assign a judgment to each message."
+    guided: "Compare the domain directly before the first single slash with copperkettle.example."
+    hint: "Not everything that is annoying is dangerous."
+    points: 4
+    options:
+      - { id: phi, label: "Phishing for access data" }
+      - { id: ok, label: "Genuine internal message" }
+      - { id: bec, label: "Impersonation of the management" }
+      - { id: ad, label: "Harmless advertising" }
+    items:
+      - { id: j1, text: "M1", accept: [phi], why: "Foreign domain mail-extend.example, pressure, demand to log in." }
+      - { id: j2, text: "M2", accept: [ok], why: "Sender and link belong to copperkettle.example, and there is no pressure." }
+      - { id: j3, text: "M3", accept: [bec], why: "Private address, gift cards, 'discreet'." }
+      - { id: j4, text: "M4", accept: [ad], why: "Sender and link match, nothing is demanded." }
+  - kind: match
+    id: facts
+    title: "Read the logs"
+    instructions: "Assign the correct answer about M1."
+    guided: "GET means that the page was opened. POST means that something was sent."
+    hint: "Compare the time of the POST with the login from outside."
+    points: 5
+    options:
+      - { id: f17, label: "17" }
+      - { id: f2, label: "2" }
+      - { id: f1, label: "1" }
+      - { id: f5, label: "5 minutes" }
+      - { id: ffw, label: "A forwarding rule to outside" }
+      - { id: fcode, label: "The code was entered on the forged page and passed on at once" }
+      - { id: f260, label: "260" }
+    items:
+      - { id: a1, text: "Mailboxes that received M1", accept: [f17], why: "Line 1 of the log." }
+      - { id: a2, text: "People who opened the page", accept: [f2], why: "c.ramos and d.okafor." }
+      - { id: a3, text: "People who entered something", accept: [f1], why: "Only d.okafor has a POST." }
+      - { id: a4, text: "Time from entering to the attacker's login", accept: [f5], why: "16:56 to 17:01." }
+      - { id: a5, text: "How did the attacker get past the second factor?", accept: [fcode], why: "A code can be passed on. A security key would not have worked on the forged page." }
+  - kind: order
+    id: order
+    title: "What do you do now?"
+    instructions: "Put the steps in the best order."
+    guided: "Stop the damage that is happening right now first. Then the others. Then information."
+    hint: "The attacker has been in d.okafor's mailbox since 17:01."
+    points: 6
+    items:
+      - { id: s1, text: "Block d.okafor's account and end all sessions", why: "The attacker is inside at this moment." }
+      - { id: s2, text: "Delete the forwarding rule after saving evidence of it", why: "Otherwise, mails continue to flow out." }
+      - { id: s3, text: "Remove M1 from all 17 mailboxes, and block the domain", why: "So that nobody else follows." }
+      - { id: s4, text: "Call d.okafor, explain it in a friendly way, and set a new password", why: "By phone, because the mailbox was taken over." }
+      - { id: s5, text: "Check what was read and sent since 17:01", why: "It decides who has to be informed." }
+      - { id: s6, text: "Answer c.ramos and inform everybody, with a picture and without the link", why: "Thanks and training in one." }
+  - kind: match
+    id: behavior
+    title: "Which kind of behavior?"
+    instructions: "On Monday, three further reports arrive. Assign the kind."
+    guided: "Did somebody know the rule? Was it a mistake? Or does it simply not fit?"
+    hint: "Once each."
+    points: 3
+    options:
+      - { id: bri, label: "Risky" }
+      - { id: bun, label: "Unexpected" }
+      - { id: bin, label: "Unintentional" }
+    items:
+      - { id: b1, text: "Somebody shares his password with the trainee 'because it is quicker', although he knows the rule", accept: [bri], why: "He takes the risk knowingly." }
+      - { id: b2, text: "An account from the bakery opens salary data at 4 a.m.", accept: [bun], why: "It does not fit the role or time." }
+      - { id: b3, text: "Somebody sends the price list to the wrong customer, and notices it after sending", accept: [bin], why: "An honest mistake." }
+  - kind: select
+    id: improve
+    title: "What improves the situation permanently?"
+    instructions: "Select the THREE best measures."
+    guided: "Technology, procedure, people. One of each."
+    hint: "One proposal makes sure that nobody reports any more."
+    points: 3
+    choose: 3
+    options:
+      - { id: i1, text: "Login with security keys or passkeys", correct: true, why: "They do not work on a forged page, no matter who clicks." }
+      - { id: i2, text: "Block automatic forwarding to external addresses", correct: true, why: "It takes away a favorite tool of attackers." }
+      - { id: i3, text: "Thank c.ramos publicly (with her permission), and practice reporting regularly", correct: true, why: "9 minutes after delivery, the first report arrived. This is worth a lot." }
+      - { id: i4, text: "Name d.okafor in the staff meeting as a warning", correct: false, why: "The next person who clicks will say nothing." }
+      - { id: i5, text: "Delete all external mail automatically", correct: false, why: "The company could no longer work with customers." }
+solution: |
+  | Message | Judgment | Reason |
+  |---|---|---|
+  | M1 | Phishing | `mail-extend.example` is the real domain |
+  | M2 | Genuine | Own domain, no pressure |
+  | M3 | Impersonation | Private address, gift cards, discreet |
+  | M4 | Advertising | Consistent, no demand |
+
+  **Course of events of M1:** 16:48 delivered to 17, 16:56 password and code entered, 17:01 attacker logged in, 17:02 forwarding rule. **Four minutes passed between the first report (16:57) and the login (17:01).** With somebody who looks immediately, the login could have been prevented. At 5:05 p.m., it is still early enough to prevent most of the damage.
+
+  **Why the account before the 17 mailboxes?** Both are urgent. But inside the mailbox, somebody is reading *now*. If there are two of you, do both at the same time.
+
+  **To M2:** the reporter was wrong, and *right to report*. Answer: "It is genuine. Thank you for asking!" Whoever is laughed at here does not report M1 next time.
+
+  **About the second factor:** it was a code. The deceiver passed it on within seconds. This is why *phishing-resistant* methods matter.
+mistakes:
+  - "Changing the password but leaving session and forwarding rule in place."
+  - "Writing d.okafor an email, which the attacker reads."
+  - "Regarding everybody who opened the page as affected. Only a POST shows that something was sent. Look at the others all the same."
+lessons: [5.6-phishing-and-anomalous-behavior, 4.8-incident-process]

@@ -1,0 +1,24 @@
+id: working-anywhere
+title: One laptop, three places
+alt: The same laptop in the office, at home and on the road. In the office, building, network and colleagues protect. At home, building and network belong to the employee. On the road, only the device itself remains. So the protection has to travel along, disk encryption, screen lock, VPN, second factor.
+width: 760
+height: 380
+zones:
+  - { id: z1, label: "OFFICE", x: 8, y: 8, w: 236, h: 246 }
+  - { id: z2, label: "HOME", x: 262, y: 8, w: 236, h: 246 }
+  - { id: z3, label: "ON THE ROAD", x: 516, y: 8, w: 236, h: 246 }
+nodes:
+  - { id: o1, label: "Door and badge", sub: "", x: 26, y: 42, w: 200, h: 48, tone: two }
+  - { id: o2, label: "Company network", sub: "", x: 26, y: 106, w: 200, h: 48, tone: two }
+  - { id: o3, label: "Colleagues notice things", sub: "", x: 26, y: 170, w: 200, h: 48, tone: two }
+  - { id: h1, label: "Own front door", sub: "family, visitors", x: 280, y: 42, w: 200, h: 56, tone: three }
+  - { id: h2, label: "Own router", sub: "password? updates?", x: 280, y: 114, w: 200, h: 56, tone: three }
+  - { id: r1, label: "Strangers all around", sub: "looking, listening, stealing", x: 534, y: 42, w: 200, h: 56, tone: four }
+  - { id: r2, label: "Foreign Wi-Fi", sub: "foreign USB sockets", x: 534, y: 114, w: 200, h: 56, tone: four }
+  - { id: d, label: "What travels along on the device", sub: "encrypted disk, screen lock, VPN, second factor, updates", x: 130, y: 288, w: 500, h: 68, tone: accent }
+edges: []
+steps:
+  - { title: "1. Office", text: "Building, network and colleagues protect without anybody thinking about it.", show: [z1, o1, o2, o3] }
+  - { title: "2. Home", text: "Door and router now belong to the employee. He needs simple instructions for them.", show: [z2, h1, h2] }
+  - { title: "3. On the road", text: "Nothing around the device protects any more.", show: [z3, r1, r2] }
+  - { title: "4. Take the protection along", text: "What is on the device itself works in all three places. So build it in there.", show: [z1, z2, z3, d] }

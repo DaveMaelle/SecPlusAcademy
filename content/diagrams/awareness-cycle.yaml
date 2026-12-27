@@ -1,0 +1,22 @@
+id: awareness-cycle
+title: An awareness program is a circle
+alt: Four stations in a circle. Find out the need with risks, incidents and a first measurement. Develop content for each role. Carry it out in small portions. Measure and report. From there, it goes back to the need.
+width: 760
+height: 360
+zones: []
+nodes:
+  - { id: n, label: "1. Find out the need", sub: "risks, incidents, first measurement", x: 30, y: 40, w: 280, h: 70, tone: one }
+  - { id: d, label: "2. Develop", sub: "goal, role, short content, test group", x: 450, y: 40, w: 280, h: 70, tone: accent }
+  - { id: e, label: "3. Execute", sub: "first day, during the year, on occasion", x: 450, y: 240, w: 280, h: 70, tone: two }
+  - { id: m, label: "4. Measure and report", sub: "initial, recurring", x: 30, y: 240, w: 280, h: 70, tone: three }
+edges:
+  - { id: e1, from: n, to: d }
+  - { id: e2, from: d, to: e, label: "what works in the test", labelAt: [506, 178] }
+  - { id: e3, from: e, to: m }
+  - { id: e4, from: m, to: n, label: "what is still missing?", labelAt: [252, 178] }
+steps:
+  - { title: "1. Find out the need", text: "What really happens here? Look at your own incidents, and measure once before you begin.", show: [n] }
+  - { title: "2. Develop", text: "One goal per piece: what does somebody do differently afterwards?", show: [n, d, e1] }
+  - { title: "3. Execute", text: "Short and frequent beats long and once a year.", show: [d, e, e2] }
+  - { title: "4. Measure and report", text: "Compare with the first measurement, by role and not by name.", show: [e, m, e3] }
+  - { title: "5. Again from the beginning", text: "What works is kept, and what does not work is changed.", show: [n, d, e, m, e1, e2, e3, e4] }

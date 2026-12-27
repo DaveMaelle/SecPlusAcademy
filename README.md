@@ -2,7 +2,7 @@
 
 A private learning platform for the CompTIA Security+ SY0-701 exam: textbook lessons, questions with a reason for every choice, an exam simulator, simulated labs, and spaced repetition. Progress lives in PostgreSQL, so it follows the learner to any device.
 
-**It is not finished.** Domains 1 to 4 and objectives 5.1 to 5.5 are written. The other 1 objectives are listed and marked as not written. See [PROJECT_STATUS.md](PROJECT_STATUS.md) and [CONTENT_COVERAGE.md](CONTENT_COVERAGE.md).
+**It is not finished.** All 28 objectives (797 topics) have lessons, questions, flashcards and practical exercises. The question bank, the labs and several planned tools are still growing, and no outside expert has reviewed the content yet. See [PROJECT_STATUS.md](PROJECT_STATUS.md) and [CONTENT_COVERAGE.md](CONTENT_COVERAGE.md).
 
 | Start here | For |
 |---|---|
