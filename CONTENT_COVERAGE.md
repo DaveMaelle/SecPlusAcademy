@@ -6,15 +6,15 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 
 | Measure | Now |
 |---|---|
-| Topics taught | 606 / 797 (76%) |
-| Objectives with every topic taught | 21 / 28 (75%) |
-| Lessons | 76 (157,227 words) |
-| Practice questions | 643 / 2000 (32%) |
-| Flashcards | 779 / 800 (97%) |
-| Performance-based questions | 30 / 100 (30%) |
-| Laboratories | 27 / 50 (54%) |
+| Topics taught | 636 / 797 (80%) |
+| Objectives with every topic taught | 22 / 28 (79%) |
+| Lessons | 78 (161,902 words) |
+| Practice questions | 675 / 2000 (34%) |
+| Flashcards | 823 / 800 (103%) |
+| Performance-based questions | 31 / 100 (31%) |
+| Laboratories | 28 / 50 (56%) |
 | Acronyms listed with official expansion | 327 / 327 (100%) |
-| Acronyms with a full encyclopedia entry | 253 / 327 (77%) |
+| Acronyms with a full encyclopedia entry | 266 / 327 (81%) |
 
 | Objective | PDF page | Status | Topics taught | Questions | Cards | PBQs | Labs |
 |---|---|---|---|---|---|---|---|
@@ -30,7 +30,7 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 | 3.1 Compare and contrast security implications of different architecture models. | 8 | validated | 35/35 | 36 | 44 | 1 | 1 |
 | 3.2 Given a scenario, apply security principles to secure enterprise infrastructure. | 8 | validated | 34/34 | 37 | 46 | 1 | 1 |
 | 3.3 Compare and contrast concepts and strategies to protect data. | 9 | validated | 30/30 | 29 | 40 | 1 | 1 |
-| 3.4 Explain the importance of resilience and recovery in security architecture. | 9 | not started | 0/30 | 0 | 0 | 0 | 0 |
+| 3.4 Explain the importance of resilience and recovery in security architecture. | 9 | validated | 30/30 | 32 | 44 | 1 | 1 |
 | 4.1 Given a scenario, apply common security techniques to computing resources. | 10 | validated | 41/41 | 42 | 50 | 2 | 2 |
 | 4.2 Explain the security implications of proper hardware, software, and data asset management. | 10 | validated | 12/12 | 18 | 24 | 1 | 1 |
 | 4.3 Explain various activities associated with vulnerability management. | 11 | validated | 38/38 | 41 | 48 | 2 | 2 |
@@ -48,8 +48,6 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 | 5.6 Given a scenario, implement security awareness practices. | 16 | not started | 0/22 | 0 | 0 | 0 | 0 |
 
 ## Topics not taught yet
-
-**3.4** (30): all topics
 
 **5.1** (36): all topics
 

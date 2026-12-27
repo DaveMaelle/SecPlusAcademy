@@ -1,0 +1,44 @@
+- { id: fc-3.4-01, topic: 3.4/high-availability, kind: definition, front: "What is a single point of failure?", back: "The one component whose loss brings everything to a standstill. It can also be a person." }
+- { id: fc-3.4-02, topic: 3.4/high-availability, kind: comparison, front: "RAID 0, 1, 5, 6: how many disks may fail?", back: "0: none. 1: one. 5: one. 6: two." }
+- { id: fc-3.4-03, topic: 3.4/high-availability/load-balancing-vs-clustering, kind: comparison, front: "Load balancing or clustering?", back: "Load balancing: independent servers share requests. Clustering: servers act as one system with a heartbeat." }
+- { id: fc-3.4-04, topic: 3.4/high-availability/load-balancing-vs-clustering, kind: comparison, front: "Active/active or active/passive?", back: "Both work, or one waits. With active/active, no node should be above about 50%." }
+- { id: fc-3.4-05, topic: 3.4/high-availability/load-balancing-vs-clustering, kind: definition, front: "What is split brain in a cluster?", back: "The connection between the nodes breaks, and both become active. A quorum prevents it." }
+- { id: fc-3.4-06, topic: 3.4/site-considerations, kind: comparison, front: "Hot, warm, cold site: devices and data?", back: "Hot: devices, data up to date. Warm: devices, restore data. Cold: neither." }
+- { id: fc-3.4-07, topic: 3.4/site-considerations/hot, kind: definition, front: "For whom is a hot site worthwhile?", back: "For those who cannot stand still for even an hour, for example payment systems and emergency control centers." }
+- { id: fc-3.4-08, topic: 3.4/site-considerations/warm, kind: cloze, front: "A warm site is ready in ____.", back: "hours to days" }
+- { id: fc-3.4-09, topic: 3.4/site-considerations/cold, kind: scenario, front: "What do you have to arrange beforehand for a cold site?", back: "The delivery of devices, and a list of what is needed." }
+- { id: fc-3.4-10, topic: 3.4/site-considerations/geographic-dispersion, kind: definition, front: "How far away does an alternative site have to be?", back: "Farther than the danger reaches: flood, power grid, hurricane, common provider." }
+- { id: fc-3.4-11, topic: 3.4/site-considerations/geographic-dispersion, kind: comparison, front: "What speaks against too great a distance?", back: "Copying in real time becomes slow, and other laws may apply." }
+- { id: fc-3.4-12, topic: 3.4/platform-diversity, kind: definition, front: "What is platform diversity good for?", back: "Different products do not share the same gap or the same faulty update." }
+- { id: fc-3.4-13, topic: 3.4/platform-diversity, kind: scenario, front: "Two different firewalls are too much work. Cheaper compromise?", back: "Update the two identical ones on different days." }
+- { id: fc-3.4-14, topic: 3.4/multi-cloud-systems, kind: comparison, front: "Multi-cloud or hybrid?", back: "Multi-cloud: several cloud providers. Hybrid: own data center plus cloud." }
+- { id: fc-3.4-15, topic: 3.4/multi-cloud-systems, kind: scenario, front: "Website with provider A, login with provider B. More available?", back: "No, less. Both have to work." }
+- { id: fc-3.4-16, topic: 3.4/continuity-of-operations, kind: definition, front: "Continuity of operations: central question?", back: "How do we carry out the essential tasks until the systems are back?" }
+- { id: fc-3.4-17, topic: 3.4/continuity-of-operations, kind: cloze, front: "The plan for emergencies must be available ____.", back: "without the systems, for example printed out" }
+- { id: fc-3.4-18, topic: 3.4/capacity-planning, kind: definition, front: "Three areas of capacity planning?", back: "People, technology, infrastructure." }
+- { id: fc-3.4-19, topic: 3.4/capacity-planning/people, kind: scenario, front: "Only one person can restore the system. Remedy?", back: "A second person, written instructions, and a test without the expert." }
+- { id: fc-3.4-20, topic: 3.4/capacity-planning/technology, kind: scenario, front: "VPN gateway for 80, storm, 600 at home. What was missing?", back: "Capacity for the emergency: device and licenses." }
+- { id: fc-3.4-21, topic: 3.4/capacity-planning/infrastructure, kind: definition, front: "What belongs to infrastructure in capacity planning?", back: "Buildings, power, cooling, lines, workplaces. It takes the longest to extend." }
+- { id: fc-3.4-22, topic: 3.4/testing, kind: definition, front: "Four kinds of tests, from harmless to risky?", back: "Tabletop, simulation, parallel processing, fail over." }
+- { id: fc-3.4-23, topic: 3.4/testing/tabletop-exercises, kind: definition, front: "What does a tabletop exercise find best?", back: "Unclear responsibilities and outdated contact details." }
+- { id: fc-3.4-24, topic: 3.4/testing/fail-over, kind: definition, front: "What belongs to a fail over test?", back: "A quiet time, a way back, a criterion for stopping, a stopwatch, and testing the failback." }
+- { id: fc-3.4-25, topic: 3.4/testing/simulation, kind: definition, front: "What does a simulation find that a tabletop exercise does not?", back: "Missing rights, wrong instructions, and the real duration." }
+- { id: fc-3.4-26, topic: 3.4/testing/parallel-processing, kind: comparison, front: "Parallel processing or fail over?", back: "Parallel: both run, results are compared. Fail over: the main system is off." }
+- { id: fc-3.4-27, topic: 3.4/backups, kind: comparison, front: "Full, differential, incremental: what does the restoration need?", back: "Only the full one. Full + last differential. Full + all incrementals." }
+- { id: fc-3.4-28, topic: 3.4/backups, kind: definition, front: "What makes a copy a backup?", back: "It is separate and contains an earlier state." }
+- { id: fc-3.4-29, topic: 3.4/backups/onsite-offsite, kind: cloze, front: "3-2-1: three copies, two media, one ____.", back: "in another place (offsite)" }
+- { id: fc-3.4-30, topic: 3.4/backups/onsite-offsite, kind: comparison, front: "Onsite or offsite backup?", back: "Onsite: quick to restore. Offsite: safe against fire and flood in the building." }
+- { id: fc-3.4-31, topic: 3.4/backups/onsite-offsite, kind: scenario, front: "Ransomware deletes all backups in the network. What helps?", back: "A copy that is offline or unchangeable (immutable)." }
+- { id: fc-3.4-32, topic: 3.4/backups/frequency, kind: comparison, front: "Which one determines the backup frequency: RTO or RPO?", back: "RPO: how much data may be lost. RTO: how long the restoration may take." }
+- { id: fc-3.4-33, topic: 3.4/backups/frequency, kind: scenario, front: "Why are seven days of retention often too short?", back: "Attackers are often in the network for weeks. All the backups could already be affected." }
+- { id: fc-3.4-34, topic: 3.4/backups/encryption, kind: definition, front: "Where does the key for encrypted backups belong?", back: "Separate from the backup and from the system backed up, for example in a safe and with two people." }
+- { id: fc-3.4-35, topic: 3.4/backups/snapshots, kind: definition, front: "What is a snapshot good for, and what is it not?", back: "Going back quickly after an update. It is not a backup, because it usually lies on the same storage." }
+- { id: fc-3.4-36, topic: 3.4/backups/recovery, kind: definition, front: "How do you prove that a backup works?", back: "By restoring: files monthly, an entire system yearly, with a stopwatch." }
+- { id: fc-3.4-37, topic: 3.4/backups/recovery, kind: scenario, front: "In which order do you restore?", back: "Network and name resolution, directory with accounts, databases, applications." }
+- { id: fc-3.4-38, topic: 3.4/backups/replication, kind: comparison, front: "Synchronous or asynchronous replication?", back: "Synchronous: no loss, slower, short distances. Asynchronous: any distance, the last seconds can be missing." }
+- { id: fc-3.4-39, topic: 3.4/backups/replication, kind: cloze, front: "Replication also copies ____ immediately.", back: "mistakes, deletions and encryption" }
+- { id: fc-3.4-40, topic: 3.4/backups/journaling, kind: definition, front: "What does journaling make possible together with a backup?", back: "Restoring to the exact minute, by playing back the recorded changes." }
+- { id: fc-3.4-41, topic: 3.4/power, kind: comparison, front: "UPS or generator?", back: "UPS: immediately, for minutes, batteries. Generator: after 10 to 60 seconds, for days, fuel." }
+- { id: fc-3.4-42, topic: 3.4/power/generators, kind: definition, front: "How do you test a generator properly?", back: "Under load, monthly, longer than ten minutes, with the cooling connected." }
+- { id: fc-3.4-43, topic: 3.4/power/uninterruptible-power-supply, kind: definition, front: "Two purposes of a UPS?", back: "Bridging until the generator runs, or shutting down in an orderly way." }
+- { id: fc-3.4-44, topic: 3.4/power/uninterruptible-power-supply, kind: scenario, front: "UPS lasts 20 minutes, shutdown takes 25. What do you do?", back: "New batteries, or shut down unimportant servers early." }

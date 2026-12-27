@@ -1,0 +1,156 @@
+id: lab-3.4-resilience-plan
+kind: lab
+objective: "3.4"
+title: "Resilience plan for a hospital laundry"
+topics:
+  - 3.4/high-availability
+  - 3.4/high-availability/load-balancing-vs-clustering
+  - 3.4/site-considerations
+  - 3.4/site-considerations/geographic-dispersion
+  - 3.4/platform-diversity
+  - 3.4/continuity-of-operations
+  - 3.4/capacity-planning
+  - 3.4/testing
+  - 3.4/power
+  - 3.4/power/generators
+  - 3.4/power/uninterruptible-power-supply
+difficulty: 4
+minutes: 26
+goals:
+  - Find common points of failure in an apparently redundant system
+  - Choose a site on the basis of cost and harm
+  - Calculate the bridging time of a UPS
+  - Plan a sensible sequence of tests
+scenario: |
+  Clearbrook Linen washes the laundry for eleven hospitals. If it does not deliver, operations have to be postponed after about 24 hours. The managing director says: "We're prepared. We have everything twice." You are asked to check this.
+evidence:
+  - type: table
+    title: "What exists twice"
+    columns: ["Area", "First", "Second"]
+    rows:
+      - ["Server for route planning", "SRV-1, room 0.12", "SRV-2, room 0.12, active/active, each at 65% load"]
+      - ["Internet", "Fiber, provider A", "Fiber, provider B, same duct into the building"]
+      - ["Firewall", "Model X, version 9.2", "Model X, version 9.2, both updated on the first Tuesday of the month"]
+      - ["Backup", "Disk in room 0.12", "Copy to a data center 300 miles away, nightly"]
+      - ["Power", "UPS 5 kWh, batteries 5 years old", "Generator, last start 14 months ago"]
+      - ["Knowledge", "Ms. Lindqvist", "Mr. Abara (since May, has never carried out a restoration)"]
+  - type: text
+    title: "Figures"
+    body: |
+      - Power consumption of the server room: 5 kW, cooling not included
+      - Measured remaining capacity of the UPS batteries: 40%
+      - The generator needs 45 seconds to start. An orderly shutdown takes 18 minutes
+      - A total failure of the building: estimated once in 20 years. Harm: $30,000 an hour from the 24th hour on, before that $2,000 an hour
+  - type: table
+    title: "Offers for an alternative site"
+    columns: ["Site", "Cost a year", "Ready after"]
+    rows:
+      - ["Hot", "$210,000", "1 hour"]
+      - ["Warm", "$48,000", "20 hours"]
+      - ["Cold", "$14,000", "8 days (192 hours)"]
+tasks:
+  - kind: match
+    id: common
+    title: "Which single event hits both?"
+    instructions: "Assign the event that destroys the first AND the second one."
+    guided: "Compare place, version, date and person."
+    hint: "The table names the common point in each row."
+    points: 5
+    options:
+      - { id: c1, label: "Water or fire in room 0.12" }
+      - { id: c2, label: "An excavator at the duct" }
+      - { id: c3, label: "A faulty update or a gap in version 9.2" }
+      - { id: c4, label: "Ms. Lindqvist is ill" }
+      - { id: c5, label: "Failure of one server at full load" }
+      - { id: c6, label: "Failure of provider A" }
+    items:
+      - { id: q1, text: "Both servers, because of the place", accept: [c1], why: "Same room." }
+      - { id: q2, text: "Both servers, because of the capacity", accept: [c5], why: "65% + 65% = 130%. The remaining one is overloaded." }
+      - { id: q3, text: "Both internet lines", accept: [c2], why: "Two providers, but one way into the building." }
+      - { id: q4, text: "Both firewalls", accept: [c3], why: "Same product, same version, same update day." }
+      - { id: q5, text: "The ability to restore", accept: [c4], why: "The second person exists on paper, but has never done it." }
+  - kind: match
+    id: site
+    title: "Calculate the sites"
+    instructions: "Assign the average yearly harm, or the decision."
+    guided: "Harm of one failure: hours up to 24 at $2,000, and every hour after that at $30,000. Then divide by 20 years."
+    hint: "Cold: 24 × $2,000 + 168 × $30,000 = $5,088,000."
+    points: 4
+    options:
+      - { id: s1, label: "About $100" }
+      - { id: s2, label: "$2,000" }
+      - { id: s3, label: "About $254,000" }
+      - { id: s4, label: "Warm site" }
+      - { id: s5, label: "Hot site" }
+      - { id: s6, label: "Cold site" }
+    items:
+      - { id: a1, text: "Hot: yearly harm", accept: [s1], why: "1 × $2,000 ÷ 20 = $100." }
+      - { id: a2, text: "Warm: yearly harm", accept: [s2], why: "20 × $2,000 ÷ 20 = $2,000." }
+      - { id: a3, text: "Cold: yearly harm", accept: [s3], why: "$5,088,000 ÷ 20 = $254,400." }
+      - { id: a4, text: "Lowest sum of cost and harm", accept: [s4], why: "Warm: $50,000. Hot: $210,100. Cold: $268,400. And 20 hours are just below the critical 24." }
+  - kind: match
+    id: power
+    title: "Is the power sufficient?"
+    instructions: "Calculate and assign."
+    guided: "5 kWh × 40% = 2 kWh. How long does this last at 5 kW?"
+    hint: "2 ÷ 5 = 0.4 hours."
+    points: 4
+    options:
+      - { id: p1, label: "24 minutes" }
+      - { id: p2, label: "60 minutes" }
+      - { id: p3, label: "Yes" }
+      - { id: p4, label: "Yes, but with only 6 minutes in reserve" }
+      - { id: p5, label: "The room overheats, and servers switch themselves off" }
+    items:
+      - { id: w1, text: "Bridging time of the UPS today", accept: [p1], why: "0.4 hours × 60 = 24 minutes. When new, it was 60." }
+      - { id: w2, text: "Is this enough for starting the generator?", accept: [p3], why: "45 seconds. If it starts." }
+      - { id: w3, text: "If the generator does not start: is it enough for an orderly shutdown?", accept: [p4], why: "18 minutes of 24. In one or two years, it will no longer be enough." }
+      - { id: w4, text: "Generator runs, cooling is not connected to it", accept: [p5], why: "The figures say 'cooling not included'. This is the hidden gap." }
+  - kind: order
+    id: tests
+    title: "Plan the tests"
+    instructions: "Put the tests in a sensible order for the coming year."
+    guided: "Begin with what is cheap and without danger. Whatever really switches something off comes last."
+    hint: "Mr. Abara should have restored something before you switch off a server."
+    points: 5
+    items:
+      - { id: t1, text: "January: tabletop exercise 'water in room 0.12' with hospitals and drivers", why: "Two hours. It clarifies who calls whom, and how the routes are planned on paper." }
+      - { id: t2, text: "February: generator under load for two hours, with the cooling", why: "A quick test that has been overdue for 14 months." }
+      - { id: t3, text: "March: Mr. Abara restores SRV-1 into a separate network, with a stopwatch", why: "Simulation. Ms. Lindqvist only watches." }
+      - { id: t4, text: "June: the warm site calculates the routes alongside for one week", why: "Parallel processing: the results are compared, without danger." }
+      - { id: t5, text: "October: fail over on a Sunday, everything runs from the warm site", why: "Only now, with the experience from all the other tests." }
+  - kind: select
+    id: first
+    title: "What do you do in the first month?"
+    instructions: "Select the FOUR measures with a great effect and little cost."
+    guided: "What can be improved without a large purchase?"
+    hint: "Different update days cost nothing."
+    points: 4
+    choose: 4
+    options:
+      - { id: m1, text: "Update the firewalls one week apart", correct: true, why: "A cheap kind of diversity: a faulty update hits only one." }
+      - { id: m2, text: "Move SRV-2 into a different part of the building", correct: true, why: "One morning of work, and water no longer hits both." }
+      - { id: m3, text: "Print a route plan for emergencies every evening", correct: true, why: "Continuity of operations: the drivers can go even without a system." }
+      - { id: m4, text: "Decide what is switched off if only one server is running", correct: true, why: "Reports and evaluations can wait. Then one server is enough." }
+      - { id: m5, text: "Buy a hot site for $210,000", correct: false, why: "Expensive, and the calculation speaks for warm." }
+      - { id: m6, text: "Replace both firewalls with two different products", correct: false, why: "It could be sensible later. With two administrators, it is a lot of work for the first month." }
+solution: |
+  **"Everything twice" had five common points:** the room, the capacity, the duct, the version, the person.
+
+  | Site | Cost | + yearly harm | = Sum |
+  |---|---|---|---|
+  | Hot | $210,000 | $100 | $210,100 |
+  | **Warm** | $48,000 | $2,000 | **$50,000** |
+  | Cold | $14,000 | $254,400 | $268,400 |
+
+  **Why does the calculation tip so sharply?** Because the harm jumps after 24 hours. Then operations are postponed. The warm site with 20 hours is *just* below it. So its time has to be proven by a **test**. If the test takes 26 hours, the entire calculation is wrong.
+
+  **Power:** 2 kWh ÷ 5 kW = 24 minutes. New batteries belong in next year's budget. The *cooling* has to be connected to the generator at once.
+
+  **The most important sentence for the management:** "We have two of everything, but often only *one* place, *one* version or *one* person." It costs little to change most of this.
+mistakes:
+  - "Considering the servers redundant because there are two of them. At 65% each, one alone is not enough."
+  - "Beginning with a fail over test before anybody except Ms. Lindqvist has restored anything."
+  - "Calculating with the bridging time from the data sheet. The batteries are five years old."
+  - "Choosing the cold site because it costs the least."
+lessons: [3.4-availability-sites-and-capacity, 3.4-backups-testing-and-power]

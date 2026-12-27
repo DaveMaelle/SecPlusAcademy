@@ -1,0 +1,24 @@
+id: three-sites
+title: Hot, warm and cold site
+alt: The main location at the top has three possible alternative sites below. Hot has running devices and data copied continuously, ready in minutes. Warm has devices, but data has to be restored, ready in hours to days. Cold has only room, power and lines, ready in days to weeks. Cost falls from hot to cold, and time rises.
+width: 760
+height: 400
+nodes:
+  - { id: m, label: "Main location", sub: "fails", x: 270, y: 10, w: 220, h: 58, tone: four }
+  - { id: h, label: "HOT", sub: "ready in minutes to hours", x: 10, y: 140, w: 230, h: 58, tone: three }
+  - { id: w, label: "WARM", sub: "ready in hours to days", x: 265, y: 140, w: 230, h: 58, tone: two }
+  - { id: c, label: "COLD", sub: "ready in days to weeks", x: 520, y: 140, w: 230, h: 58, tone: one }
+  - { id: h1, label: "Devices running", sub: "data copied continuously", x: 10, y: 226, w: 230, h: 58, tone: plain }
+  - { id: w1, label: "Devices there", sub: "restore data from backup", x: 265, y: 226, w: 230, h: 58, tone: plain }
+  - { id: c1, label: "Room, power, lines", sub: "bring devices and data", x: 520, y: 226, w: 230, h: 58, tone: plain }
+  - { id: h2, label: "$$$", sub: "expensive every day", x: 10, y: 320, w: 230, h: 58, tone: accent }
+  - { id: w2, label: "$$", sub: "right for many", x: 265, y: 320, w: 230, h: 58, tone: accent }
+  - { id: c2, label: "$", sub: "expensive in an emergency", x: 520, y: 320, w: 230, h: 58, tone: accent }
+edges:
+  - { id: e1, from: m, to: h, label: "switch over", labelAt: [170, 100] }
+  - { id: e2, from: m, to: w, label: "yesterday's data", labelAt: [312, 112] }
+  - { id: e3, from: m, to: c, label: "set everything up", labelAt: [640, 100] }
+steps:
+  - { title: "1. Hot", text: "Everything is running already. You only switch over. It costs almost as much as a second data center.", show: [m, h, h1, h2, e1] }
+  - { title: "2. Warm", text: "Devices are there, but the data has to be restored first. This is a common compromise.", show: [m, w, w1, w2, e2] }
+  - { title: "3. Cold", text: "Only a prepared room. Cheap until the emergency, and then slow.", show: [m, c, c1, c2, e3] }

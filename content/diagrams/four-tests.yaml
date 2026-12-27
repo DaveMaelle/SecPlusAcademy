@@ -1,0 +1,20 @@
+id: four-tests
+title: Four tests with rising realism
+alt: Four steps from bottom left to top right. Tabletop, people talk. Simulation, an emergency is acted out in a test environment. Parallel processing, the replacement runs alongside, and results are compared. Fail over, the main system is switched off. Risk for operation and realism rise from left to right.
+width: 760
+height: 340
+nodes:
+  - { id: a, label: "Tabletop", sub: "people talk", x: 10, y: 210, w: 160, h: 64, tone: one }
+  - { id: b, label: "Simulation", sub: "acted out, separate", x: 205, y: 150, w: 165, h: 64, tone: two }
+  - { id: c, label: "Parallel", sub: "both run, compare", x: 405, y: 90, w: 160, h: 64, tone: three }
+  - { id: d, label: "Fail over", sub: "main system is off", x: 590, y: 30, w: 160, h: 64, tone: four }
+  - { id: r, label: "Realism and risk rise from left to right", sub: "begin on the left, and do not stop there", x: 10, y: 296, w: 740, h: 40, tone: plain }
+edges:
+  - { id: e1, from: a, to: b }
+  - { id: e2, from: b, to: c }
+  - { id: e3, from: c, to: d }
+steps:
+  - { title: "1. Tabletop", text: "Two hours of conversation. It finds unclear responsibilities.", show: [a, r] }
+  - { title: "2. Simulation", text: "People carry out the steps in a separate environment. It finds missing rights and real times.", show: [a, b, e1] }
+  - { title: "3. Parallel processing", text: "The replacement processes the same data at the same time. It finds wrong results.", show: [b, c, e2] }
+  - { title: "4. Fail over", text: "The main system is really off. Only this shows whether switching over works. Have a way back ready.", show: [c, d, e3] }

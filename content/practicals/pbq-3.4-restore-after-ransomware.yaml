@@ -1,0 +1,128 @@
+id: pbq-3.4-restore-after-ransomware
+kind: pbq
+objective: "3.4"
+title: "Restore after ransomware"
+topics:
+  - 3.4/backups
+  - 3.4/backups/onsite-offsite
+  - 3.4/backups/frequency
+  - 3.4/backups/recovery
+  - 3.4/backups/replication
+  - 3.4/backups/snapshots
+  - 3.4/backups/encryption
+difficulty: 4
+minutes: 15
+goals:
+  - Choose the right state out of several backups
+  - Put the restoration in a sensible order
+  - Compare the result with RTO and RPO
+scenario: |
+  Copperleaf Furniture was hit by ransomware. The attackers have been removed from the network, and their way in has been closed. Now the order database has to be restored. The management has set: **at most 8 hours** of lost orders, and **at most 12 hours** until the database runs again.
+evidence:
+  - type: log
+    title: "Findings of the incident response team"
+    body: |
+      Tue 03:12  attacker logs in for the first time (VPN, stolen password)
+      Tue 03:40  attacker installs a remote access program on DB-01
+      Thu 22:05  first encrypted file on DB-01
+      Thu 22:06  replica DB-02 contains the same encrypted file
+      Thu 22:30  attacker deletes all snapshots on DB-01
+      Fri 06:50  employees notice the attack. All systems disconnected
+  - type: table
+    title: "What is available?"
+    columns: ["Source", "Content", "State", "Size"]
+    rows:
+      - ["Replica DB-02", "Copied continuously", "Encrypted", "900 GB"]
+      - ["Snapshots", "Every 4 hours", "Deleted by the attacker", "-"]
+      - ["Backup, offline disk", "Full, Sun 02:00", "Readable", "900 GB"]
+      - ["Backup, cloud, unchangeable", "Differential, daily 20:00 (Mon to Thu)", "Readable", "Thu: 120 GB"]
+      - ["Journal, separate server", "All changes since Sun 02:00", "Readable, complete until Thu 22:05", "35 GB"]
+  - type: text
+    title: "Further information"
+    body: |
+      - Restoration speed: 200 GB an hour
+      - The backups contain only the DATABASE, and no programs or operating system
+      - The key for the backups: one copy on DB-01, one copy on paper in the safe
+      - A new server with a clean operating system is ready in 2 hours
+tasks:
+  - kind: match
+    id: sources
+    title: "Which sources are usable?"
+    instructions: "Assess each source."
+    guided: "Ask for each: is it readable, and is its content from before Thursday, 22:05?"
+    hint: "A replica copies everything, good and bad."
+    points: 5
+    options:
+      - { id: use, label: "Use it" }
+      - { id: copied, label: "Useless: the damage was copied along" }
+      - { id: gone, label: "Useless: was in the attacker's reach" }
+      - { id: rebuild, label: "Do not take it over, install it freshly" }
+    items:
+      - { id: s1, text: "Replica DB-02", accept: [copied], why: "One minute later, it had the same encrypted file." }
+      - { id: s2, text: "Snapshots on DB-01", accept: [gone], why: "They were on the same system and could be deleted." }
+      - { id: s3, text: "Full backup, offline disk", accept: [use], why: "Offline means that nobody could reach it." }
+      - { id: s4, text: "Differential backup from Thursday, 20:00", accept: [use], why: "Unchangeable, and two hours before the first encrypted file." }
+      - { id: s5, text: "Operating system of DB-01", accept: [rebuild], why: "It has contained a remote access program since Tuesday." }
+  - kind: order
+    id: steps
+    title: "Put the restoration in order"
+    instructions: "Put the steps in the right order."
+    guided: "First the clean basis, then the oldest data, and then newer and newer data. Connect to the network only at the end."
+    hint: "The journal can only be applied to a state that is already there."
+    points: 7
+    items:
+      - { id: o1, text: "Set up a new server with a clean operating system and current patches, in a separate network", why: "The old system can no longer be trusted." }
+      - { id: o2, text: "Fetch the key for the backups from the safe", why: "The copy on DB-01 is lost." }
+      - { id: o3, text: "Restore the full backup from Sunday", why: "The differential backup builds on it." }
+      - { id: o4, text: "Restore the differential backup from Thursday, 20:00", why: "It contains all changes since Sunday. Mon to Wed are not needed." }
+      - { id: o5, text: "Play back the journal from Thu 20:00 to 22:04", why: "Two more hours of orders, up to the last clean minute." }
+      - { id: o6, text: "Check content and completeness, and change all passwords", why: "Compare samples with order confirmations." }
+      - { id: o7, text: "Connect the server to the network, and watch it closely", why: "Only now, and with increased attention." }
+  - kind: match
+    id: numbers
+    title: "Calculate"
+    instructions: "Assign the correct value."
+    guided: "Add up the amounts of data, and divide by the speed. Then add the setup time."
+    hint: "900 + 120 = 1,020 GB."
+    points: 4
+    options:
+      - { id: v1, label: "About 5 hours" }
+      - { id: v2, label: "About 7 hours" }
+      - { id: v3, label: "Yes" }
+      - { id: v4, label: "Practically no orders" }
+      - { id: v5, label: "No" }
+      - { id: v6, label: "About 2 hours" }
+    items:
+      - { id: n1, text: "Duration of the pure restoration of full and differential backup", accept: [v1], why: "1,020 ÷ 200 = 5.1 hours." }
+      - { id: n2, text: "Duration including setup of the server", accept: [v2], why: "2 + 5.1 = 7.1 hours. The journal adds a little." }
+      - { id: n3, text: "Is the goal of 12 hours (RTO) met?", accept: [v3], why: "7 to 8 hours are below 12." }
+      - { id: n4, text: "Lost data with the journal", accept: [v4], why: "It is complete until 22:05. Without the journal, it would be 2 hours, which would also be below 8 (RPO)." }
+  - kind: select
+    id: lessons
+    title: "What saved the company?"
+    instructions: "Select the THREE decisive decisions from the time BEFORE the attack."
+    guided: "Which sources survived, and why?"
+    hint: "Look at the words offline, unchangeable, separate, safe."
+    points: 3
+    choose: 3
+    options:
+      - { id: l1, text: "One backup was offline and one unchangeable", correct: true, why: "The attacker could delete everything that he could reach." }
+      - { id: l2, text: "The journal was on a separate server", correct: true, why: "Otherwise, it would have been encrypted along with the database." }
+      - { id: l3, text: "A copy of the key was in the safe", correct: true, why: "Without it, both backups would be worthless." }
+      - { id: l4, text: "The replica was up to date", correct: false, why: "Exactly for this reason, it was encrypted too." }
+      - { id: l5, text: "The snapshots were created every 4 hours", correct: false, why: "Their frequency did not help, because they were in the attacker's reach." }
+solution: |
+  **Usable:** full backup (offline), differential backup (unchangeable), journal (separate server). **Not usable:** replica and snapshots. *Nice to have for failures, useless against attackers.*
+
+  **Order:** clean server → key → full backup → differential from Thursday → journal until 22:04 → check → connect.
+
+  **Calculation:** (900 + 120) ÷ 200 = 5.1 hours, plus 2 hours of setup = **about 7 hours**. The goal of 12 hours is met. Data loss: **practically zero** thanks to the journal.
+
+  **Why is the backup from Thursday allowed, although the attacker was already there on Tuesday?** Because the backups contain *only the database*. His program was in the *operating system*, and this is installed freshly. If the backups had contained the entire server, you would have to go back to before Tuesday, 03:12, or examine the state very carefully.
+
+  **Differential, so not Mon to Wed:** the last differential backup contains everything since the full one. With incremental backups, all of them would have been necessary.
+mistakes:
+  - "Restoring the entire old server because it is quicker. The remote access program would come along with it."
+  - "Playing back the journal to the end. After 22:05, it contains the attack."
+  - "Connecting the server to the network before passwords have been changed."
+lessons: [3.4-backups-testing-and-power]
