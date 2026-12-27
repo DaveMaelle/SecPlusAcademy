@@ -1,0 +1,121 @@
+id: lab-4.5-email-authentication
+kind: lab
+objective: "4.5"
+title: "Read email headers and introduce DMARC"
+topics: [4.5/email-security, 4.5/email-security/sender-policy-framework, 4.5/email-security/domainkeys-identified-mail, 4.5/email-security/domain-based-message-authentication-reporting-and-conformance, 4.5/email-security/gateway, 4.5/dns-filtering, 4.5/web-filter/reputation]
+difficulty: 4
+minutes: 40
+goals:
+  - Interpret SPF, DKIM and DMARC results for the visible sender
+  - Evaluate a DMARC report and find forgotten senders
+  - Plan the introduction up to the policy reject
+scenario: |
+  The fictional winery Stonebridge Cellars uses the domain stonebridge.example. Customers complain about forged messages in its name. You examine DNS records, three messages and the first DMARC report. All domains, addresses and messages are synthetic.
+diagram: email-checks
+evidence:
+  - type: log
+    title: "DNS records"
+    body: |
+      stonebridge.example.         TXT  "v=spf1 ip4:203.0.113.40 -all"
+      s1._domainkey.stonebridge.example.  TXT  "v=DKIM1; k=rsa; p=MIIB..."
+      _dmarc.stonebridge.example.  TXT  "v=DMARC1; p=none; rua=mailto:dmarc@stonebridge.example"
+      stonebridge-wine.example.    (no SPF record, no DMARC record, never sends)
+  - type: log
+    title: "Three messages with the visible sender orders@stonebridge.example"
+    body: |
+      M1  sent from 203.0.113.40
+          spf=pass   mailfrom=stonebridge.example
+          dkim=pass  d=stonebridge.example
+          dmarc=pass
+
+      M2  sent from 198.51.100.90
+          spf=pass   mailfrom=mass-mail.example
+          dkim=none
+          dmarc=fail
+
+      M3  forwarded by a university, sent from 192.0.2.15
+          spf=fail   mailfrom=stonebridge.example
+          dkim=pass  d=stonebridge.example
+          dmarc=pass
+  - type: table
+    title: "DMARC report of the last 14 days"
+    columns: ["Source", "Messages", "SPF matches", "DKIM matches", "What is known"]
+    rows:
+      - ["203.0.113.40", "14,200", "yes", "yes", "Own mail server"]
+      - ["192.0.2.60", "3,900", "no", "no", "Service that sends the invoices"]
+      - ["192.0.2.88", "2,100", "no", "yes", "Newsletter service"]
+      - ["198.51.100.90", "61,000", "no", "no", "Unknown, first seen 9 days ago"]
+tasks:
+  - id: judge
+    kind: match
+    title: "Judge the messages"
+    instructions: "Match each message with the right explanation. One explanation is not needed."
+    guided: "Do not ask only 'pass or fail?'. Ask, '**for which domain?**' M2 passed SPF for *mass-mail.example*. Who is the visible sender?"
+    hint: "M3 lost SPF through forwarding. Which method still holds?"
+    points: 9
+    options:
+      - { id: gen, label: "Genuine: both methods pass and match the visible sender" }
+      - { id: fwd, label: "Genuine: SPF fails through forwarding, and the DKIM signature still matches" }
+      - { id: forge, label: "Forged: SPF passed only for a foreign domain, and nothing matches the visible sender" }
+      - { id: stolen, label: "Forged: the DKIM key of the winery was stolen" }
+    items:
+      - { id: m1, text: "M1", accept: [gen], why: "Own server, own signature." }
+      - { id: m2, text: "M2", accept: [forge], why: "A pass for mass-mail.example says nothing about stonebridge.example." }
+      - { id: m3, text: "M3", accept: [fwd], why: "The forwarding server is not on the SPF list. The signature travels with the message." }
+  - id: report
+    kind: table
+    title: "Evaluate the report"
+    instructions: "Choose what each source is, and what you do."
+    guided: "DMARC passes if *one* method matches. The newsletter service has a matching DKIM signature. What about the invoices?"
+    hint: "One legitimate source would be rejected today if you set reject."
+    points: 12
+    rowHeader: "Source"
+    columns:
+      - { id: who, label: "Assessment", options: [{ id: good, label: "Legitimate, passes DMARC" }, { id: miss, label: "Legitimate, fails DMARC" }, { id: bad, label: "Attacker" }] }
+      - { id: act, label: "Action", options: [{ id: none, label: "None" }, { id: key, label: "Set up DKIM for our domain at the service" }, { id: rej, label: "Let the later policy reject it" }] }
+    rows:
+      - { id: s1, label: "203.0.113.40, own server", accept: { who: [good], act: [none] }, why: "Both methods match." }
+      - { id: s2, label: "192.0.2.60, invoices", accept: { who: [miss], act: [key] }, why: "It would lose 3,900 messages in 14 days. DKIM with our domain solves this." }
+      - { id: s3, label: "192.0.2.88, newsletter", accept: { who: [good], act: [none] }, why: "DKIM matches. One method is enough." }
+      - { id: s4, label: "198.51.100.90, unknown", accept: { who: [bad], act: [rej] }, why: "61,000 messages from an unknown source, and nothing matches. It is the sender of M2." }
+  - id: rollout
+    kind: order
+    title: "Plan the introduction"
+    instructions: "Put the steps in the right order."
+    guided: "The present policy is `p=none`. What has to be corrected before it becomes stricter? And how do you find out whether something is still missing?"
+    hint: "Correct the invoices, check the reports, quarantine, check again, reject."
+    points: 5
+    items:
+      - { id: o1, text: "Set up DKIM for stonebridge.example at the invoice service", why: "It is the only legitimate source that fails." }
+      - { id: o2, text: "Read the reports for two more weeks until all legitimate sources pass", why: "Rare senders, such as a yearly mailing, appear late." }
+      - { id: o3, text: "Change the policy to p=quarantine", why: "A mistake now lands in the spam folder and is not lost." }
+      - { id: o4, text: "Examine complaints and reports", why: "The last forgotten sources appear." }
+      - { id: o5, text: "Change the policy to p=reject, and keep reading the reports", why: "Forged messages are refused. New services will appear in the future as well." }
+  - id: rest
+    kind: select
+    title: "Close the remaining gaps"
+    instructions: "Select the THREE measures that make sense in addition."
+    guided: "What happens to *stonebridge-wine.example*, which never sends? And what does DMARC not stop at all?"
+    hint: "One wrong proposal would permit everybody to send."
+    points: 6
+    choose: 3
+    options:
+      - { id: g1, text: "For stonebridge-wine.example: SPF with -all, and DMARC with p=reject", correct: true, why: "Unused domains are popular with attackers, because nobody watches them." }
+      - { id: g2, text: "The gateway marks messages from outside and checks for similar domain names", correct: true, why: "Look-alike domains pass DMARC." }
+      - { id: g3, text: "Changes of bank details are confirmed by calling a known number", correct: true, why: "It also helps if a genuine mailbox was hacked." }
+      - { id: g4, text: "Change SPF to +all, so that no message is lost", why: "It would permit every server in the world." }
+      - { id: g5, text: "Remove DKIM as soon as SPF works", why: "Forwarded messages would then fail." }
+      - { id: g6, text: "Publish the private DKIM key in DNS, so that partners can sign", why: "Only the public key belongs there. With the private one, everybody could forge messages." }
+solution: |
+  **Messages.** M1 is genuine. M2 is forged: SPF passed only for the attacker's domain. M3 is genuine: forwarding breaks SPF, and DKIM holds.
+
+  **Report.** Four sources, one of them an attacker, and one legitimate service that would be rejected. This is exactly why you begin with `p=none`.
+
+  **Introduction.** Correct, observe, quarantine, observe, reject.
+
+  **Remaining gaps.** Protect unused domains, recognize look-alikes, and confirm payments by telephone.
+mistakes:
+  - "Reading 'spf=pass' as 'genuine' without looking at the domain."
+  - "Setting p=reject at once. 3,900 invoices in two weeks would be lost."
+  - "Entering the attacker's address in SPF, because it appears in the report."
+lessons: [4.5-email-security]

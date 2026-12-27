@@ -1,0 +1,36 @@
+id: endpoint-layers
+title: What each tool sees in the same attack
+alt: The steps of an attack from left to right are opening a document, starting a command line, changing a system file, reading many files and sending data. Below each step stands the tool that notices or prevents it. Group Policy blocks the macro, EDR sees the command line, file integrity monitoring and SELinux watch system files, user behavior analytics sees the unusual reading, and DLP holds back the data. XDR connects all of them into one case.
+width: 760
+height: 320
+nodes:
+  - { id: s1, label: "Document", sub: "macro starts", x: 8, y: 14, w: 134, h: 58, tone: plain }
+  - { id: s2, label: "Command line", sub: "contacts attacker", x: 160, y: 14, w: 134, h: 58, tone: plain }
+  - { id: s3, label: "System file", sub: "is replaced", x: 312, y: 14, w: 134, h: 58, tone: plain }
+  - { id: s4, label: "3,000 files", sub: "with real rights", x: 464, y: 14, w: 134, h: 58, tone: plain }
+  - { id: s5, label: "Upload", sub: "to the outside", x: 616, y: 14, w: 134, h: 58, tone: plain }
+  - { id: t1, label: "Group Policy", sub: "blocks macros", x: 8, y: 128, w: 134, h: 58, tone: two }
+  - { id: t2, label: "EDR", sub: "sees the sequence", x: 160, y: 128, w: 134, h: 58, tone: one }
+  - { id: t3, label: "FIM, SELinux", sub: "report, deny", x: 312, y: 128, w: 134, h: 58, tone: three }
+  - { id: t4, label: "UBA", sub: "sees the deviation", x: 464, y: 128, w: 134, h: 58, tone: one }
+  - { id: t5, label: "DLP", sub: "holds data back", x: 616, y: 128, w: 134, h: 58, tone: two }
+  - { id: x, label: "XDR or SIEM", sub: "connects the signals into one case", x: 160, y: 248, w: 438, h: 58, tone: accent }
+edges:
+  - { id: a1, from: s1, to: s2 }
+  - { id: a2, from: s2, to: s3 }
+  - { id: a3, from: s3, to: s4 }
+  - { id: a4, from: s4, to: s5 }
+  - { id: b1, from: t1, to: s1, dashed: true }
+  - { id: b2, from: t2, to: s2, dashed: true }
+  - { id: b3, from: t3, to: s3, dashed: true }
+  - { id: b4, from: t4, to: s4, dashed: true }
+  - { id: b5, from: t5, to: s5, dashed: true }
+  - { id: c2, from: t2, to: x }
+  - { id: c3, from: t3, to: x }
+  - { id: c4, from: t4, to: x }
+  - { id: c5, from: t5, to: x }
+steps:
+  - { title: "1. The attack", text: "Five steps, most of them with legitimate programs and genuine rights.", show: [s1, a1, s2, a2, s3, a3, s4, a4, s5] }
+  - { title: "2. Prevent", text: "Group Policy can stop the first step, SELinux the third, and DLP the last.", show: [s1, s3, s5, t1, b1, t3, b3, t5, b5] }
+  - { title: "3. Notice", text: "EDR sees the strange sequence. File integrity monitoring sees the changed file. User behavior analytics sees that a genuine account behaves strangely.", show: [s2, s3, s4, t2, b2, t3, b3, t4, b4] }
+  - { title: "4. Connect", text: "Together, the signals become one case with a beginning and an end.", show: [t2, t3, t4, t5, c2, c3, c4, c5, x] }

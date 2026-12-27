@@ -7,7 +7,9 @@ import flashcardsJson from '@/generated/flashcards.json'
 import lessonsJson from '@/generated/lessons.json'
 import manifestJson from '@/generated/manifest.json'
 import misconceptionsJson from '@/generated/misconceptions.json'
+import portDrillsJson from '@/generated/portDrills.json'
 import practicalsJson from '@/generated/practicals.json'
+import protocolsJson from '@/generated/protocols.json'
 import questionsJson from '@/generated/questions.json'
 import referencesJson from '@/generated/references.json'
 import releaseJson from '@/generated/release.json'
@@ -20,7 +22,7 @@ export const manifest = manifestJson as unknown as S.Manifest; export const less
 export const practicals = practicalsJson as unknown as S.Practical[]; export const flashcards = flashcardsJson as unknown as S.Flashcard[]; export const diagrams = diagramsJson as unknown as S.Diagram[]
 export const references = referencesJson as unknown as S.Reference[]; export const misconceptions = misconceptionsJson as unknown as S.Misconception[]; export const termNotes = termNotesJson as S.TermNote[]
 export const acronymEntries = acronymEntriesJson as unknown as S.AcronymEntry[]; export const coverage = coverageJson as unknown as { objectives: ObjectiveCoverage[]; totals: { topics: number; taught: number; objectivesTaught: number } }
-export const release = releaseJson as { hash: string }
+export const release = releaseJson as { hash: string }; export const protocols = protocolsJson as unknown as S.Protocol[]; export const portDrills = portDrillsJson as unknown as S.PortDrill[]
 
 export const objectives = manifest.domains.flatMap((d) => d.objectives); export const lessonById = new Map(lessons.map((l) => [l.id, l])); export const questionById = new Map(questions.map((q) => [q.id, q]))
 export const practicalById = new Map(practicals.map((p) => [p.id, p])); export const objectiveById = new Map(objectives.map((o) => [o.id, o])); export const domainOf = (objective: string) => `${objective[0]}.0`

@@ -62,6 +62,16 @@ export const Practical = z.object({
 export const AcronymEntry = z.object({
   id: slug, definition: z.string(), purpose: z.string(), how: z.string(), uses: z.string(), security: z.string(), related: z.array(z.string()), objectives: z.array(z.string()), scenario: z.string(), confused: z.string(),
 }).strict()
+/** A protocol in the ports trainer. `ports` is empty when there is no fixed port, and then `note` must say why. */
+export const Protocol = z.object({
+  id: slug, name: z.string(), full: z.string(), group: z.enum(['web', 'files', 'mail', 'remote', 'name', 'dir', 'mgmt', 'vpn', 'voice', 'data']),
+  ports: z.array(z.object({ port: z.string().regex(/^\d+$/), transport: z.enum(['TCP', 'UDP']), note: z.string().optional() }).strict()), level: z.enum(['secure', 'insecure', 'depends']),
+  protection: z.string(), purpose: z.string(), alternative: z.string(), use: z.string(), risk: z.string(), firewall: z.string(), exam: z.string(), ccna: z.string().optional(), note: z.string().optional(),
+}).strict()
+export const PortDrill = z.object({
+  id: slug, kind: z.enum(['rule', 'flow', 'choice']), title: z.string(), prompt: z.string(), log: z.string().optional(),
+  options: z.array(z.object({ text: z.string(), ok: z.boolean().optional(), why: z.string().min(20) }).strict()).min(3),
+}).strict()
 export const TermNote = z.object({ where: z.string(), official: z.string(), note: z.string() }).strict()
 export const Misconception = z.object({ id: slug, label: z.string(), remedy: z.string(), lesson: z.string() }).strict()
 
@@ -69,6 +79,7 @@ export type Reference = z.infer<typeof Reference>; export type Check = z.infer<t
 export type Diagram = z.infer<typeof Diagram>; export type Question = z.infer<typeof Question> & { objective: string; hash: string }
 export type Flashcard = z.infer<typeof Flashcard> & { objective: string; hash: string }; export type Task = z.infer<typeof Task>
 export type Practical = z.infer<typeof Practical> & { hash: string }; export type AcronymEntry = z.infer<typeof AcronymEntry>
+export type Protocol = z.infer<typeof Protocol>; export type PortDrill = z.infer<typeof PortDrill>
 export type TermNote = z.infer<typeof TermNote>; export type Misconception = z.infer<typeof Misconception>
 export type Lesson = LessonMeta & { body: string; sections: { anchor: string; title: string; words: number }[]; checks: Check[]; words: number; hash: string; revision: number }
 export type Topic = { id: string; number: string; title: string; officialText: string; markerDepth: number; depth: number; pdfPage: number; children: Topic[] }

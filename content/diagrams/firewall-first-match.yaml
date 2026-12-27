@@ -1,0 +1,29 @@
+id: firewall-first-match
+title: The first match decides
+alt: A packet from 10.20.4.7 to the web server on TCP port 22 passes four rules from top to bottom. Rule 10 does not match because of the port. Rule 20 does not match because of the source. Rule 30 does not match because of the port. Rule 40, deny everything, matches, so the packet is denied and logged.
+width: 760
+height: 380
+nodes:
+  - { id: p, label: "Packet", sub: "10.20.4.7 to web server, TCP 22", x: 10, y: 12, w: 236, h: 58, tone: accent }
+  - { id: r1, label: "10  any to web server, TCP 443", sub: "permit", x: 290, y: 12, w: 270, h: 58, tone: two }
+  - { id: r2, label: "20  management to web, TCP 22", sub: "permit, log", x: 290, y: 106, w: 270, h: 58, tone: two }
+  - { id: r3, label: "30  offices to any, TCP 443", sub: "permit", x: 290, y: 200, w: 270, h: 58, tone: two }
+  - { id: r4, label: "40  any to any", sub: "deny, log", x: 290, y: 294, w: 270, h: 58, tone: four }
+  - { id: n1, label: "Port does not fit", sub: "", x: 594, y: 20, w: 156, h: 42, tone: plain }
+  - { id: n2, label: "Source does not fit", sub: "", x: 594, y: 114, w: 156, h: 42, tone: plain }
+  - { id: n3, label: "Port does not fit", sub: "", x: 594, y: 208, w: 156, h: 42, tone: plain }
+  - { id: n4, label: "Match: denied", sub: "", x: 594, y: 302, w: 156, h: 42, tone: four }
+edges:
+  - { id: e0, from: p, to: r1 }
+  - { id: e1, from: r1, to: r2, label: "next", labelAt: [446, 92] }
+  - { id: e2, from: r2, to: r3, label: "next", labelAt: [446, 186] }
+  - { id: e3, from: r3, to: r4, label: "next", labelAt: [446, 280] }
+  - { id: m1, from: r1, to: n1, dashed: true }
+  - { id: m2, from: r2, to: n2, dashed: true }
+  - { id: m3, from: r3, to: n3, dashed: true }
+  - { id: m4, from: r4, to: n4 }
+steps:
+  - { title: "1. Rule 10", text: "The destination fits. The port does not: the rule permits 443, and the packet wants 22. Next rule.", show: [p, e0, r1, m1, n1] }
+  - { title: "2. Rule 20", text: "Destination and port fit. The source does not: only the management network may do this. Next rule.", show: [p, r1, e1, r2, m2, n2] }
+  - { title: "3. Rule 30", text: "The source fits, the port does not. Next rule.", show: [p, r2, e2, r3, m3, n3] }
+  - { title: "4. Rule 40", text: "Everything matches here. The packet is denied and logged. If this rule stood at the top, nothing would work any more.", show: [p, r3, e3, r4, m4, n4] }

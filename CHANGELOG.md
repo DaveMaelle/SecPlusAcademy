@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Ports trainer: 34 protocols with ports, protection and firewall advice, a quiz, and 12 exercises with rules and packet flows
+- Objective 4.5, enterprise security controls: 6 lessons, 45 questions, 57 flashcards, 2 labs, 2 PBQs, 32 full acronym entries. Teaches the 2026 edition of DMARC and the 2026 NIST guide to DNS
 - Objective 4.4, alerting and monitoring: 3 lessons, 30 questions, 33 flashcards, 2 labs, 2 PBQs, 9 full acronym entries
 - Objective 4.3, vulnerability management: 5 lessons, 41 questions, 48 flashcards, 2 labs, 2 PBQs, 9 full acronym entries. Includes the 2026 change of the National Vulnerability Database. The build now also checks every link inside lesson text
 - Objective 4.2, asset management: 2 lessons, 18 questions, 24 flashcards, a reconciliation lab, a disposal PBQ, 7 full acronym entries. Based on NIST SP 800-88 Revision 2

@@ -1,0 +1,29 @@
+id: email-checks
+title: What the recipient's server checks
+alt: A message arrives with an envelope sender, a signature and a visible From. SPF compares the sending server with the list in DNS. DKIM checks the signature with the public key in DNS. DMARC asks whether at least one of them passed and matches the visible From. If yes, the message is delivered. If no, the policy none, quarantine or reject applies, and a report goes to the owner of the domain.
+width: 760
+height: 380
+nodes:
+  - { id: m, label: "Message arrives", sub: "envelope, signature, visible From", x: 10, y: 142, w: 208, h: 66, tone: plain }
+  - { id: dns, label: "DNS of the sender's domain", sub: "list of servers, public key, policy", x: 240, y: 10, w: 280, h: 58, tone: accent }
+  - { id: spf, label: "SPF", sub: "server on the list?", x: 262, y: 106, w: 180, h: 58, tone: one }
+  - { id: dk, label: "DKIM", sub: "signature valid?", x: 262, y: 192, w: 180, h: 58, tone: one }
+  - { id: dm, label: "DMARC", sub: "one passes and matches From?", x: 500, y: 142, w: 246, h: 66, tone: three }
+  - { id: ok, label: "Deliver", sub: "to the gateway's other checks", x: 512, y: 296, w: 222, h: 58, tone: two }
+  - { id: no, label: "Apply the policy", sub: "none, quarantine, reject", x: 262, y: 296, w: 190, h: 58, tone: four }
+  - { id: rp, label: "Report", sub: "to the domain's owner", x: 24, y: 296, w: 180, h: 58, tone: plain }
+edges:
+  - { id: a1, from: m, to: spf }
+  - { id: a2, from: m, to: dk }
+  - { id: d1, from: dns, to: spf, dashed: true }
+  - { id: d3, from: dns, to: dm, dashed: true, via: [[623, 39]] }
+  - { id: b1, from: spf, to: dm }
+  - { id: b2, from: dk, to: dm }
+  - { id: c1, from: dm, to: ok, label: "yes", labelAt: [646, 254] }
+  - { id: c2, from: dm, to: no, label: "no", labelAt: [466, 246] }
+  - { id: c3, from: no, to: rp, dashed: true }
+steps:
+  - { title: "1. SPF", text: "The server asks DNS which systems may send for the domain of the envelope sender, and compares.", show: [m, a1, spf, dns, d1] }
+  - { title: "2. DKIM", text: "The public key from DNS shows whether the signature is genuine and the content unchanged.", show: [m, a2, dk, dns] }
+  - { title: "3. DMARC", text: "At least one method must pass and match the visible From. A pass for a foreign domain is not enough.", show: [spf, b1, dk, b2, dm, dns, d3] }
+  - { title: "4. Decision", text: "If it matches, the message is delivered. If not, the policy of the domain's owner applies, and he receives a report.", show: [dm, c1, ok, c2, no, c3, rp] }

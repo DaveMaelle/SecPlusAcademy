@@ -1,0 +1,97 @@
+id: pbq-4.5-choose-the-control
+kind: pbq
+objective: "4.5"
+title: "Choose the right control for each gap"
+topics: [4.5/ids-ips, 4.5/ids-ips/signatures, 4.5/ids-ips/trends, 4.5/network-access-control, 4.5/web-filter, 4.5/web-filter/agent-based, 4.5/web-filter/block-rules, 4.5/dns-filtering, 4.5/operating-system-security, 4.5/operating-system-security/group-policy, 4.5/operating-system-security/selinux, 4.5/file-integrity-monitoring, 4.5/dlp, 4.5/endpoint-detection-and-response-extended-detection-and-response, 4.5/user-behavior-analytics]
+difficulty: 4
+minutes: 14
+goals:
+  - Match gaps with the control that closes them
+  - Resolve conflicts between policies
+  - Decide between detecting and blocking
+scenario: |
+  The fictional engineering company Brackenfell Systems has had several incidents. For each one, you choose the control that would have prevented or shown it most directly.
+evidence:
+  - type: table
+    title: "Incidents"
+    columns: ["#", "What happened"]
+    rows:
+      - ["1", "A visitor connected an infected laptop to a network socket and reached internal servers"]
+      - ["2", "A thermostat contacted a known malicious server by its name for weeks"]
+      - ["3", "A login program on a Linux server was replaced at night. Nobody noticed"]
+      - ["4", "A document started a command line that contacted the internet. Antivirus found nothing"]
+      - ["5", "An employee who had given notice copied 9,000 drawings that he was permitted to read"]
+      - ["6", "Macros from the internet were active on 300 Windows computers"]
+      - ["7", "A web server process on Linux that was taken over read the file with the password hashes"]
+      - ["8", "Laptops visited dangerous websites when used in hotels"]
+  - type: table
+    title: "Group Policy for USB storage"
+    columns: ["Level", "Setting"]
+    rows:
+      - ["Domain", "Blocked"]
+      - ["Organizational unit 'Engineering'", "Permitted"]
+      - ["Organizational unit 'Engineering / Guests'", "Blocked"]
+tasks:
+  - id: control
+    kind: match
+    title: "Match the control"
+    instructions: "Match each incident with the control. Each is used once, and one is not needed."
+    guided: "Look for the *place* and the *trace*. Incident 5: the rights were genuine, so only the behavior was unusual. Incident 7: normal permissions were not enough on Linux."
+    hint: "The control that is not needed protects against forged email senders."
+    points: 16
+    options:
+      - { id: nac, label: "Network access control" }
+      - { id: dns, label: "DNS filtering" }
+      - { id: fim, label: "File integrity monitoring" }
+      - { id: edr, label: "Endpoint detection and response" }
+      - { id: uba, label: "User behavior analytics" }
+      - { id: gpo, label: "Group Policy" }
+      - { id: sel, label: "SELinux in enforcing mode" }
+      - { id: awf, label: "Agent-based web filter" }
+      - { id: dmarc, label: "DMARC" }
+    items:
+      - { id: i1, text: "1  Visitor's laptop", accept: [nac], why: "Unknown devices get no access, or only a guest network." }
+      - { id: i2, text: "2  Thermostat", accept: [dns], why: "Nothing can be installed on it, but it has to look up the name." }
+      - { id: i3, text: "3  Replaced login program", accept: [fim], why: "The hash of the file would have changed." }
+      - { id: i4, text: "4  Command line from a document", accept: [edr], why: "The sequence is suspicious, although each program is legitimate." }
+      - { id: i5, text: "5  9,000 drawings", accept: [uba], why: "Genuine rights, unusual amount." }
+      - { id: i6, text: "6  Macros", accept: [gpo], why: "One setting for all computers in the domain." }
+      - { id: i7, text: "7  Web server process", accept: [sel], why: "The label of the process has no permission for this file." }
+      - { id: i8, text: "8  Hotels", accept: [awf], why: "The agent travels with the laptop." }
+  - id: policy
+    kind: table
+    title: "Which policy applies?"
+    instructions: "Choose the effective setting for USB storage. No policy is enforced."
+    guided: "The order is local, site, domain, organizational unit, and then its sub-units. The last one that is applied wins."
+    hint: "Go from the domain down to the computer."
+    points: 6
+    rowHeader: "Computer"
+    columns:
+      - { id: eff, label: "USB storage", options: [{ id: yes, label: "Permitted" }, { id: no, label: "Blocked" }] }
+    rows:
+      - { id: c1, label: "In 'Accounting' (no policy of its own)", accept: { eff: [no] }, why: "Only the domain policy applies." }
+      - { id: c2, label: "In 'Engineering'", accept: { eff: [yes] }, why: "The organizational unit is applied after the domain." }
+      - { id: c3, label: "In 'Engineering / Guests'", accept: { eff: [no] }, why: "The sub-unit is applied last." }
+  - id: mode
+    kind: select
+    title: "Introduce the IPS"
+    instructions: "A new IPS is to protect the test hall, where machines run around the clock. Select the TWO sensible decisions."
+    guided: "What does a false alarm of an IPS cause? How do you find out beforehand which legitimate traffic it would block?"
+    hint: "First observe, and choose what matters here."
+    points: 4
+    choose: 2
+    options:
+      - { id: m1, text: "Run it in detection mode for some weeks, and evaluate what it would have blocked", correct: true, why: "False alarms appear without any harm." }
+      - { id: m2, text: "Activate only signatures for products that exist in the hall", correct: true, why: "Fewer false alarms and less load." }
+      - { id: m3, text: "Activate all signatures in blocking mode on the first day", why: "A false alarm would stop machines." }
+      - { id: m4, text: "Turn off all alerts, so that nobody is disturbed", why: "Then nobody would notice an attack." }
+solution: |
+  **Controls.** Access: NAC. Names: DNS filter. Files: FIM. Sequences on the computer: EDR. Behavior of genuine accounts: UBA. Settings on Windows: Group Policy. Rights of processes on Linux: SELinux. Web on the road: agent.
+
+  **Group Policy.** The last applied policy wins: blocked, permitted, blocked.
+
+  **IPS.** Observe first, choose suitable signatures, and only then block.
+mistakes:
+  - "Choosing file integrity monitoring for incident 5. Reading does not change a file."
+  - "Choosing the domain policy as the strongest. It is applied before the organizational unit."
+lessons: [4.5-ids-ips-and-nac, 4.5-web-and-dns-filtering, 4.5-operating-system-and-endpoint-security]

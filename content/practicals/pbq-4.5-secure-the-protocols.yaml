@@ -1,0 +1,82 @@
+id: pbq-4.5-secure-the-protocols
+kind: pbq
+objective: "4.5"
+title: "Replace insecure protocols"
+topics: [4.5/implementation-of-secure-protocols, 4.5/implementation-of-secure-protocols/protocol-selection, 4.5/implementation-of-secure-protocols/port-selection, 4.5/implementation-of-secure-protocols/transport-method, 4.5/firewall/ports-protocols, 4.5/firewall/screened-subnets]
+difficulty: 3
+minutes: 12
+goals:
+  - Replace insecure protocols and name the right port
+  - Choose a solution for a device that cannot be changed
+  - Decide which services may be reachable from the internet
+scenario: |
+  An audit at the fictional shipping company Gullwing Freight lists the protocols in use. You plan the replacement and the rules of the firewall.
+evidence:
+  - type: table
+    title: "Result of the audit"
+    columns: ["#", "Purpose", "Today"]
+    rows:
+      - ["1", "Administration of switches", "Telnet"]
+      - ["2", "Nightly files to a partner, only one port permitted", "FTP"]
+      - ["3", "Queries of the directory by an application", "LDAP without encryption"]
+      - ["4", "Reading email on phones", "IMAP without encryption"]
+      - ["5", "Monitoring of network devices", "SNMPv2c"]
+      - ["6", "Crane control from 2004, administered from another building", "Telnet, cannot be changed"]
+tasks:
+  - id: replace
+    kind: table
+    title: "Protocol and port"
+    instructions: "Choose the secure protocol and its port for each purpose."
+    guided: "Begin with what you know: Telnet becomes SSH on TCP 22. For the partner, the clue is *only one port*."
+    hint: "One port is used twice, because two protocols share it."
+    points: 15
+    rowHeader: "Purpose"
+    columns:
+      - { id: proto, label: "Protocol", options: [{ id: ssh, label: "SSH" }, { id: sftp, label: "SFTP" }, { id: ftps, label: "FTPS" }, { id: ldaps, label: "LDAPS" }, { id: imaps, label: "IMAPS" }, { id: snmp3, label: "SNMPv3" }, { id: tftp, label: "TFTP" }] }
+      - { id: port, label: "Port", options: [{ id: t22, label: "TCP 22" }, { id: t636, label: "TCP 636" }, { id: t993, label: "TCP 993" }, { id: t995, label: "TCP 995" }, { id: u161, label: "UDP 161" }, { id: t389, label: "TCP 389" }] }
+    rows:
+      - { id: a1, label: "1  Administration of switches", accept: { proto: [ssh], port: [t22] }, why: "The same command line, encrypted." }
+      - { id: a2, label: "2  Files to a partner", accept: { proto: [sftp], port: [t22] }, why: "It is part of SSH and needs one port. FTPS needs several." }
+      - { id: a3, label: "3  Directory", accept: { proto: [ldaps], port: [t636] }, why: "Encrypted from the first byte." }
+      - { id: a4, label: "4  Reading email", accept: { proto: [imaps], port: [t993] }, why: "995 belongs to POP3S." }
+      - { id: a5, label: "5  Monitoring", accept: { proto: [snmp3], port: [u161] }, why: "The port stays the same. Version 3 authenticates and encrypts." }
+  - id: old
+    kind: select
+    title: "The crane control"
+    instructions: "Select the TWO measures that reduce the risk of the crane control."
+    guided: "The device speaks only Telnet, and it will stay this way. So protect the *way* and the *surroundings*."
+    hint: "Another port number does not encrypt."
+    points: 4
+    choose: 2
+    options:
+      - { id: b1, text: "An encrypted tunnel up to a gateway directly in front of the control", correct: true, why: "The long way through the network is no longer readable." }
+      - { id: b2, text: "Its own segment, reachable only through this gateway", correct: true, why: "The short, open part is separated from everybody else." }
+      - { id: b3, text: "Move Telnet to TCP 2323", why: "It stays readable, and a scan finds it." }
+      - { id: b4, text: "Change the Telnet password every week", why: "It is still sent in plain text." }
+  - id: expose
+    kind: match
+    title: "Reachable from the internet?"
+    instructions: "Decide for each service whether it may be reachable from the internet."
+    guided: "Ask: does *everybody* in the world need this? Or only employees, who can use a VPN?"
+    hint: "Two services are really meant for everybody."
+    points: 6
+    options:
+      - { id: pub, label: "Yes, in the screened subnet" }
+      - { id: vpn, label: "No, only internally or through a VPN" }
+    items:
+      - { id: c1, text: "Website for customers, TCP 443", accept: [pub], why: "It is meant for the public." }
+      - { id: c2, text: "Incoming email, TCP 25 on the mail gateway", accept: [pub], why: "Foreign mail servers have to deliver here." }
+      - { id: c3, text: "Remote desktop, TCP 3389", accept: [vpn], why: "One of the most frequent ways in for ransomware." }
+      - { id: c4, text: "File sharing, TCP 445", accept: [vpn], why: "It never belongs on the internet." }
+      - { id: c5, text: "SSH to the switches, TCP 22", accept: [vpn], why: "Only the management network needs it." }
+      - { id: c6, text: "Database, TCP 5432", accept: [vpn], why: "Only the application needs it." }
+solution: |
+  **Protocols.** SSH 22, SFTP 22, LDAPS 636, IMAPS 993, SNMPv3 161. Afterwards, turn off the old protocols.
+
+  **Crane control.** Tunnel and segment. Another port or password does not change the plain text.
+
+  **Internet.** Only the website and incoming email are meant for everybody.
+mistakes:
+  - "Choosing FTPS for the partner. It needs several ports."
+  - "Mixing up 993 and 995. IMAPS is 993, and POP3S is 995."
+lessons: [4.5-secure-protocols, 4.5-firewalls]

@@ -36,6 +36,10 @@ const termNotes = (yaml('terminology.yaml') as unknown[]).map((r, i) => check(S.
 const acronymEntries = (yaml('acronyms.yaml') as unknown[]).map((r, i) => check(S.AcronymEntry, r, `acronyms[${i}]`)).filter((x) => x !== null)
 unique(acronymEntries, 'acronyms'); const acrIds = new Set(manifest.acronyms.map((a) => a.id)); acronymEntries.forEach((a) => { if (!acrIds.has(a.id)) err('acronyms', `${a.id} is not in the official list`) })
 
+const protocols = (yaml('protocols.yaml') as unknown[]).map((r, i) => check(S.Protocol, r, `protocols[${i}]`)).filter((x) => x !== null); unique(protocols, 'protocols')
+for (const p of protocols) { if (!p.ports.length && !p.note) err(`protocol ${p.id}`, 'has no port, so a note must say why'); for (const x of p.ports) if (+x.port < 1 || +x.port > 65535) err(`protocol ${p.id}`, `port ${x.port} does not exist`) }
+const portDrills = (yaml('port-drills.yaml') as unknown[]).map((r, i) => check(S.PortDrill, r, `port-drills[${i}]`)).filter((x) => x !== null); unique(portDrills, 'port-drills'); portDrills.forEach((d) => { if (d.options.filter((o) => o.ok).length !== 1) err(`port drill ${d.id}`, 'needs exactly one right answer') })
+
 const diagrams = files('diagrams', '.yaml').map((f) => check(S.Diagram, yaml('diagrams', f), `diagrams/${f}`)).filter((x) => x !== null)
 const diaIds = unique(diagrams, 'diagrams')
 for (const d of diagrams) {
@@ -90,7 +94,7 @@ for (const l of lessons) { l.related.forEach((r) => { if (!lessonIds.has(r)) err
 const anchorsOf = (id: string) => { const l = lessons.find((x) => x.id === id); if (!l) return null; const s = new GithubSlugger(); return new Set([...l.body.replace(/^```[\s\S]*?^```/gm, '').matchAll(/^##+ (.+)$/gm)].map((m) => s.slug(m[1].replace(/[*_`]/g, '')))) }
 const lessonLink = (where: string, ref: string) => { const [id, a] = ref.split('#'); const as = anchorsOf(id); if (!as) err(where, `links to missing lesson ${id}`); else if (a && !as.has(a)) err(where, `links to missing section ${ref}`) }
 misconceptions.forEach((m) => lessonLink(`misconception ${m.id}`, m.lesson))
-for (const l of lessons) for (const m of l.body.matchAll(/\]\((\/[^)\s]*)\)/g)) { const to = m[1].match(/^\/lessons\/(.+)$/); if (to) lessonLink(`lessons/${l.id}`, to[1]); else if (!/^\/(practice|exams|labs|flashcards|acronyms|coverage)(\/|$)/.test(m[1])) err(`lessons/${l.id}`, `links to unknown page ${m[1]}`) }
+for (const l of lessons) for (const m of l.body.matchAll(/\]\((\/[^)\s]*)\)/g)) { const to = m[1].match(/^\/lessons\/(.+)$/); if (to) lessonLink(`lessons/${l.id}`, to[1]); else if (!/^\/(practice|ports|exams|labs|flashcards|acronyms|coverage)(\/|$)/.test(m[1])) err(`lessons/${l.id}`, `links to unknown page ${m[1]}`) }
 
 // --- questions -------------------------------------------------------------------------------------------------------
 const topicRef = (where: string, t: string, objective?: string) => { const x = topics.get(t); if (!x) err(where, `unknown topic ${t}`); else if (objective && x.objective !== objective) err(where, `${t} is not part of objective ${objective}`) }
@@ -143,7 +147,7 @@ practicals.forEach((p) => p.tasks.forEach((t) => {
 
 if (errors.length) { console.error(`\n✗ ${errors.length} content error(s)\n${errors.map((e) => `  - ${e}`).join('\n')}\n`); process.exit(1) }
 
-const out = { manifest, lessons, diagrams, questions, flashcards, practicals, references, misconceptions, termNotes, acronymEntries }
+const out = { manifest, lessons, diagrams, questions, flashcards, practicals, references, misconceptions, termNotes, acronymEntries, protocols, portDrills }
 const reviews = existsSync(dir('reviews.yaml')) ? ((yaml('reviews.yaml') ?? {}) as Record<string, { reviewer: string; date: string }>) : {}
 const cov = coverage({ ...out, reviews }); const contentHash = hash(out)
 mkdirSync(path.join(root, 'src/generated'), { recursive: true })

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { gradePractical, gradeQuestion, type TaskResponse } from '@/lib/engine/grade'
 import { coverage as compute } from '@/lib/engine/coverage'
-import { candidates, coverage, flashcards, lessons, manifest, practicals, publicQuestion, publicTasks, questions, references } from '@/lib/server/content'
+import { candidates, coverage, flashcards, lessons, manifest, portDrills, practicals, protocols, publicQuestion, publicTasks, questions, references } from '@/lib/server/content'
 
 describe('curriculum', () => {
   it('matches the official blueprint', () => { expect(manifest.domains.map((d) => d.weightPercent)).toEqual([12, 22, 18, 28, 20]); expect(manifest.domains.flatMap((d) => d.objectives)).toHaveLength(28); expect(manifest.domains.map((d) => d.objectives.length)).toEqual([4, 5, 4, 9, 6]); expect(manifest.acronyms).toHaveLength(327) })
@@ -9,6 +9,12 @@ describe('curriculum', () => {
   it('reports missing content instead of hiding it', () => { const o = coverage.objectives.find((x) => x.id === '2.4')!; expect(o.status).toBe('not started'); expect(o.missing).toHaveLength(o.topics) })
   it('drops an objective below validated when one topic loses its lesson', () => { const cut = lessons.map((l) => ({ ...l, topics: { ...l.topics } })); const l = cut.find((x) => x.objective === '1.2')!; const t = Object.keys(l.topics)[0]; delete l.topics[t]; const c = compute({ manifest, lessons: cut, questions, flashcards, practicals, references, reviews: {} }).objectives.find((x) => x.id === '1.2')!; expect(c.status).toBe('drafted'); expect(c.missing).toHaveLength(1) })
   it('never calls an objective complete without a human review', () => { expect(coverage.objectives.some((o) => o.status === 'complete')).toBe(false) })
+})
+describe('ports trainer', () => {
+  const at = (id: string) => protocols.find((p) => p.id === id)!.ports.map((p) => `${p.transport} ${p.port}`)
+  it('has the registered ports', () => { for (const [id, want] of Object.entries({ ssh: ['TCP 22'], sftp: ['TCP 22'], telnet: ['TCP 23'], ldap: ['TCP 389', 'TCP 636'], imap: ['TCP 143', 'TCP 993'], pop3: ['TCP 110', 'TCP 995'], snmp: ['UDP 161', 'UDP 162'], syslog: ['UDP 514', 'TCP 6514'], kerberos: ['TCP 88', 'UDP 88'], ntp: ['UDP 123'], ipsec: ['UDP 500', 'UDP 4500'], tacacs: ['TCP 49'], smtp: ['TCP 25', 'TCP 587', 'TCP 465'] })) expect(at(id), id).toEqual(want) })
+  it('explains protocols without a fixed port, and names a replacement for insecure ones', () => { expect(protocols.filter((p) => !p.ports.length).map((p) => p.id).sort()).toEqual(['icmp', 'rtp', 'tls-vpn']); for (const p of protocols) if (p.level === 'insecure') expect(p.alternative.trim(), p.id).not.toBe('') })
+  it('has exercises with rules, flows and choices, each with a reason for every answer', () => { expect(new Set(portDrills.map((d) => d.kind)).size).toBe(3); for (const d of portDrills) { expect(d.options.filter((o) => o.ok)).toHaveLength(1); expect(d.options.every((o) => o.why)).toBe(true) } })
 })
 describe('questions', () => {
   it.each(questions.map((q) => [q.id, q] as const))('%s has a key that grades as right, and every other choice as wrong', (_, q) => { const key = q.choices.filter((c) => c.correct).map((c) => c.id); expect(gradeQuestion(q, key)).toBe(true); if (q.select === 1) for (const c of q.choices) if (!c.correct) expect(gradeQuestion(q, [c.id])).toBe(false) })

@@ -1,10 +1,10 @@
 'use client'
-import { Activity, BookOpen, Bookmark, FlaskConical, Gauge, Layers, ListChecks, Menu, NotebookPen, PencilLine, Search, Settings, SquareCheckBig, Timer, WholeWord, X } from 'lucide-react'
+import { Activity, BookOpen, Bookmark, FlaskConical, Gauge, Layers, ListChecks, Menu, Network, NotebookPen, PencilLine, Search, Settings, SquareCheckBig, Timer, WholeWord, X } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 
-const LINKS = [['/', 'Dashboard', Gauge], ['/curriculum', 'Curriculum', BookOpen], ['/practice', 'Practice questions', ListChecks], ['/exams', 'Exam simulator', Timer], ['/labs', 'Labs and PBQs', FlaskConical], ['/flashcards', 'Flashcards', Layers], ['/acronyms', 'Acronyms', WholeWord], ['/mistakes', 'Mistake notebook', PencilLine], ['/notes', 'Notes', NotebookPen], ['/bookmarks', 'Bookmarks', Bookmark], ['/analytics', 'Analytics', Activity], ['/coverage', 'Curriculum coverage', SquareCheckBig], ['/settings', 'Settings', Settings]] as const
+const LINKS = [['/', 'Dashboard', Gauge], ['/curriculum', 'Curriculum', BookOpen], ['/practice', 'Practice questions', ListChecks], ['/exams', 'Exam simulator', Timer], ['/labs', 'Labs and PBQs', FlaskConical], ['/flashcards', 'Flashcards', Layers], ['/acronyms', 'Acronyms', WholeWord], ['/ports', 'Ports trainer', Network], ['/mistakes', 'Mistake notebook', PencilLine], ['/notes', 'Notes', NotebookPen], ['/bookmarks', 'Bookmarks', Bookmark], ['/analytics', 'Analytics', Activity], ['/coverage', 'Curriculum coverage', SquareCheckBig], ['/settings', 'Settings', Settings]] as const
 export function Nav() {
   const path = usePathname(); const router = useRouter(); const [open, setOpen] = useState(false); const [at, setAt] = useState(path); const box = useRef<HTMLInputElement>(null)
   if (at !== path) { setAt(path); setOpen(false) }

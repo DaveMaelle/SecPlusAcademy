@@ -1,0 +1,25 @@
+id: web-filter-path
+title: Where a visit to a website can be stopped
+alt: A laptop wants to open a website. First, an agent on the laptop checks the address. Then the DNS filter answers or refuses the name. Then the proxy checks the complete address, category, reputation and content. Only then does the request reach the internet. A camera without an agent passes only the DNS filter.
+width: 760
+height: 320
+nodes:
+  - { id: lap, label: "Laptop", sub: "with agent", x: 12, y: 24, w: 142, h: 60, tone: one }
+  - { id: cam, label: "Camera", sub: "no agent possible", x: 12, y: 224, w: 142, h: 60, tone: plain }
+  - { id: dns, label: "DNS filter", sub: "sees only the name", x: 226, y: 124, w: 158, h: 60, tone: two }
+  - { id: prx, label: "Central proxy", sub: "sees the full address", x: 420, y: 24, w: 166, h: 60, tone: accent }
+  - { id: net, label: "Website", sub: "", x: 640, y: 24, w: 110, h: 60, tone: plain }
+  - { id: no1, label: "Name refused", sub: "no connection at all", x: 420, y: 124, w: 166, h: 60, tone: four }
+  - { id: fw, label: "Firewall", sub: "blocks other name servers", x: 226, y: 224, w: 194, h: 60, tone: three }
+edges:
+  - { id: e1, from: lap, to: dns, label: "1. name?", labelAt: [222, 98] }
+  - { id: e2, from: lap, to: prx, label: "2. page?", labelAt: [288, 42] }
+  - { id: e3, from: prx, to: net }
+  - { id: e4, from: dns, to: no1, dashed: true, label: "bad" , labelAt: [402, 142] }
+  - { id: e5, from: cam, to: dns }
+  - { id: e6, from: cam, to: fw, dashed: true }
+steps:
+  - { title: "1. The agent", text: "On the laptop itself, a program checks every request. It also works in a hotel or at home.", show: [lap] }
+  - { title: "2. The name", text: "Before each connection, a name is looked up. For harmful names, the filter gives no address.", show: [lap, e1, dns, e4, no1] }
+  - { title: "3. The page", text: "The proxy fetches the page on behalf of the laptop. It checks address, category, reputation and, if permitted, content.", show: [lap, e2, prx, e3, net] }
+  - { title: "4. Devices without an agent", text: "A camera also has to look up names, so the DNS filter reaches it. The firewall prevents it from asking other name servers.", show: [cam, e5, dns, e6, fw] }

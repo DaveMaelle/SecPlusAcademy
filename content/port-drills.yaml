@@ -1,0 +1,115 @@
+- id: d-01
+  kind: rule
+  title: "Close the most dangerous door"
+  prompt: "The firewall permits these connections from the internet. Which one do you close first?"
+  log: "1  permit any -> 203.0.113.10  TCP 443\n2  permit any -> 203.0.113.11  TCP 3389\n3  permit any -> 203.0.113.12  TCP 25\n4  permit any -> 203.0.113.10  TCP 80"
+  options:
+    - { text: "Line 1", why: "HTTPS to a public web server is the normal case." }
+    - { text: "Line 2", ok: true, why: "Remote desktop directly from the internet is one of the most frequent ways in for ransomware." }
+    - { text: "Line 3", why: "The mail server has to accept email from other servers on this port." }
+    - { text: "Line 4", why: "Port 80 on a public web server is usual, for the redirection to HTTPS." }
+- id: d-02
+  kind: rule
+  title: "The minimum for a web server"
+  prompt: "A public web server needs a database. Which rule belongs between the screened subnet and the internal network?"
+  log: "Web server  198.51.100.20 (screened subnet)\nDatabase    10.8.0.5 (internal, PostgreSQL)"
+  options:
+    - { text: "permit 198.51.100.20 -> 10.8.0.0/16, any", why: "The entire internal network would be open if the web server is taken over." }
+    - { text: "permit any -> 10.8.0.5, TCP 5432", why: "Every system could reach the database." }
+    - { text: "permit 198.51.100.20 -> 10.8.0.5, TCP 5432", ok: true, why: "Exactly one source, one destination and one port." }
+    - { text: "permit 10.8.0.5 -> 198.51.100.20, TCP 443", why: "The direction is wrong. The web server opens the connection." }
+- id: d-03
+  kind: choice
+  title: "Files to a partner"
+  prompt: "A partner wants to fetch files every night. The firewall administrator wants to open only one port. The content is confidential. Which protocol fits?"
+  options:
+    - { text: "FTP", why: "It does not encrypt, and it needs further ports for the data." }
+    - { text: "FTPS", why: "It encrypts, but it needs several ports." }
+    - { text: "SFTP", ok: true, why: "It is part of SSH and needs only TCP 22." }
+    - { text: "TFTP", why: "It has neither encryption nor a login." }
+- id: d-04
+  kind: flow
+  title: "Who is talking here?"
+  prompt: "What does this record show?"
+  log: "10.20.4.18:51877 -> 10.20.0.0/16 (4,100 addresses)  TCP 445  60 bytes each"
+  options:
+    - { text: "A user is opening a large file", why: "This would be one destination and many bytes." }
+    - { text: "A computer is searching the network for file shares, probably malware", ok: true, why: "Thousands of destinations with few bytes are a scan." }
+    - { text: "The backup is running", why: "A backup moves large amounts to one destination." }
+    - { text: "A name query", why: "Names are looked up on port 53." }
+- id: d-05
+  kind: flow
+  title: "Too much for a name query"
+  prompt: "What is suspicious about this record of a workstation?"
+  log: "10.20.7.9 -> 198.51.100.53  UDP 53  2.1 GB in 6 hours\nCompany name servers: 10.50.0.53, 10.50.0.54"
+  options:
+    - { text: "Nothing. Port 53 is used for DNS", why: "The amount and the destination do not fit ordinary queries." }
+    - { text: "The use of UDP in place of TCP", why: "UDP is normal for DNS queries." }
+    - { text: "A foreign name server and an amount that points to hidden data", ok: true, why: "Queries are tiny. Two gigabytes to a foreign server can be data theft hidden in DNS." }
+    - { text: "The source is in a private network", why: "This is normal for a workstation." }
+- id: d-06
+  kind: choice
+  title: "Encrypt the call"
+  prompt: "A company already uses SIPS on TCP 5061. A test shows that conversations can still be recorded in the network. What is missing?"
+  options:
+    - { text: "SRTP for the voice data", ok: true, why: "SIPS protects only the setup. RTP carries the voice." }
+    - { text: "A different port for SIPS", why: "The port does not change what is encrypted." }
+    - { text: "SNMPv3 on the phones", why: "It protects the management and not the conversation." }
+    - { text: "A longer password for the phones", why: "It does not encrypt the voice." }
+- id: d-07
+  kind: rule
+  title: "The VPN does not come up"
+  prompt: "A site-to-site VPN with IPsec is to pass through a firewall. No address translation is in between. What has to be permitted?"
+  options:
+    - { text: "TCP 443 and TCP 22", why: "These are HTTPS and SSH." }
+    - { text: "UDP 1701 only", why: "This is L2TP without protection." }
+    - { text: "TCP 1723 and GRE", why: "This is the outdated PPTP." }
+    - { text: "UDP 500 and IP protocol 50 (ESP)", ok: true, why: "IKE negotiates on UDP 500, and ESP carries the data. ESP has no port. Behind address translation, UDP 4500 is used." }
+- id: d-08
+  kind: choice
+  title: "Password in plain text"
+  prompt: "In a recording of the network traffic, you can read passwords of an application that queries the directory. Which change solves this?"
+  log: "10.8.2.14 -> 10.8.0.10  TCP 389  simple bind  cn=svc-app  password readable"
+  options:
+    - { text: "Change the port to TCP 3389", why: "This is remote desktop." }
+    - { text: "LDAPS on TCP 636, and reject unencrypted logins on 389", ok: true, why: "The connection is encrypted from the first byte, and the old way is closed." }
+    - { text: "A longer password for svc-app", why: "It would be just as readable." }
+    - { text: "SNMPv3 on the directory server", why: "It concerns monitoring." }
+- id: d-09
+  kind: flow
+  title: "Direction of a message"
+  prompt: "A switch sends this packet to the monitoring system without being asked. What is it?"
+  log: "10.50.1.7:49211 -> 10.50.0.20:162  UDP"
+  options:
+    - { text: "An SNMP trap", ok: true, why: "Port 162 receives messages that devices send by themselves." }
+    - { text: "An SNMP query", why: "Queries go to port 161 of the device." }
+    - { text: "A syslog message", why: "Syslog uses port 514, or 6514 with TLS." }
+    - { text: "A login with TACACS+", why: "It uses TCP port 49." }
+- id: d-10
+  kind: rule
+  title: "Spam from the office"
+  prompt: "An infected workstation sends spam directly to foreign mail servers. Which rule prevents this without disturbing normal email?"
+  options:
+    - { text: "Deny TCP 443 outbound for everybody", why: "It would block the web." }
+    - { text: "Deny TCP 993 outbound for everybody", why: "It would block reading email from outside mailboxes." }
+    - { text: "Permit TCP 25 outbound only for the mail server", ok: true, why: "Between servers, email uses port 25. Workstations hand over their messages on 587 or 465." }
+    - { text: "Permit TCP 25 inbound for all workstations", why: "It would open the workstations." }
+- id: d-11
+  kind: choice
+  title: "The old machine"
+  prompt: "A machine from 2006 supports only Telnet. It is administered from a different building. It cannot be updated. What is the BEST solution?"
+  options:
+    - { text: "Move Telnet to port 2323", why: "It remains readable." }
+    - { text: "An encrypted tunnel to a gateway directly in front of the machine, and its own segment", ok: true, why: "The long way is protected, and the open part is short and separated." }
+    - { text: "A longer Telnet password", why: "It is sent in plain text." }
+    - { text: "Permit Telnet only on weekdays", why: "It remains readable during this time." }
+- id: d-12
+  kind: flow
+  title: "An answer that came too early"
+  prompt: "A computer asks for an address and receives two offers. What has probably happened?"
+  log: "0.0.0.0:68 -> 255.255.255.255:67      UDP  discover\n10.20.0.2:67  -> 10.20.3.44:68          UDP  offer, gateway 10.20.0.1\n10.20.3.99:67 -> 10.20.3.51:68          UDP  offer, gateway 10.20.3.99"
+  options:
+    - { text: "The computer has two network cards", why: "It sent only one request." }
+    - { text: "A second, false DHCP server names itself as the gateway", ok: true, why: "10.20.3.99 offers itself as the gateway and could then read along. DHCP snooping stops this." }
+    - { text: "The name server is not reachable", why: "This would appear on port 53." }
+    - { text: "The clock of the computer is wrong", why: "This would concern NTP on port 123." }

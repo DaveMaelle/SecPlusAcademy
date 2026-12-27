@@ -1,0 +1,117 @@
+id: lab-4.5-firewall-rule-base
+kind: lab
+objective: "4.5"
+title: "Repair a firewall rule base"
+topics: [4.5/firewall, 4.5/firewall/rules, 4.5/firewall/access-lists, 4.5/firewall/ports-protocols, 4.5/firewall/screened-subnets, 4.5/implementation-of-secure-protocols/port-selection]
+difficulty: 4
+minutes: 40
+goals:
+  - Predict which rule decides about a packet
+  - Find shadowed, dangerous and forgotten rules
+  - Build a clean rule base in the right order
+scenario: |
+  You take over the firewall of the fictional company Willowmere Ceramics. It separates the internet, a screened subnet with public servers and the internal network. Traffic that is not permitted is denied at the end. The firewall is stateful, so answers to permitted connections need no rule of their own. All addresses are synthetic.
+diagram: firewall-first-match
+evidence:
+  - type: table
+    title: "Network"
+    columns: ["Zone or system", "Address"]
+    rows:
+      - ["Web server (screened subnet)", "198.51.100.20"]
+      - ["Mail gateway (screened subnet)", "198.51.100.25"]
+      - ["Database (internal)", "10.8.0.5, TCP 5432"]
+      - ["Offices", "10.20.0.0/16"]
+      - ["Management network", "10.50.0.0/24"]
+  - type: table
+    title: "Current rules, from top to bottom"
+    columns: ["No.", "Source", "Destination", "Service", "Action", "Hits in 90 days", "Comment"]
+    rows:
+      - ["1", "Any", "198.51.100.20", "TCP 443", "Permit", "8,120,400", "Website"]
+      - ["2", "Any", "198.51.100.0/24", "TCP 22", "Permit", "912,000", "Remote work, temporary, 2023"]
+      - ["3", "198.51.100.20", "10.0.0.0/8", "Any", "Permit", "2,400", "Database for the shop"]
+      - ["4", "10.20.0.0/16", "Any", "Any", "Permit", "6,900,000", "Offices"]
+      - ["5", "10.20.0.0/16", "10.8.0.5", "Any", "Deny", "0", "Offices must not reach the database"]
+      - ["6", "Any", "198.51.100.25", "TCP 25", "Permit", "402,000", "Incoming mail"]
+      - ["7", "Any", "198.51.100.31", "TCP 3389", "Permit", "77,000", "Server switched off in 2024"]
+      - ["8", "10.50.0.0/24", "198.51.100.0/24", "TCP 22", "Permit", "1,150", "Administration"]
+      - ["9", "Any", "Any", "Any", "Deny", "3,300,000", "End"]
+tasks:
+  - id: packets
+    kind: table
+    title: "Follow the packets"
+    instructions: "Choose the rule that decides, and the result, according to the *current* rules."
+    guided: "Read from the top, and stop at the first match. **Packet P2:** source 10.20.7.7 is an office. Rule 1 does not fit, rule 2 needs TCP 22, rule 3 has another source. What about rule 4?"
+    hint: "Two packets are permitted although the company does not want this."
+    points: 12
+    rowHeader: "Packet"
+    columns:
+      - { id: rule, label: "Rule", options: [{ id: n1, label: "1" }, { id: n2, label: "2" }, { id: n3, label: "3" }, { id: n4, label: "4" }, { id: n5, label: "5" }, { id: n8, label: "8" }, { id: n9, label: "9" }] }
+      - { id: res, label: "Result", options: [{ id: ok, label: "Permitted" }, { id: no, label: "Denied" }] }
+    rows:
+      - { id: p1, label: "P1  Internet to 198.51.100.20, TCP 80", accept: { rule: [n9], res: [no] }, why: "Rule 1 permits only 443, and no other rule fits." }
+      - { id: p2, label: "P2  10.20.7.7 to 10.8.0.5, TCP 5432", accept: { rule: [n4], res: [ok] }, why: "Rule 4 matches first. Rule 5 is shadowed, as its zero hits show." }
+      - { id: p3, label: "P3  Internet to 198.51.100.20, TCP 22", accept: { rule: [n2], res: [ok] }, why: "The 'temporary' rule opens remote administration to the entire world." }
+      - { id: p4, label: "P4  198.51.100.20 to 10.8.0.5, TCP 5432", accept: { rule: [n3], res: [ok] }, why: "This connection is needed. The rule permits far more than it, though." }
+      - { id: p5, label: "P5  10.50.0.9 to 198.51.100.25, TCP 22", accept: { rule: [n2], res: [ok] }, why: "Rule 2 matches before rule 8. After rule 2 is removed, rule 8 will decide." }
+      - { id: p6, label: "P6  198.51.100.25 to 10.8.0.5, TCP 5432", accept: { rule: [n9], res: [no] }, why: "The mail gateway has no reason to reach the database." }
+  - id: faults
+    kind: match
+    title: "Name the faults"
+    instructions: "Match each rule with its fault. Each fault is used once, and one is not needed."
+    guided: "Look at the hits and comments as well. A rule with 0 hits in 90 days, a server that no longer exists, a 'temporary' rule from 2023: each tells its own story."
+    hint: "Rule 3 permits more than the database port. Rule 5 stands in the wrong place."
+    points: 8
+    options:
+      - { id: shadow, label: "Shadowed by a rule above it" }
+      - { id: world, label: "Administration open to the entire internet" }
+      - { id: broad, label: "The way from the screened subnet to the inside is far too wide" }
+      - { id: orphan, label: "Points to a system that no longer exists" }
+      - { id: proto, label: "Uses UDP in place of TCP" }
+    items:
+      - { id: f2, text: "Rule 2", accept: [world], why: "912,000 hits are mostly automatic login attempts." }
+      - { id: f3, text: "Rule 3", accept: [broad], why: "Whoever takes over the web server reaches the entire internal network." }
+      - { id: f5, text: "Rule 5", accept: [shadow], why: "Rule 4 already matches all office traffic." }
+      - { id: f7, text: "Rule 7", accept: [orphan], why: "The next system with this address would be open to remote desktop from the internet." }
+  - id: clean
+    kind: order
+    title: "Build the new rule base"
+    instructions: "Put the new rules in the right order. The denial for the offices has to take effect."
+    guided: "Where the order does not matter technically, follow this pattern: public services, the way to the inside, administration, then offices, then the end. The only place where the order is *decisive* is the pair of office rules."
+    hint: "Specific before general: first forbid the offices the database, then permit them the internet."
+    points: 7
+    items:
+      - { id: r1, text: "permit any -> 198.51.100.20, TCP 443", why: "Public website" }
+      - { id: r2, text: "permit any -> 198.51.100.25, TCP 25", why: "Incoming mail" }
+      - { id: r3, text: "permit 198.51.100.20 -> 10.8.0.5, TCP 5432", why: "One source, one destination, one port" }
+      - { id: r4, text: "permit 10.50.0.0/24 -> 198.51.100.0/24, TCP 22, log", why: "Administration only from the management network" }
+      - { id: r5, text: "deny 10.20.0.0/16 -> 10.8.0.5, any, log", why: "It must stand above the general permission of the offices." }
+      - { id: r6, text: "permit 10.20.0.0/16 -> any, TCP 443", why: "Offices to the web, no longer to everything" }
+      - { id: r7, text: "deny any -> any, any, log", why: "The end" }
+  - id: safe
+    kind: select
+    title: "Change it safely"
+    instructions: "Select the THREE steps that belong to a safe change of this rule base."
+    guided: "What helps if something important stops working after the change? What tells you beforehand whether somebody still needs rule 2 or rule 4?"
+    hint: "Save, look at the logs, change in steps with a way back."
+    points: 6
+    choose: 3
+    options:
+      - { id: s1, text: "Save the current configuration, and prepare the way back", correct: true, why: "A mistake can then be undone within minutes." }
+      - { id: s2, text: "Evaluate the log of rule 4 to see which services the offices really use", correct: true, why: "It is the basis for narrow rules." }
+      - { id: s3, text: "Make the change in an approved time window, and test both what should work and what should not", correct: true, why: "A rule base has two purposes: to permit and to deny." }
+      - { id: s4, text: "Delete all rules, and add what users complain about", why: "The company would stand still for days." }
+      - { id: s5, text: "Add the new rules below the old ones", why: "The old ones would match first, so nothing would change." }
+      - { id: s6, text: "Turn off logging, so that the firewall becomes faster", why: "You would lose the basis for finding mistakes." }
+solution: |
+  **Packets.** P2 and P3 show the two dangerous results: the offices reach the database, and the world reaches the administration. P5 works today only because of the wrong rule.
+
+  **Faults.** Rule 2 is open to the world, rule 3 is too wide, rule 5 is shadowed, and rule 7 points to a system that no longer exists.
+
+  **New order.** Specific rules stand above general ones. The denial for the offices has to come before their permission.
+
+  **Safe change.** Save, evaluate, change in a time window, test in both directions.
+mistakes:
+  - "Regarding rule 5 as effective because it is written correctly. Its zero hits show the opposite."
+  - "Deleting rule 2 without checking rule 8. It takes over the administration."
+  - "Keeping rule 7, because the server is switched off anyway."
+lessons: [4.5-firewalls]

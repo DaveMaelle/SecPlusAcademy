@@ -1,0 +1,765 @@
+- id: q-4.5-001
+  topics: [4.5/firewall/rules, 4.5/firewall]
+  lesson: 4.5-firewalls#rules
+  style: config-interpretation
+  difficulty: 3
+  seconds: 90
+  scenario: "10  permit  any            -> 203.0.113.10   TCP 443  \n20  permit  10.0.0.0/8     -> any            any  \n30  deny    10.30.0.0/16   -> 10.10.1.5      any  \n40  deny    any            -> any            any"
+  stem: "Computers in 10.30.0.0/16 can still reach 10.10.1.5. What is the reason?"
+  choices:
+    - { id: a, text: "Rule 30 has the wrong destination", why: "The destination 10.10.1.5 is exactly the server in question.", tempting: "A wrong address is a frequent mistake.", when: "It is right if another server is reached." }
+    - { id: b, text: "Rule 20 matches first, so rule 30 is never read", correct: true, why: "10.30.0.0/16 is part of 10.0.0.0/8. The first match decides." }
+    - { id: c, text: "Rule 40 denies the traffic before rule 30", why: "Rule 40 stands below and would also deny it.", tempting: "It covers everything.", when: "It is right if it stood at the top." }
+    - { id: d, text: "Rule 10 permits the traffic to the web server", why: "It concerns a different destination and port.", tempting: "It is the first rule in the list.", when: "It is right for connections to 203.0.113.10." }
+  explanation: "Rules are read from top to bottom. Rule 30 is shadowed by the general rule 20. Move it above rule 20, or better, make rule 20 narrower."
+  clues: ["10.30.0.0/16 lies within 10.0.0.0/8", "position of rule 30"]
+  misconception: firewall-rule-order
+  refs: [comptia-sy0-701, nist-sp-800-41r1]
+- id: q-4.5-002
+  topics: [4.5/firewall/rules]
+  lesson: 4.5-firewalls#rules
+  style: best-answer
+  difficulty: 2
+  seconds: 60
+  scenario: "A new application cannot reach its server. The log of the firewall shows denied connections from 10.4.2.15 to 10.9.0.8, TCP 8443. The application is approved."
+  stem: "Which rule should be added?"
+  choices:
+    - { id: a, text: "permit any -> any, any", why: "It would make the firewall useless.", tempting: "The application would work at once.", when: "It is not suitable in production." }
+    - { id: b, text: "permit 10.4.0.0/16 -> 10.9.0.0/16, any", why: "Thousands of systems could reach all servers on all ports.", tempting: "It would also cover future applications.", when: "It is not suitable for a single application." }
+    - { id: c, text: "permit 10.4.2.15 -> 10.9.0.8, TCP 8443", correct: true, why: "It permits exactly what the log shows and what has been approved." }
+    - { id: d, text: "permit 10.9.0.8 -> 10.4.2.15, TCP 8443", why: "The direction is wrong. The application opens the connection.", tempting: "Source and server are correct.", when: "It is right if the server opened the connection." }
+  explanation: "The log delivers source, destination and port. A good rule repeats them exactly, stands at the right position, and has a comment with purpose, owner and change number."
+  clues: ["the log names source, destination and port"]
+  misconception: allow-any-convenience
+  refs: [comptia-sy0-701, nist-sp-800-41r1]
+- id: q-4.5-003
+  topics: [4.5/firewall/access-lists]
+  lesson: 4.5-firewalls#access-lists
+  style: config-interpretation
+  difficulty: 4
+  seconds: 100
+  scenario: "ip access-list extended TO-SERVERS  \n deny   tcp any host 10.8.0.20 eq 23  \n deny   tcp any host 10.8.0.21 eq 23"
+  stem: "After this list is applied, nobody can reach any server, not even over HTTPS. Why?"
+  choices:
+    - { id: a, text: "Port 23 is also used by HTTPS", why: "HTTPS uses TCP 443 and not port 23.", tempting: "Both are TCP connections.", when: "It is not right for any standard." }
+    - { id: b, text: "The list needs a name with a number", why: "Named access lists are permitted and usual.", tempting: "Older lists have only numbers.", when: "It is right for very old devices." }
+    - { id: c, text: "The deny lines are in the wrong order", why: "Their order plays no role here, because both concern different servers.", tempting: "The order often decides.", when: "It is right if permit and deny contradict each other." }
+    - { id: d, text: "The implicit deny at the end", correct: true, why: "The list contains no permit line, so all remaining traffic hits the implicit deny." }
+  explanation: "Every access list ends with an implicit deny. A list with only deny entries therefore blocks everything. The solution is a permit line for the needed traffic after the two entries."
+  clues: ["the list contains no 'permit'"]
+  misconception: firewall-rule-order
+  refs: [comptia-sy0-701]
+- id: q-4.5-004
+  topics: [4.5/firewall/ports-protocols]
+  lesson: 4.5-firewalls#ports-and-protocols
+  style: first-action
+  difficulty: 2
+  seconds: 60
+  scenario: "A new administrator checks which ports of the company can be reached from the internet: 25 on the mail server, 443 on the web server, 445 on the file server."
+  stem: "What should be corrected FIRST?"
+  choices:
+    - { id: a, text: "Port 445 on the file server", correct: true, why: "Windows file sharing must never be reachable from the internet. Malware searches for it worldwide." }
+    - { id: b, text: "Port 443 on the web server", why: "This is the normal access to a public website.", tempting: "It is attacked most often.", when: "It is right if no public website exists." }
+    - { id: c, text: "Port 25 on the mail server", why: "The mail server has to receive messages from other servers.", tempting: "It is an old and unencrypted port.", when: "It is right for a workstation with an open port 25." }
+    - { id: d, text: "None, because all three are standard ports", why: "The number does not decide. The question is who has to reach the service.", tempting: "The ports are registered.", when: "It is right only for services that are meant to be public." }
+  explanation: "Ask of each open port whether the whole world needs it. File sharing, remote desktop, databases and Telnet do not belong on the internet."
+  clues: ["'can be reached from the internet'", "445 is file sharing"]
+  misconception: port-equals-security
+  refs: [comptia-sy0-701, iana-ports]
+- id: q-4.5-005
+  topics: [4.5/firewall/screened-subnets]
+  lesson: 4.5-firewalls#screened-subnets
+  style: control-selection
+  difficulty: 2
+  seconds: 60
+  scenario: "A company wants to run a public web server. If it is taken over, the attacker must not be able to reach the internal network directly."
+  stem: "Where should the web server stand?"
+  choices:
+    - { id: a, text: "In the internal network, with a strong password", why: "After a takeover, the attacker would be inside.", tempting: "A strong password protects the login.", when: "It is right for servers that only employees use." }
+    - { id: b, text: "Directly on the internet, without a firewall", why: "Every service of the server would be exposed.", tempting: "The internal network would not be affected.", when: "It is not suitable for any server." }
+    - { id: c, text: "In a separate screened subnet", correct: true, why: "The firewall separates it from both sides and permits only single connections to the inside." }
+    - { id: d, text: "In the network of the guests", why: "Guests would be in the same network, and its rules are made for them.", tempting: "It is also separated from the internal network.", when: "It is right for visitors' devices." }
+  explanation: "A screened subnet, formerly called DMZ, holds systems that are reachable from outside. The way from there to the inside is the narrowest of all."
+  clues: ["'public web server'", "'must not reach the internal network directly'"]
+  misconception: dmz-is-trusted
+  refs: [comptia-sy0-701, nist-sp-800-41r1]
+- id: q-4.5-006
+  topics: [4.5/firewall/screened-subnets, 4.5/firewall/rules]
+  lesson: 4.5-firewalls#screened-subnets
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  scenario: "The web server in the screened subnet needs data from an internal database (TCP 5432). The administrator considers four designs."
+  stem: "Which one is BEST?"
+  choices:
+    - { id: a, text: "Database in the screened subnet, directly beside the web server", why: "A takeover of the web server would lead directly to the database.", tempting: "The two would communicate without a firewall in between.", when: "It is not suitable for sensitive data." }
+    - { id: b, text: "Web server with a second network card in the internal network", why: "The server would bridge the two networks and bypass the firewall.", tempting: "It is fast and simple.", when: "It is not suitable for exposed servers." }
+    - { id: c, text: "Database reachable from the internet, with a login", why: "The database would be exposed to the entire world.", tempting: "The web server could be anywhere.", when: "It is not suitable for a database." }
+    - { id: d, text: "Database internal, one rule from the web server to TCP 5432", correct: true, why: "Only one source, one destination and one port cross the inner border." }
+  explanation: "The web server has to be regarded as possibly taken over. The narrow rule limits what an attacker can reach. The rights of the web application in the database have to be minimal as well."
+  clues: ["'needs data from an internal database'"]
+  misconception: dmz-is-trusted
+  refs: [comptia-sy0-701, nist-sp-800-41r1]
+- id: q-4.5-007
+  topics: [4.5/firewall]
+  lesson: 4.5-firewalls#firewall
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  scenario: "An attacker runs a program for remote control over TCP 443. The firewall permits it, because port 443 is open. The company wants to recognize such programs."
+  stem: "Which kind of firewall can do this?"
+  choices:
+    - { id: a, text: "A next-generation firewall", correct: true, why: "It recognizes the application, regardless of the port." }
+    - { id: b, text: "A packet filter", why: "It sees only addresses and ports, and 443 is permitted.", tempting: "It is a firewall as well.", when: "It is right for simple rules on a router." }
+    - { id: c, text: "A stateful firewall without further functions", why: "It knows the connection and not the application.", tempting: "It is better than a packet filter.", when: "It is right for recognizing return traffic." }
+    - { id: d, text: "A web application firewall in front of the company's own website", why: "It protects the website against attacks from outside.", tempting: "It examines web traffic closely.", when: "It is right against injection into forms." }
+  explanation: "Port and application are two different things. Next-generation firewalls look into the traffic. For encrypted connections, they may need to decrypt it."
+  clues: ["'because port 443 is open'"]
+  misconception: port-equals-security
+  refs: [comptia-sy0-701, nist-sp-800-41r1]
+- id: q-4.5-008
+  topics: [4.5/ids-ips, 4.5/ids-ips/signatures]
+  lesson: 4.5-ids-ips-and-nac#ids-and-ips
+  style: comparison
+  difficulty: 2
+  seconds: 60
+  scenario: "A factory wants to be informed about attacks in its control network. Under no circumstances may the system interrupt legitimate traffic."
+  stem: "Which system fits BEST?"
+  choices:
+    - { id: a, text: "An IPS with all signatures in blocking mode", why: "A false alarm would stop production.", tempting: "It offers the strongest reaction.", when: "It is right in front of a web server after a trial phase." }
+    - { id: b, text: "An IDS that receives a copy of the traffic", correct: true, why: "It reports and cannot interrupt anything." }
+    - { id: c, text: "A firewall that denies everything", why: "It would interrupt all traffic.", tempting: "It is certainly secure.", when: "It is right as the last rule in a rule base." }
+    - { id: d, text: "A web filter with categories", why: "It concerns visits to websites.", tempting: "It also examines traffic.", when: "It is right for the internet access of employees." }
+  explanation: "An IDS stands beside the traffic, and an IPS stands in its path. Where an interruption causes harm, detection is often the better choice, combined with a quick reaction by people."
+  clues: ["'under no circumstances may ... interrupt'"]
+  misconception: ids-vs-ips
+  refs: [comptia-sy0-701, nist-sp-800-94]
+- id: q-4.5-009
+  topics: [4.5/ids-ips/signatures]
+  lesson: 4.5-ids-ips-and-nac#signatures
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "An IDS with current signatures did not report an attack. Investigators find that the method was used for the first time worldwide."
+  stem: "Why was there no alert?"
+  choices:
+    - { id: a, text: "The IDS was in the path of the traffic", why: "The position would not have changed the recognition.", tempting: "The position is an important feature.", when: "It is right for the question of whether something can be blocked." }
+    - { id: b, text: "Signatures work only on Windows", why: "They describe network traffic and files of all kinds.", tempting: "Many attacks aim at Windows.", when: "It is not right for any product." }
+    - { id: c, text: "Signatures describe only known attacks", correct: true, why: "A new method has no signature yet. Behavior and trends could have shown it." }
+    - { id: d, text: "The attack used TCP in place of UDP", why: "An IDS examines both transport protocols.", tempting: "Protocols do differ in their properties.", when: "It is not a reason for a missing alert." }
+  explanation: "Signatures are precise and blind to the new. Combine them with the detection of deviations from normal, and learn from each case for new rules."
+  clues: ["'for the first time worldwide'"]
+  misconception: signature-vs-trend
+  refs: [comptia-sy0-701, nist-sp-800-94]
+- id: q-4.5-010
+  topics: [4.5/ids-ips/trends]
+  lesson: 4.5-ids-ips-and-nac#trends
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "Alerts of the sensor in the screened subnet:  \nJune: 9,120   July: 9,340   August: 9,015   September: 12"
+  stem: "What is the MOST likely explanation for September?"
+  choices:
+    - { id: a, text: "Attackers have lost interest in the company", why: "Automatic attacks do not stop suddenly.", tempting: "A low number is pleasant.", when: "It is right for a slow decrease over years." }
+    - { id: b, text: "The sensor no longer receives the traffic", correct: true, why: "A sudden drop almost to zero points to a broken copy port, cable, service or license." }
+    - { id: c, text: "The firewall has become better through learning", why: "Firewalls do not improve suddenly by themselves.", tempting: "New rules can reduce alerts.", when: "It is right if a rule was added on this day." }
+    - { id: d, text: "The signatures are too precise", why: "The signatures did not change the numbers in the months before.", tempting: "Precise signatures cause fewer false alarms.", when: "It is right after a deliberate adjustment." }
+  explanation: "Trends show more than single alerts. Missing alerts are an event as well. Test the sensor with a harmless request that has to trigger a rule."
+  clues: ["from about 9,000 to 12"]
+  misconception: signature-vs-trend
+  refs: [comptia-sy0-701]
+- id: q-4.5-011
+  topics: [4.5/ids-ips]
+  lesson: 4.5-ids-ips-and-nac#ids-and-ips
+  style: troubleshooting
+  difficulty: 3
+  seconds: 75
+  scenario: "Since a new IPS was turned on this morning, a label printer in shipping no longer receives orders. The log shows: 'signature 88213, suspicious binary data, blocked', source: order server."
+  stem: "What is the BEST immediate step?"
+  choices:
+    - { id: a, text: "Set this signature to detection", correct: true, why: "Shipping can work again, and all other protection stays active." }
+    - { id: b, text: "Remove the IPS from the network permanently", why: "All protection would be lost because of one signature.", tempting: "The interruption would end.", when: "It is right for a defective device without a way around it." }
+    - { id: c, text: "Replace the label printer", why: "The printer works. Its orders are being blocked.", tempting: "It is the device that does not work.", when: "It is right if it uses a protocol that is really dangerous." }
+    - { id: d, text: "Block the order server completely", why: "The interruption would become larger.", tempting: "The source is suspicious according to the log.", when: "It is right if the server really carries out attacks." }
+  explanation: "This is a false positive of an IPS: legitimate work was interrupted. Limit the exception to the signature, the source and the destination. A trial phase in detection mode would have shown the problem before."
+  clues: ["'since a new IPS was turned on'", "source: order server"]
+  misconception: ids-vs-ips
+  refs: [comptia-sy0-701, nist-sp-800-94]
+- id: q-4.5-012
+  topics: [4.5/network-access-control]
+  lesson: 4.5-ids-ips-and-nac#network-access-control-nac
+  style: control-selection
+  difficulty: 2
+  seconds: 60
+  scenario: "A company wants laptops with an outdated system to receive only access to the update server until they are up to date."
+  stem: "Which technology does this?"
+  choices:
+    - { id: a, text: "A web filter with reputation", why: "It judges websites and not laptops.", tempting: "It also limits access.", when: "It is right for dangerous websites." }
+    - { id: b, text: "File integrity monitoring", why: "It reports changed files and controls no access.", tempting: "It also examines the state of a system.", when: "It is right for unauthorized changes on servers." }
+    - { id: c, text: "DomainKeys Identified Mail", why: "It signs email and has nothing to do with laptops.", tempting: "It also proves identity.", when: "It is right for protecting the sender's domain." }
+    - { id: d, text: "Network access control with a quarantine network", correct: true, why: "It checks the condition before access and assigns a suitable network." }
+  explanation: "NAC asks who a device is and what condition it is in. Healthy devices get normal access, others get a quarantine network, and unknown ones get nothing."
+  clues: ["'only access to the update server until'"]
+  misconception: nac-vs-firewall
+  refs: [comptia-sy0-701]
+- id: q-4.5-013
+  topics: [4.5/network-access-control]
+  lesson: 4.5-ids-ips-and-nac#network-access-control-nac
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  scenario: "In a NAC system, printers are recognized only by their hardware address. A tester copies the address of a printer to his laptop and receives access to the printer network."
+  stem: "Which measure limits the harm MOST?"
+  choices:
+    - { id: a, text: "Longer hardware addresses", why: "Their length is fixed, and they are not secret.", tempting: "Longer secrets are harder to guess.", when: "It is right for passwords and keys." }
+    - { id: b, text: "A narrow printer network with monitoring", correct: true, why: "The copied address then leads almost nowhere, and a printer that searches the network is noticed." }
+    - { id: c, text: "Hide the address on the label of the printer", why: "It can be read from the network traffic.", tempting: "The tester may have read it there.", when: "It is a small obstacle against chance finds." }
+    - { id: d, text: "Turn off NAC, because it can be deceived", why: "All other devices would lose their check.", tempting: "The system failed here.", when: "It is not suitable because of a single weakness." }
+  explanation: "Hardware addresses are not secret and can be copied. For devices that cannot log in, limit what they can reach. If the printer supports certificates, use 802.1X."
+  clues: ["'only by their hardware address'"]
+  misconception: nac-vs-firewall
+  refs: [comptia-sy0-701]
+- id: q-4.5-014
+  topics: [4.5/web-filter/agent-based, 4.5/web-filter]
+  lesson: 4.5-web-and-dns-filtering#agent-based-filter
+  style: control-selection
+  difficulty: 2
+  seconds: 60
+  scenario: "Sales representatives work in hotels and at customers' offices. Their web access must be filtered everywhere, without a detour through the headquarters."
+  stem: "Which kind of web filter fits BEST?"
+  choices:
+    - { id: a, text: "An agent on the laptops", correct: true, why: "It checks every request on the device itself, wherever the device is." }
+    - { id: b, text: "A proxy that is reachable only in the headquarters", why: "Outside, the laptops do not use it, or they need a detour.", tempting: "It covers all devices in the company.", when: "It is right for devices that stay in the building." }
+    - { id: c, text: "A list on the notice board with forbidden websites", why: "Nobody is prevented from anything.", tempting: "Rules should be known.", when: "It is right as an addition." }
+    - { id: d, text: "A filter on the wireless network of the headquarters", why: "It ends at the walls of the building.", tempting: "It covers everybody who is connected there.", when: "It is right for guests in the building." }
+  explanation: "The place decides: an agent travels with the device. It has to be protected against being turned off, and it is missing on devices without software."
+  clues: ["'hotels'", "'everywhere'"]
+  misconception: category-vs-reputation
+  refs: [comptia-sy0-701]
+- id: q-4.5-015
+  topics: [4.5/web-filter/centralized-proxy]
+  lesson: 4.5-web-and-dns-filtering#centralized-proxy
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "All web traffic is to pass through a central proxy. An employee removes the proxy setting in his browser and surfs directly."
+  stem: "What closes this gap?"
+  choices:
+    - { id: a, text: "A warning in the company regulations", why: "A written rule alone does not stop the traffic.", tempting: "Rules are necessary.", when: "It is right as an addition." }
+    - { id: b, text: "A second proxy with exactly the same settings", why: "It could be bypassed in the same way.", tempting: "Two devices sound better than one.", when: "It is right against a failure of the first." }
+    - { id: c, text: "Outbound web access only for the proxy", correct: true, why: "Direct connections are denied, and the proxy is the only way." }
+    - { id: d, text: "A longer password for the proxy", why: "The employee does not use the proxy at all.", tempting: "A login at the proxy makes sense.", when: "It is right for assigning requests to users." }
+  explanation: "A control that can be bypassed needs a second one that makes bypassing impossible. The same applies to DNS: only your own name servers may ask outside."
+  clues: ["'removes the proxy setting'"]
+  misconception: dns-filter-sees-url
+  refs: [comptia-sy0-701]
+- id: q-4.5-016
+  topics: [4.5/web-filter/universal-resource-locator-scanning]
+  lesson: 4.5-web-and-dns-filtering#url-scanning
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "An email contains a link that was harmless when it arrived. Two hours later, the attacker changed the target. An employee clicks after three hours."
+  stem: "Which function offers protection here?"
+  choices:
+    - { id: a, text: "Scanning the link only when the email arrives", why: "At that time, it was harmless.", tempting: "Many attacks are recognized this way.", when: "It is right for links that are already dangerous." }
+    - { id: b, text: "Scanning the address at the moment of the click", correct: true, why: "It examines the target as it is now." }
+    - { id: c, text: "Checking the attachment for malware", why: "The email contains a link and no attachment.", tempting: "Attachments are a frequent way in.", when: "It is right for infected files." }
+    - { id: d, text: "Checking the SPF record of the sender", why: "It says something about the sending server and not about the link.", tempting: "It belongs to email protection.", when: "It is right against forged senders." }
+  explanation: "Mail systems rewrite links, so that each click passes through a check. Time is the attacker's trick here, so the check has to happen late."
+  clues: ["'two hours later ... changed the target'"]
+  misconception: category-vs-reputation
+  refs: [comptia-sy0-701]
+- id: q-4.5-017
+  topics: [4.5/web-filter/reputation, 4.5/web-filter/content-categorization]
+  lesson: 4.5-web-and-dns-filtering#reputation
+  style: comparison
+  difficulty: 2
+  seconds: 60
+  scenario: "A website sells office supplies. It was registered three days ago and shares a server with known malicious sites. The filter permits the category 'shopping'."
+  stem: "Which feature would still block this visit?"
+  choices:
+    - { id: a, text: "The category", why: "It is 'shopping' and therefore permitted.", tempting: "It describes the content correctly.", when: "It is right for unwanted subjects." }
+    - { id: b, text: "The certificate of the website", why: "Attackers get valid certificates too.", tempting: "It proves the identity of the server.", when: "It is right against a wrong server." }
+    - { id: c, text: "The speed of the website", why: "It says nothing about security.", tempting: "New sites are sometimes slow.", when: "It is right for performance problems." }
+    - { id: d, text: "The reputation", correct: true, why: "Age and neighborhood give a very low value for trustworthiness." }
+  explanation: "Category answers 'what is it about', and reputation answers 'how trustworthy is it'. New domains deserve special caution."
+  clues: ["'three days ago'", "'shares a server with known malicious sites'"]
+  misconception: category-vs-reputation
+  refs: [comptia-sy0-701]
+- id: q-4.5-018
+  topics: [4.5/web-filter/content-categorization]
+  lesson: 4.5-web-and-dns-filtering#content-categorization
+  style: scenario
+  difficulty: 2
+  seconds: 60
+  scenario: "A hospital's web filter blocks a page about breast cancer. The page is assigned to 'adult content'."
+  stem: "What should the hospital do?"
+  choices:
+    - { id: a, text: "Turn off the web filter in the entire hospital", why: "The hospital would lose all protection at once.", tempting: "The doctors could work at once.", when: "It is right for a short test of a fault." }
+    - { id: b, text: "Permit the category 'adult content' for everybody", why: "Thousands of unsuitable pages would be permitted.", tempting: "The page would be reachable.", when: "It is not suitable for a hospital." }
+    - { id: c, text: "Permit this page, and report the mistake", correct: true, why: "The smallest measure solves the problem, and the cause is corrected." }
+    - { id: d, text: "Ask patients to look up the information at home", why: "The doctors need it for their work.", tempting: "It is reachable there.", when: "It is not a solution for the workplace." }
+  explanation: "Categories come from a provider and contain mistakes. A quick way for exceptions keeps the filter accepted. Your own rules come before the categories."
+  clues: ["'assigned to' the wrong category"]
+  misconception: category-vs-reputation
+  refs: [comptia-sy0-701]
+- id: q-4.5-019
+  topics: [4.5/web-filter/block-rules]
+  lesson: 4.5-web-and-dns-filtering#block-rules
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "A cash register needs only three addresses: the payment provider, the manufacturer's updates and the time server."
+  stem: "Which rule is the most secure?"
+  choices:
+    - { id: a, text: "Permit only these three addresses", correct: true, why: "The purpose of the device is fixed, so everything else is suspicious." }
+    - { id: b, text: "Block the category 'gambling'", why: "Millions of other addresses remain reachable.", tempting: "Categories are quick to set up.", when: "It is right for office computers." }
+    - { id: c, text: "Block addresses with a bad reputation", why: "New malicious addresses have no bad reputation yet.", tempting: "It adapts automatically.", when: "It is right as an addition for office computers." }
+    - { id: d, text: "Block three known malicious addresses", why: "All other addresses in the world remain reachable.", tempting: "The number three appears in the question.", when: "It is right as an immediate measure in an attack." }
+  explanation: "An allow list is the strongest rule wherever all necessary destinations are known: cash registers, machines, thermostats. For office computers, nobody can write a complete list."
+  clues: ["'needs only three addresses'"]
+  misconception: category-vs-reputation
+  refs: [comptia-sy0-701]
+- id: q-4.5-020
+  topics: [4.5/dns-filtering]
+  lesson: 4.5-web-and-dns-filtering#dns-filtering
+  style: control-selection
+  difficulty: 2
+  seconds: 60
+  scenario: "A company wants to prevent infected devices, including cameras and printers, from contacting known malicious servers by name. No software can be installed on them."
+  stem: "Which measure fits BEST?"
+  choices:
+    - { id: a, text: "An antivirus program on each device", why: "It cannot be installed on cameras and printers.", tempting: "It recognizes known malware.", when: "It is right for computers." }
+    - { id: b, text: "A web filter agent on each device", why: "It cannot be installed either.", tempting: "It works in every place.", when: "It is right for laptops." }
+    - { id: c, text: "DNS filtering on the company's name servers", correct: true, why: "Every device that looks up a name is covered, without any installation." }
+    - { id: d, text: "Digital signatures for outgoing email", why: "Cameras do not send ordinary email, and a signature blocks nothing.", tempting: "It protects the company's name.", when: "It is right against forged senders." }
+  explanation: "The filter gives no address for harmful names, so no connection is made. The firewall has to prevent devices from asking other name servers."
+  clues: ["'including cameras and printers'", "'by name'"]
+  misconception: dns-filter-sees-url
+  refs: [comptia-sy0-701, nist-sp-800-81r3]
+- id: q-4.5-021
+  topics: [4.5/dns-filtering]
+  lesson: 4.5-web-and-dns-filtering#dns-filtering
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  scenario: "One single page of a large, legitimate file service spreads malware: files.example.com/s/9xKq2. The service is needed every day."
+  stem: "Why is the DNS filter NOT suitable here?"
+  choices:
+    - { id: a, text: "It works only for email", why: "It works for all programs that look up names.", tempting: "Names also play a role in email.", when: "It is not right for any DNS filter." }
+    - { id: b, text: "It sees only the name of the server and not the path", correct: true, why: "It could block only the entire service or nothing." }
+    - { id: c, text: "It needs an agent on the file service", why: "Nothing has to be installed on the other side.", tempting: "Agents are used in some filters.", when: "It is right for a web filter on laptops." }
+    - { id: d, text: "It can block only addresses with a bad category", why: "It can also contain your own names.", tempting: "Many filters work with categories.", when: "It is right for a very simple product." }
+  explanation: "DNS knows names and no paths. For a single page, you need a proxy that sees the complete address. For encrypted traffic, it has to be allowed to look inside."
+  clues: ["'one single page'", "'needed every day'"]
+  misconception: dns-filter-sees-url
+  refs: [comptia-sy0-701, nist-sp-800-81r3]
+- id: q-4.5-022
+  topics: [4.5/implementation-of-secure-protocols/protocol-selection, 4.5/implementation-of-secure-protocols]
+  lesson: 4.5-secure-protocols#protocol-selection
+  style: control-selection
+  difficulty: 1
+  seconds: 45
+  scenario: "Administrators manage switches with Telnet. An auditor criticizes that passwords can be read in the network."
+  stem: "Which protocol should replace Telnet?"
+  choices:
+    - { id: a, text: "TFTP", why: "It transfers files, without a login and without encryption.", tempting: "It is often used with network devices.", when: "It is not suitable for confidential data." }
+    - { id: b, text: "SSH", correct: true, why: "It offers the same command line, encrypted, on TCP 22." }
+    - { id: c, text: "HTTP", why: "It does not encrypt the connection either.", tempting: "Many devices offer a web page.", when: "HTTPS would be suitable for a web page." }
+    - { id: d, text: "SNMPv1", why: "It is for monitoring and does not encrypt.", tempting: "It is a management protocol.", when: "SNMPv3 is right for monitoring." }
+  explanation: "SSH encrypts the session and proves the identity of the device with its host key. Afterwards, turn off Telnet, because a second open door makes the first worthless."
+  clues: ["'passwords can be read'"]
+  misconception: port-equals-security
+  refs: [comptia-sy0-701, iana-ports]
+- id: q-4.5-023
+  topics: [4.5/implementation-of-secure-protocols/protocol-selection]
+  lesson: 4.5-secure-protocols#protocol-selection
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  scenario: "A company wants to exchange confidential files with a partner. The firewall team permits only one port. Login should be possible with a key pair."
+  stem: "Which protocol fits BEST?"
+  choices:
+    - { id: a, text: "FTPS", why: "It needs several ports and works with certificates.", tempting: "It also encrypts files.", when: "It is right if FTP with certificates already exists." }
+    - { id: b, text: "TFTP", why: "It has neither a login nor encryption.", tempting: "It needs little configuration.", when: "It is right for starting devices in a separate network." }
+    - { id: c, text: "SMB from the internet", why: "File sharing must not be exposed to the internet.", tempting: "It is a protocol for files.", when: "It is right within the company." }
+    - { id: d, text: "SFTP", correct: true, why: "It is part of SSH, needs only TCP 22, and supports key pairs." }
+  explanation: "SFTP and FTPS sound similar and are different protocols. One port and keys point to SFTP. Several ports and certificates point to FTPS."
+  clues: ["'only one port'", "'key pair'"]
+  misconception: sftp-vs-ftps
+  refs: [comptia-sy0-701, iana-ports]
+- id: q-4.5-024
+  topics: [4.5/implementation-of-secure-protocols/protocol-selection]
+  lesson: 4.5-secure-protocols#protocol-selection
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  scenario: "A company wants to ensure that nobody can forge the answers of its public DNS zone. The names themselves are not secret."
+  stem: "Which technology meets this requirement?"
+  choices:
+    - { id: a, text: "DNS over HTTPS", why: "It encrypts the way to the name server and does not prove that an answer is genuine.", tempting: "It is a modern form of DNS.", when: "It is right for hiding which names are looked up." }
+    - { id: b, text: "A longer lifetime of the entries", why: "It does not prove that an answer is genuine.", tempting: "Changes would become rarer.", when: "It is right for reducing the load." }
+    - { id: c, text: "DNSSEC", correct: true, why: "It signs the entries, so that recipients can recognize forged answers." }
+    - { id: d, text: "DNS on a different port", why: "Other participants would no longer find the zone.", tempting: "Attackers would have to search for it.", when: "It is not suitable for a public zone." }
+  explanation: "DNSSEC provides authenticity and integrity, and no confidentiality. DNS over TLS or HTTPS provides confidentiality on the way. The question asks for protection against forgery."
+  clues: ["'nobody can forge'", "'not secret'"]
+  misconception: port-equals-security
+  refs: [comptia-sy0-701, nist-sp-800-81r3]
+- id: q-4.5-025
+  topics: [4.5/implementation-of-secure-protocols/port-selection]
+  lesson: 4.5-secure-protocols#port-selection
+  style: definition
+  difficulty: 2
+  seconds: 45
+  scenario: "A directory service is to be queried only with encryption from the first byte."
+  stem: "Which port has to be permitted in the firewall?"
+  choices:
+    - { id: a, text: "TCP 636", correct: true, why: "It belongs to LDAPS, the directory protocol inside TLS." }
+    - { id: b, text: "TCP 389", why: "It is LDAP without encryption, or with StartTLS after an open start.", tempting: "It is the usual port of the directory.", when: "It is right with required StartTLS." }
+    - { id: c, text: "TCP 3389", why: "This port belongs to remote desktop connections.", tempting: "The number looks similar to 389.", when: "It is right for the remote control of Windows." }
+    - { id: d, text: "UDP 161", why: "This port belongs to queries with SNMP.", tempting: "It is a management port.", when: "It is right for monitoring devices." }
+  explanation: "389 becomes 636, 143 becomes 993, 110 becomes 995: the encrypted version has its own port. '...from the first byte' points to implicit TLS."
+  clues: ["'directory service'", "'from the first byte'"]
+  misconception: port-equals-security
+  refs: [comptia-sy0-701, iana-ports]
+- id: q-4.5-026
+  topics: [4.5/implementation-of-secure-protocols/port-selection]
+  lesson: 4.5-secure-protocols#port-selection
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "An administrator moves SSH from port 22 to port 50022. He now considers it unnecessary to disable password logins."
+  stem: "Which assessment is right?"
+  choices:
+    - { id: a, text: "The new port replaces key-based logins, because nobody can find it", why: "A port scan finds it within a short time.", tempting: "The log becomes much quieter.", when: "It is not right for any service." }
+    - { id: b, text: "The new port is forbidden by the standard", why: "The port can be chosen freely.", tempting: "Port 22 is registered for SSH.", when: "It is not right, although it can confuse colleagues." }
+    - { id: c, text: "The new port encrypts the connection more strongly", why: "The encryption stays the same on every port.", tempting: "A change of the configuration sounds like improvement.", when: "It is right for a change of the algorithm." }
+    - { id: d, text: "The new port reduces noise and does not replace keys", correct: true, why: "Concealment is at best an addition." }
+  explanation: "Security through concealment ends with the first complete scan. Keys in place of passwords, access only from the management network, and updates protect the service."
+  clues: ["'moves SSH'", "'unnecessary to disable password logins'"]
+  misconception: port-equals-security
+  refs: [comptia-sy0-701]
+- id: q-4.5-027
+  topics: [4.5/implementation-of-secure-protocols/transport-method]
+  lesson: 4.5-secure-protocols#transport-method
+  style: best-answer
+  difficulty: 4
+  seconds: 100
+  scenario: "An email program connects to port 587. The server offers STARTTLS. The program is set to 'encrypt if available'. An attacker in the same hotel network can change the traffic."
+  stem: "What can the attacker do?"
+  choices:
+    - { id: a, text: "Nothing, because port 587 is always encrypted", why: "The connection begins unencrypted.", tempting: "587 is recommended for sending.", when: "It is right for port 465." }
+    - { id: b, text: "Remove the offer of encryption", correct: true, why: "The program accepts an unencrypted connection. Encryption has to be required." }
+    - { id: c, text: "Break the encryption of TLS 1.3 within minutes", why: "This is not possible with today's means.", tempting: "The attacker sits in the path of the traffic.", when: "It is not right for current versions." }
+    - { id: d, text: "Change the password on the server", why: "He would first have to know it.", tempting: "He may obtain it this way later.", when: "It can be a consequence and not the first step." }
+  explanation: "Explicit encryption starts openly, and the request can be deleted. Set the program and server to 'required', or use port 465 with encryption from the first byte."
+  clues: ["'encrypt if available'", "'STARTTLS'"]
+  misconception: port-equals-security
+  refs: [comptia-sy0-701, rfc-8314]
+- id: q-4.5-028
+  topics: [4.5/implementation-of-secure-protocols/transport-method]
+  lesson: 4.5-secure-protocols#transport-method
+  style: control-selection
+  difficulty: 3
+  seconds: 75
+  scenario: "A machine can transfer its data only over FTP. The way leads through the internet to the headquarters. The machine cannot be changed for two years."
+  stem: "Which solution fits BEST?"
+  choices:
+    - { id: a, text: "Move FTP to port 2121", why: "The content remains readable on every port.", tempting: "The port looks unusual.", when: "It is not suitable as protection." }
+    - { id: b, text: "Transfer the data only at night", why: "Attackers record at night as well.", tempting: "Fewer people are on the network.", when: "It is right for reducing the load." }
+    - { id: c, text: "Use a VPN tunnel between the sites", correct: true, why: "FTP travels encrypted inside the tunnel, and the machine stays unchanged." }
+    - { id: d, text: "Use a longer FTP password", why: "FTP sends every password in readable form.", tempting: "Long passwords are harder to guess.", when: "It is right for protocols that encrypt the login." }
+  explanation: "A tunnel protects an insecure protocol on the long way. The short way in front of the tunnel remains open, so the machine belongs in its own segment. Document an exception with an end date."
+  clues: ["'only over FTP'", "'cannot be changed'"]
+  misconception: sftp-vs-ftps
+  refs: [comptia-sy0-701]
+- id: q-4.5-029
+  topics: [4.5/email-security/sender-policy-framework]
+  lesson: 4.5-email-security#sender-policy-framework-spf
+  style: config-interpretation
+  difficulty: 3
+  seconds: 90
+  scenario: "example.org.  TXT  \"v=spf1 ip4:198.51.100.7 include:_spf.newsletter.example -all\""
+  stem: "What does this record say?"
+  choices:
+    - { id: a, text: "Only the servers that are named may send for example.org", correct: true, why: "The ending -all rejects all others." }
+    - { id: b, text: "All servers in the world may send for example.org", why: "For this, the record would have to end with +all.", tempting: "The word 'all' stands at the end.", when: "It is right for +all, which makes the record worthless." }
+    - { id: c, text: "Messages from example.org are encrypted", why: "SPF lists permitted servers and encrypts nothing.", tempting: "It belongs to email security.", when: "It is right for S/MIME or for transport encryption." }
+    - { id: d, text: "Messages that fail the check are sent back to 198.51.100.7", why: "The address is a permitted sender and not a destination.", tempting: "An address appears in the record.", when: "It is right for a mail server that receives returned mail." }
+  explanation: "ip4 and include name permitted senders. The minus sign in front of all means fail for all others. ~all would mean 'suspicious, but accept'."
+  clues: ["'-all'", "'include'"]
+  misconception: spf-dkim-dmarc
+  refs: [comptia-sy0-701]
+- id: q-4.5-030
+  topics: [4.5/email-security/domainkeys-identified-mail]
+  lesson: 4.5-email-security#domainkeys-identified-mail-dkim
+  style: definition
+  difficulty: 2
+  seconds: 60
+  scenario: "A recipient's server fetches a public key from the DNS of the sender's domain and checks a signature in the header of the message."
+  stem: "Which technology is this?"
+  choices:
+    - { id: a, text: "SPF", why: "It compares the sending server with a list.", tempting: "It is also found in DNS.", when: "It is right for the question of which servers may send." }
+    - { id: b, text: "DMARC", why: "It evaluates the results and gives a policy.", tempting: "It uses the result of this check.", when: "It is right for 'none, quarantine, reject'." }
+    - { id: c, text: "S/MIME", why: "It works between persons with personal certificates.", tempting: "It also uses signatures.", when: "It is right for signing and encrypting from person to person." }
+    - { id: d, text: "DKIM", correct: true, why: "The sending server signs with a private key, and the public key is in DNS." }
+  explanation: "DKIM proves that the signed parts are unchanged and that the message comes from a system with the key of the domain. It does not encrypt."
+  clues: ["'public key from the DNS'", "'signature in the header'"]
+  misconception: spf-dkim-dmarc
+  refs: [comptia-sy0-701]
+- id: q-4.5-031
+  topics: [4.5/email-security/domain-based-message-authentication-reporting-and-conformance, 4.5/email-security]
+  lesson: 4.5-email-security#domain-based-message-authentication-reporting-and-conformance-dmarc
+  style: log-interpretation
+  difficulty: 4
+  seconds: 110
+  scenario: "From: CEO <ceo@harborlight.example>  \nspf=pass   (smtp.mailfrom=bulk-send.example)  \ndkim=pass  (header.d=bulk-send.example)  \ndmarc=fail (header.from=harborlight.example)"
+  stem: "What does this result show?"
+  choices:
+    - { id: a, text: "The message is genuine, because both SPF and DKIM have passed", why: "Both passed for a foreign domain.", tempting: "Two of three results are positive.", when: "It is right if the domains match the visible sender." }
+    - { id: b, text: "The DMARC record of bulk-send.example is damaged", why: "The policy of the visible domain harborlight.example is evaluated.", tempting: "DMARC reports a failure.", when: "It is right if the record could not be read." }
+    - { id: c, text: "The visible sender does not match the checked domains", correct: true, why: "The alignment is missing. The visible sender is probably forged." }
+    - { id: d, text: "The recipient's server has no internet connection", why: "It has received the message and queried DNS.", tempting: "Failures can have technical causes.", when: "It is right for a temporary error." }
+  explanation: "Always read for which domain a check passed. DMARC demands that SPF or DKIM matches the visible sender. With the policy reject, this message would not have been delivered."
+  clues: ["bulk-send.example versus harborlight.example"]
+  misconception: spf-dkim-dmarc
+  refs: [comptia-sy0-701, rfc-9989]
+- id: q-4.5-032
+  topics: [4.5/email-security/domain-based-message-authentication-reporting-and-conformance]
+  lesson: 4.5-email-security#introducing-dmarc-step-by-step
+  style: next-action
+  difficulty: 3
+  seconds: 75
+  scenario: "A company has set up SPF and DKIM for its mail server. It does not know which other services send under its name. It wants to introduce DMARC."
+  stem: "What should it do NEXT?"
+  choices:
+    - { id: a, text: "Publish p=reject, so that protection begins at once", why: "Legitimate messages from forgotten services would be lost.", tempting: "It is the goal of the introduction.", when: "It is right as the last step." }
+    - { id: b, text: "Publish p=none with an address for reports", correct: true, why: "Nothing is lost, and the reports show all senders." }
+    - { id: c, text: "Remove the SPF record again", why: "DMARC builds on the results of SPF and DKIM.", tempting: "It would simplify the configuration.", when: "It is not suitable at any time." }
+    - { id: d, text: "Wait until all partners use DMARC", why: "Your own domain is protected independently of others.", tempting: "The more take part, the better it works.", when: "It is not a condition." }
+  explanation: "First observe, then quarantine, then reject. The reports are the inventory of everybody who sends under your name. Read them after the introduction as well."
+  clues: ["'does not know which other services send'"]
+  misconception: dmarc-stops-all-phishing
+  refs: [comptia-sy0-701, rfc-9989, dmarc-org-2026]
+- id: q-4.5-033
+  topics: [4.5/email-security/domain-based-message-authentication-reporting-and-conformance]
+  lesson: 4.5-email-security#domain-based-message-authentication-reporting-and-conformance-dmarc
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  scenario: "The domain riverton-bank.example has DMARC with p=reject. Customers nevertheless receive deceptive messages from riverton-bamk.example, with SPF, DKIM and DMARC passed."
+  stem: "Why does DMARC not help here?"
+  choices:
+    - { id: a, text: "The attackers have broken the signature of the bank", why: "They use their own domain with their own key.", tempting: "The result says 'passed'.", when: "It would be right if the key of the bank had been stolen." }
+    - { id: b, text: "The policy reject is weaker than quarantine", why: "Reject is the strictest policy.", tempting: "The names of the policies can be mixed up.", when: "It is not right." }
+    - { id: c, text: "DMARC works only for messages within the bank", why: "It is evaluated by recipients worldwide.", tempting: "Internal mail is often treated separately.", when: "It is not right for messages to customers." }
+    - { id: d, text: "The attackers use a domain of their own", correct: true, why: "DMARC protects only the exact domain of the bank." }
+  explanation: "Look-alike domains pass all checks, because they really are who they claim to be. Helpful measures: gateway rules for similar names, registering obvious variants, informing customers, and a second factor."
+  clues: ["'riverton-bamk'", "'DMARC passed'"]
+  misconception: dmarc-stops-all-phishing
+  refs: [comptia-sy0-701, rfc-9989]
+- id: q-4.5-034
+  topics: [4.5/email-security/gateway]
+  lesson: 4.5-email-security#email-gateway
+  style: control-selection
+  difficulty: 2
+  seconds: 60
+  scenario: "A company wants to open attachments in an isolated environment before delivery, to check links, and to stop outgoing messages with customer data."
+  stem: "Where does this happen BEST?"
+  choices:
+    - { id: a, text: "In the email gateway", correct: true, why: "It stands between the internet and the mailboxes and examines both directions." }
+    - { id: b, text: "In the SPF record", why: "It is only a list of permitted servers.", tempting: "It belongs to email security.", when: "It is right for the question of who may send." }
+    - { id: c, text: "In the access list of the router", why: "It sees only addresses and ports of packets.", tempting: "All email passes through the router.", when: "It is right for rough filtering." }
+    - { id: d, text: "In the printer server", why: "It has nothing to do with email.", tempting: "Attachments are often printed.", when: "It is right for print jobs." }
+  explanation: "The gateway bundles many checks: sender, reputation, malware, links, data loss prevention. Suspicious messages go into quarantine and are checked there."
+  clues: ["'before delivery'", "'outgoing messages'"]
+  misconception: spf-dkim-dmarc
+  refs: [comptia-sy0-701]
+- id: q-4.5-035
+  topics: [4.5/operating-system-security/group-policy, 4.5/operating-system-security]
+  lesson: 4.5-operating-system-and-endpoint-security#group-policy
+  style: config-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "Domain policy: screen lock after 15 minutes.  \nOrganizational unit 'Reception': screen lock after 3 minutes.  \nNo policy is enforced."
+  stem: "After how many minutes does a computer in 'Reception' lock?"
+  choices:
+    - { id: a, text: "After 15 minutes, because the domain stands above the unit", why: "Higher policies are applied earlier and are overwritten.", tempting: "The domain sounds more important.", when: "It is right if the domain policy is enforced." }
+    - { id: b, text: "After 18 minutes, because the values are added", why: "Settings from several policies are never added.", tempting: "Both policies apply to the computer.", when: "It is not right for any setting." }
+    - { id: c, text: "After 3 minutes, because this policy is applied last", correct: true, why: "The order is local, site, domain, organizational unit." }
+    - { id: d, text: "Never, because the policies contradict each other", why: "The last one wins, so there is always a result.", tempting: "Contradictions cause errors in some systems.", when: "It is not right for Group Policy." }
+  explanation: "The last applied policy wins, and this is the one closest to the computer. An enforced policy cannot be overwritten. gpresult shows what really arrived."
+  clues: ["'no policy is enforced'"]
+  misconception: allow-any-convenience
+  refs: [comptia-sy0-701]
+- id: q-4.5-036
+  topics: [4.5/operating-system-security/group-policy]
+  lesson: 4.5-operating-system-and-endpoint-security#group-policy
+  style: control-selection
+  difficulty: 2
+  seconds: 60
+  scenario: "On 1,200 Windows computers in a domain, macros from the internet must be blocked, and users must not be able to change this permanently."
+  stem: "Which tool fits BEST?"
+  choices:
+    - { id: a, text: "An email to all users with instructions", why: "Users would have to do it themselves, and could change it.", tempting: "It reaches everybody at once.", when: "It is right for announcing the change." }
+    - { id: b, text: "Group Policy", correct: true, why: "It distributes the setting and applies it again regularly." }
+    - { id: c, text: "SELinux", why: "It is a protection mechanism for Linux systems.", tempting: "It also enforces central rules.", when: "It is right for Linux servers." }
+    - { id: d, text: "DMARC", why: "It is a policy for email domains.", tempting: "It also contains the word policy.", when: "It is right against forged senders." }
+  explanation: "Group Policy is the central tool for Windows settings in a domain. Changes by users are overwritten at the next application. For devices outside a domain, use cloud management."
+  clues: ["'Windows computers in a domain'"]
+  misconception: allow-any-convenience
+  refs: [comptia-sy0-701]
+- id: q-4.5-037
+  topics: [4.5/operating-system-security/selinux]
+  lesson: 4.5-operating-system-and-endpoint-security#selinux
+  style: scenario
+  difficulty: 3
+  seconds: 75
+  scenario: "An attacker has taken over a web server process on Linux. The process runs with high rights. Nevertheless, it cannot read the file with the password hashes."
+  stem: "Which protection is MOST likely responsible?"
+  choices:
+    - { id: a, text: "Group Policy", why: "It is a tool for computers with Windows.", tempting: "It also controls rights centrally.", when: "It is right for Windows computers in a domain." }
+    - { id: b, text: "The normal file permissions", why: "With high rights, the process could bypass them.", tempting: "They do limit access.", when: "It is right for a process with low rights." }
+    - { id: c, text: "The web filter", why: "It concerns visits to websites.", tempting: "The attack came over the web.", when: "It is right for users who surf." }
+    - { id: d, text: "SELinux in enforcing mode", correct: true, why: "The label of the process has no permission for this file, whatever the rights of the user are." }
+  explanation: "SELinux is mandatory access control: a central policy decides by labels. It limits the harm of a takeover. In permissive mode, the access would only have been recorded."
+  clues: ["'Linux'", "'runs with high rights'"]
+  misconception: selinux-turn-off
+  refs: [comptia-sy0-701]
+- id: q-4.5-038
+  topics: [4.5/operating-system-security/selinux]
+  lesson: 4.5-operating-system-and-endpoint-security#selinux
+  style: troubleshooting
+  difficulty: 3
+  seconds: 75
+  scenario: "After moving a website to a new folder, the web server on Linux can no longer read the files. The normal permissions are correct. The log names an SELinux violation because of a wrong label."
+  stem: "What is the BEST solution?"
+  choices:
+    - { id: a, text: "Correct the labels of the files", correct: true, why: "The cause is removed, and the protection remains active." }
+    - { id: b, text: "Turn off SELinux permanently", why: "It would solve the symptom and remove the protection.", tempting: "It is the most frequent advice on the internet.", when: "It is not suitable for a server on the internet." }
+    - { id: c, text: "Give all users full rights to the folder", why: "The normal permissions are not the problem.", tempting: "More rights often help with access problems.", when: "It is not suitable for a website." }
+    - { id: d, text: "Restart the server every hour", why: "The labels would still be wrong after each restart.", tempting: "A restart helps with some problems.", when: "It is right for loading a new configuration." }
+  explanation: "The log names the cause. Permissive mode can help during the search. After the correction, enforcing has to be active again."
+  clues: ["'because of a wrong label'"]
+  misconception: selinux-turn-off
+  refs: [comptia-sy0-701]
+- id: q-4.5-039
+  topics: [4.5/file-integrity-monitoring]
+  lesson: 4.5-operating-system-and-endpoint-security#file-integrity-monitoring
+  style: log-interpretation
+  difficulty: 4
+  seconds: 100
+  scenario: "CHANGED  /etc/ssh/sshd_config     09:14  user k.ward  ticket CHG-802  \nCHANGED  /usr/sbin/sshd           02:14  user root    no ticket  \nCHANGED  /var/log/messages        every minute        no ticket"
+  stem: "Which line needs attention FIRST, and why?"
+  choices:
+    - { id: a, text: "The first one, because the configuration of remote access was changed", why: "The change has a ticket and was made during working hours.", tempting: "It is a sensitive file.", when: "It is right if the ticket does not fit the change." }
+    - { id: b, text: "The third one, because it changes most often", why: "A log file grows constantly. It should not be monitored in this way.", tempting: "The frequency is conspicuous.", when: "It is right as a reason to adjust the monitoring." }
+    - { id: c, text: "The second one, because a program was replaced without approval", correct: true, why: "The program for remote logins may contain a back door." }
+    - { id: d, text: "None, because all changes were recorded", why: "Recording does not make a change harmless.", tempting: "The monitoring did its work.", when: "It is right if each line has an approved ticket." }
+  explanation: "File integrity monitoring becomes useful through the comparison with approved changes. Isolate the server, compare the file with the original, and look for the login at 02:14."
+  clues: ["'02:14'", "'no ticket'"]
+  misconception: fim-prevents
+  refs: [comptia-sy0-701]
+- id: q-4.5-040
+  topics: [4.5/file-integrity-monitoring]
+  lesson: 4.5-operating-system-and-endpoint-security#file-integrity-monitoring
+  style: definition
+  difficulty: 2
+  seconds: 45
+  scenario: "A tool calculates hashes of important system files each day and compares them with a stored reference."
+  stem: "What does this tool achieve?"
+  choices:
+    - { id: a, text: "It prevents every change to the files", why: "It only notices changes afterwards.", tempting: "It is a protective measure.", when: "It is right for write protection." }
+    - { id: b, text: "It reports changes to the files", correct: true, why: "A different hash means that the content is different." }
+    - { id: c, text: "It restores deleted files", why: "Restoring files requires a backup of their content.", tempting: "It knows the original state as a hash.", when: "It is right for a backup system." }
+    - { id: d, text: "It encrypts the files", why: "A hash cannot be turned back into content.", tempting: "Hashes belong to cryptography.", when: "It is right for file encryption." }
+  explanation: "This is file integrity monitoring, a detective control. The reference has to be stored safely. Otherwise, an attacker replaces it together with the file."
+  clues: ["'compares them with a stored reference'"]
+  misconception: fim-prevents
+  refs: [comptia-sy0-701]
+- id: q-4.5-041
+  topics: [4.5/dlp]
+  lesson: 4.5-operating-system-and-endpoint-security#data-loss-prevention-in-the-company
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "A publisher wants to prevent unpublished manuscripts from being copied to USB sticks at home. The laptops are rarely in the company network."
+  stem: "Which kind of DLP fits BEST?"
+  choices:
+    - { id: a, text: "Network DLP at the internet connection of the headquarters", why: "It does not see what happens at home on a USB stick.", tempting: "It examines email and uploads in the company.", when: "It is right for traffic that leaves the headquarters." }
+    - { id: b, text: "DLP on the endpoint", correct: true, why: "It controls copies, printing and uploads on the laptop itself, wherever it is." }
+    - { id: c, text: "DLP in the cloud storage", why: "It controls sharing there and not the USB connection.", tempting: "Manuscripts may also be there.", when: "It is right for files that are shared online." }
+    - { id: d, text: "DLP in the email gateway", why: "It examines messages and not copies to a stick.", tempting: "Email is a frequent way out.", when: "It is right for attachments." }
+  explanation: "DLP exists for endpoint, network and cloud. Choose the place where the data leaves. Group Policy can block USB storage in addition."
+  clues: ["'USB sticks at home'"]
+  misconception: dlp-stops-hackers
+  refs: [comptia-sy0-701]
+- id: q-4.5-042
+  topics: [4.5/endpoint-detection-and-response-extended-detection-and-response]
+  lesson: 4.5-operating-system-and-endpoint-security#endpoint-detection-and-response-and-xdr
+  style: log-interpretation
+  difficulty: 4
+  seconds: 100
+  scenario: "WINWORD.EXE starts powershell.exe (encoded command)  \npowershell.exe connects to 203.0.113.61:443  \nAll programs are signed by the manufacturer. Antivirus: no findings."
+  stem: "Which tool is meant to recognize this, and what is suspicious?"
+  choices:
+    - { id: a, text: "EDR, because the chain of programs is unusual", correct: true, why: "It judges the sequence of events, although each program is legitimate." }
+    - { id: b, text: "Antivirus with newer signatures, because PowerShell is malware", why: "PowerShell is a legitimate part of Windows.", tempting: "Attackers use it often.", when: "It is right for a file that is known to be harmful." }
+    - { id: c, text: "DLP, because the command is encoded", why: "DLP looks for sensitive data that leaves.", tempting: "An outgoing connection exists.", when: "It is right for customer data in an upload." }
+    - { id: d, text: "SPF, because the document came by email", why: "SPF checks the sending server of a message.", tempting: "Many attacks begin with an email.", when: "It is right for a forged sender." }
+  explanation: "This is an attack with existing tools. EDR records the chain and can isolate the computer. Group Policy can prevent office programs from starting command lines."
+  clues: ["'WINWORD.EXE starts powershell.exe'", "'no findings'"]
+  misconception: edr-vs-antivirus
+  refs: [comptia-sy0-701]
+- id: q-4.5-043
+  topics: [4.5/endpoint-detection-and-response-extended-detection-and-response]
+  lesson: 4.5-operating-system-and-endpoint-security#endpoint-detection-and-response-and-xdr
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  scenario: "A company wants to evaluate alerts from laptops, the mail system, the network and the cloud together, with ready-made connections and reactions from one platform."
+  stem: "Which term describes this BEST?"
+  choices:
+    - { id: a, text: "Antivirus", why: "It examines files on single computers.", tempting: "It is a part of many platforms.", when: "It is right for known malware." }
+    - { id: b, text: "EDR", why: "Its view is limited to endpoints such as laptops.", tempting: "It also records and reacts.", when: "It is right if only computers are meant." }
+    - { id: c, text: "FIM", why: "It reports changed files on single systems.", tempting: "It delivers useful signals.", when: "It is right for system files." }
+    - { id: d, text: "XDR", correct: true, why: "It extends detection and response beyond the endpoint to email, network and cloud." }
+  explanation: "E stands for endpoint, X for extended. XDR connects several areas, often from one manufacturer. A SIEM is broader and stores logs from all sources for a long time."
+  clues: ["'laptops, the mail system, the network and the cloud together'"]
+  misconception: edr-vs-antivirus
+  refs: [comptia-sy0-701]
+- id: q-4.5-044
+  topics: [4.5/user-behavior-analytics]
+  lesson: 4.5-operating-system-and-endpoint-security#user-behavior-analytics
+  style: control-selection
+  difficulty: 3
+  seconds: 75
+  scenario: "An employee who has given notice copies projects from other departments for weeks. His rights permit it. No malware is involved."
+  stem: "Which tool is MOST likely to notice this?"
+  choices:
+    - { id: a, text: "A signature-based IDS", why: "No known attack takes place, so no signature matches.", tempting: "It examines the internal traffic.", when: "It is right for known attack patterns." }
+    - { id: b, text: "A firewall", why: "All connections are permitted.", tempting: "The data moves through the network.", when: "It is right for connections that are forbidden." }
+    - { id: c, text: "User behavior analytics", correct: true, why: "It compares his behavior with his own past and with colleagues in the same role." }
+    - { id: d, text: "Network access control", why: "His laptop is known and healthy.", tempting: "It controls access.", when: "It is right for unknown devices." }
+  explanation: "Insiders have genuine rights, so only the behavior is conspicuous. A deviation is a reason to look and not proof. At the same time, check why his rights are so wide."
+  clues: ["'his rights permit it'", "'copies ... for weeks'"]
+  misconception: edr-vs-antivirus
+  refs: [comptia-sy0-701]
+- id: q-4.5-045
+  topics: [4.5/user-behavior-analytics]
+  lesson: 4.5-operating-system-and-endpoint-security#user-behavior-analytics
+  style: next-action
+  difficulty: 4
+  seconds: 90
+  scenario: "User behavior analytics reports: an accountant logged in from Denver at 09:00 and from Warsaw at 09:35. She is in the office in Denver."
+  stem: "What should the analyst do NEXT?"
+  choices:
+    - { id: a, text: "Block the account, and call the accountant", correct: true, why: "Nobody travels this distance in 35 minutes. The account is probably in foreign hands." }
+    - { id: b, text: "Wait for a third login to be sure", why: "The attacker could steal data in the meantime.", tempting: "More data gives more certainty.", when: "It is right for a weak signal without danger." }
+    - { id: c, text: "Delete the account permanently", why: "The accountant and the investigation still need it.", tempting: "The attacker would lose access.", when: "It is right for accounts of former employees after a period." }
+    - { id: d, text: "Accuse the accountant of sharing her password", why: "A stolen password is far more likely.", tempting: "The account belongs to her.", when: "It is a question for later, without prejudgment." }
+  explanation: "Impossible travel is a strong sign. First take away access, then clarify the cause: phishing, a stolen session, or a VPN exit in another country as a harmless explanation."
+  clues: ["35 minutes between two continents"]
+  misconception: edr-vs-antivirus
+  refs: [comptia-sy0-701]

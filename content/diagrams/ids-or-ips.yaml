@@ -1,0 +1,28 @@
+id: ids-or-ips
+title: Beside the traffic or in its path
+alt: Above, an IDS. Traffic flows from the internet through a switch to the server. The IDS receives a copy from the switch and raises an alert. Below, an IPS. Traffic flows from the internet through the IPS to the server. The IPS can stop the attack, and it can also stop legitimate traffic or fail.
+width: 760
+height: 380
+zones:
+  - { id: za, label: "IDS: A CAMERA", x: 8, y: 8, w: 744, h: 192 }
+  - { id: zb, label: "IPS: A GUARD AT THE DOOR", x: 8, y: 222, w: 744, h: 150 }
+nodes:
+  - { id: i1, label: "Internet", sub: "", x: 26, y: 46, w: 140, h: 50, tone: plain }
+  - { id: s1, label: "Switch", sub: "sends a copy", x: 290, y: 44, w: 160, h: 54, tone: plain }
+  - { id: w1, label: "Web server", sub: "", x: 586, y: 46, w: 150, h: 50, tone: one }
+  - { id: ids, label: "IDS", sub: "examines the copy", x: 290, y: 134, w: 160, h: 54, tone: accent }
+  - { id: al, label: "Alert", sub: "a person reacts", x: 586, y: 134, w: 150, h: 54, tone: three }
+  - { id: i2, label: "Internet", sub: "", x: 26, y: 272, w: 140, h: 50, tone: plain }
+  - { id: ips, label: "IPS", sub: "examines and decides", x: 290, y: 270, w: 160, h: 54, tone: accent }
+  - { id: w2, label: "Web server", sub: "", x: 586, y: 272, w: 150, h: 50, tone: one }
+edges:
+  - { id: a1, from: i1, to: s1 }
+  - { id: a2, from: s1, to: w1, label: "passes", labelAt: [518, 60] }
+  - { id: a3, from: s1, to: ids, dashed: true, label: "copy", labelAt: [394, 120] }
+  - { id: a4, from: ids, to: al }
+  - { id: b1, from: i2, to: ips }
+  - { id: b2, from: ips, to: w2, label: "only if clean", labelAt: [518, 286] }
+steps:
+  - { title: "1. IDS", text: "The traffic reaches the server. The IDS examines a copy and reports the attack.", show: [za, i1, a1, s1, a2, w1, a3, ids, a4, al] }
+  - { title: "2. IPS", text: "Every packet has to pass the IPS. It can stop the attack before it reaches the server.", show: [zb, i2, b1, ips, b2, w2] }
+  - { title: "3. The price", text: "A false alarm of an IDS costs time. A false alarm of an IPS interrupts legitimate work. If the IPS fails, the traffic stops or passes unchecked, depending on your choice.", show: [za, ids, al, zb, ips, w2] }

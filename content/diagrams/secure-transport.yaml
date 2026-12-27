@@ -1,0 +1,34 @@
+id: secure-transport
+title: Three ways to add encryption
+alt: Three rows. Implicit, the connection is encrypted from the first byte on its own port, such as 443 or 993. Explicit, the connection begins openly on the usual port, one side sends STARTTLS, and then encryption begins, so an attacker could delete the request. Tunnel, an old device speaks openly to a gateway, the tunnel is encrypted between two gateways, and the last part is open again.
+width: 760
+height: 360
+zones:
+  - { id: z1, label: "IMPLICIT", x: 8, y: 8, w: 744, h: 98 }
+  - { id: z2, label: "EXPLICIT: STARTTLS", x: 8, y: 122, w: 744, h: 98 }
+  - { id: z3, label: "TUNNEL", x: 8, y: 236, w: 744, h: 114 }
+nodes:
+  - { id: a1, label: "Client", sub: "", x: 24, y: 42, w: 110, h: 46, tone: plain }
+  - { id: a2, label: "Encrypted from the first byte", sub: "443, 993, 995, 636, 465", x: 230, y: 38, w: 290, h: 54, tone: two }
+  - { id: a3, label: "Server", sub: "", x: 624, y: 42, w: 110, h: 46, tone: plain }
+  - { id: b1, label: "Client", sub: "", x: 24, y: 156, w: 110, h: 46, tone: plain }
+  - { id: b2, label: "Open start", sub: "STARTTLS request", x: 190, y: 152, w: 166, h: 54, tone: four }
+  - { id: b3, label: "Encrypted", sub: "587, 25, 389", x: 402, y: 152, w: 166, h: 54, tone: two }
+  - { id: b4, label: "Server", sub: "", x: 624, y: 156, w: 110, h: 46, tone: plain }
+  - { id: c1, label: "Old device", sub: "FTP, Telnet", x: 24, y: 274, w: 120, h: 54, tone: four }
+  - { id: c2, label: "Gateway", sub: "", x: 208, y: 278, w: 100, h: 46, tone: accent }
+  - { id: c3, label: "Gateway", sub: "", x: 460, y: 278, w: 100, h: 46, tone: accent }
+  - { id: c4, label: "Server", sub: "", x: 624, y: 278, w: 110, h: 46, tone: plain }
+edges:
+  - { id: e1, from: a1, to: a2 }
+  - { id: e2, from: a2, to: a3 }
+  - { id: f1, from: b1, to: b2 }
+  - { id: f2, from: b2, to: b3 }
+  - { id: f3, from: b3, to: b4 }
+  - { id: g1, from: c1, to: c2, dashed: true, label: "open", labelAt: [176, 292] }
+  - { id: g2, from: c2, to: c3, label: "encrypted", labelAt: [384, 292] }
+  - { id: g3, from: c3, to: c4, dashed: true, label: "open", labelAt: [592, 292] }
+steps:
+  - { title: "1. Implicit", text: "Nothing is readable at any time. It is the simplest method, and it has its own port.", show: [z1, a1, e1, a2, e2, a3] }
+  - { title: "2. Explicit", text: "The conversation begins openly. If an attacker deletes the request, everything stays open. So encryption has to be required.", show: [z2, b1, f1, b2, f2, b3, f3, b4] }
+  - { title: "3. Tunnel", text: "An old device cannot change. The tunnel protects the long way. The open ends must be short and separated.", show: [z3, c1, g1, c2, g2, c3, g3, c4] }
