@@ -4,7 +4,7 @@
 
 ## Next task
 
-1. **Phase 7** (more labs and PBQs, then the content editor). See DEVELOPMENT_ROADMAP.md.
+1. **Phase 7** (twelve more labs, then the content editor). See DEVELOPMENT_ROADMAP.md.
 2. **Check the main journey on the hosted app**: read a section and mark it, answer questions, take a short exam, do a lab, and review cards. Only the owner can sign in there.
 
 ## Done
@@ -27,7 +27,7 @@
 
 ## Not done
 
-- 12 of 50 labs and 39 of 100 PBQs are still missing
+- 12 of 50 labs and 0 of 100 PBQs are still missing
 - AI tutor, content editor
 - Technical review by a qualified person
 
@@ -36,7 +36,7 @@
 | Check | Result |
 |---|---|
 | Content gates | Pass |
-| Unit, content and migration tests | 2193 of 2193 |
+| Unit, content and migration tests | 2232 of 2232 |
 | Database tests, real PostgreSQL, Supabase Auth and PostgREST | 21 of 21, with the same update guard and time limits as the hosted platform |
 | Browser tests, production build | 28 of 28 |
 | Types, lint, GitHub checks, Vercel build | Pass |
@@ -44,6 +44,6 @@
 
 ## Content coverage
 
-See CONTENT_COVERAGE.md, generated at every build. In short: 797 of 797 topics, 2,000 of 2,000 questions, 1,032 of 800 flashcards, 38 of 50 labs, 61 of 100 PBQs, 327 of 327 full acronym entries.
+See CONTENT_COVERAGE.md, generated at every build. In short: 797 of 797 topics, 2,000 of 2,000 questions, 1,032 of 800 flashcards, 38 of 50 labs, 100 of 100 PBQs, 327 of 327 full acronym entries.
 
 Problems: KNOWN_ISSUES.md.

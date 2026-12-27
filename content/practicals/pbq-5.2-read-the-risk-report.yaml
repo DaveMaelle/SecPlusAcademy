@@ -1,0 +1,213 @@
+id: pbq-5.2-read-the-risk-report
+kind: pbq
+objective: '5.2'
+title: Prepare the risk report for the board
+topics:
+- 5.2/risk-reporting
+- 5.2/risk-register
+- 5.2/risk-register/key-risk-indicators
+- 5.2/risk-register/risk-owners
+- 5.2/risk-register/risk-threshold
+- 5.2/risk-appetite
+- 5.2/risk-appetite/conservative
+- 5.2/risk-appetite/expansionary
+- 5.2/risk-tolerance
+- 5.2/risk-assessment
+- 5.2/risk-assessment/recurring
+- 5.2/risk-assessment/ad-hoc
+- 5.2/risk-assessment/continuous
+- 5.2/risk-assessment/one-time
+- 5.2/risk-analysis/likelihood
+- 5.2/risk-analysis/impact
+difficulty: 4
+minutes: 11
+goals:
+- Evaluate indicators against thresholds
+- Tell appetite, tolerance and threshold apart
+- Choose what the board has to see
+scenario: |
+  **Lanternfish Aquariums** runs four public aquariums. Tomorrow, the board has 15 minutes for risks.
+evidence:
+- type: table
+  title: Key risk indicators
+  columns:
+  - Indicator
+  - Threshold
+  - July
+  - August
+  - September
+  rows:
+  - - Accounts without a second factor
+    - 5%
+    - 9%
+    - 6%
+    - 3%
+  - - Servers with overdue updates
+    - 10%
+    - 4%
+    - 7%
+    - 9%
+  - - Failed backups
+    - 2%
+    - 1%
+    - 1%
+    - 6%
+  - - Open audit findings
+    - '15'
+    - '12'
+    - '12'
+    - '13'
+tasks:
+- kind: match
+  id: kri
+  title: Read the indicators
+  instructions: Assign the assessment for September.
+  guided: Value against threshold, and the direction.
+  hint: One of them is still permitted, and will not be for long.
+  points: 4
+  options:
+  - id: over
+    label: 'Above the threshold: action now'
+  - id: warn
+    label: 'Still below, but rising quickly: ask for the reason'
+  - id: good
+    label: Improved, and below the threshold
+  - id: calm
+    label: 'Stable: only observe'
+  items:
+  - id: i1
+    text: Accounts without a second factor
+    accept:
+    - good
+    why: From 9% to 3%.
+  - id: i2
+    text: Servers with overdue updates
+    accept:
+    - warn
+    why: '4, 7, 9: next month, the line will be crossed.'
+  - id: i3
+    text: Failed backups
+    accept:
+    - over
+    why: Three times the permitted value.
+  - id: i4
+    text: Open audit findings
+    accept:
+    - calm
+    why: Hardly any change.
+- kind: match
+  id: word
+  title: Which word fits?
+  instructions: Assign the term.
+  guided: General attitude, limit in one area, or a trigger?
+  hint: The number 2% triggers something.
+  points: 4
+  options:
+  - id: app
+    label: Risk appetite
+  - id: tol
+    label: Risk tolerance
+  - id: thr
+    label: Risk threshold
+  - id: own
+    label: Risk owner
+  items:
+  - id: i1
+    text: '"With animals and visitors, we take no avoidable risks."'
+    accept:
+    - app
+    why: A basic attitude, here a conservative one.
+  - id: i2
+    text: '"The ticket shop may be down for at most three hours a month."'
+    accept:
+    - tol
+    why: A measurable limit for one area.
+  - id: i3
+    text: '"From 2% failed backups on, the head of IT is informed."'
+    accept:
+    - thr
+    why: The point at which something happens.
+  - id: i4
+    text: '"Rosa Keller answers for the risk of a power failure."'
+    accept:
+    - own
+    why: A person with authority.
+- kind: match
+  id: kind
+  title: Which kind of assessment is it?
+  instructions: Assign the kind.
+  guided: Calendar, event, project, or always?
+  hint: Each one fits once.
+  points: 4
+  options:
+  - id: rec
+    label: Recurring
+  - id: adh
+    label: Ad hoc
+  - id: one
+    label: One-time
+  - id: con
+    label: Continuous
+  items:
+  - id: i1
+    text: Every January, all the risks are discussed
+    accept:
+    - rec
+    why: Fixed date.
+  - id: i2
+    text: A heat wave is forecast for next week
+    accept:
+    - adh
+    why: A current event.
+  - id: i3
+    text: Before the purchase of a fifth aquarium
+    accept:
+    - one
+    why: A single project.
+  - id: i4
+    text: Sensors evaluate water and technology day and night
+    accept:
+    - con
+    why: Without a break.
+- kind: select
+  id: page
+  title: What belongs on the one page for the board?
+  instructions: Select the THREE items.
+  guided: What must the board know or decide?
+  hint: Details stay in the appendix.
+  points: 3
+  choose: 3
+  options:
+  - id: o1
+    text: 'Failed backups: cause, owner, date, and the money that is needed'
+    correct: true
+    why: A decision is necessary.
+  - id: o2
+    text: The trend of overdue updates, with a forecast
+    correct: true
+    why: Warning before the line is crossed.
+  - id: o3
+    text: The five largest risks with their change since the last report
+    correct: true
+    why: The overview.
+  - id: o4
+    text: The list of all the servers with their update status
+    correct: false
+    why: This is for the operations team.
+  - id: o5
+    text: A screenshot of the backup program
+    correct: false
+    why: Nobody on the board can use it.
+solution: |
+  **September:** backups above the threshold (6% instead of 2%), updates rising quickly, second factor improved, findings stable.
+
+  **Terms:** appetite = attitude, tolerance = limit for an area, threshold = trigger.
+
+  The most common mistake in reports is completeness. The board needs **what, how bad, who, until when, what does it cost**.
+mistakes:
+- Reporting only values above the threshold and overlooking the trend
+- Mixing up appetite and tolerance
+- Showing the board technical details
+lessons:
+- 5.2-decide-on-risks
+- 5.2-identify-and-analyze-risks

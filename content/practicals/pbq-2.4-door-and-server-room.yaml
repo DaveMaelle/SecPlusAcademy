@@ -1,0 +1,144 @@
+id: pbq-2.4-door-and-server-room
+kind: pbq
+objective: '2.4'
+title: Attacks that you can touch
+topics:
+- 2.4/physical-attacks
+- 2.4/physical-attacks/brute-force
+- 2.4/physical-attacks/radio-frequency-identification-cloning
+- 2.4/physical-attacks/environmental
+- 2.4/malware-attacks/keylogger
+- 2.4/malware-attacks/logic-bomb
+- 2.4/malware-attacks/bloatware
+- 2.4/malware-attacks/rootkit
+- 2.4/indicators
+- 2.4/indicators/out-of-cycle-logging
+difficulty: 3
+minutes: 9
+goals:
+- Recognize physical attacks from door and sensor data
+- Assign rare kinds of malware
+scenario: |
+  On Monday, **Greystone Archive** finds a broken server and strange entries. The guard and the administrator bring their records.
+evidence:
+- type: log
+  title: Doors and sensors, Sunday
+  body: |
+    01:10  gate      badge 3301 in      (owner of 3301 was on a plane)
+    01:14  door 2    badge 3301 in
+    01:20  room S    lock forced, contact open 6 s
+    01:22  room S    air conditioning set to "heat, 95 F"
+    04:05  room S    temperature 122 F, server ARC-1 off
+tasks:
+- kind: match
+  id: ev
+  title: What happened?
+  instructions: Assign the kind of attack to each entry.
+  guided: Copy, force, or surroundings?
+  hint: The owner of the badge was somewhere else.
+  points: 3
+  options:
+  - id: rfid
+    label: Cloned badge
+  - id: bru
+    label: Physical brute force
+  - id: env
+    label: Environmental attack
+  - id: none
+    label: No attack
+  items:
+  - id: i1
+    text: 01:10 and 01:14
+    accept:
+    - rfid
+    why: The genuine badge was with its owner.
+  - id: i2
+    text: 01:20
+    accept:
+    - bru
+    why: The lock was broken by force.
+  - id: i3
+    text: 01:22
+    accept:
+    - env
+    why: The heat destroys the server without anybody touching it.
+- kind: match
+  id: ctl
+  title: Which control would have helped?
+  instructions: Assign one control to each step.
+  guided: Stop it, or notice it immediately?
+  hint: A sensor is of use only if somebody is called.
+  points: 3
+  options:
+  - id: pin
+    label: Badge plus PIN
+  - id: alm
+    label: Alarm to the guard for an open door contact at night
+  - id: tmp
+    label: Alarm at 85 F, and locked controls for the air conditioning
+  - id: cam
+    label: A sign "No entry"
+  items:
+  - id: i1
+    text: 01:10 and 01:14
+    accept:
+    - pin
+    why: The copied badge alone does not open anything.
+  - id: i2
+    text: 01:20
+    accept:
+    - alm
+    why: The guard would have been there within minutes.
+  - id: i3
+    text: 01:22 to 04:05
+    accept:
+    - tmp
+    why: Almost three hours were available.
+- kind: match
+  id: mal
+  title: Four finds on the other computers
+  instructions: Assign the kind of malware.
+  guided: Listens, waits, hides, or only annoys?
+  hint: One of them is harmless and unnecessary.
+  points: 4
+  options:
+  - id: key
+    label: Keylogger
+  - id: bomb
+    label: Logic bomb
+  - id: root
+    label: Rootkit
+  - id: blo
+    label: Bloatware
+  items:
+  - id: i1
+    text: A small plug between keyboard and computer in the reading room
+    accept:
+    - key
+    why: It records everything that is typed.
+  - id: i2
+    text: 'A script: "On December 24, delete /archive"'
+    accept:
+    - bomb
+    why: It waits for a date.
+  - id: i3
+    text: The task manager shows nothing, but the network shows connections
+    accept:
+    - root
+    why: The system hides something.
+  - id: i4
+    text: Twelve trial games on a new laptop
+    accept:
+    - blo
+    why: Nobody needs them, and they need updates.
+solution: |
+  **The story:** cloned badge (01:10), forced lock (01:20), heat as a weapon (01:22), failure of the server (04:05).
+
+  Each step had its own chance to be noticed: the badge of a traveler, an open door at night, a temperature that rose for almost three hours. **Alarms without a receiver are only entries.**
+mistakes:
+- Suspecting the owner of the badge at once
+- Treating the heat as a technical defect
+- Protecting only against digital attacks
+lessons:
+- 2.4-malware-and-physical-attacks
+- 2.4-indicators

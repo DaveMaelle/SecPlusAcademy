@@ -1,0 +1,188 @@
+id: pbq-3.4-plan-the-backups
+kind: pbq
+objective: '3.4'
+title: Plan the backups of three systems
+topics:
+- 3.4/backups
+- 3.4/backups/onsite-offsite
+- 3.4/backups/frequency
+- 3.4/backups/encryption
+- 3.4/backups/snapshots
+- 3.4/backups/recovery
+- 3.4/backups/replication
+- 3.4/backups/journaling
+- 3.4/site-considerations/geographic-dispersion
+- 3.4/testing
+difficulty: 4
+minutes: 12
+goals:
+- Derive the method from the requirement
+- Calculate storage and loss
+- Check a plan against the 3-2-1 rule
+scenario: |
+  **Tidewater Theater** has three systems and one shared requirement: after a fire, everything must be available again.
+evidence:
+- type: table
+  title: Requirements
+  columns:
+  - System
+  - May be lost
+  - Restore within
+  - Size
+  rows:
+  - - Ticket shop
+    - 5 minutes
+    - 1 hour
+    - 50 GB
+  - - File server
+    - 24 hours
+    - 1 day
+    - 2 TB
+  - - Costume archive (photos)
+    - 7 days
+    - 1 week
+    - 6 TB, grows by 100 GB a month
+- type: log
+  title: Present plan
+  body: |
+    copy 1: original on the server            theater, server room
+    copy 2: backup disk                       theater, server room
+    copy 3: snapshot on the server's storage  theater, server room
+    last restore test: never
+tasks:
+- kind: match
+  id: meth
+  title: Choose the method
+  instructions: Assign the method that fulfills the requirement at the lowest effort.
+  guided: How much may be lost?
+  hint: Five minutes cannot be reached with a nightly backup.
+  points: 3
+  options:
+  - id: jour
+    label: Daily backup plus a journal that is copied every few minutes
+  - id: night
+    label: Nightly backup
+  - id: week
+    label: Weekly backup
+  - id: snap
+    label: Snapshot on the same storage only
+  items:
+  - id: i1
+    text: Ticket shop
+    accept:
+    - jour
+    why: The journal closes the gap up to a few minutes.
+  - id: i2
+    text: File server
+    accept:
+    - night
+    why: At most 24 hours are lost.
+  - id: i3
+    text: Costume archive
+    accept:
+    - week
+    why: Seven days are permitted.
+- kind: match
+  id: calc
+  title: Calculate
+  instructions: Assign the right value.
+  guided: Full + 6 × change.
+  hint: The file server changes 40 GB a day.
+  points: 3
+  options:
+  - id: t224
+    label: 2.24 TB
+  - id: t14
+    label: 14 TB
+  - id: m18
+    label: 18 hours
+  - id: m6
+    label: 6 hours
+  items:
+  - id: i1
+    text: 'File server: one full backup on Sunday and six incremental ones of 40 GB each'
+    accept:
+    - t224
+    why: 2,000 + 240 GB.
+  - id: i2
+    text: 'File server: seven full backups'
+    accept:
+    - t14
+    why: 7 × 2 TB.
+  - id: i3
+    text: 'Backup at 01:00, failure at 19:00: what is lost?'
+    accept:
+    - m18
+    why: The time since the last backup.
+- kind: select
+  id: prob
+  title: What is wrong with the present plan?
+  instructions: Select the THREE serious problems.
+  guided: Fire, ransomware, belief.
+  hint: Three copies in one room burn together.
+  points: 3
+  choose: 3
+  options:
+  - id: o1
+    text: All the copies are in the same room
+    correct: true
+    why: A fire destroys everything.
+  - id: o2
+    text: No copy is protected from deletion
+    correct: true
+    why: Ransomware reaches the disk and the snapshot.
+  - id: o3
+    text: Nobody has ever tried a restore
+    correct: true
+    why: The backup is a hope and not a proof.
+  - id: o4
+    text: There are too few copies in total
+    correct: false
+    why: The number is right, and the places are wrong.
+  - id: o5
+    text: Snapshots are forbidden for theaters
+    correct: false
+    why: They are useful, only they are no backup.
+- kind: match
+  id: tst
+  title: Choose the test
+  instructions: Assign the test to each question.
+  guided: Talk, try, or switch over?
+  hint: One question can be answered at a table.
+  points: 3
+  options:
+  - id: tab
+    label: Tabletop exercise
+  - id: res
+    label: Restore of one system in a separate network
+  - id: fail
+    label: Failover test
+  items:
+  - id: i1
+    text: Does everybody know what to do after a fire?
+    accept:
+    - tab
+    why: Talk it through step by step.
+  - id: i2
+    text: Is the ticket shop really back within one hour?
+    accept:
+    - res
+    why: Restore with a stopwatch.
+  - id: i3
+    text: Does the second server of the shop take over by itself?
+    accept:
+    - fail
+    why: Switch off the first one.
+solution: |
+  **Method:** journal, nightly, weekly. **Storage:** 2.24 TB with incremental backups, 14 TB with full ones.
+
+  **3-2-1 rule:** three copies, two kinds of media, one at a different place. Today: one copy that cannot be changed or is offline. The present plan fulfills only the first number.
+
+  **Improvement:** copy 2 goes to a different city every night, encrypted, with a lock against deletion. The key is stored separately from it.
+mistakes:
+- Counting snapshots as a separate copy
+- Confusing the time of the restore with the loss of data
+- Storing the key next to the backup
+lessons:
+- 3.4-backups-testing-and-power
+- 3.4-availability-sites-and-capacity

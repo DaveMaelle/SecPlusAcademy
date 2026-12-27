@@ -1,0 +1,172 @@
+id: pbq-4.9-rebuild-the-night
+kind: pbq
+objective: '4.9'
+title: Rebuild a night from six lines
+topics:
+- 4.9/log-data
+- 4.9/log-data/firewall-logs
+- 4.9/log-data/application-logs
+- 4.9/log-data/endpoint-logs
+- 4.9/log-data/os-specific-security-logs
+- 4.9/log-data/network-logs
+- 4.9/log-data/metadata
+- 4.9/data-sources
+- 4.9/data-sources/packet-captures
+- 4.9/data-sources/vulnerability-scans
+difficulty: 4
+minutes: 11
+goals:
+- Convert times
+- Put events in order
+- Separate proof from conjecture
+scenario: |
+  At **Indigo Harbor Museum**, a picture file of an unpublished exhibition appeared on the internet. You have six lines from five systems.
+evidence:
+- type: log
+  title: Six lines (the web server writes UTC-5, all the others UTC)
+  body: |
+    (A) 04:31Z  firewall    allow 10.2.0.7 -> 203.0.113.18:443  out 310 MB
+    (B) 23:02   web server  POST /login user=curator2  200        (local time, UTC-5)
+    (C) 04:09Z  directory   curator2 added to group "Exhibition"  by curator2
+    (D) 04:20Z  endpoint    10.2.0.7  7z.exe a out.7z  D:\exhibition\*
+    (E) 04:01Z  mail        password reset link sent for curator2
+    (F) 04:44Z  directory   curator2 removed from group "Exhibition"
+tasks:
+- kind: match
+  id: tz
+  title: Convert
+  instructions: Assign the time in UTC.
+  guided: Local time plus five hours.
+  hint: 23:02 belongs to the evening before.
+  points: 3
+  options:
+  - id: u0402
+    label: 04:02Z
+  - id: u1802
+    label: 18:02Z
+  - id: u2802
+    label: 23:02Z
+  - id: u0401
+    label: 04:01Z
+  items:
+  - id: i1
+    text: Line B
+    accept:
+    - u0402
+    why: 23:02 + 5 hours is 04:02 on the next day.
+  - id: i2
+    text: Line E
+    accept:
+    - u0401
+    why: It is already in UTC.
+  - id: i3
+    text: One minute after E
+    accept:
+    - u0402
+    why: The link was used at once.
+- kind: order
+  id: night
+  title: Put the events in order
+  instructions: Use the converted times.
+  guided: First the mail, then the login.
+  hint: The packing comes before the sending.
+  points: 6
+  items:
+  - id: s1
+    text: Password reset link sent (E)
+    why: 04:01Z
+  - id: s2
+    text: Login as curator2 (B)
+    why: 04:02Z
+  - id: s3
+    text: The account gives itself access to the exhibition (C)
+    why: 04:09Z
+  - id: s4
+    text: The files are packed (D)
+    why: 04:20Z
+  - id: s5
+    text: 310 MB leave the house (A)
+    why: 04:31Z
+  - id: s6
+    text: The trace is wiped away (F)
+    why: 04:44Z
+- kind: match
+  id: prove
+  title: What is proven?
+  instructions: Assign the right word.
+  guided: What does a line show directly?
+  hint: A, D and the size fit together, and the content was encrypted.
+  points: 4
+  options:
+  - id: 'yes'
+    label: Proven by a line
+  - id: likely
+    label: Likely, supported by several lines
+  - id: 'no'
+    label: Not supported
+  items:
+  - id: i1
+    text: '"The account curator2 was added to the group at 04:09Z"'
+    accept:
+    - 'yes'
+    why: Line C.
+  - id: i2
+    text: '"The packed exhibition files were sent to 203.0.113.18"'
+    accept:
+    - likely
+    why: Same computer, right time, suitable size. The content is not visible.
+  - id: i3
+    text: '"The curator herself stole the files"'
+    accept:
+    - 'no'
+    why: Somebody else could have used the link in the mailbox.
+  - id: i4
+    text: '"Somebody wanted to hide the access"'
+    accept:
+    - likely
+    why: The removal at 04:44Z fits this.
+- kind: match
+  id: next
+  title: Who knows more?
+  instructions: Assign the source for each open question.
+  guided: Which system saw this?
+  hint: One question is about the way in, and one about the weakness.
+  points: 3
+  options:
+  - id: mail
+    label: 'Log of the mail system: who opened the message, and from where?'
+  - id: pcap
+    label: Packet capture of the network border
+  - id: scan
+    label: Last vulnerability scan of the web server
+  - id: cam
+    label: Camera of the museum shop
+  items:
+  - id: i1
+    text: Was the curator's mailbox in foreign hands?
+    accept:
+    - mail
+    why: The link was opened there.
+  - id: i2
+    text: Were exactly these files transferred?
+    accept:
+    - pcap
+    why: Only a capture shows amount and course in detail, and perhaps not even the content.
+  - id: i3
+    text: Could the portal be attacked in a different way as well?
+    accept:
+    - scan
+    why: It shows known weaknesses.
+solution: |
+  **Order (UTC):** 04:01 link, 04:02 login, 04:09 group, 04:20 packing, 04:31 sending, 04:44 cleaning up.
+
+  Without the conversion, the login would have been at 23:02, **five hours before** the link that made it possible. One wrong time zone turns every story upside down.
+
+  **In the report:** "The account curator2 ..." and "the evidence suggests ...". The next question goes to the mail system.
+mistakes:
+- Comparing local time with UTC
+- Equating the account with the curator
+- Calling something proven that is only likely
+lessons:
+- 4.9-log-data
+- 4.9-data-sources

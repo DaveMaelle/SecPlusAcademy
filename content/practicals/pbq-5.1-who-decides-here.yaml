@@ -1,0 +1,165 @@
+id: pbq-5.1-who-decides-here
+kind: pbq
+objective: '5.1'
+title: Who decides here?
+topics:
+- 5.1/types-of-governance-structures
+- 5.1/types-of-governance-structures/boards
+- 5.1/types-of-governance-structures/committees
+- 5.1/types-of-governance-structures/government-entities
+- 5.1/types-of-governance-structures/centralized-decentralized
+- 5.1/roles-and-responsibilities-for-systems-and-data
+- 5.1/roles-and-responsibilities-for-systems-and-data/owners
+- 5.1/roles-and-responsibilities-for-systems-and-data/controllers
+- 5.1/roles-and-responsibilities-for-systems-and-data/processors
+- 5.1/roles-and-responsibilities-for-systems-and-data/custodians-stewards
+- 5.1/external-considerations
+- 5.1/external-considerations/regulatory
+difficulty: 3
+minutes: 9
+goals:
+- Assign decisions to bodies and roles
+- Recognize controller and processor
+scenario: |
+  The clinic group **Sagebrush Health** has six clinics. Nobody knows who decides what. You sort the open questions of one week.
+tasks:
+- kind: match
+  id: body
+  title: Which body decides?
+  instructions: Assign the body.
+  guided: Direction, coordination, law, or daily work?
+  hint: One of them stands outside the company.
+  points: 4
+  options:
+  - id: board
+    label: Board of directors
+  - id: com
+    label: Security committee
+  - id: gov
+    label: Government authority
+  - id: team
+    label: IT operations
+  items:
+  - id: i1
+    text: Does the group accept a risk of $6 million?
+    accept:
+    - board
+    why: Money and direction belong at the top.
+  - id: i2
+    text: In what order do the six clinics introduce the new login?
+    accept:
+    - com
+    why: Coordination between several departments.
+  - id: i3
+    text: Which security measures are mandatory for patient data?
+    accept:
+    - gov
+    why: Laws and authorities set the minimum.
+  - id: i4
+    text: At what time is the server restarted?
+    accept:
+    - team
+    why: Daily work, within the rules.
+- kind: match
+  id: role
+  title: Which role does the person have?
+  instructions: Assign the role.
+  guided: Decides, implements, takes care of quality, or is affected?
+  hint: Storing is not owning.
+  points: 4
+  options:
+  - id: own
+    label: Data owner
+  - id: cus
+    label: Data custodian
+  - id: ste
+    label: Data steward
+  - id: sub
+    label: Data subject
+  items:
+  - id: i1
+    text: The medical director decides who may see findings
+    accept:
+    - own
+    why: He answers for their use.
+  - id: i2
+    text: The database administrator sets the rights and makes backups
+    accept:
+    - cus
+    why: She implements what was decided.
+  - id: i3
+    text: A documentation assistant makes sure that diagnoses are coded in the same way
+    accept:
+    - ste
+    why: Quality and meaning.
+  - id: i4
+    text: The patient Mr. Avila
+    accept:
+    - sub
+    why: The data is about him.
+- kind: match
+  id: cp
+  title: Controller or processor?
+  instructions: Assign the role under privacy law.
+  guided: Who decides on the purpose?
+  hint: A cloud provider can become a controller if it uses data for itself.
+  points: 3
+  options:
+  - id: con
+    label: Controller
+  - id: pro
+    label: Processor
+  items:
+  - id: i1
+    text: Sagebrush Health, for the patient files
+    accept:
+    - con
+    why: It decides what they are used for.
+  - id: i2
+    text: The laboratory software company that stores findings on behalf of the clinics
+    accept:
+    - pro
+    why: It works on instructions.
+  - id: i3
+    text: The same company, when it uses the findings for its own advertising
+    accept:
+    - con
+    why: A new purpose of its own, and without permission it is a violation.
+- kind: select
+  id: struct
+  title: Central or decentralized?
+  instructions: Select the TWO sentences that fit six similar clinics.
+  guided: The same where possible, local where necessary.
+  hint: One clinic has a radiation department.
+  points: 2
+  choose: 2
+  options:
+  - id: o1
+    text: One common minimum standard for all, set centrally
+    correct: true
+    why: Similar work, similar rules.
+  - id: o2
+    text: Local additions with approval, for example for the radiation department
+    correct: true
+    why: Special technology needs special rules.
+  - id: o3
+    text: Each clinic writes its own rules from the beginning
+    correct: false
+    why: Six times the work, and six kinds of gaps.
+  - id: o4
+    text: Head office decides on every single password reset
+    correct: false
+    why: This would stop the work.
+solution: |
+  **Body:** board = risk and direction, committee = coordination, authority = legal minimum, IT = operation.
+
+  **Role:** owner decides, custodian implements, steward cares for quality, subject is the person concerned.
+
+  A question without an address costs weeks. A page with "Who decides what?" is one of the most useful documents of a company.
+mistakes:
+- Letting IT decide on access to patient data
+- Regarding the provider as the owner because it stores the data
+- Taking every question to the board
+lessons:
+- 5.1-structures-and-roles
+- 5.1-policies-standards-procedures

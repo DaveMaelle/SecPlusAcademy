@@ -1,0 +1,191 @@
+id: pbq-1.1-close-the-gaps
+kind: pbq
+objective: '1.1'
+title: Close the gaps in a control plan
+topics:
+- 1.1/categories
+- 1.1/categories/technical
+- 1.1/categories/managerial
+- 1.1/categories/operational
+- 1.1/categories/physical
+- 1.1/control-types
+- 1.1/control-types/preventive
+- 1.1/control-types/deterrent
+- 1.1/control-types/detective
+- 1.1/control-types/corrective
+- 1.1/control-types/compensating
+- 1.1/control-types/directive
+difficulty: 3
+minutes: 10
+goals:
+- Classify existing controls
+- Find the missing type
+- Choose a control that fills the gap
+scenario: |
+  **Larkspur Watches** repairs expensive watches. After a theft, the insurer asks for the list of controls. You check whether something is missing.
+evidence:
+- type: table
+  title: Existing controls
+  columns:
+  - No.
+  - Control
+  rows:
+  - - C1
+    - Safe with a time lock for watches at night
+  - - C2
+    - 'Rule: no watch lies on a workbench after 6 p.m., signed by the owner'
+  - - C3
+    - 'Sign at the door: "Safe with time lock. No cash."'
+  - - C4
+    - A colleague counts the watches every evening
+  - - C5
+    - Firewall in front of the customer database
+tasks:
+- kind: table
+  id: sort
+  title: Classify the controls
+  instructions: Choose the category and the MAIN type for each control.
+  guided: 'First: who or what carries it out? Then: what is it for?'
+  hint: One control only influences the decision of a thief.
+  points: 10
+  rowHeader: Control
+  columns:
+  - id: cat
+    label: Category
+    options:
+    - id: tec
+      label: Technical
+    - id: man
+      label: Managerial
+    - id: ope
+      label: Operational
+    - id: phy
+      label: Physical
+  - id: typ
+    label: Type
+    options:
+    - id: pre
+      label: Preventive
+    - id: det
+      label: Detective
+    - id: dtr
+      label: Deterrent
+    - id: dir
+      label: Directive
+    - id: cor
+      label: Corrective
+  rows:
+  - id: r1
+    label: C1
+    accept:
+      cat:
+      - phy
+      typ:
+      - pre
+    why: A steel box that does not open at night.
+  - id: r2
+    label: C2
+    accept:
+      cat:
+      - man
+      typ:
+      - dir
+    why: A decision of the management that tells people what to do.
+  - id: r3
+    label: C3
+    accept:
+      cat:
+      - phy
+      typ:
+      - dtr
+    why: The sign stops nobody, but it makes the visit less attractive.
+  - id: r4
+    label: C4
+    accept:
+      cat:
+      - ope
+      typ:
+      - det
+    why: A person notices in the evening that something is missing.
+  - id: r5
+    label: C5
+    accept:
+      cat:
+      - tec
+      typ:
+      - pre
+    why: A system blocks connections.
+- kind: match
+  id: gap
+  title: Fill the gaps
+  instructions: Assign the best control to each finding.
+  guided: Notice at once? Repair? Replace?
+  hint: '"Every evening" can be too late.'
+  points: 3
+  options:
+  - id: cam
+    label: Motion alarm in the workshop at night
+  - id: bak
+    label: Tested backup of the customer database
+  - id: two
+    label: Weekly check of the counting lists by the accountant
+  - id: dog
+    label: Second sign at the door
+  items:
+  - id: i1
+    text: Nobody notices a burglary before the evening of the next day
+    accept:
+    - cam
+    why: A detective control that reports at once.
+  - id: i2
+    text: After an attack on the database, there is no way to restore it
+    accept:
+    - bak
+    why: The corrective control is missing.
+  - id: i3
+    text: Only one person can do the counting, so nobody checks him
+    accept:
+    - two
+    why: A compensating control for the missing separation of duties.
+- kind: select
+  id: ins
+  title: What does the insurer want to see?
+  instructions: Select the TWO best pieces of evidence that C4 really works.
+  guided: Evidence instead of promises.
+  hint: Paper with dates is worth more than a sentence.
+  points: 2
+  choose: 2
+  options:
+  - id: o1
+    text: The signed counting lists of the last three months
+    correct: true
+    why: They show that the control is carried out.
+  - id: o2
+    text: One case in which a difference was found and clarified
+    correct: true
+    why: It shows that the control has an effect.
+  - id: o3
+    text: A photo of the colleague
+    correct: false
+    why: It says nothing about the counting.
+  - id: o4
+    text: The sentence "We always count"
+    correct: false
+    why: This is a statement and not evidence.
+solution: |
+  | Control | Category | Type |
+  |---|---|---|
+  | C1 | Physical | Preventive |
+  | C2 | Managerial | Directive |
+  | C3 | Physical | Deterrent |
+  | C4 | Operational | Detective |
+  | C5 | Technical | Preventive |
+
+  **The gaps:** quick detection at night, a corrective control for the database, and a compensating one for the single person who counts. A row of preventive controls alone looks strong, until one of them fails.
+mistakes:
+- Mixing up category and type
+- Counting a sign as preventive
+- Seeing a control as effective because it is on a list
+lessons:
+- 1.1-control-categories
+- 1.1-control-types

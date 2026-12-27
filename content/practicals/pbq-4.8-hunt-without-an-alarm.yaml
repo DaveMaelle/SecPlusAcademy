@@ -1,0 +1,172 @@
+id: pbq-4.8-hunt-without-an-alarm
+kind: pbq
+objective: '4.8'
+title: Hunt without an alarm
+topics:
+- 4.8/threat-hunting
+- 4.8/root-cause-analysis
+- 4.8/process
+- 4.8/process/analysis
+- 4.8/process/containment
+- 4.8/process/eradication
+- 4.8/process/recovery
+- 4.8/process/lessons-learned
+- 4.8/testing
+- 4.8/testing/simulation
+- 4.8/training
+difficulty: 4
+minutes: 11
+goals:
+- Form a testable assumption
+- Evaluate search results
+- Pass from a hunt into an incident
+scenario: |
+  **Foxglove Observatory** has had no alarm for four months. "Either we are very good, or we see nothing," says the director. You begin a hunt.
+evidence:
+- type: table
+  title: Scheduled tasks that exist on only one computer
+  columns:
+  - Computer
+  - Task
+  - Starts
+  - Created
+  rows:
+  - - PC-14
+    - OneDriveSync
+    - C:\Program Files\...\sync.exe
+    - by the installation, 2024
+  - - PC-22
+    - TelescopeLog
+    - D:\tools\log.cmd
+    - by k.arden, in her work
+  - - SRV-2
+    - WinUpdateCheck
+    - C:\Users\Public\wuc.exe
+    - by svc_print, Oct 3, 02:12
+tasks:
+- kind: match
+  id: hyp
+  title: Which assumption can be tested?
+  instructions: Assign the judgment.
+  guided: Technique, data, result.
+  hint: '"Something is wrong" cannot be searched for.'
+  points: 4
+  options:
+  - id: good
+    label: Testable
+  - id: vague
+    label: Too vague
+  - id: know
+    label: This is an alarm, not a hunt
+  items:
+  - id: i1
+    text: '"Attackers use scheduled tasks to survive a restart. We look for tasks that exist on only one computer."'
+    accept:
+    - good
+    why: Technique, data and method are named.
+  - id: i2
+    text: '"There are certainly hackers somewhere."'
+    accept:
+    - vague
+    why: Where should one begin?
+  - id: i3
+    text: '"The antivirus program reports a file on PC-9."'
+    accept:
+    - know
+    why: There is a trace, so it is an investigation.
+  - id: i4
+    text: '"Stolen accounts log in at unusual hours. We compare logins of the last 90 days with the working hours."'
+    accept:
+    - good
+    why: The data exists, and the result is clear.
+- kind: match
+  id: find
+  title: Evaluate the finds
+  instructions: Assign the judgment.
+  guided: Name, place, creator, time.
+  hint: A print service does not create any update tasks.
+  points: 3
+  options:
+  - id: bad
+    label: Suspicious
+  - id: ok
+    label: Harmless, can be explained
+  - id: ask
+    label: Ask the user briefly
+  items:
+  - id: i1
+    text: PC-14
+    accept:
+    - ok
+    why: Known program, normal place.
+  - id: i2
+    text: PC-22
+    accept:
+    - ask
+    why: Probably her own tool, and one question clarifies it.
+  - id: i3
+    text: SRV-2
+    accept:
+    - bad
+    why: False name, public folder, service account, two in the morning.
+- kind: order
+  id: inc
+  title: The hunt becomes an incident
+  instructions: Put the next steps in order. Clarify the extent before you act, and close the way in before you restore.
+  guided: How far, stop, clean, back, learn.
+  hint: Other computers may have the same task.
+  points: 5
+  items:
+  - id: s1
+    text: Search for wuc.exe and svc_print on all the systems
+    why: How far does it go?
+  - id: s2
+    text: Isolate the affected systems, and close the account
+    why: At the same time, so that no way remains.
+  - id: s3
+    text: Remove the program, and close the gap of the print service
+    why: The cause disappears.
+  - id: s4
+    text: Restore SRV-2, and watch it closely
+    why: Back into operation.
+  - id: s5
+    text: Hold a meeting without blame, and turn the search into a rule
+    why: Next time, there will be an alarm.
+- kind: select
+  id: cause
+  title: What was the root cause?
+  instructions: Select the ONE best answer.
+  guided: Ask "why" until a process appears.
+  hint: Why did nobody notice it on October 3?
+  points: 1
+  choose: 1
+  options:
+  - id: o1
+    text: Service accounts were neither limited nor watched
+    correct: true
+    why: This explains the entry, the rights and the silence.
+  - id: o2
+    text: The file was called wuc.exe
+    correct: false
+    why: The name is a trace and not a cause.
+  - id: o3
+    text: An employee was not careful
+    correct: false
+    why: Nobody made a mistake with svc_print.
+  - id: o4
+    text: Bad luck
+    correct: false
+    why: Bad luck cannot be corrected.
+solution: |
+  **Testable:** technique + data + expected result. **The find:** WinUpdateCheck on SRV-2.
+
+  **Order:** determine the extent, isolate, remove, restore, learn.
+
+  Even without a hit, the hunt would have been worthwhile: afterwards, you know that the tasks of all the computers can be searched. The good search becomes a permanent rule, and the next hunt looks for something else.
+mistakes:
+- Hunting without an assumption
+- Deleting the suspicious task at once and warning the attacker
+- Ending the hunt without creating a new rule
+lessons:
+- 4.8-testing-and-hunting
+- 4.8-incident-process

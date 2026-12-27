@@ -1,0 +1,186 @@
+id: pbq-4.2-whose-is-it
+kind: pbq
+objective: '4.2'
+title: Bring order into an asset list
+topics:
+- 4.2/acquisition-procurement-process
+- 4.2/assignment-accounting
+- 4.2/assignment-accounting/ownership
+- 4.2/assignment-accounting/classification
+- 4.2/monitoring-asset-tracking
+- 4.2/monitoring-asset-tracking/inventory
+- 4.2/monitoring-asset-tracking/enumeration
+- 4.2/disposal-decommissioning/data-retention
+difficulty: 3
+minutes: 9
+goals:
+- Compare inventory and reality
+- Name owners and levels
+- Set requirements before buying
+scenario: |
+  **Persimmon Labs** has 90 employees and an asset list that nobody trusts. You compare it with a scan.
+evidence:
+- type: table
+  title: Inventory
+  columns:
+  - Device
+  - Owner
+  - Last seen
+  rows:
+  - - LT-20
+    - S. Marsh
+    - yesterday
+  - - LT-31
+    - (blank)
+    - 190 days ago
+  - - SRV-4
+    - J. Boone (left in May)
+    - today
+- type: log
+  title: Scan, today
+  body: |
+    LT-20    10.6.1.20   ok
+    SRV-4    10.6.9.4    ok
+    unknown  10.6.1.77   "Raspberry", up since 3 weeks, in the meeting room
+tasks:
+- kind: match
+  id: st
+  title: Judge the entries
+  instructions: Assign the judgment.
+  guided: In the list? In the network? With an owner?
+  hint: One device is only in the list, and one only in the network.
+  points: 4
+  options:
+  - id: fine
+    label: In order
+  - id: lost
+    label: Clarify whether it has been lost or stolen
+  - id: own
+    label: Works, but needs a new owner
+  - id: rogue
+    label: 'Unknown device: find it and disconnect it'
+  items:
+  - id: i1
+    text: LT-20
+    accept:
+    - fine
+    why: List and reality agree.
+  - id: i2
+    text: LT-31
+    accept:
+    - lost
+    why: Not seen for more than half a year, and nobody responsible.
+  - id: i3
+    text: SRV-4
+    accept:
+    - own
+    why: Its owner has left the company.
+  - id: i4
+    text: 10.6.1.77
+    accept:
+    - rogue
+    why: Nobody knows it, and it has been listening in the meeting room for three weeks.
+- kind: match
+  id: own
+  title: Owner and level
+  instructions: Assign the owner of the data.
+  guided: Business and not technology.
+  hint: IT is the custodian.
+  points: 3
+  options:
+  - id: hr
+    label: Head of HR
+  - id: dev
+    label: Head of development
+  - id: it
+    label: IT department
+  - id: mk
+    label: Head of marketing
+  items:
+  - id: i1
+    text: Personnel files on SRV-4
+    accept:
+    - hr
+    why: HR decides who may read them.
+  - id: i2
+    text: Drawings of the new sensor
+    accept:
+    - dev
+    why: Development knows their value.
+  - id: i3
+    text: Backups and patches of SRV-4
+    accept:
+    - it
+    why: This is the work of the custodian.
+- kind: select
+  id: buy
+  title: Buy 25 cameras for the laboratory
+  instructions: Select the THREE requirements that belong in the order.
+  guided: What cannot be corrected afterwards?
+  hint: The price is known already.
+  points: 3
+  choose: 3
+  options:
+  - id: o1
+    text: Updates for at least six years
+    correct: true
+    why: Without them, the cameras are a risk after a short time.
+  - id: o2
+    text: Own passwords, and encrypted transmission
+    correct: true
+    why: Factory passwords are known.
+  - id: o3
+    text: Information about where the pictures are stored
+    correct: true
+    why: 'Abroad or in a foreign cloud: this has to be known before.'
+  - id: o4
+    text: The favorite color of the laboratory manager
+    correct: false
+    why: It has no effect on security.
+  - id: o5
+    text: The number of the manufacturer's employees
+    correct: false
+    why: It says little about the product.
+- kind: match
+  id: keep
+  title: How long is it kept?
+  instructions: Assign the right action.
+  guided: Law, purpose, dispute.
+  hint: '"Forever" is not a period.'
+  points: 3
+  options:
+  - id: del
+    label: Delete now
+  - id: keep
+    label: Keep until the period ends
+  - id: hold
+    label: Stop the deletion
+  items:
+  - id: i1
+    text: 'Camera pictures after 30 days, rule: 30 days'
+    accept:
+    - del
+    why: The purpose has been fulfilled.
+  - id: i2
+    text: 'Invoices from last year, rule: 7 years'
+    accept:
+    - keep
+    why: The law demands it.
+  - id: i3
+    text: Emails about a contract that is being fought over in court
+    accept:
+    - hold
+    why: Legal hold comes before every period.
+solution: |
+  **Judgment:** LT-20 in order, LT-31 missing, SRV-4 without an owner, 10.6.1.77 unknown.
+
+  **Priority:** the unknown device in the meeting room first. Then LT-31: which data was on it, and was it encrypted?
+
+  An inventory is only as good as its comparison with reality. Do it automatically every night, and report the differences.
+mistakes:
+- Deleting LT-31 from the list so that it matches
+- Regarding IT as the owner of all data
+- Asking about updates only after the purchase
+lessons:
+- 4.2-acquire-and-track
+- 4.2-disposal

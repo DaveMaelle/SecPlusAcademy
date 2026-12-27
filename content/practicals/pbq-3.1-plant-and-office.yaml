@@ -1,0 +1,186 @@
+id: pbq-3.1-plant-and-office
+kind: pbq
+objective: '3.1'
+title: Connect a plant with an office
+topics:
+- 3.1/architecture-and-infrastructure-concepts/industrial-control-systems-supervisory-control-and-data-acquisition
+- 3.1/architecture-and-infrastructure-concepts/network-infrastructure
+- 3.1/architecture-and-infrastructure-concepts/network-infrastructure/physical-isolation
+- 3.1/architecture-and-infrastructure-concepts/network-infrastructure/physical-isolation/air-gapped
+- 3.1/architecture-and-infrastructure-concepts/network-infrastructure/logical-segmentation
+- 3.1/architecture-and-infrastructure-concepts/iot
+- 3.1/architecture-and-infrastructure-concepts/real-time-operating-system
+- 3.1/architecture-and-infrastructure-concepts/embedded-systems
+- 3.1/considerations/inability-to-patch
+- 3.1/considerations/availability
+difficulty: 4
+minutes: 11
+goals:
+- Identify special systems
+- Choose a separation for each connection
+- React without endangering the process
+scenario: |
+  **Cloverdale Dairy** wants to see the figures of its milk plant in the office. So far, the plant has had no connection to other networks.
+evidence:
+- type: table
+  title: Systems
+  columns:
+  - No.
+  - System
+  - Detail
+  rows:
+  - - P1
+    - Controller of the heating line
+    - Must react within 20 ms, updates only by the manufacturer
+  - - P2
+    - Control room
+    - Shows 140 values and sends commands to P1
+  - - P3
+    - Weighing scale with its own small computer
+    - Firmware from 2014
+  - - P4
+    - Thermometers with a cloud app
+    - Bought by the facility manager
+tasks:
+- kind: match
+  id: sys
+  title: Which kind of system is it?
+  instructions: Assign the term.
+  guided: Guaranteed time, overview, built in, or connected with a cloud?
+  hint: One of them has a time limit in milliseconds.
+  points: 4
+  options:
+  - id: rtos
+    label: Device with a real-time operating system
+  - id: scada
+    label: SCADA
+  - id: emb
+    label: Embedded system
+  - id: iot
+    label: IoT device
+  items:
+  - id: i1
+    text: P1
+    accept:
+    - rtos
+    why: The answer must come in time, always.
+  - id: i2
+    text: P2
+    accept:
+    - scada
+    why: Collects values from everywhere, and controls.
+  - id: i3
+    text: P3
+    accept:
+    - emb
+    why: A computer that is built into a device for one task.
+  - id: i4
+    text: P4
+    accept:
+    - iot
+    why: A thing with sensors and an internet connection.
+- kind: match
+  id: con
+  title: Choose the connection
+  instructions: Assign the solution for each wish.
+  guided: What may never happen?
+  hint: Figures shall go out, and nothing shall come in.
+  points: 4
+  options:
+  - id: diode
+    label: Data diode from the plant to the office
+  - id: jump
+    label: Access on request through a jump server with recording
+  - id: own
+    label: Own IoT network, without a way to the plant
+  - id: 'no'
+    label: No connection
+  items:
+  - id: i1
+    text: The office wants to see production figures
+    accept:
+    - diode
+    why: Data goes out, and commands cannot come in.
+  - id: i2
+    text: The manufacturer maintains P1 twice a year
+    accept:
+    - jump
+    why: Open only then, approved and recorded.
+  - id: i3
+    text: P4 talks to its cloud
+    accept:
+    - own
+    why: The thermometers have no business in the plant network.
+  - id: i4
+    text: The office wants to change the temperature of P1 from home
+    accept:
+    - 'no'
+    why: Nobody needs this, and a mistake could spoil the milk or injure somebody.
+- kind: select
+  id: scan
+  title: What is allowed during production?
+  instructions: Select the TWO safe activities.
+  guided: Listen instead of asking.
+  hint: Old controllers can crash because of a scan.
+  points: 2
+  choose: 2
+  options:
+  - id: o1
+    text: Listening to the traffic with a passive sensor
+    correct: true
+    why: It sends nothing to the machines.
+  - id: o2
+    text: Reading the existing plans and lists of devices
+    correct: true
+    why: Paper does not disturb anything.
+  - id: o3
+    text: A quick vulnerability scan of all the addresses
+    correct: false
+    why: P1 and P3 could stop.
+  - id: o4
+    text: Installing the newest updates on P1
+    correct: false
+    why: Only the manufacturer may do so, and only during a standstill.
+- kind: match
+  id: alarm
+  title: At 10 a.m., P2 shows signs of malware
+  instructions: Assign the priority.
+  guided: People and product first.
+  hint: '"Pull the plug" is not the first idea here.'
+  points: 3
+  options:
+  - id: one
+    label: First
+  - id: two
+    label: Second
+  - id: three
+    label: Third
+  items:
+  - id: i1
+    text: Clarify with the operators whether the line can be run by hand
+    accept:
+    - one
+    why: Safety and process.
+  - id: i2
+    text: Separate P2 from the network after the switch to manual operation
+    accept:
+    - two
+    why: Now the isolation does no harm.
+  - id: i3
+    text: Secure evidence, and clean P2
+    accept:
+    - three
+    why: As soon as the process is stable.
+solution: |
+  **Terms:** P1 real-time system, P2 SCADA, P3 embedded system, P4 IoT device.
+
+  **Connections:** a diode for figures, a jump server for maintenance, an own network for the thermometers, and no way for commands from outside.
+
+  In a plant, the order is: people, process, evidence, cleaning. An air gap does not survive a wish for figures, unless somebody plans the way with care.
+mistakes:
+- Connecting the plant and the office with an ordinary firewall rule "for now"
+- Scanning controllers during production
+- Switching off the control room without asking the operators
+lessons:
+- 3.1-networks-and-special-systems
+- 3.1-choosing-an-architecture

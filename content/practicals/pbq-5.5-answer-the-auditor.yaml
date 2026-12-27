@@ -1,0 +1,186 @@
+id: pbq-5.5-answer-the-auditor
+kind: pbq
+objective: '5.5'
+title: Answer the auditor
+topics:
+- 5.5/internal
+- 5.5/internal/compliance
+- 5.5/internal/audit-committee
+- 5.5/internal/self-assessments
+- 5.5/external
+- 5.5/external/regulatory
+- 5.5/external/examinations
+- 5.5/external/independent-third-party-audit
+- 5.5/attestation
+difficulty: 4
+minutes: 10
+goals:
+- Judge evidence
+- Tell kinds of audits apart
+- Handle findings
+scenario: |
+  **Coppermine Credit Union** is being examined. The auditor wants evidence for the rule: "Access of leavers is removed on the last working day."
+evidence:
+- type: table
+  title: Sample of the auditor
+  columns:
+  - Employee
+  - Last day
+  - Account closed
+  rows:
+  - - Ada Finch
+    - March 3
+    - March 3, 17:10
+  - - Ben Osgood
+    - April 9
+    - April 9, 16:45
+  - - Cleo Marsh
+    - May 20
+    - June 2, 09:30
+  - - Dev Anand
+    - June 11
+    - (still open)
+tasks:
+- kind: match
+  id: samp
+  title: Evaluate the sample
+  instructions: Assign the result.
+  guided: Compare the dates.
+  hint: One case is still a danger today.
+  points: 4
+  options:
+  - id: ok
+    label: Rule fulfilled
+  - id: late
+    label: Violation, already corrected
+  - id: open
+    label: Violation, act immediately
+  items:
+  - id: i1
+    text: Ada Finch
+    accept:
+    - ok
+    why: The same day.
+  - id: i2
+    text: Ben Osgood
+    accept:
+    - ok
+    why: The same day.
+  - id: i3
+    text: Cleo Marsh
+    accept:
+    - late
+    why: Thirteen days late.
+  - id: i4
+    text: Dev Anand
+    accept:
+    - open
+    why: The account can still be used.
+- kind: match
+  id: ev
+  title: How strong is the evidence?
+  instructions: Assign the strength.
+  guided: Who made it, and can it be checked?
+  hint: A screenshot can be made in a minute.
+  points: 3
+  options:
+  - id: str
+    label: Strong
+  - id: mid
+    label: Weak
+  - id: non
+    label: No evidence
+  items:
+  - id: i1
+    text: Export from the directory with times, compared with the HR system
+    accept:
+    - str
+    why: Two independent sources.
+  - id: i2
+    text: Undated screenshot of an account list
+    accept:
+    - mid
+    why: When was it made, and by whom?
+  - id: i3
+    text: '"We have always done it this way"'
+    accept:
+    - non
+    why: A statement.
+- kind: match
+  id: kind
+  title: Which kind of examination is it?
+  instructions: Assign the kind.
+  guided: Who examines, and who has asked for it?
+  hint: One of them examines itself.
+  points: 4
+  options:
+  - id: self
+    label: Self-assessment
+  - id: intr
+    label: Internal audit
+  - id: third
+    label: Independent third-party audit
+  - id: reg
+    label: Regulatory examination
+  items:
+  - id: i1
+    text: The IT team fills in a checklist about its own work
+    accept:
+    - self
+    why: Quick, but not independent.
+  - id: i2
+    text: The company's audit department examines IT and reports to the audit committee
+    accept:
+    - intr
+    why: Inside the company, outside the team.
+  - id: i3
+    text: A business customer demands a report by an auditing company
+    accept:
+    - third
+    why: Neutral, on the basis of a contract.
+  - id: i4
+    text: The banking authority announces its visit by law
+    accept:
+    - reg
+    why: Nobody can refuse.
+- kind: select
+  id: react
+  title: What do you do about the findings?
+  instructions: Select the THREE right steps.
+  guided: Close, look further, correct the cause.
+  hint: The sample had four names, and the company had 60 leavers.
+  points: 3
+  choose: 3
+  options:
+  - id: o1
+    text: Close Dev Anand's account now, and check its use since June 11
+    correct: true
+    why: The danger comes first.
+  - id: o2
+    text: Check all the 60 leavers of the year
+    correct: true
+    why: Half of the sample was wrong.
+  - id: o3
+    text: Connect the HR system with the directory, so that it happens automatically
+    correct: true
+    why: The cause is manual work.
+  - id: o4
+    text: Change the date of Cleo Marsh to May 20
+    correct: false
+    why: This would be forgery.
+  - id: o5
+    text: Ask the auditor for a different sample
+    correct: false
+    why: The cases exist, whether he sees them or not.
+solution: |
+  **Sample:** two fulfilled, one late, one open. A rate of 50% is not an accident.
+
+  **Order:** remove the danger, determine the extent, correct the cause, inform the auditor openly.
+
+  An attestation such as "all accounts are closed on time" must not be signed today. After the correction and a new check, it can be.
+mistakes:
+- Explaining the finding away
+- Correcting only the names in the sample
+- Changing records afterwards
+lessons:
+- 5.5-audits-and-attestation

@@ -1,0 +1,211 @@
+id: pbq-3.3-label-the-shelf
+kind: pbq
+objective: '3.3'
+title: Classify the data of a small company
+topics:
+- 3.3/data-types
+- 3.3/data-types/trade-secret
+- 3.3/data-types/intellectual-property
+- 3.3/data-types/legal-information
+- 3.3/data-types/financial-information
+- 3.3/data-types/regulated
+- 3.3/data-types/human-and-non-human-readable
+- 3.3/data-classifications
+- 3.3/data-classifications/public
+- 3.3/data-classifications/private
+- 3.3/data-classifications/confidential
+- 3.3/data-classifications/restricted
+- 3.3/data-classifications/critical
+- 3.3/data-classifications/sensitive
+difficulty: 3
+minutes: 9
+goals:
+- Determine type and classification separately
+- Derive handling rules
+scenario: |
+  **Juniper & Finch Perfumes** has never classified its data. You begin with seven examples.
+evidence:
+- type: table
+  title: Levels of the company
+  columns:
+  - Level
+  - Meaning
+  rows:
+  - - Public
+    - May be seen by everybody
+  - - Internal
+    - For all employees
+  - - Confidential
+    - For a team, a leak would do harm
+  - - Restricted
+    - For named persons only, a leak would do severe harm
+tasks:
+- kind: table
+  id: cls
+  title: Type and level
+  instructions: Choose the type and the level.
+  guided: 'Type: what is it about? Level: how bad would a leak be?'
+  hint: The recipe is the heart of the company.
+  points: 12
+  rowHeader: Data
+  columns:
+  - id: ty
+    label: Type
+    options:
+    - id: sec
+      label: Trade secret
+    - id: fin
+      label: Financial information
+    - id: leg
+      label: Legal information
+    - id: reg
+      label: Regulated personal data
+    - id: non
+      label: Ordinary information
+  - id: lv
+    label: Level
+    options:
+    - id: pub
+      label: Public
+    - id: int
+      label: Internal
+    - id: con
+      label: Confidential
+    - id: res
+      label: Restricted
+  rows:
+  - id: r1
+    label: Recipe of the best-selling perfume
+    accept:
+      ty:
+      - sec
+      lv:
+      - res
+    why: Known to three people, and it has to stay this way.
+  - id: r2
+    label: Price list on the website
+    accept:
+      ty:
+      - non
+      lv:
+      - pub
+    why: Made for everybody.
+  - id: r3
+    label: Sick notes of the employees
+    accept:
+      ty:
+      - reg
+      lv:
+      - con
+      - res
+    why: Health data. Only the HR team needs it.
+  - id: r4
+    label: Plans for the canteen's opening hours
+    accept:
+      ty:
+      - non
+      lv:
+      - int
+    why: No harm, but no business of strangers either.
+  - id: r5
+    label: Letters of the lawyer about a dispute
+    accept:
+      ty:
+      - leg
+      lv:
+      - con
+      - res
+    why: The other side must not see them.
+  - id: r6
+    label: Salary payments of last month
+    accept:
+      ty:
+      - fin
+      lv:
+      - con
+    why: Accounting only.
+- kind: match
+  id: crit
+  title: Confidential or critical?
+  instructions: Assign the main need for protection.
+  guided: Must it stay secret, or must it always be available and right?
+  hint: One of them is public and still critical.
+  points: 4
+  options:
+  - id: sec
+    label: Secrecy
+  - id: ava
+    label: Availability and correctness
+  - id: both
+    label: Both
+  items:
+  - id: i1
+    text: The control values of the filling machine
+    accept:
+    - ava
+    why: Wrong values spoil whole batches.
+  - id: i2
+    text: The recipe
+    accept:
+    - sec
+    why: The competition must not learn it.
+  - id: i3
+    text: The customer database of the online shop
+    accept:
+    - both
+    why: Without it, nothing is sold, and a leak harms customers.
+  - id: i4
+    text: The emergency phone numbers on the website
+    accept:
+    - ava
+    why: Everybody may see them, and they must be right.
+- kind: match
+  id: rule
+  title: Handling rules
+  instructions: Assign the rule to the level.
+  guided: The higher the level, the fewer the people.
+  hint: A rule must be possible in everyday life.
+  points: 4
+  options:
+  - id: free
+    label: No rules for sharing
+  - id: emp
+    label: Not to outsiders
+  - id: team
+    label: Only within the team, encrypted when sent
+  - id: name
+    label: Only named persons, with a log, no copies
+  items:
+  - id: i1
+    text: Public
+    accept:
+    - free
+    why: That is its purpose.
+  - id: i2
+    text: Internal
+    accept:
+    - emp
+    why: The simplest rule.
+  - id: i3
+    text: Confidential
+    accept:
+    - team
+    why: The way and the group are limited.
+  - id: i4
+    text: Restricted
+    accept:
+    - name
+    why: Every access can be traced.
+solution: |
+  **Two questions, two answers:** the type says what the data is about and which laws apply. The level says how it is handled.
+
+  "Critical" is a third view: what must not fail or be wrong? The emergency numbers are public and critical.
+
+  Four levels are enough. With each additional one, the number of mistakes grows.
+mistakes:
+- Regarding "financial" as a level
+- Marking everything as restricted
+- Forgetting that public data can be manipulated
+lessons:
+- 3.3-data-types-and-classifications
+- 3.3-protecting-data

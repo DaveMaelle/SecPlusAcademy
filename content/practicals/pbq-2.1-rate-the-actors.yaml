@@ -1,0 +1,164 @@
+id: pbq-2.1-rate-the-actors
+kind: pbq
+objective: '2.1'
+title: Which actors matter for whom?
+topics:
+- 2.1/threat-actors
+- 2.1/threat-actors/nation-state
+- 2.1/threat-actors/unskilled-attacker
+- 2.1/threat-actors/hacktivist
+- 2.1/threat-actors/insider-threat
+- 2.1/threat-actors/organized-crime
+- 2.1/threat-actors/shadow-it
+- 2.1/attributes-of-actors
+- 2.1/attributes-of-actors/resources-funding
+- 2.1/attributes-of-actors/level-of-sophistication-capability
+difficulty: 3
+minutes: 9
+goals:
+- Judge which actors fit an organization
+- Choose the first control from the most likely actor
+scenario: |
+  Three organizations ask the consultancy **Hartwell Advisors** for a short threat profile.
+evidence:
+- type: table
+  title: Organizations
+  columns:
+  - Name
+  - Business
+  rows:
+  - - Oakline Bakery
+    - 14 employees, online orders, one accountant
+  - - Meridian Sensors
+    - Develops navigation parts for ships, two public research projects
+  - - Paws First
+    - Animal rescue, publicly criticizes a fur company, volunteers with their own cloud tools
+tasks:
+- kind: match
+  id: who
+  title: The most interesting actor
+  instructions: Assign the actor who has a special reason for each organization.
+  guided: Who wants exactly this organization?
+  hint: Mass attacks hit all three. Look for the special one.
+  points: 3
+  options:
+  - id: org
+    label: Organized crime with forged invoices
+  - id: nat
+    label: Nation-state
+  - id: hac
+    label: Opponents who want to silence it in public
+  - id: esp
+    label: Unskilled attacker with a scanner
+  items:
+  - id: i1
+    text: Oakline Bakery
+    accept:
+    - org
+    why: Little protection, real money, one person who pays.
+  - id: i2
+    text: Meridian Sensors
+    accept:
+    - nat
+    why: Technology for ships is of strategic interest.
+  - id: i3
+    text: Paws First
+    accept:
+    - hac
+    why: The dispute makes it a target for the other side.
+- kind: table
+  id: rate
+  title: Rate the attributes
+  instructions: Choose the typical level for each actor.
+  guided: Money and patience on the one hand, knowledge on the other.
+  hint: One of them uses what others have built.
+  points: 6
+  rowHeader: Actor
+  columns:
+  - id: res
+    label: Resources
+    options:
+    - id: lo
+      label: Low
+    - id: hi
+      label: High
+  - id: cap
+    label: Capability
+    options:
+    - id: lo
+      label: Low
+    - id: hi
+      label: High
+  rows:
+  - id: r1
+    label: Nation-state
+    accept:
+      res:
+      - hi
+      cap:
+      - hi
+    why: Budget, staff and time.
+  - id: r2
+    label: Unskilled attacker
+    accept:
+      res:
+      - lo
+      cap:
+      - lo
+    why: Finished tools, and quick success or none.
+  - id: r3
+    label: Organized crime
+    accept:
+      res:
+      - hi
+      cap:
+      - hi
+    why: A business that buys what it does not know itself.
+- kind: match
+  id: first
+  title: The first control
+  instructions: Assign the control with the greatest effect.
+  guided: Fit it to the actor, not to the news.
+  hint: The volunteers are not malicious.
+  points: 4
+  options:
+  - id: call
+    label: Phone call before changing account numbers
+  - id: seg
+    label: Separate the development network, and watch outgoing data
+  - id: tool
+    label: Offer approved cloud tools, and collect the data there
+  - id: ddos
+    label: Protection against overload, and strong logins for social media
+  items:
+  - id: i1
+    text: Oakline Bakery
+    accept:
+    - call
+    why: It stops the most likely attack, and costs nothing.
+  - id: i2
+    text: Meridian Sensors
+    accept:
+    - seg
+    why: The plans are the target.
+  - id: i3
+    text: Paws First, against its opponents
+    accept:
+    - ddos
+    why: Website and accounts are the voice of the organization.
+  - id: i4
+    text: Paws First, against its shadow IT
+    accept:
+    - tool
+    why: The need is real, so an official solution helps.
+solution: |
+  A threat profile begins with the question **"Who would have a reason?"** and not with the most dangerous attacker.
+
+  Simple mass attacks concern everybody. So the basics (updates, second factor, backups) come first in all three organizations, and then the special control from the table.
+mistakes:
+- Preparing every small company for a nation-state
+- Treating volunteers with their own tools as attackers
+- Overlooking invoice fraud because it needs no technology
+lessons:
+- 2.1-threat-actors
+- 2.1-motivations

@@ -1,0 +1,198 @@
+id: pbq-3.1-cloud-bill-and-gaps
+kind: pbq
+objective: '3.1'
+title: Read a cloud inventory
+topics:
+- 3.1/architecture-and-infrastructure-concepts/cloud
+- 3.1/architecture-and-infrastructure-concepts/cloud/responsibility-matrix
+- 3.1/architecture-and-infrastructure-concepts/cloud/third-party-vendors
+- 3.1/architecture-and-infrastructure-concepts/infrastructure-as-code
+- 3.1/architecture-and-infrastructure-concepts/serverless
+- 3.1/architecture-and-infrastructure-concepts/containerization
+- 3.1/architecture-and-infrastructure-concepts/virtualization
+- 3.1/considerations/cost
+- 3.1/considerations/patch-availability
+difficulty: 4
+minutes: 11
+goals:
+- Assign responsibility by service
+- Find risks in an inventory
+- Calculate wasted money
+scenario: |
+  The start-up **Wild Aster Maps** has grown quickly. Nobody has an overview of its cloud account any more. You create the first inventory.
+evidence:
+- type: table
+  title: Inventory
+  columns:
+  - No.
+  - Item
+  - Detail
+  rows:
+  - - K1
+    - Virtual server "web-old"
+    - No visitors for 7 months, $210 a month, no updates
+  - - K2
+    - Database as a service
+    - Backups on, reachable from 0.0.0.0/0
+  - - K3
+    - Function "resize"
+    - 'Role: may do everything in the account'
+  - - K4
+    - Containers "tiles"
+    - Image from an unknown publisher, runs as root
+  - - K5
+    - Mail and office as finished software
+    - 41 users, 6 of them have left the company
+tasks:
+- kind: match
+  id: resp
+  title: Who has to act?
+  instructions: Assign the responsible side.
+  guided: Which layer does the provider look after?
+  hint: '"Settings" always belong to the customer.'
+  points: 5
+  options:
+  - id: us
+    label: Wild Aster Maps
+  - id: prov
+    label: The provider
+  items:
+  - id: i1
+    text: Operating system updates on K1
+    accept:
+    - us
+    why: 'A rented virtual server: everything above the hardware is the customer''s job.'
+  - id: i2
+    text: Updates of the database program in K2
+    accept:
+    - prov
+    why: The service includes them.
+  - id: i3
+    text: Who may reach K2
+    accept:
+    - us
+    why: A setting of the customer.
+  - id: i4
+    text: Operating system below the function K3
+    accept:
+    - prov
+    why: With serverless, nobody sees it.
+  - id: i5
+    text: Accounts of the six former employees in K5
+    accept:
+    - us
+    why: Only the company knows who has left.
+- kind: match
+  id: fix
+  title: Correct the findings
+  instructions: Assign the correction.
+  guided: Remove, narrow, replace.
+  hint: One finding saves money at the same time.
+  points: 5
+  options:
+  - id: del
+    label: Switch off and delete after a last backup
+  - id: net
+    label: Permit only the web servers as the source
+  - id: role
+    label: Role with rights for one storage area only
+  - id: img
+    label: Own checked image, without root
+  - id: 'off'
+    label: Close accounts, and connect the login with the directory
+  items:
+  - id: i1
+    text: K1
+    accept:
+    - del
+    why: Nobody needs it, and it is full of gaps.
+  - id: i2
+    text: K2
+    accept:
+    - net
+    why: The whole internet can knock at present.
+  - id: i3
+    text: K3
+    accept:
+    - role
+    why: Whoever takes over the function has the whole account today.
+  - id: i4
+    text: K4
+    accept:
+    - img
+    why: Unknown origin plus root is a bad pair.
+  - id: i5
+    text: K5
+    accept:
+    - 'off'
+    why: Next time, it happens by itself.
+- kind: match
+  id: calc
+  title: Calculate
+  instructions: Assign the right value.
+  guided: Months × price.
+  hint: Seven months have passed.
+  points: 3
+  options:
+  - id: a1470
+    label: $1,470
+  - id: a2520
+    label: $2,520
+  - id: a210
+    label: $210
+  - id: a3990
+    label: $3,990
+  items:
+  - id: i1
+    text: Money spent on K1 since the last visitor
+    accept:
+    - a1470
+    why: 7 × 210.
+  - id: i2
+    text: Saving in the next twelve months
+    accept:
+    - a2520
+    why: 12 × 210.
+  - id: i3
+    text: Both together
+    accept:
+    - a3990
+    why: 1,470 + 2,520.
+- kind: select
+  id: prevent
+  title: How does it stay in order?
+  instructions: Select the TWO measures with a lasting effect.
+  guided: Rules that work without anybody remembering them.
+  hint: An inventory is out of date after a week.
+  points: 2
+  choose: 2
+  options:
+  - id: o1
+    text: Every resource needs an owner and an end date, otherwise it is not created
+    correct: true
+    why: Forgotten things cannot come into being.
+  - id: o2
+    text: New resources only through reviewed code
+    correct: true
+    why: Roles with all rights and open databases are noticed in the review.
+  - id: o3
+    text: A meeting once a year in which everybody tells what he has created
+    correct: false
+    why: Too rare, and people forget.
+  - id: o4
+    text: A larger budget for the cloud
+    correct: false
+    why: It hides the problem.
+solution: |
+  **Responsibility:** the provider looks after the service's own software. Access, roles, data, users and rented servers are the customer's.
+
+  **Money:** 7 × $210 = $1,470 for nothing, and $2,520 a year saved.
+
+  The five findings have one common cause: anybody could create anything, and nobody had to clean up. Code with a review, owner tags and end dates solve this for the future.
+mistakes:
+- Regarding the provider as responsible for open databases
+- Leaving old servers running because they cost "only" $210
+- Giving functions all rights because it works at once
+lessons:
+- 3.1-cloud-and-deployment-models
+- 3.1-choosing-an-architecture

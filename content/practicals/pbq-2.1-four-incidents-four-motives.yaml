@@ -1,0 +1,196 @@
+id: pbq-2.1-four-incidents-four-motives
+kind: pbq
+objective: '2.1'
+title: Four incidents, four motives
+topics:
+- 2.1/motivations
+- 2.1/motivations/data-exfiltration
+- 2.1/motivations/espionage
+- 2.1/motivations/service-disruption
+- 2.1/motivations/blackmail
+- 2.1/motivations/financial-gain
+- 2.1/motivations/philosophical-political-beliefs
+- 2.1/motivations/revenge
+- 2.1/threat-actors
+- 2.1/threat-actors/nation-state
+- 2.1/threat-actors/hacktivist
+- 2.1/threat-actors/insider-threat
+- 2.1/threat-actors/organized-crime
+- 2.1/attributes-of-actors/internal-external
+difficulty: 4
+minutes: 11
+goals:
+- Derive actor and motive from evidence
+- Tell certain facts from assumptions
+scenario: |
+  The regional security center **Four Rivers CERT** compares four incidents of last month. You prepare the summary.
+evidence:
+- type: table
+  title: Evidence
+  columns:
+  - Case
+  - What was found
+  rows:
+  - - '1'
+    - 'University: research data on batteries copied over 11 months, no demand, tools made for this network'
+  - - '2'
+    - 'Trucking company: 80 servers encrypted, support chat, price $400,000, data offered for sale'
+  - - '3'
+    - 'Oil company: website replaced with a slogan, action announced in public, nothing copied'
+  - - '4'
+    - 'Print shop: all templates deleted at 18:40 with the login of a man dismissed at 16:00'
+tasks:
+- kind: table
+  id: actor
+  title: Who, and why?
+  instructions: Choose the most likely actor and motive.
+  guided: Time, demand, publicity, access.
+  hint: A person who wants attention behaves differently from one who avoids it.
+  points: 8
+  rowHeader: Case
+  columns:
+  - id: who
+    label: Actor
+    options:
+    - id: nat
+      label: Nation-state
+    - id: org
+      label: Organized crime
+    - id: hac
+      label: Hacktivist
+    - id: ins
+      label: Insider
+    - id: uns
+      label: Unskilled attacker
+  - id: mot
+    label: Motive
+    options:
+    - id: esp
+      label: Espionage
+    - id: fin
+      label: Financial gain
+    - id: bel
+      label: Beliefs
+    - id: rev
+      label: Revenge
+    - id: cha
+      label: Chaos
+  rows:
+  - id: r1
+    label: '1'
+    accept:
+      who:
+      - nat
+      mot:
+      - esp
+    why: Patience, own tools, and knowledge in place of money.
+  - id: r2
+    label: '2'
+    accept:
+      who:
+      - org
+      mot:
+      - fin
+    why: A business with service and price.
+  - id: r3
+    label: '3'
+    accept:
+      who:
+      - hac
+      mot:
+      - bel
+    why: A slogan and publicity.
+  - id: r4
+    label: '4'
+    accept:
+      who:
+      - ins
+      mot:
+      - rev
+    why: Two hours after the dismissal, with valid rights.
+- kind: match
+  id: fact
+  title: Fact or assumption?
+  instructions: Assign the right word to each sentence of the draft report.
+  guided: What does a log or a file show, and what do we conclude?
+  hint: '"Because" often introduces an assumption.'
+  points: 4
+  options:
+  - id: fact
+    label: Fact
+  - id: ass
+    label: Assumption
+  items:
+  - id: i1
+    text: '"Templates were deleted at 18:40 with the account p.hale."'
+    accept:
+    - fact
+    why: The log shows it.
+  - id: i2
+    text: '"P. Hale deleted the templates."'
+    accept:
+    - ass
+    why: Somebody else could have used his login.
+  - id: i3
+    text: '"The attack in case 1 came from country X, because the addresses are there."'
+    accept:
+    - ass
+    why: Attackers use addresses in other countries.
+  - id: i4
+    text: '"The attackers in case 2 demanded $400,000."'
+    accept:
+    - fact
+    why: The demand is in the message.
+- kind: match
+  id: prevent
+  title: Which control would have helped MOST?
+  instructions: Assign one control to each case.
+  guided: Look at the way the attack took.
+  hint: Case 4 is about time.
+  points: 4
+  options:
+  - id: 'off'
+    label: Close the account before the conversation
+  - id: dlp
+    label: Watch unusual outgoing amounts over a long time
+  - id: bck
+    label: Backups that cannot be deleted, and segments
+  - id: web
+    label: Quick restore of the website, and strong logins for editors
+  items:
+  - id: i1
+    text: Case 1
+    accept:
+    - dlp
+    why: Eleven months of small amounts leave a pattern.
+  - id: i2
+    text: Case 2
+    accept:
+    - bck
+    why: Then encryption is no longer a lever.
+  - id: i3
+    text: Case 3
+    accept:
+    - web
+    why: The damage is small if the page is back quickly.
+  - id: i4
+    text: Case 4
+    accept:
+    - 'off'
+    why: Two hours were enough.
+solution: |
+  | Case | Actor | Motive |
+  |---|---|---|
+  | 1 | Nation-state | Espionage |
+  | 2 | Organized crime | Financial gain |
+  | 3 | Hacktivist | Beliefs |
+  | 4 | Insider | Revenge |
+
+  All four are **probabilities**. A report says "the account p.hale" and "evidence suggests". This protects innocent people, and also your own credibility.
+mistakes:
+- Naming a country because of IP addresses
+- Equating account and person
+- Regarding every attack as an attack for money
+lessons:
+- 2.1-motivations
+- 2.1-threat-actors

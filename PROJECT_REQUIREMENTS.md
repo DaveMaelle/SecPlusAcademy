@@ -11,7 +11,7 @@ A condensed record of what was asked for. The order of priorities is: educationa
 | Lessons | All 797 topics, textbook depth, with examples, diagrams, comparisons, checks, summary, sources | 797 topics |
 | Questions | 2,000 or more: 240 / 440 / 360 / 560 / 400 by domain, mostly level 3 and 4, a reason for every choice | 2,000 |
 | Labs | 50 or more, in guided, independent and assessment mode | 38 |
-| PBQs | 100 or more, with partial credit and alternative answers | 61 |
+| PBQs | 100 or more, with partial credit and alternative answers | 100 |
 | Flashcards | 800 or more, FSRS or SM-2, plus personal cards | 1,032 engine done |
 | Acronyms | All 327 with a full entry, quizzes both ways | All listed, 327 full |
 | Exam modes | Study, certification, challenge, domain, objective, custom, weak areas, fresh, marathon | Done |

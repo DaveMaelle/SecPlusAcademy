@@ -1,0 +1,192 @@
+id: pbq-3.3-follow-the-customer-file
+kind: pbq
+objective: '3.3'
+title: Follow a customer file for one day
+topics:
+- 3.3/general-data-considerations
+- 3.3/general-data-considerations/data-states
+- 3.3/general-data-considerations/data-states/data-at-rest
+- 3.3/general-data-considerations/data-states/data-in-transit
+- 3.3/general-data-considerations/data-states/data-in-use
+- 3.3/general-data-considerations/data-sovereignty
+- 3.3/methods-to-secure-data
+- 3.3/methods-to-secure-data/encryption
+- 3.3/methods-to-secure-data/masking
+- 3.3/methods-to-secure-data/tokenization
+- 3.3/methods-to-secure-data/permission-restrictions
+- 3.3/data-classifications/confidential
+- 3.3/data-types/regulated
+difficulty: 4
+minutes: 10
+goals:
+- Recognize data states
+- Find unprotected stations
+- Choose a method for each station
+scenario: |
+  You follow the file "customers.csv" of **Marigold Travel** through one working day. It contains names, passport numbers and card numbers.
+evidence:
+- type: log
+  title: The way of the file
+  body: |
+    08:00  stored on the laptop, disk encrypted, laptop switched off
+    08:30  opened in the train, screen visible to neighbors
+    09:10  sent by FTP to the server "agency-1"
+    09:11  stored on agency-1, no encryption, folder readable for "Everyone"
+    11:00  call center sees complete card numbers
+    18:00  copied to a cloud storage, region: unknown
+tasks:
+- kind: table
+  id: state
+  title: State and protection
+  instructions: Choose the state, and whether the file is protected there.
+  guided: Stored, moving, or being used?
+  hint: At two stations, the file is protected by nothing.
+  points: 10
+  rowHeader: Time
+  columns:
+  - id: st
+    label: State
+    options:
+    - id: rest
+      label: At rest
+    - id: tran
+      label: In transit
+    - id: use
+      label: In use
+  - id: ok
+    label: Protected?
+    options:
+    - id: y
+      label: 'Yes'
+    - id: n
+      label: 'No'
+  rows:
+  - id: r1
+    label: 08:00
+    accept:
+      st:
+      - rest
+      ok:
+      - y
+    why: Encrypted disk, laptop off.
+  - id: r2
+    label: 08:30
+    accept:
+      st:
+      - use
+      ok:
+      - n
+    why: On the screen, everything is readable.
+  - id: r3
+    label: 09:10
+    accept:
+      st:
+      - tran
+      ok:
+      - n
+    why: FTP sends in plain text.
+  - id: r4
+    label: 09:11
+    accept:
+      st:
+      - rest
+      ok:
+      - n
+    why: No encryption, and rights for everybody.
+  - id: r5
+    label: '11:00'
+    accept:
+      st:
+      - use
+      ok:
+      - n
+    why: More is shown than the work requires.
+- kind: match
+  id: fix
+  title: Choose the method
+  instructions: Assign the best correction.
+  guided: One method for each station.
+  hint: The call center needs only four digits.
+  points: 6
+  options:
+  - id: filt
+    label: Privacy filter, and no confidential work in the train
+  - id: sftp
+    label: SFTP or HTTPS
+  - id: acl
+    label: Encryption, and rights for the agency team only
+  - id: mask
+    label: Show only the last four digits
+  - id: tok
+    label: Store tokens of the payment provider and no card numbers
+  - id: reg
+    label: Fix the region in the contract and by policy
+  items:
+  - id: i1
+    text: 08:30
+    accept:
+    - filt
+    why: Technology helps little here, and habit helps a lot.
+  - id: i2
+    text: 09:10
+    accept:
+    - sftp
+    why: The way is encrypted.
+  - id: i3
+    text: 09:11
+    accept:
+    - acl
+    why: Two gaps, two parts of the correction.
+  - id: i4
+    text: '11:00'
+    accept:
+    - mask
+    why: Enough to compare, too little to steal.
+  - id: i5
+    text: '18:00'
+    accept:
+    - reg
+    why: Otherwise, nobody knows which law applies.
+  - id: i6
+    text: The question why the file contains card numbers at all
+    accept:
+    - tok
+    why: What is not there cannot be lost.
+- kind: select
+  id: min
+  title: What is the best long-term change?
+  instructions: Select the ONE best answer.
+  guided: Fewer stations, less data.
+  hint: A file on a journey always finds a gap.
+  points: 1
+  choose: 1
+  options:
+  - id: o1
+    text: The employees work in the booking system, and the file is no longer exported
+    correct: true
+    why: Then five of six stations disappear.
+  - id: o2
+    text: The file gets a longer name
+    correct: false
+    why: The name protects nothing.
+  - id: o3
+    text: The file is sent twice, in case it gets lost
+    correct: false
+    why: This doubles the danger.
+  - id: o4
+    text: The file is printed and taken along
+    correct: false
+    why: Paper is not encrypted.
+solution: |
+  **States:** at rest (08:00, 09:11, 18:00), in use (08:30, 11:00), in transit (09:10).
+
+  Only the first station was protected. "Our laptops are encrypted" was true, and it helped for exactly half an hour.
+
+  **The best correction** is not a sixth method, but no file: people work where the data lives.
+mistakes:
+- Believing that disk encryption protects the file everywhere
+- Encrypting the way and forgetting the target folder
+- Protecting data that nobody needs
+lessons:
+- 3.3-protecting-data
+- 3.3-data-types-and-classifications

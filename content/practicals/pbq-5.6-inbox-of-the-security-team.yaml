@@ -1,0 +1,190 @@
+id: pbq-5.6-inbox-of-the-security-team
+kind: pbq
+objective: '5.6'
+title: The security team's inbox
+topics:
+- 5.6/phishing
+- 5.6/phishing/recognizing-a-phishing-attempt
+- 5.6/phishing/responding-to-reported-suspicious-messages
+- 5.6/anomalous-behavior-recognition
+- 5.6/anomalous-behavior-recognition/risky
+- 5.6/anomalous-behavior-recognition/unexpected
+- 5.6/anomalous-behavior-recognition/unintentional
+- 5.6/user-guidance-and-training
+- 5.6/user-guidance-and-training/insider-threat
+- 5.6/reporting-and-monitoring
+- 5.6/reporting-and-monitoring/recurring
+- 5.6/user-guidance-and-training/social-engineering
+difficulty: 3
+minutes: 9
+goals:
+- Judge reported messages
+- Classify behavior
+- Evaluate a campaign
+scenario: |
+  It is Tuesday at **Cloudberry Toys**. The mailbox "Report suspicious things" contains seven messages.
+evidence:
+- type: table
+  title: Reported messages
+  columns:
+  - No.
+  - Sender and content
+  rows:
+  - - Q1
+    - '"Cloudberry HR" <hr@cloudberry-benefits.example>: "Confirm your salary data by noon"'
+  - - Q2
+    - news@toyfair.example, the newsletter that the user ordered in May
+  - - Q3
+    - A known customer, attachment "Order.html", which asks for the mail password
+- type: table
+  title: Practice campaigns, 400 people each
+  columns:
+  - Campaign
+  - Clicked
+  - Reported
+  - First report
+  rows:
+  - - Spring
+    - '48'
+    - '20'
+    - after 4 hours
+  - - Autumn
+    - '44'
+    - '132'
+    - after 6 minutes
+tasks:
+- kind: match
+  id: msg
+  title: Judge the messages
+  instructions: Assign the judgment.
+  guided: Domain, request, expectation.
+  hint: A known sender can have been hacked.
+  points: 3
+  options:
+  - id: ph
+    label: Phishing
+  - id: leg
+    label: Harmless
+  - id: acc
+    label: Phishing from a hacked genuine mailbox
+  items:
+  - id: i1
+    text: Q1
+    accept:
+    - ph
+    why: A foreign domain, and time pressure.
+  - id: i2
+    text: Q2
+    accept:
+    - leg
+    why: Ordered and expected.
+  - id: i3
+    text: Q3
+    accept:
+    - acc
+    why: The sender is genuine, and an order never asks for a password.
+- kind: order
+  id: resp
+  title: Q1 reached 180 people, and 4 entered their data
+  instructions: Put the steps in order. First the people whose data is gone, then everybody else.
+  guided: Where is the attacker already inside?
+  hint: A thank-you is the last step, but it must not be missing.
+  points: 5
+  items:
+  - id: s1
+    text: Reset the 4 passwords, and end the sessions
+    why: The attacker may be logged in.
+  - id: s2
+    text: Delete the message from all the 180 mailboxes
+    why: Nobody else should click.
+  - id: s3
+    text: Block the domain and the address of the page
+    why: For late clicks and mobile devices.
+  - id: s4
+    text: Inform all the employees briefly
+    why: One sentence, one picture, one number.
+  - id: s5
+    text: Thank the person who reported it
+    why: This way, the next report comes as well.
+- kind: match
+  id: beh
+  title: Classify the behavior
+  instructions: Assign the kind of behavior.
+  guided: Does he know the rule? Did he want it? Does it fit him?
+  hint: One of them could be a stolen account.
+  points: 3
+  options:
+  - id: risk
+    label: Risky
+  - id: unin
+    label: Unintentional
+  - id: unex
+    label: Unexpected
+  items:
+  - id: i1
+    text: A designer sends plans to his private mail, "because it is quicker", although he knows the rule
+    accept:
+    - risk
+    why: Knowingly, without bad intention.
+  - id: i2
+    text: An assistant sends the price list to the wrong Mr. Baker
+    accept:
+    - unin
+    why: A mistake.
+  - id: i3
+    text: The account of the janitor downloads 600 engineering drawings
+    accept:
+    - unex
+    why: It does not fit his work at all.
+- kind: match
+  id: camp
+  title: Evaluate the campaigns
+  instructions: Assign the value or judgment.
+  guided: Share = number ÷ 400.
+  hint: The clicks tell only half of the story.
+  points: 4
+  options:
+  - id: p5
+    label: 5%
+  - id: p33
+    label: 33%
+  - id: p11
+    label: 11%
+  - id: big
+    label: Much better, because an attack is noticed after minutes
+  - id: bad
+    label: No progress
+  items:
+  - id: i1
+    text: Share of reports in spring
+    accept:
+    - p5
+    why: 20 of 400.
+  - id: i2
+    text: Share of reports in autumn
+    accept:
+    - p33
+    why: 132 of 400.
+  - id: i3
+    text: Share of clicks in autumn
+    accept:
+    - p11
+    why: 44 of 400.
+  - id: i4
+    text: Overall judgment
+    accept:
+    - big
+    why: The clicks have hardly changed, but the defense begins four hours earlier.
+solution: |
+  **Messages:** Q1 phishing, Q2 harmless, Q3 phishing from a hacked mailbox. The customer should be informed by phone.
+
+  **Reaction:** accounts, mailboxes, blocking, information, thanks.
+
+  **Campaign:** 12% and 11% clicks look like standstill. 5% and 33% reports are a different company.
+mistakes:
+- Trusting Q3 because of the known sender
+- Beginning with a mail to everybody while the attacker is logged in
+- Measuring only clicks
+lessons:
+- 5.6-phishing-and-anomalous-behavior
+- 5.6-awareness-program

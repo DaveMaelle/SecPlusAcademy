@@ -1,0 +1,188 @@
+id: pbq-5.5-read-the-test-report
+kind: pbq
+objective: '5.5'
+title: Read a penetration test report
+topics:
+- 5.5/penetration-testing
+- 5.5/penetration-testing/partially-known-environment
+- 5.5/penetration-testing/unknown-environment
+- 5.5/penetration-testing/known-environment
+- 5.5/penetration-testing/reconnaissance
+- 5.5/penetration-testing/reconnaissance/passive
+- 5.5/penetration-testing/reconnaissance/active
+- 5.5/penetration-testing/offensive
+- 5.5/penetration-testing/defensive
+- 5.5/penetration-testing/integrated
+- 5.5/penetration-testing/physical
+- 5.5/external/assessment
+difficulty: 4
+minutes: 11
+goals:
+- Recognize the phases and the knowledge of a test
+- Turn an attack path into measures
+scenario: |
+  **Nightjar Airlines** has received the report of its first penetration test. You prepare it for the management.
+evidence:
+- type: log
+  title: Attack path from the report
+  body: |
+    Day 1   job offers name the products "GateOne" and "SkyDesk"
+    Day 1   port scan of 198.51.100.0/27: GateOne login page found
+    Day 2   GateOne: login with the factory password
+    Day 3   from there: file share "IT", readable for everybody
+    Day 3   file "servers.xlsx" with an administrator password
+    Day 4   administrator on 74 servers, test ended as agreed
+    The testers were given: the company's name.
+tasks:
+- kind: match
+  id: phase
+  title: Read the path
+  instructions: Assign the term.
+  guided: Did packets go to the company?
+  hint: Job offers are on a foreign website.
+  points: 4
+  options:
+  - id: pas
+    label: Passive reconnaissance
+  - id: act
+    label: Active reconnaissance
+  - id: exp
+    label: Entry through a weakness
+  - id: lat
+    label: Spread inside the network
+  items:
+  - id: i1
+    text: Job offers
+    accept:
+    - pas
+    why: The company notices nothing.
+  - id: i2
+    text: Port scan
+    accept:
+    - act
+    why: The company's systems receive packets.
+  - id: i3
+    text: Factory password on GateOne
+    accept:
+    - exp
+    why: The first door.
+  - id: i4
+    text: From the file share to 74 servers
+    accept:
+    - lat
+    why: One stolen password, many systems.
+- kind: match
+  id: env
+  title: How much did the testers know?
+  instructions: Assign the kind of environment.
+  guided: Name, account, or everything?
+  hint: Look at the last line of the log.
+  points: 3
+  options:
+  - id: unk
+    label: Unknown environment
+  - id: par
+    label: Partially known environment
+  - id: kno
+    label: Known environment
+  items:
+  - id: i1
+    text: This test
+    accept:
+    - unk
+    why: Only the name.
+  - id: i2
+    text: 'Next test: with an ordinary employee account'
+    accept:
+    - par
+    why: Some knowledge.
+  - id: i3
+    text: Test of the booking app with source code and plans
+    accept:
+    - kno
+    why: Complete knowledge.
+- kind: match
+  id: fix
+  title: One measure for each step
+  instructions: Assign the measure.
+  guided: Each step was a chance to stop it.
+  hint: Which one would have been the cheapest?
+  points: 5
+  options:
+  - id: pw
+    label: Change factory passwords before the start
+  - id: acl
+    label: Limit the share to the IT team
+  - id: vault
+    label: Passwords in a vault, not in files
+  - id: mon
+    label: Alarm for administrator logins at unusual places
+  - id: ad
+    label: No product names in job offers
+  items:
+  - id: i1
+    text: Day 1, job offers
+    accept:
+    - ad
+    why: It makes the search a little harder.
+  - id: i2
+    text: Day 2
+    accept:
+    - pw
+    why: Costs nothing, and would have ended the path.
+  - id: i3
+    text: Day 3, share
+    accept:
+    - acl
+    why: The next door.
+  - id: i4
+    text: Day 3, file
+    accept:
+    - vault
+    why: The most valuable find.
+  - id: i5
+    text: Day 4
+    accept:
+    - mon
+    why: 74 logins should have been noticed.
+- kind: select
+  id: mgmt
+  title: What do you tell the management?
+  instructions: Select the THREE right statements.
+  guided: What does a test prove, and what does it not?
+  hint: Nobody noticed the testers.
+  points: 3
+  choose: 3
+  options:
+  - id: o1
+    text: In four days, a stranger became administrator of 74 servers
+    correct: true
+    why: This is the sentence that everybody understands.
+  - id: o2
+    text: None of our alarms reported it
+    correct: true
+    why: This is a second finding, and perhaps the more important one.
+  - id: o3
+    text: After the corrections, a retest is needed
+    correct: true
+    why: Corrected is only what has been checked.
+  - id: o4
+    text: No other weaknesses exist
+    correct: false
+    why: The testers followed one path. Others may exist.
+  - id: o5
+    text: The testers are to blame, because they used factory passwords
+    correct: false
+    why: Real attackers do the same.
+solution: |
+  **Path:** passive, active, entry, spread. **Environment:** unknown.
+
+  Four measures would each have ended the path, and three of them cost nothing. The missing alarm belongs in the report as well.
+
+  **Next year:** a test with an employee account (partially known), and an integrated exercise, so that the defenders learn to see each of these steps.
+mistakes:
+- Handing the 60-page report to the management without a summary
+- Correcting only the first door
+- Reading "no further findings" as "secure"
+lessons:
+- 5.5-penetration-testing

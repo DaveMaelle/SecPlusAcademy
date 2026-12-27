@@ -1,0 +1,214 @@
+id: pbq-1.3-read-the-change-ticket
+kind: pbq
+objective: '1.3'
+title: Read a change ticket before you approve it
+topics:
+- 1.3/business-processes-impacting-security-operation
+- 1.3/business-processes-impacting-security-operation/approval-process
+- 1.3/business-processes-impacting-security-operation/ownership
+- 1.3/business-processes-impacting-security-operation/impact-analysis
+- 1.3/business-processes-impacting-security-operation/test-results
+- 1.3/business-processes-impacting-security-operation/backout-plan
+- 1.3/business-processes-impacting-security-operation/maintenance-window
+- 1.3/technical-implications/downtime
+- 1.3/technical-implications/dependencies
+- 1.3/technical-implications/allow-lists-deny-lists
+- 1.3/documentation
+difficulty: 4
+minutes: 11
+goals:
+- Find the gaps in a change request
+- Calculate the last moment for going back
+- Decide on approval
+scenario: |
+  You are a member of the change board of **Quillfeather Books**, an online bookshop. This ticket is on the agenda.
+evidence:
+- type: table
+  title: Ticket CHG-2071
+  columns:
+  - Field
+  - Entry
+  rows:
+  - - Purpose
+    - Move the shop's database to a new server
+  - - Owner
+    - (blank)
+  - - Impact
+    - '"none"'
+  - - Test
+    - '"ok"'
+  - - Window
+    - Saturday 20:00 to 23:00
+  - - Duration
+    - About 90 minutes
+  - - Backout
+    - Switch back to the old server, 40 minutes, then 20 minutes of checks
+  - - Documents
+    - '"will be done later"'
+- type: table
+  title: Visitors per hour
+  columns:
+  - Day
+  - 02:00-05:00
+  - 20:00-23:00
+  rows:
+  - - Tuesday
+    - '25'
+    - 1,900
+  - - Saturday
+    - '60'
+    - 4,400
+tasks:
+- kind: match
+  id: field
+  title: Assess the fields
+  instructions: Assign the assessment to each field.
+  guided: What could you do with this entry in an emergency?
+  hint: Only two of the entries are usable.
+  points: 6
+  options:
+  - id: good
+    label: Usable
+  - id: empty
+    label: Missing
+  - id: vague
+    label: Contains no information
+  - id: wrong
+    label: Contradicts the facts
+  items:
+  - id: i1
+    text: Owner
+    accept:
+    - empty
+    why: Nobody is responsible.
+  - id: i2
+    text: Impact "none"
+    accept:
+    - wrong
+    why: The shop needs the database, so it stands still during the move.
+  - id: i3
+    text: Test "ok"
+    accept:
+    - vague
+    why: What was tested, where, with how much data?
+  - id: i4
+    text: Window
+    accept:
+    - wrong
+    why: Saturday evening is the busiest time.
+  - id: i5
+    text: Backout
+    accept:
+    - good
+    why: A way, a duration and a check are named.
+  - id: i6
+    text: Duration
+    accept:
+    - good
+    why: A number that one can plan with.
+- kind: match
+  id: time
+  title: Choose the times
+  instructions: Assign the right time.
+  guided: Count backward from the end of the window.
+  hint: 40 + 20 minutes are needed at the end.
+  points: 3
+  options:
+  - id: t2
+    label: Tuesday 02:00 to 05:00
+  - id: t400
+    label: 04:00
+  - id: t440
+    label: 04:40
+  - id: t330
+    label: 03:30
+  - id: s20
+    label: Saturday 20:00 to 23:00
+  items:
+  - id: i1
+    text: Best window
+    accept:
+    - t2
+    why: The fewest visitors, and staff on the next day.
+  - id: i2
+    text: Planned end of the move, if it starts at 02:00
+    accept:
+    - t330
+    why: 02:00 plus 90 minutes, so 30 minutes remain as a reserve.
+  - id: i3
+    text: Last moment for the decision to go back in this window
+    accept:
+    - t400
+    why: 05:00 minus 60 minutes.
+- kind: select
+  id: dep
+  title: What else will be affected?
+  instructions: Select the THREE things that probably depend on the address of the database.
+  guided: Who talks to the database?
+  hint: A server name in a configuration is easily forgotten.
+  points: 3
+  choose: 3
+  options:
+  - id: o1
+    text: The firewall rule between shop and database
+    correct: true
+    why: It names the old address.
+  - id: o2
+    text: The nightly backup job
+    correct: true
+    why: Otherwise, it will save the old, empty server from now on.
+  - id: o3
+    text: The accounting program that reads orders
+    correct: true
+    why: It uses its own connection.
+  - id: o4
+    text: The color scheme of the website
+    correct: false
+    why: It does not ask the database server.
+  - id: o5
+    text: The postal address of the company
+    correct: false
+    why: It has nothing to do with the server.
+- kind: match
+  id: decide
+  title: How do you decide?
+  instructions: Assign the decision.
+  guided: Not every no is final.
+  hint: The ticket can be good after a few corrections.
+  points: 3
+  options:
+  - id: back
+    label: Return it with concrete demands
+  - id: 'yes'
+    label: Approve as it is
+  - id: never
+    label: Reject for good
+  items:
+  - id: i1
+    text: The ticket as it is
+    accept:
+    - back
+    why: The aim is sensible, and the preparation is incomplete.
+  - id: i2
+    text: The ticket with owner, tests, new window and updated plans
+    accept:
+    - 'yes'
+    why: Then the risk is known and limited.
+  - id: i3
+    text: 'A second ticket: "Switch off all the logs, they take up space"'
+    accept:
+    - never
+    why: There is no way to make this safe. Space can be found differently.
+solution: |
+  **Demands before approval:** an owner, a real impact analysis, a test with a copy of the data, Tuesday 02:00 to 05:00, documents as a part of the change.
+
+  **Going back:** 05:00 − 20 minutes − 40 minutes = **04:00**. Whoever has not finished by then goes back.
+
+  The three dependencies (firewall, backup, accounting) are the usual victims of a move. The backup is the most dangerous one, because nobody notices it.
+mistakes:
+- Accepting "none" and "ok" as entries
+- Counting only the switch back and forgetting the checks
+- Leaving the documents for later
+lessons:
+- 1.3-change-process
+- 1.3-technical-implications

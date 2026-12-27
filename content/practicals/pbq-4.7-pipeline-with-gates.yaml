@@ -1,0 +1,170 @@
+id: pbq-4.7-pipeline-with-gates
+kind: pbq
+objective: '4.7'
+title: Set up a pipeline with guard rails
+topics:
+- 4.7/use-cases-of-automation-and-scripting/continuous-integration-and-testing
+- 4.7/use-cases-of-automation-and-scripting/resource-provisioning
+- 4.7/use-cases-of-automation-and-scripting/security-groups
+- 4.7/use-cases-of-automation-and-scripting/guard-rails
+- 4.7/benefits
+- 4.7/benefits/efficiency-time-saving
+- 4.7/benefits/enforcing-baselines
+- 4.7/benefits/standard-infrastructure-configurations
+- 4.7/benefits/scaling-in-a-secure-manner
+- 4.7/benefits/employee-retention
+- 4.7/benefits/workforce-multiplier
+- 4.7/other-considerations/complexity
+- 4.7/other-considerations/cost
+difficulty: 3
+minutes: 9
+goals:
+- Put the steps of a pipeline in order
+- Decide what stops a release
+- Calculate the benefit
+scenario: |
+  The team of **Thistledown Weather** releases its app 20 times a month by hand. Now a pipeline is to do this.
+tasks:
+- kind: order
+  id: pipe
+  title: Put the steps in order
+  instructions: 'From the change to the operation. Each check comes as early as it can: the code can be checked before it is built, and the running app only after it.'
+  guided: What needs only the text? What needs a running program?
+  hint: A person approves only what has passed all the checks.
+  points: 6
+  items:
+  - id: s1
+    text: A developer submits a change
+    why: The beginning.
+  - id: s2
+    text: Scan of the code for passwords and unsafe functions
+    why: It needs only the text.
+  - id: s3
+    text: Build and unit tests
+    why: Now there is a program.
+  - id: s4
+    text: Attack tests against the app in a test environment
+    why: They need the running app.
+  - id: s5
+    text: Approval by a second person
+    why: She sees the results of all the checks.
+  - id: s6
+    text: Release to 5% of the users, then to all
+    why: A mistake hits only a few.
+- kind: match
+  id: stop
+  title: What stops the release?
+  instructions: Assign the consequence.
+  guided: Real danger, or a matter of taste?
+  hint: Too many stops lead to detours.
+  points: 4
+  options:
+  - id: stop
+    label: Stops the release
+  - id: warn
+    label: Only a note
+  - id: exc
+    label: Stops it, unless there is a documented exception
+  items:
+  - id: i1
+    text: A password was found in the code
+    accept:
+    - stop
+    why: It must not leave the house, and it has to be changed.
+  - id: i2
+    text: A line is longer than 100 characters
+    accept:
+    - warn
+    why: A matter of style.
+  - id: i3
+    text: A library has a critical gap, and no update exists yet
+    accept:
+    - exc
+    why: With a compensating measure and an end date.
+  - id: i4
+    text: A unit test fails
+    accept:
+    - stop
+    why: Something does not work as expected.
+- kind: match
+  id: ben
+  title: Which benefit is it?
+  instructions: Assign the benefit.
+  guided: 'Key words: settings, growth, people, time.'
+  hint: Two of them concern the staff.
+  points: 4
+  options:
+  - id: base
+    label: Enforcing baselines
+  - id: scale
+    label: Scaling in a secure manner
+  - id: ret
+    label: Employee retention
+  - id: mult
+    label: Workforce multiplier
+  items:
+  - id: i1
+    text: Every new server is created with the approved settings
+    accept:
+    - base
+    why: The template contains them.
+  - id: i2
+    text: Before a storm, 40 servers are added, all with a firewall and logs
+    accept:
+    - scale
+    why: Growth without gaps.
+  - id: i3
+    text: Nobody has to release by hand at 11 p.m. any more
+    accept:
+    - ret
+    why: Good people stay longer.
+  - id: i4
+    text: Three people look after what eight used to do
+    accept:
+    - mult
+    why: Each one achieves more.
+- kind: match
+  id: cost
+  title: Calculate
+  instructions: Assign the value.
+  guided: 20 releases a month, 3 hours each, $60 an hour.
+  hint: Building costs $18,000, and maintenance $400 a month.
+  points: 3
+  options:
+  - id: s3600
+    label: $3,600
+  - id: s3200
+    label: $3,200
+  - id: m56
+    label: After about 5.6 months
+  - id: m5
+    label: After 5 months
+  items:
+  - id: i1
+    text: Cost of the work by hand per month
+    accept:
+    - s3600
+    why: 20 × 3 × 60.
+  - id: i2
+    text: Saving per month after the maintenance
+    accept:
+    - s3200
+    why: 3,600 − 400.
+  - id: i3
+    text: When has it paid for itself?
+    accept:
+    - m56
+    why: 18,000 ÷ 3,200 = 5.6.
+solution: |
+  **Order:** change, scan of the code, build and tests, attack tests, approval, release in steps.
+
+  **Money:** $3,600 of work a month, $3,200 saved, paid off after about 5.6 months.
+
+  A guard rail is good if nobody notices it on a normal day. If developers get around it every week, it is in the wrong place.
+mistakes:
+- Putting all the checks at the end
+- Letting style rules stop a release
+- Forgetting the maintenance in the calculation
+lessons:
+- 4.7-use-cases
+- 4.7-benefits-and-limits

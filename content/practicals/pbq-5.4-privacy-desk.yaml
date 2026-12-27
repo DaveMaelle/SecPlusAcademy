@@ -1,0 +1,195 @@
+id: pbq-5.4-privacy-desk
+kind: pbq
+objective: '5.4'
+title: One day at the privacy desk
+topics:
+- 5.4/privacy
+- 5.4/privacy/data-subject
+- 5.4/privacy/controller-vs-processor
+- 5.4/privacy/ownership
+- 5.4/privacy/data-inventory-and-retention
+- 5.4/privacy/right-to-be-forgotten
+- 5.4/privacy/legal-implications
+- 5.4/privacy/legal-implications/global
+- 5.4/privacy/legal-implications/national
+- 5.4/privacy/legal-implications/local-regional
+- 5.4/compliance-monitoring/attestation-and-acknowledgement
+- 5.4/consequences-of-non-compliance/contractual-impacts
+difficulty: 4
+minutes: 10
+goals:
+- Answer requests of data subjects
+- Clean up a data inventory
+- Recognize the applicable level of law
+scenario: |
+  **Cedar Loop Bikes** rents bicycles in Oregon, and since spring also in Ireland. You take over the privacy desk for a day.
+evidence:
+- type: table
+  title: Data inventory, excerpt
+  columns:
+  - Data
+  - Purpose
+  - Kept
+  - Remark
+  rows:
+  - - Rental contracts
+    - Billing
+    - 7 years
+    - Required by tax law
+  - - GPS tracks
+    - '"Interesting"'
+    - Forever
+    - Complete routes with names
+  - - Copies of identity cards
+    - Check at registration
+    - Forever
+    - Check takes 1 minute
+  - - Newsletter addresses
+    - Newsletter
+    - Until unsubscribed
+    - Consent recorded
+tasks:
+- kind: match
+  id: inv
+  title: Clean up the inventory
+  instructions: Assign the decision.
+  guided: Purpose, period, basis.
+  hint: '"Interesting" is not a purpose.'
+  points: 4
+  options:
+  - id: keep
+    label: Leave as it is
+  - id: del
+    label: Delete right after the purpose is fulfilled
+  - id: anon
+    label: Delete, or keep only totals without persons
+  - id: more
+    label: Collect more of it
+  items:
+  - id: i1
+    text: Rental contracts
+    accept:
+    - keep
+    why: Law and purpose fit.
+  - id: i2
+    text: GPS tracks
+    accept:
+    - anon
+    why: Totals are enough for planning new stations.
+  - id: i3
+    text: Copies of identity cards
+    accept:
+    - del
+    why: After the check, nobody needs them.
+  - id: i4
+    text: Newsletter addresses
+    accept:
+    - keep
+    why: There is consent, and an end.
+- kind: match
+  id: req
+  title: Answer the requests
+  instructions: Assign the answer.
+  guided: Who is asking, and what do the duties say?
+  hint: Not every deletion is possible.
+  points: 4
+  options:
+  - id: id
+    label: First check the identity
+  - id: part
+    label: Delete the account, and block the contracts until the end of the period
+  - id: corr
+    label: Correct it, and inform the recipients
+  - id: 'no'
+    label: Refuse with a reason
+  items:
+  - id: i1
+    text: 'A stranger''s address writes: "Send me all the data of Nora Quill."'
+    accept:
+    - id
+    why: Otherwise, a stranger would receive it.
+  - id: i2
+    text: 'Nora Quill, identity confirmed: "Delete everything."'
+    accept:
+    - part
+    why: Tax law obliges you to keep the contracts.
+  - id: i3
+    text: 'A customer: "My birthday is wrong."'
+    accept:
+    - corr
+    why: He has a right to this.
+  - id: i4
+    text: 'A company: "We would like the email addresses of all your customers."'
+    accept:
+    - 'no'
+    why: No purpose, no consent.
+- kind: match
+  id: law
+  title: Which level of law?
+  instructions: Assign the level.
+  guided: Where do the people live?
+  hint: Two levels can apply at the same time.
+  points: 3
+  options:
+  - id: gl
+    label: Global, for example the GDPR for customers in the EU
+  - id: na
+    label: National, for example US federal law
+  - id: st
+    label: Local or regional, for example the law of one state
+  items:
+  - id: i1
+    text: Customers in Dublin rent bicycles there
+    accept:
+    - gl
+    why: The offer is made in the EU.
+  - id: i2
+    text: Oregon has its own rules for reporting data breaches
+    accept:
+    - st
+    why: State law.
+  - id: i3
+    text: A federal rule on false advertising applies to the website
+    accept:
+    - na
+    why: It applies to the whole country.
+- kind: select
+  id: proc
+  title: The GPS service provider
+  instructions: It works for you, and now wants to sell the tracks.
+  guided: Select the TWO right statements.
+  hint: Who decides on the purpose?
+  points: 2
+  choose: 2
+  options:
+  - id: o1
+    text: It may do this only if you, as the controller, permit it, and you have a legal basis
+    correct: true
+    why: A processor follows instructions.
+  - id: o2
+    text: If it does so on its own, it becomes a controller itself and breaks the contract
+    correct: true
+    why: The contract should name the consequences.
+  - id: o3
+    text: It may do so, because the data is on its servers
+    correct: false
+    why: Storage is not a right.
+  - id: o4
+    text: It is permitted, as long as the tracks are encrypted during the transfer
+    correct: false
+    why: Security does not replace a legal basis.
+solution: |
+  **Inventory:** GPS tracks without names, delete copies of identity cards at once, keep the rest.
+
+  **Requests:** identity first. "Delete everything" ends at legal duties, and the person is told so.
+
+  **Law:** with the step to Ireland, the GDPR applies to the customers there, whatever the company's address says.
+
+  The most effective protection of the day was the deletion of the identity cards: what is gone cannot be stolen.
+mistakes:
+- Answering requests without checking the identity
+- Refusing the whole deletion because of one duty
+- Believing that a US company needs only US law
+lessons:
+- 5.4-privacy
+- 5.4-compliance

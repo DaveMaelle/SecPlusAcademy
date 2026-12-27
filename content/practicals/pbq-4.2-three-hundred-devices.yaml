@@ -1,0 +1,199 @@
+id: pbq-4.2-three-hundred-devices
+kind: pbq
+objective: '4.2'
+title: Dispose of a department's devices
+topics:
+- 4.2/disposal-decommissioning
+- 4.2/disposal-decommissioning/sanitization
+- 4.2/disposal-decommissioning/destruction
+- 4.2/disposal-decommissioning/certification
+- 4.2/disposal-decommissioning/data-retention
+- 4.2/monitoring-asset-tracking/inventory
+difficulty: 4
+minutes: 10
+goals:
+- Choose a method for each medium
+- Check a certificate
+- Complete the decommissioning
+scenario: |
+  **Alder Falls Medical** closes a department. 300 devices leave the house: some are sold, some are destroyed.
+evidence:
+- type: table
+  title: Certificate of the service provider
+  columns:
+  - Item
+  - Entry
+  rows:
+  - - Date
+    - June 3
+  - - Method
+    - Shredded, particle size 2 mm
+  - - Number of disks
+    - '118'
+  - - Serial numbers
+    - see list (117 entries)
+  - - Handed over by you
+    - '118'
+tasks:
+- kind: table
+  id: meth
+  title: Choose the method
+  instructions: Choose the method, and what happens with the device.
+  guided: Which medium, and may it be used again?
+  hint: Magnets do not impress an SSD.
+  points: 8
+  rowHeader: Medium
+  columns:
+  - id: m
+    label: Method
+    options:
+    - id: ow
+      label: Overwrite
+    - id: ck
+      label: Erase the key or secure erase
+    - id: dg
+      label: Degauss
+    - id: sh
+      label: Shred
+  - id: w
+    label: Afterwards
+    options:
+    - id: use
+      label: Can be used again
+    - id: gone
+      label: Destroyed
+  rows:
+  - id: r1
+    label: Magnetic disks, working, to be sold
+    accept:
+      m:
+      - ow
+      w:
+      - use
+    why: The classic method for magnetic disks.
+  - id: r2
+    label: SSDs with full encryption, to be sold
+    accept:
+      m:
+      - ck
+      w:
+      - use
+    why: Without the key, only noise remains.
+  - id: r3
+    label: Defective SSDs with patient data
+    accept:
+      m:
+      - sh
+      w:
+      - gone
+    why: Commands no longer reach a defective device.
+  - id: r4
+    label: Old backup tapes with patient data
+    accept:
+      m:
+      - dg
+      - sh
+      w:
+      - gone
+    why: A magnet or a shredder, both are final.
+- kind: select
+  id: cert
+  title: Check the certificate
+  instructions: Select the TWO right reactions.
+  guided: Compare number with number.
+  hint: 118 is not 117.
+  points: 2
+  choose: 2
+  options:
+  - id: o1
+    text: Ask for the missing serial number in writing at once
+    correct: true
+    why: One disk with patient data is unaccounted for.
+  - id: o2
+    text: Do not file the case until the list is complete
+    correct: true
+    why: The certificate is the only evidence.
+  - id: o3
+    text: File it, because 117 of 118 is nearly all
+    correct: false
+    why: One disk is enough for a data breach.
+  - id: o4
+    text: Add the missing number yourself
+    correct: false
+    why: This would be a forgery.
+- kind: match
+  id: dec
+  title: What else belongs to the closure?
+  instructions: Assign the missing step.
+  guided: A device leaves traces in many lists.
+  hint: Names and rights remain when the hardware is gone.
+  points: 4
+  options:
+  - id: dns
+    label: Delete DNS entries and firewall rules
+  - id: acc
+    label: Close accounts and certificates of the devices
+  - id: inv
+    label: Mark them as disposed of in the inventory, with date and evidence
+  - id: ret
+    label: Move them to the archive for the legal period
+  items:
+  - id: i1
+    text: The name lab-07 still points to an address
+    accept:
+    - dns
+    why: Somebody else could receive this address.
+  - id: i2
+    text: The service account of lab-07 is still active
+    accept:
+    - acc
+    why: Nobody would notice its use.
+  - id: i3
+    text: The asset list still contains 300 devices
+    accept:
+    - inv
+    why: Otherwise, somebody will look for them in a year.
+  - id: i4
+    text: Patient files that must be kept for ten years were on the devices
+    accept:
+    - ret
+    why: Copy first, and only then destroy.
+- kind: order
+  id: seq
+  title: Put the steps in order
+  instructions: 'From the data to the evidence: secure what must be kept, erase, check, hand over, and close the file.'
+  guided: Nothing is erased before the archive is complete.
+  hint: The certificate comes at the end.
+  points: 5
+  items:
+  - id: s1
+    text: Archive the files that have to be kept
+    why: Afterwards, there is no way back.
+  - id: s2
+    text: Erase the media by the suitable method
+    why: Each kind in its own way.
+  - id: s3
+    text: Check samples
+    why: Can anything still be read?
+  - id: s4
+    text: Hand over the devices with a list and signatures
+    why: The chain has no gap.
+  - id: s5
+    text: Compare the certificate with the list, and update the inventory
+    why: Now it is finished.
+solution: |
+  | Medium | Method |
+  |---|---|
+  | Magnetic, for sale | Overwrite |
+  | SSD, encrypted, for sale | Erase the key |
+  | SSD, defective | Shred |
+  | Tapes | Degauss or shred |
+
+  **The certificate** has 117 serial numbers for 118 disks. This is not a formality: until the opposite has been proven, a disk with patient data is missing.
+mistakes:
+- Using a magnet on SSDs
+- Accepting a certificate without comparing the numbers
+- Destroying data that has to be kept
+lessons:
+- 4.2-disposal
+- 4.2-acquire-and-track

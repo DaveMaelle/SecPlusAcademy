@@ -1,0 +1,192 @@
+id: pbq-4.5-one-attack-four-tools
+kind: pbq
+objective: '4.5'
+title: One attack, four tools
+topics:
+- 4.5/endpoint-detection-and-response-extended-detection-and-response
+- 4.5/file-integrity-monitoring
+- 4.5/dns-filtering
+- 4.5/web-filter
+- 4.5/web-filter/reputation
+- 4.5/email-security
+- 4.5/email-security/gateway
+- 4.5/user-behavior-analytics
+- 4.5/network-access-control
+- 4.5/dlp
+- 4.5/operating-system-security
+- 4.5/operating-system-security/group-policy
+difficulty: 4
+minutes: 11
+goals:
+- Assign log lines to security tools
+- Find the point at which the attack should have ended
+- Choose settings
+scenario: |
+  At **Moonrise Pottery Supply**, an attack was stopped at the last moment. Four consoles show pieces of it.
+evidence:
+- type: log
+  title: Four consoles, mixed
+  body: |
+    (A) 10:02  attachment "Glaze_prices.docm"  score 41 of 100  threshold 60  delivered
+    (B) 10:15  WINWORD.EXE -> cmd.exe -> powershell -enc ...   alert, not blocked
+    (C) 10:16  query  cdn-glaze.example   category: new domain, 2 days old   allowed
+    (D) 10:31  C:\Windows\System32\drivers\etc\hosts   hash changed
+    (E) 10:40  upload "customers.xlsx" to unknown site   blocked: 900 addresses
+tasks:
+- kind: match
+  id: tool
+  title: Which tool wrote the line?
+  instructions: Assign the tool.
+  guided: Mail, process, name, file, or content?
+  hint: One of them compares hashes.
+  points: 5
+  options:
+  - id: gw
+    label: Email gateway
+  - id: edr
+    label: Endpoint detection and response
+  - id: dns
+    label: DNS filter
+  - id: fim
+    label: File integrity monitoring
+  - id: dlp
+    label: Data loss prevention
+  items:
+  - id: i1
+    text: A
+    accept:
+    - gw
+    why: Attachment and score.
+  - id: i2
+    text: B
+    accept:
+    - edr
+    why: A chain of processes.
+  - id: i3
+    text: C
+    accept:
+    - dns
+    why: A name and its category.
+  - id: i4
+    text: D
+    accept:
+    - fim
+    why: A hash that has changed.
+  - id: i5
+    text: E
+    accept:
+    - dlp
+    why: It recognized addresses in the content.
+- kind: match
+  id: set
+  title: Which setting would have ended it earlier?
+  instructions: Assign the better setting.
+  guided: Each tool saw something and let it pass.
+  hint: Alert is not block.
+  points: 4
+  options:
+  - id: mac
+    label: Quarantine documents with macros from outside
+  - id: blk
+    label: Block command lines started by Office programs
+  - id: new
+    label: Block domains younger than 30 days
+  - id: keep
+    label: It has done its job
+  items:
+  - id: i1
+    text: A
+    accept:
+    - mac
+    why: The attack would have ended before it began.
+  - id: i2
+    text: B
+    accept:
+    - blk
+    why: Hardly any normal work needs this.
+  - id: i3
+    text: C
+    accept:
+    - new
+    why: Young domains are rarely needed on the first day.
+  - id: i4
+    text: E
+    accept:
+    - keep
+    why: The data stayed in the house.
+- kind: select
+  id: next
+  title: What has to be done now?
+  instructions: Select the THREE most urgent steps.
+  guided: The upload was blocked, and the attacker is still there.
+  hint: Line D has not been explained yet.
+  points: 3
+  choose: 3
+  options:
+  - id: o1
+    text: Isolate the computer
+    correct: true
+    why: The program is still running.
+  - id: o2
+    text: Search for the attachment in all the other mailboxes
+    correct: true
+    why: Others may open it in a minute.
+  - id: o3
+    text: Look at what was written into the hosts file
+    correct: true
+    why: It can lead names to forged pages.
+  - id: o4
+    text: Praise DLP and close the case
+    correct: false
+    why: The upload was only one of several attempts.
+  - id: o5
+    text: Restart the computer, so that the memory is empty
+    correct: false
+    why: Evidence would be lost.
+- kind: match
+  id: gpo
+  title: Prevent it on all the computers
+  instructions: Assign the way.
+  guided: 240 Windows computers in one domain.
+  hint: One setting, once, for everybody.
+  points: 3
+  options:
+  - id: gp
+    label: Group policy
+  - id: nac
+    label: Network access control
+  - id: uba
+    label: User behavior analytics
+  - id: hand
+    label: By hand on each computer
+  items:
+  - id: i1
+    text: Forbid macros in files from the internet
+    accept:
+    - gp
+    why: A setting that is distributed centrally.
+  - id: i2
+    text: Shut out computers without active EDR
+    accept:
+    - nac
+    why: A check before access.
+  - id: i3
+    text: Notice when an accountant suddenly opens 3,000 files
+    accept:
+    - uba
+    why: A comparison with her normal behavior.
+solution: |
+  **Tools:** A gateway, B EDR, C DNS filter, D file integrity monitoring, E DLP.
+
+  Three of the five tools saw the attack and only took notes. **The product was not missing, but the decision to block.**
+
+  DLP saved the day by accident: had the file been encrypted, it would have recognized nothing. So the attack must be stopped earlier.
+mistakes:
+- Trusting that somebody reads alerts at 10:15
+- Ending the case after the blocked upload
+- Buying a sixth tool instead of setting the five correctly
+lessons:
+- 4.5-operating-system-and-endpoint-security
+- 4.5-web-and-dns-filtering
+- 4.5-email-security
+- 4.5-ids-ips-and-nac

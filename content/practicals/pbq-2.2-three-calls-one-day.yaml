@@ -1,0 +1,182 @@
+id: pbq-2.2-three-calls-one-day
+kind: pbq
+objective: '2.2'
+title: Three contacts, one day
+topics:
+- 2.2/human-vectors-social-engineering
+- 2.2/human-vectors-social-engineering/vishing
+- 2.2/human-vectors-social-engineering/pretexting
+- 2.2/human-vectors-social-engineering/impersonation
+- 2.2/human-vectors-social-engineering/business-email-compromise
+- 2.2/human-vectors-social-engineering/watering-hole
+- 2.2/human-vectors-social-engineering/misinformation-disinformation
+- 2.2/voice-call
+- 2.2/message-based
+- 2.2/message-based/instant-messaging
+- 2.2/message-based/email
+difficulty: 3
+minutes: 10
+goals:
+- Name social engineering techniques
+- Find the lever that is used
+- Choose the right answer
+scenario: |
+  You work at the reception of **Brightwater Orthodontics**. Three strangers contact you in one day.
+evidence:
+- type: text
+  title: 09:20, phone
+  body: |
+    "Good morning, this is Mr. Lang from your software company. We are updating all
+    practices today. Your colleague Tina already gave me her login, now I need yours.
+    In 20 minutes, the system will be blocked otherwise."
+- type: text
+  title: 11:05, chat from an account outside the company
+  body: |
+    "IT Support here. Please approve the message on your phone, it is only a test."
+- type: text
+  title: 15:40, email, real mailbox of the supplier "Dental Direct"
+  body: |
+    "As discussed: our bank has changed. Please pay the open invoice to the new account
+    below today. I am in meetings, please do not call."
+tasks:
+- kind: match
+  id: tech
+  title: Name the technique
+  instructions: Assign the technique.
+  guided: Which channel, which story, which mailbox?
+  hint: The mailbox in the third case is genuine.
+  points: 3
+  options:
+  - id: vish
+    label: Vishing with a pretext
+  - id: mfa
+    label: Impersonation of IT, to get a login approved
+  - id: bec
+    label: Business email compromise
+  - id: wat
+    label: Watering hole
+  items:
+  - id: i1
+    text: 09:20
+    accept:
+    - vish
+    why: A phone call with an invented story.
+  - id: i2
+    text: '11:05'
+    accept:
+    - mfa
+    why: Somebody already has the password and needs the approval.
+  - id: i3
+    text: '15:40'
+    accept:
+    - bec
+    why: The attackers write from a hacked genuine mailbox.
+- kind: match
+  id: lev
+  title: Which lever is used?
+  instructions: Assign the sentence to its lever.
+  guided: What is the sentence supposed to trigger?
+  hint: One of them closes the way to checking.
+  points: 4
+  options:
+  - id: time
+    label: Time pressure
+  - id: peer
+    label: Others have done it too
+  - id: cut
+    label: Prevents a check
+  - id: small
+    label: Makes it seem harmless
+  items:
+  - id: i1
+    text: '"In 20 minutes, the system will be blocked"'
+    accept:
+    - time
+    why: Whoever hurries does not think.
+  - id: i2
+    text: '"Your colleague Tina already gave me her login"'
+    accept:
+    - peer
+    why: Social proof, and probably invented.
+  - id: i3
+    text: '"It is only a test"'
+    accept:
+    - small
+    why: The approval opens the account.
+  - id: i4
+    text: '"I am in meetings, please do not call"'
+    accept:
+    - cut
+    why: The call would end the fraud.
+- kind: match
+  id: react
+  title: What do you do?
+  instructions: Assign the reaction.
+  guided: A known number, never the one from the message.
+  hint: Each case needs a report as well.
+  points: 3
+  options:
+  - id: hang
+    label: Hang up, and call the software company on the known number
+  - id: deny
+    label: Refuse, change the password, and report it
+  - id: call
+    label: Do not pay, and call the supplier on the number from the old contract
+  - id: pay
+    label: Pay a small part first
+  items:
+  - id: i1
+    text: 09:20
+    accept:
+    - hang
+    why: Nobody needs your login for an update.
+  - id: i2
+    text: '11:05'
+    accept:
+    - deny
+    why: The password is known to somebody else.
+  - id: i3
+    text: '15:40'
+    accept:
+    - call
+    why: Precisely because you are not supposed to.
+- kind: select
+  id: tina
+  title: And Tina?
+  instructions: Select the TWO right steps.
+  guided: The caller mentioned her. It can be true or not.
+  hint: Asking costs a minute.
+  points: 2
+  choose: 2
+  options:
+  - id: o1
+    text: Ask her kindly whether somebody called her
+    correct: true
+    why: If it is true, every minute counts.
+  - id: o2
+    text: 'If yes: reset her password, and report it at once'
+    correct: true
+    why: Without blame, so that she tells everything.
+  - id: o3
+    text: Say nothing, so that she is not embarrassed
+    correct: false
+    why: The attacker would keep the access.
+  - id: o4
+    text: Tell the patients in the waiting room
+    correct: false
+    why: This is no news for them.
+solution: |
+  | Time | Technique | Reaction |
+  |---|---|---|
+  | 09:20 | Vishing, pretext | Hang up, call back on the known number |
+  | 11:05 | Impersonation, approval request | Refuse, change the password |
+  | 15:40 | Business email compromise | Do not pay, call the supplier |
+
+  All three used **pressure**. The answer was the same each time: stop, use a known way, report. The email at 15:40 is the hardest one, because the address was genuine.
+mistakes:
+- Checking only the sender's address
+- Calling the number in the message
+- Not asking Tina out of politeness
+lessons:
+- 2.2-social-engineering
+- 2.2-message-and-file-vectors

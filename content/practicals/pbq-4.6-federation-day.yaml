@@ -1,0 +1,194 @@
+id: pbq-4.6-federation-day
+kind: pbq
+objective: '4.6'
+title: A partner joins the login
+topics:
+- 4.6/federation
+- 4.6/single-sign-on
+- 4.6/single-sign-on/lightweight-directory-access-protocol
+- 4.6/single-sign-on/security-assertions-markup-language
+- 4.6/single-sign-on/open-authorization
+- 4.6/interoperability
+- 4.6/identity-proofing
+- 4.6/attestation
+- 4.6/privileged-access-management-tools
+- 4.6/privileged-access-management-tools/password-vaulting
+- 4.6/privileged-access-management-tools/just-in-time-permissions
+- 4.6/access-controls/least-privilege
+difficulty: 4
+minutes: 11
+goals:
+- Assign roles and technologies in a federation
+- Read an assertion
+- Secure emergency access
+scenario: |
+  **Harvest Lane Co-op** and its supplier **Rootstock Farms** want to share an ordering portal. Rootstock's employees are to sign in with their own company accounts.
+evidence:
+- type: log
+  title: Confirmation from Rootstock, shortened
+  body: |
+    issuer:     login.rootstock.example
+    subject:    mia.dunn@rootstock.example
+    group:      buyers
+    valid:      09:00:00 - 09:05:00
+    signature:  valid
+    audience:   orders.harvestlane.example
+tasks:
+- kind: match
+  id: role
+  title: Assign the roles
+  instructions: Assign the role in the federation.
+  guided: Who confirms the identity, and who trusts it?
+  hint: The portal belongs to Harvest Lane.
+  points: 4
+  options:
+  - id: idp
+    label: Identity provider
+  - id: sp
+    label: Service provider
+  - id: dir
+    label: Directory
+  - id: sub
+    label: User
+  items:
+  - id: i1
+    text: Rootstock's login service
+    accept:
+    - idp
+    why: It checks the password and the second factor.
+  - id: i2
+    text: The ordering portal
+    accept:
+    - sp
+    why: It trusts the confirmation.
+  - id: i3
+    text: The database with Rootstock's employees, asked by LDAP
+    accept:
+    - dir
+    why: The source behind the login service.
+  - id: i4
+    text: Mia from Rootstock
+    accept:
+    - sub
+    why: The person about whom something is confirmed.
+- kind: match
+  id: line
+  title: Read the confirmation
+  instructions: Assign the purpose of each line.
+  guided: What would an attacker like to change?
+  hint: Two lines limit the use.
+  points: 4
+  options:
+  - id: who
+    label: Shows for whom it was issued
+  - id: from
+    label: Shows who confirms it
+  - id: short
+    label: Prevents later reuse
+  - id: only
+    label: Prevents use at another service
+  - id: real
+    label: Shows that nobody has changed it
+  items:
+  - id: i1
+    text: issuer
+    accept:
+    - from
+    why: The portal compares it with its list of partners.
+  - id: i2
+    text: valid
+    accept:
+    - short
+    why: Stolen after 09:05, it is worthless.
+  - id: i3
+    text: audience
+    accept:
+    - only
+    why: It is valid only for this portal.
+  - id: i4
+    text: signature
+    accept:
+    - real
+    why: Any change would destroy it.
+- kind: match
+  id: proto
+  title: Choose the technology
+  instructions: Assign the technology.
+  guided: Login, permission, or directory?
+  hint: An app must not see the password.
+  points: 4
+  options:
+  - id: saml
+    label: SAML
+  - id: oauth
+    label: OAuth
+  - id: ldaps
+    label: LDAP over TLS
+  - id: vault
+    label: Password vault
+  items:
+  - id: i1
+    text: Sign in to the portal in the browser with the company account
+    accept:
+    - saml
+    why: A signed statement about the user.
+  - id: i2
+    text: A route planner may read delivery dates, and nothing else
+    accept:
+    - oauth
+    why: A limited permission without a password.
+  - id: i3
+    text: The portal's old report server asks the directory for names
+    accept:
+    - ldaps
+    why: The question is encrypted.
+  - id: i4
+    text: The emergency password of the portal
+    accept:
+    - vault
+    why: Kept safe, with a record of who fetches it.
+- kind: select
+  id: safe
+  title: What must be agreed on?
+  instructions: Select the THREE points that belong in the agreement.
+  guided: Harvest Lane trusts Rootstock's care.
+  hint: Trust passes on weaknesses, too.
+  points: 3
+  choose: 3
+  options:
+  - id: o1
+    text: Accounts of people who leave are closed on the same day
+    correct: true
+    why: Otherwise, former employees go on ordering.
+  - id: o2
+    text: A second factor is required for every login
+    correct: true
+    why: The portal is only as secure as the partner's login.
+  - id: o3
+    text: Incidents with the login service are reported at once
+    correct: true
+    why: Forged confirmations would be possible.
+  - id: o4
+    text: Rootstock sends all the passwords to Harvest Lane as a reserve
+    correct: false
+    why: The advantage of federation is that nobody does this.
+  - id: o5
+    text: Every buyer becomes an administrator of the portal
+    correct: false
+    why: This violates least privilege.
+solution: |
+  **Roles:** Rootstock is the identity provider, and the portal is the service provider.
+
+  **Confirmation:** issuer, short validity, audience and signature belong together. If one of them is not checked, forgeries or reuse become possible.
+
+  **Technology:** SAML for the login, OAuth for the app, LDAP over TLS for the directory, a vault for the emergency.
+
+  If the partner's signing key is stolen, the attacker can be anybody. Therefore: reports, a second factor, and narrow rights in the portal.
+mistakes:
+- Mixing up identity provider and service provider
+- Using OAuth as proof of identity
+- Ignoring the audience and validity of a confirmation
+lessons:
+- 4.6-federation-and-sso
+- 4.6-privileged-access
+- 4.6-account-lifecycle

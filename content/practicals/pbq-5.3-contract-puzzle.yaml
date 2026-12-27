@@ -1,0 +1,184 @@
+id: pbq-5.3-contract-puzzle
+kind: pbq
+objective: '5.3'
+title: Put a contract together
+topics:
+- 5.3/agreement-types
+- 5.3/agreement-types/service-level-agreement
+- 5.3/agreement-types/master-service-agreement
+- 5.3/agreement-types/work-order-statement-of-work
+- 5.3/agreement-types/non-disclosure-agreement
+- 5.3/agreement-types/memorandum-of-agreement
+- 5.3/rules-of-engagement
+- 5.3/vendor-monitoring
+- 5.3/vendor-assessment/right-to-audit-clause
+- 5.3/vendor-assessment/penetration-testing
+difficulty: 4
+minutes: 10
+goals:
+- Assign clauses to documents
+- Find weak wording
+- Calculate a service level
+scenario: |
+  **Blue Heron Libraries** hires **Cinderpath Systems** to run its catalog. The lawyer asks you for the security part.
+tasks:
+- kind: match
+  id: doc
+  title: Where does the clause belong?
+  instructions: Assign the document.
+  guided: General, this job, measurable, secret, or for a test?
+  hint: The tests have their own rules.
+  points: 5
+  options:
+  - id: msa
+    label: Master service agreement
+  - id: sow
+    label: Statement of work
+  - id: sla
+    label: Service level agreement
+  - id: nda
+    label: Non-disclosure agreement
+  - id: roe
+    label: Rules of engagement
+  items:
+  - id: i1
+    text: '"Cinderpath is liable for damage caused by its subcontractors."'
+    accept:
+    - msa
+    why: Applies to all the projects.
+  - id: i2
+    text: '"By May 31, the catalog is moved, and the old server is switched off."'
+    accept:
+    - sow
+    why: One job with a date.
+  - id: i3
+    text: '"Security incidents are reported within 12 hours."'
+    accept:
+    - sla
+    why: Measurable.
+  - id: i4
+    text: '"Network plans must not be shown to third parties."'
+    accept:
+    - nda
+    why: Secrecy.
+  - id: i5
+    text: '"Tests take place on Sundays from 1 to 5 a.m., emergency number ..."'
+    accept:
+    - roe
+    why: Scope, time and contact of a test.
+- kind: match
+  id: weak
+  title: Improve the wording
+  instructions: Assign the better wording.
+  guided: Could two people argue about it?
+  hint: '"Regularly" is not a period.'
+  points: 4
+  options:
+  - id: d24
+    label: '"within 24 hours after discovery"'
+  - id: aud
+    label: '"once a year, and after every incident, with 14 days'' notice"'
+  - id: del
+    label: '"within 30 days after the end, with a written confirmation, including backups"'
+  - id: ver
+    label: '"at least TLS 1.2"'
+  items:
+  - id: i1
+    text: '"Incidents are reported promptly."'
+    accept:
+    - d24
+    why: Beginning and duration are clear.
+  - id: i2
+    text: '"The customer may carry out audits in a suitable manner."'
+    accept:
+    - aud
+    why: How often, when, how.
+  - id: i3
+    text: '"Data is deleted after the end of the contract."'
+    accept:
+    - del
+    why: Until when, proven by what, and the copies as well.
+  - id: i4
+    text: '"Modern encryption is used."'
+    accept:
+    - ver
+    why: '"Modern" changes every year.'
+- kind: match
+  id: calc
+  title: Calculate the SLA
+  instructions: Assign the right value.
+  guided: A month has 720 hours.
+  hint: 99.5% leave 0.5%.
+  points: 4
+  options:
+  - id: h36
+    label: 3.6 hours
+  - id: m43
+    label: About 43 minutes
+  - id: y
+    label: Violated
+  - id: n
+    label: Fulfilled
+  items:
+  - id: i1
+    text: Permitted downtime a month at 99.5%
+    accept:
+    - h36
+    why: 720 × 0.005.
+  - id: i2
+    text: Permitted downtime a month at 99.9%
+    accept:
+    - m43
+    why: 720 × 0.001 hours.
+  - id: i3
+    text: Three hours of downtime at a promised 99.9%
+    accept:
+    - y
+    why: Much more than 43 minutes.
+  - id: i4
+    text: Three hours of downtime at a promised 99.5%
+    accept:
+    - n
+    why: Less than 3.6 hours.
+- kind: select
+  id: mon
+  title: After signing
+  instructions: Select the THREE events that lead to a new assessment.
+  guided: What changes the basis of your decision?
+  hint: A new logo changes nothing.
+  points: 3
+  choose: 3
+  options:
+  - id: o1
+    text: Cinderpath is sold to a company abroad
+    correct: true
+    why: New owner, perhaps new law.
+  - id: o2
+    text: A data breach at another customer of Cinderpath
+    correct: true
+    why: You share the same systems.
+  - id: o3
+    text: A new subcontractor receives access to your data
+    correct: true
+    why: A new link in the chain.
+  - id: o4
+    text: Cinderpath moves to a new office two streets away
+    correct: false
+    why: It has no effect on the service.
+  - id: o5
+    text: The contact person goes on vacation
+    correct: false
+    why: Her deputy is enough.
+solution: |
+  **Documents:** MSA general, SOW this job, SLA measurable, NDA secret, rules of engagement for tests.
+
+  **Good clauses** contain a number, a beginning and evidence. Test each sentence with the question: "How would I prove that it was broken?"
+
+  **SLA:** 99.5% = 3.6 hours a month. 99.9% = 43 minutes. The difference sounds small and is more than a factor of five.
+mistakes:
+- Accepting "promptly" and "suitable"
+- Forgetting the switched-off old server in the SOW
+- Checking the vendor only before signing
+lessons:
+- 5.3-agreements-and-monitoring
+- 5.3-assessing-and-selecting-vendors

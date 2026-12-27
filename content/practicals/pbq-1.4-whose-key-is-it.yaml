@@ -1,0 +1,205 @@
+id: pbq-1.4-whose-key-is-it
+kind: pbq
+objective: '1.4'
+title: Whose key is it?
+topics:
+- 1.4/public-key-infrastructure
+- 1.4/public-key-infrastructure/public-key
+- 1.4/public-key-infrastructure/private-key
+- 1.4/encryption/asymmetric
+- 1.4/digital-signatures
+- 1.4/certificates
+- 1.4/certificates/certificate-signing-request-generation
+- 1.4/public-key-infrastructure/key-escrow
+- 1.4/tools/hardware-security-module
+- 1.4/tools/trusted-platform-module
+difficulty: 4
+minutes: 11
+goals:
+- Choose the right key for each task
+- Handle files of a certificate correctly
+- React to a leaked key
+scenario: |
+  Notary **Ines Falk** and architect **Rolf Amari** exchange contracts by email. Both have a key pair with a certificate. You support them.
+evidence:
+- type: table
+  title: Files on Ines' computer
+  columns:
+  - File
+  - Content
+  rows:
+  - - falk.csr
+    - Certificate request
+  - - falk.key
+    - Private key
+  - - falk.crt
+    - Certificate
+  - - chain.pem
+    - Intermediate certificates of the authority
+tasks:
+- kind: table
+  id: keys
+  title: Which key for which task?
+  instructions: Choose whose key is used, and which one of the pair.
+  guided: 'Secret for somebody: the receiver''s key. Proof from somebody: the sender''s key.'
+  hint: Checking a signature works with the opposite key of signing.
+  points: 8
+  rowHeader: Task
+  columns:
+  - id: who
+    label: Whose key
+    options:
+    - id: ines
+      label: Ines
+    - id: rolf
+      label: Rolf
+  - id: kind
+    label: Which key
+    options:
+    - id: pub
+      label: Public
+    - id: priv
+      label: Private
+  rows:
+  - id: r1
+    label: Ines encrypts a contract so that only Rolf can read it
+    accept:
+      who:
+      - rolf
+      kind:
+      - pub
+    why: Only his private key opens it again.
+  - id: r2
+    label: Rolf reads this contract
+    accept:
+      who:
+      - rolf
+      kind:
+      - priv
+    why: The counterpart of the first line.
+  - id: r3
+    label: Ines signs the contract
+    accept:
+      who:
+      - ines
+      kind:
+      - priv
+    why: Only she can do this.
+  - id: r4
+    label: Rolf checks her signature
+    accept:
+      who:
+      - ines
+      kind:
+      - pub
+    why: Everybody can check, and only she could sign.
+- kind: match
+  id: file
+  title: What may happen with the files?
+  instructions: Assign the right handling to each file.
+  guided: Which file would allow others to pretend to be Ines?
+  hint: Only one of them is secret.
+  points: 4
+  options:
+  - id: ca
+    label: Send to the certificate authority
+  - id: pub
+    label: May be given to everybody
+  - id: sec
+    label: Never leaves the protected storage
+  items:
+  - id: i1
+    text: falk.csr
+    accept:
+    - ca
+    why: The authority needs it to issue the certificate.
+  - id: i2
+    text: falk.key
+    accept:
+    - sec
+    why: With this file, anybody can sign as Ines.
+  - id: i3
+    text: falk.crt
+    accept:
+    - pub
+    why: It contains only the public key and the name.
+  - id: i4
+    text: chain.pem
+    accept:
+    - pub
+    why: Others need it to check the chain.
+- kind: order
+  id: leak
+  title: The private key was sent by mistake
+  instructions: 'Falk.key went to a mailing list. Put the steps in order: first end the trust, then build the new one, then clean up.'
+  guided: Trust ends with the revocation.
+  hint: Without a new key pair, there is no new certificate.
+  points: 4
+  items:
+  - id: s1
+    text: Have the certificate revoked
+    why: From now on, nobody should trust the old key.
+  - id: s2
+    text: Create a new key pair
+    why: The old one is known and finished.
+  - id: s3
+    text: Request a new certificate for it
+    why: The authority confirms the new public key.
+  - id: s4
+    text: Inform Rolf and the other partners
+    why: They get the new certificate, and reject messages with the old one.
+- kind: match
+  id: tool
+  title: Where do the keys belong?
+  instructions: Assign the suitable place.
+  guided: One device or a whole service?
+  hint: Escrow is not for every key.
+  points: 4
+  options:
+  - id: tpm
+    label: TPM in the laptop
+  - id: hsm
+    label: Hardware security module
+  - id: esc
+    label: Escrow with two people
+  - id: 'no'
+    label: No copy anywhere else
+  items:
+  - id: i1
+    text: Key for the disk of Ines' laptop
+    accept:
+    - tpm
+    why: A chip in exactly this device.
+  - id: i2
+    text: Signing key of a service that signs 5,000 documents an hour
+    accept:
+    - hsm
+    why: Fast, tested and central.
+  - id: i3
+    text: Encryption key for archived contracts, in case Ines is ill
+    accept:
+    - esc
+    why: Otherwise, the contracts would be lost.
+  - id: i4
+    text: Ines' personal signing key
+    accept:
+    - 'no'
+    why: A second copy would destroy the proof that only she can sign.
+solution: |
+  | Task | Key |
+  |---|---|
+  | Encrypt for Rolf | Rolf's public key |
+  | Rolf reads | Rolf's private key |
+  | Ines signs | Ines' private key |
+  | Rolf checks | Ines' public key |
+
+  **After the leak:** revoke, new key pair, new certificate, inform. A renewal with the old key would change nothing.
+mistakes:
+- Encrypting with one's own key
+- Sending the private key along with the request
+- Putting the signing key into escrow
+lessons:
+- 1.4-asymmetric-and-key-exchange
+- 1.4-certificates
+- 1.4-certificate-problems
+- 1.4-key-protection

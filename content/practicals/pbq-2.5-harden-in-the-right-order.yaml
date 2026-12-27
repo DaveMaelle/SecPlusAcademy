@@ -1,0 +1,156 @@
+id: pbq-2.5-harden-in-the-right-order
+kind: pbq
+objective: '2.5'
+title: Harden a new server in the right order
+topics:
+- 2.5/hardening-techniques
+- 2.5/hardening-techniques/encryption
+- 2.5/hardening-techniques/installation-of-endpoint-protection
+- 2.5/hardening-techniques/host-based-firewall
+- 2.5/hardening-techniques/host-based-intrusion-prevention-system
+- 2.5/hardening-techniques/disabling-ports-protocols
+- 2.5/hardening-techniques/default-password-changes
+- 2.5/hardening-techniques/removal-of-unnecessary-software
+- 2.5/patching
+- 2.5/monitoring
+- 2.5/least-privilege
+difficulty: 3
+minutes: 10
+goals:
+- Read the open ports of a server
+- Decide what stays
+- Put the steps in order
+scenario: |
+  **Fennel & Rye**, a restaurant chain, receives a new server for its web shop. It stands in an isolated network. You prepare it.
+evidence:
+- type: log
+  title: Open ports before hardening
+  body: |
+    21/tcp    ftp        listening on 0.0.0.0
+    22/tcp    ssh        listening on 0.0.0.0
+    23/tcp    telnet     listening on 0.0.0.0
+    443/tcp   https      listening on 0.0.0.0
+    3306/tcp  database   listening on 0.0.0.0
+    8080/tcp  test page  listening on 0.0.0.0
+tasks:
+- kind: match
+  id: port
+  title: What happens with each port?
+  instructions: Assign the decision. The shop needs HTTPS, its local database, and administration by SSH.
+  guided: Who has to reach the service?
+  hint: One service is needed only by the server itself.
+  points: 6
+  options:
+  - id: stay
+    label: Stays open for everybody
+  - id: adm
+    label: Only from the administrators' network
+  - id: loc
+    label: Only locally, 127.0.0.1
+  - id: 'off'
+    label: Remove the service
+  items:
+  - id: i1
+    text: '443'
+    accept:
+    - stay
+    why: The customers' way.
+  - id: i2
+    text: '22'
+    accept:
+    - adm
+    why: Administration, but not for the whole world.
+  - id: i3
+    text: '3306'
+    accept:
+    - loc
+    why: Only the shop on the same server uses it.
+  - id: i4
+    text: '21'
+    accept:
+    - 'off'
+    why: Sends passwords unencrypted, and nobody needs it.
+  - id: i5
+    text: '23'
+    accept:
+    - 'off'
+    why: The same, and SSH replaces it.
+  - id: i6
+    text: '8080'
+    accept:
+    - 'off'
+    why: A forgotten test page.
+- kind: order
+  id: steps
+  title: The order
+  instructions: Put the steps in order. The server is connected to the internet only as the last step, and the check comes directly before it.
+  guided: First less, then newer, then stricter.
+  hint: Updating removed software would be wasted time.
+  points: 6
+  items:
+  - id: s1
+    text: Remove unnecessary services and programs
+    why: What is gone does not need the next steps.
+  - id: s2
+    text: Install all the updates
+    why: Known gaps are closed.
+  - id: s3
+    text: Change default passwords, set rights and firewall rules
+    why: The settings of the baseline.
+  - id: s4
+    text: Install endpoint protection and log forwarding
+    why: From now on, somebody is watching.
+  - id: s5
+    text: Scan the server, and correct the findings
+    why: The proof.
+  - id: s6
+    text: Connect it to the internet
+    why: Only a finished server goes out.
+- kind: match
+  id: tool
+  title: Which technique is it?
+  instructions: Assign the technique to each example.
+  guided: Port, program, or behavior?
+  hint: Two of them block, in different ways.
+  points: 4
+  options:
+  - id: hfw
+    label: Host-based firewall
+  - id: hips
+    label: Host-based intrusion prevention
+  - id: enc
+    label: Encryption
+  - id: epp
+    label: Endpoint protection
+  items:
+  - id: i1
+    text: Denies connections to port 445 from the neighboring server
+    accept:
+    - hfw
+    why: It judges addresses and ports.
+  - id: i2
+    text: Stops the web server process when it starts a command line
+    accept:
+    - hips
+    why: It judges behavior.
+  - id: i3
+    text: Makes the disk unreadable after a theft
+    accept:
+    - enc
+    why: Protection for data at rest.
+  - id: i4
+    text: Recognizes and moves a malicious file to quarantine
+    accept:
+    - epp
+    why: It judges files.
+solution: |
+  **Ports:** 443 for everybody, 22 only for administrators, 3306 only locally, the rest away.
+
+  **Order:** remove, update, configure, protect and monitor, check, connect. The most frequent mistake is to connect first "in order to download updates". Automatic scans find a new server within minutes.
+mistakes:
+- Connecting the server first
+- Leaving the database open to all addresses
+- Skipping the scan because everything was done carefully
+lessons:
+- 2.5-maintain-and-harden
+- 2.5-limit-and-separate

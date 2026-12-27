@@ -1,0 +1,181 @@
+id: pbq-4.3-read-the-vector
+kind: pbq
+objective: '4.3'
+title: Read severity from a vector
+topics:
+- 4.3/analysis
+- 4.3/analysis/common-vulnerability-scoring-system
+- 4.3/analysis/common-vulnerability-enumeration
+- 4.3/analysis/prioritize
+- 4.3/analysis/exposure-factor
+- 4.3/analysis/environmental-variables
+- 4.3/analysis/industry-organizational-impact
+- 4.3/analysis/risk-tolerance
+- 4.3/vulnerability-response-and-remediation/exceptions-and-exemptions
+- 4.3/vulnerability-response-and-remediation/compensating-controls
+- 4.3/reporting
+difficulty: 4
+minutes: 11
+goals:
+- Read a CVSS vector
+- Adjust the priority to the environment
+- Formulate an exception
+scenario: |
+  **Cobalt Ridge Utilities** has three new findings. The scanner sorts them by score. You sort them by risk.
+evidence:
+- type: log
+  title: Findings
+  body: |
+    X1  AV:N/AC:L/PR:N/UI:N   9.8   print server, internal network only
+    X2  AV:N/AC:L/PR:L/UI:N   8.8   customer portal on the internet, exploited in the wild
+    X3  AV:P/AC:L/PR:N/UI:N   6.8   control panel in a locked pump house
+tasks:
+- kind: match
+  id: vec
+  title: Read the vector
+  instructions: Assign the meaning.
+  guided: 'AV: from where? PR: which rights before? UI: does a user have to help?'
+  hint: P stands for physical.
+  points: 5
+  options:
+  - id: net
+    label: Attack over the network
+  - id: phy
+    label: The attacker has to touch the device
+  - id: none
+    label: No login necessary
+  - id: low
+    label: An ordinary account is necessary
+  - id: nui
+    label: No user has to help
+  items:
+  - id: i1
+    text: AV:N
+    accept:
+    - net
+    why: N stands for network.
+  - id: i2
+    text: AV:P
+    accept:
+    - phy
+    why: P stands for physical.
+  - id: i3
+    text: PR:N
+    accept:
+    - none
+    why: No privileges required.
+  - id: i4
+    text: PR:L
+    accept:
+    - low
+    why: Low privileges, for example a customer account.
+  - id: i5
+    text: UI:N
+    accept:
+    - nui
+    why: Nobody has to click.
+- kind: match
+  id: pri
+  title: Set the order
+  instructions: Assign the priority.
+  guided: Reachable, exploited, important?
+  hint: Everybody can create a customer account.
+  points: 3
+  options:
+  - id: p1
+    label: First, today
+  - id: p2
+    label: Second, this week
+  - id: p3
+    label: Third, at the next maintenance
+  items:
+  - id: i1
+    text: X1
+    accept:
+    - p2
+    why: The highest score, but only from inside.
+  - id: i2
+    text: X2
+    accept:
+    - p1
+    why: On the internet, already exploited, and an account is quickly created.
+  - id: i3
+    text: X3
+    accept:
+    - p3
+    why: A locked house protects the panel.
+- kind: match
+  id: calc
+  title: Rate the damage
+  instructions: Assign the value.
+  guided: Value × share.
+  hint: The portal is worth $300,000.
+  points: 3
+  options:
+  - id: a120
+    label: $120,000
+  - id: a180
+    label: $180,000
+  - id: a30
+    label: $30,000
+  - id: a300
+    label: $300,000
+  items:
+  - id: i1
+    text: The attack on X2 would destroy 40% of the portal's value of $300,000
+    accept:
+    - a120
+    why: 300,000 × 0.4.
+  - id: i2
+    text: After a segmentation, it would be only 10%
+    accept:
+    - a30
+    why: 300,000 × 0.1.
+  - id: i3
+    text: A complete loss of the portal
+    accept:
+    - a300
+    why: An exposure factor of 100%.
+- kind: select
+  id: exc
+  title: X3 cannot be patched before spring
+  instructions: Select the THREE things that belong in the exception.
+  guided: Who, until when, what protects in the meantime?
+  hint: Without an end date, it is not an exception.
+  points: 3
+  choose: 3
+  options:
+  - id: o1
+    text: An end date and an owner
+    correct: true
+    why: Otherwise, it is forgotten.
+  - id: o2
+    text: 'The protection in the meantime: locked house, alarm at the door, weekly check'
+    correct: true
+    why: The risk becomes smaller.
+  - id: o3
+    text: The approval by somebody who may accept this risk
+    correct: true
+    why: This is not a decision of the technician.
+  - id: o4
+    text: The sentence "Not important"
+    correct: false
+    why: It is an opinion without a reason.
+  - id: o5
+    text: The deletion of X3 from the report
+    correct: false
+    why: Then nobody would know about it in spring.
+solution: |
+  **Order:** X2, X1, X3. The scanner's order was X1, X2, X3.
+
+  **Why X2 first:** reachable by everybody, exploited in the wild, important for customers. "PR:L" sounds like a barrier, but anybody can register.
+
+  **Damage:** $120,000, after segmentation $30,000. The score describes the gap. Only you know the place where it is.
+mistakes:
+- Sorting by the score alone
+- Regarding PR:L as good protection on a public portal
+- Granting exceptions without an end
+lessons:
+- 4.3-confirm-and-score
+- 4.3-prioritize
+- 4.3-remediation

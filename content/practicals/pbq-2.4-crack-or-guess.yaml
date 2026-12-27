@@ -1,0 +1,195 @@
+id: pbq-2.4-crack-or-guess
+kind: pbq
+objective: '2.4'
+title: Which password attack is it?
+topics:
+- 2.4/password-attacks
+- 2.4/password-attacks/spraying
+- 2.4/password-attacks/brute-force
+- 2.4/network-attacks/credential-replay
+- 2.4/indicators
+- 2.4/indicators/account-lockout
+- 2.4/indicators/impossible-travel
+- 2.4/indicators/concurrent-session-usage
+- 2.4/cryptographic-attacks
+difficulty: 4
+minutes: 11
+goals:
+- Recognize password attacks from numbers
+- Choose the defense that really fits
+scenario: |
+  The help desk of **Bluebonnet Insurance** reports login problems. You have the figures of four nights.
+evidence:
+- type: table
+  title: Failed logins by night
+  columns:
+  - Night
+  - Accounts
+  - Attempts per account
+  - Sources
+  - Passwords
+  rows:
+  - - N1
+    - '1'
+    - 14,000
+    - '1'
+    - all different
+  - - N2
+    - 2,900
+    - '1'
+    - '3'
+    - '"Autumn2026!"'
+  - - N3
+    - 2,900
+    - '1'
+    - '850'
+    - a different one for each account, 31 successes
+  - - N4
+    - 0 failed
+    - '-'
+    - '-'
+    - one login from Peru, 20 minutes after one in Ohio
+tasks:
+- kind: match
+  id: att
+  title: Name the attack
+  instructions: Assign the attack to each night.
+  guided: One account or many? One password or many?
+  hint: In N3, the pairs fit surprisingly often.
+  points: 4
+  options:
+  - id: bf
+    label: Brute force
+  - id: spr
+    label: Password spraying
+  - id: stu
+    label: Credential stuffing with leaked pairs
+  - id: tok
+    label: Use of a stolen login or session
+  items:
+  - id: i1
+    text: N1
+    accept:
+    - bf
+    why: Thousands of attempts on one account.
+  - id: i2
+    text: N2
+    accept:
+    - spr
+    why: One popular password for everybody.
+  - id: i3
+    text: N3
+    accept:
+    - stu
+    why: 'Each account gets its own password, and 31 fit: the pairs come from a leak.'
+  - id: i4
+    text: N4
+    accept:
+    - tok
+    why: No failure at all, and an impossible trip.
+- kind: table
+  id: def
+  title: Which defense works?
+  instructions: Choose yes or no for each pair.
+  guided: Imagine the attack step by step.
+  hint: A lockout counts per account.
+  points: 9
+  rowHeader: Defense
+  columns:
+  - id: n1
+    label: Stops N1
+    options:
+    - id: y
+      label: 'Yes'
+    - id: n
+      label: 'No'
+  - id: n2
+    label: Stops N2
+    options:
+    - id: y
+      label: 'Yes'
+    - id: n
+      label: 'No'
+  - id: n3
+    label: Stops N3
+    options:
+    - id: y
+      label: 'Yes'
+    - id: n
+      label: 'No'
+  rows:
+  - id: r1
+    label: Lockout after 5 failures per account
+    accept:
+      n1:
+      - y
+      n2:
+      - n
+      n3:
+      - n
+    why: In N2 and N3, there is only one attempt for each account.
+  - id: r2
+    label: Second factor at each login
+    accept:
+      n1:
+      - y
+      n2:
+      - y
+      n3:
+      - y
+    why: The password alone is no longer enough.
+  - id: r3
+    label: Forbid common passwords
+    accept:
+      n1:
+      - n
+      n2:
+      - y
+      n3:
+      - n
+    why: Only spraying lives from popular passwords.
+- kind: select
+  id: now
+  title: What happens this morning?
+  instructions: Select the THREE things that are done first.
+  guided: Who is already inside?
+  hint: 31 + 1 accounts are affected.
+  points: 3
+  choose: 3
+  options:
+  - id: o1
+    text: Reset the 31 accounts of N3, and end their sessions
+    correct: true
+    why: These passwords are known to the attackers.
+  - id: o2
+    text: Call the owner of the account from N4, and end the session
+    correct: true
+    why: Somebody in Peru is perhaps working with it right now.
+  - id: o3
+    text: Look at what these 32 accounts have done since the login
+    correct: true
+    why: Access may already have been used.
+  - id: o4
+    text: Lock all the 2,900 accounts for a week
+    correct: false
+    why: The company would stand still.
+  - id: o5
+    text: Ask everybody to choose "Winter2026!" as a new password
+    correct: false
+    why: This would be the next popular password.
+solution: |
+  | Night | Attack | Sign |
+  |---|---|---|
+  | N1 | Brute force | One account, many passwords |
+  | N2 | Spraying | Many accounts, one password |
+  | N3 | Credential stuffing | Many accounts, a fitting password for each |
+  | N4 | Stolen login or session | No failure, impossible trip |
+
+  **The lockout helps only in N1.** The second factor helps against the first three. In N4, a session was perhaps stolen after the second factor: short sessions and phishing-resistant logins help there.
+mistakes:
+- Regarding a lockout as protection against spraying
+- Looking only at failed logins and overlooking successes
+- Resetting the password without ending the sessions
+lessons:
+- 2.4-application-crypto-and-password-attacks
+- 2.4-indicators

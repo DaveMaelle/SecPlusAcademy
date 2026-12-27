@@ -1,0 +1,207 @@
+id: pbq-2.3-patch-or-setting
+kind: pbq
+objective: '2.3'
+title: Patch, setting, code or replacement?
+topics:
+- 2.3/operating-system-based
+- 2.3/web-based
+- 2.3/web-based/structured-query-language-injection
+- 2.3/web-based/cross-site-scripting
+- 2.3/zero-day
+- 2.3/hardware/firmware
+- 2.3/hardware/end-of-life
+- 2.3/hardware/legacy
+- 2.3/cryptographic
+- 2.3/misconfiguration
+- 2.3/cloud-specific
+- 2.3/mobile-device/jailbreaking
+- 2.3/supply-chain/software-provider
+difficulty: 4
+minutes: 11
+goals:
+- Recognize the class of a weakness
+- Choose the kind of correction
+- Decide on an order
+scenario: |
+  **Silverbirch Clinic** received a report with eight findings. Before anybody starts, you sort them by the kind of correction.
+evidence:
+- type: table
+  title: Findings
+  columns:
+  - No.
+  - Finding
+  rows:
+  - - F1
+    - Search field delivers database errors after an apostrophe
+  - - F2
+    - Storage area "x-ray" readable for everybody on the internet
+  - - F3
+    - Windows servers without the updates of three months
+  - - F4
+    - 'Router: the manufacturer ended support two years ago'
+  - - F5
+    - 'VPN device: gap used in attacks, no update available yet'
+  - - F6
+    - Web server accepts TLS 1.0
+  - - F7
+    - 'Management chip of the servers: update of the manufacturer available'
+  - - F8
+    - Library in the patient portal contains a known gap, new version available
+tasks:
+- kind: match
+  id: kind
+  title: What corrects the finding?
+  instructions: Assign the kind of correction.
+  guided: Is there an update? Is it a setting? Is it your own code?
+  hint: For one finding, nothing final exists yet.
+  points: 8
+  options:
+  - id: patch
+    label: Install an update
+  - id: set
+    label: Change a setting
+  - id: code
+    label: Change the program code
+  - id: repl
+    label: Replace the device
+  - id: comp
+    label: Compensating measure until an update exists
+  items:
+  - id: i1
+    text: F1
+    accept:
+    - code
+    why: Parameterized queries have to be written into the program.
+  - id: i2
+    text: F2
+    accept:
+    - set
+    why: One setting opened it, and one setting closes it.
+  - id: i3
+    text: F3
+    accept:
+    - patch
+    why: The updates exist.
+  - id: i4
+    text: F4
+    accept:
+    - repl
+    why: No more updates will come.
+  - id: i5
+    text: F5
+    accept:
+    - comp
+    why: Limit access and watch it until the manufacturer delivers.
+  - id: i6
+    text: F6
+    accept:
+    - set
+    why: The old version can be switched off.
+  - id: i7
+    text: F7
+    accept:
+    - patch
+    why: Firmware is updated as well.
+  - id: i8
+    text: F8
+    accept:
+    - patch
+    why: The new version of the library closes the gap.
+- kind: match
+  id: cls
+  title: Name the class
+  instructions: Assign the class of vulnerability.
+  guided: Which word from the exam objectives fits?
+  hint: F5 has a well-known name.
+  points: 6
+  options:
+  - id: sqli
+    label: SQL injection
+  - id: cloud
+    label: Cloud misconfiguration
+  - id: zero
+    label: Zero-day
+  - id: eol
+    label: End of life
+  - id: cry
+    label: Cryptographic weakness
+  - id: sup
+    label: Supply chain
+  items:
+  - id: i1
+    text: F1
+    accept:
+    - sqli
+    why: The apostrophe changes the query.
+  - id: i2
+    text: F2
+    accept:
+    - cloud
+    why: The storage was opened by a setting.
+  - id: i3
+    text: F4
+    accept:
+    - eol
+    why: Support has ended.
+  - id: i4
+    text: F5
+    accept:
+    - zero
+    why: Attacks take place, and there is no update.
+  - id: i5
+    text: F6
+    accept:
+    - cry
+    why: An outdated protocol version.
+  - id: i6
+    text: F8
+    accept:
+    - sup
+    why: The gap came with foreign code.
+- kind: select
+  id: first
+  title: What comes first?
+  instructions: Select the THREE findings that are handled today.
+  guided: Reachable from outside, and exploited or open right now.
+  hint: An unlocked door beats an old lock.
+  points: 3
+  choose: 3
+  options:
+  - id: o1
+    text: F2
+    correct: true
+    why: Everybody can read x-ray pictures at this moment.
+  - id: o2
+    text: F5
+    correct: true
+    why: Attacks are taking place.
+  - id: o3
+    text: F1
+    correct: true
+    why: The portal can be reached from everywhere, and the gap is easy to find.
+  - id: o4
+    text: F6
+    correct: false
+    why: It is important, and it can wait for some days.
+  - id: o5
+    text: F7
+    correct: false
+    why: The management chips are in an internal network.
+  - id: o6
+    text: F4
+    correct: false
+    why: The replacement has to be ordered first.
+solution: |
+  **Setting:** F2, F6. **Update:** F3, F7, F8. **Code:** F1. **Replacement:** F4. **Compensating:** F5.
+
+  **Today:** F2 (close the storage), F5 (limit the access), F1 (web application firewall now, code this week).
+
+  The kind of correction decides who has to do it: operations, developers, purchasing. This saves days of forwarding.
+mistakes:
+- Waiting for an update where a setting is enough
+- Handling findings in the order of the report
+- Forgetting firmware and libraries when patching
+lessons:
+- 2.3-application-vulnerabilities
+- 2.3-platform-vulnerabilities
+- 2.3-supply-chain-and-configuration

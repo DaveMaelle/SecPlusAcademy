@@ -1,0 +1,135 @@
+id: pbq-2.3-read-the-timeline
+kind: pbq
+objective: '2.3'
+title: Read the timeline of a race
+topics:
+- 2.3/application
+- 2.3/application/race-conditions
+- 2.3/application/race-conditions/time-of-check
+- 2.3/application/race-conditions/time-of-use
+- 2.3/application/buffer-overflow
+- 2.3/application/memory-injection
+- 2.3/application/malicious-update
+- 2.3/web-based/structured-query-language-injection
+difficulty: 4
+minutes: 10
+goals:
+- Find check and use in a log
+- Recognize four application weaknesses from evidence
+scenario: |
+  The online game shop **Pixelharbor Arcade** sells coins. Customers report that some players own far more coins than they paid for.
+evidence:
+- type: log
+  title: Purchase service, one player, two requests
+  body: |
+    12:00:00.010  req A  check balance: 500 coins
+    12:00:00.012  req B  check balance: 500 coins
+    12:00:00.030  req A  pays out 500, balance = 0
+    12:00:00.033  req B  pays out 500, balance = 0
+tasks:
+- kind: match
+  id: time
+  title: Read the log
+  instructions: Assign the right line.
+  guided: Check first, then use. Where does the truth change?
+  hint: At 12:00:00.033, a check was used that was no longer true.
+  points: 3
+  options:
+  - id: t010
+    label: '12:00:00.010'
+  - id: t012
+    label: '12:00:00.012'
+  - id: t030
+    label: '12:00:00.030'
+  - id: t033
+    label: '12:00:00.033'
+  items:
+  - id: i1
+    text: Time of check of request B
+    accept:
+    - t012
+    why: Here B looks at the balance.
+  - id: i2
+    text: Moment at which B's result becomes wrong
+    accept:
+    - t030
+    why: A has emptied the account.
+  - id: i3
+    text: Time of use of request B
+    accept:
+    - t033
+    why: B pays out on the basis of an old number.
+- kind: select
+  id: fix
+  title: What removes the cause?
+  instructions: Select the TWO measures that really help.
+  guided: Nobody may get in between check and payment.
+  hint: Faster is not safer.
+  points: 2
+  choose: 2
+  options:
+  - id: o1
+    text: Check and payment in one database transaction with a lock
+    correct: true
+    why: B has to wait until A has finished.
+  - id: o2
+    text: '"Subtract 500 only if at least 500 are there" as one single command'
+    correct: true
+    why: Check and use fall together.
+  - id: o3
+    text: A faster server
+    correct: false
+    why: The gap becomes smaller and remains.
+  - id: o4
+    text: A longer password for the players
+    correct: false
+    why: The players are logged in correctly.
+- kind: match
+  id: other
+  title: Four more reports
+  instructions: Assign the weakness to each report.
+  guided: Too long, foreign code, wrong command, or trusted source?
+  hint: One of them came with a valid signature.
+  points: 4
+  options:
+  - id: buf
+    label: Buffer overflow
+  - id: mem
+    label: Memory injection
+  - id: sql
+    label: SQL injection
+  - id: upd
+    label: Malicious update
+  items:
+  - id: i1
+    text: A name with 9,000 characters makes the service crash
+    accept:
+    - buf
+    why: The space was not checked.
+  - id: i2
+    text: The process of the calculator suddenly loads code and opens a connection, without a file on the disk
+    accept:
+    - mem
+    why: Foreign code in a normal process.
+  - id: i3
+    text: The search ' OR 1=1 -- shows all the orders
+    accept:
+    - sql
+    why: The input becomes a command.
+  - id: i4
+    text: The new version of the chat tool, signed by the manufacturer, steals passwords
+    accept:
+    - upd
+    why: The manufacturer's build system was attacked.
+solution: |
+  **The race:** B checks at .012 and uses at .033. In between, at .030, A changes the balance. The result: 1,000 coins for 500.
+
+  **Correction:** one transaction with a lock, or one command with a condition. A quick server only hides the mistake until a player sends more requests.
+
+  The other four reports show how different application weaknesses look from outside: crash, strange process, strange output, strange behavior after an update.
+mistakes:
+- Taking the moment of the payout for the time of check
+- Making the server faster instead of correcting the cause
+- Trusting an update only because of its signature
+lessons:
+- 2.3-application-vulnerabilities

@@ -1,0 +1,193 @@
+id: pbq-3.2-remote-access-review
+kind: pbq
+objective: '3.2'
+title: Review the remote access of a company
+topics:
+- 3.2/secure-communication-access
+- 3.2/secure-communication-access/virtual-private-network
+- 3.2/secure-communication-access/remote-access
+- 3.2/secure-communication-access/tunneling
+- 3.2/secure-communication-access/tunneling/transport-layer-security
+- 3.2/secure-communication-access/tunneling/internet-protocol-security
+- 3.2/secure-communication-access/software-defined-wide-area-network
+- 3.2/secure-communication-access/secure-access-service-edge
+- 3.2/infrastructure-considerations/network-appliances/jump-server
+- 3.2/selection-of-effective-controls
+difficulty: 4
+minutes: 11
+goals:
+- Assess existing remote access
+- Choose the suitable technology for each group
+- Correct a configuration
+scenario: |
+  **Bristlecone Outfitters** has grown for ten years, and its remote access with it. After an attack on a competitor, you review all the ways in.
+evidence:
+- type: table
+  title: Ways into the company
+  columns:
+  - No.
+  - Who
+  - How
+  rows:
+  - - W1
+    - 60 employees at home
+    - Remote desktop directly from the internet
+  - - W2
+    - Warehouse in Boise
+    - IPSec tunnel, 3DES, pre-shared key "warehouse"
+  - - W3
+    - Service provider for cash registers
+    - VPN account shared by its 9 technicians, reaches all networks
+  - - W4
+    - Administrators
+    - SSH from any address to 30 servers
+- type: log
+  title: VPN gateway, excerpt
+  body: |
+    tls_min_version = 1.0
+    require_mfa     = false
+    split_tunnel    = true
+tasks:
+- kind: match
+  id: risk
+  title: Name the main problem
+  instructions: Assign the main problem to each way.
+  guided: What would an attacker enjoy?
+  hint: One of them hides who did something.
+  points: 4
+  options:
+  - id: face
+    label: The login page is visible to the whole world
+  - id: weak
+    label: Outdated encryption and a key that can be guessed
+  - id: shar
+    label: Nobody can say who worked, and far too much is reachable
+  - id: many
+    label: Thirty doors instead of one
+  items:
+  - id: i1
+    text: W1
+    accept:
+    - face
+    why: Remote desktop on the internet is tried out day and night.
+  - id: i2
+    text: W2
+    accept:
+    - weak
+    why: 3DES is outdated, and the key is a word.
+  - id: i3
+    text: W3
+    accept:
+    - shar
+    why: Nine people, one account, all networks.
+  - id: i4
+    text: W4
+    accept:
+    - many
+    why: Each server has to be protected and watched on its own.
+- kind: match
+  id: new
+  title: Choose the new solution
+  instructions: Assign the solution.
+  guided: Groups of people, a location, a stranger, and administrators.
+  hint: TLS gets through in hotels, too.
+  points: 4
+  options:
+  - id: tls
+    label: TLS VPN with a second factor and a check of the device
+  - id: ips
+    label: IPSec in tunnel mode with AES-GCM, IKEv2 and certificates
+  - id: app
+    label: Personal accounts, access on request, only to the cash registers
+  - id: jmp
+    label: Jump server, and SSH only from there
+  items:
+  - id: i1
+    text: W1
+    accept:
+    - tls
+    why: The login page for remote desktop disappears from the internet.
+  - id: i2
+    text: W2
+    accept:
+    - ips
+    why: Network to network, with current methods.
+  - id: i3
+    text: W3
+    accept:
+    - app
+    why: One person, one account, one target, one period.
+  - id: i4
+    text: W4
+    accept:
+    - jmp
+    why: One door that is guarded and recorded.
+- kind: select
+  id: conf
+  title: Correct the gateway
+  instructions: Select the TWO settings that have to be changed first.
+  guided: Which one weakens every connection?
+  hint: The third one is a decision with advantages and disadvantages.
+  points: 2
+  choose: 2
+  options:
+  - id: o1
+    text: tls_min_version to 1.2 or higher
+    correct: true
+    why: Old versions make old attacks possible.
+  - id: o2
+    text: require_mfa to true
+    correct: true
+    why: A stolen password opens the network at present.
+  - id: o3
+    text: split_tunnel to false in every case, whatever it costs
+    correct: false
+    why: It gives more control and costs bandwidth. This has to be weighed.
+- kind: match
+  id: later
+  title: Two plans for next year
+  instructions: Assign the technology.
+  guided: Lines between locations, or protection for people everywhere?
+  hint: One contains the other.
+  points: 3
+  options:
+  - id: sdw
+    label: SD-WAN
+  - id: sase
+    label: SASE
+  - id: ah
+    label: IPSec with AH
+  - id: dmz
+    label: A second screened subnet
+  items:
+  - id: i1
+    text: 25 new shops are to use cheap internet lines, and the best one is chosen automatically
+    accept:
+    - sdw
+    why: Software decides on the way.
+  - id: i2
+    text: In addition, the same web filter and access rules are to apply to people at home, as a cloud service
+    accept:
+    - sase
+    why: Network and security from the cloud.
+  - id: i3
+    text: The public web shop gets its own zone, separate from the mail server
+    accept:
+    - dmz
+    why: If one of them falls, the other one is not next to it.
+solution: |
+  | Way | New |
+  |---|---|
+  | W1 | TLS VPN, second factor, device check |
+  | W2 | IPSec, tunnel mode, AES-GCM, IKEv2, certificates |
+  | W3 | Personal accounts, on request, only the cash registers |
+  | W4 | Jump server |
+
+  **First:** close W1. It is the most frequent way in for ransomware. The gateway needs TLS 1.2 or higher and a second factor before the 60 employees are moved to it.
+mistakes:
+- Moving everybody to a VPN without a second factor
+- Giving a service provider access to all networks
+- Changing the SSH port and leaving everything else
+lessons:
+- 3.2-secure-communication
+- 3.2-placement-and-failure

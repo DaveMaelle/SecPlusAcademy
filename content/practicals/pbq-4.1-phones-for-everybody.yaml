@@ -1,0 +1,195 @@
+id: pbq-4.1-phones-for-everybody
+kind: pbq
+objective: '4.1'
+title: Set up phones for three groups
+topics:
+- 4.1/mobile-solutions
+- 4.1/mobile-solutions/mobile-device-management
+- 4.1/mobile-solutions/deployment-models
+- 4.1/mobile-solutions/deployment-models/bring-your-own-device
+- 4.1/mobile-solutions/deployment-models/corporate-owned-personally-enabled
+- 4.1/mobile-solutions/deployment-models/choose-your-own-device
+- 4.1/mobile-solutions/connection-methods
+- 4.1/mobile-solutions/connection-methods/cellular
+- 4.1/mobile-solutions/connection-methods/wi-fi
+- 4.1/mobile-solutions/connection-methods/bluetooth
+- 4.1/hardening-targets/mobile-devices
+difficulty: 3
+minutes: 10
+goals:
+- Choose a deployment model
+- Set a policy
+- React to a lost phone
+scenario: |
+  **Hazel Creek Home Care** equips its staff with phones: 200 nurses, 15 managers and 30 volunteers.
+evidence:
+- type: log
+  title: Draft policy "Nurses"
+  body: |
+    screen lock           30 min, 4 digits
+    encryption            on
+    apps                  all sources allowed
+    updates               user decides
+    remote wipe           off
+tasks:
+- kind: match
+  id: model
+  title: Choose the model
+  instructions: Assign the deployment model.
+  guided: Who owns it, who selects it, and is private use allowed?
+  hint: Volunteers do not get a device.
+  points: 4
+  options:
+  - id: byod
+    label: BYOD
+  - id: cope
+    label: COPE
+  - id: cyod
+    label: CYOD
+  - id: corp
+    label: Company device without private use
+  items:
+  - id: i1
+    text: 'Nurses: the company buys one model, and private calls are allowed'
+    accept:
+    - cope
+    why: Owned by the company, and personal use is permitted.
+  - id: i2
+    text: 'Managers: they choose from a list of four models'
+    accept:
+    - cyod
+    why: A choice within limits.
+  - id: i3
+    text: 'Volunteers: they use their own phones for the duty roster'
+    accept:
+    - byod
+    why: The device belongs to them.
+  - id: i4
+    text: Emergency phone at the reception, one app, nothing else
+    accept:
+    - corp
+    why: A tool and not a personal device.
+- kind: match
+  id: pol
+  title: Improve the policy
+  instructions: Assign the new value to each line.
+  guided: Patient data is on these phones.
+  hint: One line is already right.
+  points: 5
+  options:
+  - id: l1
+    label: 1 minute, 6 digits or fingerprint
+  - id: st
+    label: Only from the company's store
+  - id: au
+    label: Automatic within 7 days
+  - id: 'on'
+    label: 'On'
+  - id: ok
+    label: Leave as it is
+  items:
+  - id: i1
+    text: screen lock
+    accept:
+    - l1
+    why: Thirty minutes are enough for every thief.
+  - id: i2
+    text: encryption
+    accept:
+    - ok
+    why: It is on already.
+  - id: i3
+    text: apps
+    accept:
+    - st
+    why: Unknown sources bring malware.
+  - id: i4
+    text: updates
+    accept:
+    - au
+    why: Nobody has to think of it.
+  - id: i5
+    text: remote wipe
+    accept:
+    - 'on'
+    why: The last resort after a loss.
+- kind: match
+  id: con
+  title: Dangers on the way
+  instructions: Assign the protection.
+  guided: Which radio, which trick?
+  hint: Nurses are on the road all day.
+  points: 4
+  options:
+  - id: vpn
+    label: VPN, or the mobile network
+  - id: pair
+    label: Reject unknown pairing requests
+  - id: wpa
+    label: Remove old networks, and switch off automatic connection
+  - id: sim
+    label: PIN for changes at the phone company
+  items:
+  - id: i1
+    text: Open Wi-Fi in a café
+    accept:
+    - vpn
+    why: Nobody on the way can read along.
+  - id: i2
+    text: A Bluetooth request from "Free Music" in the bus
+    accept:
+    - pair
+    why: Each pairing gives rights.
+  - id: i3
+    text: The phone connects to a network named like the one at home
+    accept:
+    - wpa
+    why: Names can be copied.
+  - id: i4
+    text: Somebody wants to move the nurse's number to his own SIM card
+    accept:
+    - sim
+    why: The number receives codes and calls.
+- kind: match
+  id: lost
+  title: A phone is lost at 14:10
+  instructions: Assign the right action.
+  guided: Company phone or private phone?
+  hint: On private phones, the photos of the children are none of the company's business.
+  points: 3
+  options:
+  - id: full
+    label: Lock it, locate it, and wipe the whole device
+  - id: part
+    label: Remove only the company's area
+  - id: wait
+    label: Wait until tomorrow
+  items:
+  - id: i1
+    text: Phone of a nurse (COPE)
+    accept:
+    - full
+    why: It belongs to the company, and patient data is on it.
+  - id: i2
+    text: Phone of a volunteer (BYOD)
+    accept:
+    - part
+    why: The rest is private.
+  - id: i3
+    text: Phone of a manager (CYOD, owned by the company)
+    accept:
+    - full
+    why: The manager selected it, and the company owns it.
+solution: |
+  **Models:** nurses COPE, managers CYOD, volunteers BYOD.
+
+  **Policy:** short lock, only checked apps, automatic updates, remote wipe on. Encryption was right already.
+
+  **After a loss,** the model decides: the whole device or only the company's part. This has to be agreed on in writing before the first private phone gets access.
+mistakes:
+- Confusing COPE and CYOD
+- Wiping a private phone completely
+- Allowing apps from all sources because it is convenient
+lessons:
+- 4.1-mobile-solutions
+- 4.1-wireless-security

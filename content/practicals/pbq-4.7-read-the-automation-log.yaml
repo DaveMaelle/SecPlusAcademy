@@ -1,0 +1,160 @@
+id: pbq-4.7-read-the-automation-log
+kind: pbq
+objective: '4.7'
+title: Read the log of an automation
+topics:
+- 4.7/use-cases-of-automation-and-scripting
+- 4.7/use-cases-of-automation-and-scripting/user-provisioning
+- 4.7/use-cases-of-automation-and-scripting/guard-rails
+- 4.7/use-cases-of-automation-and-scripting/enabling-disabling-services-and-access
+- 4.7/use-cases-of-automation-and-scripting/ticket-creation
+- 4.7/use-cases-of-automation-and-scripting/escalation
+- 4.7/use-cases-of-automation-and-scripting/integrations-and-application-programming-interfaces
+- 4.7/other-considerations
+- 4.7/other-considerations/single-point-of-failure
+- 4.7/other-considerations/technical-debt
+- 4.7/benefits/reaction-time
+difficulty: 4
+minutes: 10
+goals:
+- Recognize what an automation did
+- Find missing safeguards
+- Decide what needs a person
+scenario: |
+  At **Willowmere Resorts**, scripts create accounts, open tickets and isolate computers. You check the log after the weekend.
+evidence:
+- type: log
+  title: Automation, Saturday
+  body: |
+    06:00  provisioning  HR file has 2 new names -> 2 accounts created
+    06:00  provisioning  group "all-hotels-admin" for both  (rule: title contains "Manager")
+    07:12  response      malware alert on PC-RECEPTION-3 -> isolated in 4 s
+    07:12  response      malware alert on PMS-SERVER     -> isolated in 4 s
+    07:13  ticketing     412 tickets created, one for each failed booking
+    09:40  person        PMS-SERVER released: false alarm, driver of the key card system
+- type: log
+  title: Head of the response script
+  body: |
+    # written by T. Orr (left in 2024)
+    API_KEY = "wm-9f2c71d0"        # full access to the network
+    # TODO: remove before go-live
+tasks:
+- kind: match
+  id: good
+  title: Judge the actions
+  instructions: Assign the judgment.
+  guided: Quick is good, if the result can be undone.
+  hint: The server runs all bookings.
+  points: 5
+  options:
+  - id: right
+    label: Right, and well automated
+  - id: limit
+    label: Right in principle, but a limit was missing
+  - id: ask
+    label: A person should have confirmed it
+  items:
+  - id: i1
+    text: Two accounts created from the HR file
+    accept:
+    - right
+    why: A clear rule, a small effect.
+  - id: i2
+    text: Group "all-hotels-admin" assigned by the job title
+    accept:
+    - ask
+    why: Far-reaching rights need an approval.
+  - id: i3
+    text: PC-RECEPTION-3 isolated
+    accept:
+    - right
+    why: One computer, and easy to undo.
+  - id: i4
+    text: PMS-SERVER isolated
+    accept:
+    - ask
+    why: All the hotels stood still for two and a half hours.
+  - id: i5
+    text: 412 tickets
+    accept:
+    - limit
+    why: One ticket with 412 cases would have been enough.
+- kind: match
+  id: fix
+  title: Add the safeguards
+  instructions: Assign the safeguard.
+  guided: Limit, list, summary, second pair of eyes.
+  hint: '"Contains Manager" also fits "Pool Manager".'
+  points: 4
+  options:
+  - id: crit
+    label: List of critical servers for which a person is asked
+  - id: grp
+    label: Combine equal events into one ticket
+  - id: appr
+    label: Approval for groups with administrator rights
+  - id: esc
+    label: If nobody answers in 5 minutes, call the next person
+  items:
+  - id: i1
+    text: The server was isolated because of a false alarm
+    accept:
+    - crit
+    why: The list contains what must not stop.
+  - id: i2
+    text: Pool managers became administrators
+    accept:
+    - appr
+    why: The automation prepares, and a person decides.
+  - id: i3
+    text: 412 tickets
+    accept:
+    - grp
+    why: The cause was one and the same.
+  - id: i4
+    text: Nobody reacted between 07:12 and 09:40
+    accept:
+    - esc
+    why: An alarm needs somebody who hears it.
+- kind: select
+  id: debt
+  title: What is wrong with the script?
+  instructions: Select the THREE problems.
+  guided: Who, with what, since when?
+  hint: The comments tell a story.
+  points: 3
+  choose: 3
+  options:
+  - id: o1
+    text: The key is in the code
+    correct: true
+    why: Whoever reads the script controls the network.
+  - id: o2
+    text: The key may do everything, although isolating is enough
+    correct: true
+    why: Least privilege applies to scripts, too.
+  - id: o3
+    text: Nobody is responsible since T. Orr left
+    correct: true
+    why: Technical debt without an owner.
+  - id: o4
+    text: The script reacts within four seconds
+    correct: false
+    why: This is its strength.
+  - id: o5
+    text: The script contains comments
+    correct: false
+    why: Without them, you would know even less.
+solution: |
+  **Well automated:** new accounts, isolation of single clients. **With a person:** administrator rights, isolation of critical servers. **With a limit:** tickets.
+
+  The rule for the border: how large is the effect, and how easily can it be undone?
+
+  **The script** needs an owner, a key from a vault with only one right, and a place in version control. It is the most powerful account of the company, and nobody looks after it.
+mistakes:
+- Switching off the automation completely after a false alarm
+- Assigning rights by parts of a job title
+- Leaving "temporary" keys in the code
+lessons:
+- 4.7-use-cases
+- 4.7-benefits-and-limits

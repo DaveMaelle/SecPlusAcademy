@@ -1,0 +1,160 @@
+id: pbq-2.5-choose-one-technique
+kind: pbq
+objective: '2.5'
+title: One technique for each problem
+topics:
+- 2.5/segmentation
+- 2.5/access-control/access-control-list
+- 2.5/access-control/permissions
+- 2.5/application-allow-list
+- 2.5/isolation
+- 2.5/patching
+- 2.5/encryption
+- 2.5/monitoring
+- 2.5/least-privilege
+- 2.5/configuration-enforcement
+- 2.5/decommissioning
+- 2.5/hardening-techniques/default-password-changes
+- 2.5/hardening-techniques/host-based-firewall
+difficulty: 3
+minutes: 10
+goals:
+- Choose the mitigation technique that fits the cause
+- Read an access list and file rights
+scenario: |
+  After an audit, **Copperleaf Logistics** has ten problems and wants one technique for each, not ten products.
+evidence:
+- type: log
+  title: Access list in front of the server network (first match counts)
+  body: |
+    10 permit tcp 10.3.0.0/16 host 10.9.1.5 eq 443
+    20 deny   ip  10.3.9.0/24 any
+    30 permit tcp 10.3.9.40   host 10.9.1.6 eq 22
+    40 deny   ip  any any
+tasks:
+- kind: match
+  id: tech
+  title: Problem and technique
+  instructions: Assign the technique that addresses the cause.
+  guided: What would have to be different so that the problem does not exist?
+  hint: Each technique fits once.
+  points: 7
+  options:
+  - id: seg
+    label: Segmentation
+  - id: allow
+    label: Application allow list
+  - id: iso
+    label: Isolation
+  - id: enf
+    label: Configuration enforcement
+  - id: dec
+    label: Decommissioning
+  - id: lp
+    label: Least privilege
+  - id: mon
+    label: Monitoring
+  items:
+  - id: i1
+    text: Visitors' phones and forklift controls are in one network
+    accept:
+    - seg
+    why: Separate zones with rules between them.
+  - id: i2
+    text: Users start games from USB sticks
+    accept:
+    - allow
+    why: Only approved programs run.
+  - id: i3
+    text: A laptop is sending spam at this moment
+    accept:
+    - iso
+    why: Cut it off, and then examine it.
+  - id: i4
+    text: Settings differ again a few weeks after every audit
+    accept:
+    - enf
+    why: A tool brings them back every night.
+  - id: i5
+    text: A test server from 2018 is still online, and nobody uses it
+    accept:
+    - dec
+    why: What is gone needs no protection.
+  - id: i6
+    text: The print service runs with administrator rights
+    accept:
+    - lp
+    why: Give it only what printing needs.
+  - id: i7
+    text: An attacker was in the network for five weeks, and all the traces were in the logs
+    accept:
+    - mon
+    why: Somebody or something has to read them.
+- kind: match
+  id: acl
+  title: Read the access list
+  instructions: Assign the result to each connection.
+  guided: From top to bottom, first match.
+  hint: Line 30 looks useful and is never reached.
+  points: 3
+  options:
+  - id: l10
+    label: Permitted by line 10
+  - id: l20
+    label: Denied by line 20
+  - id: l30
+    label: Permitted by line 30
+  - id: l40
+    label: Denied by line 40
+  items:
+  - id: i1
+    text: 10.3.9.40 to 10.9.1.5, port 443
+    accept:
+    - l10
+    why: The first line already matches.
+  - id: i2
+    text: 10.3.9.40 to 10.9.1.6, port 22
+    accept:
+    - l20
+    why: Line 20 comes before line 30.
+  - id: i3
+    text: 10.3.2.7 to 10.9.1.6, port 22
+    accept:
+    - l40
+    why: No other line fits.
+- kind: select
+  id: fixacl
+  title: How is line 30 made to work?
+  instructions: Select the ONE right correction.
+  guided: Specific before general.
+  hint: Think of the order.
+  points: 1
+  choose: 1
+  options:
+  - id: o1
+    text: Move line 30 above line 20
+    correct: true
+    why: Then the single computer is permitted before its network is denied.
+  - id: o2
+    text: Write line 30 twice
+    correct: false
+    why: It would still come after line 20.
+  - id: o3
+    text: Delete line 40
+    correct: false
+    why: Then there would be no safety net at the end.
+  - id: o4
+    text: Change port 22 to 2222
+    correct: false
+    why: The order would remain wrong.
+solution: |
+  **Technique by cause:** segmentation, allow list, isolation, configuration enforcement, decommissioning, least privilege, monitoring.
+
+  **Access list:** 443 is permitted by line 10. SSH from 10.3.9.40 is denied by line 20, although line 30 would permit it. The single exception has to stand **above** the general prohibition.
+mistakes:
+- Buying a new product for each problem
+- Reading an access list as a whole and not from top to bottom
+- Leaving unused servers "just in case"
+lessons:
+- 2.5-limit-and-separate
+- 2.5-maintain-and-harden

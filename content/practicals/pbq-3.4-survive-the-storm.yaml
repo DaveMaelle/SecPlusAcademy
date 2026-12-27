@@ -1,0 +1,193 @@
+id: pbq-3.4-survive-the-storm
+kind: pbq
+objective: '3.4'
+title: Keep a radio station on the air
+topics:
+- 3.4/high-availability
+- 3.4/high-availability/load-balancing-vs-clustering
+- 3.4/site-considerations
+- 3.4/site-considerations/hot
+- 3.4/site-considerations/warm
+- 3.4/site-considerations/cold
+- 3.4/platform-diversity
+- 3.4/multi-cloud-systems
+- 3.4/continuity-of-operations
+- 3.4/capacity-planning/people
+- 3.4/capacity-planning/infrastructure
+- 3.4/power
+- 3.4/power/generators
+- 3.4/power/uninterruptible-power-supply
+difficulty: 4
+minutes: 11
+goals:
+- Choose sites, power and staff for a requirement
+- Calculate the duration of fuel
+- Find weak points in a timeline
+scenario: |
+  **Radio Pelican 98.3** is the official station for storm warnings. It must never be silent for longer than two minutes.
+evidence:
+- type: table
+  title: Equipment
+  columns:
+  - Item
+  - Detail
+  rows:
+  - - Studio
+    - At the coast, UPS 15 minutes, generator 300 gallons, 5 gallons an hour, starts after 1 minute
+  - - Alternative studio
+    - 160 miles inland, ready, live copy of all programs, 1 minute to switch
+  - - Transmitter
+    - One mast, one line from the studio
+  - - Staff
+    - 12 people, all live within 5 miles of the coast
+tasks:
+- kind: match
+  id: term
+  title: Name the solutions
+  instructions: Assign the term.
+  guided: Minutes, hours, or weeks?
+  hint: The alternative studio is ready at once.
+  points: 4
+  options:
+  - id: hot
+    label: Hot site
+  - id: cool
+    label: Cold site
+  - id: clu
+    label: Cluster
+  - id: lb
+    label: Load balancing
+  - id: coop
+    label: Continuity of operations
+  items:
+  - id: i1
+    text: The alternative studio with a live copy
+    accept:
+    - hot
+    why: Ready within a minute.
+  - id: i2
+    text: Two servers for the program, one takes over when the other fails
+    accept:
+    - clu
+    why: They watch each other.
+  - id: i3
+    text: Reading warnings from paper when all computers have failed
+    accept:
+    - coop
+    why: The core task goes on in a different way.
+  - id: i4
+    text: A rented empty hall for a new studio next year
+    accept:
+    - cool
+    why: Rooms without equipment.
+- kind: match
+  id: power
+  title: Calculate the power supply
+  instructions: Assign the right value.
+  guided: Gallons ÷ gallons per hour.
+  hint: The UPS must only bridge the start.
+  points: 3
+  options:
+  - id: h60
+    label: 60 hours
+  - id: m1
+    label: 1 minute
+  - id: g120
+    label: 120 gallons
+  - id: h15
+    label: 15 hours
+  items:
+  - id: i1
+    text: How long does the generator run with a full tank?
+    accept:
+    - h60
+    why: 300 ÷ 5.
+  - id: i2
+    text: How long must the UPS bridge at least?
+    accept:
+    - m1
+    why: Until the generator delivers power.
+  - id: i3
+    text: How much fuel is missing for a power failure of 84 hours?
+    accept:
+    - g120
+    why: 84 × 5 = 420, minus 300.
+- kind: select
+  id: weak
+  title: Find the weak points
+  instructions: Select the THREE weak points that remain.
+  guided: What exists only once? Who has to get where?
+  hint: The alternative studio does not help if nobody can reach it.
+  points: 3
+  choose: 3
+  options:
+  - id: o1
+    text: There is only one mast and one line
+    correct: true
+    why: Both studios are silent without it.
+  - id: o2
+    text: All the employees live in the danger zone
+    correct: true
+    why: They will be evacuated, or their roads will be closed.
+  - id: o3
+    text: The fuel is enough for only two and a half days
+    correct: true
+    why: After a storm, power can be missing for longer.
+  - id: o4
+    text: The alternative studio is too far away from the coast
+    correct: false
+    why: This distance is exactly its strength.
+  - id: o5
+    text: The UPS bridges only 15 minutes
+    correct: false
+    why: One minute is enough for the start of the generator.
+- kind: match
+  id: imp
+  title: Improve
+  instructions: Assign the improvement.
+  guided: One solution for each weak point.
+  hint: People belong to capacity planning.
+  points: 4
+  options:
+  - id: mast
+    label: Second transmitter over a different line
+  - id: crew
+    label: Team inland that travels ahead with the first warning
+  - id: fuel
+    label: Contract for deliveries with two suppliers
+  - id: div
+    label: Different manufacturers for the two program servers
+  items:
+  - id: i1
+    text: One mast
+    accept:
+    - mast
+    why: The last single point disappears.
+  - id: i2
+    text: Staff at the coast
+    accept:
+    - crew
+    why: They are there before the roads close.
+  - id: i3
+    text: Fuel for 60 hours
+    accept:
+    - fuel
+    why: Priority is agreed on before the storm.
+  - id: i4
+    text: A faulty update could stop both program servers at once
+    accept:
+    - div
+    why: Platform diversity.
+solution: |
+  **Power:** 60 hours. For 84 hours, 120 gallons are missing.
+
+  **Weak points:** mast, people, fuel. The technology in the studios was good. The gaps were at the edges, where nobody had looked.
+
+  Two minutes of silence at most call for a hot site. For a museum, the same solution would be a waste of money.
+mistakes:
+- Looking only at servers
+- Praising the second studio although one line feeds the mast
+- Forgetting that employees have families in the storm area
+lessons:
+- 3.4-availability-sites-and-capacity
+- 3.4-backups-testing-and-power

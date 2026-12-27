@@ -1,0 +1,165 @@
+id: pbq-3.2-what-happens-when-it-fails
+kind: pbq
+objective: '3.2'
+title: What happens when it fails?
+topics:
+- 3.2/infrastructure-considerations/failure-modes
+- 3.2/infrastructure-considerations/failure-modes/fail-open
+- 3.2/infrastructure-considerations/failure-modes/fail-closed
+- 3.2/infrastructure-considerations/device-attribute
+- 3.2/infrastructure-considerations/device-attribute/active-vs-passive
+- 3.2/infrastructure-considerations/device-attribute/inline-vs-tap-monitor
+- 3.2/infrastructure-considerations/network-appliances/load-balancer
+- 3.2/infrastructure-considerations/network-appliances/intrusion-prevention-system-intrusion-detection-system
+- 3.2/infrastructure-considerations/connectivity
+difficulty: 4
+minutes: 11
+goals:
+- Decide on failure modes
+- Predict the effect of a failure
+- Find a single point of failure
+scenario: |
+  **Saffron Street Hospital** plans its network. The architect asks for each device: what if it fails tonight?
+evidence:
+- type: table
+  title: Devices
+  columns:
+  - No.
+  - Device
+  - Position
+  rows:
+  - - G1
+    - Filter in front of the archive with patient files
+    - Inline
+  - - G2
+    - Sensor for the network of the intensive care unit
+    - Tap
+  - - G3
+    - IPS in front of the ventilators' monitoring
+    - Inline
+  - - G4
+    - Electronic lock of the emergency exit
+    - Door
+  - - G5
+    - One load balancer in front of four web servers
+    - Inline
+tasks:
+- kind: match
+  id: mode
+  title: Choose the behavior
+  instructions: Assign the behavior in case of a failure.
+  guided: 'What is worse: a stop, or a gap?'
+  hint: For one device, the question does not arise.
+  points: 4
+  options:
+  - id: open
+    label: Fail-open
+  - id: closed
+    label: Fail-closed
+  - id: nix
+    label: Not relevant, no traffic passes through it
+  items:
+  - id: i1
+    text: G1
+    accept:
+    - closed
+    why: Files stay protected, and the ward works for a while with the current data.
+  - id: i2
+    text: G2
+    accept:
+    - nix
+    why: It receives only a copy.
+  - id: i3
+    text: G3
+    accept:
+    - open
+    why: Missing values of a patient would be more dangerous than missing protection.
+  - id: i4
+    text: G4
+    accept:
+    - open
+    why: People must be able to leave.
+- kind: match
+  id: effect
+  title: Predict the effect
+  instructions: Assign the effect of a failure tonight.
+  guided: Where does the traffic go through?
+  hint: Four servers behind one device.
+  points: 4
+  options:
+  - id: all
+    label: The website is down although four servers run
+  - id: blind
+    label: Everything runs, but attacks are no longer noticed
+  - id: less
+    label: The website goes on with less power
+  - id: none
+    label: No effect on anybody
+  items:
+  - id: i1
+    text: G5 fails
+    accept:
+    - all
+    why: The only way to the servers is gone.
+  - id: i2
+    text: One of the four web servers fails
+    accept:
+    - less
+    why: The load balancer leaves it out.
+  - id: i3
+    text: G2 fails
+    accept:
+    - blind
+    why: Nobody notices it without an alarm.
+  - id: i4
+    text: G3 fails in fail-open mode
+    accept:
+    - blind
+    why: The values arrive, and nobody examines them.
+- kind: select
+  id: imp
+  title: Improve the design
+  instructions: Select the THREE most useful improvements.
+  guided: Double what stands alone, and report what is silent.
+  hint: A device that fails quietly is the most dangerous one.
+  points: 3
+  choose: 3
+  options:
+  - id: o1
+    text: A second load balancer that takes over
+    correct: true
+    why: G5 is a single point of failure.
+  - id: o2
+    text: An alarm when G2 or G3 sends no sign of life
+    correct: true
+    why: Otherwise, the gap remains unnoticed.
+  - id: o3
+    text: A test of the failure of each device in the maintenance window
+    correct: true
+    why: Only then is it known whether the setting works.
+  - id: o4
+    text: A fifth web server
+    correct: false
+    why: It would stand behind the same single device.
+  - id: o5
+    text: Fail-closed for G4, so that nobody leaves unnoticed
+    correct: false
+    why: This would endanger lives.
+solution: |
+  | Device | Failure mode | Reason |
+  |---|---|---|
+  | G1 | Closed | Protects patient files |
+  | G2 | Not relevant | Tap |
+  | G3 | Open | Values must arrive |
+  | G4 | Open | People must get out |
+
+  **Single point of failure:** G5. A load balancer creates availability for the servers, and needs a partner itself.
+
+  Fail-open always needs an alarm, because the system looks healthy from outside.
+mistakes:
+- Choosing "closed" everywhere because it sounds secure
+- Regarding a tap as an obstacle
+- Doubling the servers and forgetting the load balancer
+lessons:
+- 3.2-placement-and-failure
+- 3.2-appliances-and-firewalls

@@ -1,0 +1,152 @@
+id: pbq-1.2-follow-one-request
+kind: pbq
+objective: '1.2'
+title: Follow one request through a Zero Trust network
+topics:
+- 1.2/zero-trust
+- 1.2/zero-trust/control-plane
+- 1.2/zero-trust/control-plane/adaptive-identity
+- 1.2/zero-trust/control-plane/policy-engine
+- 1.2/zero-trust/control-plane/policy-administrator
+- 1.2/zero-trust/control-plane/policy-driven-access-control
+- 1.2/zero-trust/data-plane
+- 1.2/zero-trust/data-plane/subject-system
+- 1.2/zero-trust/data-plane/policy-enforcement-point
+- 1.2/authentication-authorization-and-accounting
+difficulty: 4
+minutes: 11
+goals:
+- Assign the components to log lines
+- Put the steps in order
+- Apply a policy to new requests
+scenario: |
+  **Tamarack Dental Group** has moved its patient system behind a Zero Trust gateway. You read the logs of one morning.
+evidence:
+- type: log
+  title: Log of one request
+  body: |
+    07:58:10 A  request held   subject=r.voss  device=TDG-118  resource=patients
+    07:58:10 B  facts: device managed, patched 2 days ago, usual city, key login
+    07:58:11 B  result: GRANT for 30 minutes
+    07:58:11 C  session token created, instruction sent to gateway
+    07:58:11 A  way opened, 30 minutes
+- type: text
+  title: Policy "patients"
+  body: |
+    Allow: role = clinical staff AND device = managed AND login = security key
+    Unusual place: ask for the key again and limit the session to 10 minutes
+    Device without updates for more than 14 days: deny
+tasks:
+- kind: match
+  id: who
+  title: Which components are A, B and C?
+  instructions: Assign the component to each letter.
+  guided: Who holds, who decides, who arranges?
+  hint: One name appears twice in the log, at the beginning and at the end.
+  points: 4
+  options:
+  - id: pep
+    label: Policy enforcement point
+  - id: pe
+    label: Policy engine
+  - id: pa
+    label: Policy administrator
+  - id: sub
+    label: Subject
+  items:
+  - id: i1
+    text: A
+    accept:
+    - pep
+    why: It stops the request, and later opens the way.
+  - id: i2
+    text: B
+    accept:
+    - pe
+    why: It weighs the facts and decides.
+  - id: i3
+    text: C
+    accept:
+    - pa
+    why: It turns the decision into a session.
+  - id: i4
+    text: r.voss with her laptop
+    accept:
+    - sub
+    why: The person and the device that want something.
+- kind: match
+  id: apply
+  title: Apply the policy
+  instructions: Assign the result to each request.
+  guided: Check role, device, login, place and updates.
+  hint: One missing condition is enough for a refusal.
+  points: 5
+  options:
+  - id: ok
+    label: Permit, 30 minutes
+  - id: step
+    label: Permit after a new key login, 10 minutes
+  - id: 'no'
+    label: Deny
+  items:
+  - id: i1
+    text: Dentist, managed laptop, security key, updated yesterday, at the practice
+    accept:
+    - ok
+    why: Everything fits.
+  - id: i2
+    text: Dentist, managed laptop, security key, updated yesterday, in a hotel abroad
+    accept:
+    - step
+    why: Only the place is unusual.
+  - id: i3
+    text: Dentist, own tablet, security key
+    accept:
+    - 'no'
+    why: The device is not managed.
+  - id: i4
+    text: Assistant, managed laptop without updates for 20 days, security key
+    accept:
+    - 'no'
+    why: More than 14 days without updates.
+  - id: i5
+    text: Accountant, managed laptop, security key, updated yesterday
+    accept:
+    - 'no'
+    why: The role does not fit.
+- kind: select
+  id: plane
+  title: Which statements about the planes are right?
+  instructions: Select the TWO right statements.
+  guided: Decisions here, data there.
+  hint: A and B are on different planes.
+  points: 2
+  choose: 2
+  options:
+  - id: o1
+    text: The policy engine and the policy administrator belong to the control plane
+    correct: true
+    why: Decisions are made and arranged there.
+  - id: o2
+    text: The patient data flows only through the data plane
+    correct: true
+    why: The control plane never sees the records.
+  - id: o3
+    text: The enforcement point decides on its own which device is safe
+    correct: false
+    why: It asks and carries out.
+  - id: o4
+    text: After the first login, no further check is needed all day
+    correct: false
+    why: The session ended after 30 minutes on purpose.
+solution: |
+  **A** is the policy enforcement point, **B** the policy engine, **C** the policy administrator. r.voss and her laptop are subject and system.
+
+  The policy is a sentence with AND: if one part is missing, the answer is no. The unusual place is not a reason for a refusal, but for a closer look. This is adaptive identity.
+mistakes:
+- Thinking that the gateway decides
+- Letting a known person in with an unknown device
+- Overlooking the date of the last update
+lessons:
+- 1.2-zero-trust
+- 1.2-aaa

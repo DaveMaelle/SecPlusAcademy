@@ -1,0 +1,180 @@
+id: pbq-4.4-build-the-alarm
+kind: pbq
+objective: '4.4'
+title: Build an alarm that works
+topics:
+- 4.4/activities
+- 4.4/activities/alerting
+- 4.4/activities/alert-response-and-remediation-validation
+- 4.4/activities/alert-response-and-remediation-validation/alert-tuning
+- 4.4/activities/log-aggregation
+- 4.4/activities/reporting
+- 4.4/tools
+- 4.4/tools/security-information-and-event-management
+- 4.4/tools/netflow
+- 4.4/tools/data-loss-prevention
+- 4.4/monitoring-computing-resources
+- 4.4/monitoring-computing-resources/applications
+- 4.4/monitoring-computing-resources/infrastructure
+difficulty: 4
+minutes: 11
+goals:
+- Choose the source and threshold for an alarm
+- Evaluate a week of alerts
+- Tune without switching off
+scenario: |
+  **Goldfinch Tickets** has a SIEM with 212 rules and tired analysts. You begin with the four alarms that matter most.
+evidence:
+- type: table
+  title: 'Rule 88: "login failed" more than N times in 10 minutes'
+  columns:
+  - N
+  - Alerts a week
+  - Real cases among them
+  rows:
+  - - '3'
+    - 2,400
+    - '2'
+  - - '10'
+    - '160'
+    - '2'
+  - - '50'
+    - '3'
+    - '1'
+tasks:
+- kind: match
+  id: src
+  title: Which source shows it?
+  instructions: Assign the best source.
+  guided: Where does the trace appear first?
+  hint: One source knows amounts, but no content.
+  points: 4
+  options:
+  - id: dir
+    label: Directory service log
+  - id: flow
+    label: NetFlow
+  - id: app
+    label: Log of the ticket shop
+  - id: cloud
+    label: Audit log of the cloud account
+  items:
+  - id: i1
+    text: One password is tried on 700 accounts
+    accept:
+    - dir
+    why: The logins are recorded there.
+  - id: i2
+    text: A server sends 60 GB to an unknown address
+    accept:
+    - flow
+    why: Who, when, how much.
+  - id: i3
+    text: Prices are changed outside office hours
+    accept:
+    - app
+    why: Only the application knows prices.
+  - id: i4
+    text: A storage area is made public
+    accept:
+    - cloud
+    why: The change is an administrative event.
+- kind: match
+  id: n
+  title: Choose the threshold
+  instructions: Assign the assessment.
+  guided: Which one finds both cases with the least work?
+  hint: 2 of 160 can be managed, 2 of 2,400 cannot.
+  points: 3
+  options:
+  - id: best
+    label: The best choice
+  - id: noise
+    label: Finds everything, and nobody can read it
+  - id: blind
+    label: Quiet, but overlooks a real case
+  items:
+  - id: i1
+    text: N = 3
+    accept:
+    - noise
+    why: More than 340 alerts a day.
+  - id: i2
+    text: N = 10
+    accept:
+    - best
+    why: Both cases, about 23 alerts a day.
+  - id: i3
+    text: N = 50
+    accept:
+    - blind
+    why: One case would have gone unnoticed.
+- kind: select
+  id: tune
+  title: 120 of the 160 come from the backup server
+  instructions: Its service password expired.
+  guided: Select the TWO right steps.
+  hint: Correct the cause, and do not hide it.
+  points: 2
+  choose: 2
+  options:
+  - id: o1
+    text: Set the new password in the backup program
+    correct: true
+    why: The alerts disappear, and the backup works again.
+  - id: o2
+    text: Check since when the backup has been failing
+    correct: true
+    why: The alarm has uncovered a second problem.
+  - id: o3
+    text: Exclude the backup server from all rules
+    correct: false
+    why: An attacker on it would be invisible.
+  - id: o4
+    text: Raise N to 500
+    correct: false
+    why: Then nothing is found any more.
+- kind: match
+  id: rep
+  title: Who gets which report?
+  instructions: Assign the content to the reader.
+  guided: Decide, act, or prove?
+  hint: The auditor wants evidence.
+  points: 3
+  options:
+  - id: mgmt
+    label: Trend of the response time, and three decisions needed
+  - id: team
+    label: Open alerts with an owner and a deadline
+  - id: aud
+    label: Evidence that alerts were handled in time
+  items:
+  - id: i1
+    text: Management
+    accept:
+    - mgmt
+    why: One page, for decisions.
+  - id: i2
+    text: Analysts
+    accept:
+    - team
+    why: Today's work.
+  - id: i3
+    text: Auditor
+    accept:
+    - aud
+    why: Samples with times.
+solution: |
+  **Sources:** directory, NetFlow, application, cloud audit log. **Threshold:** 10.
+
+  160 alerts a week, minus the 120 of the backup server, leave 40. This is about six a day, with two real cases a week. **This is an alarm that people take seriously.**
+
+  The backup server shows why alarms should not simply be suppressed: behind the noise, there was a backup that had stopped working.
+mistakes:
+- Choosing the threshold by feeling
+- Silencing a source instead of finding the cause
+- Sending the same report to everybody
+lessons:
+- 4.4-alerts-and-siem
+- 4.4-monitoring-and-logs
+- 4.4-monitoring-tools
