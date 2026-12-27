@@ -1,0 +1,353 @@
+- id: q-5.3-001
+  topics: [5.3/vendor-assessment]
+  lesson: 5.3-assessing-and-selecting-vendors#vendor-assessment
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  stem: "Which vendor needs the MOST thorough check?"
+  choices:
+    - { id: a, text: "A furniture supplier with an order for $300,000", why: "He gets neither data nor access to the network.", tempting: "The amount is by far the largest.", when: "It is right for a check of his finances." }
+    - { id: b, text: "A caterer for the summer party", why: "He has no access to systems or sensitive data.", tempting: "He comes into the building.", when: "It is right for a check of food safety." }
+    - { id: c, text: "A payroll office for $900 a month", correct: true, why: "It receives all the salaries and account numbers." }
+    - { id: d, text: "A supplier of printer paper", why: "He only delivers to the reception desk.", tempting: "He delivers regularly.", when: "It is right for a simple entry in the list." }
+  explanation: "What counts is access, sensitivity of the data and dependence, and not the price. So divide vendors into levels first, and then determine the depth of the check."
+  clues: ["'MOST thorough'"]
+  misconception: vendor-check-once
+  refs: [comptia-sy0-701, nist-sp-800-161r1]
+- id: q-5.3-002
+  topics: [5.3/vendor-assessment/right-to-audit-clause]
+  lesson: 5.3-assessing-and-selecting-vendors#right-to-audit-clause
+  style: scenario
+  difficulty: 2
+  seconds: 60
+  scenario: "After an incident, a company wants to examine its service provider's data center. The provider refuses, because the contract does not provide for this."
+  stem: "What was missing in the contract?"
+  choices:
+    - { id: a, text: "A right-to-audit clause", correct: true, why: "It gives the customer the right to check, or to have a check carried out." }
+    - { id: b, text: "A higher price for the service", why: "Paying more does not create a right of inspection.", tempting: "Expensive providers offer more service.", when: "It is right for more performance." }
+    - { id: c, text: "A longer contract period", why: "The duration has nothing to do with inspections.", tempting: "It binds both sides.", when: "It is right for planning reliability." }
+    - { id: d, text: "A copy of the provider's logo", why: "It has no influence on rights.", tempting: "It appears on many contracts.", when: "It is not right." }
+  explanation: "It should contain the frequency, notice, scope, cost, and deadlines for corrections. With large providers, the right to independent reports usually takes its place."
+  clues: ["'the contract does not provide for this'"]
+  misconception: no-clause-no-audit
+  refs: [comptia-sy0-701, nist-sp-800-161r1]
+- id: q-5.3-003
+  topics: [5.3/vendor-assessment/independent-assessments]
+  lesson: 5.3-assessing-and-selecting-vendors#independent-assessments
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  scenario: "A vendor shows a security certificate. You use his data center in Denver. The certificate says: 'Scope: office in Boise. Valid until last December.'"
+  stem: "What is the correct conclusion?"
+  choices:
+    - { id: a, text: "The vendor is certified, so everything is fine", why: "Neither the place nor the date fits.", tempting: "A certificate does exist.", when: "It is right for a valid certificate with a suitable scope." }
+    - { id: b, text: "The certificate proves nothing about our service", correct: true, why: "Different location, and expired as well." }
+    - { id: c, text: "Boise and Denver are near enough to each other", why: "A certificate applies only to the scope stated.", tempting: "It is the same company.", when: "It is not right." }
+    - { id: d, text: "The certificate is forged and has to be reported", why: "Nothing in the text points to a forgery.", tempting: "It does look suspicious.", when: "It is right if the issuer does not know it." }
+  explanation: "Four questions about every certificate: scope, date, issuer, exceptions. Ask the vendor for evidence that applies to the service that you use."
+  clues: ["'office in Boise'", "'until last December'"]
+  misconception: certificate-is-enough
+  refs: [comptia-sy0-701]
+- id: q-5.3-004
+  topics: [5.3/vendor-assessment/independent-assessments, 5.3/vendor-assessment/evidence-of-internal-audits]
+  lesson: 5.3-assessing-and-selecting-vendors#evidence-of-internal-audits
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  scenario: "Vendor A shows a report by his own audit department. Vendor B shows a report by an accounting firm."
+  stem: "Which statement is correct?"
+  choices:
+    - { id: a, text: "Both reports are equally independent", why: "A's report comes from his own staff.", tempting: "Both contain findings.", when: "It is right if both came from outside." }
+    - { id: b, text: "Internal reports are always worthless", why: "They are often detailed and show how mistakes are handled.", tempting: "They come from the company itself.", when: "It is not right in this general form." }
+    - { id: c, text: "Only A's report may be used in a contract", why: "There is no such rule for contracts.", tempting: "It is closer to daily work.", when: "It is not right." }
+    - { id: d, text: "B is more independent, A can be detailed", correct: true, why: "Both are useful, with different weight." }
+  explanation: "With internal audits, look at whether findings have a name and a date and are completed. A company that finds and corrects mistakes is more credible than one that never has any."
+  clues: ["'own audit department'", "'accounting firm'"]
+  misconception: certificate-is-enough
+  refs: [comptia-sy0-701]
+- id: q-5.3-005
+  topics: [5.3/vendor-assessment/penetration-testing]
+  lesson: 5.3-assessing-and-selecting-vendors#penetration-testing
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  stem: "You ask a vendor about his last penetration test. Which answer is the MOST convincing?"
+  choices:
+    - { id: a, text: "There were no findings at all, as in every year", why: "Usually, the test was very small or superficial.", tempting: "It sounds perfect.", when: "It is right only for a tiny scope." }
+    - { id: b, text: "14 findings, 13 of them corrected", correct: true, why: "It shows an honest test and that something follows from it." }
+    - { id: c, text: "We do not need one, because we have a firewall", why: "A firewall does not replace a test.", tempting: "Firewalls are important.", when: "It is not right." }
+    - { id: d, text: "The report is secret, and we may not even mention the date", why: "A summary is usually possible under a confidentiality agreement.", tempting: "Details are indeed sensitive.", when: "It is right for the complete report, but not for the summary." }
+  explanation: "Ask when, by whom, with what scope, and whether findings were corrected. A summary is normal, because the complete report would show attackers the way."
+  clues: ["'MOST convincing'"]
+  misconception: certificate-is-enough
+  refs: [comptia-sy0-701]
+- id: q-5.3-006
+  topics: [5.3/vendor-assessment/supply-chain-analysis]
+  lesson: 5.3-assessing-and-selecting-vendors#supply-chain-analysis
+  style: scenario
+  difficulty: 3
+  seconds: 75
+  scenario: "Text messages to patients are sent by a company in another country about which the clinic knew nothing. It is a subcontractor of the clinic's provider."
+  stem: "Which check would have revealed this?"
+  choices:
+    - { id: a, text: "An inventory of the clinic's own devices", why: "The subcontractor does not appear in it.", tempting: "It also creates an overview.", when: "It is right for unknown devices." }
+    - { id: b, text: "A password audit at the clinic", why: "It has nothing to do with subcontractors.", tempting: "It finds weak passwords.", when: "It is right against guessed passwords." }
+    - { id: c, text: "Supply chain analysis", correct: true, why: "It asks for the vendors of the vendor and their locations." }
+    - { id: d, text: "A business impact analysis", why: "It examines the effects of a failure.", tempting: "It also asks about dependencies.", when: "It is right for the order of restoration." }
+  explanation: "Have subcontractors listed, demand to be informed of changes beforehand, and agree that your requirements are passed on. Also look for common points, such as the same cloud."
+  clues: ["'subcontractor'"]
+  misconception: supplier-trust
+  refs: [comptia-sy0-701, nist-sp-800-161r1]
+- id: q-5.3-007
+  topics: [5.3/vendor-selection, 5.3/vendor-selection/due-diligence]
+  lesson: 5.3-assessing-and-selecting-vendors#vendor-selection
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "Three offers are on the table. The cheapest one does not fulfill a mandatory requirement: patient data must remain in the USA."
+  stem: "What is the right decision?"
+  choices:
+    - { id: a, text: "Exclude the cheapest offer", correct: true, why: "Whoever misses a mandatory requirement is out, whatever the price." }
+    - { id: b, text: "Take it, and add the requirement later", why: "After signing, there is hardly any leverage left.", tempting: "It would save money.", when: "It is not right for mandatory points." }
+    - { id: c, text: "Take it, because price is the most important thing", why: "A breach of the requirement can become far more expensive.", tempting: "Budgets are limited.", when: "It is right if all requirements are fulfilled." }
+    - { id: d, text: "Remove the requirement from the list", why: "Then the reason for it would be ignored.", tempting: "It would make the choice easier.", when: "It is right only if it was unnecessary." }
+  explanation: "Distinguish beforehand between musts and wishes. Then compare price, quality, security, and the question of how you get out of the contract again with your data."
+  clues: ["'mandatory requirement'"]
+  misconception: vendor-check-once
+  refs: [comptia-sy0-701]
+- id: q-5.3-008
+  topics: [5.3/vendor-selection/due-diligence]
+  lesson: 5.3-assessing-and-selecting-vendors#due-diligence
+  style: definition
+  difficulty: 2
+  seconds: 60
+  stem: "What is meant by due diligence when selecting a vendor?"
+  choices:
+    - { id: a, text: "Paying the invoice on time", why: "This is a duty from the contract.", tempting: "The word 'due' occurs with payments.", when: "It is right for accounting." }
+    - { id: b, text: "Working overtime until the project is finished", why: "It has nothing to do with the selection.", tempting: "Diligence also means hard work.", when: "It is not right in this context." }
+    - { id: c, text: "Trusting the vendor's reputation", why: "A reputation has to be checked.", tempting: "References are a part of it.", when: "It is right only as one of several clues." }
+    - { id: d, text: "A careful examination before committing", correct: true, why: "Existence, finances, incidents, lawsuits, references, evidence." }
+  explanation: "Its extent depends on the risk: two weeks for a payroll office, and two minutes for a flower delivery. After signing, monitoring takes over."
+  clues: ["'due diligence'"]
+  misconception: vendor-check-once
+  refs: [comptia-sy0-701]
+- id: q-5.3-009
+  topics: [5.3/vendor-selection/conflict-of-interest]
+  lesson: 5.3-assessing-and-selecting-vendors#conflict-of-interest
+  style: next-action
+  difficulty: 3
+  seconds: 75
+  scenario: "The purchasing manager notices that one of the three bidders belongs to his sister."
+  stem: "What is the BEST way of acting?"
+  choices:
+    - { id: a, text: "Say nothing, and choose the best offer", why: "If it becomes known, every decision looks like a favor.", tempting: "He may decide fairly.", when: "It is not right, because it is concealed." }
+    - { id: b, text: "Disclose it, and let somebody else decide", correct: true, why: "The best offer can then still win." }
+    - { id: c, text: "Exclude the sister's company without a reason", why: "Her company could have the best offer.", tempting: "It would avoid the appearance of a favor.", when: "It is right only if a rule demands it." }
+    - { id: d, text: "Resign immediately", why: "A conflict of interest is not misconduct.", tempting: "He takes the matter seriously.", when: "It is not right." }
+  explanation: "A conflict of interest is a situation and not yet an offense. It becomes one if it is concealed. The decision and its reasons are documented."
+  clues: ["'his sister'"]
+  misconception: conflict-is-guilt
+  refs: [comptia-sy0-701]
+- id: q-5.3-010
+  topics: [5.3/agreement-types/service-level-agreement, 5.3/agreement-types]
+  lesson: 5.3-agreements-and-monitoring#service-level-agreement-sla
+  style: calculation
+  difficulty: 4
+  seconds: 90
+  scenario: "Two providers: A promises 99.9% a month, around the clock. B promises 99.99% a year, counted Monday to Friday. You earn most of your money at weekends."
+  stem: "Which statement is correct?"
+  choices:
+    - { id: a, text: "B is better, because 99.99% is more than 99.9%", why: "The weekend does not count with B at all.", tempting: "The number is indeed higher.", when: "It is right if weekends do not matter." }
+    - { id: b, text: "Both promises are the same", why: "The period and the days counted differ.", tempting: "Both sound like high availability.", when: "It is not right." }
+    - { id: c, text: "A, because it covers weekends", correct: true, why: "Permitted are about 43 minutes a month, at any time." }
+    - { id: d, text: "Neither of them may ever fail", why: "An SLA is no guarantee against failures.", tempting: "It sounds like a promise.", when: "It is not right." }
+  explanation: "30 days are 43,200 minutes, and 0.1% of this is 43. Read period, exceptions, who measures, and the refund. And have a plan of your own for the failure."
+  clues: ["'around the clock'", "'Monday to Friday'"]
+  misconception: sla-prevents-failure
+  refs: [comptia-sy0-701]
+- id: q-5.3-011
+  topics: [5.3/agreement-types/memorandum-of-understanding, 5.3/agreement-types/memorandum-of-agreement]
+  lesson: 5.3-agreements-and-monitoring#memorandum-of-understanding-mou
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  scenario: "Paper 1: 'Both cities intend to help each other after attacks.' Paper 2: 'City A provides two servers, and City B one administrator on Tuesdays.'"
+  stem: "What are the papers typically called?"
+  choices:
+    - { id: a, text: "1: MOU. 2: MOA", correct: true, why: "The first names an intention, and the second concrete obligations." }
+    - { id: b, text: "1: MOA. 2: MOU", why: "It is exactly the other way round here.", tempting: "Both abbreviations are correct.", when: "It is right if the papers are exchanged." }
+    - { id: c, text: "1: SLA. 2: NDA", why: "Neither performance values nor confidentiality are mentioned.", tempting: "Both are kinds of agreements.", when: "It is right for availability and secrecy." }
+    - { id: d, text: "Both: MSA", why: "There are no general terms for later projects.", tempting: "Both regulate cooperation.", when: "It is right for a framework contract." }
+  explanation: "Understanding: we understand each other. Agreement: we have agreed on something. In reality, the text decides and not the title, so have it read by lawyers."
+  clues: ["'intend'", "'provides'"]
+  misconception: mou-vs-moa
+  refs: [comptia-sy0-701]
+- id: q-5.3-012
+  topics: [5.3/agreement-types/master-service-agreement, 5.3/agreement-types/work-order-statement-of-work]
+  lesson: 5.3-agreements-and-monitoring#master-service-agreement-msa
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  scenario: "A company works with an IT service provider for years. Document 1 regulates liability, payment and confidentiality for everything. Document 2 describes the installation of 14 access points by August 30."
+  stem: "What are the documents called?"
+  choices:
+    - { id: a, text: "1: SOW. 2: MSA", why: "It is exactly the other way round here.", tempting: "Both abbreviations are correct.", when: "It is right if the documents are exchanged." }
+    - { id: b, text: "1: NDA. 2: SLA", why: "Confidentiality is only one of several points.", tempting: "Both could be part of the relationship.", when: "It is right for secrecy and performance." }
+    - { id: c, text: "1: MOU. 2: BPA", why: "Neither an intention nor a partnership is described.", tempting: "They are agreements too.", when: "It is right for a declaration and joint business." }
+    - { id: d, text: "1: MSA. 2: SOW", correct: true, why: "The framework is negotiated once, and each project gets its own description." }
+  explanation: "Security requirements such as the right to audit and reporting duties belong in the framework, because they then apply to all projects."
+  clues: ["'for everything'", "'14 access points'"]
+  misconception: msa-vs-sow
+  refs: [comptia-sy0-701]
+- id: q-5.3-013
+  topics: [5.3/agreement-types/work-order-statement-of-work]
+  lesson: 5.3-agreements-and-monitoring#work-order-wo-and-statement-of-work-sow
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "A service provider installs new switches and leaves. Weeks later, it turns out that the factory passwords are still active."
+  stem: "What should have been in the statement of work?"
+  choices:
+    - { id: a, text: "A longer list of the colors of the cables", why: "It does not help against this problem.", tempting: "Details can be useful.", when: "It is right for the documentation." }
+    - { id: b, text: "Criteria for acceptance", correct: true, why: "Only when they are fulfilled does the project count as finished." }
+    - { id: c, text: "A higher price for each switch", why: "The price does not change the settings.", tempting: "It could mean more care.", when: "It is right for additional work." }
+    - { id: d, text: "The provider's telephone number only", why: "It helps after the problem, and does not prevent it.", tempting: "Contacts belong in the document.", when: "It is right as an addition." }
+  explanation: "Define what 'finished' means: passwords changed, documentation handed over, access removed, measurement passed. Then pay the final invoice."
+  clues: ["'factory passwords are still active'"]
+  misconception: msa-vs-sow
+  refs: [comptia-sy0-701]
+- id: q-5.3-014
+  topics: [5.3/agreement-types/non-disclosure-agreement]
+  lesson: 5.3-agreements-and-monitoring#non-disclosure-agreement-nda
+  style: first-action
+  difficulty: 2
+  seconds: 60
+  scenario: "Next week, a consultant is to see the network plans in order to prepare an offer."
+  stem: "What should be signed BEFORE the meeting?"
+  choices:
+    - { id: a, text: "A non-disclosure agreement (NDA)", correct: true, why: "It obliges him to confidentiality, even if he does not get the order." }
+    - { id: b, text: "A statement of work (SOW)", why: "There is no order yet that it could describe.", tempting: "It also belongs to projects.", when: "It is right after the offer has been accepted." }
+    - { id: c, text: "A service-level agreement (SLA)", why: "No service is being provided yet.", tempting: "It is often a part of contracts.", when: "It is right for running operation." }
+    - { id: d, text: "The final invoice", why: "Nothing has been delivered yet.", tempting: "It also belongs to a project.", when: "It is right at the end." }
+  explanation: "First the NDA, and then the network plans. It cannot undo a leak, so show only what is necessary for the offer, even with a signature."
+  clues: ["'BEFORE the meeting'", "'network plans'"]
+  misconception: mou-vs-moa
+  refs: [comptia-sy0-701]
+- id: q-5.3-015
+  topics: [5.3/agreement-types/business-partners-agreement]
+  lesson: 5.3-agreements-and-monitoring#business-partners-agreement-bpa
+  style: scenario
+  difficulty: 2
+  seconds: 60
+  scenario: "Two companies found a joint data center. They determine shares, decisions, profit, and what happens if one of them leaves."
+  stem: "Which agreement is this?"
+  choices:
+    - { id: a, text: "SLA", why: "It would determine measurable performance of a service.", tempting: "The data center will also need one.", when: "It is right for customers of the data center." }
+    - { id: b, text: "NDA", why: "It would only regulate confidentiality.", tempting: "It is often signed beforehand.", when: "It is right for the first conversations." }
+    - { id: c, text: "BPA", correct: true, why: "It regulates how partners share contribution, profit and responsibility." }
+    - { id: d, text: "SOW", why: "It would describe one single project.", tempting: "The construction would be such a project.", when: "It is right for building the data center." }
+  explanation: "For security, it should also say who is responsible for common systems, whose rules apply, and who reports a breach. Otherwise, each one waits for the other."
+  clues: ["'joint'", "'shares'", "'profit'"]
+  misconception: mou-vs-moa
+  refs: [comptia-sy0-701]
+- id: q-5.3-016
+  topics: [5.3/vendor-monitoring]
+  lesson: 5.3-agreements-and-monitoring#vendor-monitoring
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "A vendor was checked thoroughly three years ago. Since then, he has been bought by another company and has moved his data center."
+  stem: "What should happen?"
+  choices:
+    - { id: a, text: "Nothing, because he passed the check", why: "Two important conditions have changed since then.", tempting: "The result was good.", when: "It is right if nothing has changed and the date is not due." }
+    - { id: b, text: "Send him a greeting card for the move", why: "A greeting does not reduce any risk.", tempting: "It maintains the relationship.", when: "It is right as a courtesy." }
+    - { id: c, text: "End the contract immediately without notice", why: "A change is a reason for a check and not for an end.", tempting: "The risk could have increased.", when: "It is right after serious violations." }
+    - { id: d, text: "Examine him again because of these events", correct: true, why: "New owner and new location are typical triggers." }
+  explanation: "Monitoring takes place by date, by event, and continuously. The certificate probably also applied to the old location, so ask for a new one."
+  clues: ["'bought'", "'moved his data center'"]
+  misconception: vendor-check-once
+  refs: [comptia-sy0-701, nist-sp-800-161r1]
+- id: q-5.3-017
+  topics: [5.3/vendor-monitoring]
+  lesson: 5.3-agreements-and-monitoring#vendor-monitoring
+  style: first-action
+  difficulty: 3
+  seconds: 75
+  scenario: "The contract with an IT service provider ends today. He knows shared passwords and has remote access."
+  stem: "What is done FIRST?"
+  choices:
+    - { id: a, text: "Block access, change passwords", correct: true, why: "Whatever he can still reach is the greatest risk." }
+    - { id: b, text: "Write a reference for his website", why: "It can wait and has no influence on security.", tempting: "It was a long cooperation.", when: "It is right later." }
+    - { id: c, text: "Delete all the documentation that he has created", why: "It is needed for further operation.", tempting: "It comes from him.", when: "It is not right in any case." }
+    - { id: d, text: "Wait and see whether he still logs in", why: "Then it could already be too late.", tempting: "It would show his intentions.", when: "It is right as an additional check after blocking." }
+  explanation: "Then: get data back, have the deletion confirmed in writing, take back badges and keys, remove remote maintenance software. Offboarding applies to vendors too."
+  clues: ["'ends today'", "FIRST"]
+  misconception: deprovision-later
+  refs: [comptia-sy0-701]
+- id: q-5.3-018
+  topics: [5.3/questionnaires]
+  lesson: 5.3-agreements-and-monitoring#questionnaires
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  stem: "Which question in a questionnaire delivers the MOST useful answer?"
+  choices:
+    - { id: a, text: "Do you have backups?", why: "'Yes' costs nothing and says nothing.", tempting: "It concerns an important topic.", when: "It is right as a first filter." }
+    - { id: b, text: "When did you last restore a system?", correct: true, why: "It demands a concrete experience with a date." }
+    - { id: c, text: "Is security important to you?", why: "Nobody will answer this with no.", tempting: "It sounds like the core of the matter.", when: "It is not right." }
+    - { id: d, text: "Do you comply with all the usual standards?", why: "It is unclear which ones are meant.", tempting: "Standards are important.", when: "It is right with a certain standard and evidence." }
+  explanation: "Ask few open questions, demand evidence for the most important answers, and look for contradictions. A questionnaire is a statement by the vendor about himself."
+  clues: ["'MOST useful'"]
+  misconception: questionnaire-is-proof
+  refs: [comptia-sy0-701]
+- id: q-5.3-019
+  topics: [5.3/rules-of-engagement]
+  lesson: 5.3-agreements-and-monitoring#rules-of-engagement
+  style: first-action
+  difficulty: 3
+  seconds: 75
+  scenario: "A tester has been commissioned verbally to test the systems of a company. The booking system stands with a cloud provider."
+  stem: "What has to exist BEFORE the test begins?"
+  choices:
+    - { id: a, text: "A backup of the tester's own laptop", why: "It protects only the tester himself.", tempting: "Backups are always sensible.", when: "It is right as an addition." }
+    - { id: b, text: "An announcement in the newspaper", why: "It would only warn attackers and customers.", tempting: "Transparency sounds good.", when: "It is not right." }
+    - { id: c, text: "The tester's report", why: "The report is written only after the test.", tempting: "It is the most important result.", when: "It is right at the end." }
+    - { id: d, text: "Written rules and consent", correct: true, why: "Nobody can permit something that does not belong to him." }
+  explanation: "Scope, time, methods, contacts, limits, handling of data, and the signature of a person with authority belong to it. Without them, the same activity is a crime."
+  clues: ["'verbally'", "'stands with a cloud provider'"]
+  misconception: pentest-without-rules
+  refs: [comptia-sy0-701, nist-sp-800-115]
+- id: q-5.3-020
+  topics: [5.3/rules-of-engagement]
+  lesson: 5.3-agreements-and-monitoring#rules-of-engagement
+  style: next-action
+  difficulty: 4
+  seconds: 90
+  scenario: "During a penetration test, the tester finds traces of a real attacker who is still active."
+  stem: "What should the rules of engagement provide for this case?"
+  choices:
+    - { id: a, text: "Stop, and call the contact", correct: true, why: "Otherwise, evidence is lost, and both become mixed up." }
+    - { id: b, text: "Continue testing, and mention it in the report", why: "The attacker would have further weeks.", tempting: "The report comes in any case.", when: "It is right for ordinary findings." }
+    - { id: c, text: "Fight the attacker on his own responsibility", why: "This is the task of the response team.", tempting: "He has the ability.", when: "It is not right without an order." }
+    - { id: d, text: "Delete the traces, so that the test is not disturbed", why: "He would destroy evidence of a crime.", tempting: "It would create a clean state.", when: "It is not right in any case." }
+  explanation: "This is why contacts belong in it who can be reached around the clock, with a code word. The tester's own activities are recorded exactly, so that they can be separated."
+  clues: ["'real attacker'"]
+  misconception: pentest-without-rules
+  refs: [comptia-sy0-701, nist-sp-800-115]
+- id: q-5.3-021
+  topics: [5.3/agreement-types]
+  lesson: 5.3-agreements-and-monitoring#agreement-types
+  style: scenario
+  difficulty: 3
+  seconds: 75
+  scenario: "Requirement: 'The provider reports security incidents within 24 hours. Availability is at least 99.95%. If he misses it, 10% of the fee is refunded.'"
+  stem: "Which agreement contains this?"
+  choices:
+    - { id: a, text: "Memorandum of understanding", why: "It would not name binding values.", tempting: "It also describes cooperation.", when: "It is right for a declaration of intent." }
+    - { id: b, text: "Service-level agreement", correct: true, why: "Measurable performance with a consequence is regulated." }
+    - { id: c, text: "Non-disclosure agreement", why: "It is about performance and not about secrecy.", tempting: "Incidents are confidential.", when: "It is right for the duty of confidentiality." }
+    - { id: d, text: "Work order", why: "It would describe a single task.", tempting: "It also contains obligations.", when: "It is right for 'Replace the switch in room 12'." }
+  explanation: "In addition, compare the refund with your possible loss. The difference has to be covered by a plan of your own, or by insurance."
+  clues: ["'at least 99.95%'", "'refunded'"]
+  misconception: sla-prevents-failure
+  refs: [comptia-sy0-701]

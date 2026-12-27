@@ -1,0 +1,113 @@
+id: pbq-5.3-match-the-agreements
+kind: pbq
+objective: "5.3"
+title: "The right agreement at the right time"
+topics:
+  - 5.3/agreement-types
+  - 5.3/agreement-types/service-level-agreement
+  - 5.3/agreement-types/memorandum-of-agreement
+  - 5.3/agreement-types/memorandum-of-understanding
+  - 5.3/agreement-types/master-service-agreement
+  - 5.3/agreement-types/work-order-statement-of-work
+  - 5.3/agreement-types/non-disclosure-agreement
+  - 5.3/agreement-types/business-partners-agreement
+  - 5.3/rules-of-engagement
+difficulty: 3
+minutes: 12
+goals:
+  - Recognize agreements by typical sentences
+  - Put the steps of a cooperation in the right order
+  - Find gaps in rules of engagement
+scenario: |
+  Rosehip Regional Library works with several partners. The legal department has received a pile of papers *without titles*. You help with sorting. In addition, the library wants to have a penetration test carried out for the first time.
+evidence:
+  - type: table
+    title: "Excerpts from the papers"
+    columns: ["No.", "Text"]
+    rows:
+      - ["1", "The library and the university intend to make their catalogs accessible to each other in the future."]
+      - ["2", "The university provides the server. The library provides the staff for 12 hours a week. Costs are shared 60 to 40."]
+      - ["3", "The following terms on liability, payment and data protection apply to all orders placed from today on."]
+      - ["4", "Digitization of 1,900 maps, resolution 600 dpi, delivery by June 30, $17,100. Acceptance after a sample of 50."]
+      - ["5", "The service is available for at least 99.9% of each month. For each further hour of failure, 2% is refunded."]
+      - ["6", "The recipient does not pass on any information about the security technology that becomes known to him."]
+      - ["7", "The three libraries jointly found a data center, contribute $80,000 each, and share surpluses equally."]
+  - type: text
+    title: "Draft of the penetration tester"
+    body: |
+      We test the library's website and network from March 2 to 6, from 8 a.m. to 6 p.m.
+      We do not carry out overload tests. We report findings within ten days.
+      Contact: Ms. Vance, telephone number in the attachment.
+      (Note from IT: the website is operated by a hosting provider.)
+tasks:
+  - kind: match
+    id: papers
+    title: "Give the papers a title"
+    instructions: "Assign the suitable kind of agreement to each excerpt."
+    guided: "Look for the deciding word: intend, provides, all orders, delivery by, at least 99.9%, does not pass on, jointly."
+    hint: "Papers 1 and 2 have the same partners. One only wants something, and the other determines something."
+    points: 7
+    options:
+      - { id: sla, label: "Service-level agreement (SLA)" }
+      - { id: moa, label: "Memorandum of agreement (MOA)" }
+      - { id: mou, label: "Memorandum of understanding (MOU)" }
+      - { id: msa, label: "Master service agreement (MSA)" }
+      - { id: sow, label: "Statement of work (SOW)" }
+      - { id: nda, label: "Non-disclosure agreement (NDA)" }
+      - { id: bpa, label: "Business partners agreement (BPA)" }
+      - { id: roe, label: "Rules of engagement" }
+    items:
+      - { id: p1, text: "Paper 1: catalogs, in the future", accept: [mou], why: "'Intend' and no obligation." }
+      - { id: p2, text: "Paper 2: server, 12 hours, 60 to 40", accept: [moa], why: "Concrete contributions of both sides." }
+      - { id: p3, text: "Paper 3: terms for all orders", accept: [msa], why: "A framework for everything that follows." }
+      - { id: p4, text: "Paper 4: 1,900 maps by June 30", accept: [sow], why: "One project with scope, price, date and acceptance." }
+      - { id: p5, text: "Paper 5: 99.9%, refund", accept: [sla], why: "Measurable performance with a consequence." }
+      - { id: p6, text: "Paper 6: does not pass on", accept: [nda], why: "Confidentiality." }
+      - { id: p7, text: "Paper 7: jointly found, share surpluses", accept: [bpa], why: "Partners share contribution and profit." }
+  - kind: order
+    id: sequence
+    title: "The penetration test: what comes first?"
+    instructions: "Put the steps in the right order."
+    guided: "Confidentiality before the first network plan. Permission before the first test."
+    hint: "The offer can only be written when the tester knows the scope."
+    points: 5
+    items:
+      - { id: s1, text: "Sign the NDA", why: "Afterwards, network plans may be shown." }
+      - { id: s2, text: "First conversation: goals, systems, limits", why: "Only now can the tester estimate the effort." }
+      - { id: s3, text: "Sign the SOW with price, date and result", why: "What is ordered, and when does it count as finished?" }
+      - { id: s4, text: "Sign the rules of engagement, and obtain the hosting provider's consent", why: "Without it, the test would be an attack." }
+      - { id: s5, text: "Carry out the test", why: "Within the agreed limits." }
+  - kind: select
+    id: gaps
+    title: "What is missing in the draft?"
+    instructions: "Select the FOUR most important gaps."
+    guided: "Go through: scope, time, methods, contacts, limits, data, permission."
+    hint: "Who owns the website's server? And what if Ms. Vance is ill?"
+    points: 4
+    choose: 4
+    options:
+      - { id: g1, text: "The hosting provider's consent, or the website is excluded", correct: true, why: "The library cannot permit something that does not belong to it." }
+      - { id: g2, text: "What happens if traces of a real attacker are found", correct: true, why: "Stop, call, change nothing." }
+      - { id: g3, text: "A second contact who can be reached during the test", correct: true, why: "One single person can be on vacation or ill." }
+      - { id: g4, text: "The signature of a person with authority", correct: true, why: "The draft alone permits nothing." }
+      - { id: g5, text: "The time of the test", correct: false, why: "It is stated: March 2 to 6, 8 a.m. to 6 p.m." }
+      - { id: g6, text: "Whether overload tests are permitted", correct: false, why: "It is stated: none." }
+solution: |
+  | Paper | Agreement | Deciding word |
+  |---|---|---|
+  | 1 | MOU | "intend" |
+  | 2 | MOA | "provides", "shared 60 to 40" |
+  | 3 | MSA | "all orders" |
+  | 4 | SOW | "delivery by June 30", "acceptance" |
+  | 5 | SLA | "at least 99.9%", "refunded" |
+  | 6 | NDA | "does not pass on" |
+  | 7 | BPA | "jointly", "share surpluses" |
+
+  **Order:** NDA → conversation → SOW → rules of engagement with consent → test.
+
+  **The most dangerous gap** is the hosting provider. If the tester attacks his servers, the library and the tester have a legal problem, however well it was meant.
+mistakes:
+  - "Regarding paper 2 as a BPA. There is no joint business with profit, only a division of tasks."
+  - "Signing the NDA only together with the SOW. By then, the network plans have already been on the table."
+  - "Regarding the draft as sufficient because a contact is named."
+lessons: [5.3-agreements-and-monitoring]

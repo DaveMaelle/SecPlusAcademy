@@ -1,0 +1,26 @@
+id: agreement-map
+title: Which agreement regulates what?
+alt: On the left, two steps from intention to obligation, MOU and MOA. In the middle, the MSA as a framework, below it several SOWs for single projects. On the right, SLA for performance and BPA for partners. At the top, before everything else, the NDA for confidentiality.
+width: 760
+height: 380
+nodes:
+  - { id: nda, label: "NDA: confidentiality, before anything is revealed", sub: "", x: 14, y: 14, w: 732, h: 44, tone: four }
+  - { id: mou, label: "MOU", sub: "we intend to ...", x: 14, y: 96, w: 190, h: 64, tone: one }
+  - { id: moa, label: "MOA", sub: "you do this, we do that", x: 14, y: 222, w: 190, h: 64, tone: one }
+  - { id: msa, label: "MSA", sub: "general terms for all projects", x: 258, y: 96, w: 244, h: 64, tone: accent }
+  - { id: s1, label: "SOW 1", sub: "May", x: 232, y: 222, w: 90, h: 64, tone: two }
+  - { id: s2, label: "SOW 2", sub: "August", x: 336, y: 222, w: 90, h: 64, tone: two }
+  - { id: s3, label: "WO", sub: "one task", x: 440, y: 222, w: 90, h: 64, tone: two }
+  - { id: sla, label: "SLA", sub: "how good, or else?", x: 556, y: 96, w: 190, h: 64, tone: three }
+  - { id: bpa, label: "BPA", sub: "partners share", x: 556, y: 222, w: 190, h: 64, tone: three }
+  - { id: q, label: "Intention, obligation, framework, project, performance, partnership", sub: "", x: 14, y: 322, w: 732, h: 44, tone: plain }
+edges:
+  - { id: e1, from: mou, to: moa, label: "becomes concrete", labelAt: [170, 196] }
+  - { id: e2, from: msa, to: s1 }
+  - { id: e3, from: msa, to: s2 }
+  - { id: e4, from: msa, to: s3 }
+steps:
+  - { title: "1. First the NDA", text: "Before network plans or data are shown.", show: [nda] }
+  - { title: "2. Intention and obligation", text: "The MOU says what both want. The MOA says who does what.", show: [mou, moa, e1] }
+  - { title: "3. Framework and projects", text: "The MSA is negotiated once. Every project gets its own SOW or work order.", show: [msa, s1, s2, s3, e2, e3, e4] }
+  - { title: "4. Performance and partnership", text: "The SLA makes the quality measurable. The BPA regulates a joint business.", show: [sla, bpa] }

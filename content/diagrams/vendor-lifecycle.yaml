@@ -1,0 +1,26 @@
+id: vendor-lifecycle
+title: The life of a vendor relationship
+alt: Six steps. Classify by access, examine with due diligence, sign the contract with clauses, monitor yearly and after incidents, and end the relationship by taking back access and data. From monitoring, an arrow leads back to examining. The first three steps take place before the signature, when the leverage is greatest.
+width: 760
+height: 330
+zones:
+  - { id: z1, label: "BEFORE THE SIGNATURE: greatest leverage", x: 8, y: 8, w: 744, h: 128 }
+  - { id: z2, label: "AFTERWARDS: as long as the contract runs", x: 8, y: 168, w: 744, h: 150 }
+nodes:
+  - { id: a, label: "1. Classify", sub: "data? access? dependence?", x: 24, y: 46, w: 204, h: 68, tone: one }
+  - { id: b, label: "2. Examine", sub: "evidence, due diligence", x: 278, y: 46, w: 204, h: 68, tone: one }
+  - { id: c, label: "3. Contract", sub: "audit, reports, way out", x: 532, y: 46, w: 204, h: 68, tone: accent }
+  - { id: d, label: "4. Monitor", sub: "yearly, after incidents", x: 532, y: 218, w: 204, h: 68, tone: two }
+  - { id: e, label: "5. End", sub: "take back access and data", x: 24, y: 218, w: 204, h: 68, tone: four }
+edges:
+  - { id: e1, from: a, to: b }
+  - { id: e2, from: b, to: c }
+  - { id: e3, from: c, to: d }
+  - { id: e4, from: d, to: b, dashed: true, label: "examine again", labelAt: [478, 194] }
+  - { id: e5, from: d, to: e }
+steps:
+  - { title: "1. Classify", text: "The risk depends on access, data and dependence, and not on the price.", show: [z1, a] }
+  - { title: "2. Examine", text: "The higher the risk, the more thorough. Read evidence, and do not only collect it.", show: [z1, a, b, e1] }
+  - { title: "3. Contract", text: "What is not in it, you can hardly demand later.", show: [z1, b, c, e2] }
+  - { title: "4. Monitor", text: "Vendors change. Look again yearly and after every incident.", show: [z2, c, d, b, e3, e4] }
+  - { title: "5. End", text: "Block access, get data back, have deletion confirmed.", show: [z2, d, e, e5] }

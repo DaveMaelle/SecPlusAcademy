@@ -1,0 +1,140 @@
+id: lab-5.3-check-a-vendor
+kind: lab
+objective: "5.3"
+title: "Check a vendor before signing"
+topics:
+  - 5.3/vendor-assessment
+  - 5.3/vendor-assessment/penetration-testing
+  - 5.3/vendor-assessment/right-to-audit-clause
+  - 5.3/vendor-assessment/independent-assessments
+  - 5.3/vendor-assessment/supply-chain-analysis
+  - 5.3/vendor-selection
+  - 5.3/vendor-selection/due-diligence
+  - 5.3/vendor-selection/conflict-of-interest
+  - 5.3/questionnaires
+  - 5.3/vendor-monitoring
+difficulty: 4
+minutes: 24
+goals:
+  - Read a questionnaire and an audit report critically
+  - Find contradictions between statement and evidence
+  - Formulate conditions for a contract
+scenario: |
+  Lantern Hill School District wants to use a learning platform for 8,400 pupils. The provider **Quillbark** makes a good impression. The head of the project is in a hurry: "The contract has to be signed on Friday. They've filled everything in!" You receive the folder on Wednesday.
+evidence:
+  - type: table
+    title: "Quillbark's questionnaire (excerpt)"
+    columns: ["No.", "Question", "Answer"]
+    rows:
+      - ["1", "Do you use a second factor for administrators?", "Yes, for all of them"]
+      - ["2", "When was your last restoration test?", "We make backups daily"]
+      - ["3", "Who are your subcontractors?", "One hosting provider in Ohio"]
+      - ["4", "Have you had security incidents in the past three years?", "One, March 2025. 1,200 accounts. Informed after 3 days, cause corrected"]
+      - ["5", "In which countries is data stored?", "Only in the USA"]
+  - type: log
+    title: "Audit report by an accounting firm (SOC 2 type 2, excerpt)"
+    body: |
+      Period:        April 1 to September 30
+      Scope:         learning platform (web). Not included: mobile app
+      Exception 1:   3 of 25 administrator accounts without a second factor
+      Exception 2:   no evidence of a restoration test in the period
+      Subcontractors: hosting provider (Ohio); push notifications "Pingwren" (Ireland)
+  - type: text
+    title: "What else you find out"
+    body: |
+      - The head of the project was employed by Quillbark until last year and still holds shares in the company
+      - Penetration test in July: 9 findings, 8 corrected, 1 planned for December
+      - The draft contract contains neither a right to audit nor a rule about returning the data
+      - 70% of the pupils would use the mobile app
+tasks:
+  - kind: match
+    id: contradictions
+    title: "Compare statement and evidence"
+    instructions: "Assess each answer in the questionnaire."
+    guided: "For each answer, look into the audit report. Is it confirmed, contradicted, or not answered at all?"
+    hint: "Question 2 asks about restoring. What does the answer talk about?"
+    points: 5
+    options:
+      - { id: ok, label: "Credible: open, concrete, dealt with well" }
+      - { id: con, label: "Contradicted by the report" }
+      - { id: eva, label: "Does not answer the question" }
+      - { id: unk, label: "Nothing is known about it" }
+    items:
+      - { id: q1, text: "1: second factor for all administrators", accept: [con], why: "3 of 25 did not have one." }
+      - { id: q2, text: "2: restoration test", accept: [eva], why: "Backups are not a restoration. The report confirms the gap." }
+      - { id: q3, text: "3: one subcontractor", accept: [con], why: "The report names a second one, Pingwren." }
+      - { id: q4, text: "4: one incident", accept: [ok], why: "Figure, date, reaction. This speaks for Quillbark." }
+      - { id: q5, text: "5: only in the USA", accept: [con], why: "Pingwren is in Ireland. What do the notifications contain?" }
+  - kind: match
+    id: evaluate
+    title: "What do you conclude?"
+    instructions: "Assign the consequence to each finding."
+    guided: "Which finding concerns our use? Which one concerns the decision itself?"
+    hint: "70% use something that nobody has examined."
+    points: 4
+    options:
+      - { id: c1, label: "Demand separate evidence, for example a penetration test of the app" }
+      - { id: c2, label: "Disclose it. Somebody else leads the selection" }
+      - { id: c3, label: "Good sign: findings are corrected, and one has a date" }
+      - { id: c4, label: "Clarify which data goes there, and which law applies" }
+      - { id: c5, label: "Exclude Quillbark immediately" }
+    items:
+      - { id: e1, text: "The mobile app is not included in the report", accept: [c1], why: "The certificate or report applies only to the scope stated." }
+      - { id: e2, text: "The head of the project holds shares", accept: [c2], why: "A conflict of interest. It also explains the hurry, or it does not. Both are bad if it remains hidden." }
+      - { id: e3, text: "Penetration test: 9 findings, 8 corrected", accept: [c3], why: "This is what an honest result looks like." }
+      - { id: e4, text: "Push notifications go through Ireland", accept: [c4], why: "Names or grades in the notifications would be pupils' data abroad." }
+  - kind: select
+    id: contract
+    title: "What has to be in the contract?"
+    instructions: "Select the FIVE conditions that you demand."
+    guided: "Each gap found becomes a condition with a date."
+    hint: "Think of the end of the contract as well."
+    points: 5
+    choose: 5
+    options:
+      - { id: k1, text: "Right to audit, or a new independent report every year", correct: true, why: "Without a clause, there is no right." }
+      - { id: k2, text: "Second factor for all administrators and proof of a restoration test before the start", correct: true, why: "The two exceptions from the report." }
+      - { id: k3, text: "New subcontractors only after notice, with a right to object", correct: true, why: "Pingwren should not have been a surprise." }
+      - { id: k4, text: "Breaches are reported within 24 hours", correct: true, why: "The district has deadlines of its own to meet." }
+      - { id: k5, text: "At the end: data back in an open format, and deletion confirmed in writing", correct: true, why: "It is missing in the draft." }
+      - { id: k6, text: "Quillbark guarantees that there will never be an incident", correct: false, why: "Nobody can promise this seriously." }
+      - { id: k7, text: "The contract runs for ten years without termination", correct: false, why: "It would take away any leverage." }
+  - kind: match
+    id: decide
+    title: "Recommendation and afterwards"
+    instructions: "Assign the best answer."
+    guided: "Is Quillbark unsuitable, or only not finished yet?"
+    hint: "The date on Friday was set by somebody with shares."
+    points: 3
+    options:
+      - { id: d1, label: "Do not sign on Friday. Clarify the open points first, probably two to four weeks" }
+      - { id: d2, label: "Sign, because everything has been filled in" }
+      - { id: d3, label: "Every year, and in case of a breach, a new owner or a new subcontractor" }
+      - { id: d4, label: "High: data of 8,400 minors" }
+      - { id: d5, label: "Low: it is only a learning platform" }
+    items:
+      - { id: z1, text: "What do you recommend for Friday?", accept: [d1], why: "No exclusion, and no signature without conditions." }
+      - { id: z2, text: "Which level of risk does the vendor have?", accept: [d4], why: "The access counts: children's data." }
+      - { id: z3, text: "When is he checked again?", accept: [d3], why: "By date and by event." }
+solution: |
+  **Questionnaire against report:** of five answers, *three are wrong*, *one evades*, and *one is good*: of all things the one about the incident.
+
+  **It does not follow from this that Quillbark is lying.** Often, somebody from sales fills in the form. But it does follow that **a questionnaire is not proof**.
+
+  | Finding | Condition |
+  |---|---|
+  | 3 of 25 without a second factor | Corrected before the start, with a sample as proof |
+  | No restoration test | Test with us as observers |
+  | App not examined | Separate penetration test |
+  | Pingwren in Ireland | Notifications without names, or a different provider |
+  | No right to audit, no return of data | Add to the contract |
+
+  **The conflict of interest** is not an accusation. The head of the project may be completely right about Quillbark. But *somebody else* has to say so.
+
+  **Recommendation in two sentences:** "Quillbark is a serious candidate. We sign when the five conditions are fulfilled, and Ms. Adeyemi takes over the selection."
+mistakes:
+  - "Counting the incident of March 2025 as a reason for exclusion. It was handled openly."
+  - "Reading 'SOC 2 type 2' and closing the folder."
+  - "Overlooking that the app is not included."
+  - "Accusing the head of the project publicly. Disclosing is enough."
+lessons: [5.3-assessing-and-selecting-vendors, 5.3-agreements-and-monitoring]
