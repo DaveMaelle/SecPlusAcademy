@@ -1,0 +1,89 @@
+id: pbq-4.3-choose-the-method
+kind: pbq
+objective: "4.3"
+title: "Choose the method, the source and the result"
+topics: [4.3/identification-methods, 4.3/identification-methods/application-security/static-analysis, 4.3/identification-methods/application-security/dynamic-analysis, 4.3/identification-methods/application-security/package-monitoring, 4.3/identification-methods/penetration-testing, 4.3/identification-methods/responsible-disclosure-program/bug-bounty-program, 4.3/identification-methods/system-process-audit, 4.3/identification-methods/threat-feed, 4.3/identification-methods/threat-feed/open-source-intelligence, 4.3/identification-methods/threat-feed/proprietary-third-party, 4.3/identification-methods/threat-feed/information-sharing-organization, 4.3/identification-methods/threat-feed/dark-web]
+difficulty: 3
+minutes: 10
+goals:
+  - Choose the identification method that answers a given question
+  - Assign threat information to its kind of source
+scenario: |
+  You advise the fictional software company Pinnacle Kiosk, which develops an app for ticket machines. Each department has a question. Choose the method that answers it directly.
+evidence:
+  - type: table
+    title: "Questions from the departments"
+    columns: ["#", "Department", "Question"]
+    rows:
+      - ["1", "Development", "Does the code that we are writing today contain unsafe functions?"]
+      - ["2", "Quality", "How does the running app react to manipulated input?"]
+      - ["3", "Operations", "Which of our 300 servers lack updates?"]
+      - ["4", "Product", "Is one of our 90 free libraries affected by a new weakness?"]
+      - ["5", "Management", "Could an attacker get from a ticket machine to the payment data?"]
+      - ["6", "Compliance", "Were all updates in the last year installed within the deadlines?"]
+      - ["7", "Marketing", "How can researchers outside the company find mistakes for a reward?"]
+tasks:
+  - id: method
+    kind: match
+    title: "Match the method"
+    instructions: "Match each question with the method that answers it best. Each is used once."
+    guided: "Look for the key words: *code that we are writing*, *running*, *lack updates*, *libraries*, *could an attacker get*, *in the last year*, *reward*."
+    hint: "Questions 1 and 2 differ in whether the program is running."
+    points: 14
+    options:
+      - { id: sast, label: "Static analysis" }
+      - { id: dast, label: "Dynamic analysis" }
+      - { id: scan, label: "Vulnerability scan with a login" }
+      - { id: pkg, label: "Package monitoring" }
+      - { id: pen, label: "Penetration test" }
+      - { id: aud, label: "Process audit" }
+      - { id: bug, label: "Bug bounty program" }
+    items:
+      - { id: q1, text: "1  Code that is being written", accept: [sast], why: "It examines source code without running it." }
+      - { id: q2, text: "2  Running app with manipulated input", accept: [dast], why: "It tests behavior from outside." }
+      - { id: q3, text: "3  Missing updates on 300 servers", accept: [scan], why: "It is automatic, and with a login it reads exact versions." }
+      - { id: q4, text: "4  Free libraries", accept: [pkg], why: "It compares the list of components with new weaknesses." }
+      - { id: q5, text: "5  From the ticket machine to the payment data", accept: [pen], why: "People combine weaknesses and prove the way." }
+      - { id: q6, text: "6  Deadlines in the last year", accept: [aud], why: "It compares the process with the rules by samples." }
+      - { id: q7, text: "7  Reward for researchers", accept: [bug], why: "It is a disclosure program that pays." }
+  - id: source
+    kind: match
+    title: "Match the kind of source"
+    instructions: "Match each message with the kind of source. Each is used once."
+    guided: "Ask who can read the message: everybody, customers who pay, members, or criminals."
+    hint: "The rail companies warn each other."
+    points: 8
+    options:
+      - { id: osint, label: "Open-source intelligence" }
+      - { id: prop, label: "Proprietary source" }
+      - { id: isac, label: "Information-sharing organization" }
+      - { id: dark, label: "Dark web" }
+    items:
+      - { id: m1, text: "A public research blog describes an attack on ticket machines", accept: [osint], why: "Everybody can read it." }
+      - { id: m2, text: "Another rail company informs the members of the industry group about an attack last night", accept: [isac], why: "Members share details in a protected circle." }
+      - { id: m3, text: "A security vendor sends its customers a weekly analysis", accept: [prop], why: "It is a paid service." }
+      - { id: m4, text: "Somebody offers logins to the company's network for $3,000", accept: [dark], why: "Criminals trade access there. A specialized service watches such offers." }
+  - id: first
+    kind: select
+    title: "Find the wrong order"
+    instructions: "The company has never scanned its systems, and it wants to improve its security this quarter. Select the TWO sensible first steps."
+    guided: "Simple and automatic methods come before expensive ones. Nobody pays experts for finding open windows."
+    hint: "First know what exists, then examine it automatically."
+    points: 4
+    choose: 2
+    options:
+      - { id: inv, text: "Complete the inventory of servers, programs and libraries", correct: true, why: "Nobody can examine what nobody knows about." }
+      - { id: scn, text: "Scan regularly with a login, and correct the findings", correct: true, why: "It removes the simple mistakes at low cost." }
+      - { id: bb, text: "Offer a public reward of up to $10,000 for each mistake", why: "The company would pay for simple mistakes and drown in reports." }
+      - { id: red, text: "Order a penetration test that lasts several months", why: "It is worth its money after the simple mistakes are gone." }
+      - { id: buy, text: "Buy five threat feeds from different vendors", why: "Without an inventory, nobody knows what is relevant." }
+solution: |
+  **Methods.** Static analysis reads code, dynamic analysis tests behavior, a scan finds missing updates, package monitoring watches libraries, a penetration test proves the way, an audit examines the process, and a bug bounty program invites outsiders for a reward.
+
+  **Sources.** Public blog: open source. Industry group: sharing organization. Paid report: proprietary. Trade in access: dark web.
+
+  **First steps.** Inventory, then regular scans with corrections. Everything else builds on them.
+mistakes:
+  - "Mixing up static and dynamic analysis. Ask whether the program is running."
+  - "Choosing a scan for question 5. It lists weaknesses and does not prove a way."
+lessons: [4.3-finding-vulnerabilities, 4.3-threat-intelligence]

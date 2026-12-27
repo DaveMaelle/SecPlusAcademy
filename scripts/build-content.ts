@@ -75,7 +75,8 @@ for (const f of files('lessons', '.md')) {
   need.forEach(([ok, what]) => { if (!ok) err(where, `is missing ${what}`) })
   if ((body.match(/^:::+/gm) ?? []).length % 2) err(where, 'has an unclosed ::: block')
   // Beginner rule: an official acronym must be spelled out at or before its first use in the lesson.
-  const plain = body.replace(/^::diagram.*$/gm, '').replace(/\]\([^)]*\)/g, ']')
+  const plain = body.replace(/^::diagram.*$/gm, '').replace(/`[^`\n]*\bAV:[^`\n]*`/g, '') // in a CVSS vector, AV is the attack vector, not antivirus
+    .replace(/\]\([^)]*\)/g, ']')
   for (const a of new Set(manifest.acronyms.map((x) => x.acronym).filter((x) => x.length > 1 && !['IP', 'TCP/IP', 'IM', 'AI', 'USB', 'GPS', 'ISO', 'NIST', 'IEEE', 'HTML', 'BASH', 'SMS'].includes(x)))) {
     const esc = a.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&'); const first = plain.search(new RegExp(`(?<![\\w-])${esc}s?(?![\\w-])`)); if (first < 0) continue
     const near = plain.slice(Math.max(0, first - 90), first + 130)
@@ -89,6 +90,7 @@ for (const l of lessons) { l.related.forEach((r) => { if (!lessonIds.has(r)) err
 const anchorsOf = (id: string) => { const l = lessons.find((x) => x.id === id); if (!l) return null; const s = new GithubSlugger(); return new Set([...l.body.replace(/^```[\s\S]*?^```/gm, '').matchAll(/^##+ (.+)$/gm)].map((m) => s.slug(m[1].replace(/[*_`]/g, '')))) }
 const lessonLink = (where: string, ref: string) => { const [id, a] = ref.split('#'); const as = anchorsOf(id); if (!as) err(where, `links to missing lesson ${id}`); else if (a && !as.has(a)) err(where, `links to missing section ${ref}`) }
 misconceptions.forEach((m) => lessonLink(`misconception ${m.id}`, m.lesson))
+for (const l of lessons) for (const m of l.body.matchAll(/\]\((\/[^)\s]*)\)/g)) { const to = m[1].match(/^\/lessons\/(.+)$/); if (to) lessonLink(`lessons/${l.id}`, to[1]); else if (!/^\/(practice|exams|labs|flashcards|acronyms|coverage)(\/|$)/.test(m[1])) err(`lessons/${l.id}`, `links to unknown page ${m[1]}`) }
 
 // --- questions -------------------------------------------------------------------------------------------------------
 const topicRef = (where: string, t: string, objective?: string) => { const x = topics.get(t); if (!x) err(where, `unknown topic ${t}`); else if (objective && x.objective !== objective) err(where, `${t} is not part of objective ${objective}`) }

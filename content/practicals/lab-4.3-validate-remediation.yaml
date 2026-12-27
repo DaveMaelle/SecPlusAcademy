@@ -1,0 +1,121 @@
+id: lab-4.3-validate-remediation
+kind: lab
+objective: "4.3"
+title: "Check whether the corrections really worked"
+topics: [4.3/vulnerability-response-and-remediation, 4.3/vulnerability-response-and-remediation/patching, 4.3/vulnerability-response-and-remediation/compensating-controls, 4.3/vulnerability-response-and-remediation/exceptions-and-exemptions, 4.3/validation-of-remediation, 4.3/validation-of-remediation/rescanning, 4.3/validation-of-remediation/verification, 4.3/validation-of-remediation/audit, 4.3/reporting]
+difficulty: 4
+minutes: 35
+goals:
+  - Interpret a second scan together with evidence from the systems
+  - Find gaps in an exception and in a register
+  - Correct a misleading report
+scenario: |
+  The fictional publisher Amberfield Press corrected six findings last week. All six tickets say "done". Before the monthly report goes to management, you check them. All names and data are synthetic.
+diagram: response-options
+evidence:
+  - type: table
+    title: "Tickets and second scan"
+    columns: ["Ticket", "System", "Correction according to the ticket", "First scan", "Second scan"]
+    rows:
+      - ["T1", "SRV-10", "Patch installed", "with login: vulnerable", "with login: not found"]
+      - ["T2", "SRV-11", "Patch installed", "with login: vulnerable", "with login: vulnerable"]
+      - ["T3", "SRV-12", "Patch installed", "with login: vulnerable", "without login: not found"]
+      - ["T4", "SRV-13", "Program removed", "with login: vulnerable", "with login: not found"]
+      - ["T5", "SRV-14", "Patch installed", "with login: vulnerable", "not reachable"]
+      - ["T6", "SCALE-2", "Exception approved", "with login: vulnerable", "with login: vulnerable"]
+  - type: log
+    title: "Checks on the systems"
+    body: |
+      SRV-10   fixed version running, application test passed
+      SRV-11   fixed version installed Mon 10:02; service running since Aug 3
+      SRV-12   scanner password expired on Tuesday
+      SRV-13   program gone; its firewall rule (port 8443, any) still active
+      SRV-14   powered off since Monday, "hangs after update"
+  - type: text
+    title: "Exception for SCALE-2"
+    body: |
+      System:   SCALE-2, packing scale in the warehouse
+      Reason:   The manufacturer offers no update
+      Risk:     Takeover from the office network
+      End:      until further notice
+      Approved: M. Oduya, trainee in the warehouse
+  - type: text
+    title: "Draft of the report to management"
+    body: |
+      "All six findings from last week were corrected (100 percent)."
+tasks:
+  - id: status
+    kind: table
+    title: "Determine the real status"
+    instructions: "Choose the real status and the next step for each ticket."
+    guided: "Read the second scan and the checks *together*. **T2**: the fixed version is installed, and the service has been running since August 3. Which version is in memory? **T3**: what can a scan without a login prove?"
+    hint: "Only one ticket can be closed without any further step. One more is corrected but not tidy."
+    points: 12
+    rowHeader: "Ticket"
+    columns:
+      - { id: st, label: "Real status", options: [{ id: ok, label: "Corrected" }, { id: open, label: "Still vulnerable" }, { id: unk, label: "Unknown" }] }
+      - { id: nx, label: "Next step", options: [{ id: close, label: "Close the ticket" }, { id: rst, label: "Restart, scan again" }, { id: login, label: "Repair the login, scan again" }, { id: rule, label: "Remove the old firewall rule" }, { id: fix, label: "Repair the system, repeat the update" }, { id: exc, label: "Revise the exception" }] }
+    rows:
+      - { id: t1, label: "T1  SRV-10", accept: { st: [ok], nx: [close] }, why: "Same kind of scan, fixed version running, application tested." }
+      - { id: t2, label: "T2  SRV-11", accept: { st: [open], nx: [rst] }, why: "The service was not restarted, so the old version is still in memory." }
+      - { id: t3, label: "T3  SRV-12", accept: { st: [unk], nx: [login] }, why: "A scan without a login sees less and proves nothing." }
+      - { id: t4, label: "T4  SRV-13", accept: { st: [ok], nx: [rule] }, why: "The program is gone. The open rule is a forgotten door for the next service on this port." }
+      - { id: t5, label: "T5  SRV-14", accept: { st: [unk], nx: [fix] }, why: "The system failed after the update. A server that is down is not a corrected server." }
+      - { id: t6, label: "T6  SCALE-2", accept: { st: [open], nx: [exc] }, why: "An exception does not correct anything, and this one is incomplete." }
+  - id: exception
+    kind: select
+    title: "Examine the exception"
+    instructions: "Select the THREE defects in the exception for SCALE-2."
+    guided: "Go through the parts of a good exception: system, reason, risk, substitute, end date, person responsible."
+    hint: "System, reason and risk are there."
+    points: 6
+    choose: 3
+    options:
+      - { id: sub, text: "No substitute measure, such as a separate network segment", correct: true, why: "The risk remains without any reduction." }
+      - { id: end, text: "No end date for a new examination", correct: true, why: "'Until further notice' becomes 'for ever'." }
+      - { id: who, text: "Approved by somebody who is not authorized to accept the risk", correct: true, why: "A trainee cannot accept a risk for the company." }
+      - { id: rsn, text: "No reason for the exception", why: "The reason is given: no update is available." }
+      - { id: sys, text: "The affected system is not named", why: "SCALE-2 is named with its place." }
+      - { id: cve, text: "The CVSS vector is not explained word by word", why: "This is not necessary for a decision." }
+  - id: shield
+    kind: match
+    title: "Choose the substitute"
+    instructions: "Match each situation with the substitute that fits best. One substitute is not needed."
+    guided: "A good substitute interrupts exactly the attack. The scale only has to send its weights to one server."
+    hint: "The measure that is not needed only pays money afterwards."
+    points: 6
+    options:
+      - { id: seg, label: "Own segment with one permitted connection" }
+      - { id: waf, label: "Rule in the web application firewall" }
+      - { id: off, label: "Turn off the vulnerable function" }
+      - { id: ins, label: "Higher sum in the insurance policy" }
+    items:
+      - { id: s1, text: "SCALE-2 can never be updated and talks to one server", accept: [seg], why: "Office computers can no longer reach it." }
+      - { id: s2, text: "A prepared web request is used against the online shop, and the patch arrives in a week", accept: [waf], why: "The rule blocks this request, and the shop stays online." }
+      - { id: s3, text: "The weakness is in the fax function of a server, and nobody uses it", accept: [off], why: "What does not run cannot be attacked." }
+  - id: report
+    kind: select
+    title: "Correct the report"
+    instructions: "Select the ONE sentence that belongs in the report."
+    guided: "Count only what is proven. How many systems have the real status 'Corrected'?"
+    hint: "Two are corrected, two are still vulnerable, and two are unknown."
+    points: 4
+    choose: 1
+    options:
+      - { id: r1, text: "Two of six findings are proven to be corrected, two are open, and two cannot be assessed yet", correct: true, why: "It is honest and shows where work is needed." }
+      - { id: r2, text: "Five of six findings are corrected, and one has an exception", why: "It counts tickets and not results." }
+      - { id: r3, text: "The number of findings fell by 67 percent", why: "Two of the missing findings could not be examined at all." }
+      - { id: r4, text: "The scan is unreliable, so there is no report this month", why: "Management needs the information, including the gaps." }
+solution: |
+  **Status.** Only T1 is finished. T4 is corrected, but its firewall rule remained. T2 needs a restart, T3 a valid login, T5 a repair. T6 is an accepted weakness and not a corrected one.
+
+  **Exception.** The substitute, the end date and an authorized signature are missing.
+
+  **Substitute.** Separate what cannot be changed, block a known web attack at the firewall, and turn off what nobody needs.
+
+  **Report.** Two corrected, two open, two unknown. "100 percent" would have been wrong, and management would have relied on it.
+mistakes:
+  - "Counting an exception as a correction."
+  - "Counting an unreachable server as corrected."
+  - "Closing T4 without removing the firewall rule."
+lessons: [4.3-remediation]

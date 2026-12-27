@@ -1,0 +1,123 @@
+id: lab-4.3-scan-triage
+kind: lab
+objective: "4.3"
+title: "Turn a scan report into a work plan"
+topics: [4.3/identification-methods/vulnerability-scan, 4.3/analysis, 4.3/analysis/confirmation, 4.3/analysis/confirmation/false-positive, 4.3/analysis/confirmation/false-negative, 4.3/analysis/common-vulnerability-scoring-system, 4.3/analysis/prioritize, 4.3/analysis/environmental-variables, 4.3/analysis/exposure-factor, 4.3/analysis/risk-tolerance]
+difficulty: 4
+minutes: 40
+goals:
+  - Confirm or refute findings with evidence from the systems
+  - Set an order from attacks, reachability, value and severity
+  - Calculate the loss of a single incident and use it in an argument
+scenario: |
+  Hollybrook Travel is a fictional travel agency with a booking website. You receive the weekly scan report, output from the systems and a message from a threat feed. All names, addresses and weaknesses are synthetic. The identifiers with the year 2099 do not exist.
+diagram: priority-questions
+evidence:
+  - type: table
+    title: "Scan report, excerpt"
+    columns: ["#", "System", "Finding", "CVSS", "Login"]
+    rows:
+      - ["F1", "BOOK-WEB", "CVE-2099-0101 in the upload module", "8.1", "yes"]
+      - ["F2", "LAB-9", "CVE-2099-0202 in the remote service", "9.8", "yes"]
+      - ["F3", "MAIL-1", "CVE-2099-0303, version 3.4.1 is outdated", "7.5", "no"]
+      - ["F4", "HR-FILE", "CVE-2099-0404 in the file service", "8.8", "yes"]
+      - ["F5", "WEB-INFO", "Web server shows its version number", "3.1", "yes"]
+      - ["F6", "PAY-GW", "No findings", "-", "failed"]
+  - type: log
+    title: "Checks on the systems"
+    body: |
+      BOOK-WEB   upload module active, reachable from the internet
+      LAB-9      closed test network, no route to other networks, test data
+      MAIL-1     mailsrv 3.4.1-build17
+                 changelog: build17 fixes CVE-2099-0303
+      HR-FILE    file service active, reachable from the whole office network
+                 content: contracts and salaries
+      PAY-GW     payment gateway, last successful scanner login 9 weeks ago
+  - type: text
+    title: "Message from a threat feed, today 07:40"
+    body: |
+      CVE-2099-0101: used in attacks on travel companies since yesterday.
+      Attackers upload a script and copy customer data.
+      No reports about CVE-2099-0202 or CVE-2099-0404.
+  - type: table
+    title: "Values and deadlines, approved by management"
+    columns: ["Item", "Value"]
+    rows:
+      - ["Booking system, value to the company", "$900,000"]
+      - ["Share lost in a data theft (estimate)", "40 percent"]
+      - ["Attacked and reachable from the internet", "48 hours"]
+      - ["Critical or high", "14 days"]
+      - ["Medium or low", "90 days"]
+tasks:
+  - id: confirm
+    kind: match
+    title: "Confirm the findings"
+    instructions: "Match each result of the scan with your assessment. An assessment can be used more than once."
+    guided: "Compare each finding with the checks on the systems. **MAIL-1**: the version number looks old. What does the changelog say about build 17? **PAY-GW**: no findings, but did the scanner get in?"
+    hint: "One finding is a false alarm, and one system was not really examined."
+    points: 10
+    options:
+      - { id: real, label: "Real weakness" }
+      - { id: fp, label: "False positive" }
+      - { id: unk, label: "No statement possible" }
+    items:
+      - { id: c1, text: "F1  BOOK-WEB, upload module", accept: [real], why: "The module is active, and the scan ran with a login." }
+      - { id: c2, text: "F2  LAB-9, remote service", accept: [real], why: "The weakness exists. How urgent it is, is a different question." }
+      - { id: c3, text: "F3  MAIL-1, outdated version", accept: [fp], why: "Build 17 contains the correction. The scan without a login saw only the version number." }
+      - { id: c4, text: "F4  HR-FILE, file service", accept: [real], why: "The service is active, and the scan ran with a login." }
+      - { id: c5, text: "F6  PAY-GW, no findings", accept: [unk], why: "The login failed, so weaknesses may have been overlooked. False negatives are likely." }
+  - id: order
+    kind: order
+    title: "Set the order"
+    instructions: "Put the tasks in order, with the most urgent first."
+    guided: "Begin with the threat feed: which weakness is being attacked, and can it be reached from the internet? Next, think of the payment gateway, which nobody has really examined for nine weeks. The two remaining severe findings differ in who can reach them."
+    hint: "Attacked, unknown but valuable, reachable from the office, isolated, cosmetic."
+    points: 5
+    items:
+      - { id: o1, text: "BOOK-WEB: turn off the upload module or patch it, and search the logs for uploads", why: "It is attacked, reachable from everywhere, and holds customer data." }
+      - { id: o2, text: "PAY-GW: repair the scanner login and scan today", why: "A payment system without a valid scan for nine weeks is a blind spot. The repair takes little time." }
+      - { id: o3, text: "HR-FILE: patch the file service", why: "Each infected office computer can reach the salaries." }
+      - { id: o4, text: "LAB-9: patch on the next maintenance day", why: "The highest score, but isolated and with test data." }
+      - { id: o5, text: "WEB-INFO: hide the version number", why: "It helps attackers a little and is not a way in by itself." }
+  - id: deadline
+    kind: table
+    title: "Assign the deadlines"
+    instructions: "Choose the deadline that management has approved for each finding."
+    guided: "Use the table of deadlines word for word. LAB-9 may be late in your *order*, but its rating is still critical."
+    hint: "The deadlines depend on attacks, reachability and rating. A false positive has no deadline."
+    points: 5
+    rowHeader: "Finding"
+    columns:
+      - { id: due, label: "Deadline", options: [{ id: h48, label: "48 hours" }, { id: d14, label: "14 days" }, { id: d90, label: "90 days" }, { id: none, label: "None, document it" }] }
+    rows:
+      - { id: d1, label: "F1  BOOK-WEB (8.1, attacked)", accept: { due: [h48] }, why: "It is attacked and reachable from the internet." }
+      - { id: d2, label: "F2  LAB-9 (9.8)", accept: { due: [d14] }, why: "Critical findings have 14 days. A longer time would need an exception." }
+      - { id: d3, label: "F3  MAIL-1 (false positive)", accept: { due: [none] }, why: "There is nothing to correct. Note the evidence, and suppress the finding for this server." }
+      - { id: d4, label: "F4  HR-FILE (8.8)", accept: { due: [d14] }, why: "The rating is high, and no attack is known." }
+      - { id: d5, label: "F5  WEB-INFO (3.1)", accept: { due: [d90] }, why: "The rating is low." }
+  - id: loss
+    kind: select
+    title: "Give a reason in dollars"
+    instructions: "The head of sales does not want to turn off the upload module. Calculate the loss of a single data theft from the booking system. Select the ONE right figure."
+    guided: "Single loss = value × share that is lost. Write 40 percent as a decimal number."
+    hint: "The result must be smaller than $900,000."
+    points: 3
+    choose: 1
+    options:
+      - { id: v1, text: "$360,000", correct: true, why: "$900,000 × 0.4 = $360,000." }
+      - { id: v2, text: "$540,000", why: "This is the value that would remain." }
+      - { id: v3, text: "$36,000,000", why: "Here, 40 was used in place of 0.4." }
+      - { id: v4, text: "$22,500", why: "Here, the value was divided by 40." }
+solution: |
+  **Confirming.** F1, F2 and F4 are real. F3 is a false positive, because the correction is contained in build 17. For PAY-GW, no statement is possible: "no findings" with a failed login means that nobody looked.
+
+  **Order.** BOOK-WEB is under attack. PAY-GW is a blind spot that can be removed quickly. HR-FILE can be reached by the entire office. LAB-9 has the highest score and the lowest exposure. WEB-INFO is cosmetic.
+
+  **Deadlines.** They follow the approved rules and not your feeling. If LAB-9 should wait longer than 14 days, somebody has to approve an exception.
+
+  **Loss.** $900,000 × 0.4 = $360,000 for one incident. This figure helps the head of sales compare a few days without uploads with the possible loss.
+mistakes:
+  - "Beginning with LAB-9, because 9.8 is the highest number."
+  - "Reading 'no findings' for PAY-GW as good news. The login failed."
+  - "Suppressing CVE-2099-0303 for all servers. On another server, the old build may be running."
+lessons: [4.3-finding-vulnerabilities, 4.3-confirm-and-score, 4.3-prioritize]

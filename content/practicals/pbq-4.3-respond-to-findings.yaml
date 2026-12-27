@@ -1,0 +1,88 @@
+id: pbq-4.3-respond-to-findings
+kind: pbq
+objective: "4.3"
+title: "Read the scores and choose the response"
+topics: [4.3/analysis/common-vulnerability-enumeration, 4.3/analysis/common-vulnerability-scoring-system, 4.3/analysis/vulnerability-classification, 4.3/analysis/industry-organizational-impact, 4.3/vulnerability-response-and-remediation, 4.3/vulnerability-response-and-remediation/patching, 4.3/vulnerability-response-and-remediation/insurance, 4.3/vulnerability-response-and-remediation/segmentation, 4.3/vulnerability-response-and-remediation/compensating-controls, 4.3/vulnerability-response-and-remediation/exceptions-and-exemptions]
+difficulty: 4
+minutes: 12
+goals:
+  - Translate CVSS vectors into plain language and ratings
+  - Choose a response for weaknesses that cannot simply be patched
+scenario: |
+  Silverleaf Hospital is fictional. Its analyst has confirmed five findings. Some systems cannot be updated. The identifiers with the year 2099 do not exist.
+evidence:
+  - type: table
+    title: "Confirmed findings"
+    columns: ["Identifier", "Score", "Vector (CVSS 3.1)", "System"]
+    rows:
+      - ["CVE-2099-1001", "9.8", "AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H", "Patient portal, faces the internet"]
+      - ["CVE-2099-1002", "7.8", "AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H", "Reception computers"]
+      - ["CVE-2099-1003", "6.5", "AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N", "Internal wiki"]
+      - ["CVE-2099-1004", "8.8", "AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H", "Infusion pumps, no update available"]
+      - ["CVE-2099-1005", "3.7", "AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N", "Website of the canteen"]
+  - type: text
+    title: "Circumstances"
+    body: |
+      Portal      Patch available. A test takes one hour. Attacks are known.
+      Reception   Patch available. No attacks are known.
+      Pumps       The manufacturer forbids changes. They talk to one server.
+      Wiki        Patch in 10 days. The weak function is the comment field.
+tasks:
+  - id: read
+    kind: table
+    title: "Read the vectors"
+    instructions: "Choose the rating and the way of attack for each finding."
+    guided: "Ratings: low to 3.9, medium to 6.9, high to 8.9, critical from 9.0. **AV** is the first part of the vector: N is the network, A the adjacent network, L the computer itself, P physical contact."
+    hint: "The five findings contain every rating at least once."
+    points: 15
+    rowHeader: "Finding"
+    columns:
+      - { id: rate, label: "Rating", options: [{ id: low, label: "Low" }, { id: med, label: "Medium" }, { id: high, label: "High" }, { id: crit, label: "Critical" }] }
+      - { id: way, label: "Attack comes from", options: [{ id: n, label: "Any network" }, { id: a, label: "Neighboring network only" }, { id: l, label: "The computer itself" }, { id: p, label: "Physical contact" }] }
+    rows:
+      - { id: v1, label: "CVE-2099-1001 (9.8)", accept: { rate: [crit], way: [n] }, why: "9.0 and above is critical. AV:N, no rights and no user needed." }
+      - { id: v2, label: "CVE-2099-1002 (7.8)", accept: { rate: [high], way: [l] }, why: "7.0 to 8.9 is high. AV:L and PR:L: the attacker already has a simple account there." }
+      - { id: v3, label: "CVE-2099-1003 (6.5)", accept: { rate: [med], way: [n] }, why: "4.0 to 6.9 is medium. UI:R means that a user has to take part." }
+      - { id: v4, label: "CVE-2099-1004 (8.8)", accept: { rate: [high], way: [a] }, why: "AV:A means the adjacent network. A separate segment removes this way." }
+      - { id: v5, label: "CVE-2099-1005 (3.7)", accept: { rate: [low], way: [n] }, why: "0.1 to 3.9 is low. AC:H means that the attack is difficult." }
+  - id: respond
+    kind: match
+    title: "Choose the response"
+    instructions: "Match each system with the best response. One response is not needed."
+    guided: "Ask in this order: is a patch possible now? Does it have to go quickly? If not, can the way of attack be closed?"
+    hint: "Insurance corrects nothing."
+    points: 12
+    options:
+      - { id: emg, label: "Emergency patch today, after a short test" }
+      - { id: norm, label: "Patch in stages within the normal deadline" }
+      - { id: seg, label: "Own segment, and a documented exemption" }
+      - { id: off, label: "Turn off the comment field until the patch arrives" }
+      - { id: ins, label: "Rely on the cyber insurance" }
+    items:
+      - { id: s1, text: "Patient portal", accept: [emg], why: "It is attacked, faces the internet and holds health data." }
+      - { id: s2, text: "Reception computers", accept: [norm], why: "A patch is available, and no attack is known. Stages show problems early." }
+      - { id: s3, text: "Infusion pumps", accept: [seg], why: "They must not be changed. The segment takes away the neighboring network as a way in." }
+      - { id: s4, text: "Internal wiki", accept: [off], why: "The wiki stays usable, and exactly the weak function is gone for ten days." }
+  - id: after
+    kind: order
+    title: "Complete the emergency patch"
+    instructions: "Put the steps for the patient portal in the right order."
+    guided: "Even in an emergency, the steps become shorter and do not disappear. What must be done before the change, and what proves that it worked?"
+    hint: "Test, approve, install with a restart, validate, investigate."
+    points: 5
+    items:
+      - { id: a1, text: "Test the patch for one hour in the test environment", why: "A failed portal would harm patients too." }
+      - { id: a2, text: "Get quick approval from the authorized person, with a way back", why: "An emergency change is shortened and still approved." }
+      - { id: a3, text: "Install the patch and restart the service", why: "Without a restart, the old version stays in memory." }
+      - { id: a4, text: "Scan again with the same settings, and test the portal", why: "Both have to be true: secure and usable." }
+      - { id: a5, text: "Search the logs for attacks before the patch, and complete the documentation", why: "Attacks were known, so the patch may have come too late." }
+solution: |
+  **Vectors.** 9.8 critical, 7.8 high, 6.5 medium, 8.8 high, 3.7 low. The first part of the vector shows where the attacker has to be.
+
+  **Responses.** Portal: emergency patch. Reception: normal patching in stages. Pumps: segment and exemption, because they must not be changed. Wiki: turn off the weak function.
+
+  **Steps.** Test, approve, install with a restart, validate, investigate. Searching the logs is forgotten most often.
+mistakes:
+  - "Reading AV:A as 'any network'. The attacker has to be in the neighboring network."
+  - "Regarding the insurance as a response to one of the findings. It pays afterwards at best."
+lessons: [4.3-confirm-and-score, 4.3-remediation]

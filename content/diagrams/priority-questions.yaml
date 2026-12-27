@@ -1,0 +1,26 @@
+id: priority-questions
+title: Four questions that set the order
+alt: Four questions one after another. Is it being attacked? Can an attacker reach it? What is behind it? How severe is it in general? The answers lead to an urgency with a deadline that management approved. Two example findings show that a score of 7.5 can come before 9.8.
+width: 760
+height: 380
+nodes:
+  - { id: q1, label: "1. Attacked now?", sub: "KEV, EPSS, feeds", x: 12, y: 14, w: 172, h: 64, tone: four }
+  - { id: q2, label: "2. Reachable?", sub: "internet, office, closed", x: 204, y: 14, w: 172, h: 64, tone: three }
+  - { id: q3, label: "3. What is behind it?", sub: "data, business process", x: 396, y: 14, w: 172, h: 64, tone: one }
+  - { id: q4, label: "4. How severe?", sub: "CVSS score", x: 588, y: 14, w: 160, h: 64, tone: plain }
+  - { id: a, label: "Finding A: 9.8", sub: "not attacked, closed network, test data", x: 12, y: 142, w: 360, h: 62, tone: plain }
+  - { id: b, label: "Finding B: 7.5", sub: "attacked, on the internet, patient data", x: 388, y: 142, w: 360, h: 62, tone: four }
+  - { id: la, label: "Next maintenance day", sub: "", x: 82, y: 266, w: 220, h: 44, tone: two }
+  - { id: lb, label: "Today", sub: "", x: 458, y: 266, w: 220, h: 44, tone: accent }
+  - { id: tol, label: "Deadlines come from the risk tolerance of management", sub: "", x: 150, y: 334, w: 460, h: 38, tone: plain }
+edges:
+  - { id: e1, from: q1, to: q2 }
+  - { id: e2, from: q2, to: q3 }
+  - { id: e3, from: q3, to: q4 }
+  - { id: e4, from: a, to: la }
+  - { id: e5, from: b, to: lb }
+steps:
+  - { title: "1. Ask in this order", text: "Attacks and reachability come before the score. The score is the last question, not the first.", show: [q1, e1, q2, e2, q3, e3, q4] }
+  - { title: "2. Finding A", text: "The score is 9.8. Nobody attacks it, nobody can reach it, and the data is invented. It can wait for the maintenance day.", show: [a, e4, la] }
+  - { title: "3. Finding B", text: "The score is 7.5. It is attacked, it faces the internet, and patient data is behind it. It cannot wait.", show: [b, e5, lb] }
+  - { title: "4. Deadlines", text: "Management decides how long which risk may stay open. Then nobody has to argue about each finding.", show: [la, lb, tol] }

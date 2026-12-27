@@ -1,0 +1,20 @@
+id: positive-negative
+title: Four possible results of a test
+alt: A table with two questions. Does the weakness exist, and did the scanner report it? Exists and reported is a true positive. Does not exist and reported is a false positive, which costs time and trust. Exists and not reported is a false negative, which gives false security. Does not exist and not reported is a true negative.
+width: 760
+height: 330
+nodes:
+  - { id: h1, label: "The weakness exists", sub: "", x: 210, y: 12, w: 256, h: 42, tone: plain }
+  - { id: h2, label: "It does not exist", sub: "", x: 490, y: 12, w: 256, h: 42, tone: plain }
+  - { id: r1, label: "Reported", sub: "positive", x: 14, y: 80, w: 172, h: 104, tone: plain }
+  - { id: r2, label: "Not reported", sub: "negative", x: 14, y: 208, w: 172, h: 104, tone: plain }
+  - { id: tp, label: "True positive", sub: "correct alarm: correct it", x: 210, y: 80, w: 256, h: 104, tone: two }
+  - { id: fp, label: "False positive", sub: "false alarm: costs time and trust", x: 490, y: 80, w: 256, h: 104, tone: three }
+  - { id: fn, label: "False negative", sub: "overlooked: false security", x: 210, y: 208, w: 256, h: 104, tone: four }
+  - { id: tn, label: "True negative", sub: "rightly silent", x: 490, y: 208, w: 256, h: 104, tone: two }
+edges: []
+steps:
+  - { title: "1. The second word", text: "Positive means that the tool reported something. Negative means that it reported nothing.", show: [r1, r2] }
+  - { title: "2. The first word", text: "True means that the tool was right. False means that it was wrong.", show: [h1, h2, r1, r2, tp, tn] }
+  - { title: "3. False positive", text: "Reported, but not there. Check it, document it, and suppress it only for this system.", show: [h2, r1, fp] }
+  - { title: "4. False negative", text: "There, but not reported. Nobody looks for it. Use a login, current data and other methods to find it.", show: [h1, r2, fn] }

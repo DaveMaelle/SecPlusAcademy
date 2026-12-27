@@ -1,0 +1,26 @@
+id: threat-intel-sources
+title: From raw information to action
+alt: Four sources, open sources, commercial vendors, sharing communities and the dark web, flow into a filter with four questions, which are relevant, reliable, up to date and actionable. The result is compared with your own scan results and leads to an action.
+width: 760
+height: 330
+nodes:
+  - { id: os, label: "Open sources", sub: "free, mixed quality", x: 12, y: 12, w: 196, h: 58, tone: one }
+  - { id: pr, label: "Commercial", sub: "checked, expensive", x: 12, y: 92, w: 196, h: 58, tone: one }
+  - { id: sh, label: "Sharing community", sub: "same industry", x: 12, y: 172, w: 196, h: 58, tone: one }
+  - { id: dw, label: "Dark web", sub: "stolen data, offers", x: 12, y: 252, w: 196, h: 58, tone: four }
+  - { id: fl, label: "Four questions", sub: "relevant, reliable, current, useful", x: 286, y: 100, w: 210, h: 120, tone: accent }
+  - { id: scan, label: "Own scan results", sub: "where are we vulnerable?", x: 566, y: 12, w: 182, h: 58, tone: plain }
+  - { id: act, label: "Action", sub: "patch, block, search the logs", x: 566, y: 130, w: 182, h: 60, tone: two }
+  - { id: bin, label: "File or discard", sub: "does not concern us", x: 566, y: 252, w: 182, h: 58, tone: plain }
+edges:
+  - { id: a1, from: os, to: fl }
+  - { id: a2, from: pr, to: fl }
+  - { id: a3, from: sh, to: fl }
+  - { id: a4, from: dw, to: fl }
+  - { id: b1, from: fl, to: act, label: "yes", labelAt: [530, 150] }
+  - { id: b2, from: fl, to: bin, dashed: true, label: "no", labelAt: [520, 250] }
+  - { id: b3, from: scan, to: act }
+steps:
+  - { title: "1. Collect", text: "Open sources are free and mixed. Vendors check and sort for money. Communities deliver what fits your industry. A service watches the dark web.", show: [os, pr, sh, dw] }
+  - { title: "2. Filter", text: "Ask four questions of each message. Most messages do not concern you.", show: [os, pr, sh, dw, a1, a2, a3, a4, fl, b2, bin] }
+  - { title: "3. Combine", text: "Compare what is left with your own weaknesses. What is being attacked and exists in your network is urgent.", show: [fl, b1, act, scan, b3] }

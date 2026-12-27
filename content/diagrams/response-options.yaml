@@ -1,0 +1,32 @@
+id: response-options
+title: What do we do with a confirmed weakness?
+alt: Decision steps. Is the system still needed? If not, remove it. If yes, is there a patch that can be installed now? If yes, test and patch. If not, shield it with segmentation or a compensating control, and document an exception with an end date. In every case, validate and report.
+width: 760
+height: 400
+nodes:
+  - { id: need, label: "Still needed?", sub: "", x: 28, y: 20, w: 190, h: 52, tone: one }
+  - { id: rmv, label: "Remove it", sub: "the best fix of all", x: 28, y: 148, w: 190, h: 56, tone: two }
+  - { id: patch, label: "Patch possible now?", sub: "", x: 286, y: 20, w: 194, h: 52, tone: one }
+  - { id: do, label: "Test and patch", sub: "in stages, with a way back", x: 286, y: 148, w: 194, h: 56, tone: two }
+  - { id: shield, label: "Shield it", sub: "segment, compensate", x: 548, y: 18, w: 196, h: 56, tone: three }
+  - { id: exc, label: "Exception", sub: "reason, risk, end date, name", x: 548, y: 148, w: 196, h: 56, tone: three }
+  - { id: val, label: "Validate", sub: "scan again, verify, audit", x: 178, y: 278, w: 250, h: 56, tone: accent }
+  - { id: ins, label: "Insurance", sub: "for part of what remains", x: 548, y: 278, w: 196, h: 56, tone: plain }
+  - { id: rep, label: "Report", sub: "", x: 178, y: 358, w: 250, h: 34, tone: plain }
+edges:
+  - { id: e1, from: need, to: patch, label: "yes", labelAt: [250, 36] }
+  - { id: e2, from: need, to: rmv, label: "no", labelAt: [140, 112] }
+  - { id: e3, from: patch, to: do, label: "yes", labelAt: [402, 112] }
+  - { id: e4, from: patch, to: shield, label: "no", labelAt: [512, 36] }
+  - { id: e5, from: shield, to: exc }
+  - { id: e6, from: rmv, to: val }
+  - { id: e7, from: do, to: val }
+  - { id: e8, from: exc, to: val, dashed: true }
+  - { id: e9, from: exc, to: ins, dashed: true }
+  - { id: e10, from: val, to: rep }
+steps:
+  - { title: "1. Remove", text: "What nobody needs should disappear. It never has to be patched again.", show: [need, e2, rmv] }
+  - { title: "2. Patch", text: "The normal case. Test, distribute in stages, and keep a way back.", show: [need, e1, patch, e3, do] }
+  - { title: "3. Shield", text: "If there is no patch, or it cannot be installed yet, make the weakness hard to reach, or stop exactly this attack.", show: [patch, e4, shield] }
+  - { title: "4. Decide visibly", text: "The weakness is still there. Somebody authorized accepts this for a limited time. Insurance can carry part of the cost.", show: [shield, e5, exc, e9, ins] }
+  - { title: "5. Validate and report", text: "Prove that the weakness is gone, or that the shield works. Then report.", show: [rmv, e6, do, e7, exc, e8, val, e10, rep] }

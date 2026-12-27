@@ -2,7 +2,7 @@
 
 | Suite | Count | Covers |
 |---|---|---|
-| `tests/unit` | 212 | Grading, partial credit, mastery, exam assembly, FSRS, search, coverage, and every question, lab and PBQ key |
+| `tests/unit` | 257 | Grading, partial credit, mastery, exam assembly, FSRS, search, coverage, and every question, lab and PBQ key |
 | `tests/db` | 21 | Row-level security, exam clock, submission, stale reviews, export, reset, restore, content updates, account deletion |
 | `tests/e2e` | 20 | The complete journey in a browser, second device, refresh, lost connection, expired exam, phone layout, database failure |
 
