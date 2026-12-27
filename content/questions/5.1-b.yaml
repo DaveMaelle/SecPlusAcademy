@@ -1,0 +1,273 @@
+- id: q-5.1-030
+  topics: [5.1/policies, 5.1/policies/information-security-policies]
+  lesson: 5.1-policies-standards-procedures#policies
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  stem: "A company has 41 policies. Nobody can say which ones apply today. What is the BEST first step?"
+  choices:
+    - { id: a, text: "Write a 42nd policy about policies", why: "The confusion would grow further.", tempting: "Rules about rules sound tidy.", when: "Right after tidying up." }
+    - { id: b, text: "Delete all of them at once", why: "Some are required by law or contract.", tempting: "A new beginning is tempting.", when: "Right in no case without examination." }
+    - { id: c, text: "A list with owner, date and status for each one", correct: true, why: "Only then can you delete, combine and renew." }
+    - { id: d, text: "Have everybody sign all 41 again", why: "Nobody would read them, and outdated ones would be confirmed.", tempting: "Signatures are proof.", when: "Right after renewal." }
+  explanation: "Policies need a life cycle: approved, published, reviewed every year, withdrawn. If one has no owner, this is the first finding. Fewer, short ones are read more often."
+  clues: ["which ones apply today"]
+  misconception: policy-is-paperwork
+  refs: [comptia-sy0-701]
+- id: q-5.1-031
+  topics: [5.1/policies/acceptable-use-policy]
+  lesson: 5.1-policies-standards-procedures#acceptable-use-policy-aup
+  style: scenario
+  difficulty: 3
+  seconds: 60
+  stem: "\"Company devices may be used privately during breaks. Streaming, gambling and installing programs are not permitted. Use is logged.\" Which document contains these sentences?"
+  choices:
+    - { id: a, text: "An encryption standard", why: "It would name methods and key lengths.", tempting: "Both concern devices.", when: "Right for \"AES with 256 bits\"." }
+    - { id: b, text: "A disaster recovery plan", why: "It describes restoring systems after a disaster.", tempting: "Both are documents for everybody.", when: "Right for steps after a fire." }
+    - { id: c, text: "A playbook", why: "It contains steps for a certain event.", tempting: "It gives instructions.", when: "Right for \"What to do in case of ransomware\"." }
+    - { id: d, text: "An acceptable use policy", correct: true, why: "It says what users may do with devices and networks." }
+  explanation: "The hint \"is logged\" matters legally: people must know that they are being monitored. Whoever starts signs it beforehand, and not after the first incident."
+  clues: ["may be used privately", "not permitted"]
+  misconception: policy-vs-standard
+  refs: [comptia-sy0-701]
+- id: q-5.1-032
+  topics: [5.1/policies/business-continuity, 5.1/policies/disaster-recovery]
+  lesson: 5.1-policies-standards-procedures#business-continuity
+  style: comparison
+  difficulty: 4
+  seconds: 90
+  stem: "\"The branch continues to sell with a cash box and receipts\" and \"The cash register server is restored from the backup\". Which plans do the sentences come from?"
+  choices:
+    - { id: a, text: "Business continuity, then disaster recovery", correct: true, why: "The first keeps the business alive, and the second brings back the technology." }
+    - { id: b, text: "Disaster recovery, then business continuity", why: "The two descriptions are swapped in this answer.", tempting: "Both belong to emergencies.", when: "Right in no case." }
+    - { id: c, text: "Both from the change management policy", why: "This controls planned changes.", tempting: "Something is changed.", when: "Right for updates." }
+    - { id: d, text: "Both from the acceptable use policy", why: "This is about the behavior of users.", tempting: "Employees are mentioned.", when: "Right for private use." }
+  explanation: "Both must fit together: if restoring takes two days, the paper way has to last for two days. The business sets the times, and the technology has to meet them."
+  clues: ["cash box", "from the backup"]
+  misconception: bcp-vs-drp
+  refs: [comptia-sy0-701]
+- id: q-5.1-033
+  topics: [5.1/policies/incident-response, 5.1/procedures/playbooks, 5.1/procedures]
+  lesson: 5.1-policies-standards-procedures#incident-response
+  style: next-action
+  difficulty: 4
+  seconds: 90
+  stem: "In the last three incidents, each team member did something different. A good incident response policy exists. What is missing?"
+  choices:
+    - { id: a, text: "A stricter policy", why: "It would still not contain any steps.", tempting: "More strictness sounds like more order.", when: "Right in no case." }
+    - { id: b, text: "Playbooks for the most frequent cases", correct: true, why: "The policy says that and who, and the playbook says how, step by step." }
+    - { id: c, text: "A new manager", why: "He would face the same lack of instructions.", tempting: "Somebody should lead.", when: "Right for unclear responsibility." }
+    - { id: d, text: "An international standard as a wall poster", why: "A standard is too general for 3 a.m.", tempting: "Standards give direction.", when: "Right as a basis for writing." }
+  explanation: "Begin with three: phishing, stolen account, ransomware. One page each, with decisions (\"if ..., then ...\") and telephone numbers. After each incident, improve it."
+  clues: ["each did something different", "policy exists"]
+  misconception: procedure-vs-playbook
+  refs: [comptia-sy0-701]
+- id: q-5.1-034
+  topics: [5.1/policies/software-development-lifecycle]
+  lesson: 5.1-policies-standards-procedures#software-development-lifecycle-sdlc
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  stem: "Security requirements are to be considered in EVERY phase of development. Which example belongs to the design phase?"
+  choices:
+    - { id: a, text: "A penetration test of the finished product", why: "This belongs to testing before the release.", tempting: "It is also about attackers.", when: "Right for the test phase." }
+    - { id: b, text: "Installing updates in operation", why: "This belongs to maintenance, not to design.", tempting: "It lasts the longest.", when: "Right for the operation phase." }
+    - { id: c, text: "Considering how an attacker would proceed", correct: true, why: "Threat modeling changes the design before anything has been programmed." }
+    - { id: d, text: "Deleting data when switching off", why: "This belongs to the end of the life cycle.", tempting: "It is often forgotten.", when: "Right for decommissioning." }
+  explanation: "The earlier, the cheaper: a change on paper costs an hour, and the same one after the release weeks. So the policy demands a proof for each phase, and a stop if it is missing."
+  clues: ["design phase"]
+  misconception: policy-is-paperwork
+  refs: [comptia-sy0-701]
+- id: q-5.1-035
+  topics: [5.1/policies/change-management, 5.1/procedures/change-management]
+  lesson: 5.1-policies-standards-procedures#change-management
+  style: comparison
+  difficulty: 4
+  seconds: 90
+  stem: "Sentence 1: \"Every change to production needs approval and a way back.\" Sentence 2: \"Open the form CH-2, enter the system, attach the test result, choose the approver.\" Which documents are they from?"
+  choices:
+    - { id: a, text: "1: procedure, 2: policy", why: "The two descriptions are swapped here.", tempting: "Both are about changes.", when: "Right in no case." }
+    - { id: b, text: "Both from a guideline", why: "\"needs\" is binding, and not a recommendation.", tempting: "Guidelines help in practice.", when: "Right for \"should, if possible\"." }
+    - { id: c, text: "Both from a standard", why: "No measurable technical requirement is named.", tempting: "Standards are binding too.", when: "Right for \"tests cover at least 80%\"." }
+    - { id: d, text: "1: policy, 2: procedure", correct: true, why: "The first says what applies, and the second how it is done." }
+  explanation: "Test yourself: could you frame the sentence and hang it up for five years? Policy. Does it change as soon as the form changes? Procedure."
+  clues: ["needs approval", "Open the form"]
+  misconception: procedure-vs-playbook
+  refs: [comptia-sy0-701]
+- id: q-5.1-036
+  topics: [5.1/standards, 5.1/standards/password, 5.1/standards/access-control]
+  lesson: 5.1-policies-standards-procedures#standards
+  style: config-interpretation
+  difficulty: 4
+  seconds: 90
+  stem: "A document called \"Password standard\" says: \"Passwords should be reasonably long and be changed from time to time.\" What is the MAIN mistake?"
+  choices:
+    - { id: a, text: "It cannot be measured", correct: true, why: "Nobody can check \"reasonably\" and \"from time to time\"." }
+    - { id: b, text: "It is too short", why: "Good standards may be short and clear.", tempting: "Long documents look thorough.", when: "Right in no case." }
+    - { id: c, text: "Passwords do not belong in standards", why: "They are the classic example of one.", tempting: "They also appear in policies.", when: "Right in no case." }
+    - { id: d, text: "It should be in verse", why: "The form does not play a role.", tempting: "Nobody remembers dry texts.", when: "Right in no case." }
+  explanation: "Better: \"At least 15 characters. Compared with a list of known passwords. Changed only on suspicion.\" Each sentence can be checked with a query. \"Should\" makes it a guideline."
+  clues: ["reasonably", "from time to time"]
+  misconception: standard-vs-guideline
+  refs: [comptia-sy0-701]
+- id: q-5.1-037
+  topics: [5.1/standards/physical-security, 5.1/standards/encryption]
+  lesson: 5.1-policies-standards-procedures#physical-security
+  style: control-selection
+  difficulty: 3
+  seconds: 60
+  stem: "An auditor wants to check whether laptops are encrypted correctly. Which document does he need as a yardstick?"
+  choices:
+    - { id: a, text: "The information security policy", why: "It says only that data is protected.", tempting: "It stands above everything.", when: "Right for the question of whether it is demanded at all." }
+    - { id: b, text: "The encryption standard", correct: true, why: "It names the method, key length and exceptions exactly." }
+    - { id: c, text: "The guideline for traveling", why: "It contains recommendations for travelers.", tempting: "Laptops travel.", when: "Right for tips." }
+    - { id: d, text: "The organization chart", why: "It shows who is whose superior.", tempting: "Responsibility matters.", when: "Right for the question of who answers." }
+  explanation: "Policy, standard, evidence: \"data is protected\", \"AES with 256 bits on all laptops\", report of the management tool with 598 of 600. An audit goes through these three levels."
+  clues: ["yardstick"]
+  misconception: policy-vs-standard
+  refs: [comptia-sy0-701]
+- id: q-5.1-038
+  topics: [5.1/procedures/onboarding-offboarding]
+  lesson: 5.1-policies-standards-procedures#onboarding-and-offboarding
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nOffboarding checklist   L. Faro   last day Jun 30\n[x] laptop returned     [x] badge returned     [x] directory account disabled\n[ ] shared mailbox password changed            [ ] API key \"faro-report\" revoked\n```"
+  stem: "What is still open, and how urgent is it?"
+  choices:
+    - { id: a, text: "Nothing important, because the account is disabled", why: "Key and shared password still work.", tempting: "The account is the most visible part.", when: "Right in no case." }
+    - { id: b, text: "Only the laptop, so next month", why: "The laptop has been returned already.", tempting: "Devices cost money.", when: "Right in no case." }
+    - { id: c, text: "Two ways in that work without his account, so today", correct: true, why: "The shared password and the key are independent of the directory." }
+    - { id: d, text: "The badge, so he must be called", why: "The badge has a check mark in the list.", tempting: "Access to the building matters.", when: "Right without the check mark." }
+  explanation: "For the future: abolish shared passwords, and have keys belong to services and not to people. Then the checklist becomes shorter, and nobody can forget these lines."
+  clues: ["[ ] shared mailbox", "[ ] API key"]
+  misconception: policy-is-paperwork
+  refs: [comptia-sy0-701]
+- id: q-5.1-039
+  topics: [5.1/external-considerations, 5.1/external-considerations/regulatory, 5.1/external-considerations/legal]
+  lesson: 5.1-structures-and-roles#external-considerations
+  style: comparison
+  difficulty: 4
+  seconds: 90
+  stem: "Which source of requirements is a LAW, and which one a CONTRACT?"
+  choices:
+    - { id: a, text: "Law: card industry standard. Contract: data protection act", why: "The two descriptions are swapped here.", tempting: "Both can cost a lot of money.", when: "Right in no case." }
+    - { id: b, text: "Both are laws", why: "The card standard comes from private companies.", tempting: "Both are compulsory in practice.", when: "Right in no case." }
+    - { id: c, text: "Both are voluntary", why: "Violations have consequences in both cases.", tempting: "Nobody has to accept cards.", when: "Right in no case." }
+    - { id: d, text: "Law: data protection act. Contract: card industry standard", correct: true, why: "The first comes from the state, and the second from the agreement with the payment provider." }
+  explanation: "For the company, both are binding, but different people check, and different things happen: a fine from the authority, or higher fees and the loss of card payments."
+  clues: ["LAW", "CONTRACT"]
+  misconception: contract-standard-is-law
+  refs: [comptia-sy0-701]
+- id: q-5.1-040
+  topics: [5.1/external-considerations/industry, 5.1/external-considerations/national, 5.1/external-considerations/local-regional, 5.1/external-considerations/global]
+  lesson: 5.1-structures-and-roles#industry
+  style: scenario
+  difficulty: 4
+  seconds: 90
+  stem: "A drone manufacturer in Texas sells to Canada and the EU and supplies a power company. Which considerations must be examined?"
+  choices:
+    - { id: a, text: "State, national, industry and global requirements", correct: true, why: "Place, customers and industry each bring their own rules." }
+    - { id: b, text: "Only those of Texas", why: "Rules often depend on the customers, and not on the headquarters.", tempting: "The company is based there.", when: "Right in no case." }
+    - { id: c, text: "Only those of the largest customer", why: "The laws of the others apply all the same.", tempting: "He pays the most.", when: "Right in no case." }
+    - { id: d, text: "None, because drones are new", why: "New products fall under existing laws too.", tempting: "Rules come later than technology.", when: "Right in no case." }
+  explanation: "Make a table: requirement, why it concerns us, who is responsible, proof. Have a lawyer check it, and look at it again with every new market."
+  clues: ["Canada and the EU", "power company"]
+  misconception: only-home-law
+  refs: [comptia-sy0-701]
+- id: q-5.1-041
+  topics: [5.1/monitoring-and-revision]
+  lesson: 5.1-structures-and-roles#monitoring-and-revision
+  style: control-selection
+  difficulty: 3
+  seconds: 75
+  stem: "A policy is reviewed every January. In April, the company introduces AI assistants, about which the policy says nothing. What is right?"
+  choices:
+    - { id: a, text: "Wait until January, because the date is fixed", why: "Employees would work without rules for nine months.", tempting: "Order is important.", when: "Right for small corrections." }
+    - { id: b, text: "Review it now, because the situation has changed", correct: true, why: "Fixed dates are a minimum, and events come in addition." }
+    - { id: c, text: "Forbid all new technology in the policy", why: "It would be ignored, as experience shows.", tempting: "It would be clear.", when: "Right in no case." }
+    - { id: d, text: "Leave it to each employee", why: "Confidential data would soon be in foreign services.", tempting: "It is flexible.", when: "Right in no case." }
+  explanation: "Reasons for a review: new technology, new laws, incidents, mergers, findings from audits. As a first step, an interim rule on one page is often enough."
+  clues: ["April", "says nothing"]
+  misconception: policy-is-paperwork
+  refs: [comptia-sy0-701]
+- id: q-5.1-042
+  topics: [5.1/types-of-governance-structures, 5.1/types-of-governance-structures/boards, 5.1/types-of-governance-structures/committees]
+  lesson: 5.1-structures-and-roles#types-of-governance-structures
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  stem: "Who decides that the company accepts a risk of $5 million, and who prepares the decision in detail?"
+  choices:
+    - { id: a, text: "The administrator decides, the board prepares", why: "Responsibility for such amounts does not lie in technology.", tempting: "He knows the system best.", when: "Right for technical details." }
+    - { id: b, text: "The committee decides, the canteen prepares", why: "The final decision lies higher.", tempting: "Committees do decide many things.", when: "Right for smaller amounts, the first half." }
+    - { id: c, text: "The board decides, a committee prepares", correct: true, why: "The board bears the overall responsibility, and the committee has time and knowledge for details." }
+    - { id: d, text: "Nobody, risks may not be accepted", why: "Accepting is a permitted way if it is decided consciously.", tempting: "Risks sound forbidden.", when: "Right in no case." }
+  explanation: "Lay down limits: up to $50,000 the department head, up to $500,000 the committee, above that the board. Then it is clear who has to be asked, and quickly."
+  clues: ["$5 million", "decides, prepares"]
+  misconception: central-always-better
+  refs: [comptia-sy0-701]
+- id: q-5.1-043
+  topics: [5.1/types-of-governance-structures/centralized-decentralized, 5.1/types-of-governance-structures/government-entities]
+  lesson: 5.1-structures-and-roles#centralized-and-decentralized
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  stem: "A company with 15 very different countries wants uniform minimum rules, but every country has its own laws. Which structure fits BEST?"
+  choices:
+    - { id: a, text: "Everything central", why: "The head office does not know 15 legal systems well enough.", tempting: "Uniformity is efficient.", when: "Right for one country." }
+    - { id: b, text: "Everything local", why: "There would be 15 levels of security.", tempting: "Each country knows itself best.", when: "Right for independent companies." }
+    - { id: c, text: "No rules at all", why: "The laws would be violated, and nobody would be responsible.", tempting: "It avoids conflicts.", when: "Right in no case." }
+    - { id: d, text: "Central minimum rules, with local additions", correct: true, why: "Everybody has the same basis, and laws on the spot are respected." }
+  explanation: "Such mixed forms are the usual case. What matters is a clear rule for conflicts: the stricter requirement applies, and exceptions are decided centrally and documented."
+  clues: ["uniform minimum rules", "own laws"]
+  misconception: central-always-better
+  refs: [comptia-sy0-701]
+- id: q-5.1-044
+  topics: [5.1/roles-and-responsibilities-for-systems-and-data, 5.1/roles-and-responsibilities-for-systems-and-data/owners, 5.1/roles-and-responsibilities-for-systems-and-data/custodians-stewards]
+  lesson: 5.1-structures-and-roles#roles-and-responsibilities-for-systems-and-data
+  style: next-action
+  difficulty: 4
+  seconds: 90
+  stem: "A database administrator receives an email from a colleague: \"Please give me read access to the salaries for a statistic.\" What does he do?"
+  choices:
+    - { id: a, text: "Refer him to the data owner", correct: true, why: "The administrator carries out decisions, and does not make them." }
+    - { id: b, text: "Give the access, because it is only read access", why: "Reading salaries is exactly what must be protected.", tempting: "Read sounds harmless.", when: "Right after approval." }
+    - { id: c, text: "Refuse for good", why: "The request can be justified all the same.", tempting: "It would be the safest.", when: "Right if the owner refuses." }
+    - { id: d, text: "Send him the table by email", why: "The data would then lie in two mailboxes.", tempting: "It fulfills the wish.", when: "Right in no case." }
+  explanation: "The owner may offer something better: anonymous averages for each department. This fulfills the purpose, and nobody sees anybody's salary. Record the decision in the ticket."
+  clues: ["administrator", "salaries"]
+  misconception: owner-vs-custodian
+  refs: [comptia-sy0-701]
+- id: q-5.1-045
+  topics: [5.1/roles-and-responsibilities-for-systems-and-data/controllers, 5.1/roles-and-responsibilities-for-systems-and-data/processors]
+  lesson: 5.1-structures-and-roles#controllers
+  style: scenario
+  difficulty: 4
+  seconds: 90
+  stem: "A payroll office calculates the salaries of company X. It uses the addresses in order to advertise its own insurance to the employees. How is this to be judged?"
+  choices:
+    - { id: a, text: "It is permitted, because it has the data anyway", why: "Having does not mean being allowed to use.", tempting: "The data was handed over voluntarily.", when: "Right in no case." }
+    - { id: b, text: "It exceeds its role as a processor", correct: true, why: "It decides on a purpose of its own, and this is not permitted here." }
+    - { id: c, text: "Company X has become the processor", why: "It still determines why salaries are calculated.", tempting: "The roles seem to change.", when: "Right in no case." }
+    - { id: d, text: "It is permitted if the advertising is good", why: "The quality does not change the missing permission.", tempting: "Employees could benefit.", when: "Right in no case." }
+  explanation: "A processor acts only on instructions. In the contract: purpose, deletion, subcontractors, notification of incidents, right to audit. Company X must react, because it is responsible to its employees."
+  clues: ["in order to advertise its own"]
+  misconception: controller-vs-processor
+  refs: [comptia-sy0-701]
+- id: q-5.1-046
+  topics: [5.1/guidelines, 5.1/standards]
+  lesson: 5.1-policies-standards-procedures#guidelines
+  style: comparison
+  difficulty: 3
+  seconds: 60
+  stem: "\"We recommend a privacy filter for the screen on train journeys.\" An employee does without it. Has he violated anything?"
+  choices:
+    - { id: a, text: "Yes, every document is binding", why: "Guidelines leave a choice on purpose.", tempting: "All of them come from the company.", when: "Right for policies and standards." }
+    - { id: b, text: "Yes, because trains are public", why: "The place does not make a recommendation compulsory.", tempting: "The risk is real.", when: "Right if a policy demanded it." }
+    - { id: c, text: "No, it is a guideline", correct: true, why: "It recommends, and does not demand." }
+    - { id: d, text: "No, because nobody reads documents", why: "Not reading does not excuse violations of binding rules.", tempting: "It often is like this.", when: "Right in no case." }
+  explanation: "If the filter is really important, it belongs in the standard: \"mandatory for roles with access to customer data\". Words such as must, should and may decide."
+  clues: ["We recommend"]
+  misconception: standard-vs-guideline
+  refs: [comptia-sy0-701]

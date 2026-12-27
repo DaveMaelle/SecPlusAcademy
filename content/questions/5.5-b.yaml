@@ -1,0 +1,162 @@
+- id: q-5.5-020
+  topics: [5.5/internal, 5.5/internal/compliance]
+  lesson: 5.5-audits-and-attestation#internal
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nRequirement: access rights reviewed every quarter\nSales        Q1 yes   Q2 yes   Q3 yes   Q4 yes   all on the last day of the quarter\nProduction   Q1 yes   Q2 no    Q3 yes   Q4 yes   reviews contain corrections each time\n```"
+  stem: "What does an experienced internal auditor notice?"
+  choices:
+    - { id: a, text: "Sales could be confirming without looking", correct: true, why: "Always on time and never a correction deserves a closer look." }
+    - { id: b, text: "Sales is perfect, and production has failed", why: "One missing review is a finding, but the others were evidently real.", tempting: "Four times yes looks better.", when: "Right only for the formal view." }
+    - { id: c, text: "Both are equally good", why: "One review is missing, and the quality differs.", tempting: "Seven of eight took place.", when: "Right in no case." }
+    - { id: d, text: "Production should be dissolved", why: "An audit evaluates processes, and does not dissolve departments.", tempting: "It has a deviation.", when: "Right in no case." }
+  explanation: "Next step: ask sales for a sample. Which rights were examined, and by whom? Were there really no changes in a year with new and departing employees?"
+  clues: ["last day", "corrections each time"]
+  misconception: audit-is-blame
+  refs: [comptia-sy0-701]
+- id: q-5.5-021
+  topics: [5.5/internal/self-assessments, 5.5/external/assessment]
+  lesson: 5.5-audits-and-attestation#self-assessments
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  stem: "A company wants to know, before an expensive certification, where it stands approximately. What is the BEST sequence?"
+  choices:
+    - { id: a, text: "Audit, then self-assessment, then nothing", why: "The findings would come at the most expensive moment.", tempting: "The audit is the goal.", when: "Right in no case." }
+    - { id: b, text: "Self-assessment, then outside assessment, then audit", correct: true, why: "From cheap to expensive, with time for corrections in between." }
+    - { id: c, text: "Only the audit, without preparation", why: "Avoidable findings would cost time and money.", tempting: "It saves two steps.", when: "Right for experienced companies with constant monitoring." }
+    - { id: d, text: "Outside assessment every month", why: "Nobody could correct anything in between.", tempting: "More advice seems better.", when: "Right in no case." }
+  explanation: "Give yourself three to six months between assessment and audit. The auditor also wants to see that processes have been running for a while, and not only since yesterday."
+  clues: ["before an expensive certification"]
+  misconception: self-assessment-independent
+  refs: [comptia-sy0-701]
+- id: q-5.5-022
+  topics: [5.5/internal/audit-committee]
+  lesson: 5.5-audits-and-attestation#audit-committee
+  style: best-answer
+  difficulty: 3
+  seconds: 60
+  stem: "Who should NOT sit on the audit committee of a company?"
+  choices:
+    - { id: a, text: "An independent member of the board", why: "This is precisely the ideal member.", tempting: "He is not involved in daily business.", when: "Right in no case." }
+    - { id: b, text: "A member with knowledge of accounting", why: "Such knowledge is desirable and often demanded.", tempting: "He could be too close to the subject.", when: "Right in no case." }
+    - { id: c, text: "The finance director who is being examined", correct: true, why: "He would supervise the examination of his own work." }
+    - { id: d, text: "A member with knowledge of security", why: "It helps with understanding findings.", tempting: "Technology seems out of place.", when: "Right in no case." }
+  explanation: "The committee needs distance and knowledge. The directors are invited, give reports and answer questions, but they do not decide about the examination and leave the room at times."
+  clues: ["NOT"]
+  misconception: self-assessment-independent
+  refs: [comptia-sy0-701]
+- id: q-5.5-023
+  topics: [5.5/external, 5.5/external/regulatory, 5.5/external/examinations]
+  lesson: 5.5-audits-and-attestation#external
+  style: next-action
+  difficulty: 4
+  seconds: 90
+  stem: "An examiner from an authority asks for something that you do not know. What do you say?"
+  choices:
+    - { id: a, text: "An answer that is probably right", why: "If it is wrong, it can look like deception.", tempting: "Silence is unpleasant.", when: "Right in no case." }
+    - { id: b, text: "\"This is secret, and I am not telling you\"", why: "Authorities have rights to information. In doubt, the legal department clarifies it.", tempting: "Secrets are to be protected.", when: "Right for people without authorization." }
+    - { id: c, text: "\"Ask somebody else\"", why: "One contact person should collect and coordinate answers.", tempting: "Others may know more.", when: "Right internally, by asking them yourself." }
+    - { id: d, text: "\"I will find out, and give you the answer by tomorrow\"", correct: true, why: "It is honest, and the answer will be right." }
+  explanation: "Write down each open question with a name and a deadline, and keep it. One contact person, clear answers, no speculation, and everything handed over is recorded."
+  clues: ["do not know", "authority"]
+  misconception: audit-vs-assessment
+  refs: [comptia-sy0-701]
+- id: q-5.5-024
+  topics: [5.5/external/independent-third-party-audit, 5.5/attestation]
+  lesson: 5.5-audits-and-attestation#independent-third-party-audit
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  stem: "Statement 1: \"We are secure\", says a provider on his website. Statement 2: A recognized auditor confirms controls over twelve months. What makes statement 2 stronger?"
+  choices:
+    - { id: a, text: "Independence, evidence and a period", correct: true, why: "Somebody neutral has examined samples over a year, and stands by it." }
+    - { id: b, text: "The longer text", why: "Length proves nothing. Read it all the same.", tempting: "Long documents look thorough.", when: "Right in no case." }
+    - { id: c, text: "The nicer paper", why: "It does not say anything about the examination.", tempting: "It looks valuable.", when: "Right in no case." }
+    - { id: d, text: "The higher price", why: "Expensive reports can have a narrow scope.", tempting: "The provider paid for it.", when: "Right in no case." }
+  explanation: "Even with statement 2, look at the scope, the exceptions and your own duties. A report about the data center in Ohio says nothing about the one in Oregon."
+  clues: ["twelve months", "recognized auditor"]
+  misconception: certificate-is-enough
+  refs: [comptia-sy0-701]
+- id: q-5.5-025
+  topics: [5.5/penetration-testing, 5.5/penetration-testing/known-environment, 5.5/penetration-testing/partially-known-environment, 5.5/penetration-testing/unknown-environment]
+  lesson: 5.5-penetration-testing#penetration-testing
+  style: calculation
+  difficulty: 4
+  seconds: 90
+  stem: "A tester has 10 days. In an unknown environment, he needs 6 days for searching, and in a partially known one 1 day. How many times as much time does he have for testing with partial knowledge?"
+  choices:
+    - { id: a, text: "6 times", why: "This is the relation of the days spent searching.", tempting: "6 ÷ 1 is indeed 6.", when: "Right for the comparison of searching." }
+    - { id: b, text: "2.25 times", correct: true, why: "9 days in place of 4, and 9 ÷ 4 = 2.25." }
+    - { id: c, text: "1.5 times", why: "The numbers do not lead to this result.", tempting: "It seems plausible.", when: "Right in no case." }
+    - { id: d, text: "The same, because 10 days remain 10 days", why: "Searching takes a different share.", tempting: "The total time is equal.", when: "Right for the cost." }
+  explanation: "So the unknown environment is only worthwhile if searching itself is the question: \"What does a stranger find?\" Otherwise, you pay an expert for finding addresses that you could have told him."
+  clues: ["6 days, 1 day of 10"]
+  misconception: unknown-is-best
+  refs: [comptia-sy0-701]
+- id: q-5.5-026
+  topics: [5.5/penetration-testing/reconnaissance, 5.5/penetration-testing/reconnaissance/passive, 5.5/penetration-testing/reconnaissance/active]
+  lesson: 5.5-penetration-testing#reconnaissance
+  style: config-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\n1  read the public registration data of the company's domain\n2  tried 40 user names on the login page\n3  looked at employees' profiles\n4  called the reception: \"Who is responsible for IT?\"\n```"
+  stem: "Which steps are ACTIVE?"
+  choices:
+    - { id: a, text: "1 and 3", why: "These use public sources without contact with the company.", tempting: "Registration data seems technical.", when: "Right for passive." }
+    - { id: b, text: "Only 2", why: "A telephone call is contact too.", tempting: "Only technology counts, one thinks.", when: "Right in no case." }
+    - { id: c, text: "2 and 4", correct: true, why: "They reach a system and a person of the company." }
+    - { id: d, text: "All four", why: "Two of them leave no traces at the company.", tempting: "All of them collect information.", when: "Right in no case." }
+  explanation: "In a test, passive steps usually come first and need no permission from the target, but active ones do. Also agree on whether calls to employees are permitted."
+  clues: ["ACTIVE"]
+  misconception: passive-vs-active-recon
+  refs: [comptia-sy0-701]
+- id: q-5.5-027
+  topics: [5.5/penetration-testing/offensive, 5.5/penetration-testing/defensive, 5.5/penetration-testing/integrated]
+  lesson: 5.5-penetration-testing#offensive
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "A company's red team wins every exercise. The blue team learns about it four weeks later in a 90-page report. Nothing improves. What is the BEST change?"
+  choices:
+    - { id: a, text: "A better red team", why: "It would win even more clearly.", tempting: "Strong opponents teach more.", when: "Right in no case here." }
+    - { id: b, text: "A longer report", why: "90 pages already help nobody in the team.", tempting: "Details could be missing.", when: "Right in no case." }
+    - { id: c, text: "Dissolving the blue team", why: "Nobody would then recognize real attacks.", tempting: "It loses every time.", when: "Right in no case." }
+    - { id: d, text: "Both teams work through each step together", correct: true, why: "The blue team sees immediately what it missed, and corrects it." }
+  explanation: "This is an integrated (purple) exercise. Measure: how many of 20 techniques do we recognize today, and how many after the week? That is a number the management understands."
+  clues: ["four weeks later", "Nothing improves"]
+  misconception: red-vs-blue
+  refs: [comptia-sy0-701]
+- id: q-5.5-028
+  topics: [5.5/penetration-testing/physical]
+  lesson: 5.5-penetration-testing#physical
+  style: next-action
+  difficulty: 4
+  seconds: 90
+  stem: "During a physical test, a guard stops the tester and calls the police. What should have been prepared?"
+  choices:
+    - { id: a, text: "A signed letter, and a contact who answers the phone", correct: true, why: "The guard has done well, and the situation is cleared up in minutes." }
+    - { id: b, text: "A fast car", why: "Fleeing would make everything worse.", tempting: "One wants to avoid trouble.", when: "Right in no case." }
+    - { id: c, text: "A false identity card", why: "Forged official documents are a crime, even in a test.", tempting: "Disguise is part of the test.", when: "Right in no case." }
+    - { id: d, text: "A ban on guards during the test", why: "Then the most important part would not be tested.", tempting: "It would avoid the conflict.", when: "Right in no case." }
+  explanation: "In the report, the guard is praised by name if he agrees. If it is worthwhile to stop somebody, others do it as well. And agree with the police beforehand if weapons could be involved."
+  clues: ["guard", "police"]
+  misconception: pentest-finds-all
+  refs: [comptia-sy0-701]
+- id: q-5.5-029
+  topics: [5.5/attestation, 5.5/internal/compliance]
+  lesson: 5.5-audits-and-attestation#attestation
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  stem: "A manager signs every quarter that all accounts of his team are correct. An audit finds five accounts of people who left long ago. What was wrong, and what helps?"
+  choices:
+    - { id: a, text: "He should sign every week", why: "He would sign without looking four times as often, and more.", tempting: "More often seems stricter.", when: "Right in no case." }
+    - { id: b, text: "He signed without looking, so show him departures and last logins", correct: true, why: "An attestation is worth as much as the examination behind it." }
+    - { id: c, text: "He should sign in blue ink", why: "The color does not change anything about the content.", tempting: "Forms have rules.", when: "Right in no case." }
+    - { id: d, text: "The accounts should be hidden from the list", why: "The problem would only become invisible.", tempting: "The list would be correct.", when: "Right in no case." }
+  explanation: "In addition, connect the accounts to the personnel system, so that departures are blocked automatically. Then the attestation checks what machines cannot: is this right still needed for his work?"
+  clues: ["signs every quarter", "left long ago"]
+  misconception: attestation-is-reading
+  refs: [comptia-sy0-701]

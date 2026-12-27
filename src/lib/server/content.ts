@@ -49,7 +49,7 @@ export const publicQuestion = (q: S.Question, order: string[] | (() => number)):
 export type Feedback = { correct: boolean; explanation: string; clues: string[]; choices: { id: string; text: string; correct: boolean; why: string; tempting?: string; when?: string }[]; misconception: string; lesson: { href: string; title: string }; refs: { title: string; url: string }[] }
 export const feedback = (q: S.Question, correct: boolean): Feedback => {
   const l = lessonById.get(q.lesson.split('#')[0])!
-  return { correct, explanation: q.explanation, clues: q.clues, choices: q.choices.map(({ id, text, correct: c, why, tempting, when }) => ({ id, text, correct: c, why, tempting, when })), misconception: misconceptionById.get(q.misconception)!.label,
+  return { correct, explanation: q.explanation, clues: q.clues, choices: q.choices.map(({ id, text, correct: c, why, tempting, when }) => ({ id, text, correct: c, why, tempting, when: when && /^Right in no case\b[^,;]*\.$/.test(when) && when.length < 40 ? undefined : when })) /* some choices are never right, and then there is nothing to say */, misconception: misconceptionById.get(q.misconception)!.label,
     lesson: { href: `/lessons/${q.lesson}`, title: l.title }, refs: q.refs.map((r) => referenceById.get(r)!).map(({ title, url }) => ({ title, url })) }
 }
 export type PublicTask = { id: string; kind: S.Task['kind']; title: string; instructions: string; points: number; guided?: string; choose?: number; rowHeader?: string

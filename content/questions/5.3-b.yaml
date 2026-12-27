@@ -1,0 +1,213 @@
+- id: q-5.3-022
+  topics: [5.3/vendor-assessment, 5.3/vendor-assessment/right-to-audit-clause]
+  lesson: 5.3-assessing-and-selecting-vendors#vendor-assessment
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  stem: "A large cloud provider refuses to let every customer into its data center. How can a customer nevertheless examine its security in a reasonable way?"
+  choices:
+    - { id: a, text: "A visit without an appointment", why: "He would be turned away, and rightly so.", tempting: "Surprise shows reality.", when: "Right in no case." }
+    - { id: b, text: "Believing the advertising", why: "Advertising shows only strengths.", tempting: "It looks professional.", when: "Right in no case." }
+    - { id: c, text: "Reports of independent auditors, with their exceptions", correct: true, why: "They examine for all customers together." }
+    - { id: d, text: "Attacking the data center as a test", why: "This would be a crime without permission.", tempting: "It would be an honest test.", when: "Right in no case." }
+  explanation: "Read three places in the report: which services are covered, for which period, and which deviations were found. And the part that describes what the customer has to do himself."
+  clues: ["refuses", "every customer"]
+  misconception: no-clause-no-audit
+  refs: [comptia-sy0-701]
+- id: q-5.3-023
+  topics: [5.3/vendor-assessment/evidence-of-internal-audits, 5.3/vendor-assessment/independent-assessments]
+  lesson: 5.3-assessing-and-selecting-vendors#evidence-of-internal-audits
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  stem: "Vendor A: internal audit report, 3 months old. Vendor B: report of a neutral auditor, 26 months old. What do you demand?"
+  choices:
+    - { id: a, text: "Nothing, both are sufficient", why: "One is not independent, and the other is outdated.", tempting: "Both have an audit report.", when: "Right in no case." }
+    - { id: b, text: "From both a lower price", why: "It does not say anything about security.", tempting: "Weaknesses are a reason to negotiate.", when: "Right for purchasing only." }
+    - { id: c, text: "From both a new logo", why: "It is meaningless for the assessment.", tempting: "Certificates have logos.", when: "Right in no case." }
+    - { id: d, text: "From A something independent, from B something current", correct: true, why: "Each document lacks one of the two properties." }
+  explanation: "Ask B what has changed since then: new data center, new owner, incidents? Reports usually apply for twelve months. For the time after that, there are confirmations by the vendor."
+  clues: ["internal", "26 months old"]
+  misconception: certificate-is-enough
+  refs: [comptia-sy0-701]
+- id: q-5.3-024
+  topics: [5.3/vendor-assessment/penetration-testing]
+  lesson: 5.3-assessing-and-selecting-vendors#penetration-testing
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nPenetration test summary, vendor \"Cloudwright\"\nScope:     marketing website\nFindings:  0 critical, 0 high\nDate:      2 months ago\nYou want to buy: payroll platform\n```"
+  stem: "How do you assess this evidence?"
+  choices:
+    - { id: a, text: "It says nothing about the product that you want to buy", correct: true, why: "The scope was only the marketing website." }
+    - { id: b, text: "It is very good, because nothing was found", why: "Nothing was found in the wrong place.", tempting: "Zero is the best number.", when: "Right for the website." }
+    - { id: c, text: "It is too old", why: "A report from two months ago is current.", tempting: "Age is an important question.", when: "Right for several years." }
+    - { id: d, text: "It is worthless, because tests always find something", why: "A clean result is possible for a small scope.", tempting: "Zero findings seem suspicious.", when: "Right as a reason to ask." }
+  explanation: "Always read the scope first, then the date, then the findings. Ask for a summary for the payroll platform, and whether the findings there were corrected and tested again."
+  clues: ["Scope: marketing website", "payroll platform"]
+  misconception: certificate-is-enough
+  refs: [comptia-sy0-701]
+- id: q-5.3-025
+  topics: [5.3/vendor-assessment/supply-chain-analysis]
+  lesson: 5.3-assessing-and-selecting-vendors#supply-chain-analysis
+  style: next-action
+  difficulty: 4
+  seconds: 90
+  stem: "Your vendor uses 14 subcontractors. Three of them can access your customers' data. What do you demand?"
+  choices:
+    - { id: a, text: "Contracts of your own with all 14", why: "Eleven of them have nothing to do with your data.", tempting: "It would be complete control.", when: "Right in no case usually." }
+    - { id: b, text: "To know these three, and the same obligations for them", correct: true, why: "The chain is only as strong as its weakest link with access." }
+    - { id: c, text: "Nothing, because the vendor is responsible", why: "You are responsible to your customers all the same.", tempting: "The contract is with him.", when: "Right in no case." }
+    - { id: d, text: "That he does everything himself", why: "This is hardly feasible, and not necessarily safer.", tempting: "Fewer parties mean less risk.", when: "Right for especially sensitive data." }
+  explanation: "Demand a list, information before every change, and a right to object. Also ask where they are based and what happens if one of them fails."
+  clues: ["14", "three can access"]
+  misconception: vendor-check-once
+  refs: [comptia-sy0-701]
+- id: q-5.3-026
+  topics: [5.3/vendor-selection, 5.3/vendor-selection/due-diligence]
+  lesson: 5.3-assessing-and-selecting-vendors#vendor-selection
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "For the operation of a central system for ten years, a very cheap start-up applies with excellent technology. Which question belongs to due diligence ABOVE ALL?"
+  choices:
+    - { id: a, text: "Do its employees wear ties?", why: "Clothing says nothing about reliability.", tempting: "The impression counts for some.", when: "Right in no case." }
+    - { id: b, text: "Does its founder have many followers?", why: "Fame does not pay any bills in five years.", tempting: "He appears successful.", when: "Right in no case." }
+    - { id: c, text: "Will it still exist in five years?", correct: true, why: "Financial health decides about support and updates." }
+    - { id: d, text: "Is its office nicer than ours?", why: "It has nothing to do with the service.", tempting: "Visits are part of the selection.", when: "Right in no case." }
+  explanation: "If you choose it all the same: deposit of the source code with a third party, right to your data in an open format, and a plan for changing. Then its end would be a problem, but not a catastrophe."
+  clues: ["ten years", "start-up"]
+  misconception: vendor-check-once
+  refs: [comptia-sy0-701]
+- id: q-5.3-027
+  topics: [5.3/vendor-selection/conflict-of-interest]
+  lesson: 5.3-assessing-and-selecting-vendors#conflict-of-interest
+  style: scenario
+  difficulty: 3
+  seconds: 75
+  stem: "A consultant helps your company to choose a firewall. Later, you learn that he receives 12% commission from one of the manufacturers. What was wrong?"
+  choices:
+    - { id: a, text: "Commissions are always forbidden", why: "They are usual in sales, but have to be known here.", tempting: "It feels wrong.", when: "Right for certain offices and professions." }
+    - { id: b, text: "The firewall must be bad", why: "The product can be good all the same.", tempting: "The advice was biased.", when: "Right in no case automatically." }
+    - { id: c, text: "Consultants must work free of charge", why: "Paid advice is normal and permitted.", tempting: "The money is the problem.", when: "Right in no case." }
+    - { id: d, text: "He did not disclose his interest", correct: true, why: "You could not take it into account when weighing his advice." }
+  explanation: "So ask at the beginning in writing: \"Do you receive advantages from any of the bidders?\" For your own employees, the same applies: shares, relatives, a job offer."
+  clues: ["learn later", "12%"]
+  misconception: conflict-is-guilt
+  refs: [comptia-sy0-701]
+- id: q-5.3-028
+  topics: [5.3/agreement-types, 5.3/agreement-types/service-level-agreement]
+  lesson: 5.3-agreements-and-monitoring#agreement-types
+  style: calculation
+  difficulty: 4
+  seconds: 90
+  stem: "A contract promises 99.5% availability a month (720 hours) and a refund of 10% for each further half percentage point. The service was down for 9 hours. What are you entitled to?"
+  choices:
+    - { id: a, text: "10%", correct: true, why: "9 ÷ 720 = 1.25% failure, so 98.75%. This is 0.75 below 99.5, so one full half point." }
+    - { id: b, text: "Nothing, because 98.75% is a good value", why: "The promise was 99.5%, and it was missed.", tempting: "Almost 99% sounds good.", when: "Right for a promise of 98%." }
+    - { id: c, text: "20%", why: "Two full half points would need 98.5% or less.", tempting: "0.75 is close to 1.", when: "Right for 10.8 hours or more." }
+    - { id: d, text: "100%", why: "The contract does not contain a full refund.", tempting: "The annoyance is great.", when: "Right in no case with this contract." }
+  explanation: "The refund seldom covers the damage. So the SLA is no protection against failure, but a measure of what was promised. Whoever needs more needs a second way."
+  clues: ["99.5%", "9 hours", "each further half"]
+  misconception: sla-prevents-failure
+  refs: [comptia-sy0-701]
+- id: q-5.3-029
+  topics: [5.3/agreement-types/master-service-agreement, 5.3/agreement-types/work-order-statement-of-work]
+  lesson: 5.3-agreements-and-monitoring#master-service-agreement-msa
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  stem: "With a service provider, there is a master service agreement. In a project, there is a dispute about whether the training of employees was included. Where should it have been stated?"
+  choices:
+    - { id: a, text: "In the master service agreement", why: "It regulates what applies to all projects, such as liability.", tempting: "It is the most important contract.", when: "Right for general terms." }
+    - { id: b, text: "In the statement of work", correct: true, why: "It describes the content, result, date and price of the single project." }
+    - { id: c, text: "In the memorandum of understanding", why: "It describes intentions, and no details.", tempting: "It is also signed.", when: "Right for the beginning of a cooperation." }
+    - { id: d, text: "In the non-disclosure agreement", why: "It protects confidential information.", tempting: "Training contains internal knowledge.", when: "Right for secrets." }
+  explanation: "Good statements of work also say what is NOT included, and how you recognize that it is finished. \"Training: two sessions of 90 minutes, 20 people each\" leaves no dispute."
+  clues: ["single project", "included"]
+  misconception: msa-vs-sow
+  refs: [comptia-sy0-701]
+- id: q-5.3-030
+  topics: [5.3/agreement-types/memorandum-of-agreement, 5.3/agreement-types/memorandum-of-understanding]
+  lesson: 5.3-agreements-and-monitoring#memorandum-of-agreement-moa
+  style: comparison
+  difficulty: 4
+  seconds: 90
+  stem: "Paper 1: \"We want to support each other in case of cyberattacks.\" Paper 2: \"City A provides two analysts within 4 hours, and City B provides rooms.\" What are they?"
+  choices:
+    - { id: a, text: "1: MOA, 2: MOU", why: "The two descriptions are swapped here.", tempting: "The letters differ only a little.", when: "Right in no case." }
+    - { id: b, text: "1: SLA, 2: NDA", why: "No service level and no secrecy is agreed.", tempting: "Times appear in SLAs.", when: "Right for other content." }
+    - { id: c, text: "1: MOU, 2: MOA", correct: true, why: "The first names intentions, and the second concrete tasks." }
+    - { id: d, text: "1: BPA, 2: SOW", why: "Nobody founds a joint business or orders a project.", tempting: "Partners are involved.", when: "Right for other content." }
+  explanation: "Practice paper 2: do the analysts really arrive within 4 hours, and do they have access? Otherwise, both are only papers."
+  clues: ["want to support", "two analysts within 4 hours"]
+  misconception: mou-vs-moa
+  refs: [comptia-sy0-701]
+- id: q-5.3-031
+  topics: [5.3/agreement-types/non-disclosure-agreement, 5.3/agreement-types/business-partners-agreement]
+  lesson: 5.3-agreements-and-monitoring#non-disclosure-agreement-nda
+  style: scenario
+  difficulty: 3
+  seconds: 60
+  stem: "Two companies found a joint laboratory and define shares, duties and the end of the cooperation. Beforehand, they had exchanged secret plans. Which agreements belong to these two steps, in the order of TIME?"
+  choices:
+    - { id: a, text: "BPA, then NDA", why: "The secrets would have been exchanged unprotected.", tempting: "Both are necessary.", when: "Right in no case in this order." }
+    - { id: b, text: "SLA, then MSA", why: "Neither of them orders services from the other.", tempting: "They are frequent contracts.", when: "Right for a service provider." }
+    - { id: c, text: "SOW, then MOU", why: "A single project has not been ordered.", tempting: "Both are used in projects.", when: "Right for other cases." }
+    - { id: d, text: "NDA, then BPA", correct: true, why: "First protect the exchange, and then regulate the partnership." }
+  explanation: "In the BPA, think of the end as well: who gets the data, devices, access rights and results? It is much easier to agree on this at the beginning than in a dispute."
+  clues: ["order of TIME", "exchanged secret plans"]
+  misconception: mou-vs-moa
+  refs: [comptia-sy0-701]
+- id: q-5.3-032
+  topics: [5.3/vendor-monitoring]
+  lesson: 5.3-agreements-and-monitoring#vendor-monitoring
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nVendor \"Papertrail Print\"    reviewed 2023: ok\n2024  new owner\n2025  3 outages, 1 late incident report\n2026  access extended to customer addresses\n```"
+  stem: "What should have happened, and when?"
+  choices:
+    - { id: a, text: "A new review, in 2024 at the latest", correct: true, why: "A new owner, incidents and more access are each a reason." }
+    - { id: b, text: "Nothing, because the review of 2023 was positive", why: "Three things have changed since then.", tempting: "ok seems final.", when: "Right without any changes, for a limited time." }
+    - { id: c, text: "Termination in 2023", why: "At that time, everything was all right.", tempting: "Today, there are problems.", when: "Right in no case." }
+    - { id: d, text: "A review in 2033", why: "Ten years are far too long for a vendor with customer data.", tempting: "A fixed rhythm is sensible.", when: "Right in no case." }
+  explanation: "Set reasons for a review: change of owner, incident, more access, new country. And a rhythm according to risk: yearly for vendors with sensitive data, every three years for the flower service."
+  clues: ["new owner", "access extended"]
+  misconception: vendor-check-once
+  refs: [comptia-sy0-701]
+- id: q-5.3-033
+  topics: [5.3/questionnaires]
+  lesson: 5.3-agreements-and-monitoring#questionnaires
+  style: config-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nQ14  Do you test restoring backups?      \"Yes, of course.\"\nQ15  When was the last test?             (blank)\nQ16  How long did it take?               \"It depends.\"\n```"
+  stem: "What do you do with these answers?"
+  choices:
+    - { id: a, text: "Enter \"yes\" for Q14, and continue", why: "The blank answer contradicts it.", tempting: "It was clearly affirmed.", when: "Right in no case." }
+    - { id: b, text: "Ask for the record of the last test", correct: true, why: "The three answers together suggest that there was none." }
+    - { id: c, text: "Exclude the vendor immediately", why: "The answers can also be careless.", tempting: "They look bad at first.", when: "Right if he cannot deliver evidence." }
+    - { id: d, text: "Delete Q15, because he could not answer it", why: "It is the most revealing question.", tempting: "The form would be complete.", when: "Right in no case." }
+  explanation: "Good questionnaires ask for facts: date, number, name of the document. Yes-or-no questions are almost always answered with yes. Check a few answers with a sample."
+  clues: ["(blank)", "It depends"]
+  misconception: questionnaire-is-proof
+  refs: [comptia-sy0-701]
+- id: q-5.3-034
+  topics: [5.3/rules-of-engagement]
+  lesson: 5.3-agreements-and-monitoring#rules-of-engagement
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "Which details belong in the rules of engagement for a penetration test? (Select TWO)"
+  select: 2
+  choices:
+    - { id: a, text: "Permitted times and systems", correct: true, why: "The tester must know what he may touch, and when." }
+    - { id: b, text: "Emergency contact on both sides", correct: true, why: "If something fails, somebody must be able to stop it at once." }
+    - { id: c, text: "The private hobby of the tester", why: "It has no influence on the test.", tempting: "One gets to know each other.", when: "Right in no case." }
+    - { id: d, text: "A guarantee that nothing will be found", why: "Nobody can promise this, and it would make the test pointless.", tempting: "It would be reassuring.", when: "Right in no case." }
+    - { id: e, text: "The password of the managing director as a gift", why: "He should receive only what the agreed kind of test provides for.", tempting: "Some tests include access data.", when: "Right in no case in this form." }
+  explanation: "In addition: permitted methods, dealing with data that was found, notification of critical findings, signature of the person who may give permission. For cloud systems, note the provider's rules as well."
+  clues: ["TWO", "rules of engagement"]
+  misconception: pentest-without-rules
+  refs: [comptia-sy0-701]

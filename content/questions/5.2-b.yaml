@@ -1,0 +1,261 @@
+- id: q-5.2-036
+  topics: [5.2/risk-identification]
+  lesson: 5.2-identify-and-analyze-risks#risk-identification
+  style: control-selection
+  difficulty: 3
+  seconds: 75
+  stem: "A company wants to identify its risks. So far, only the IT manager has made a list, and it contains only servers. Which improvement helps MOST?"
+  choices:
+    - { id: a, text: "Ask all departments about their work", correct: true, why: "Purchasing, production and personnel know dangers that no scan shows." }
+    - { id: b, text: "A second scan of the servers", why: "It finds gaps, and no risks in processes.", tempting: "Scans deliver long lists.", when: "Right for technical weak points." }
+    - { id: c, text: "A longer list from the internet", why: "Foreign risks do not have to be your own.", tempting: "Lists save time.", when: "Right as a stimulus." }
+    - { id: d, text: "Leaving out risks that are unpleasant", why: "These are often the most important ones.", tempting: "It avoids discussions.", when: "Right in no case." }
+  explanation: "Good questions: what must not fail? What went wrong nearly last year? Who alone knows how something works? Write each risk with cause, event and consequence."
+  clues: ["contains only servers"]
+  misconception: qualitative-is-unserious
+  refs: [comptia-sy0-701]
+- id: q-5.2-037
+  topics: [5.2/risk-assessment, 5.2/risk-assessment/recurring, 5.2/risk-assessment/one-time]
+  lesson: 5.2-identify-and-analyze-risks#risk-assessment
+  style: comparison
+  difficulty: 3
+  seconds: 60
+  stem: "Assessment 1 takes place every six months. Assessment 2 takes place only for the merger with a competitor. Which kinds are these?"
+  choices:
+    - { id: a, text: "1: continuous, 2: recurring", why: "Continuous means without a break, through constant data.", tempting: "Six months sound regular.", when: "Right for constant monitoring." }
+    - { id: b, text: "1: recurring, 2: one-time", correct: true, why: "The first follows a calendar, and the second a unique occasion." }
+    - { id: c, text: "1: ad hoc, 2: continuous", why: "Ad hoc follows a sudden event.", tempting: "Mergers can come suddenly.", when: "Right for a newly discovered gap." }
+    - { id: d, text: "1: one-time, 2: ad hoc", why: "The first one is repeated twice a year.", tempting: "Both take place at certain moments.", when: "Right in no case." }
+  explanation: "Many companies need several: a large one every year, continuous for technical figures, ad hoc after incidents, and one-time for projects. The register brings the results together."
+  clues: ["every six months", "only for the merger"]
+  misconception: qualitative-is-unserious
+  refs: [comptia-sy0-701]
+- id: q-5.2-038
+  topics: [5.2/risk-analysis, 5.2/risk-analysis/qualitative]
+  lesson: 5.2-identify-and-analyze-risks#risk-analysis
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  stem: "In a workshop, one manager rates \"failure of the shop\" as medium, another as very high. What makes the results comparable?"
+  choices:
+    - { id: a, text: "The average of both", why: "It hides that they mean different things.", tempting: "It seems fair to all.", when: "Right in no case." }
+    - { id: b, text: "The vote of the oldest", why: "Experience does not replace a common yardstick.", tempting: "It ends the discussion.", when: "Right in no case." }
+    - { id: c, text: "A definition for each level, with examples", correct: true, why: "\"High: more than $100,000 or more than one day\"." }
+    - { id: d, text: "A larger table with 20 levels", why: "More levels make agreement even harder.", tempting: "Finer sounds more exact.", when: "Right in no case." }
+  explanation: "The difference is often a treasure: perhaps one of them knows about a contract penalty. So ask first why, and then agree on the level. Write down the reason."
+  clues: ["medium, very high", "comparable"]
+  misconception: qualitative-is-unserious
+  refs: [comptia-sy0-701]
+- id: q-5.2-039
+  topics: [5.2/risk-analysis/quantitative, 5.2/risk-analysis/single-loss-expectancy, 5.2/risk-analysis/exposure-factor]
+  lesson: 5.2-identify-and-analyze-risks#quantitative
+  style: calculation
+  difficulty: 4
+  seconds: 90
+  stem: "A machine is worth $800,000. In the last fire, damage of $200,000 occurred. A new extinguishing system would reduce the exposure factor by half. What is the new SLE?"
+  choices:
+    - { id: a, text: "$200,000", why: "This is the old single loss without the system.", tempting: "It is given in the question.", when: "Right without the new system." }
+    - { id: b, text: "$400,000", why: "Here, the value of the machine was halved, and not the factor.", tempting: "Half of 800,000 is 400,000.", when: "Right for an exposure factor of 50%." }
+    - { id: c, text: "$12,500", why: "The factor was applied to 100,000 in place of the value.", tempting: "12.5% appears in the calculation.", when: "Right in no case." }
+    - { id: d, text: "$100,000", correct: true, why: "The old EF is 200,000 ÷ 800,000 = 25%, the new one 12.5%, and 800,000 × 0.125 = 100,000." }
+  explanation: "The value of the machine remains the same. The measure changes the share that is destroyed. If it also made fires rarer, the ARO would fall in addition."
+  clues: ["200,000 of 800,000", "by half"]
+  misconception: sle-vs-ale
+  refs: [comptia-sy0-701]
+- id: q-5.2-040
+  topics: [5.2/risk-analysis/annualized-loss-expectancy, 5.2/risk-analysis/annualized-rate-of-occurrence]
+  lesson: 5.2-identify-and-analyze-risks#annualized-loss-expectancy-ale
+  style: calculation
+  difficulty: 4
+  seconds: 90
+  stem: "A company loses 6 laptops in 3 years. Each loss costs $2,500. Encryption for $3,000 a year would reduce the cost per loss to $1,000. What is the benefit after deducting the cost?"
+  choices:
+    - { id: a, text: "$0, so no gain by the numbers alone", correct: true, why: "ARO 2. Before 5,000, after 2,000, so 3,000 saved, minus 3,000 cost." }
+    - { id: b, text: "$3,000 a year", why: "The cost of encryption was not deducted.", tempting: "It is the reduction of the ALE.", when: "Right before deducting the cost." }
+    - { id: c, text: "$9,000 a year", why: "The number of three years was used as a yearly value.", tempting: "6 × 1,500 is 9,000.", when: "Right for the savings in three years without cost." }
+    - { id: d, text: "Minus $2,000 a year", why: "The calculation contains a mistake in the ARO.", tempting: "The cost seems high.", when: "Right in no case." }
+  explanation: "Nevertheless, encryption is right: the numbers contain only the price of devices, and not data theft, fines and reputation. If a calculation surprises you, look first at what is missing in it."
+  clues: ["6 in 3 years", "$3,000 a year"]
+  misconception: aro-once-in-years
+  refs: [comptia-sy0-701]
+- id: q-5.2-041
+  topics: [5.2/risk-analysis/probability, 5.2/risk-analysis/likelihood, 5.2/risk-analysis/impact]
+  lesson: 5.2-identify-and-analyze-risks#probability
+  style: config-interpretation
+  difficulty: 3
+  seconds: 75
+  scenario: "```\nRisk                      Likelihood   Impact\nR1  phishing succeeds     high         medium\nR2  meteorite             very low     very high\nR3  data center flooded   low          very high\nR4  printer paper used up very high    very low\n```"
+  stem: "Which TWO risks deserve attention first?"
+  select: 2
+  choices:
+    - { id: a, text: "R1", correct: true, why: "It happens often, and causes noticeable damage." }
+    - { id: b, text: "R3", correct: true, why: "It is rare, but would hit the company hard, and can be influenced." }
+    - { id: c, text: "R2", why: "It is extremely unlikely, and nobody can reasonably prevent it.", tempting: "Very high impact is impressive.", when: "Right for insurance at most." }
+    - { id: d, text: "R4", why: "It is annoying, and costs almost nothing.", tempting: "It happens constantly.", when: "Right for a tidy supply cabinet." }
+    - { id: e, text: "None of them", why: "Two of the entries are typical company risks.", tempting: "Every list contains unimportant things.", when: "Right in no case." }
+  explanation: "Likelihood times impact gives an order, but common sense must remain: rare events with fatal consequences (R3) are discussed separately, even if the product is small."
+  clues: ["TWO", "likelihood, impact"]
+  misconception: ale-is-forecast
+  refs: [comptia-sy0-701]
+- id: q-5.2-042
+  topics: [5.2/risk-register, 5.2/risk-register/key-risk-indicators, 5.2/risk-register/risk-threshold]
+  lesson: 5.2-decide-on-risks#risk-register
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nKRI: accounts without a second factor     threshold 3%\nJan 1.1%   Feb 1.6%   Mar 2.4%   Apr 2.9%\n```"
+  stem: "What do you recommend in April?"
+  choices:
+    - { id: a, text: "Wait, because 2.9% is still permitted", why: "An indicator should warn before the limit is reached.", tempting: "The rule has not been violated yet.", when: "Right for a value that is stable." }
+    - { id: b, text: "Raise the threshold to 5%", why: "The risk would grow, and only the display would be calm.", tempting: "The alarm would not come.", when: "Right after a deliberate decision by the management." }
+    - { id: c, text: "Act now, because the trend leads over the threshold", correct: true, why: "Next month, it will probably be exceeded." }
+    - { id: d, text: "Delete the indicator", why: "Nobody would notice the development any more.", tempting: "It causes work.", when: "Right in no case." }
+  explanation: "Find out the cause: perhaps a new group of employees or an exception that has become a habit. Key risk indicators look ahead, in contrast to figures about past damage."
+  clues: ["1.1, 1.6, 2.4, 2.9", "threshold 3%"]
+  misconception: appetite-vs-tolerance
+  refs: [comptia-sy0-701]
+- id: q-5.2-043
+  topics: [5.2/risk-register/risk-owners, 5.2/risk-reporting]
+  lesson: 5.2-decide-on-risks#risk-owners
+  style: next-action
+  difficulty: 4
+  seconds: 90
+  stem: "In the risk register, \"IT department\" stands as the owner of 34 of 40 risks. What do you change?"
+  choices:
+    - { id: a, text: "Nothing, because risks have to do with technology", why: "Many of them concern processes, money and people.", tempting: "Computers are involved everywhere.", when: "Right for purely technical risks." }
+    - { id: b, text: "Enter the entire management everywhere", why: "If everybody is responsible, nobody is.", tempting: "It sounds like importance.", when: "Right in no case." }
+    - { id: c, text: "Delete the column", why: "Then nobody would be responsible any more.", tempting: "The table would be clearer.", when: "Right in no case." }
+    - { id: d, text: "Name one person per risk who can decide about it", correct: true, why: "A department cannot be asked, and business risks belong to the business." }
+  explanation: "Owner is whoever suffers from the consequences and has the budget. IT carries out measures and advises. In the report to the management, the owners present their risks themselves."
+  clues: ["34 of 40", "owner"]
+  misconception: it-decides-rto
+  refs: [comptia-sy0-701]
+- id: q-5.2-044
+  topics: [5.2/risk-tolerance, 5.2/risk-appetite, 5.2/risk-appetite/neutral]
+  lesson: 5.2-decide-on-risks#risk-tolerance
+  style: comparison
+  difficulty: 4
+  seconds: 90
+  stem: "A company says: \"We take risks if benefit and danger balance each other. In doing so, a project may exceed its budget by at most 10%.\" Which terms describe the two sentences?"
+  choices:
+    - { id: a, text: "Neutral appetite, then tolerance", correct: true, why: "The first is a basic attitude, and the second a measurable limit." }
+    - { id: b, text: "Expansionary appetite, then threshold for patches", why: "Expansionary would accept more danger for growth.", tempting: "Risks are taken.", when: "Right for \"growth comes first\"." }
+    - { id: c, text: "Conservative appetite, then exemption", why: "Conservative would avoid risks as far as possible.", tempting: "10% sounds cautious.", when: "Right for \"safety comes first\"." }
+    - { id: d, text: "Tolerance, then appetite", why: "The order is reversed in this answer.", tempting: "Both terms are correct.", when: "Right in no case." }
+  explanation: "Appetite: how much do we want? Tolerance: how much deviation can we bear? A hospital can be conservative with patients and neutral with its website."
+  clues: ["balance each other", "at most 10%"]
+  misconception: appetite-vs-tolerance
+  refs: [comptia-sy0-701]
+- id: q-5.2-045
+  topics: [5.2/risk-appetite/expansionary, 5.2/risk-appetite/conservative]
+  lesson: 5.2-decide-on-risks#expansionary
+  style: scenario
+  difficulty: 3
+  seconds: 60
+  stem: "A company enters four new markets at once, uses untested technology, and accepts possible losses for rapid growth. Which appetite does it show, and what must security ensure?"
+  choices:
+    - { id: a, text: "Conservative, and that nothing is changed", why: "A conservative company would test first.", tempting: "Security often seems like slowing down.", when: "Right for a power station." }
+    - { id: b, text: "Expansionary, and that the consequences are known", correct: true, why: "Accepting much risk is permitted if it happens consciously." }
+    - { id: c, text: "Neutral, and that everything is insured", why: "Growth is clearly placed above caution here.", tempting: "Insurance is a usual measure.", when: "Right for a balanced attitude." }
+    - { id: d, text: "None, and that the project stops", why: "Security advises, and the management decides.", tempting: "The danger is great.", when: "Right in no case in general." }
+  explanation: "Security makes the ride faster, and not slower, if the brakes are good: quick checks, templates, a clear list of what must never happen, for example losing customer data."
+  clues: ["rapid growth", "accepts possible losses"]
+  misconception: appetite-vs-tolerance
+  refs: [comptia-sy0-701]
+- id: q-5.2-046
+  topics: [5.2/risk-management-strategies, 5.2/risk-management-strategies/mitigate, 5.2/risk-management-strategies/avoid]
+  lesson: 5.2-decide-on-risks#risk-management-strategies
+  style: scenario
+  difficulty: 4
+  seconds: 90
+  stem: "A museum shop considers selling online. After an assessment, it decides against storing card data and lets customers pay through a payment service. Which strategies does this contain?"
+  choices:
+    - { id: a, text: "Accept only", why: "Something was changed, so more than accepting took place.", tempting: "The shop does go online.", when: "Right if it stored cards without a measure." }
+    - { id: b, text: "Mitigate only, by a better firewall", why: "No firewall is mentioned in the case.", tempting: "It is the most frequent strategy.", when: "Right for additional protection of stored data." }
+    - { id: c, text: "Avoid storing, and transfer a part", correct: true, why: "The data does not arise at the shop, and the service takes over the processing." }
+    - { id: d, text: "Ignore", why: "The risk was assessed and a decision was made.", tempting: "The shop has little expense.", when: "Right in no case, and it is not a strategy." }
+  explanation: "A remainder stays: the redirection to the payment service can be manipulated. For this, the shop mitigates: updates, monitoring of its pages. Often, several strategies work together."
+  clues: ["decides against storing", "payment service"]
+  misconception: avoid-vs-mitigate
+  refs: [comptia-sy0-701]
+- id: q-5.2-047
+  topics: [5.2/risk-management-strategies/accept, 5.2/risk-management-strategies/accept/exemption, 5.2/risk-management-strategies/accept/exception]
+  lesson: 5.2-decide-on-risks#accept
+  style: comparison
+  difficulty: 4
+  seconds: 90
+  stem: "Case 1: A machine may do without encryption until its replacement in October. Case 2: Emergency phones in elevators are permanently excluded from the rule about screen locks. Which terms fit?"
+  choices:
+    - { id: a, text: "1: exemption, 2: exception", why: "The two descriptions are swapped here.", tempting: "Both permit a deviation.", when: "Right in no case." }
+    - { id: b, text: "Both: avoidance", why: "The machine and the phones continue to be used.", tempting: "A problem is avoided.", when: "Right for doing without them entirely." }
+    - { id: c, text: "Both: transfer", why: "Nobody else takes over the risk.", tempting: "Responsibility is a subject.", when: "Right for insurance." }
+    - { id: d, text: "1: exception, 2: exemption", correct: true, why: "The first is limited in time, and the second does not fall under the rule at all." }
+  explanation: "Both need a reason, somebody who approves, and an entry. The exception also has an end date and usually a compensating measure, such as separation of the machine."
+  clues: ["until October", "permanently"]
+  misconception: exception-vs-exemption
+  refs: [comptia-sy0-701]
+- id: q-5.2-048
+  topics: [5.2/risk-management-strategies/transfer]
+  lesson: 5.2-decide-on-risks#transfer
+  style: best-answer
+  difficulty: 3
+  seconds: 60
+  stem: "Which risk cannot be transferred completely to a service provider or insurer?"
+  choices:
+    - { id: a, text: "The loss of customers' trust", correct: true, why: "People connect an incident with the name that they know." }
+    - { id: b, text: "The cost of repairing a fire", why: "Insurance pays exactly for this.", tempting: "Fires cause great damage.", when: "Right in no case here." }
+    - { id: c, text: "The operation of a mail server", why: "A provider can take it over completely.", tempting: "It is an important service.", when: "Right in no case here." }
+    - { id: d, text: "The replacement of stolen laptops", why: "This damage can be insured easily.", tempting: "Theft is annoying.", when: "Right in no case here." }
+  explanation: "Money and work can be transferred. Responsibility toward customers, authorities and one's own employees remains. So choose the partner carefully, and practice communication."
+  clues: ["completely"]
+  misconception: accept-means-ignore
+  refs: [comptia-sy0-701]
+- id: q-5.2-049
+  topics: [5.2/business-impact-analysis, 5.2/business-impact-analysis/recovery-time-objective, 5.2/business-impact-analysis/recovery-point-objective]
+  lesson: 5.2-business-impact-analysis#business-impact-analysis-bia
+  style: config-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nProcess          Loss per hour   Restored after   Backup every\nOrders           $40,000         8 h              24 h\nStaff canteen    $50             1 h              1 h\n```"
+  stem: "What is wrong with this planning?"
+  choices:
+    - { id: a, text: "The canteen should be restored even faster", why: "50 dollars an hour do not justify more effort.", tempting: "People are hungry.", when: "Right in no case." }
+    - { id: b, text: "Effort and importance do not match", correct: true, why: "The canteen is protected better than the orders." }
+    - { id: c, text: "Both should have the same values", why: "Equal treatment ignores the difference in damage.", tempting: "Equality seems fair.", when: "Right for equally important processes." }
+    - { id: d, text: "Backups are superfluous for orders", why: "24 hours of lost orders would be a catastrophe.", tempting: "Orders are also in emails.", when: "Right in no case." }
+  explanation: "This is why the business impact analysis comes before technology: first ask the departments about loss per hour and dependencies, and then distribute money. RTO and RPO are the result."
+  clues: ["$40,000", "$50"]
+  misconception: it-decides-rto
+  refs: [comptia-sy0-701]
+- id: q-5.2-050
+  topics: [5.2/business-impact-analysis/mean-time-to-repair, 5.2/business-impact-analysis/mean-time-between-failures]
+  lesson: 5.2-business-impact-analysis#mean-time-to-repair-mttr
+  style: calculation
+  difficulty: 4
+  seconds: 90
+  stem: "Device A: MTBF 2,000 hours, MTTR 20 hours. Device B: MTBF 1,000 hours, MTTR 1 hour. Which device is available more often?"
+  choices:
+    - { id: a, text: "A, because it fails less often", why: "It is repaired so slowly that the advantage is lost.", tempting: "2,000 is larger than 1,000.", when: "Right with the same repair time." }
+    - { id: b, text: "Both the same", why: "The difference is almost a whole percentage point.", tempting: "Both values are above 99%.", when: "Right in no case with these numbers." }
+    - { id: c, text: "B, with about 99.9%", correct: true, why: "B: 1,000 ÷ 1,001 = 99.9%. A: 2,000 ÷ 2,020 = 99.0%." }
+    - { id: d, text: "It cannot be calculated", why: "MTBF and MTTR are enough for this.", tempting: "Averages seem inexact.", when: "Right if one of the values were missing." }
+  explanation: "Quick repair is often cheaper than rare failure: spare device in the cabinet, saved configuration, practiced exchange. 0.9 percentage points are about 79 hours a year."
+  clues: ["MTBF", "MTTR"]
+  misconception: mttr-vs-rto
+  refs: [comptia-sy0-701]
+- id: q-5.2-051
+  topics: [5.2/risk-assessment/ad-hoc, 5.2/risk-assessment/continuous]
+  lesson: 5.2-identify-and-analyze-risks#ad-hoc
+  style: next-action
+  difficulty: 3
+  seconds: 75
+  stem: "On Monday morning, the news reports a gap in a product that your company also uses. The next regular risk assessment is in November. What do you do?"
+  choices:
+    - { id: a, text: "Wait for November", why: "Attackers do not wait for the calendar.", tempting: "The date is planned.", when: "Right for slow changes." }
+    - { id: b, text: "Assess all of the company's risks again", why: "One risk has changed, and not all.", tempting: "Thorough seems right.", when: "Right for the annual date." }
+    - { id: c, text: "Nothing, because the press exaggerates", why: "Only an examination shows whether it concerns you.", tempting: "The press does exaggerate sometimes.", when: "Right after the examination." }
+    - { id: d, text: "An ad hoc assessment today", correct: true, why: "The occasion is new, and the consequences are possibly immediate." }
+  explanation: "One hour is often enough: do we have it? Can it be reached? What would happen? What do we do today? Enter the result in the register, also if the answer is \"it does not concern us\"."
+  clues: ["Monday morning", "November"]
+  misconception: zero-risk
+  refs: [comptia-sy0-701]

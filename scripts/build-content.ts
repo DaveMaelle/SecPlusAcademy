@@ -99,7 +99,7 @@ for (const l of lessons) for (const m of l.body.matchAll(/\]\((\/[^)\s]*)\)/g)) 
 
 // --- questions -------------------------------------------------------------------------------------------------------
 const topicRef = (where: string, t: string, objective?: string) => { const x = topics.get(t); if (!x) err(where, `unknown topic ${t}`); else if (objective && x.objective !== objective) err(where, `${t} is not part of objective ${objective}`) }
-const questions: S.Question[] = files('questions', '.yaml').flatMap((f) => { const objective = f.replace('.yaml', ''); return (yaml('questions', f) as unknown[]).map((q, i) => { const r = check(S.Question, q, `questions/${f} #${i + 1} ${(q as { id?: string }).id ?? ''}`); return r && { ...r, objective, hash: hash(r) } }).filter((x) => x !== null) })
+const questions: S.Question[] = files('questions', '.yaml').flatMap((f) => { const objective = f.replace(/(-[a-z])?\.yaml$/, ''); return (yaml('questions', f) as unknown[]).map((q, i) => { const r = check(S.Question, q, `questions/${f} #${i + 1} ${(q as { id?: string }).id ?? ''}`); return r && { ...r, objective, hash: hash(r) } }).filter((x) => x !== null) })
 unique(questions, 'questions')
 for (const q of questions) {
   const w = `question ${q.id}`; const right = q.choices.filter((c) => c.correct)

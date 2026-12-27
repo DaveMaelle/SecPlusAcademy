@@ -1,0 +1,274 @@
+- id: q-3.4-033
+  topics: [3.4/high-availability, 3.4/high-availability/load-balancing-vs-clustering]
+  lesson: 3.4-availability-sites-and-capacity#high-availability
+  style: comparison
+  difficulty: 4
+  seconds: 90
+  stem: "Six web servers without data of their own share requests. Two database servers appear as one, and exchange their state. Which technique is used in each case?"
+  choices:
+    - { id: a, text: "Clustering for the web, load balancing for the database", why: "The database cannot simply be distributed without a common state.", tempting: "Both increase availability.", when: "Right in no case usually." }
+    - { id: b, text: "Load balancing for the web, clustering for the database", correct: true, why: "Web servers are independent, and the database servers know each other." }
+    - { id: c, text: "Load balancing for both", why: "Two databases without coordination would soon contain different data.", tempting: "It is the simpler technique.", when: "Right for databases that are only read." }
+    - { id: d, text: "Clustering for both", why: "It would work, but it is unnecessary for servers without data.", tempting: "Clusters seem more professional.", when: "Right for special requirements." }
+  explanation: "Rule: without data of its own, balance it. With data that changes, cluster it. Ask about both: what happens at the moment of failure to a request that is just being processed?"
+  clues: ["without data of their own", "exchange their state"]
+  misconception: balancing-vs-clustering
+  refs: [comptia-sy0-701]
+- id: q-3.4-034
+  topics: [3.4/site-considerations, 3.4/site-considerations/warm]
+  lesson: 3.4-availability-sites-and-capacity#site-considerations
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "A company can bear a failure for 8 hours and has a limited budget. Its data must not be older than 4 hours. Which site fits BEST?"
+  choices:
+    - { id: a, text: "A hot site with real-time data", why: "It would work, but it costs far more than necessary.", tempting: "It is the best technically.", when: "Right for minutes instead of hours." }
+    - { id: b, text: "A cold site", why: "Buying and installing equipment takes days or weeks.", tempting: "It is the cheapest.", when: "Right for failures that can last weeks." }
+    - { id: c, text: "A warm site with data every 4 hours", correct: true, why: "Equipment is ready, and the latest data is loaded in time." }
+    - { id: d, text: "No site, but good insurance", why: "Money does not bring back operation within 8 hours.", tempting: "It covers costs.", when: "Right as an addition." }
+  explanation: "First determine the times (RTO 8 hours, RPO 4 hours), then the site. Test whether 8 hours are really enough, including the journey and the people."
+  clues: ["8 hours", "4 hours", "limited budget"]
+  misconception: hot-always-right
+  refs: [comptia-sy0-701]
+- id: q-3.4-035
+  topics: [3.4/site-considerations/hot, 3.4/site-considerations/cold]
+  lesson: 3.4-availability-sites-and-capacity#hot
+  style: calculation
+  difficulty: 4
+  seconds: 90
+  stem: "Site A costs $400,000 a year and is ready in 10 minutes. Site B costs $40,000 a year and is ready in 5 days. A failure is expected once in 20 years. A day without operation costs $300,000. What does the comparison say, on average per year?"
+  choices:
+    - { id: a, text: "A is cheaper, because there is hardly any failure", why: "400,000 a year are due in every case.", tempting: "A short failure causes little loss.", when: "Right for a much higher loss per day." }
+    - { id: b, text: "Both cost the same", why: "The two amounts are very far apart.", tempting: "Costs and losses can balance each other.", when: "Right in no case with these numbers." }
+    - { id: c, text: "B costs $1,540,000 a year", why: "The loss of 5 days was not divided by 20 years.", tempting: "5 × 300,000 is a large sum.", when: "Right for one bad year." }
+    - { id: d, text: "B is cheaper: about $115,000 compared with $400,000", correct: true, why: "B: 40,000 + (5 × 300,000 ÷ 20) = 40,000 + 75,000 = 115,000." }
+  explanation: "The average is not everything: can the company survive 5 days at all? Would customers come back? If not, B is out of the question in spite of the calculation."
+  clues: ["once in 20 years", "5 days"]
+  misconception: hot-always-right
+  refs: [comptia-sy0-701]
+- id: q-3.4-036
+  topics: [3.4/site-considerations/geographic-dispersion]
+  lesson: 3.4-availability-sites-and-capacity#geographic-dispersion
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  stem: "A company in a coastal city is looking for a second location. Which TWO questions about the distance are the MOST important?"
+  select: 2
+  choices:
+    - { id: a, text: "Can the same storm or the same power failure affect both?", correct: true, why: "Only then does the second location really help." }
+    - { id: b, text: "Does the delay still suit the replication?", correct: true, why: "Too great a distance slows down synchronous copying." }
+    - { id: c, text: "Does the city have a good football club?", why: "It has no influence on the operation.", tempting: "Employees should feel well.", when: "Right in no case." }
+    - { id: d, text: "Is the building the same color?", why: "It has nothing to do with availability.", tempting: "Recognizability is pleasant.", when: "Right in no case." }
+    - { id: e, text: "Does the street have the same name?", why: "It would even cause confusion.", tempting: "Addresses are part of plans.", when: "Right in no case." }
+  explanation: "Look at maps of floods, earthquakes and the power grid, and not only at miles. And who drives there if the roads are closed? Remote administration belongs in the plan."
+  clues: ["coastal", "TWO"]
+  misconception: dispersion-too-close
+  refs: [comptia-sy0-701]
+- id: q-3.4-037
+  topics: [3.4/platform-diversity, 3.4/multi-cloud-systems]
+  lesson: 3.4-availability-sites-and-capacity#platform-diversity
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  stem: "A company uses two cloud providers. When provider 1 failed, the applications at provider 2 did not work either, because nobody could log in. What was overlooked?"
+  choices:
+    - { id: a, text: "Two providers are forbidden", why: "There is no such rule in general.", tempting: "Contracts can contain exclusivity.", when: "Right in no case." }
+    - { id: b, text: "The login service ran only at provider 1", correct: true, why: "A common dependency makes two providers into one." }
+    - { id: c, text: "Provider 2 was too slow", why: "Nobody even got as far as using it.", tempting: "Performance differs.", when: "Right for long response times." }
+    - { id: d, text: "The applications were too different", why: "They would have worked with a login.", tempting: "Diversity can cause errors.", when: "Right for problems with operation." }
+  explanation: "Draw the dependencies: login, DNS, payment, monitoring, key storage. Whatever everything depends on needs a second instance elsewhere, and a test in which provider 1 is \"switched off\"."
+  clues: ["nobody could log in", "two providers"]
+  misconception: multicloud-automatic
+  refs: [comptia-sy0-701]
+- id: q-3.4-038
+  topics: [3.4/continuity-of-operations]
+  lesson: 3.4-availability-sites-and-capacity#continuity-of-operations
+  style: scenario
+  difficulty: 3
+  seconds: 75
+  stem: "During a three-day failure of the computers, a hospital continues to work with prepared paper forms, printed lists and messengers. What is this an example of?"
+  choices:
+    - { id: a, text: "High availability", why: "This keeps the technology itself running.", tempting: "Operation did not stop.", when: "Right for a second server that takes over." }
+    - { id: b, text: "Capacity planning", why: "It provides enough people and technology for the load.", tempting: "Preparation is necessary for both.", when: "Right for the question of how many." }
+    - { id: c, text: "Continuity of operations", correct: true, why: "The essential tasks go on, even without technology." }
+    - { id: d, text: "Load balancing", why: "It distributes requests over several servers.", tempting: "Work was distributed.", when: "Right for web servers." }
+  explanation: "Practice the paper way too: who still knows it after ten years of computers? And plan the way back: somebody has to enter three days of paper into the system afterwards."
+  clues: ["paper forms", "continues to work"]
+  misconception: capacity-only-hardware
+  refs: [comptia-sy0-701]
+- id: q-3.4-039
+  topics: [3.4/capacity-planning, 3.4/capacity-planning/technology]
+  lesson: 3.4-availability-sites-and-capacity#capacity-planning
+  style: calculation
+  difficulty: 4
+  seconds: 90
+  stem: "A shop needs one server per 400 visitors. On the day of a sale, 5,200 visitors are expected, and one server may fail without consequences. How many servers have to be ready?"
+  choices:
+    - { id: a, text: "13", why: "This is enough only as long as none fails.", tempting: "5,200 ÷ 400 is exactly 13.", when: "Right without a reserve." }
+    - { id: b, text: "12", why: "12 servers manage only 4,800 visitors.", tempting: "Something was rounded.", when: "Right for 4,800 visitors without a reserve." }
+    - { id: c, text: "26", why: "Twice as many would be a much greater reserve than demanded.", tempting: "Everything twice sounds safe.", when: "Right for a complete second location." }
+    - { id: d, text: "14", correct: true, why: "5,200 ÷ 400 = 13, plus one as a reserve." }
+  explanation: "This is called N + 1. Check as well whether database, line and payment provider manage 5,200 visitors. The weakest part determines how many customers can really buy."
+  clues: ["one server may fail"]
+  misconception: capacity-only-hardware
+  refs: [comptia-sy0-701]
+- id: q-3.4-040
+  topics: [3.4/capacity-planning/people, 3.4/capacity-planning/infrastructure]
+  lesson: 3.4-availability-sites-and-capacity#people
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  stem: "A company plans for a flu epidemic: a third of the employees could be absent. Which measure belongs to capacity planning for PEOPLE?"
+  choices:
+    - { id: a, text: "Two colleagues learn each important task", correct: true, why: "The work continues when one of them is missing." }
+    - { id: b, text: "A second line to the internet", why: "This belongs to infrastructure.", tempting: "It also increases reliability.", when: "Right for the failure of a line." }
+    - { id: c, text: "More storage for the database", why: "This belongs to technology, and not people.", tempting: "Capacity makes one think of storage.", when: "Right for growth of data." }
+    - { id: d, text: "A generator for the building", why: "This belongs to infrastructure and power.", tempting: "It is part of every emergency plan.", when: "Right for power failures." }
+  explanation: "Make a list: task, who can do it, who could step in? Lines with one name are single points of failure with a birthday. Instructions and exercises close the gap."
+  clues: ["PEOPLE"]
+  misconception: capacity-only-hardware
+  refs: [comptia-sy0-701]
+- id: q-3.4-041
+  topics: [3.4/testing, 3.4/testing/fail-over]
+  lesson: 3.4-backups-testing-and-power#testing
+  style: next-action
+  difficulty: 4
+  seconds: 90
+  stem: "In a failover test, the second location took over after 40 minutes. The goal is 15 minutes. What is the right use of the result?"
+  choices:
+    - { id: a, text: "Change the goal to 40 minutes, without asking", why: "The goal comes from the business, and not from the technology.", tempting: "Goal and reality would match.", when: "Right after a decision by the management." }
+    - { id: b, text: "Find out where the 25 minutes were lost, correct it, test again", correct: true, why: "This is exactly what a test is for." }
+    - { id: c, text: "Keep quiet about the result", why: "In an emergency, everybody would rely on 15 minutes.", tempting: "Bad results are unpleasant.", when: "Right in no case." }
+    - { id: d, text: "Never test again", why: "Nobody would know whether it still works.", tempting: "Tests cause effort.", when: "Right in no case." }
+  explanation: "Often, the time is lost with people: who decides, who has the access, where are the instructions? Write down times during the test, step by step."
+  clues: ["40 minutes", "goal is 15"]
+  misconception: parallel-vs-failover
+  refs: [comptia-sy0-701]
+- id: q-3.4-042
+  topics: [3.4/testing/parallel-processing, 3.4/testing/simulation, 3.4/testing/tabletop-exercises]
+  lesson: 3.4-backups-testing-and-power#parallel-processing
+  style: comparison
+  difficulty: 4
+  seconds: 90
+  stem: "Test 1: old and new system calculate the same orders at the same time. Test 2: a team acts out a flood with real telephones, without switching anything off. Test 3: talking at a table. Which order is right?"
+  choices:
+    - { id: a, text: "Failover, parallel processing, simulation", why: "Nothing is taken over in any of the three.", tempting: "All of them are kinds of tests.", when: "Right for other descriptions." }
+    - { id: b, text: "Simulation, tabletop exercise, parallel processing", why: "The order of the three was mixed up here.", tempting: "The three terms are correct.", when: "Right in no case." }
+    - { id: c, text: "Parallel processing, simulation, tabletop exercise", correct: true, why: "Compare results, practice actions, discuss." }
+    - { id: d, text: "Tabletop exercise, failover, simulation", why: "Test 1 is not a conversation, and test 2 does not switch over.", tempting: "The terms belong to the same subject.", when: "Right in no case." }
+  explanation: "From cheap to expensive: tabletop, simulation, parallel processing, failover. The closer to reality, the more you learn, and the greater the risk. So go up step by step."
+  clues: ["at the same time", "acts out", "talking"]
+  misconception: parallel-vs-failover
+  refs: [comptia-sy0-701]
+- id: q-3.4-043
+  topics: [3.4/backups, 3.4/backups/onsite-offsite]
+  lesson: 3.4-backups-testing-and-power#backups
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "A company has the original, a copy on a second disk in the same server, and a copy on a disk in the same cabinet. Which improvement helps MOST against fire and ransomware?"
+  choices:
+    - { id: a, text: "A third disk in the same cabinet", why: "The fire would take all of them.", tempting: "More copies sound safer.", when: "Right against a defective disk." }
+    - { id: b, text: "Faster disks", why: "Faster disks burn just as well.", tempting: "The backup would be finished sooner.", when: "Right for a time window that is too short." }
+    - { id: c, text: "More frequent copies to the same disk", why: "Encrypted data would only be copied sooner.", tempting: "Less data would be lost.", when: "Right for the RPO." }
+    - { id: d, text: "One copy at another place, not reachable from the network", correct: true, why: "Fire does not reach it, and neither do attackers." }
+  explanation: "The well-known rule 3-2-1: three copies, two kinds of media, one elsewhere. Today, one adds: one unchangeable or offline, and zero errors in the restoration test."
+  clues: ["same server", "same cabinet", "fire and ransomware"]
+  misconception: untested-backup
+  refs: [comptia-sy0-701]
+- id: q-3.4-044
+  topics: [3.4/backups/frequency, 3.4/backups/recovery]
+  lesson: 3.4-backups-testing-and-power#frequency
+  style: calculation
+  difficulty: 4
+  seconds: 90
+  stem: "Backups run every 6 hours. The restoration takes 3 hours. In the worst case, how much work is lost, and how long does the interruption last at least?"
+  choices:
+    - { id: a, text: "Up to 6 hours of data, 3 hours of interruption", correct: true, why: "The first depends on the frequency, and the second on the restoration." }
+    - { id: b, text: "Up to 3 hours of data, 6 hours of interruption", why: "The two values are swapped here.", tempting: "Both numbers are in the question.", when: "Right in no case." }
+    - { id: c, text: "Up to 9 hours of data, no interruption", why: "Without the system, nobody can work during the restoration.", tempting: "6 + 3 is indeed 9.", when: "Right in no case." }
+    - { id: d, text: "No data, 3 hours of interruption", why: "Everything since the last backup is missing.", tempting: "Backups sound like no loss.", when: "Right with real-time replication and a journal." }
+  explanation: "The first is measured against the RPO, and the second against the RTO. In addition, there is time until somebody notices the failure and decides. This is often forgotten."
+  clues: ["every 6 hours", "takes 3 hours"]
+  misconception: rto-vs-rpo
+  refs: [comptia-sy0-701]
+- id: q-3.4-045
+  topics: [3.4/backups/encryption]
+  lesson: 3.4-backups-testing-and-power#encryption
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  stem: "After a fire, a company fetches its encrypted backup from the bank safe. The key was on the server that burned. What should have been planned?"
+  choices:
+    - { id: a, text: "Not encrypting the backup", why: "Then a thief could read everything.", tempting: "The problem would not have arisen.", when: "Right in no case for sensitive data." }
+    - { id: b, text: "Keeping the key separately, at a second place", correct: true, why: "Without the key, the backup is worthless." }
+    - { id: c, text: "Putting the key on the backup disk", why: "Whoever finds the disk could read it.", tempting: "It would have been at hand.", when: "Right in no case." }
+    - { id: d, text: "A larger safe", why: "The backup did fit into the present one.", tempting: "The safe is part of the plan.", when: "Right in no case." }
+  explanation: "For example, half of the key with each of two people, or in a second safe. And practice a restoration in which nothing from the old building may be used."
+  clues: ["key was on the server that burned"]
+  misconception: untested-backup
+  refs: [comptia-sy0-701]
+- id: q-3.4-046
+  topics: [3.4/backups/snapshots, 3.4/backups/replication]
+  lesson: 3.4-backups-testing-and-power#snapshots
+  style: comparison
+  difficulty: 4
+  seconds: 90
+  stem: "A file was damaged three weeks ago, and this was noticed today. There are: snapshots of the last 7 days, a real-time replica, weekly backups for one year. What helps?"
+  choices:
+    - { id: a, text: "The oldest snapshot", why: "It is 7 days old and already contains the damage.", tempting: "Snapshots are restored quickly.", when: "Right for damage within this week." }
+    - { id: b, text: "The replica", why: "It copied the damage immediately.", tempting: "It is always up to date.", when: "Right for the failure of a server." }
+    - { id: c, text: "The weekly backup from four weeks ago", correct: true, why: "It is the only one from before the damage." }
+    - { id: d, text: "None of the three", why: "The weekly backups go back for a year.", tempting: "Three weeks seem long.", when: "Right without the weekly backups." }
+  explanation: "Each technique has its purpose: snapshot for the quick step back, replica for failure, backup for the past. How far back you have to be able to go depends on how late damage is noticed."
+  clues: ["three weeks ago", "7 days", "one year"]
+  misconception: snapshot-is-backup
+  refs: [comptia-sy0-701]
+- id: q-3.4-047
+  topics: [3.4/backups/journaling]
+  lesson: 3.4-backups-testing-and-power#journaling
+  style: scenario
+  difficulty: 4
+  seconds: 90
+  stem: "A database writes each change to a separate log before carrying it out. After a crash at 11:47 a.m., the backup from midnight is restored, and then the log is replayed up to 11:46. What is this called, and what does it achieve?"
+  choices:
+    - { id: a, text: "A snapshot, and it reduces the restoration time", why: "A snapshot is a state, and not a sequence of changes.", tempting: "Both supplement backups.", when: "Right for returning to a certain moment." }
+    - { id: b, text: "Replication, and it prevents crashes", why: "No second system is involved here.", tempting: "Changes are transmitted there too.", when: "Right for a second server." }
+    - { id: c, text: "Masking, and it hides data", why: "It has nothing to do with restoring.", tempting: "Data is processed.", when: "Right for test data." }
+    - { id: d, text: "Journaling, and it reduces the loss to about a minute", correct: true, why: "The log contains everything since the last backup." }
+  explanation: "The log belongs on a different disk from the database, or one defect takes both. It also permits stopping just before a wrong command: replay until 10:41, and leave out 10:42."
+  clues: ["each change to a separate log", "replayed"]
+  misconception: snapshot-is-backup
+  refs: [comptia-sy0-701]
+- id: q-3.4-048
+  topics: [3.4/power, 3.4/power/uninterruptible-power-supply]
+  lesson: 3.4-backups-testing-and-power#power
+  style: calculation
+  difficulty: 4
+  seconds: 90
+  stem: "A UPS supports the servers for 12 minutes. The generator needs 2 minutes to start, and in 1 of 10 cases it needs a second attempt after another 5 minutes. The servers need 6 minutes to shut down properly. Is the UPS sufficient?"
+  choices:
+    - { id: a, text: "Yes, if shutting down begins after 6 minutes at the latest", correct: true, why: "12 − 6 = 6 minutes can be waited for the generator." }
+    - { id: b, text: "Yes, 12 minutes are always enough", why: "Without a plan, nobody would shut down in time if the generator failed completely.", tempting: "12 is greater than 2 and 5.", when: "Right only if the generator always starts." }
+    - { id: c, text: "No, a UPS must support operation for days", why: "This is the task of the generator.", tempting: "Longer is more secure.", when: "Right in no case." }
+    - { id: d, text: "No, because generators need a UPS of 60 minutes", why: "There is no such general rule.", tempting: "Large reserves are pleasant.", when: "Right in no case." }
+  explanation: "After 6 minutes without the generator, the shutdown must begin automatically. A second attempt at minute 7 comes too late for waiting. So measure the runtime every year: batteries grow old."
+  clues: ["12 minutes", "6 minutes to shut down"]
+  misconception: ups-vs-generator
+  refs: [comptia-sy0-701]
+- id: q-3.4-049
+  topics: [3.4/power/generators]
+  lesson: 3.4-backups-testing-and-power#generators
+  style: control-selection
+  difficulty: 3
+  seconds: 60
+  stem: "For which problem is a generator the right solution, and not a UPS?"
+  choices:
+    - { id: a, text: "A flicker of half a second", why: "A generator would not even have started.", tempting: "Both deliver power.", when: "Right for a UPS." }
+    - { id: b, text: "A power failure of two days", correct: true, why: "With fuel, it runs as long as necessary." }
+    - { id: c, text: "Voltage peaks during a thunderstorm", why: "A UPS or surge protection smooths them.", tempting: "Storms often cause failures.", when: "Right for a UPS." }
+    - { id: d, text: "Shutting down servers properly within 5 minutes", why: "The battery is sufficient for this.", tempting: "Servers need power for it.", when: "Right for a UPS." }
+  explanation: "Together they are complete: the UPS for the first minutes, and the generator for the hours after that. Both need regular tests under real load."
+  clues: ["generator, and not a UPS"]
+  misconception: ups-vs-generator
+  refs: [comptia-sy0-701]

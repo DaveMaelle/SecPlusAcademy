@@ -1,0 +1,278 @@
+- id: q-4.4-031
+  topics: [4.4/monitoring-computing-resources/systems, 4.4/monitoring-computing-resources]
+  lesson: 4.4-monitoring-and-logs#systems
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nsrv-mail  disk /var   Mon 71%  Tue 78%  Wed 85%  Thu 92%\nsrv-mail  no alert configured\n```"
+  stem: "What happens MOST likely if nobody reacts?"
+  choices:
+    - { id: a, text: "The disk empties itself at 95%", why: "No system does this without a rule for it.", tempting: "Log rotation does something similar.", when: "Right with a configured rotation." }
+    - { id: b, text: "Nothing, because 92% is less than 100%", why: "The trend matters, and not only the present value.", tempting: "The server is still working.", when: "Right for a value that does not change." }
+    - { id: c, text: "The server encrypts itself", why: "Nothing points to malware, only to growth.", tempting: "Rising values can come from ransomware.", when: "Right for a sudden change of many files." }
+    - { id: d, text: "The disk is full on Friday or Saturday", correct: true, why: "It fills by 7 percentage points a day, and 8 remain." }
+  explanation: "Monitoring availability is a part of security: a mail server with a full disk receives nothing more, not even warnings. Set two limits: a warning at 80% and an alarm at 90%."
+  clues: ["71, 78, 85, 92", "no alert"]
+  misconception: logging-equals-monitoring
+  refs: [comptia-sy0-701]
+- id: q-4.4-032
+  topics: [4.4/monitoring-computing-resources/applications, 4.4/activities/alerting]
+  lesson: 4.4-monitoring-and-logs#applications
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "A bank app has 40 failed logins a minute on normal days. Which alert finds an attack EARLIEST without waking up somebody every night?"
+  choices:
+    - { id: a, text: "More than 200 a minute for five minutes", correct: true, why: "It compares with the usual value and demands a certain duration." }
+    - { id: b, text: "One single failed login", why: "There are 40 of them every minute anyway.", tempting: "Nothing would be overlooked.", when: "Right for an administrator account that is never used." }
+    - { id: c, text: "More than 40 a minute", why: "The usual value would trigger it constantly.", tempting: "It is the number in the question.", when: "Right in no case." }
+    - { id: d, text: "A weekly report", why: "The attack would be over by then.", tempting: "Reports show trends.", when: "Right for the development over months." }
+  explanation: "Good limits come from measurements. Add a second alert for many accounts with one failure each, because password spraying can stay below the total limit."
+  clues: ["40 a minute", "without waking up"]
+  misconception: more-alerts-better
+  refs: [comptia-sy0-701]
+- id: q-4.4-033
+  topics: [4.4/activities/log-aggregation, 4.4/monitoring-computing-resources/infrastructure]
+  lesson: 4.4-monitoring-and-logs#log-aggregation
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  stem: "A SIEM shows that a user left the building at 5:02 p.m. and logged in at his office computer at 5:01 p.m. The door system has no time server. What do you check FIRST?"
+  choices:
+    - { id: a, text: "Whether the user can walk through walls", why: "Technical explanations come before impossible ones.", tempting: "The order looks impossible.", when: "Right in no case." }
+    - { id: b, text: "The clock of the door system", correct: true, why: "Without synchronization, it can deviate by minutes or hours." }
+    - { id: c, text: "The password of the user", why: "The order of the times is the question.", tempting: "The login could be somebody else.", when: "Right after the clocks have been confirmed." }
+    - { id: d, text: "The capacity of the SIEM", why: "A full SIEM would lose entries, and not swap them.", tempting: "Performance problems do occur.", when: "Right for missing entries." }
+  explanation: "Connect every source to the same time server, and store times in UTC. Until then, measure the deviation and note it in the report. An investigation stands or falls with the order of events."
+  clues: ["no time server", "one minute"]
+  misconception: clock-does-not-matter
+  refs: [comptia-sy0-701]
+- id: q-4.4-034
+  topics: [4.4/activities/scanning, 4.4/tools/vulnerability-scanners]
+  lesson: 4.4-monitoring-and-logs#scanning
+  style: next-action
+  difficulty: 3
+  seconds: 75
+  stem: "A weekly scan suddenly finds 11 more devices in the server segment than last week. No change was announced. What is the BEST next step?"
+  choices:
+    - { id: a, text: "Delete them from the report, so that the number fits", why: "The devices would still be there.", tempting: "The numbers would look right.", when: "Right in no case." }
+    - { id: b, text: "Wait until next week's scan", why: "A foreign device would have a week.", tempting: "It could be temporary.", when: "Right in no case in the server segment." }
+    - { id: c, text: "Find out what they are and who put them there", correct: true, why: "Unknown devices can be an attack, or an unannounced project." }
+    - { id: d, text: "Install updates on them at once", why: "You do not know what they are and whom they belong to.", tempting: "Unknown devices often lack updates.", when: "Right after the owner has been found." }
+  explanation: "Compare address, manufacturer and switch port. Often, it is a test that nobody registered. The process then needs a correction as well: no device in the server segment without a ticket."
+  clues: ["11 more devices", "No change was announced"]
+  misconception: agent-always-better
+  refs: [comptia-sy0-701]
+- id: q-4.4-035
+  topics: [4.4/activities/reporting]
+  lesson: 4.4-monitoring-and-logs#reporting
+  style: control-selection
+  difficulty: 3
+  seconds: 60
+  stem: "The management receives a monthly report: \"The firewall blocked 41 million packets.\" Which figure would say MORE about security?"
+  choices:
+    - { id: a, text: "The number of packets divided by days", why: "It remains a large number without a meaning.", tempting: "Averages look scientific.", when: "Right for planning capacity." }
+    - { id: b, text: "The number of pages of the policy", why: "Paper does not say anything about effect.", tempting: "Policies are part of security.", when: "Right in no case." }
+    - { id: c, text: "The number of installed tools", why: "More tools can even make it more confusing.", tempting: "Tools cost money, and so should be visible.", when: "Right for the budget." }
+    - { id: d, text: "Time from the first sign to the reaction", correct: true, why: "It shows how quickly damage is stopped, and whether it is getting better." }
+  explanation: "Large numbers impress, but nobody can decide anything with them. Good figures lead to a question or a decision: why did it take 9 hours in May?"
+  clues: ["41 million", "say MORE"]
+  misconception: more-alerts-better
+  refs: [comptia-sy0-701]
+- id: q-4.4-036
+  topics: [4.4/activities/archiving]
+  lesson: 4.4-monitoring-and-logs#archiving
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  stem: "An intrusion from 200 days ago is discovered today. The logs are kept for 90 days. What could the company have done, and what is the lesson?"
+  choices:
+    - { id: a, text: "Move older logs to cheap archive storage", correct: true, why: "Attackers are often noticed only after months." }
+    - { id: b, text: "Record fewer events", why: "Then even the last 90 days would be incomplete.", tempting: "Less data can be stored for longer.", when: "Right for useless entries in part." }
+    - { id: c, text: "Restore the backup of the server from last week", why: "It does not contain logs from 200 days ago.", tempting: "Backups contain old data.", when: "Right for data that was lost last week." }
+    - { id: d, text: "Print out the logs", why: "Nobody can search millions of lines on paper.", tempting: "Paper lasts for a long time.", when: "Right in no case." }
+  explanation: "A usual division: 90 days quickly searchable, one year or longer in the archive. Protect the archive against changes, and test once a year whether you can really read it."
+  clues: ["200 days ago", "90 days"]
+  misconception: archive-vs-backup
+  refs: [comptia-sy0-701]
+- id: q-4.4-037
+  topics: [4.4/activities, 4.4/activities/alert-response-and-remediation-validation]
+  lesson: 4.4-monitoring-and-logs#activities
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  stem: "Which TWO things belong to a complete reaction to an alert about malware?"
+  select: 2
+  choices:
+    - { id: a, text: "Isolating the affected device", correct: true, why: "It stops the spread and the contact with the attacker." }
+    - { id: b, text: "Checking whether the cleaning worked", correct: true, why: "Only the validation shows that the danger is over." }
+    - { id: c, text: "Switching off the rule that raised the alert", why: "The next infection would go unnoticed.", tempting: "The alert would disappear.", when: "Right in no case." }
+    - { id: d, text: "Deleting the log of the device", why: "It is needed for the examination.", tempting: "It would look tidy.", when: "Right in no case." }
+    - { id: e, text: "Changing the background picture", why: "It has nothing to do with the reaction.", tempting: "The user would notice the change.", when: "Right in no case." }
+  explanation: "In between: evaluate how it got in, remove it, and look for the same signs on other devices. Without the last check, \"resolved\" is only a hope."
+  clues: ["complete reaction", "TWO"]
+  misconception: tuning-is-turning-off
+  refs: [comptia-sy0-701]
+- id: q-4.4-038
+  topics: [4.4/activities/alert-response-and-remediation-validation/quarantine]
+  lesson: 4.4-alerts-and-siem#quarantine
+  style: comparison
+  difficulty: 3
+  seconds: 60
+  stem: "A virus scanner moves a file to quarantine. An hour later, it turns out that it was the company's own payroll program. What is the advantage over deleting?"
+  choices:
+    - { id: a, text: "It has been repaired", why: "Quarantine does not change the file.", tempting: "Some tools can repair files.", when: "Right for cleaning a file." }
+    - { id: b, text: "It continues to run in the background", why: "It cannot be started any more.", tempting: "The employees need it.", when: "Right in no case." }
+    - { id: c, text: "It can be restored", correct: true, why: "In quarantine, the file is locked away but not destroyed." }
+    - { id: d, text: "It was sent to all employees", why: "It is locked in a protected place.", tempting: "Notifications are sent.", when: "Right in no case." }
+  explanation: "After restoring it, report the false alarm to the manufacturer and enter an exception for exactly this file (by its hash or signature), and not for the whole folder."
+  clues: ["advantage over deleting"]
+  misconception: quarantine-is-deletion
+  refs: [comptia-sy0-701]
+- id: q-4.4-039
+  topics: [4.4/activities/alert-response-and-remediation-validation/alert-tuning]
+  lesson: 4.4-alerts-and-siem#alert-tuning
+  style: config-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nRule 17: \"login failed > 3 in 5 min\"     1,900 alerts a day, 2 real in a month\nOption A: disable rule 17\nOption B: > 20 in 5 min, or > 5 followed by a success\nOption C: ignore alerts from the sales department\n```"
+  stem: "Which option is BEST?"
+  choices:
+    - { id: a, text: "Option A", why: "The 2 real cases would no longer be noticed either.", tempting: "The noise would end at once.", when: "Right if a better rule covers everything." }
+    - { id: b, text: "Option C", why: "Attackers like departments that nobody looks at.", tempting: "Many alerts may come from there.", when: "Right in no case." }
+    - { id: c, text: "No change at all", why: "With 1,900 alerts, nobody notices the 2 real ones.", tempting: "Nothing gets lost in theory.", when: "Right in no case." }
+    - { id: d, text: "Option B", correct: true, why: "It keeps the purpose and looks at what really points to a break-in." }
+  explanation: "\"Many failures and then a success\" is one of the best patterns there is. Test the new rule with last month's logs: does it find both real cases?"
+  clues: ["1,900", "2 real", "followed by a success"]
+  misconception: tuning-is-turning-off
+  refs: [comptia-sy0-701]
+- id: q-4.4-040
+  topics: [4.4/tools, 4.4/tools/security-content-automation-protocol]
+  lesson: 4.4-monitoring-tools#tools
+  style: comparison
+  difficulty: 4
+  seconds: 90
+  stem: "A tool should read a published checklist automatically and compare it with 800 computers, no matter which manufacturer the tool comes from. What makes this possible?"
+  choices:
+    - { id: a, text: "SCAP", correct: true, why: "It is a set of standard formats for checklists, gaps and results." }
+    - { id: b, text: "SNMP", why: "It queries values from network devices.", tempting: "It is also a standard for many manufacturers.", when: "Right for temperature and load of a switch." }
+    - { id: c, text: "NetFlow", why: "It describes connections in the network.", tempting: "It is also evaluated centrally.", when: "Right for who talked to whom." }
+    - { id: d, text: "DLP", why: "It prevents data from flowing out.", tempting: "It also examines computers.", when: "Right for card numbers in emails." }
+  explanation: "SCAP is the language, and the benchmark (for example from CIS) is the content. Together: \"Rule 4.2: Telnet must be off\", tested automatically on every computer, with the same result everywhere."
+  clues: ["published checklist", "no matter which manufacturer"]
+  misconception: siem-prevents
+  refs: [comptia-sy0-701]
+- id: q-4.4-041
+  topics: [4.4/tools/benchmarks]
+  lesson: 4.4-monitoring-tools#benchmarks
+  style: next-action
+  difficulty: 4
+  seconds: 90
+  stem: "A benchmark check shows 61% on the company's servers. The management demands 100% by Friday. What is the BEST answer?"
+  choices:
+    - { id: a, text: "Switch on every rule on Friday", why: "Untested changes could stop important services.", tempting: "The goal would be reached formally.", when: "Right on new servers without services." }
+    - { id: b, text: "Correct the most important rules first, and justify exceptions", correct: true, why: "Some rules do not fit certain servers, and changes need tests." }
+    - { id: c, text: "Delete the rules that were not met", why: "The figure would be 100%, and the danger would be the same.", tempting: "It is quick. The figure looks good.", when: "Right in no case." }
+    - { id: d, text: "Stop measuring", why: "Nobody would know where the servers stand.", tempting: "The bad figure would disappear.", when: "Right in no case." }
+  explanation: "A good goal: \"All rules of the highest level by the end of the month, and a documented decision for each deviation.\" 100% without exceptions is seldom sensible."
+  clues: ["61%", "100% by Friday"]
+  misconception: agent-always-better
+  refs: [comptia-sy0-701]
+- id: q-4.4-042
+  topics: [4.4/tools/agents-agentless]
+  lesson: 4.4-monitoring-tools#agents-and-agentless-monitoring
+  style: comparison
+  difficulty: 4
+  seconds: 90
+  stem: "Requirement: laptops that are often offline should deliver events of the last days later. Which way fits, and why?"
+  choices:
+    - { id: a, text: "Without an agent, because it is easier to maintain", why: "A query from outside does not reach a laptop that is offline.", tempting: "Less software is attractive.", when: "Right for devices that are always reachable." }
+    - { id: b, text: "With a mirror port, because it sees everything", why: "It sees only traffic in the company's own network.", tempting: "It works without software on the devices.", when: "Right for the traffic in the data center." }
+    - { id: c, text: "With an agent, because it stores events meanwhile", correct: true, why: "As soon as there is a connection, it transmits them." }
+    - { id: d, text: "With SNMP traps, because they are fast", why: "They are lost if nobody is listening.", tempting: "Devices report by themselves.", when: "Right for network devices." }
+  explanation: "The agent costs maintenance and is a target itself. For printers and controllers, there is often only the agentless way. So most companies have both."
+  clues: ["often offline", "later"]
+  misconception: agent-always-better
+  refs: [comptia-sy0-701]
+- id: q-4.4-043
+  topics: [4.4/tools/security-information-and-event-management]
+  lesson: 4.4-alerts-and-siem#security-information-and-event-management-siem
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  stem: "A company introduces a SIEM. After a month, 300 sources are connected, but there is not a single useful alert. What is missing MOST likely?"
+  choices:
+    - { id: a, text: "More sources", why: "300 already deliver more than anybody can read.", tempting: "More data seems more complete.", when: "Right if an important source were missing." }
+    - { id: b, text: "A larger screen", why: "It would show the same thing in a larger size.", tempting: "Many operations centers have one.", when: "Right in no case." }
+    - { id: c, text: "A second SIEM", why: "It would have the same problem.", tempting: "Two pairs of eyes see more.", when: "Right in no case." }
+    - { id: d, text: "Rules based on concrete questions", correct: true, why: "Collecting alone does not recognize anything." }
+  explanation: "Begin with five questions, for example: does somebody log in at night as an administrator? Is a log source silent? Write one rule for each, test it, and only then the next five."
+  clues: ["300 sources", "not a single useful alert"]
+  misconception: siem-prevents
+  refs: [comptia-sy0-701]
+- id: q-4.4-044
+  topics: [4.4/tools/antivirus]
+  lesson: 4.4-monitoring-tools#antivirus
+  style: log-interpretation
+  difficulty: 3
+  seconds: 75
+  scenario: "```\nAV console   PC-114   signature version 2026-03-02   today is 2026-05-19\n             PC-115   signature version 2026-05-19\n             PC-116   signature version 2026-05-19\n```"
+  stem: "What does this mean for PC-114?"
+  choices:
+    - { id: a, text: "It does not recognize malware of the last 11 weeks", correct: true, why: "The patterns have not been updated since the beginning of March." }
+    - { id: b, text: "It is better protected, because nothing changes", why: "New malware appears every day.", tempting: "Stability sounds good.", when: "Right in no case." }
+    - { id: c, text: "It has a virus for certain", why: "Old patterns are a risk, and not a proof.", tempting: "Malware sometimes blocks updates.", when: "Right if further signs are found." }
+    - { id: d, text: "It is switched off", why: "This would be shown as \"not reachable\".", tempting: "Old values often come from switched-off devices.", when: "Right if there had been no contact either." }
+  explanation: "Find the reason: blocked updates, wrong proxy, full disk, or malware that prevents it. An alert for \"patterns older than 3 days\" shows such devices by itself."
+  clues: ["2026-03-02", "2026-05-19"]
+  misconception: siem-prevents
+  refs: [comptia-sy0-701]
+- id: q-4.4-045
+  topics: [4.4/tools/data-loss-prevention]
+  lesson: 4.4-monitoring-tools#data-loss-prevention
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "A design office wants to prevent drawings from leaving the company by email, USB and web upload. Which arrangement is necessary?"
+  choices:
+    - { id: a, text: "DLP at the mail gateway only", why: "USB and web upload would remain open.", tempting: "Email is the most frequent way.", when: "Right if there were only email." }
+    - { id: b, text: "DLP at the mail gateway, on the endpoints and at the web access", correct: true, why: "Each way out needs its own control point." }
+    - { id: c, text: "A stronger password for the drawings folder", why: "Authorized people could still send them.", tempting: "It keeps strangers away.", when: "Right against unauthorized access." }
+    - { id: d, text: "A larger backup", why: "It protects against loss, and not against outflow.", tempting: "Loss is part of the name.", when: "Right after deletion." }
+  explanation: "The tool has to recognize drawings: by file type, label or fingerprint. Begin with observing only, look at the false alarms, and then block. And tell the employees about it."
+  clues: ["email, USB and web upload"]
+  misconception: dlp-stops-hackers
+  refs: [comptia-sy0-701]
+- id: q-4.4-046
+  topics: [4.4/tools/simple-network-management-protocol-traps]
+  lesson: 4.4-monitoring-tools#simple-network-management-protocol-traps
+  style: comparison
+  difficulty: 3
+  seconds: 60
+  stem: "A cooling unit fails at 2:00 a.m. The monitoring asks every 30 minutes, the last time at 1:55. The device also supports traps. When does the message arrive in each case?"
+  choices:
+    - { id: a, text: "At once in both cases", why: "The next query comes only after 30 minutes.", tempting: "Monitoring sounds immediate.", when: "Right for a query every few seconds." }
+    - { id: b, text: "At 2:25 in both cases", why: "The trap does not wait for a query.", tempting: "Both ways use SNMP.", when: "Right without traps." }
+    - { id: c, text: "At 2:25 by polling, at once by trap", correct: true, why: "The device reports the trap by itself." }
+    - { id: d, text: "Never, because it is night", why: "Monitoring works day and night.", tempting: "Nobody is there.", when: "Right for a system without notification." }
+  explanation: "A trap can get lost, because it is sent only once. So combine both: traps for speed, and queries for certainty. Use SNMPv3, or others can read and forge messages."
+  clues: ["every 30 minutes", "traps"]
+  misconception: trap-vs-poll
+  refs: [comptia-sy0-701]
+- id: q-4.4-047
+  topics: [4.4/tools/netflow, 4.4/activities/log-aggregation]
+  lesson: 4.4-monitoring-tools#netflow
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nsrc 10.4.2.19  dst 203.0.113.8  port 443  start 01:00:02  bytes out 1,240  every 300 s, 9 days\n```"
+  stem: "What does this pattern suggest?"
+  choices:
+    - { id: a, text: "An employee is surfing the web", why: "People surf irregularly, and seldom at 1 a.m. for 9 days.", tempting: "Port 443 is the web.", when: "Right for changing destinations and sizes." }
+    - { id: b, text: "A large data theft", why: "1,240 bytes every five minutes is very little.", tempting: "Something is flowing outside.", when: "Right for gigabytes." }
+    - { id: c, text: "The content is harmless", why: "NetFlow does not show any content.", tempting: "The amount is small.", when: "Right only after an examination of the program." }
+    - { id: d, text: "A program reports outside regularly", correct: true, why: "Same size, same interval, day and night: no human being does this." }
+  explanation: "Such beacons can be malware, but also an update service. Find out which program it is and who owns the address. NetFlow shows the pattern, and the endpoint shows the reason."
+  clues: ["every 300 s", "9 days"]
+  misconception: netflow-shows-content
+  refs: [comptia-sy0-701]

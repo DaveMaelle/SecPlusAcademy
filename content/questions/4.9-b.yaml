@@ -1,0 +1,147 @@
+- id: q-4.9-026
+  topics: [4.9/log-data, 4.9/log-data/firewall-logs, 4.9/log-data/network-logs]
+  lesson: 4.9-log-data#log-data
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nswitch    21:14:02  Gi0/22  link up   MAC 3c:52:82:11:0a:9f\nDHCP      21:14:05  lease 10.6.0.88   MAC 3c:52:82:11:0a:9f\nfirewall  21:19:40  allow 10.6.0.88 -> 203.0.113.5:443  2.1 GB\n```"
+  stem: "What do the three logs show TOGETHER?"
+  choices:
+    - { id: a, text: "An attacker broke in from the internet", why: "The connection was opened from inside.", tempting: "An unknown address outside is involved.", when: "Right for incoming connections." }
+    - { id: b, text: "The user of 10.6.0.88 is known by name", why: "None of the three logs contains a user.", tempting: "An address seems to be a person.", when: "Right with the login log in addition." }
+    - { id: c, text: "A device at port Gi0/22 sent 2.1 GB outside", correct: true, why: "MAC and IP address connect the three sources." }
+    - { id: d, text: "The content was customer data", why: "None of the logs shows any content.", tempting: "2.1 GB looks like a data theft.", when: "Right after examining the device." }
+  explanation: "One log alone answers no question here. Together, they lead to a socket in a room. Then door log, cameras and login log show who was there at 9:14 p.m."
+  clues: ["same MAC", "same IP"]
+  misconception: one-log-is-enough
+  refs: [comptia-sy0-701]
+- id: q-4.9-027
+  topics: [4.9/log-data/application-logs]
+  lesson: 4.9-log-data#application-logs
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nshop-app  14:02:11  user=m.ito   order 9911  price changed 480.00 -> 4.80\nshop-app  14:02:30  user=m.ito   order 9911  price changed 4.80 -> 480.00\nshop-app  14:02:15  export order list by user=m.ito\n```"
+  stem: "What is noticeable?"
+  choices:
+    - { id: a, text: "An ordinary typing mistake", why: "The export in between fits the time too well.", tempting: "Mistakes are corrected quickly.", when: "Right without the export." }
+    - { id: b, text: "A failure of the database", why: "All three entries name a user and an action.", tempting: "Values jump back and forth.", when: "Right for errors without a user." }
+    - { id: c, text: "An attack from the internet", why: "A regular user of the shop system is named.", tempting: "Unauthorized changes come from outside, one thinks.", when: "Right if the account had been taken over." }
+    - { id: d, text: "The price was wrong for the export", correct: true, why: "Somebody changed it, exported it, and changed it back." }
+  explanation: "Only the application log knows such events. No firewall sees them. Bring the lines into the order of time first, and then ask the employee and look for earlier cases."
+  clues: ["14:02:11", "14:02:15", "14:02:30"]
+  misconception: blocked-means-harmless
+  refs: [comptia-sy0-701]
+- id: q-4.9-028
+  topics: [4.9/log-data/endpoint-logs, 4.9/log-data/os-specific-security-logs]
+  lesson: 4.9-log-data#endpoint-logs
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nEvent 4720  user account created     \"svc_update\"  by  Administrator   02:31\nEvent 4732  added to group           Administrators                      02:31\nEvent 1102  the audit log was cleared                                    02:34\n```"
+  stem: "Which conclusion is BEST?"
+  choices:
+    - { id: a, text: "Somebody created an access and covered it", correct: true, why: "Account, high rights and clearing within three minutes at night belong together." }
+    - { id: b, text: "A normal update", why: "Updates do not clear the audit log.", tempting: "The name suggests an update.", when: "Right in no case with event 1102." }
+    - { id: c, text: "A full disk", why: "A full log would be overwritten, and not cleared by a user.", tempting: "Logs are cleared for space.", when: "Right for another event number." }
+    - { id: d, text: "An employee forgot his password", why: "Nothing in the log points to a reset.", tempting: "Accounts are the subject.", when: "Right for a password reset event." }
+  explanation: "Event 1102 is one of the most important alerts in Windows. Because the logs were also sent to the central system, the first two lines still exist. Isolate, and examine the account \"Administrator\"."
+  clues: ["1102", "02:31, 02:34"]
+  misconception: alert-means-success
+  refs: [comptia-sy0-701]
+- id: q-4.9-029
+  topics: [4.9/log-data/ips-ids-logs]
+  lesson: 4.9-log-data#ids-and-ips-logs
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  stem: "Entry A: \"ET SQL injection, action: alert\". Entry B: \"ET SQL injection, action: drop\". What is the difference for you?"
+  choices:
+    - { id: a, text: "With B, the attack reached the target", why: "drop means that the packet was discarded.", tempting: "Both have the same name.", when: "Right in no case." }
+    - { id: b, text: "With A, the attack reached the target", correct: true, why: "It was only reported, and you have to check the server." }
+    - { id: c, text: "There is none, both were stopped", why: "The action alert only reports, and stops nothing.", tempting: "Both come from the same tool.", when: "Right for a system that always blocks." }
+    - { id: d, text: "A is harmless, because only alert is written there", why: "On the contrary, the packet arrived.", tempting: "Alert sounds weaker than drop.", when: "Right in no case." }
+  explanation: "\"Arrived\" does not mean \"successful\". Next: the log of the web server at the same second. Status 200 with an unusually large answer is a bad sign."
+  clues: ["alert", "drop"]
+  misconception: alert-means-success
+  refs: [comptia-sy0-701]
+- id: q-4.9-030
+  topics: [4.9/log-data/metadata, 4.9/data-sources]
+  lesson: 4.9-log-data#metadata
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  stem: "An anonymous letter to the management arrives as a document. In its properties: \"Author: c.lind, company: Riverton Print, printer: 3F-East\". What does this show?"
+  choices:
+    - { id: a, text: "The letter was certainly written by c.lind", why: "Properties can be copied from a template or changed.", tempting: "A name is there.", when: "Right only with further evidence." }
+    - { id: b, text: "Documents never contain hidden information", why: "This one contains three details.", tempting: "Only the text is visible.", when: "Right in no case." }
+    - { id: c, text: "Metadata can reveal origin and habits", correct: true, why: "The content is anonymous, and the properties are not." }
+    - { id: d, text: "The printer has been hacked", why: "Its name merely appears in the properties.", tempting: "Printers are targets too.", when: "Right in no case here." }
+  explanation: "For investigators, metadata is a lead and no proof. For yourself, it is a warning: before publishing documents and photos, remove the properties, also the place of a photo."
+  clues: ["anonymous", "Author"]
+  misconception: metadata-is-harmless
+  refs: [comptia-sy0-701]
+- id: q-4.9-031
+  topics: [4.9/data-sources/vulnerability-scans, 4.9/data-sources/automated-reports]
+  lesson: 4.9-data-sources#vulnerability-scans
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  stem: "During an investigation, you receive last week's vulnerability scan of the attacked server. What can it contribute?"
+  choices:
+    - { id: a, text: "Who the attacker was", why: "Scans look at systems, and not at people.", tempting: "This is what everybody wants to know.", when: "Right in no case." }
+    - { id: b, text: "When the attack took place", why: "Only logs show times of events.", tempting: "It has a date on it.", when: "Right for the date of the scan itself." }
+    - { id: c, text: "That the server was attacked", why: "A gap alone is no proof that it was used.", tempting: "Critical gaps often lead to attacks.", when: "Right in no case alone." }
+    - { id: d, text: "Which ways in were possible", correct: true, why: "It narrows down where to look in the logs." }
+  explanation: "With login data, it is even more useful: it lists installed programs and versions. Compare it with an older scan: what is new? A web shell or a new service can be noticed in this way."
+  clues: ["contribute", "last week's scan"]
+  misconception: scan-shows-attack
+  refs: [comptia-sy0-701]
+- id: q-4.9-032
+  topics: [4.9/data-sources/dashboards]
+  lesson: 4.9-data-sources#dashboards
+  style: troubleshooting
+  difficulty: 3
+  seconds: 60
+  stem: "A dashboard shows \"Events today: 0\" for a busy firewall. What is the MOST likely explanation?"
+  choices:
+    - { id: a, text: "No logs are arriving", correct: true, why: "A busy firewall always has events." }
+    - { id: b, text: "There were no attacks today", why: "Even permitted connections would be events.", tempting: "Zero looks peaceful.", when: "Right for a tile that shows confirmed incidents." }
+    - { id: c, text: "The firewall blocks everything", why: "Blocked connections would be recorded too.", tempting: "It would be very strict.", when: "Right in no case." }
+    - { id: d, text: "The dashboard counts only tomorrow", why: "This makes no sense technically.", tempting: "Time zones cause mistakes.", when: "Right for a wrong time zone in part." }
+  explanation: "Zero is often the most suspicious number. So each source should have a tile \"last message received\", and an alert if this is longer ago than usual."
+  clues: ["busy", "0"]
+  misconception: one-log-is-enough
+  refs: [comptia-sy0-701]
+- id: q-4.9-033
+  topics: [4.9/data-sources/packet-captures]
+  lesson: 4.9-data-sources#packet-captures
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "An investigation needs the content of a transfer, and not only its size. The connection used unencrypted FTP, and a recording exists. What can you obtain from it?"
+  choices:
+    - { id: a, text: "Only sender and recipient", why: "This is what flow data would show.", tempting: "Recordings are often encrypted.", when: "Right for encrypted connections, roughly." }
+    - { id: b, text: "The transferred file itself, with user name and password", correct: true, why: "FTP transmits everything in readable form." }
+    - { id: c, text: "Nothing, recordings contain only times", why: "They contain complete packets.", tempting: "Logs contain times.", when: "Right in no case." }
+    - { id: d, text: "The disk of the attacker", why: "Only what went over the line was recorded.", tempting: "It would be useful.", when: "Right in no case." }
+  explanation: "With encrypted connections, you would see addresses, sizes, times, certificates and names, but no content. Recordings are large and sensitive, so store them only for a short time and with protection."
+  clues: ["unencrypted FTP", "content"]
+  misconception: one-log-is-enough
+  refs: [comptia-sy0-701]
+- id: q-4.9-034
+  topics: [4.9/log-data/firewall-logs, 4.9/data-sources]
+  lesson: 4.9-log-data#firewall-logs
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  stem: "Firewall (UTC): download at 18:20. Laptop (local time, UTC−4): program started at 14:19. In which relation do they stand?"
+  choices:
+    - { id: a, text: "Four hours lie in between", why: "The time zones were not taken into account.", tempting: "The numbers differ by about four.", when: "Right if both were in the same time zone." }
+    - { id: b, text: "The download came one minute before the program", why: "18:20 UTC is 14:20 local time, so it was later.", tempting: "The difference is one minute.", when: "Right in no case." }
+    - { id: c, text: "The program started one minute before the download", correct: true, why: "14:19 local time is 18:19 UTC." }
+    - { id: d, text: "They have nothing to do with each other", why: "One minute apart is a strong hint of a connection.", tempting: "Logs come from two devices.", when: "Right with a larger distance." }
+  explanation: "Convert everything to UTC first, and write down the conversion. Pay attention to daylight saving time: on the day of the change, one hour exists twice."
+  clues: ["UTC", "UTC−4"]
+  misconception: time-zones-ignored
+  refs: [comptia-sy0-701]

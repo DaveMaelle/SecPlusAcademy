@@ -13,7 +13,9 @@ Difficulty comes from reasoning, never from trivia or unclear wording.
 
 The levels are the author's judgment. They have not been calibrated against the CompTIA exam.
 
-Every question has: id, topics, lesson link, style, level, expected time, explanation, clues, the misconception it tests and sources. **Every wrong choice** says why it is wrong here, why it is tempting, and when it would be right. If you cannot write the last one, the choice is too weak.
+Every question has: id, topics, lesson link, style, level, expected time, explanation, clues, the misconception it tests and sources. **Every wrong choice** says why it is wrong here, why it is tempting, and when it would be right. If you cannot write the last one, look for a better choice. Only where a wrong action is typical and still never right (such as deleting evidence) write "Right in no case." The app then leaves this line out.
+
+An objective can have several files: `4.6.yaml`, `4.6-b.yaml`. Numbers continue across them.
 
 Before saving a question, try to defend a second answer. If you can, change the scenario. Say how many answers to choose, in capitals, when there is more than one.
 

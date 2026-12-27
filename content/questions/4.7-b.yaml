@@ -1,0 +1,259 @@
+- id: q-4.7-025
+  topics: [4.7/use-cases-of-automation-and-scripting, 4.7/use-cases-of-automation-and-scripting/user-provisioning]
+  lesson: 4.7-use-cases#use-cases-of-automation-and-scripting
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "Creating an account takes 25 minutes, and 60 new employees a month start. 1 in 10 accounts receives too many rights by mistake. What is the MAIN reason for automating this?"
+  choices:
+    - { id: a, text: "Fewer employees in the IT department", why: "The goal is better work, and not fewer people.", tempting: "25 hours a month are saved.", when: "Right as a question of cost only." }
+    - { id: b, text: "Fewer mistakes in the rights", correct: true, why: "Every new account receives exactly the rights of its role." }
+    - { id: c, text: "A more beautiful welcome page", why: "It has nothing to do with rights.", tempting: "New employees like it.", when: "Right in no case." }
+    - { id: d, text: "Less electricity", why: "The effect would be negligible.", tempting: "Scripts are efficient.", when: "Right in no case." }
+  explanation: "60 × 25 minutes are 25 hours a month, which is a good side effect. For security, sameness counts: no \"copy the account of Mr. Meyer\", which brings his old rights along."
+  clues: ["1 in 10", "too many rights"]
+  misconception: automate-broken-process
+  refs: [comptia-sy0-701]
+- id: q-4.7-026
+  topics: [4.7/use-cases-of-automation-and-scripting/resource-provisioning, 4.7/benefits/standard-infrastructure-configurations]
+  lesson: 4.7-use-cases#resource-provisioning
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  stem: "A team describes servers, networks and rules in files that are checked by a second person before they take effect. Which advantage does this have over clicking?"
+  choices:
+    - { id: a, text: "Mistakes are no longer possible", why: "A wrong line creates 80 wrong servers.", tempting: "Files look exact.", when: "Right in no case." }
+    - { id: b, text: "Nobody has to understand networks any more", why: "Whoever writes the files needs this knowledge.", tempting: "Templates make a lot easier.", when: "Right in no case." }
+    - { id: c, text: "Every change is visible and can be undone", correct: true, why: "The files show who changed what and when." }
+    - { id: d, text: "The servers become faster", why: "Their speed does not depend on how they were created.", tempting: "The creation is faster.", when: "Right for the time until they are ready." }
+  explanation: "This is infrastructure as code. The most important word is \"checked\": one mistake is multiplied, but so is one good review. Test changes first in an environment of their own."
+  clues: ["files", "checked by a second person"]
+  misconception: script-is-done
+  refs: [comptia-sy0-701]
+- id: q-4.7-027
+  topics: [4.7/use-cases-of-automation-and-scripting/guard-rails]
+  lesson: 4.7-use-cases#guard-rails
+  style: comparison
+  difficulty: 4
+  seconds: 90
+  stem: "Solution 1: Each request for a server is approved by the security team, on average after 3 days. Solution 2: Anybody may create servers, but unencrypted disks and public addresses are refused automatically. What is solution 2?"
+  choices:
+    - { id: a, text: "An escalation", why: "This passes something on to the next higher level.", tempting: "Something is stopped there too.", when: "Right for an alert that nobody accepts." }
+    - { id: b, text: "A single point of failure", why: "It is a rule, and not a part on which everything depends.", tempting: "The rule is central.", when: "Right for an automation server without a replacement." }
+    - { id: c, text: "Technical debt", why: "This would be a quick solution that causes work later.", tempting: "It was introduced to save time.", when: "Right for makeshifts." }
+    - { id: d, text: "A guard rail", correct: true, why: "It gives freedom within fixed limits, without waiting." }
+  explanation: "With solution 1, people look for detours. With solution 2, the safe way is the quickest one. Exceptions remain possible, but then with a person who looks at them."
+  clues: ["refused automatically", "Anybody may"]
+  misconception: guard-rail-vs-gate
+  refs: [comptia-sy0-701]
+- id: q-4.7-028
+  topics: [4.7/use-cases-of-automation-and-scripting/security-groups]
+  lesson: 4.7-use-cases#security-groups
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  stem: "An automation adds employees to groups by their job title. After the personnel department renamed \"Clerk\" to \"Specialist\", 90 people lost their access. What should be improved?"
+  choices:
+    - { id: a, text: "An alert when unusually many rights change", correct: true, why: "The system would have stopped and asked before 90 people were locked out." }
+    - { id: b, text: "Assign all groups by hand again", why: "The old mistakes and delays would return.", tempting: "People would have noticed it.", when: "Right for a few special cases." }
+    - { id: c, text: "Forbid the personnel department to change titles", why: "The department has good reasons for new titles.", tempting: "The change was the trigger.", when: "Right in no case." }
+    - { id: d, text: "Give everybody all groups", why: "Then nobody would lose anything, but there would be no protection.", tempting: "The complaints would stop.", when: "Right in no case." }
+  explanation: "Use a stable identifier for the role and not a text that somebody can rename. And a limit: more than 10 changes at once need a confirmation."
+  clues: ["renamed", "90 people"]
+  misconception: automate-broken-process
+  refs: [comptia-sy0-701]
+- id: q-4.7-029
+  topics: [4.7/use-cases-of-automation-and-scripting/ticket-creation, 4.7/use-cases-of-automation-and-scripting/escalation]
+  lesson: 4.7-use-cases#ticket-creation
+  style: control-selection
+  difficulty: 3
+  seconds: 75
+  stem: "Alerts create tickets automatically. On Saturday, a critical ticket lay unread for 31 hours. What is missing?"
+  choices:
+    - { id: a, text: "More tickets for the same alert", why: "Nobody read the first one either.", tempting: "Repetition attracts attention.", when: "Right in no case." }
+    - { id: b, text: "Escalation to the on-call person", correct: true, why: "If nobody accepts it, the next one must be called." }
+    - { id: c, text: "A different color for tickets", why: "Nobody was looking at the list on Saturday.", tempting: "Critical ones should be noticeable.", when: "Right as an addition during the day." }
+    - { id: d, text: "Deleting old tickets", why: "The alert would disappear unread.", tempting: "The list would be shorter.", when: "Right in no case." }
+  explanation: "Good chains: 5 minutes by app, then a call, then the replacement, then the manager. Test it once a month, including the telephone numbers."
+  clues: ["unread for 31 hours", "Saturday"]
+  misconception: full-auto-response
+  refs: [comptia-sy0-701]
+- id: q-4.7-030
+  topics: [4.7/use-cases-of-automation-and-scripting/enabling-disabling-services-and-access]
+  lesson: 4.7-use-cases#enabling-and-disabling-services-and-access
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "A service provider needs access once a month for two hours. Today, his account is always active. Which automation is BEST?"
+  choices:
+    - { id: a, text: "Send a reminder to switch it off by hand", why: "Such a reminder is overlooked at some time.", tempting: "Reminders help people.", when: "Right as a makeshift." }
+    - { id: b, text: "Change the password once a year", why: "The account would remain active for 8,760 hours.", tempting: "Changes sound secure.", when: "Right in no case here." }
+    - { id: c, text: "Activate it on approval, and deactivate it after two hours", correct: true, why: "It exists only when it is needed." }
+    - { id: d, text: "Leave it active, and write a log", why: "You would see an attack, but not prevent it.", tempting: "Monitoring is good.", when: "Right as an addition." }
+  explanation: "From 720 hours a month to 2: the time in which a stolen password is useful shrinks by more than 99%. In addition, record the session and demand a second factor."
+  clues: ["two hours a month", "always active"]
+  misconception: full-auto-response
+  refs: [comptia-sy0-701]
+- id: q-4.7-031
+  topics: [4.7/use-cases-of-automation-and-scripting/continuous-integration-and-testing]
+  lesson: 4.7-use-cases#continuous-integration-and-testing
+  style: config-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nbuild -> unit tests -> secret scan -> dependency check -> deploy\n                         FAILED: 1 private key found\n                         \"allow_failure: true\"\n```"
+  stem: "What happens to this version, and what is wrong?"
+  choices:
+    - { id: a, text: "It is stopped, and everything is right", why: "The setting permits exactly the opposite.", tempting: "FAILED sounds like stopping.", when: "Right with allow_failure: false." }
+    - { id: b, text: "The key is removed automatically", why: "The tool only finds the key, and does not remove it.", tempting: "Some tools do correct things.", when: "Right in no case here." }
+    - { id: c, text: "The unit tests are repeated", why: "They had been successful before.", tempting: "Something has failed.", when: "Right for an unstable test." }
+    - { id: d, text: "It is deployed although a key was found", correct: true, why: "\"allow_failure: true\" turns the check into a mere remark." }
+  explanation: "Set the check to blocking. Withdraw the key at once: it is in the history of the repository, even if somebody deletes the line. Checks that nobody has to obey are decoration."
+  clues: ["allow_failure: true", "private key"]
+  misconception: guard-rail-vs-gate
+  refs: [comptia-sy0-701]
+- id: q-4.7-032
+  topics: [4.7/use-cases-of-automation-and-scripting/integrations-and-application-programming-interfaces]
+  lesson: 4.7-use-cases#integrations-and-application-programming-interfaces
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "The ticket system is to block addresses on the firewall through its interface. Which access for it is BEST?"
+  choices:
+    - { id: a, text: "An account of its own that may only change one block list", correct: true, why: "If the ticket system is hacked, nobody can open the firewall." }
+    - { id: b, text: "The administrator account of the firewall", why: "The ticket system could then change everything.", tempting: "It works immediately.", when: "Right in no case." }
+    - { id: c, text: "No login, because both are internal", why: "Anybody in the network could change the firewall.", tempting: "Internal sounds trustworthy.", when: "Right in no case." }
+    - { id: d, text: "The account of the employee who set it up", why: "It stops working when he leaves, and has too many rights.", tempting: "It is practical.", when: "Right in no case." }
+  explanation: "In addition: keep the key in a secrets store, permit it only from the address of the ticket system, limit the number of requests, and exclude your own important addresses from being blocked."
+  clues: ["block addresses", "interface"]
+  misconception: api-key-in-code
+  refs: [comptia-sy0-701]
+- id: q-4.7-033
+  topics: [4.7/benefits, 4.7/benefits/reaction-time]
+  lesson: 4.7-benefits-and-limits#benefits
+  style: calculation
+  difficulty: 4
+  seconds: 90
+  stem: "Ransomware encrypts 900 files a minute. By hand, isolation takes 22 minutes, and automatically 20 seconds. How many files does automation save?"
+  choices:
+    - { id: a, text: "About 19,800", why: "The 300 files in the first 20 seconds were forgotten.", tempting: "This is the number without automation.", when: "Right for the loss by hand." }
+    - { id: b, text: "About 19,500", correct: true, why: "22 × 900 = 19,800, minus 300 in 20 seconds." }
+    - { id: c, text: "300", why: "This is the number lost in spite of automation.", tempting: "It is an intermediate result.", when: "Right for the remaining loss." }
+    - { id: d, text: "About 1,950", why: "One zero was lost here in the calculation.", tempting: "The digits look right.", when: "Right in no case." }
+  explanation: "For clear cases on ordinary computers, automatic isolation is worthwhile. For servers of the clinic or the cash registers, a person should confirm it, because a false alarm would cost more there."
+  clues: ["900 a minute", "22 minutes", "20 seconds"]
+  misconception: full-auto-response
+  refs: [comptia-sy0-701]
+- id: q-4.7-034
+  topics: [4.7/benefits/enforcing-baselines, 4.7/benefits/efficiency-time-saving]
+  lesson: 4.7-benefits-and-limits#enforcing-baselines
+  style: best-answer
+  difficulty: 3
+  seconds: 60
+  stem: "A script checks 400 servers each night against the baseline and corrects deviations. What can a person NOT leave to it?"
+  choices:
+    - { id: a, text: "Reading 400 configurations", why: "This is exactly the strength of a script.", tempting: "It sounds like demanding work.", when: "Right for the script." }
+    - { id: b, text: "Repeating the check each night", why: "It does this more reliably than any person.", tempting: "Night work is tiring.", when: "Right for the script." }
+    - { id: c, text: "Deciding whether the baseline is still right", correct: true, why: "The script enforces what it was given, even if it is outdated." }
+    - { id: d, text: "Writing a list of deviations", why: "It creates it as a by-product.", tempting: "Lists need care.", when: "Right for the script." }
+  explanation: "Automation takes over repetition, and people take over judgment. So plan an hour a month in which somebody looks at the exceptions and the rules themselves."
+  clues: ["NOT leave to it"]
+  misconception: script-is-done
+  refs: [comptia-sy0-701]
+- id: q-4.7-035
+  topics: [4.7/benefits/scaling-in-a-secure-manner]
+  lesson: 4.7-benefits-and-limits#scaling-in-a-secure-manner
+  style: scenario
+  difficulty: 4
+  seconds: 90
+  stem: "A video service starts 200 additional servers during a final match. All of them come from an image that was last updated 14 months ago. What is the problem?"
+  choices:
+    - { id: a, text: "200 servers are always too many", why: "The number fits the demand during the match.", tempting: "Large numbers seem risky.", when: "Right for costs at most." }
+    - { id: b, text: "The image should have been older", why: "An older image would have even more gaps.", tempting: "Proven versions are stable.", when: "Right in no case." }
+    - { id: c, text: "Scaling is impossible in the cloud", why: "This is one of its most important advantages.", tempting: "It requires preparation.", when: "Right in no case." }
+    - { id: d, text: "It multiplies old gaps by 200", correct: true, why: "Fast growth is secure only if the template is up to date." }
+  explanation: "Build the image anew every week, check it with a scan, and permit only checked images to be started. Then every new server is born with today's patches."
+  clues: ["14 months ago", "200"]
+  misconception: guard-rail-vs-gate
+  refs: [comptia-sy0-701]
+- id: q-4.7-036
+  topics: [4.7/benefits/employee-retention, 4.7/benefits/workforce-multiplier]
+  lesson: 4.7-benefits-and-limits#employee-retention
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  stem: "Two analysts protect 3,000 devices. A platform now answers 80% of the routine alerts by itself. Which TWO effects are to be expected?"
+  select: 2
+  choices:
+    - { id: a, text: "They have time for difficult cases", correct: true, why: "Routine no longer fills the day." }
+    - { id: b, text: "They can cover more devices than before", correct: true, why: "The same people achieve several times as much." }
+    - { id: c, text: "They become superfluous", why: "The remaining 20% are the difficult ones, and rules need care.", tempting: "Much of the work disappears.", when: "Right in no case." }
+    - { id: d, text: "There are no more incidents", why: "The platform reacts, and does not prevent every attack.", tempting: "Quick reactions reduce damage.", when: "Right in no case." }
+    - { id: e, text: "Their passwords become longer", why: "It has nothing to do with automation.", tempting: "It would be desirable.", when: "Right in no case." }
+  explanation: "The first is called employee retention, because interesting work keeps people. The second is called workforce multiplier. Neither works if nobody maintains the rules."
+  clues: ["80% of the routine", "TWO"]
+  misconception: automation-replaces-people
+  refs: [comptia-sy0-701]
+- id: q-4.7-037
+  topics: [4.7/other-considerations, 4.7/other-considerations/cost]
+  lesson: 4.7-benefits-and-limits#other-considerations
+  style: calculation
+  difficulty: 4
+  seconds: 90
+  stem: "An automation costs $30,000 to build and $9,000 a year to maintain. It saves $24,000 a year. After how many years has it paid for itself?"
+  choices:
+    - { id: a, text: "1.25 years", why: "The maintenance was forgotten here.", tempting: "30,000 ÷ 24,000 is calculated quickly.", when: "Right without running costs." }
+    - { id: b, text: "2 years", correct: true, why: "It saves 24,000 − 9,000 = $15,000 net a year, and 30,000 ÷ 15,000 = 2." }
+    - { id: c, text: "3.3 years", why: "Here, the building costs were divided by the maintenance.", tempting: "Both numbers are in the question.", when: "Right in no case." }
+    - { id: d, text: "Never", why: "It saves more each year than the maintenance costs.", tempting: "Automation is often underestimated.", when: "Right if maintenance were more expensive than the benefit." }
+  explanation: "The running costs are the item that is most often forgotten: updates, changed interfaces, training a second person. Security benefits, such as shorter reaction times, come in addition."
+  clues: ["to build", "a year to maintain"]
+  misconception: automation-replaces-people
+  refs: [comptia-sy0-701]
+- id: q-4.7-038
+  topics: [4.7/other-considerations/complexity, 4.7/other-considerations/ongoing-supportability]
+  lesson: 4.7-benefits-and-limits#complexity
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  stem: "The only person who understands the automation has given notice. It consists of 31 scripts in 4 languages. What should be done in his last four weeks FIRST?"
+  choices:
+    - { id: a, text: "Have him write 10 further scripts", why: "It would enlarge the problem even more.", tempting: "He is still there.", when: "Right in no case." }
+    - { id: b, text: "Switch off all the scripts on his last day", why: "Accounts and firewall rules depend on them.", tempting: "Then nothing unknown would be running.", when: "Right in no case without a replacement." }
+    - { id: c, text: "Write down purpose and dependencies, and train a second person", correct: true, why: "Without this knowledge, nobody can correct or safely stop anything." }
+    - { id: d, text: "Hope that nothing changes", why: "Interfaces change all the time.", tempting: "It has been running well so far.", when: "Right in no case." }
+  explanation: "After that: reduce to one language, delete what is superfluous, manage versions, add tests. For every automation, there should be two people who can explain it, and a way of doing the task by hand."
+  clues: ["only person", "31 scripts"]
+  misconception: script-is-done
+  refs: [comptia-sy0-701]
+- id: q-4.7-039
+  topics: [4.7/other-considerations/single-point-of-failure]
+  lesson: 4.7-benefits-and-limits#single-point-of-failure
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "The automation platform is down. Nobody can create accounts, block departing employees or isolate computers. What should have been prepared?"
+  choices:
+    - { id: a, text: "A longer contract with the manufacturer", why: "It does not help on the day of the failure.", tempting: "Contracts give security.", when: "Right for support times." }
+    - { id: b, text: "Automating more tasks as well", why: "Even more would then have failed.", tempting: "Automation had proved itself.", when: "Right in no case." }
+    - { id: c, text: "A poster with the logo of the platform", why: "It has no influence on failures.", tempting: "People would know it.", when: "Right in no case." }
+    - { id: d, text: "A practiced way by hand, and a second instance", correct: true, why: "The most important actions must work without the platform." }
+  explanation: "Write emergency instructions for the three most important actions, store them outside the platform, and practice them once every six months. Protect the platform itself like a domain controller."
+  clues: ["down", "nobody can"]
+  misconception: script-is-done
+  refs: [comptia-sy0-701]
+- id: q-4.7-040
+  topics: [4.7/other-considerations/technical-debt]
+  lesson: 4.7-benefits-and-limits#technical-debt
+  style: scenario
+  difficulty: 3
+  seconds: 75
+  stem: "\"We'll leave the old interface running for the time being and clean it up later.\" Three years later, it still works without encryption, and 12 systems depend on it. What is this called?"
+  choices:
+    - { id: a, text: "Technical debt", correct: true, why: "Time was saved back then, and has to be paid back now with interest." }
+    - { id: b, text: "A guard rail", why: "This is a limit that prevents something dangerous.", tempting: "Both concern technical rules.", when: "Right for automatic limits." }
+    - { id: c, text: "A recovery point objective", why: "It says how much data may be lost.", tempting: "Time appears in both.", when: "Right for backups." }
+    - { id: d, text: "Scaling", why: "The number of dependent systems grew, but this is not what is meant.", tempting: "12 systems came to depend on it.", when: "Right for growth with demand." }
+  explanation: "Write such debts down like others: what, why, since when, who repays it by when? What is on a list with a date gets done sooner than what everybody \"knows\"."
+  clues: ["clean it up later", "Three years later"]
+  misconception: script-is-done
+  refs: [comptia-sy0-701]

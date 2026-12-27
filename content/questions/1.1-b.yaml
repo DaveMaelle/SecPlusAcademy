@@ -1,0 +1,112 @@
+- id: q-1.1-013
+  topics: [1.1/categories, 1.1/categories/technical, 1.1/categories/managerial, 1.1/categories/operational, 1.1/categories/physical]
+  lesson: 1.1-control-categories#the-four-categories
+  style: comparison
+  difficulty: 2
+  seconds: 60
+  stem: "Firewall rule, risk assessment, awareness training, fence: which order of categories is right?"
+  choices:
+    - { id: a, text: "Physical, operational, managerial, technical", why: "This is exactly the reverse order.", tempting: "All four words are correct.", when: "Right for the reverse list." }
+    - { id: b, text: "Technical, managerial, operational, physical", correct: true, why: "Each one is carried out by something different: system, management, people, building." }
+    - { id: c, text: "Technical, operational, managerial, physical", why: "Risk assessment and training were swapped.", tempting: "The two in the middle are easy to mix up.", when: "Right in no case." }
+    - { id: d, text: "Preventive, detective, corrective, deterrent", why: "These are types, and not categories.", tempting: "Types belong to the same objective.", when: "Right for the question of what a control does." }
+  explanation: "Category: who or what carries it out? Type: what does it achieve? Every control has one of each, for example a fence: physical and preventive."
+  clues: ["order of categories"]
+  misconception: category-vs-type
+  refs: [comptia-sy0-701]
+- id: q-1.1-014
+  topics: [1.1/control-types, 1.1/control-types/preventive, 1.1/control-types/detective, 1.1/control-types/corrective]
+  lesson: 1.1-control-types#the-timeline-of-an-incident
+  style: scenario
+  difficulty: 3
+  seconds: 75
+  stem: "In one night: (1) a lock keeps a burglar out at the front, (2) a sensor at the back reports him, (3) the glazier replaces the window. Which types of control are these?"
+  choices:
+    - { id: a, text: "Detective, preventive, corrective", why: "The first two are swapped in this answer.", tempting: "Both have to do with the burglar.", when: "Right in no case." }
+    - { id: b, text: "Preventive, corrective, detective", why: "The sensor repairs nothing, and the glazier notices nothing.", tempting: "The first one is correct.", when: "Right in no case." }
+    - { id: c, text: "Preventive, detective, corrective", correct: true, why: "The first prevents, the second notices, and the third repairs." }
+    - { id: d, text: "Deterrent, directive, compensating", why: "Nobody was scared off or given instructions.", tempting: "These are types too.", when: "Right for a sign or a rule." }
+  explanation: "Read which moment is described: before, during or after? And remember that one device can have two types: a camera deters and detects."
+  clues: ["keeps out", "reports", "replaces"]
+  misconception: detective-vs-preventive
+  refs: [comptia-sy0-701]
+- id: q-1.1-015
+  topics: [1.1/control-types/deterrent, 1.1/categories/physical]
+  lesson: 1.1-control-types#deterrent-controls
+  style: best-answer
+  difficulty: 3
+  seconds: 60
+  stem: "A company puts up an empty camera housing with a red light. Which type of control is it, and what can it NOT do?"
+  choices:
+    - { id: a, text: "Detective, and it does not deter", why: "Without a camera inside, nothing can be noticed.", tempting: "Real cameras are detective.", when: "Right for a real camera, in part." }
+    - { id: b, text: "Preventive, and it does not work at night", why: "It does not stop anybody physically.", tempting: "It is meant to prevent burglaries.", when: "Right for a lock." }
+    - { id: c, text: "Corrective, and it repairs nothing", why: "Nothing was damaged and restored.", tempting: "The second half is correct.", when: "Right in no case." }
+    - { id: d, text: "Deterrent, and it records nothing", correct: true, why: "It works only as long as somebody believes in it." }
+  explanation: "After an incident, you stand there without a picture. If a dummy is found out, the effect is gone. Employees should also not feel protected by it."
+  clues: ["empty housing", "NOT"]
+  misconception: deterrent-vs-preventive
+  refs: [comptia-sy0-701]
+- id: q-1.1-016
+  topics: [1.1/control-types/compensating]
+  lesson: 1.1-control-types#compensating-controls
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "A rule demands that two people approve each payment. In a branch with only one employee, this is impossible. Which measure is a suitable compensating control?"
+  choices:
+    - { id: a, text: "The head office checks each payment on the same day", correct: true, why: "It pursues the same goal in a different way." }
+    - { id: b, text: "The employee approves twice", why: "One person twice is not a second person.", tempting: "Formally, there are two approvals.", when: "Right in no case." }
+    - { id: c, text: "The rule is deleted for everybody", why: "Protection would disappear in all branches.", tempting: "The conflict would be solved.", when: "Right in no case." }
+    - { id: d, text: "The branch gets a new sign", why: "It has nothing to do with payments.", tempting: "Signs are controls too.", when: "Right as a deterrent elsewhere." }
+  explanation: "A compensating control has to be about as strong, documented, and approved. Ask: which danger was the original rule meant for? Here, one person who makes a mistake or cheats."
+  clues: ["impossible", "same goal"]
+  misconception: compensating-vs-corrective
+  refs: [comptia-sy0-701]
+- id: q-1.1-017
+  topics: [1.1/control-types/directive, 1.1/categories/managerial]
+  lesson: 1.1-control-types#directive-controls
+  style: scenario
+  difficulty: 2
+  seconds: 45
+  stem: "\"Visitors must register at the reception and wear a badge.\" Which type of control is this sentence?"
+  choices:
+    - { id: a, text: "Preventive", why: "The sentence itself stops nobody.", tempting: "It is supposed to prevent something.", when: "Right for a locked door." }
+    - { id: b, text: "Directive", correct: true, why: "It tells people what they have to do." }
+    - { id: c, text: "Detective", why: "It does not report anybody who ignores it.", tempting: "Visitors become visible.", when: "Right for a visitor log that is evaluated." }
+    - { id: d, text: "Corrective", why: "It does not repair anything after an event.", tempting: "Rules improve behavior.", when: "Right for restoring something." }
+  explanation: "Directive controls work only if people know and follow them. So they need helpers: a reception that asks, and doors that open only with a badge."
+  clues: ["must register"]
+  misconception: directive-vs-preventive
+  refs: [comptia-sy0-701]
+- id: q-1.1-018
+  topics: [1.1/control-types/detective, 1.1/categories/operational]
+  lesson: 1.1-control-types#detective-controls
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "A company wants to notice within a day if an administrator misuses his rights. It has a log of all actions. What makes a real detective control out of it?"
+  choices:
+    - { id: a, text: "A larger storage space for the log", why: "More space does not notice anything.", tempting: "Logs grow quickly.", when: "Right for a longer retention." }
+    - { id: b, text: "The administrator checks himself", why: "He would hardly report his own misuse.", tempting: "He understands the log best.", when: "Right in no case." }
+    - { id: c, text: "A person outside his team who reviews it daily", correct: true, why: "Only the review notices something. Independence matters here." }
+    - { id: d, text: "A sign saying that logging takes place", why: "This is a deterrent, and not detection.", tempting: "It can prevent misuse.", when: "Right as an addition." }
+  explanation: "An automatic alert for certain actions (rights changed, log cleared, access at night) relieves the person. A log that nobody reads is only a file."
+  clues: ["notice within a day"]
+  misconception: managerial-vs-operational
+  refs: [comptia-sy0-701]
+- id: q-1.1-019
+  topics: [1.1/control-types/corrective, 1.1/categories/technical]
+  lesson: 1.1-control-types#corrective-controls
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  stem: "After an attack, a server was restored from a backup. A week later, it was attacked in the same way. Which statement is correct?"
+  choices:
+    - { id: a, text: "The backup is a preventive control and has failed", why: "Backups do not prevent attacks.", tempting: "They belong to good protection.", when: "Right in no case." }
+    - { id: b, text: "Detective controls would have been superfluous", why: "They could have shortened the time until discovery.", tempting: "The attack was noticed, after all.", when: "Right in no case." }
+    - { id: c, text: "A deterrent control would have closed the gap", why: "Deterrence does not close any gap.", tempting: "It could have scared somebody off.", when: "Right in no case." }
+    - { id: d, text: "The corrective control worked, but the cause remained", correct: true, why: "Restoring brings back the old gap as well." }
+  explanation: "After correcting comes improving: close the gap (preventive), and set an alert for this pattern (detective). A single type of control is never enough."
+  clues: ["restored", "in the same way"]
+  misconception: compensating-vs-corrective
+  refs: [comptia-sy0-701]

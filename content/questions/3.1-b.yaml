@@ -1,0 +1,340 @@
+- id: q-3.1-037
+  topics: [3.1/architecture-and-infrastructure-concepts/cloud/responsibility-matrix, 3.1/architecture-and-infrastructure-concepts/cloud]
+  lesson: 3.1-cloud-and-deployment-models#responsibility-matrix
+  style: comparison
+  difficulty: 4
+  seconds: 90
+  stem: "A company uses a platform on which it uploads only its own program (PaaS). A gap is found in the operating system, and another in the program. Who corrects what?"
+  choices:
+    - { id: a, text: "The company both", why: "This would be true with rented servers for the most part.", tempting: "The company is responsible for its service.", when: "Right for IaaS." }
+    - { id: b, text: "The provider the system, the company the program", correct: true, why: "With PaaS, the border lies between platform and application." }
+    - { id: c, text: "The provider both", why: "He does not know and does not maintain the company's code.", tempting: "The provider looks after a lot.", when: "Right for SaaS." }
+    - { id: d, text: "The company the system, the provider the program", why: "It is exactly the other way round here.", tempting: "Both share the work.", when: "Right in no case." }
+  explanation: "Keep a table per service: hardware, virtualization, operating system, platform, application, accounts, data. For each line, one name. Lines without a name are the dangerous ones."
+  clues: ["uploads only its own program", "PaaS"]
+  misconception: service-model-mixup
+  refs: [comptia-sy0-701]
+- id: q-3.1-038
+  topics: [3.1/architecture-and-infrastructure-concepts/cloud/hybrid-considerations]
+  lesson: 3.1-cloud-and-deployment-models#hybrid-considerations
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  stem: "After a company connected its data center with the cloud, a virus from a test server in the cloud reached the file server in the data center. What was missing?"
+  choices:
+    - { id: a, text: "A faster line", why: "Speed would only have helped the virus.", tempting: "Hybrid connections need bandwidth.", when: "Right for slow applications." }
+    - { id: b, text: "A second cloud provider", why: "The same mistake would exist twice.", tempting: "Several providers sound more secure.", when: "Right for the failure of a provider." }
+    - { id: c, text: "Rules between the two parts", correct: true, why: "The connection was treated like one single trusted network." }
+    - { id: d, text: "Encryption of the line", why: "It protects against listening in, and not against infected systems at the ends.", tempting: "Encryption is necessary all the same.", when: "Right against eavesdropping." }
+  explanation: "Treat the cloud like a location of its own: a firewall in between, only necessary connections, the same monitoring and patch rules on both sides, and test systems in a separate network."
+  clues: ["test server in the cloud", "connected"]
+  misconception: data-always-provider
+  refs: [comptia-sy0-701]
+- id: q-3.1-039
+  topics: [3.1/architecture-and-infrastructure-concepts/cloud/third-party-vendors]
+  lesson: 3.1-cloud-and-deployment-models#third-party-vendors
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "A company wants to install a security tool from a cloud marketplace. It demands the right \"read and change all resources\". What do you do?"
+  choices:
+    - { id: a, text: "Agree, because the marketplace checks everything", why: "Marketplaces check little, and mostly formalities.", tempting: "The tool is offered officially.", when: "Right in no case." }
+    - { id: b, text: "Install it in the production account for a test", why: "A test with full rights in production is the worst place.", tempting: "One sees real results.", when: "Right in no case." }
+    - { id: c, text: "Do without all tools from third parties", why: "Many are useful, and the question is how they are connected.", tempting: "It would reduce the risk.", when: "Right for tools without a benefit." }
+    - { id: d, text: "Clarify what it needs, and grant only this", correct: true, why: "A hacked manufacturer would otherwise control the entire account." }
+  explanation: "For monitoring, reading is usually sufficient. Use a role of its own with an expiry date, watch its actions, and find out how to get rid of it again completely."
+  clues: ["read and change all resources"]
+  misconception: data-always-provider
+  refs: [comptia-sy0-701]
+- id: q-3.1-040
+  topics: [3.1/architecture-and-infrastructure-concepts/infrastructure-as-code]
+  lesson: 3.1-cloud-and-deployment-models#infrastructure-as-code-iac
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nplan:  ~ security_group.web   ingress 22  \"10.0.0.0/8\" -> \"0.0.0.0/0\"\n       ~ instance.web         tag \"owner\" -> \"m.diaz\"\n       2 to change, 0 to destroy\n```"
+  stem: "Somebody asks for your approval for this change. What do you say?"
+  choices:
+    - { id: a, text: "Refuse, because port 22 would be open to the whole world", correct: true, why: "0.0.0.0/0 means every address on the internet." }
+    - { id: b, text: "Approve, because nothing is destroyed", why: "Changing a rule can be more dangerous than deleting something.", tempting: "0 to destroy is reassuring.", when: "Right without the first line." }
+    - { id: c, text: "Approve, because only a tag is changed", why: "The first line changes a firewall rule.", tempting: "The second line is harmless.", when: "Right for the second line alone." }
+    - { id: d, text: "Refuse, because tags must not be changed", why: "Tags with owners are useful and may change.", tempting: "Every change should be questioned.", when: "Right in no case." }
+  explanation: "This is precisely what the review before applying is for. Ask what the person needs, for example access from home, and suggest the VPN. A guard rail should refuse such rules automatically."
+  clues: ["0.0.0.0/0", "ingress 22"]
+  misconception: iac-needs-no-review
+  refs: [comptia-sy0-701]
+- id: q-3.1-041
+  topics: [3.1/architecture-and-infrastructure-concepts/serverless]
+  lesson: 3.1-cloud-and-deployment-models#serverless
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  stem: "A serverless function processes uploaded pictures. Overnight, the bill rises from $20 to $6,400. What happened MOST likely, and what helps?"
+  choices:
+    - { id: a, text: "The server is broken, and a restart helps", why: "The customer has no server to restart.", tempting: "Failures cause costs too.", when: "Right for your own servers." }
+    - { id: b, text: "Mass calls, and a limit helps", correct: true, why: "The function grows with every request, and each call costs money." }
+    - { id: c, text: "Hard disks are full, and cleaning up helps", why: "Storage does not cost 300 times as much overnight.", tempting: "Pictures need storage.", when: "Right for slowly rising costs." }
+    - { id: d, text: "The provider has made a mistake, and waiting helps", why: "Costs continue to rise while you wait.", tempting: "Bills can be wrong.", when: "Right after examining the logs." }
+  explanation: "This is called denial of wallet: the attacker does not cause a failure, but costs. Protection: login before the call, a limit per user, an upper limit for parallel calls, and a budget alert."
+  clues: ["$20 to $6,400", "serverless"]
+  misconception: serverless-no-servers
+  refs: [comptia-sy0-701]
+- id: q-3.1-042
+  topics: [3.1/architecture-and-infrastructure-concepts/microservices]
+  lesson: 3.1-cloud-and-deployment-models#microservices
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "In an application with 40 microservices, each one may call every other one. How do you limit the damage if one of them is taken over?"
+  choices:
+    - { id: a, text: "A strong firewall at the edge of the application", why: "It does not see the calls inside.", tempting: "It protects against attacks from outside.", when: "Right as the outer layer." }
+    - { id: b, text: "Merging all of them into one service again", why: "The advantages would be lost, and everything would be together again.", tempting: "One service is easier to monitor.", when: "Right in rare cases." }
+    - { id: c, text: "Each service proves its identity, and may call only certain ones", correct: true, why: "A taken-over service then reaches only its few neighbors." }
+    - { id: d, text: "A longer name for each service", why: "Names do not restrict any calls.", tempting: "Clear names help with order.", when: "Right in no case." }
+  explanation: "In practice: encrypted connections with certificates on both sides, rules for who may call whom, and logs with a number that follows a request through all services."
+  clues: ["each one may call every other one"]
+  misconception: container-vs-vm
+  refs: [comptia-sy0-701]
+- id: q-3.1-043
+  topics: [3.1/architecture-and-infrastructure-concepts/on-premises, 3.1/architecture-and-infrastructure-concepts/centralized-vs-decentralized]
+  lesson: 3.1-cloud-and-deployment-models#on-premises
+  style: comparison
+  difficulty: 4
+  seconds: 90
+  stem: "Which statement about operating servers in one's own building is correct?"
+  choices:
+    - { id: a, text: "It is always more secure than the cloud", why: "This depends on care and people, and not on the place.", tempting: "One's own building feels safe.", when: "Right in no case in general." }
+    - { id: b, text: "The provider installs the patches", why: "There is no cloud provider here.", tempting: "Many are used to this from the cloud.", when: "Right for SaaS." }
+    - { id: c, text: "It grows automatically with demand", why: "Somebody has to buy and install new servers.", tempting: "Virtualization makes it easier.", when: "Right for the cloud." }
+    - { id: d, text: "Full control, and full responsibility", correct: true, why: "Power, cooling, patches and burglary protection are your own task." }
+  explanation: "The honest comparison asks: do we have people who are on call at night? Can we replace a failed server within a day? For some data, laws or latency are the reason for one's own building."
+  clues: ["one's own building"]
+  misconception: cloud-always-cheaper
+  refs: [comptia-sy0-701]
+- id: q-3.1-044
+  topics: [3.1/architecture-and-infrastructure-concepts/containerization]
+  lesson: 3.1-cloud-and-deployment-models#containerization
+  style: config-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nimage: shop:latest\nuser:  root\nprivileged: true\n```"
+  stem: "Which TWO settings are the MOST dangerous?"
+  select: 2
+  choices:
+    - { id: a, text: "privileged: true", correct: true, why: "The container gets almost all rights on the host." }
+    - { id: b, text: "user: root", correct: true, why: "An attacker in the container has the highest rights there at once." }
+    - { id: c, text: "The name shop", why: "Names have no influence on security.", tempting: "It is part of the file.", when: "Right in no case." }
+    - { id: d, text: "The missing color", why: "There is no such setting in this file.", tempting: "Files are often incomplete.", when: "Right in no case." }
+    - { id: e, text: "The use of an image", why: "Every container is started from an image.", tempting: "Images can contain gaps.", when: "Right for images from unknown sources." }
+  explanation: "\"latest\" is also unfavorable, because nobody knows exactly what is running. Better: a fixed version, a user without rights, a read-only file system, and a scan of the image before the start."
+  clues: ["privileged", "root", "TWO"]
+  misconception: container-vs-vm
+  refs: [comptia-sy0-701]
+- id: q-3.1-045
+  topics: [3.1/architecture-and-infrastructure-concepts/virtualization]
+  lesson: 3.1-cloud-and-deployment-models#virtualization
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  stem: "A physical server runs 25 virtual machines. Which component deserves special protection, and why?"
+  choices:
+    - { id: a, text: "The largest virtual machine, because it has the most memory", why: "Size does not say anything about the consequences.", tempting: "It seems the most important.", when: "Right in no case." }
+    - { id: b, text: "The hypervisor, because it controls all 25", correct: true, why: "Whoever takes it over has every machine." }
+    - { id: c, text: "The mouse of the server, because it is at the device", why: "Hardly anybody works directly at a host.", tempting: "Physical access matters.", when: "Right for the server room as a whole." }
+    - { id: d, text: "The newest virtual machine, because it is untested", why: "It is only one of the 25 machines.", tempting: "New systems do have mistakes.", when: "Right for this machine only." }
+  explanation: "Administration of the host only from a separate network, with personal accounts and a second factor. Install updates for it with priority, and do not mix machines of very different trust on one host."
+  clues: ["25 virtual machines"]
+  misconception: container-vs-vm
+  refs: [comptia-sy0-701]
+- id: q-3.1-046
+  topics: [3.1/architecture-and-infrastructure-concepts/network-infrastructure, 3.1/architecture-and-infrastructure-concepts/network-infrastructure/logical-segmentation]
+  lesson: 3.1-networks-and-special-systems#network-infrastructure
+  style: comparison
+  difficulty: 4
+  seconds: 90
+  stem: "Two networks are on the same switch, divided by VLANs. Two others have their own switches and cables. What is the advantage of the second solution?"
+  choices:
+    - { id: a, text: "It is cheaper", why: "Double devices and cables cost more.", tempting: "Simple technology seems cheap.", when: "Right in no case." }
+    - { id: b, text: "It can be changed more quickly", why: "With VLANs, a command is sufficient.", tempting: "Cables seem straightforward.", when: "Right for logical separation." }
+    - { id: c, text: "A wrong configuration cannot connect them", correct: true, why: "They are separated physically, and not only by settings." }
+    - { id: d, text: "It works without power", why: "Switches need power with either solution.", tempting: "Fewer settings mean fewer faults.", when: "Right in no case." }
+  explanation: "For most companies, logical segmentation with good rules is sufficient. Physical isolation is worthwhile where a mistake would be fatal, for example in the control network of a power plant."
+  clues: ["own switches and cables"]
+  misconception: airgap-absolute
+  refs: [comptia-sy0-701]
+- id: q-3.1-047
+  topics: [3.1/architecture-and-infrastructure-concepts/network-infrastructure/physical-isolation, 3.1/architecture-and-infrastructure-concepts/network-infrastructure/physical-isolation/air-gapped]
+  lesson: 3.1-networks-and-special-systems#physical-isolation
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "An air-gapped control network needs updates once a quarter. Which procedure is BEST?"
+  choices:
+    - { id: a, text: "A cable to the office network for one hour", why: "The gap would be closed for exactly this hour.", tempting: "It is the most convenient way.", when: "Right in no case." }
+    - { id: b, text: "The private stick of the technician", why: "Nobody knows where it was before.", tempting: "He always has it with him.", when: "Right in no case." }
+    - { id: c, text: "No updates, because it is air-gapped", why: "Media and service laptops bring malware in all the same.", tempting: "The gap does protect a lot.", when: "Right for a short time." }
+    - { id: d, text: "Checked media, prepared at a separate station", correct: true, why: "Files are verified, and only registered media are permitted." }
+  explanation: "Procedure: download, check the signature, scan with several tools, write to a registered medium, scan again at the entrance, record it. For data out of the network, use a one-way device (data diode)."
+  clues: ["air-gapped", "once a quarter"]
+  misconception: airgap-absolute
+  refs: [comptia-sy0-701]
+- id: q-3.1-048
+  topics: [3.1/architecture-and-infrastructure-concepts/network-infrastructure/software-defined-networking]
+  lesson: 3.1-networks-and-special-systems#software-defined-networking-sdn
+  style: scenario
+  difficulty: 4
+  seconds: 90
+  stem: "In an SDN, the connection to the controller fails for ten minutes. The switches continue to forward traffic according to the last rules. Which part failed, and which part works?"
+  choices:
+    - { id: a, text: "Control plane failed, data plane works", correct: true, why: "New decisions are missing, and forwarding goes on." }
+    - { id: b, text: "Data plane failed, control plane works", why: "Then no packet would get through.", tempting: "Both terms belong to SDN.", when: "Right for a power failure of the switches." }
+    - { id: c, text: "Both failed", why: "Existing connections continue.", tempting: "The controller is the heart.", when: "Right in no case here." }
+    - { id: d, text: "Neither failed", why: "New devices and changes do not get any rules.", tempting: "Users notice hardly anything.", when: "Right in no case." }
+  explanation: "For planning: at least two controllers, and a decision about what applies in the meantime. \"Continue with the old rules\" is usual, and \"forward nothing\" would be stricter."
+  clues: ["last rules", "controller"]
+  misconception: sdn-planes
+  refs: [comptia-sy0-701]
+- id: q-3.1-049
+  topics: [3.1/architecture-and-infrastructure-concepts/iot, 3.1/considerations/patch-availability]
+  lesson: 3.1-networks-and-special-systems#internet-of-things-iot
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  stem: "Three smart door locks are compared. Which statement of a manufacturer matters MOST for security in the coming years?"
+  choices:
+    - { id: a, text: "\"Available in 12 colors\"", why: "It concerns the look only, not the security.", tempting: "Appearance matters to buyers.", when: "Right for the design." }
+    - { id: b, text: "\"Security updates until at least 2033\"", correct: true, why: "Without updates, every gap found remains open." }
+    - { id: c, text: "\"Installed in 2 minutes\"", why: "Convenience does not close any gaps.", tempting: "Quick installation saves money.", when: "Right for the installation effort." }
+    - { id: d, text: "\"Works with every voice assistant\"", why: "Every additional connection even enlarges the attack surface.", tempting: "Compatibility is practical.", when: "Right for convenience." }
+  explanation: "Ask in addition: does it work without the manufacturer's cloud? Can the password be changed? Who is informed about gaps? And what happens to the door if the manufacturer closes down?"
+  clues: ["coming years"]
+  misconception: airgap-absolute
+  refs: [comptia-sy0-701]
+- id: q-3.1-050
+  topics: [3.1/architecture-and-infrastructure-concepts/industrial-control-systems-supervisory-control-and-data-acquisition, 3.1/considerations/inability-to-patch]
+  lesson: 3.1-networks-and-special-systems#industrial-control-systems-ics-and-supervisory-control-and-data-acquisition-scada
+  style: next-action
+  difficulty: 4
+  seconds: 90
+  stem: "A control system for a cable car may be changed only with a new inspection by the authority, which takes 8 months. A gap has become known. What do you do NOW?"
+  choices:
+    - { id: a, text: "Install the update tonight", why: "The operating permit would expire.", tempting: "Gaps should be closed quickly.", when: "Right for office computers." }
+    - { id: b, text: "Wait for 8 months", why: "The gap would be open for the entire time.", tempting: "The rules demand it.", when: "Right in no case without protection." }
+    - { id: c, text: "Restrict access, monitor, and begin the inspection", correct: true, why: "The danger falls today, and the permanent solution is on its way." }
+    - { id: d, text: "Shut the cable car down for good", why: "This would be out of proportion if access can be restricted.", tempting: "It would be completely safe.", when: "Right for an acute danger to people." }
+  explanation: "\"Cannot be patched\" does not mean \"cannot be protected\". Remove remote access that nobody needs, permit only known connections, and tell the manufacturer and the authority about it."
+  clues: ["8 months", "NOW"]
+  misconception: airgap-absolute
+  refs: [comptia-sy0-701]
+- id: q-3.1-051
+  topics: [3.1/architecture-and-infrastructure-concepts/real-time-operating-system, 3.1/architecture-and-infrastructure-concepts/embedded-systems]
+  lesson: 3.1-networks-and-special-systems#real-time-operating-system-rtos
+  style: comparison
+  difficulty: 3
+  seconds: 60
+  stem: "What do a pacemaker, an engine controller and a washing machine have in common from the point of view of security?"
+  choices:
+    - { id: a, text: "They run on ordinary office operating systems", why: "Such devices use specially adapted software.", tempting: "They are computers.", when: "Right in no case usually." }
+    - { id: b, text: "They can be replaced at any time without consequences", why: "With a pacemaker, this is an operation.", tempting: "Devices are exchanged.", when: "Right for the washing machine." }
+    - { id: c, text: "They need no security, because they have no screen", why: "The missing screen does not prevent an attack.", tempting: "Nobody logs in there.", when: "Right in no case." }
+    - { id: d, text: "They contain embedded systems with few resources", correct: true, why: "Encryption, logs and updates have to fit into little memory and power." }
+  explanation: "Because you can hardly add anything later, security must be planned in: signed updates, a protected start, no fixed passwords, and as few open interfaces as possible."
+  clues: ["pacemaker, engine controller, washing machine"]
+  misconception: airgap-absolute
+  refs: [comptia-sy0-701]
+- id: q-3.1-052
+  topics: [3.1/architecture-and-infrastructure-concepts/high-availability, 3.1/considerations/availability]
+  lesson: 3.1-networks-and-special-systems#high-availability
+  style: calculation
+  difficulty: 4
+  seconds: 90
+  stem: "Two independent servers each have an availability of 99%. The service works if at least one of them runs. What is the availability of the service?"
+  choices:
+    - { id: a, text: "99.99%", correct: true, why: "Both fail together in 0.01 × 0.01 = 0.0001 of the time, that is 0.01%." }
+    - { id: b, text: "99%", why: "This would be the availability of a single server.", tempting: "Both have this value.", when: "Right without the second server." }
+    - { id: c, text: "98%", why: "This would be the value if both were necessary.", tempting: "1% + 1% is indeed 2%.", when: "Right for a chain in which both must run." }
+    - { id: d, text: "198%", why: "More than 100% is not possible.", tempting: "The values were added.", when: "Right in no case." }
+  explanation: "The calculation applies only if they are really independent. The same socket, the same room or the same faulty update makes them fail together. This is why locations and lines matter."
+  clues: ["at least one", "independent"]
+  misconception: ha-vs-backup
+  refs: [comptia-sy0-701]
+- id: q-3.1-053
+  topics: [3.1/considerations/resilience, 3.1/considerations/ease-of-recovery]
+  lesson: 3.1-choosing-an-architecture#resilience
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  stem: "After a failed update, shop A is back in 4 minutes, because it switches back to the previous version. Shop B needs 2 days. Which property does shop A have, and through what?"
+  choices:
+    - { id: a, text: "Low costs, through fewer servers", why: "Keeping two versions even costs a little more.", tempting: "Short failures save money.", when: "Right in no case." }
+    - { id: b, text: "Easy recovery, through versions that can be exchanged", correct: true, why: "The old state is kept and can be activated." }
+    - { id: c, text: "Risk transfer, through insurance", why: "Nobody else bears the risk here.", tempting: "Damage was limited.", when: "Right for a contract." }
+    - { id: d, text: "Unlimited computing power, through the cloud", why: "Power did not solve the problem.", tempting: "Many such shops run in the cloud.", when: "Right in no case." }
+  explanation: "Plan every change with the way back, and test the way back as well. Attention with databases: a new structure of the data often cannot simply be switched back."
+  clues: ["4 minutes", "previous version"]
+  misconception: resilience-vs-availability
+  refs: [comptia-sy0-701]
+- id: q-3.1-054
+  topics: [3.1/considerations/cost, 3.1/considerations/risk-transference]
+  lesson: 3.1-choosing-an-architecture#cost
+  style: calculation
+  difficulty: 4
+  seconds: 90
+  stem: "A provider takes over operation for $5,000 a month and pays at most $20,000 in case of a data theft. The possible damage is $300,000. What remains with the company?"
+  choices:
+    - { id: a, text: "Nothing, because operation was transferred", why: "Responsibility toward customers remains.", tempting: "Somebody else does the work.", when: "Right in no case." }
+    - { id: b, text: "$20,000", why: "This is the part that the provider pays.", tempting: "The number is in the contract.", when: "Right for the provider." }
+    - { id: c, text: "At least $280,000, and its good name", correct: true, why: "The contract transfers only a part." }
+    - { id: d, text: "$5,000 a month only", why: "These are the running costs, and not the damage.", tempting: "They are the visible costs.", when: "Right for the budget without an incident." }
+  explanation: "Transferring means sharing. Before signing, compare the upper limit of liability with the possible damage, and think of additional insurance. Customers will ask you, and not the provider."
+  clues: ["at most $20,000", "$300,000"]
+  misconception: transfer-removes-risk
+  refs: [comptia-sy0-701]
+- id: q-3.1-055
+  topics: [3.1/considerations/responsiveness, 3.1/considerations/compute]
+  lesson: 3.1-choosing-an-architecture#responsiveness
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  stem: "A camera system sends every picture to the cloud for recognition. The gate opens after 4 seconds, and visitors complain. What is the BEST change in the architecture?"
+  choices:
+    - { id: a, text: "A larger cloud server", why: "The time is lost mostly on the way, and not in calculating.", tempting: "More power sounds faster.", when: "Right if the calculation took the longest." }
+    - { id: b, text: "More cameras", why: "Even more pictures would have to be transmitted.", tempting: "Several views are better.", when: "Right for blind spots." }
+    - { id: c, text: "Leaving the gate always open", why: "It would solve the waiting time, and abolish the protection.", tempting: "Visitors would be satisfied.", when: "Right in no case." }
+    - { id: d, text: "Recognition directly at the gate", correct: true, why: "The way to the data center and back no longer applies." }
+  explanation: "This is called edge computing. The price: a device on site has to be protected against theft and manipulation, and needs updates. Send only results to the center, and not all pictures."
+  clues: ["4 seconds", "every picture"]
+  misconception: cloud-always-cheaper
+  refs: [comptia-sy0-701]
+- id: q-3.1-056
+  topics: [3.1/considerations/scalability, 3.1/considerations/ease-of-deployment]
+  lesson: 3.1-choosing-an-architecture#scalability
+  style: comparison
+  difficulty: 3
+  seconds: 60
+  stem: "Which statement describes scalability, and which one ease of deployment?"
+  choices:
+    - { id: a, text: "\"It handles ten times as many users.\" \"It is installed in ten minutes\"", correct: true, why: "The first is growth, and the second is the effort of introducing it." }
+    - { id: b, text: "\"It is installed in ten minutes.\" \"It handles ten times as many users\"", why: "The two descriptions are swapped here.", tempting: "Both sentences are correct in themselves.", when: "Right in no case." }
+    - { id: c, text: "\"It never fails.\" \"It is cheap\"", why: "These are availability and cost.", tempting: "Both are considerations too.", when: "Right for other terms." }
+    - { id: d, text: "\"It has no gaps.\" \"It is insured\"", why: "These are hoped-for security and transferred risk.", tempting: "Both sound important.", when: "Right for other terms." }
+  explanation: "Both have a dark side: what is installed quickly is often installed without protection, and what grows quickly also multiplies mistakes. So protection has to be in the template."
+  clues: ["scalability", "ease of deployment"]
+  misconception: scaled-means-protected
+  refs: [comptia-sy0-701]
+- id: q-3.1-057
+  topics: [3.1/considerations, 3.1/considerations/power]
+  lesson: 3.1-choosing-an-architecture#considerations
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "A data center has two power suppliers, batteries and a generator. In the last exercise, the generator failed after 20 minutes, because its fuel was old. Which consideration was neglected?"
+  choices:
+    - { id: a, text: "Buying a second generator", why: "It would have the same old fuel.", tempting: "More devices mean more safety.", when: "Right for a single point of failure, after the first mistake." }
+    - { id: b, text: "Tests under real conditions", correct: true, why: "Existing technology helps only if it works on the day." }
+    - { id: c, text: "A lower power consumption", why: "It would extend the time a little.", tempting: "Saving is good.", when: "Right as an addition." }
+    - { id: d, text: "A larger logo on the building", why: "It has nothing to do with power.", tempting: "The company wants to be seen.", when: "Right in no case." }
+  explanation: "Run the generator monthly under load, replace the fuel according to plan, and record it. And calculate: how long do the batteries last if the generator needs three attempts?"
+  clues: ["last exercise", "fuel was old"]
+  misconception: resilience-vs-availability
+  refs: [comptia-sy0-701]

@@ -3,8 +3,9 @@
 | Issue | Effect | Plan |
 |---|---|---|
 | No outside expert has reviewed the content | Errors may remain. No objective is marked complete | Needs a qualified reviewer |
-| The simulation repeats questions sooner than intended | With 824 of 2,000 planned questions, some objectives have only 12 to 25 | Phase 7 |
-| Small question bank | After about nine simulations, no fresh questions remain. In small objectives, it happens earlier | Phase 7 |
+| The simulation repeats questions sooner than intended | With 1,342 of 2,000 planned questions, some objectives have only 19 to 30 | Phase 7 |
+| Small question bank | After about fifteen simulations, no fresh questions remain. In small objectives, it happens earlier | Phase 7 |
+| Some wrong choices are easy to exclude | About one in six wrong choices is never right in any situation, and a few of them are obvious | Replace the weakest ones when results show that nobody picks them |
 | Difficulty and mastery are not calibrated | Labels are the author's judgment | Review when there is real data |
 | Highlights need a recent browser | Older browsers show lessons without highlighting | Accepted |
 | Highlight across a corrected passage | The highlight stays in the list but is no longer painted | Accepted |

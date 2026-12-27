@@ -1,0 +1,195 @@
+- id: q-5.6-023
+  topics: [5.6/phishing, 5.6/phishing/recognizing-a-phishing-attempt]
+  lesson: 5.6-phishing-and-anomalous-behavior#phishing
+  style: next-action
+  difficulty: 3
+  seconds: 75
+  stem: "You receive a message from your bank with a link. It could be genuine. What is the safest way to find out?"
+  choices:
+    - { id: a, text: "Click on the link, and look at the page", why: "Forged pages look the same, and some attack the browser.", tempting: "One wants to check it.", when: "Right in no case." }
+    - { id: b, text: "Reply, and ask whether it is genuine", why: "A deceiver would answer \"yes\".", tempting: "Asking is a good habit.", when: "Right by a different route." }
+    - { id: c, text: "Look for spelling mistakes", why: "Good forgeries do not have any.", tempting: "It used to be good advice.", when: "Right as a small additional sign." }
+    - { id: d, text: "Open the bank's page in your usual way", correct: true, why: "If there is something to do, it is also shown there." }
+  explanation: "The rule works for everything: parcel service, tax office, director. Never use the way that the message offers, but the one that you already know."
+  clues: ["could be genuine", "link"]
+  misconception: phishing-only-stupid
+  refs: [comptia-sy0-701]
+- id: q-5.6-024
+  topics: [5.6/phishing/campaigns]
+  lesson: 5.6-phishing-and-anomalous-behavior#campaigns
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "A company is planning its first phishing campaign. Which bait is unsuitable, although it would bring the most clicks?"
+  choices:
+    - { id: a, text: "\"Your Christmas bonus of $800 is ready\"", correct: true, why: "The disappointment would destroy trust, and nobody would report anything afterwards." }
+    - { id: b, text: "\"Your parcel could not be delivered\"", why: "It is a frequent, real pattern and hurts nobody.", tempting: "It is also a deception.", when: "Right as a normal difficulty." }
+    - { id: c, text: "\"Your mailbox is almost full\"", why: "It is a usual subject of real attacks.", tempting: "It worries people a little.", when: "Right as an easy level." }
+    - { id: d, text: "\"Please confirm the meeting on Friday\"", why: "It is harmless, and fits everyday work.", tempting: "It imitates colleagues.", when: "Right as a middle level." }
+  explanation: "Attackers do use such baits, and this can be explained in a training session. But your own company remains your employees' partner. Agree on limits with human resources beforehand."
+  clues: ["unsuitable", "most clicks"]
+  misconception: click-rate-only
+  refs: [comptia-sy0-701]
+- id: q-5.6-025
+  topics: [5.6/phishing/responding-to-reported-suspicious-messages]
+  lesson: 5.6-phishing-and-anomalous-behavior#responding-to-reported-suspicious-messages
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\n09:12  delivered to 340 mailboxes\n09:15  first report\n09:52  second report ... twelfth report\n11:40  analyst opens the first report\n11:55  removed from all mailboxes\n```"
+  stem: "Where is the GREATEST potential for improvement?"
+  choices:
+    - { id: a, text: "Between delivery and the first report", why: "3 minutes are an excellent value already.", tempting: "It is the beginning.", when: "Right for a value of several hours." }
+    - { id: b, text: "Between the first report and the first look", correct: true, why: "2 hours and 25 minutes passed, although somebody had noticed it after 3 minutes." }
+    - { id: c, text: "Between opening and removing", why: "15 minutes for examination and removal are good.", tempting: "Faster is always possible.", when: "Right as a second step, with automation." }
+    - { id: d, text: "In the number of reports", why: "Twelve reports are helpful, and one is enough for beginning.", tempting: "More would be better.", when: "Right for a low reporting rate." }
+  explanation: "Solutions: an alert to the person on duty with each report, or automatic examination and removal as soon as several people report the same message. And thank the twelve."
+  clues: ["09:15", "11:40"]
+  misconception: delete-one-mailbox
+  refs: [comptia-sy0-701]
+- id: q-5.6-026
+  topics: [5.6/anomalous-behavior-recognition, 5.6/anomalous-behavior-recognition/unexpected]
+  lesson: 5.6-phishing-and-anomalous-behavior#recognizing-anomalous-behavior
+  style: comparison
+  difficulty: 3
+  seconds: 60
+  stem: "A receptionist who otherwise uses only the calendar opens the network plans on Sunday evening. Which kind of behavior is this at first, and what comes next?"
+  choices:
+    - { id: a, text: "Unintentional, so ignore it", why: "Nobody knows yet whether it was a mistake.", tempting: "Perhaps she clicked wrongly.", when: "Right after the clarification, at most." }
+    - { id: b, text: "Risky, so warn her in writing", why: "Nobody knows yet whether she did it.", tempting: "Network plans are sensitive.", when: "Right if she knowingly broke a rule." }
+    - { id: c, text: "Unexpected, so clarify it", correct: true, why: "It does not fit role and time. It is not yet a proof of anything." }
+    - { id: d, text: "Normal, so do nothing", why: "Neither time nor content fits her work.", tempting: "She has an account.", when: "Right in no case." }
+  explanation: "Call her. If she was not at the computer, somebody else has her password. If she was, there may be a simple reason. And ask why a receptionist can open network plans at all."
+  clues: ["only the calendar", "Sunday evening"]
+  misconception: risky-vs-unintentional
+  refs: [comptia-sy0-701]
+- id: q-5.6-027
+  topics: [5.6/anomalous-behavior-recognition/risky, 5.6/anomalous-behavior-recognition/unintentional]
+  lesson: 5.6-phishing-and-anomalous-behavior#risky
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "Case 1: Sales representatives regularly send contracts to their private mail, \"because the VPN is so slow\". Case 2: Now and then, somebody chooses the wrong recipient. Which solutions fit?"
+  choices:
+    - { id: a, text: "1: a delay before sending, 2: repair the VPN", why: "A delay does not stop anybody who does it on purpose.", tempting: "Both measures are correct in themselves.", when: "Right in no case." }
+    - { id: b, text: "Both: a written warning", why: "The VPN remains slow, and mistakes continue to happen.", tempting: "Rules were violated.", when: "Right for repeated violations after the correction." }
+    - { id: c, text: "Both: forbid email", why: "Nobody in the company could work any more.", tempting: "The problem would be solved.", when: "Right in no case." }
+    - { id: d, text: "1: repair the VPN, 2: a delay before sending", correct: true, why: "Each measure works at the cause of its case." }
+  explanation: "Risky behavior is a message to the company: something here is too difficult. Listen to it first. If somebody continues after the repair, talk about consequences."
+  clues: ["because the VPN is so slow", "wrong recipient"]
+  misconception: risky-vs-unintentional
+  refs: [comptia-sy0-701]
+- id: q-5.6-028
+  topics: [5.6/user-guidance-and-training/policy-handbooks, 5.6/user-guidance-and-training]
+  lesson: 5.6-guidance-for-users#policies-and-handbooks
+  style: best-answer
+  difficulty: 3
+  seconds: 60
+  stem: "Which sentence is the BEST advice for employees?"
+  choices:
+    - { id: a, text: "\"Lost laptop? Call 555-0142 at once, also at night\"", correct: true, why: "It says what to do, when, and whom to call." }
+    - { id: b, text: "\"Handle devices with the necessary care\"", why: "Nobody knows what he should do.", tempting: "It sounds responsible.", when: "Right as a sentence in a policy." }
+    - { id: c, text: "\"Violations of section 7.3 will be punished\"", why: "It frightens, and does not help anybody.", tempting: "It is a clear sentence.", when: "Right in a legal text." }
+    - { id: d, text: "\"Security is important to us\"", why: "It does not demand any action.", tempting: "It is friendly.", when: "Right for a greeting." }
+  explanation: "Test every sentence: could a new colleague act on it at 11 p.m., without looking anything up? If not, rewrite it. Ten such sentences are worth more than 80 pages."
+  clues: ["BEST advice"]
+  misconception: signed-is-trained
+  refs: [comptia-sy0-701]
+- id: q-5.6-029
+  topics: [5.6/user-guidance-and-training/situational-awareness, 5.6/user-guidance-and-training/social-engineering]
+  lesson: 5.6-guidance-for-users#situational-awareness
+  style: scenario
+  difficulty: 3
+  seconds: 60
+  stem: "A friendly man in the lobby asks an employee which floor the server room is on, and whether she has been there long. What is an attentive reaction?"
+  choices:
+    - { id: a, text: "To answer him, because he is friendly", why: "Friendliness is the most frequent tool of deceivers.", tempting: "Politeness is expected.", when: "Right in no case for such details." }
+    - { id: b, text: "To ask for whom he is waiting, and take him to the reception", correct: true, why: "It is polite, and clarifies the situation." }
+    - { id: c, text: "To call the police immediately", why: "A question alone is not a crime.", tempting: "Suspicion has arisen.", when: "Right in case of threats." }
+    - { id: d, text: "To go on, and forget it", why: "The next person might answer him.", tempting: "It is not her task.", when: "Right in no case." }
+  explanation: "Afterwards, she reports it briefly: \"Man, about 40, blue jacket, asked about the server room at 10:15.\" If three people report the same thing, it becomes a picture."
+  clues: ["which floor the server room is on"]
+  misconception: phishing-only-stupid
+  refs: [comptia-sy0-701]
+- id: q-5.6-030
+  topics: [5.6/user-guidance-and-training/insider-threat, 5.6/user-guidance-and-training/operational-security]
+  lesson: 5.6-guidance-for-users#insider-threat
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  stem: "Case 1: An employee talks loudly in a restaurant about next week's move of the data center. Case 2: An employee copies plans for a competitor. Which subjects of training do they concern?"
+  choices:
+    - { id: a, text: "1: insider threat, 2: operational security", why: "The two descriptions are swapped here.", tempting: "Both reveal something.", when: "Right in no case." }
+    - { id: b, text: "1: password management, 2: removable media", why: "No password was involved, and the medium is not decisive.", tempting: "Plans can be on a stick.", when: "Right for other cases." }
+    - { id: c, text: "1: operational security, 2: insider threat", correct: true, why: "The first gives something away thoughtlessly, and the second harms deliberately." }
+    - { id: d, text: "Both: hybrid work", why: "The place is not the core of it.", tempting: "A restaurant is not the office.", when: "Right for rules about working on the road." }
+  explanation: "With case 1, a sentence helps: \"Do not talk about dates and places when strangers can hear it.\" With case 2, few rights, monitoring and a good working climate help."
+  clues: ["talks loudly", "for a competitor"]
+  misconception: opsec-is-secrets
+  refs: [comptia-sy0-701]
+- id: q-5.6-031
+  topics: [5.6/user-guidance-and-training/password-management]
+  lesson: 5.6-guidance-for-users#password-management
+  style: next-action
+  difficulty: 3
+  seconds: 60
+  stem: "A caller from \"IT\" asks an employee to read out the six-digit code that she has just received. She remembers the training. What does she do?"
+  choices:
+    - { id: a, text: "She reads it out, because IT may know everything", why: "With the code, the caller logs in with her account at this moment.", tempting: "He sounds official.", when: "Right in no case." }
+    - { id: b, text: "She reads out only half", why: "He would ask for the rest with a good reason.", tempting: "It seems like a compromise.", when: "Right in no case." }
+    - { id: c, text: "She waits until the code has expired, and reads it out", why: "The caller would trigger a new one.", tempting: "Expired codes are worthless.", when: "Right in no case." }
+    - { id: d, text: "She hangs up, and reports the call", correct: true, why: "Nobody ever needs this code, not even the real IT department." }
+  explanation: "The code came because somebody has already entered her password. So change the password at once, and tell the security team. The call was the second half of an attack."
+  clues: ["six-digit code", "just received"]
+  misconception: signed-is-trained
+  refs: [comptia-sy0-701]
+- id: q-5.6-032
+  topics: [5.6/user-guidance-and-training/removable-media-and-cables, 5.6/user-guidance-and-training/hybrid-remote-work-environments]
+  lesson: 5.6-guidance-for-users#removable-media-and-cables
+  style: control-selection
+  difficulty: 3
+  seconds: 75
+  stem: "Employees work in trains and hotels. Which TWO things should the company give them?"
+  select: 2
+  choices:
+    - { id: a, text: "A privacy filter for the screen", correct: true, why: "The person in the next seat can no longer read along." }
+    - { id: b, text: "A charger with a cable of their own", correct: true, why: "They do not have to use unknown USB sockets." }
+    - { id: c, text: "A sticker with the company's name", why: "It shows thieves whom the device belongs to.", tempting: "It helps the honest finder.", when: "Right with a neutral number in place of the name." }
+    - { id: d, text: "A loud ringtone", why: "It attracts attention, and does not protect anything.", tempting: "Lost devices could be found.", when: "Right in no case." }
+    - { id: e, text: "A list of all passwords", why: "Whoever finds it has everything.", tempting: "It would help in an emergency.", when: "Right in no case." }
+  explanation: "In addition: the emergency number on a card, a VPN that starts by itself, and an encrypted disk. Things that people have in their hands work better than rules."
+  clues: ["TWO", "trains and hotels"]
+  misconception: signed-is-trained
+  refs: [comptia-sy0-701]
+- id: q-5.6-033
+  topics: [5.6/development, 5.6/execution]
+  lesson: 5.6-awareness-program#development
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  stem: "A good video about invoices was sent to all 600 employees. Only 6 of them pay invoices. After a month, two of the 6 have not seen it, because it got lost among other mails. What was the mistake?"
+  choices:
+    - { id: a, text: "The video was too good", why: "Quality does not harm anybody.", tempting: "It took a lot of effort.", when: "Right in no case." }
+    - { id: b, text: "The target group was not addressed directly", correct: true, why: "Six conversations would have been quicker and better." }
+    - { id: c, text: "600 recipients were too few", why: "594 of the 600 people did not need it.", tempting: "Reach sounds like success.", when: "Right in no case." }
+    - { id: d, text: "Invoices are not a security subject", why: "They are among the most expensive ones.", tempting: "It belongs to accounting.", when: "Right in no case." }
+  explanation: "Plan by roles: who does what, and what can go wrong there? For the six: 30 minutes together, with real examples and a practice call. For the 594: nothing, and they will be grateful."
+  clues: ["Only 6", "all 600"]
+  misconception: participation-is-success
+  refs: [comptia-sy0-701]
+- id: q-5.6-034
+  topics: [5.6/reporting-and-monitoring, 5.6/reporting-and-monitoring/initial, 5.6/reporting-and-monitoring/recurring]
+  lesson: 5.6-awareness-program#reporting-and-monitoring
+  style: calculation
+  difficulty: 4
+  seconds: 90
+  stem: "Before the program: 9 of 150 people reported a practice message. After a year: 66 of 150, at the same difficulty. Which sentence belongs in the report?"
+  choices:
+    - { id: a, text: "\"Reports rose by 57%\"", why: "57 is the difference in people, and not a percentage.", tempting: "66 − 9 is indeed 57.", when: "Right as \"57 more people\"." }
+    - { id: b, text: "\"44% clicked\"", why: "The figure is about reports, and not clicks.", tempting: "Both rates appear in such reports.", when: "Right in no case." }
+    - { id: c, text: "\"Reports rose from 6% to 44%\"", correct: true, why: "9 ÷ 150 = 6%, and 66 ÷ 150 = 44%." }
+    - { id: d, text: "\"The program is finished\"", why: "84 people still do not report anything.", tempting: "The success is great.", when: "Right in no case." }
+  explanation: "Name both values and the same difficulty. And then the next goal: which group reports least, and what prevents it from doing so?"
+  clues: ["9 of 150", "66 of 150"]
+  misconception: no-baseline
+  refs: [comptia-sy0-701]

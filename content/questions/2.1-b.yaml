@@ -1,0 +1,290 @@
+- id: q-2.1-025
+  topics: [2.1/threat-actors/nation-state, 2.1/attributes-of-actors/level-of-sophistication-capability]
+  lesson: 2.1-threat-actors#nation-state
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  stem: "A report describes an attacker who used three unknown gaps at once, waited 14 months, and copied only plans for turbines. Which conclusion is BEST supported?"
+  choices:
+    - { id: a, text: "An unskilled attacker with a finished tool", why: "Finished tools use known gaps and leave quickly.", tempting: "Anybody can buy tools.", when: "Right for random attacks with known gaps." }
+    - { id: b, text: "A well-funded actor with a long-term goal", correct: true, why: "Three unknown gaps are expensive, and so is patience over 14 months." }
+    - { id: c, text: "A dissatisfied employee of the canteen", why: "He would hardly have three unknown gaps.", tempting: "Insiders know what is valuable.", when: "Right for misuse of existing access." }
+    - { id: d, text: "A certain country, which can now be named publicly", why: "The facts show capability, and not the name.", tempting: "Many people think of a state at once.", when: "Right only with much more evidence." }
+  explanation: "Describe what is proven: resources, patience, selection of data. This fits a nation-state, but naming one is a different matter: tools and addresses can be borrowed or forged."
+  clues: ["three unknown gaps", "14 months", "only plans for turbines"]
+  misconception: attribution-certain
+  refs: [comptia-sy0-701]
+- id: q-2.1-026
+  topics: [2.1/threat-actors/organized-crime, 2.1/motivations/financial-gain]
+  lesson: 2.1-threat-actors#organized-crime
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "A group works like a company: one sells access, one writes the malware, one negotiates with the victims. What follows from this for a medium-sized firm?"
+  choices:
+    - { id: a, text: "It is safe, because it is not famous", why: "These groups choose by opportunity and ability to pay.", tempting: "Famous companies are in the news.", when: "Right in no case." }
+    - { id: b, text: "It needs protection only against its own employees", why: "The division of work described takes place outside.", tempting: "Insiders are a real risk too.", when: "Right as one of several subjects." }
+    - { id: c, text: "It can be a target although nobody knows it", correct: true, why: "Access is sold in bulk, and whoever can pay is interesting." }
+    - { id: d, text: "It should pay in advance", why: "Nobody offers such protection seriously.", tempting: "It sounds like insurance.", when: "Right in no case." }
+  explanation: "Because access is a product, the basics are especially worthwhile: second factor, patches for everything that faces the internet, and tested backups. They make you more expensive than the neighbor."
+  clues: ["one sells access", "medium-sized firm"]
+  misconception: hacker-stereotype
+  refs: [comptia-sy0-701]
+- id: q-2.1-027
+  topics: [2.1/threat-actors/hacktivist]
+  lesson: 2.1-threat-actors#hacktivist
+  style: next-action
+  difficulty: 3
+  seconds: 75
+  stem: "A city council decides on a disputed building project. In a social network, a group announces: \"On Friday, your website will belong to us.\" What is the BEST preparation?"
+  choices:
+    - { id: a, text: "Encrypt the backups once more", why: "It does no harm, but it does not help against this kind of attack.", tempting: "Backups help in many cases.", when: "Right against theft of the backup." }
+    - { id: b, text: "Cancel the decision", why: "Security preparation does not decide about politics.", tempting: "It would remove the reason.", when: "Right in no case as a security measure." }
+    - { id: c, text: "Ignore it, because announcements are never serious", why: "Some announcements are followed by attacks.", tempting: "Many threats remain without consequences.", when: "Right in no case without preparation." }
+    - { id: d, text: "Protect the public pages and mail, and plan the communication", correct: true, why: "Hacktivists look for visibility, so overload and altered pages are likely." }
+  explanation: "In concrete terms: overload protection with the provider, administrator accounts with a second factor, a copy of the page for quick restoration, monitoring on Friday, and a prepared text for the press."
+  clues: ["announces", "website", "disputed"]
+  misconception: hacktivist-vs-nation
+  refs: [comptia-sy0-701]
+- id: q-2.1-028
+  topics: [2.1/threat-actors/insider-threat, 2.1/attributes-of-actors/internal-external]
+  lesson: 2.1-threat-actors#insider-threat
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nuser m.kell  (sales)   normal: 40 customer records a day\nMon   41\nTue   38\nWed   12,600   export to USB\nThu   notice of resignation received\n```"
+  stem: "What does the log suggest?"
+  choices:
+    - { id: a, text: "A possible data theft by an insider", correct: true, why: "Quantity, export and resignation together form a picture that has to be clarified." }
+    - { id: b, text: "An attack from outside through the firewall", why: "The user has regular access, and the export went to a USB device.", tempting: "Large amounts of data often mean attackers.", when: "Right for a login from an unknown address." }
+    - { id: c, text: "A mistake in the counting", why: "The other days are plausible, and the export is recorded separately.", tempting: "Such jumps look unlikely.", when: "Right if all users showed the same." }
+    - { id: d, text: "Normal work before a vacation", why: "300 times as much is not normal for this role.", tempting: "Some people prepare handovers.", when: "Right after his manager has confirmed it." }
+  explanation: "It is an indicator and not a verdict. Involve human resources and the legal department, secure the logs, restrict the access, and ask him to explain. For the future: an alert for exports beyond the usual."
+  clues: ["12,600", "USB", "resignation"]
+  misconception: insider-only-malicious
+  refs: [comptia-sy0-701]
+- id: q-2.1-029
+  topics: [2.1/threat-actors/shadow-it]
+  lesson: 2.1-threat-actors#shadow-it
+  style: troubleshooting
+  difficulty: 3
+  seconds: 75
+  stem: "The web filter shows that 90 of 300 employees use a private file service for large files. Mail permits only 10 MB. What is the cause MOST likely?"
+  choices:
+    - { id: a, text: "90 employees want to steal data", why: "So many people with the same intention are very unlikely.", tempting: "Data leaves the company in this way.", when: "Right for a single, conspicuous case." }
+    - { id: b, text: "An official way for large files is missing", correct: true, why: "People solve a real problem with what they know." }
+    - { id: c, text: "The web filter is defective", why: "It works, because it noticed the use.", tempting: "The result is surprising.", when: "Right if no such service had been used." }
+    - { id: d, text: "The files are infected", why: "Size does not say anything about malware.", tempting: "Unknown files are a risk.", when: "Right for files from strangers." }
+  explanation: "First provide an approved service, explain it, move the data, and only then block the others. If you block first, people find a third way that you cannot see."
+  clues: ["90 of 300", "only 10 MB"]
+  misconception: shadow-it-malicious
+  refs: [comptia-sy0-701]
+- id: q-2.1-030
+  topics: [2.1/attributes-of-actors/resources-funding, 2.1/attributes-of-actors]
+  lesson: 2.1-threat-actors#resources-and-funding
+  style: comparison
+  difficulty: 3
+  seconds: 60
+  stem: "Which pair of details describes RESOURCES, and not motivation?"
+  choices:
+    - { id: a, text: "Revenge and anger", why: "They explain why somebody attacks.", tempting: "They are also characteristics of attackers.", when: "Right for motivation." }
+    - { id: b, text: "Beliefs and protest", why: "They are the reason for attacks by hacktivists.", tempting: "They belong to well-known actors.", when: "Right for motivation." }
+    - { id: c, text: "Budget and number of people", correct: true, why: "They determine what an attacker can afford and how long he can go on." }
+    - { id: d, text: "Greed and blackmail", why: "They describe the goal of getting money.", tempting: "Money appears here too.", when: "Right for motivation." }
+  explanation: "Keep two questions apart: what does he want (motivation), and what can he do (resources, sophistication)? A furious beginner and a calm professional require different protection."
+  clues: ["RESOURCES, and not motivation"]
+  misconception: hacker-stereotype
+  refs: [comptia-sy0-701]
+- id: q-2.1-031
+  topics: [2.1/motivations/espionage, 2.1/motivations/data-exfiltration]
+  lesson: 2.1-motivations#espionage
+  style: comparison
+  difficulty: 4
+  seconds: 90
+  stem: "An attacker secretly copies 3 GB of research data to his server. He wants to pass it on to a competitor. Which assignment is right?"
+  choices:
+    - { id: a, text: "Copying is espionage, the reason is data exfiltration", why: "It is exactly the other way round.", tempting: "Both words appear in the list of motivations.", when: "Right in no case." }
+    - { id: b, text: "Both are service disruption", why: "No service was interrupted by the copying.", tempting: "An attack often harms operation.", when: "Right for an overload attack." }
+    - { id: c, text: "Both are blackmail", why: "Nobody is demanding anything from the victim.", tempting: "Stolen data is often used for threats.", when: "Right if a demand followed." }
+    - { id: d, text: "Copying is data exfiltration, the reason is espionage", correct: true, why: "One is the process, and the other the purpose." }
+  explanation: "The same copying can serve different motives: selling it, blackmail, espionage, revenge. CompTIA lists data exfiltration among the motivations all the same, so read which of the two is being asked for."
+  clues: ["copies", "pass it on to a competitor"]
+  misconception: exfiltration-vs-espionage
+  refs: [comptia-sy0-701]
+- id: q-2.1-032
+  topics: [2.1/motivations/blackmail]
+  lesson: 2.1-motivations#blackmail
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  stem: "A clinic could restore everything from its backups after an attack. Nevertheless, the attackers demand money, or they will publish patient files. What does this show?"
+  choices:
+    - { id: a, text: "Backups protect availability, not confidentiality", correct: true, why: "What was copied cannot be brought back by a backup." }
+    - { id: b, text: "The backups were defective", why: "Everything could be restored from them.", tempting: "The clinic is under pressure all the same.", when: "Right if the restoration had failed." }
+    - { id: c, text: "The attackers have no data", why: "This must be examined, but it cannot simply be assumed.", tempting: "Some threats are empty.", when: "Right if the logs prove that nothing left." }
+    - { id: d, text: "Payment guarantees deletion", why: "Nobody can check whether copies remain.", tempting: "They promise it.", when: "Right in no case." }
+  explanation: "Against this, only what happens before helps: encryption of the data, few rights, an alert for large outflows, and keeping less data. Afterwards: legal obligations to notify, and honest communication."
+  clues: ["could restore everything", "publish patient files"]
+  misconception: exfiltration-vs-espionage
+  refs: [comptia-sy0-701]
+- id: q-2.1-033
+  topics: [2.1/motivations/revenge, 2.1/threat-actors/insider-threat]
+  lesson: 2.1-motivations#revenge
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "A network administrator is to be dismissed tomorrow at 10 a.m. There are concerns that he might react angrily. Which preparation is BEST?"
+  choices:
+    - { id: a, text: "Block the access a week later, out of politeness", why: "A week with full rights and anger is a great risk.", tempting: "He may still have things to hand over.", when: "Right in no case with such rights." }
+    - { id: b, text: "Block all access at the same moment as the conversation", correct: true, why: "There is then no time in which he knows about it and still has access." }
+    - { id: c, text: "Announce it by email and let him work until evening", why: "He would have a whole day for changes.", tempting: "It seems fair and transparent.", when: "Right in no case here." }
+    - { id: d, text: "Take away only the badge", why: "He could still get in from outside through the VPN.", tempting: "It prevents entry to the building.", when: "Right as one part." }
+  explanation: "Include shared accounts, keys, tokens, remote access and accounts with service providers. And treat him with respect: a decent conversation prevents more revenge than any tool."
+  clues: ["might react angrily", "tomorrow at 10"]
+  misconception: insider-only-malicious
+  refs: [comptia-sy0-701]
+- id: q-2.1-034
+  topics: [2.1/motivations/service-disruption, 2.1/motivations/disruption-chaos]
+  lesson: 2.1-motivations#service-disruption
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  stem: "Case 1: Somebody makes a competitor's shop unreachable on the day of a sale. Case 2: Somebody makes random websites unreachable, \"because it is fun\". Which motivations fit BEST?"
+  choices:
+    - { id: a, text: "1: war, 2: espionage", why: "No state conflict and no spying is described.", tempting: "Both are serious motives.", when: "Right for other cases." }
+    - { id: b, text: "1: ethical, 2: financial gain", why: "Ethical would mean with permission, and nobody earns anything in case 2.", tempting: "The competitor does profit in case 1.", when: "Right in no case." }
+    - { id: c, text: "1: service disruption, 2: chaos", correct: true, why: "The first wants a certain failure, and the second enjoys the disorder." }
+    - { id: d, text: "1: revenge, 2: blackmail", why: "Nothing points to earlier hurt or to a demand.", tempting: "Anger is a frequent motive.", when: "Right if something had happened before." }
+  explanation: "Look for the sentence in the question that gives the reason. The technique can be the same in both cases, only the goal differs."
+  clues: ["on the day of a sale", "because it is fun"]
+  misconception: hacktivist-vs-nation
+  refs: [comptia-sy0-701]
+- id: q-2.1-035
+  topics: [2.1/motivations/ethical]
+  lesson: 2.1-motivations#ethical
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  stem: "A company publishes: \"Whoever finds gaps within this scope and reports them confidentially receives a reward and will not be sued.\" Which statement is right?"
+  choices:
+    - { id: a, text: "It permits attacks on everything the company owns", why: "Only what lies within the scope is permitted.", tempting: "It sounds generous.", when: "Right in no case." }
+    - { id: b, text: "It replaces every other test", why: "Nobody knows whether and when somebody looks.", tempting: "Many people search along.", when: "Right in no case." }
+    - { id: c, text: "It invites criminals, and should be deleted", why: "Criminals do not need an invitation.", tempting: "It draws attention to the company.", when: "Right in no case." }
+    - { id: d, text: "It gives ethical hackers permission in advance", correct: true, why: "Scope and assurance turn an attack into permitted research." }
+  explanation: "Such a program needs somebody who answers quickly, and time for corrections. Otherwise, 200 reports lie around, and the people who found them become impatient."
+  clues: ["within this scope", "reward"]
+  misconception: hacker-stereotype
+  refs: [comptia-sy0-701]
+- id: q-2.1-036
+  topics: [2.1/motivations/war, 2.1/threat-actors/nation-state]
+  lesson: 2.1-motivations#war
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "A water supplier fears destructive attacks during a political crisis. The attackers would want to destroy, and not to earn money. Which preparation has PRIORITY?"
+  choices:
+    - { id: a, text: "Being able to operate the plant by hand", correct: true, why: "If the systems are destroyed, water still has to flow." }
+    - { id: b, text: "Saving money for a ransom", why: "Whoever wants to destroy does not negotiate.", tempting: "Many attacks end with a demand.", when: "Right in no case." }
+    - { id: c, text: "A stricter rule for passwords on the website", why: "The website is not the heart of the supply.", tempting: "Passwords are always a subject.", when: "Right as a small part." }
+    - { id: d, text: "A contract with an advertising agency", why: "Communication is useful, but it does not supply water.", tempting: "People will ask questions.", when: "Right for the communication plan." }
+  explanation: "In addition: separate the control network, keep offline copies of controller programs, practice for the worst case, and arrange contacts with authorities beforehand."
+  clues: ["want to destroy", "water supplier"]
+  misconception: hacktivist-vs-nation
+  refs: [comptia-sy0-701]
+- id: q-2.1-037
+  topics: [2.1/motivations/philosophical-political-beliefs, 2.1/threat-actors/hacktivist]
+  lesson: 2.1-motivations#philosophical-and-political-beliefs
+  style: scenario
+  difficulty: 3
+  seconds: 60
+  stem: "Internal emails of a company are published on a website, with the comment: \"The public must know what they do to animals.\" No money was demanded. Which actor and motive fit BEST?"
+  choices:
+    - { id: a, text: "Organized crime with financial gain", why: "There would be a demand or a sale.", tempting: "Published data often comes from them.", when: "Right with a demand for payment." }
+    - { id: b, text: "Hacktivist with a political belief", correct: true, why: "The publication serves a cause, and not profit." }
+    - { id: c, text: "Unskilled attacker with chaos", why: "The target and the message were chosen deliberately.", tempting: "Anybody can publish something.", when: "Right for random targets without a message." }
+    - { id: d, text: "Shadow IT with convenience", why: "This is about unapproved tools used by employees.", tempting: "It also comes from inside.", when: "Right for an unapproved cloud service." }
+  explanation: "It could also be an insider with the same belief. So examine both ways: did the emails leave through an account from inside, or through an attack from outside?"
+  clues: ["The public must know", "no money"]
+  misconception: hacktivist-vs-nation
+  refs: [comptia-sy0-701]
+- id: q-2.1-038
+  topics: [2.1/threat-actors, 2.1/attributes-of-actors]
+  lesson: 2.1-threat-actors#threat-actors
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "A company with a small budget wants to protect itself against the actors that are MOST likely for it. What should the decision be based on?"
+  choices:
+    - { id: a, text: "The most spectacular case in the news", why: "Spectacular cases are rare, and usually concern others.", tempting: "It is on everybody's mind.", when: "Right as an occasion to talk about security." }
+    - { id: b, text: "What the competitor bought", why: "Its situation and its risks can be quite different.", tempting: "It saves work and time.", when: "Right as a stimulus." }
+    - { id: c, text: "Its own industry, data and past incidents", correct: true, why: "They show who could be interested, and in what." }
+    - { id: d, text: "The most expensive product", why: "Price does not match a product to your risk.", tempting: "Expensive seems thorough.", when: "Right in no case." }
+  explanation: "For most smaller companies, the answer is: organized crime, careless insiders, and stolen access data. Against these, basic measures help more than special protection against a secret service."
+  clues: ["small budget", "MOST likely"]
+  misconception: hacker-stereotype
+  refs: [comptia-sy0-701]
+- id: q-2.1-039
+  topics: [2.1/threat-actors/unskilled-attacker]
+  lesson: 2.1-threat-actors#unskilled-attacker
+  style: log-interpretation
+  difficulty: 3
+  seconds: 75
+  scenario: "```\n198.51.100.23  GET /wp-admin/setup.php        404\n198.51.100.23  GET /phpmyadmin/               404\n198.51.100.23  GET /cgi-bin/test.cgi          404\n198.51.100.23  GET /wp-content/plugins/x.php  404\n(your site does not use any of these products)\n```"
+  stem: "What do the entries show MOST likely?"
+  choices:
+    - { id: a, text: "A targeted attack with inside knowledge", why: "Somebody with knowledge would not search for products that do not exist.", tempting: "It is an attempted attack.", when: "Right for requests that fit your system exactly." }
+    - { id: b, text: "A customer looking for a page", why: "No customer types such addresses.", tempting: "404 means not found.", when: "Right for a mistyped page name." }
+    - { id: c, text: "A successful break-in", why: "All of the answers are 404, not found.", tempting: "The list looks threatening.", when: "Right if one of them had been answered with 200." }
+    - { id: d, text: "An automatic tool that tries everything", correct: true, why: "It does not even check which product you are using." }
+  explanation: "It is the usual noise of the internet. It becomes dangerous on the day when one of the lines fits, for example because somebody installed a forgotten test system. So keep an inventory and install updates."
+  clues: ["does not use any of these", "404"]
+  misconception: unskilled-harmless
+  refs: [comptia-sy0-701]
+- id: q-2.1-040
+  topics: [2.1/threat-actors/shadow-it, 2.1/threat-actors/insider-threat]
+  lesson: 2.1-threat-actors#shadow-it
+  style: comparison
+  difficulty: 3
+  seconds: 60
+  stem: "What distinguishes shadow IT from a malicious insider?"
+  choices:
+    - { id: a, text: "The intention", correct: true, why: "Shadow IT wants to solve a task, and a malicious insider wants to do harm." }
+    - { id: b, text: "The location", why: "Both are inside the organization.", tempting: "Insider contains the word inside.", when: "Right for distinguishing internal and external." }
+    - { id: c, text: "The technology", why: "Both can use the same file service.", tempting: "Shadow IT sounds like technology.", when: "Right in no case." }
+    - { id: d, text: "The amount of data", why: "Shadow IT can move very large amounts too.", tempting: "Thieves copy a lot.", when: "Right as an indicator only." }
+  explanation: "The damage can be equally great: data at an unknown provider without a contract or backup. But the reaction is different: here a better offer and a conversation, there an investigation."
+  clues: ["distinguishes", "malicious"]
+  misconception: shadow-it-malicious
+  refs: [comptia-sy0-701]
+- id: q-2.1-041
+  topics: [2.1/motivations, 2.1/motivations/financial-gain]
+  lesson: 2.1-motivations#motivations
+  style: calculation
+  difficulty: 4
+  seconds: 90
+  stem: "A stolen payment card is sold for $12. A gang steals 200,000 cards from a shop, and 60% can be sold. What are the proceeds, and what does this explain?"
+  choices:
+    - { id: a, text: "$2.4 million, because all of them are sold", why: "Only 60% of the cards can be sold.", tempting: "200,000 × 12 is calculated quickly.", when: "Right for a share of 100%." }
+    - { id: b, text: "$1.44 million, so even small prices are worthwhile", correct: true, why: "200,000 × 0.6 × $12 = $1,440,000." }
+    - { id: c, text: "$144,000, so it is hardly worthwhile", why: "One zero was lost in this calculation.", tempting: "$12 seems like little.", when: "Right for 20,000 cards." }
+    - { id: d, text: "$7.2 million, because each card is used several times", why: "The question is about the sale at $12.", tempting: "Cards can cause more damage.", when: "Right in no case with these numbers." }
+  explanation: "Quantity makes the business. This is why shops of every size are interesting for organized crime, and why the best protection is not to store card data at all."
+  clues: ["$12", "200,000", "60%"]
+  misconception: hacker-stereotype
+  refs: [comptia-sy0-701]
+- id: q-2.1-042
+  topics: [2.1/attributes-of-actors/internal-external, 2.1/threat-actors/insider-threat]
+  lesson: 2.1-threat-actors#internal-and-external
+  style: scenario
+  difficulty: 4
+  seconds: 90
+  stem: "The external technician of a service provider has an account in your network and looks at files that he does not need. How is he classified BEST?"
+  choices:
+    - { id: a, text: "As an unskilled attacker from outside", why: "He did not have to get in, because he had an account.", tempting: "He is not an employee.", when: "Right for a stranger with a finished tool." }
+    - { id: b, text: "As a hacktivist", why: "Nothing points to a political goal.", tempting: "The motive is unknown.", when: "Right for a recognizable message." }
+    - { id: c, text: "As an insider with legitimate access", correct: true, why: "What counts is the access that he was given, and not who pays his salary." }
+    - { id: d, text: "As shadow IT", why: "His account was set up officially.", tempting: "Service providers often bring their own tools.", when: "Right for unapproved services." }
+  explanation: "So service providers belong in every consideration of insiders: own accounts for each person, only the necessary rights, an expiry date, monitoring, and rules in the contract."
+  clues: ["external technician", "has an account"]
+  misconception: insider-only-malicious
+  refs: [comptia-sy0-701]

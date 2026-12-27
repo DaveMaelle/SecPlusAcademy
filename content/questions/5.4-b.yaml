@@ -1,0 +1,192 @@
+- id: q-5.4-024
+  topics: [5.4/compliance-reporting, 5.4/compliance-reporting/internal, 5.4/compliance-reporting/external]
+  lesson: 5.4-compliance#compliance-reporting
+  style: next-action
+  difficulty: 4
+  seconds: 90
+  stem: "An internal report shows that backups were not encrypted for three months. A contract with a major customer demands encryption, and also that deviations are reported. What is right?"
+  choices:
+    - { id: a, text: "Correct it, and inform the customer as agreed", correct: true, why: "The contract makes the deviation subject to external reporting." }
+    - { id: b, text: "Keep it in the internal report only", why: "The duty to report would be violated in addition.", tempting: "Internal reports stay in the company.", when: "Right without such a clause." }
+    - { id: c, text: "Correct it, and say nothing", why: "If the customer learns of it later, trust is gone.", tempting: "The mistake would be corrected.", when: "Right in no case with this contract." }
+    - { id: d, text: "Delete the internal report", why: "This would be destroying evidence.", tempting: "Nobody would then find it.", when: "Right in no case." }
+  explanation: "A good notification contains: what, from when to when, which data, whether anybody accessed it, what has been done, how it is prevented. Have the legal department check it first."
+  clues: ["contract demands", "are reported"]
+  misconception: internal-vs-external-reporting
+  refs: [comptia-sy0-701]
+- id: q-5.4-025
+  topics: [5.4/consequences-of-non-compliance, 5.4/consequences-of-non-compliance/fines, 5.4/consequences-of-non-compliance/contractual-impacts]
+  lesson: 5.4-compliance#consequences-of-non-compliance
+  style: calculation
+  difficulty: 4
+  seconds: 90
+  stem: "After a violation, a shop pays a fine of $25,000. The payment provider raises its fees from 1.5% to 2.1% for two years. The shop has card sales of $6 million a year. What costs more?"
+  choices:
+    - { id: a, text: "The fine, with $25,000", why: "The fees amount to almost three times as much.", tempting: "Fines are in the newspaper.", when: "Right for fees over a few months only." }
+    - { id: b, text: "The higher fees, with $72,000", correct: true, why: "0.6% of 6 million is 36,000 a year, for two years." }
+    - { id: c, text: "Both the same", why: "The amounts differ by $47,000.", tempting: "Both follow from the same case.", when: "Right in no case with these numbers." }
+    - { id: d, text: "The fees, with $36,000", why: "This is the amount for only one year of two.", tempting: "36,000 is an intermediate result.", when: "Right for a single year." }
+  explanation: "In addition: examination by an outside auditor, lost customers, working time. For the management, the total is more convincing than the fine alone."
+  clues: ["1.5% to 2.1%", "two years"]
+  misconception: fines-only
+  refs: [comptia-sy0-701]
+- id: q-5.4-026
+  topics: [5.4/consequences-of-non-compliance/sanctions, 5.4/consequences-of-non-compliance/loss-of-license, 5.4/consequences-of-non-compliance/reputational-damage]
+  lesson: 5.4-compliance#sanctions
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  stem: "An authority forbids a money transfer service to accept new customers for six months. The newspapers report on it. Which consequences are these?"
+  choices:
+    - { id: a, text: "A fine and a contractual penalty", why: "No amount of money is mentioned.", tempting: "Both are frequent consequences.", when: "Right for payments." }
+    - { id: b, text: "The loss of the license and a fine", why: "The service may continue with its present customers.", tempting: "A ban sounds final.", when: "Right if operation were forbidden completely." }
+    - { id: c, text: "A sanction and reputational damage", correct: true, why: "The restriction comes from the authority, and the lost trust from the public." }
+    - { id: d, text: "None, because it is limited in time", why: "Six months without new customers can be fatal for a company.", tempting: "It ends by itself.", when: "Right in no case." }
+  explanation: "From mild to severe, roughly: requirement, fine, sanction, loss of the license. Reputational damage comes in addition to each of them, and lasts longer than all the others."
+  clues: ["no new customers", "newspapers"]
+  misconception: fines-only
+  refs: [comptia-sy0-701]
+- id: q-5.4-027
+  topics: [5.4/compliance-monitoring, 5.4/compliance-monitoring/automation]
+  lesson: 5.4-compliance#compliance-monitoring
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "A company must prove that all administrators use a second factor. Today, somebody takes screenshots of 60 accounts once a year. What is BETTER?"
+  choices:
+    - { id: a, text: "Screenshots twice a year", why: "363 days would remain without a proof.", tempting: "More often is better.", when: "Right as a very small step." }
+    - { id: b, text: "A written promise by each administrator", why: "It does not show whether it is true.", tempting: "Signatures are quick.", when: "Right as an addition." }
+    - { id: c, text: "A sample of two accounts", why: "58 accounts would remain unexamined.", tempting: "Samples save time.", when: "Right for an external audit in addition." }
+    - { id: d, text: "A daily automatic query with a report of deviations", correct: true, why: "It covers all accounts and all days, and corrections take place at once." }
+  explanation: "The auditor is pleased too: he receives a year of evidence without effort. Set an alert for each deviation, and a rule for who corrects it within a day."
+  clues: ["screenshots", "once a year"]
+  misconception: compliant-means-secure
+  refs: [comptia-sy0-701]
+- id: q-5.4-028
+  topics: [5.4/compliance-monitoring/due-diligence-care]
+  lesson: 5.4-compliance#due-diligence-and-due-care
+  style: scenario
+  difficulty: 4
+  seconds: 90
+  stem: "Before buying a smaller company, a corporation examines its security for four weeks. After the purchase, it closes the gaps that it found. Which terms fit?"
+  choices:
+    - { id: a, text: "First due diligence, then due care", correct: true, why: "First find out carefully, and then act carefully." }
+    - { id: b, text: "First due care, then due diligence", why: "The two descriptions are swapped here.", tempting: "The words resemble each other.", when: "Right in no case." }
+    - { id: c, text: "Twice due diligence", why: "Correcting is acting, and no longer examining.", tempting: "Both take effort.", when: "Right for the first step only." }
+    - { id: d, text: "Twice due care", why: "Nothing was corrected yet in the first step.", tempting: "Both show care.", when: "Right for the second step only." }
+  explanation: "Memory aid: diligence = do the research. Care = do the right thing. In court, both are asked: did you know about it, or could you have known? And what did you do then?"
+  clues: ["examines", "closes the gaps"]
+  misconception: due-care-vs-diligence
+  refs: [comptia-sy0-701]
+- id: q-5.4-029
+  topics: [5.4/compliance-monitoring/attestation-and-acknowledgement, 5.4/compliance-monitoring/internal-and-external]
+  lesson: 5.4-compliance#attestation-and-acknowledgement
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  stem: "1,200 employees clicked \"I have read the policy\" within 20 seconds on average. The document has 14 pages. What do the clicks prove?"
+  choices:
+    - { id: a, text: "That everybody knows the content", why: "14 pages cannot be read in 20 seconds.", tempting: "The sentence says so.", when: "Right in no case." }
+    - { id: b, text: "That it was made available to everybody", correct: true, why: "They are important legally, but do not show understanding." }
+    - { id: c, text: "That nobody will violate it", why: "Knowledge and behavior are two different things.", tempting: "Confirmations sound binding.", when: "Right in no case." }
+    - { id: d, text: "That the policy is good", why: "Its quality does not follow from clicks.", tempting: "Many confirmed it.", when: "Right in no case." }
+  explanation: "Shorten it to two pages, and add three questions from everyday work. Those who answer wrongly receive an explanation and not a reprimand. Then the figure says something."
+  clues: ["20 seconds", "14 pages"]
+  misconception: attestation-is-reading
+  refs: [comptia-sy0-701]
+- id: q-5.4-030
+  topics: [5.4/privacy, 5.4/privacy/data-subject]
+  lesson: 5.4-privacy#privacy
+  style: comparison
+  difficulty: 3
+  seconds: 60
+  stem: "A shop protects its customer data excellently, and uses the birthdays for advertising that nobody agreed to. What is the right judgment?"
+  choices:
+    - { id: a, text: "Good privacy, bad security", why: "The two descriptions are swapped here.", tempting: "Both concern customer data.", when: "Right in no case." }
+    - { id: b, text: "Both good, because nothing was stolen", why: "Privacy asks about the purpose as well.", tempting: "No outsider has the data.", when: "Right with consent." }
+    - { id: c, text: "Good security, bad privacy", correct: true, why: "The data is safe from strangers, but is used for an impermissible purpose." }
+    - { id: d, text: "Both bad, because advertising is forbidden", why: "Advertising is permitted with a legal basis.", tempting: "Customers are annoyed.", when: "Right in no case in general." }
+  explanation: "Security asks: who can get to it? Privacy asks: may we have it and use it for this at all? You can have security without privacy, but hardly privacy without security."
+  clues: ["protects excellently", "nobody agreed"]
+  misconception: privacy-equals-security
+  refs: [comptia-sy0-701]
+- id: q-5.4-031
+  topics: [5.4/privacy/legal-implications, 5.4/privacy/legal-implications/global, 5.4/privacy/legal-implications/local-regional, 5.4/privacy/legal-implications/national]
+  lesson: 5.4-privacy#legal-implications
+  style: scenario
+  difficulty: 4
+  seconds: 90
+  stem: "An online shop in Oregon delivers to California, Virginia and France. A customer from each of the three demands information about his data. According to which law is each case examined?"
+  choices:
+    - { id: a, text: "Always according to that of Oregon", why: "The seat of the shop does not decide alone.", tempting: "The company is based there.", when: "Right for some questions of company law." }
+    - { id: b, text: "According to the law of the hosting provider", why: "It can play an additional part, but does not replace the others.", tempting: "The data is stored there.", when: "Right in no case alone." }
+    - { id: c, text: "According to none, because it is an online shop", why: "The internet is not free of law.", tempting: "Borders seem to disappear.", when: "Right in no case." }
+    - { id: d, text: "Usually according to the customer's place of residence", correct: true, why: "Several laws can apply next to each other." }
+  explanation: "In practice, many companies set up one process that fulfills the strictest requirement and use it for everybody. Whether this is sensible should be examined by a lawyer."
+  clues: ["California, Virginia and France"]
+  misconception: data-subject-is-employee
+  refs: [comptia-sy0-701]
+- id: q-5.4-032
+  topics: [5.4/privacy/controller-vs-processor, 5.4/privacy/ownership]
+  lesson: 5.4-privacy#controller-and-processor
+  style: next-action
+  difficulty: 4
+  seconds: 90
+  stem: "You operate the database of a sports club as a service provider. A member writes to you directly: \"Delete my data.\" What do you do?"
+  choices:
+    - { id: a, text: "Forward it to the club without delay, and support it", correct: true, why: "The club decides as the controller, and you carry it out." }
+    - { id: b, text: "Delete the data immediately", why: "You do not know whether the club still needs it, for example for accounting.", tempting: "The wish is clear.", when: "Right after instruction by the club." }
+    - { id: c, text: "Ignore it, because it is not your customer", why: "You have a duty to support the controller.", tempting: "He has a contract with the club.", when: "Right in no case." }
+    - { id: d, text: "Reply that data can never be deleted", why: "This is wrong technically and legally.", tempting: "Backups make it difficult.", when: "Right in no case." }
+  explanation: "In the contract with the club, set the period: forwarding within two working days. Record the request, because periods are running from its receipt."
+  clues: ["service provider", "Delete my data"]
+  misconception: processor-has-no-duties
+  refs: [comptia-sy0-701]
+- id: q-5.4-033
+  topics: [5.4/privacy/data-inventory-and-retention]
+  lesson: 5.4-privacy#data-inventory-and-retention
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "A company finds the same customer list in 23 places: file shares, mailboxes, laptops, a test database. Which step reduces the problem MOST in the long term?"
+  choices:
+    - { id: a, text: "Encrypting all 23 copies", why: "Outdated copies would remain, and nobody could delete all of them.", tempting: "They would be protected.", when: "Right as an immediate measure." }
+    - { id: b, text: "One leading source with access for those who need it", correct: true, why: "Copies are then unnecessary, and deletion takes place at one point." }
+    - { id: c, text: "A list of the 23 places", why: "It is a good beginning, but tomorrow there are 24.", tempting: "An overview is necessary.", when: "Right as the first step." }
+    - { id: d, text: "A larger hard disk", why: "It invites people to make more copies.", tempting: "Space seems to be short.", when: "Right in no case." }
+  explanation: "After that: an inventory with purpose, place, owner and period, automatic deletion, and no real data in test systems. The fewer copies, the smaller every data theft."
+  clues: ["23 places", "long term"]
+  misconception: forgotten-is-absolute
+  refs: [comptia-sy0-701]
+- id: q-5.4-034
+  topics: [5.4/privacy/right-to-be-forgotten]
+  lesson: 5.4-privacy#right-to-be-forgotten
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  stem: "A customer's data was deleted in the shop. After restoring a backup, she receives advertising again. What was missing?"
+  choices:
+    - { id: a, text: "A stronger encryption of the backup", why: "The data was restored as intended.", tempting: "Backups should be encrypted.", when: "Right against theft of the backup." }
+    - { id: b, text: "A second advertising department", why: "More people do not solve a missing step.", tempting: "Advertising is the visible problem.", when: "Right in no case." }
+    - { id: c, text: "A list of deletions to be repeated after each restoration", correct: true, why: "The backup brought back the old state." }
+    - { id: d, text: "A ban on backups", why: "Without them, a failure would be a catastrophe.", tempting: "The backup was the trigger.", when: "Right in no case." }
+  explanation: "The list contains only a number, and not the name, or it would itself be a new store of data. Tell the customer honestly how long backups still contain her data."
+  clues: ["after restoring a backup"]
+  misconception: forgotten-is-absolute
+  refs: [comptia-sy0-701]
+- id: q-5.4-035
+  topics: [5.4/privacy/data-subject, 5.4/privacy/legal-implications]
+  lesson: 5.4-privacy#data-subject
+  style: best-answer
+  difficulty: 3
+  seconds: 60
+  stem: "In a clinic's system: Dr. Kim enters the diagnosis of the patient Ruiz. The software comes from company Quartzline. Who is the data subject with regard to the diagnosis?"
+  choices:
+    - { id: a, text: "Dr. Kim", why: "She enters the data, and it is not about her.", tempting: "She works with it every day.", when: "Right for her own personnel data." }
+    - { id: b, text: "The clinic", why: "It decides on the purpose, and is the controller.", tempting: "The data is stored there.", when: "Right for the role of the controller." }
+    - { id: c, text: "Quartzline", why: "It supplies the software, and may be a processor.", tempting: "Without it, there would be no system.", when: "Right for a possible processor." }
+    - { id: d, text: "Ruiz", correct: true, why: "The data is about this person." }
+  explanation: "One question is enough: whom is the data about? An employee can be a data subject as well, for example in the list of working hours. The role depends on the data, and not on the person."
+  clues: ["with regard to the diagnosis"]
+  misconception: data-subject-is-employee
+  refs: [comptia-sy0-701]

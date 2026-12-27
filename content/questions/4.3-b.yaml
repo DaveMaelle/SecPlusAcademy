@@ -1,0 +1,387 @@
+- id: q-4.3-042
+  topics: [4.3/identification-methods/vulnerability-scan, 4.3/identification-methods]
+  lesson: 4.3-finding-vulnerabilities#vulnerability-scan
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  stem: "A company scans its network on the first Monday of each quarter. On which occasion is an ADDITIONAL scan most important?"
+  choices:
+    - { id: a, text: "After the summer party", why: "The network has not changed because of it.", tempting: "Such occasions are easy to remember.", when: "Right in no case." }
+    - { id: b, text: "After a new logo on the website", why: "The look does not change any gap.", tempting: "The website was touched.", when: "Right for a new version of the web application." }
+    - { id: c, text: "After news of an attacked gap", correct: true, why: "The next regular date would come weeks too late." }
+    - { id: d, text: "After the annual report was printed", why: "Printing changes nothing in the systems.", tempting: "Reports are important dates.", when: "Right in no case." }
+  explanation: "Also scan after large changes and for new systems before they go into operation. Many companies scan weekly or continuously, because the list of known gaps changes every day."
+  clues: ["ADDITIONAL", "first Monday of each quarter"]
+  misconception: scan-vs-pentest
+  refs: [comptia-sy0-701]
+- id: q-4.3-043
+  topics: [4.3/identification-methods/application-security, 4.3/identification-methods/application-security/static-analysis]
+  lesson: 4.3-finding-vulnerabilities#application-security
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\n[HIGH]  payment.py:212   user input used in SQL string\n[HIGH]  config.py:9      possible hard-coded secret \"AKIA...\"\n[INFO]  readme.md:3      line longer than 120 characters\nProgram was not started.\n```"
+  stem: "Which kind of test delivered this result?"
+  choices:
+    - { id: a, text: "Dynamic analysis", why: "It sends requests to a running program, and does not know any lines.", tempting: "It also finds SQL injection.", when: "Right for a result with address and parameter." }
+    - { id: b, text: "Vulnerability scan of the network", why: "It would name addresses, ports and versions.", tempting: "HIGH also appears there.", when: "Right for a server with an outdated service." }
+    - { id: c, text: "Package monitoring", why: "It compares the components used with known gaps.", tempting: "It is part of building software too.", when: "Right for a library with a CVE number." }
+    - { id: d, text: "Static analysis", correct: true, why: "It names file and line, and the program was not running." }
+  explanation: "Urgent: the possible secret. Withdraw it at once, even before correcting the code, because whoever has seen the repository already has it. Then the SQL string."
+  clues: ["file and line", "Program was not started"]
+  misconception: scan-vs-pentest
+  refs: [comptia-sy0-701]
+- id: q-4.3-044
+  topics: [4.3/identification-methods/application-security/package-monitoring]
+  lesson: 4.3-finding-vulnerabilities#package-monitoring
+  style: first-action
+  difficulty: 4
+  seconds: 90
+  stem: "Package monitoring reports a critical gap in a library that your shop uses. The vulnerable function is not called by your program. What do you do?"
+  choices:
+    - { id: a, text: "Update it with normal priority", correct: true, why: "The present danger is small, but the next change could use the function." }
+    - { id: b, text: "Nothing, because the function is not used", why: "Other parts could call it indirectly, and the analysis could be wrong.", tempting: "The danger is indeed smaller.", when: "Right in no case permanently." }
+    - { id: c, text: "Take the shop off the internet immediately", why: "This would be out of proportion without a way of attacking it.", tempting: "Critical sounds like an emergency.", when: "Right if it could be attacked and there were no protection." }
+    - { id: d, text: "Remove the monitoring", why: "You would no longer learn about the next gap.", tempting: "The message seems unnecessary.", when: "Right in no case." }
+  explanation: "Reachability helps to set the order when there are 50 reports. Write down the reason, so that nobody has to examine it again next week."
+  clues: ["vulnerable function is not called"]
+  misconception: patch-only-answer
+  refs: [comptia-sy0-701]
+- id: q-4.3-045
+  topics: [4.3/identification-methods/application-security/dynamic-analysis]
+  lesson: 4.3-finding-vulnerabilities#dynamic-analysis
+  style: comparison
+  difficulty: 3
+  seconds: 60
+  stem: "A tool visits all pages of a test shop, fills in forms with strange input, and observes the answers. What is this, and what does it need?"
+  choices:
+    - { id: a, text: "Static analysis, and the source code", why: "It would read code, and not visit any pages.", tempting: "Both search for mistakes in applications.", when: "Right for examining files." }
+    - { id: b, text: "Dynamic analysis, and a running application", correct: true, why: "It works from outside, as an attacker does." }
+    - { id: c, text: "A system audit, and a list of requirements", why: "It compares evidence with requirements.", tempting: "Observing is part of audits.", when: "Right for processes." }
+    - { id: d, text: "A threat feed, and a subscription", why: "It delivers information about attacks elsewhere.", tempting: "It also warns about gaps.", when: "Right for information from outside." }
+  explanation: "Give the tool a test account, or it will see only the pages before the login. And never let it loose on the production system without agreement: it really does send orders."
+  clues: ["visits all pages", "observes the answers"]
+  misconception: scan-vs-pentest
+  refs: [comptia-sy0-701]
+- id: q-4.3-046
+  topics: [4.3/identification-methods/threat-feed, 4.3/identification-methods/threat-feed/proprietary-third-party]
+  lesson: 4.3-threat-intelligence#threat-feeds
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "A company buys a threat feed for $60,000 a year. After six months, nobody can name a single decision that was based on it. What is the BEST next step?"
+  choices:
+    - { id: a, text: "Buy a second feed", why: "More information makes the problem greater.", tempting: "More sources mean more knowledge.", when: "Right in no case here." }
+    - { id: b, text: "Print the reports", why: "Nobody would act differently because of it.", tempting: "They would be visible.", when: "Right in no case." }
+    - { id: c, text: "Connect it to concrete questions", correct: true, why: "Information helps only if it changes something." }
+    - { id: d, text: "Send the reports unfiltered to all employees", why: "500 people would receive what already helps nobody.", tempting: "Everybody would be informed.", when: "Right in no case." }
+  explanation: "Useful questions: do we use the affected product? Do our logs contain these signs? Must a patch be brought forward? If nothing comes of it after three more months, cancel it."
+  clues: ["nobody can name a single decision"]
+  misconception: feed-equals-protection
+  refs: [comptia-sy0-701]
+- id: q-4.3-047
+  topics: [4.3/identification-methods/threat-feed/open-source-intelligence]
+  lesson: 4.3-threat-intelligence#open-source-intelligence
+  style: best-answer
+  difficulty: 3
+  seconds: 60
+  stem: "Which example is open-source intelligence (OSINT)?"
+  choices:
+    - { id: a, text: "Using free programs with visible source code", why: "This is open-source software, and not intelligence.", tempting: "The name sounds the same.", when: "Right for programs." }
+    - { id: b, text: "Reading a competitor's mail secretly", why: "This is illegal, and not a public source.", tempting: "It would also deliver information.", when: "Right in no case." }
+    - { id: c, text: "Buying confidential reports of a company", why: "These are not public, but proprietary.", tempting: "They also describe threats.", when: "Right for commercial feeds." }
+    - { id: d, text: "Evaluating public forums, registers and reports", correct: true, why: "These are sources that everybody may access." }
+  explanation: "OSINT costs time in place of money: you have to filter, check and classify it yourself. Attackers use the same sources about you, so look at what can be found there."
+  clues: ["OSINT"]
+  misconception: osint-means-free-software
+  refs: [comptia-sy0-701]
+- id: q-4.3-048
+  topics: [4.3/identification-methods/threat-feed/information-sharing-organization, 4.3/identification-methods/threat-feed/dark-web]
+  lesson: 4.3-threat-intelligence#information-sharing-organizations
+  style: comparison
+  difficulty: 4
+  seconds: 90
+  stem: "Source 1: Hospitals warn each other confidentially about attacks within hours. Source 2: A service searches hidden marketplaces for stolen logins. Which sources are these?"
+  choices:
+    - { id: a, text: "1: sharing organization, 2: dark web", correct: true, why: "The first is a community of an industry, and the second looks where stolen goods are sold." }
+    - { id: b, text: "1: dark web, 2: bug bounty program", why: "Hospitals do not operate a hidden marketplace.", tempting: "Both have to do with secrecy.", when: "Right in no case." }
+    - { id: c, text: "1: responsible disclosure, 2: OSINT", why: "Disclosure concerns reports of gaps by finders.", tempting: "Both deliver information.", when: "Right for other examples." }
+    - { id: d, text: "1: proprietary feed, 2: penetration test", why: "Nobody is selling anything in case 1.", tempting: "Services are often paid.", when: "Right for a purchased feed." }
+  explanation: "Whoever joins such a community should also give something: your own warnings help others. And never buy stolen data back yourself, but leave this to law enforcement and lawyers."
+  clues: ["warn each other", "hidden marketplaces"]
+  misconception: feed-equals-protection
+  refs: [comptia-sy0-701]
+- id: q-4.3-049
+  topics: [4.3/identification-methods/penetration-testing]
+  lesson: 4.3-finding-vulnerabilities#penetration-testing
+  style: next-action
+  difficulty: 4
+  seconds: 90
+  stem: "During a permitted penetration test, the tester finds clear signs that somebody else has already been in the system. What does he do FIRST?"
+  choices:
+    - { id: a, text: "Continue testing, and mention it in the final report", why: "The real attacker would have two more weeks.", tempting: "The order still has to be fulfilled.", when: "Right in no case." }
+    - { id: b, text: "Stop, and inform the named contact", correct: true, why: "It is now a real incident, and further testing would destroy evidence." }
+    - { id: c, text: "Remove the malware himself", why: "He could destroy evidence and has no order to do so.", tempting: "He has the skills.", when: "Right in no case without an order." }
+    - { id: d, text: "Contact the attacker", why: "This is neither permitted nor useful.", tempting: "He could find out more.", when: "Right in no case." }
+  explanation: "This situation belongs in the rules of engagement beforehand: who is called, at what time, and who distinguishes the traces of the tester from those of the attacker? So he keeps an exact log."
+  clues: ["somebody else has already been in the system"]
+  misconception: permission-assumed
+  refs: [comptia-sy0-701]
+- id: q-4.3-050
+  topics: [4.3/identification-methods/responsible-disclosure-program, 4.3/identification-methods/responsible-disclosure-program/bug-bounty-program]
+  lesson: 4.3-finding-vulnerabilities#responsible-disclosure-program
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  stem: "A company receives a report about a gap from a stranger. He asks for a confirmation and gives it 90 days before he publishes it. What is the BEST reaction?"
+  choices:
+    - { id: a, text: "Threaten him with a lawsuit", why: "The next finder will then publish it at once.", tempting: "He was in the system without being asked.", when: "Right in case of real damage or blackmail." }
+    - { id: b, text: "Do not answer, and hope that he forgets it", why: "After 90 days, everybody would know the gap.", tempting: "It saves an unpleasant conversation.", when: "Right in no case." }
+    - { id: c, text: "Thank him, examine it, and tell him a date", correct: true, why: "This is the usual, fair way of coordinated disclosure." }
+    - { id: d, text: "Pay every amount that he demands", why: "He has not demanded any money.", tempting: "Rewards are usual in programs.", when: "Right for a program with fixed amounts." }
+  explanation: "A simple page (security.txt) with an address and rules makes such reports easier. A bug bounty program goes further and pays, but first you need people who can work through the reports."
+  clues: ["90 days", "asks for a confirmation"]
+  misconception: permission-assumed
+  refs: [comptia-sy0-701]
+- id: q-4.3-051
+  topics: [4.3/identification-methods/system-process-audit]
+  lesson: 4.3-finding-vulnerabilities#system-and-process-audit
+  style: scenario
+  difficulty: 3
+  seconds: 75
+  stem: "No scan has found a problem. An examiner sits next to the service desk for a day and notices that callers are never asked for proof. Which method found this weakness?"
+  choices:
+    - { id: a, text: "A vulnerability scan with a login", why: "A scan does not see any telephone calls.", tempting: "It is the most thorough form of scan.", when: "Right for missing updates." }
+    - { id: b, text: "Package monitoring", why: "It examines components of programs.", tempting: "It also works continuously.", when: "Right for libraries." }
+    - { id: c, text: "Static analysis", why: "It reads source code. The service desk has none.", tempting: "It finds mistakes without a running program.", when: "Right for software." }
+    - { id: d, text: "An audit of the process", correct: true, why: "It looks at how people really work." }
+  explanation: "Not every weakness is in the technology. Processes, permissions and habits are found by observing, asking and drawing samples. Compare the written procedure with what really happens."
+  clues: ["sits next to the service desk"]
+  misconception: scan-vs-pentest
+  refs: [comptia-sy0-701]
+- id: q-4.3-052
+  topics: [4.3/analysis, 4.3/analysis/confirmation]
+  lesson: 4.3-confirm-and-score#analysis
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  stem: "A scan reports \"Apache 2.4.41, critical gap\". The Linux distribution has built the correction into its own package, but has kept the version number. What is this finding?"
+  choices:
+    - { id: a, text: "A false positive", correct: true, why: "The gap is closed, and only the number looks old." }
+    - { id: b, text: "A false negative", why: "This would be a gap that was not reported.", tempting: "Both words are mixed up easily.", when: "Right for an overlooked gap." }
+    - { id: c, text: "A true positive", why: "The gap no longer exists in this package.", tempting: "The number is indeed old.", when: "Right without the correction." }
+    - { id: d, text: "A true negative", why: "Something was reported by the scan.", tempting: "The server is in fact safe.", when: "Right if nothing had been reported." }
+  explanation: "This is called backporting. A scan with a login sees the package version and judges better. Record the reason in the tool, so that the finding does not come back every month."
+  clues: ["has built the correction in", "kept the version number"]
+  misconception: fp-vs-fn
+  refs: [comptia-sy0-701]
+- id: q-4.3-053
+  topics: [4.3/analysis/confirmation/false-positive, 4.3/analysis/confirmation/false-negative]
+  lesson: 4.3-confirm-and-score#false-positive
+  style: comparison
+  difficulty: 4
+  seconds: 90
+  stem: "Tool A reports 500 gaps, 200 of which do not exist. Tool B reports 280 gaps, all real, but overlooks 60. Which statement is correct?"
+  choices:
+    - { id: a, text: "A has 200 false negatives, B 60 false positives", why: "It is exactly the other way round.", tempting: "The numbers are correct.", when: "Right in no case." }
+    - { id: b, text: "A has 200 false positives, B 60 false negatives", correct: true, why: "Wrong alarms at A, and overlooked gaps at B." }
+    - { id: c, text: "A is better, because it finds more", why: "300 real ones, and 200 that cost time for nothing.", tempting: "500 looks thorough.", when: "Right only if nothing may be overlooked." }
+    - { id: d, text: "B has no mistakes, because all are real", why: "The 60 that were overlooked are mistakes as well.", tempting: "Its reports are reliable.", when: "Right for the false positives only." }
+  explanation: "False positives cost working time. False negatives cost security, and nobody notices them. So test tools with systems whose gaps you know."
+  clues: ["do not exist", "overlooks"]
+  misconception: fp-vs-fn
+  refs: [comptia-sy0-701]
+- id: q-4.3-054
+  topics: [4.3/analysis/common-vulnerability-scoring-system, 4.3/analysis/vulnerability-classification]
+  lesson: 4.3-confirm-and-score#common-vulnerability-scoring-system-cvss
+  style: config-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nA   AV:N / PR:N / UI:N    9.8\nB   AV:P / PR:N / UI:N    6.8\n```"
+  stem: "How do the two gaps differ?"
+  choices:
+    - { id: a, text: "A needs a login, B does not", why: "Both have PR:N, so neither needs any rights.", tempting: "The letters look alike.", when: "Right for PR:L or PR:H." }
+    - { id: b, text: "A needs a click by the user, B does not", why: "Both have UI:N, so no user has to do anything.", tempting: "Many attacks need a click.", when: "Right for UI:R." }
+    - { id: c, text: "A works over the network, B needs physical access", correct: true, why: "N stands for network, and P for physical." }
+    - { id: d, text: "B is more dangerous in every company", why: "The base score is lower, and physical access is rare.", tempting: "Physical attacks are impressive.", when: "Right for devices in public places, perhaps." }
+  explanation: "Read the vector and not only the number. For a cash machine in a shopping street, B can be more urgent than A on a server that is not connected to the internet."
+  clues: ["AV:N", "AV:P"]
+  misconception: cve-vs-cvss
+  refs: [comptia-sy0-701]
+- id: q-4.3-055
+  topics: [4.3/analysis/common-vulnerability-enumeration]
+  lesson: 4.3-confirm-and-score#common-vulnerability-enumeration-cve
+  style: best-answer
+  difficulty: 3
+  seconds: 60
+  stem: "A manager asks, \"Is CVE-2026-4711 worse than CVE-2026-0815, because the number is larger?\" What is correct?"
+  choices:
+    - { id: a, text: "Yes, larger numbers are more severe", why: "Severity is expressed by the CVSS score.", tempting: "Larger looks like more.", when: "Right for CVSS scores." }
+    - { id: b, text: "No, smaller numbers are more severe", why: "The number does not contain any rating in this direction either.", tempting: "Early entries seem important.", when: "Right in no case." }
+    - { id: c, text: "The number shows how many attacks there were", why: "There are lists of exploited gaps for this.", tempting: "Attacks matter indeed.", when: "Right for such a catalog." }
+    - { id: d, text: "The number says nothing about severity", correct: true, why: "It only identifies the entry, with year and sequence." }
+  explanation: "Three questions, three sources: which gap is it (CVE)? How severe is it in general (CVSS)? Is it being attacked (catalog of exploited gaps)? The fourth is yours: does it concern us?"
+  clues: ["the number is larger"]
+  misconception: cve-vs-cvss
+  refs: [comptia-sy0-701]
+- id: q-4.3-056
+  topics: [4.3/analysis/prioritize, 4.3/analysis/environmental-variables]
+  lesson: 4.3-prioritize#prioritize
+  style: calculation
+  difficulty: 4
+  seconds: 90
+  stem: "A team can correct 40 findings a week. There are 25 that are being attacked and reachable from the internet, 110 critical ones without known attacks, and 900 medium ones. Which plan for the first week is BEST?"
+  choices:
+    - { id: a, text: "All 25, and 15 of the critical ones", correct: true, why: "What is being attacked and is reachable comes first, and the rest of the time goes to the next group." }
+    - { id: b, text: "40 of the medium ones, because they are easy", why: "The number falls, but the danger remains.", tempting: "Quick successes look good.", when: "Right in no case." }
+    - { id: c, text: "40 of the critical ones, sorted by name", why: "The 25 dangerous ones would be left to chance.", tempting: "Critical is the highest level.", when: "Right without information about attacks." }
+    - { id: d, text: "13 from each group", why: "12 of the most dangerous ones would remain.", tempting: "It seems fair to all groups.", when: "Right in no case." }
+  explanation: "A good order combines: is it being attacked? Can it be reached? How valuable is the system? What protects it already? The number of corrected findings alone is a bad goal."
+  clues: ["being attacked and reachable", "40 a week"]
+  misconception: cvss-equals-risk
+  refs: [comptia-sy0-701]
+- id: q-4.3-057
+  topics: [4.3/analysis/exposure-factor]
+  lesson: 4.3-prioritize#exposure-factor
+  style: calculation
+  difficulty: 3
+  seconds: 75
+  stem: "A warehouse system is worth $250,000. A certain attack would destroy 30% of its value, and with better separation only 10%. By how much does the loss of a single incident fall?"
+  choices:
+    - { id: a, text: "$75,000", why: "This is the loss before the measure.", tempting: "It is the first intermediate result.", when: "Right for the loss without separation." }
+    - { id: b, text: "$50,000", correct: true, why: "250,000 × 0.30 = 75,000, and 250,000 × 0.10 = 25,000. The difference is 50,000." }
+    - { id: c, text: "$25,000", why: "This is the loss after the measure.", tempting: "It is the second intermediate result.", when: "Right for the remaining loss." }
+    - { id: d, text: "$20,000", why: "The difference of 20 was read as an amount here.", tempting: "30 − 10 is indeed 20.", when: "Right in no case." }
+  explanation: "The exposure factor (EF) says which share of the value is lost. Separation does not change how often it happens, but how much is destroyed."
+  clues: ["30%", "10%", "single incident"]
+  misconception: cvss-equals-risk
+  refs: [comptia-sy0-701]
+- id: q-4.3-058
+  topics: [4.3/analysis/industry-organizational-impact, 4.3/analysis/risk-tolerance]
+  lesson: 4.3-prioritize#industry-and-organizational-impact
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  stem: "A clinic for radiation therapy and a comic shop have the same gap in the same appointment system. Why may the comic shop take more time?"
+  choices:
+    - { id: a, text: "The gap is less severe there technically", why: "The gap and its base score are the same.", tempting: "The result is less serious.", when: "Right in no case for the base score." }
+    - { id: b, text: "Attackers never attack shops", why: "Automatic attacks do not ask about the industry.", tempting: "Clinics are in the news more often.", when: "Right in no case." }
+    - { id: c, text: "The consequences and the accepted risk differ", correct: true, why: "A failure costs the shop a little annoyance, and the clinic treatment times." }
+    - { id: d, text: "Small companies are excluded from risks", why: "Size does not protect against anything.", tempting: "They have fewer obligations in places.", when: "Right in no case." }
+  explanation: "Industry, laws and the management's risk tolerance belong in every assessment. But \"more time\" needs a date as well, and not \"at some time\"."
+  clues: ["same gap", "why may"]
+  misconception: cvss-equals-risk
+  refs: [comptia-sy0-701]
+- id: q-4.3-059
+  topics: [4.3/vulnerability-response-and-remediation, 4.3/vulnerability-response-and-remediation/segmentation]
+  lesson: 4.3-remediation#vulnerability-response-and-remediation
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "For a gap in 12 old measuring devices, there will never be a patch. They communicate only with one evaluation server. Which response is BEST?"
+  choices:
+    - { id: a, text: "Waiting for a patch", why: "The question says that there will never be one.", tempting: "Patches are the usual answer.", when: "Right for supported devices." }
+    - { id: b, text: "Insurance alone", why: "It pays afterwards, and does not protect the devices.", tempting: "It transfers part of the risk.", when: "Right as an addition." }
+    - { id: c, text: "A stronger password for the evaluation server", why: "The gap in the devices would remain reachable for everybody.", tempting: "Passwords are quickly changed.", when: "Right as an addition." }
+    - { id: d, text: "A segment with one narrow rule", correct: true, why: "The gap remains, but hardly anybody can reach it." }
+  explanation: "Add monitoring and an entry in the risk register with a date for replacement. Segmentation as a response needs strict rules: exactly one destination, exactly the necessary ports."
+  clues: ["never be a patch", "only with one evaluation server"]
+  misconception: patch-only-answer
+  refs: [comptia-sy0-701]
+- id: q-4.3-060
+  topics: [4.3/vulnerability-response-and-remediation/patching]
+  lesson: 4.3-remediation#patching
+  style: next-action
+  difficulty: 4
+  seconds: 90
+  stem: "An update for the database closes a gap that is not being attacked so far. In the test, an important report no longer works. What do you do?"
+  choices:
+    - { id: a, text: "Protect it meanwhile, and solve the problem", correct: true, why: "There is time for a proper solution, with a compensating control and a date." }
+    - { id: b, text: "Install it all the same, without telling anybody", why: "The department would notice the failure in the morning.", tempting: "The gap would be closed.", when: "Right in no case." }
+    - { id: c, text: "Never install the update", why: "The gap would remain open, and further updates build on it.", tempting: "The report is important.", when: "Right in no case." }
+    - { id: d, text: "Delete the report", why: "The department needs it for its work.", tempting: "The conflict would be gone.", when: "Right if nobody used it." }
+  explanation: "This is precisely what tests are for. Write down: which protection applies until when, who corrects the report, and what happens if attacks begin before that date."
+  clues: ["not being attacked so far", "report no longer works"]
+  misconception: patch-only-answer
+  refs: [comptia-sy0-701]
+- id: q-4.3-061
+  topics: [4.3/vulnerability-response-and-remediation/compensating-controls, 4.3/vulnerability-response-and-remediation/exceptions-and-exemptions]
+  lesson: 4.3-remediation#compensating-controls
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  stem: "A department asks for an exception: \"We cannot install this patch.\" Which answer is right?"
+  choices:
+    - { id: a, text: "No, exceptions are never permitted", why: "Then people stop asking, and nobody knows about it.", tempting: "Strict rules look strong.", when: "Right in no case in general." }
+    - { id: b, text: "Yes, with compensation and end date", correct: true, why: "The risk is then known, reduced and limited in time." }
+    - { id: c, text: "Yes, and nobody has to write anything down about it", why: "After a year, nobody would know why the gap is open.", tempting: "It is quick and easy.", when: "Right in no case." }
+    - { id: d, text: "Yes, forever", why: "The reason can disappear, and the danger can grow.", tempting: "It saves another review.", when: "Right in no case." }
+  explanation: "The person who approves must be able to bear the risk, that is, the owner of the system or the management, and not the technician. When the date comes, it is examined again."
+  clues: ["asks for an exception"]
+  misconception: patch-only-answer
+  refs: [comptia-sy0-701]
+- id: q-4.3-062
+  topics: [4.3/vulnerability-response-and-remediation/insurance]
+  lesson: 4.3-remediation#insurance
+  style: scenario
+  difficulty: 4
+  seconds: 90
+  stem: "After an attack, a cyber insurance refuses to pay. In the application, the company had stated: \"Second factor for all remote access.\" In fact, one old access had none. What do you learn?"
+  choices:
+    - { id: a, text: "Insurance companies never pay", why: "Many do pay if the conditions are fulfilled.", tempting: "The case is disappointing.", when: "Right in no case." }
+    - { id: b, text: "A second factor is unnecessary", why: "The missing factor was the way in.", tempting: "The insurance demanded it.", when: "Right in no case." }
+    - { id: c, text: "Statements to it must be checked", correct: true, why: "They are part of the contract, and are examined after the damage." }
+    - { id: d, text: "A larger insurance would have paid", why: "The condition would have been the same.", tempting: "Large companies seem more generous.", when: "Right in no case." }
+  explanation: "Insurance transfers a part of the financial risk, and nothing else. So have the security team check the application form every year, and not only the purchasing department."
+  clues: ["had stated", "one old access"]
+  misconception: insurance-prevents
+  refs: [comptia-sy0-701]
+- id: q-4.3-063
+  topics: [4.3/validation-of-remediation, 4.3/validation-of-remediation/rescanning, 4.3/validation-of-remediation/verification]
+  lesson: 4.3-remediation#validation-of-remediation
+  style: next-action
+  difficulty: 3
+  seconds: 75
+  stem: "An administrator reports: \"All 60 servers are corrected.\" What proves it BEST?"
+  choices:
+    - { id: a, text: "His signature under the report", why: "He may be mistaken in good faith.", tempting: "Signatures are binding.", when: "Right as an addition for the documentation." }
+    - { id: b, text: "The number of closed tickets", why: "A closed ticket shows work, and not its effect.", tempting: "It is easy to count.", when: "Right for measuring the amount of work." }
+    - { id: c, text: "The invoice of the manufacturer", why: "It shows that something was paid.", tempting: "It is a document from outside.", when: "Right in no case." }
+    - { id: d, text: "A new scan with the same settings", correct: true, why: "It shows for each server whether the gap is still there." }
+  explanation: "For especially important systems, try the attack again (verification). And for a sample, check whether the procedure was followed (audit). The three complement each other."
+  clues: ["proves it BEST"]
+  misconception: ticket-closed-is-fixed
+  refs: [comptia-sy0-701]
+- id: q-4.3-064
+  topics: [4.3/validation-of-remediation/audit]
+  lesson: 4.3-remediation#audit
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nFinding F-311  closed Mar 04   reason: \"patched\"          rescan: gap open\nFinding F-318  closed Mar 04   reason: \"patched\"          rescan: gap open\nFinding F-322  closed Mar 04   reason: \"patched\"          rescan: none\nFinding F-340  closed Mar 05   reason: \"patched\"          rescan: gap closed\n```"
+  stem: "What should an auditor recommend?"
+  choices:
+    - { id: a, text: "Close tickets only after a rescan", correct: true, why: "Three of four were closed without proof of the effect." }
+    - { id: b, text: "Close tickets faster", why: "The speed is not the problem here.", tempting: "Old tickets look bad.", when: "Right for a backlog." }
+    - { id: c, text: "Rescan less often", why: "The mistakes would then no longer be noticed.", tempting: "The results are unpleasant.", when: "Right in no case." }
+    - { id: d, text: "Delete the findings F-311 and F-318 from the list", why: "The gaps are still there on both systems.", tempting: "They were closed, after all.", when: "Right in no case." }
+  explanation: "Ideally, the tool closes the ticket itself as soon as the scan no longer finds the gap. Then nobody has to be believed, and nobody comes under suspicion."
+  clues: ["closed", "rescan: gap open"]
+  misconception: ticket-closed-is-fixed
+  refs: [comptia-sy0-701]
+- id: q-4.3-065
+  topics: [4.3/reporting]
+  lesson: 4.3-remediation#reporting
+  style: control-selection
+  difficulty: 3
+  seconds: 75
+  stem: "A team lead needs a report with which his administrators can start work tomorrow. What belongs in it?"
+  choices:
+    - { id: a, text: "Only the total number of all findings", why: "Nobody can work with a single number.", tempting: "Short reports are popular.", when: "Right as one line for the management." }
+    - { id: b, text: "System, finding, solution, person responsible, date", correct: true, why: "Everybody then knows what to do and by when." }
+    - { id: c, text: "A chart of the last five years", why: "It shows the development, and not the next task.", tempting: "Charts are easy to understand.", when: "Right for the management." }
+    - { id: d, text: "The complete raw file of the scanner", why: "4,000 lines without an order help nobody.", tempting: "It contains everything.", when: "Right as an attachment for questions." }
+  explanation: "One set of data, three reports: tasks for administrators, progress for department heads, risk and decisions for the management. Ask each reader: what will you do differently after reading it?"
+  clues: ["start work tomorrow"]
+  misconception: cvss-equals-risk
+  refs: [comptia-sy0-701]

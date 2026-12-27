@@ -1,0 +1,242 @@
+- id: q-1.2-025
+  topics: [1.2/confidentiality-integrity-and-availability]
+  lesson: 1.2-cia-and-non-repudiation#the-three-goals
+  style: scenario
+  difficulty: 3
+  seconds: 75
+  stem: "Match the goals: (1) A salary list is on the printer. (2) A price in the shop was changed secretly. (3) The booking page is down."
+  choices:
+    - { id: a, text: "Integrity, confidentiality, availability", why: "The first two are swapped in this answer.", tempting: "Both concern data.", when: "Right in no case." }
+    - { id: b, text: "Confidentiality, integrity, availability", correct: true, why: "Seen by strangers, changed without permission, not usable." }
+    - { id: c, text: "Availability, integrity, confidentiality", why: "The list is there, and the booking page is not.", tempting: "The middle one is correct.", when: "Right in no case." }
+    - { id: d, text: "Confidentiality, availability, integrity", why: "The shop can be used, but the price is wrong.", tempting: "The first one is correct.", when: "Right in no case." }
+  explanation: "One event can harm several goals: ransomware with data theft harms availability and confidentiality. So always ask all three questions."
+  clues: ["on the printer", "changed secretly", "is down"]
+  misconception: availability-overlooked
+  refs: [comptia-sy0-701]
+- id: q-1.2-026
+  topics: [1.2/confidentiality-integrity-and-availability]
+  lesson: 1.2-cia-and-non-repudiation#the-three-goals
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "A weather service publishes warnings that everybody may read. Which protection goal is the MOST important one for the content, and which control fits?"
+  choices:
+    - { id: a, text: "Confidentiality, with encryption", why: "The warnings are public on purpose.", tempting: "Encryption is the best-known protection.", when: "Right for secret data." }
+    - { id: b, text: "Confidentiality, with a password", why: "People could no longer read the warnings.", tempting: "Passwords are a usual protection.", when: "Right in no case." }
+    - { id: c, text: "Integrity, with a digital signature", correct: true, why: "A forged warning could cause panic, and secrecy is unnecessary." }
+    - { id: d, text: "None, because the data is public", why: "Public data can be forged too.", tempting: "It seems not to need any protection.", when: "Right in no case." }
+  explanation: "In second place comes availability: the warning must arrive when a storm is coming and everybody looks at once. \"Public\" only means that one of the three goals does not apply."
+  clues: ["everybody may read", "for the content"]
+  misconception: integrity-vs-confidentiality
+  refs: [comptia-sy0-701]
+- id: q-1.2-027
+  topics: [1.2/non-repudiation]
+  lesson: 1.2-cia-and-non-repudiation#non-repudiation
+  style: comparison
+  difficulty: 4
+  seconds: 90
+  stem: "Two companies protect their messages with a common secret key (HMAC). Company B later denies having sent a message. Why does the HMAC not prove it?"
+  choices:
+    - { id: a, text: "HMAC does not detect any changes", why: "An HMAC detects changes very reliably.", tempting: "A check failed, one thinks.", when: "Right for a checksum without a key, against attackers." }
+    - { id: b, text: "The key was too long", why: "The length has nothing to do with proof.", tempting: "Long keys cause difficulties.", when: "Right in no case." }
+    - { id: c, text: "Messages were not encrypted", why: "Encryption does not prove an origin either.", tempting: "It is often demanded.", when: "Right for the question of secrecy." }
+    - { id: d, text: "Both have the same key", correct: true, why: "Company A could have created the message itself." }
+  explanation: "For non-repudiation, one needs something that only one side has: the private key of a digital signature. In addition, a timestamp and a log of who had access to the key."
+  clues: ["common secret key", "denies"]
+  misconception: mac-gives-non-repudiation
+  refs: [comptia-sy0-701]
+- id: q-1.2-028
+  topics: [1.2/authentication-authorization-and-accounting, 1.2/authentication-authorization-and-accounting/authenticating-people]
+  lesson: 1.2-aaa#the-three-questions
+  style: log-interpretation
+  difficulty: 3
+  seconds: 75
+  scenario: "```\n10:14:02  user=n.abadi  login ok\n10:14:20  user=n.abadi  open /reports/q3      allowed\n10:14:41  user=n.abadi  open /reports/board   denied: not in group \"Board\"\n```"
+  stem: "Which of the three A's worked at 10:14:41, and which one do we owe the lines to?"
+  choices:
+    - { id: a, text: "Authorization refused, accounting recorded", correct: true, why: "The person was known, but was not permitted to do this." }
+    - { id: b, text: "Authentication refused, authorization recorded", why: "The login had been successful before.", tempting: "All of them begin with A.", when: "Right for a wrong password." }
+    - { id: c, text: "Accounting refused, authentication recorded", why: "Accounting only writes down what happened.", tempting: "Three terms, three lines.", when: "Right in no case." }
+    - { id: d, text: "Nothing refused, because she was logged in", why: "denied is written there clearly.", tempting: "Logging in opens many doors.", when: "Right in no case." }
+  explanation: "If she needs the report, the solution is a group and not a new password. And the log shows whether somebody systematically tries doors that are closed to him."
+  clues: ["login ok", "not in group"]
+  misconception: authn-vs-authz
+  refs: [comptia-sy0-701]
+- id: q-1.2-029
+  topics: [1.2/authentication-authorization-and-accounting/authenticating-systems, 1.2/authentication-authorization-and-accounting/authorization-models]
+  lesson: 1.2-aaa#authenticating-systems
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "A company wants to make sure that only its own laptops get into the network, even if somebody knows a valid password. What is necessary?"
+  choices:
+    - { id: a, text: "A longer password", why: "It would also work on a foreign laptop.", tempting: "Long passwords are generally good.", when: "Right against guessing." }
+    - { id: b, text: "A certificate on each laptop", correct: true, why: "The device proves its own identity, and the password alone is not enough." }
+    - { id: c, text: "A list of hardware addresses", why: "Addresses can be copied within seconds.", tempting: "It is a list of the company's devices.", when: "Right as a weak addition." }
+    - { id: d, text: "A question about the pet", why: "This is a second piece of knowledge, and says nothing about the device.", tempting: "It is an additional hurdle.", when: "Right in no case." }
+  explanation: "The key should lie in the security chip of the laptop, so that nobody can copy it. For a lost laptop, revoke its certificate. So you authenticate two: device and human being."
+  clues: ["only its own laptops", "valid password"]
+  misconception: device-vs-user-identity
+  refs: [comptia-sy0-701]
+- id: q-1.2-030
+  topics: [1.2/deception-and-disruption-technology, 1.2/deception-and-disruption-technology/honeytoken, 1.2/deception-and-disruption-technology/honeyfile]
+  lesson: 1.2-deception#what-deception-does-and-does-not-do
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  stem: "A company has placed a false access key in its source code. At 1:12 a.m., somebody uses it. What does this alert mean?"
+  choices:
+    - { id: a, text: "A developer has forgotten his password", why: "He would use his own key, and not the false one.", tempting: "Developers work at night.", when: "Right in no case usually." }
+    - { id: b, text: "The key has expired", why: "The key never opened anything at all.", tempting: "Keys do have an expiry date.", when: "Right for real keys." }
+    - { id: c, text: "Somebody unauthorized has read the source code", correct: true, why: "Nobody has a legitimate reason to use this key." }
+    - { id: d, text: "The attacker now has access to the cloud", why: "The key leads nowhere, except to an alert.", tempting: "He has used a key.", when: "Right for a real key." }
+  explanation: "This is a honeytoken. Its strength: hardly any false alarms. Now find out who had access to the repository, and change all real keys in it, because the attacker has read them as well."
+  clues: ["false access key", "uses it"]
+  misconception: honey-mixup
+  refs: [comptia-sy0-701]
+- id: q-1.2-031
+  topics: [1.2/deception-and-disruption-technology/honeypot, 1.2/deception-and-disruption-technology/honeynet]
+  lesson: 1.2-deception#honeypot
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  stem: "What does a honeypot NOT achieve?"
+  choices:
+    - { id: a, text: "It does not show how attackers proceed", why: "This is one of its main purposes.", tempting: "It seems passive.", when: "Right in no case." }
+    - { id: b, text: "It does not deliver any warnings", why: "Every access is suspicious and can raise an alert.", tempting: "Nobody normally uses it.", when: "Right in no case." }
+    - { id: c, text: "It does not cost attackers any time", why: "They spend time on worthless systems.", tempting: "They notice it quickly, one thinks.", when: "Right in no case." }
+    - { id: d, text: "It does not protect the real servers directly", correct: true, why: "It attracts and observes, but does not stop anybody on the way to other systems." }
+  explanation: "It must be separated so well that nobody can use it as a springboard. And it needs somebody who looks at the alerts. Several of them in a simulated network are called a honeynet."
+  clues: ["NOT"]
+  misconception: honeypot-prevents
+  refs: [comptia-sy0-701]
+- id: q-1.2-032
+  topics: [1.2/gap-analysis]
+  lesson: 1.2-gap-analysis#what-a-gap-analysis-is
+  style: calculation
+  difficulty: 3
+  seconds: 75
+  stem: "A standard has 120 requirements. The company fulfills 84 completely, 18 partly, and the others not at all. Which statement is right?"
+  choices:
+    - { id: a, text: "18 are missing, and the target is reached at 70%", correct: true, why: "120 − 84 − 18 = 18, and 84 ÷ 120 = 70%." }
+    - { id: b, text: "36 are missing completely", why: "The partly fulfilled ones were counted as missing.", tempting: "120 − 84 is 36.", when: "Right for \"not completely fulfilled\"." }
+    - { id: c, text: "The target is reached at 85%", why: "The partly fulfilled ones were counted as complete.", tempting: "(84 + 18) ÷ 120 is 85%.", when: "Right in no case for complete fulfillment." }
+    - { id: d, text: "The danger is 30%", why: "A gap analysis measures the distance to the target, and not a risk.", tempting: "30% are not complete.", when: "Right in no case." }
+  explanation: "The next step is an order: which gap is the most dangerous, which one is quick to close, which one is demanded by a customer? The result is a plan with names, dates and costs."
+  clues: ["completely, partly, not at all"]
+  misconception: gap-vs-risk
+  refs: [comptia-sy0-701]
+- id: q-1.2-033
+  topics: [1.2/physical-security, 1.2/physical-security/access-control-vestibule, 1.2/physical-security/access-badge]
+  lesson: 1.2-physical-security#why-layers-matter
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  stem: "In a data center, the door opens with a badge. The video shows that behind each employee, one or two others walk in. What changes this MOST reliably?"
+  choices:
+    - { id: a, text: "Badges with a nicer photo", why: "Nobody looks at the photo at the door.", tempting: "Photos help with recognizing people.", when: "Right with a guard." }
+    - { id: b, text: "A vestibule that admits only one person", correct: true, why: "The second door opens only when the first is closed and one person is inside." }
+    - { id: c, text: "A second badge reader next to the first", why: "The door would be open for others just as long.", tempting: "Two checks seem stronger.", when: "Right with a PIN for the badge itself." }
+    - { id: d, text: "A sign \"One person only\"", why: "A sign relies on people's politeness.", tempting: "It is cheap and quick.", when: "Right as an addition." }
+  explanation: "Think of emergencies: in case of fire, both doors must open. And of deliveries and wheelchairs. For less important doors, a friendly habit is sufficient: \"Please use your badge as well.\""
+  clues: ["one or two others walk in", "MOST reliably"]
+  misconception: vestibule-vs-badge
+  refs: [comptia-sy0-701]
+- id: q-1.2-034
+  topics: [1.2/physical-security/bollards, 1.2/physical-security/fencing, 1.2/physical-security/lighting]
+  lesson: 1.2-physical-security#bollards
+  style: control-selection
+  difficulty: 3
+  seconds: 60
+  stem: "For the site of a power station: (1) no truck may reach the building, (2) nobody should climb onto the site unnoticed at night. Which controls fit?"
+  choices:
+    - { id: a, text: "1: lighting, 2: bollards", why: "Light does not stop a truck, and people walk between bollards.", tempting: "Both stand outside.", when: "Right in no case." }
+    - { id: b, text: "1: badge, 2: vestibule", why: "Both belong at doors, and not at the edge of the site.", tempting: "They control access.", when: "Right for the entrance." }
+    - { id: c, text: "1: bollards, 2: a fence with lighting", correct: true, why: "Massive posts stop vehicles. Fence and light slow people down and make them visible." }
+    - { id: d, text: "1: camera, 2: camera", why: "A camera records the truck, but does not stop it.", tempting: "Cameras are versatile.", when: "Right as an addition for 2." }
+  explanation: "From outside to inside: fence, light, bollards, guard, door, vestibule, rack. Each layer costs an attacker time, and time is what the guard needs."
+  clues: ["truck", "unnoticed at night"]
+  misconception: vestibule-vs-badge
+  refs: [comptia-sy0-701]
+- id: q-1.2-035
+  topics: [1.2/physical-security/video-surveillance, 1.2/physical-security/security-guard]
+  lesson: 1.2-physical-security#video-surveillance
+  style: comparison
+  difficulty: 3
+  seconds: 60
+  stem: "What can a guard do that a camera cannot?"
+  choices:
+    - { id: a, text: "Watch 40 places at the same time", why: "This is the strength of cameras.", tempting: "He walks around.", when: "Right for cameras." }
+    - { id: b, text: "Remember every face for 90 days", why: "Recordings do this more reliably.", tempting: "Guards know people.", when: "Right for recordings." }
+    - { id: c, text: "Work without breaks", why: "People need breaks and replacements.", tempting: "Guards are there at night.", when: "Right for technology." }
+    - { id: d, text: "Decide and act in an unexpected situation", correct: true, why: "He asks, helps, stops, and calls somebody." }
+  explanation: "Together, they are strong: the camera sees, and the guard judges. For investigations afterwards, recordings count. For the moment itself, a human being counts."
+  clues: ["guard", "camera cannot"]
+  misconception: sensor-mixup
+  refs: [comptia-sy0-701]
+- id: q-1.2-036
+  topics: [1.2/physical-security/sensors, 1.2/physical-security/sensors/infrared, 1.2/physical-security/sensors/microwave, 1.2/physical-security/sensors/ultrasonic, 1.2/physical-security/sensors/pressure]
+  lesson: 1.2-physical-security#sensors
+  style: comparison
+  difficulty: 4
+  seconds: 90
+  stem: "Which assignment of sensors is right?"
+  choices:
+    - { id: a, text: "Infrared: heat. Microwave: radio waves. Ultrasonic: sound. Pressure: weight", correct: true, why: "Each type measures a different physical quantity." }
+    - { id: b, text: "Infrared: weight. Microwave: heat. Ultrasonic: radio waves. Pressure: sound", why: "None of the four pairs fits here.", tempting: "All the words appear.", when: "Right in no case." }
+    - { id: c, text: "Infrared: sound. Microwave: weight. Ultrasonic: heat. Pressure: radio waves", why: "None of the four fits here either.", tempting: "It sounds technical.", when: "Right in no case." }
+    - { id: d, text: "Infrared: heat. Microwave: sound. Ultrasonic: radio waves. Pressure: weight", why: "Microwave and ultrasonic were swapped.", tempting: "Both send something out and measure the echo.", when: "Right in no case." }
+  explanation: "Weak points: infrared reacts to heaters, microwaves pass through thin walls (false alarms from the corridor), ultrasonic reacts to moving air. For important rooms, combine two types."
+  clues: ["assignment"]
+  misconception: sensor-mixup
+  refs: [comptia-sy0-701]
+- id: q-1.2-037
+  topics: [1.2/zero-trust, 1.2/zero-trust/control-plane, 1.2/zero-trust/control-plane/policy-engine, 1.2/zero-trust/control-plane/policy-administrator, 1.2/zero-trust/data-plane/policy-enforcement-point]
+  lesson: 1.2-zero-trust#what-zero-trust-means
+  style: scenario
+  difficulty: 4
+  seconds: 90
+  stem: "A login attempt: component A calculates \"permit\". Component B creates the session key and tells component C. C opens the connection. What are A, B and C?"
+  choices:
+    - { id: a, text: "Policy enforcement point, policy engine, policy administrator", why: "The enforcement point does not decide, but carries out.", tempting: "All three belong to Zero Trust.", when: "Right in no case." }
+    - { id: b, text: "Policy engine, policy administrator, policy enforcement point", correct: true, why: "One decides, one arranges, one opens and closes." }
+    - { id: c, text: "Policy administrator, policy enforcement point, policy engine", why: "The engine does not open any connections.", tempting: "The names are similar.", when: "Right in no case." }
+    - { id: d, text: "Subject, system, resource", why: "These are the parties that communicate.", tempting: "They also take part.", when: "Right for the ends of the connection." }
+  explanation: "A and B belong to the control plane, and C stands in the data plane. If C can be bypassed, the best decision of A is worthless. So no way may lead past the enforcement point."
+  clues: ["calculates", "creates", "opens"]
+  misconception: pe-pa-pep
+  refs: [comptia-sy0-701]
+- id: q-1.2-038
+  topics: [1.2/zero-trust/control-plane/adaptive-identity, 1.2/zero-trust/control-plane/policy-driven-access-control, 1.2/zero-trust/control-plane/threat-scope-reduction]
+  lesson: 1.2-zero-trust#adaptive-identity
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\n09:00  s.cole  managed laptop, usual place     -> payroll: permit\n13:30  s.cole  private tablet, usual place     -> payroll: deny, -> menu: permit\n18:10  s.cole  managed laptop, patch missing   -> payroll: deny until updated\n```"
+  stem: "What does the log show?"
+  choices:
+    - { id: a, text: "The system is making mistakes, because the user stays the same", why: "Exactly this change is intended.", tempting: "One expects equal treatment.", when: "Right for a rule by role only." }
+    - { id: b, text: "The place alone decides", why: "At 13:30, the place was the same, and the answer different.", tempting: "The place is recorded.", when: "Right for old networks." }
+    - { id: c, text: "Decisions follow person, device and condition each time", correct: true, why: "The same user gets different answers during one day." }
+    - { id: d, text: "Payroll is down in the afternoon", why: "The reasons are written there.", tempting: "Payroll was denied twice.", when: "Right for errors without a reason." }
+  explanation: "This is adaptive identity with rules in place of permanent trust. For users, a clear message matters: \"Please update, then it will work\", and not only \"denied\"."
+  clues: ["same user", "permit, deny"]
+  misconception: zt-location-trust
+  refs: [comptia-sy0-701]
+- id: q-1.2-039
+  topics: [1.2/zero-trust/data-plane, 1.2/zero-trust/data-plane/implicit-trust-zones, 1.2/zero-trust/data-plane/subject-system]
+  lesson: 1.2-zero-trust#the-data-plane
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  stem: "A company says that it has introduced Zero Trust. In the server segment, however, every server may talk to every other one without a check, \"because they are all internal\". What is this area called, and what is the danger?"
+  choices:
+    - { id: a, text: "A control plane, in which decisions are made", why: "The area contains resources, and not the decision.", tempting: "Servers seem to control things.", when: "Right for engine and administrator." }
+    - { id: b, text: "A honeynet, in which attackers are observed", why: "These are real servers with real data.", tempting: "Attackers would move there.", when: "Right for decoy systems." }
+    - { id: c, text: "A demilitarized zone, which visitors reach", why: "Nothing is said about visitors from the internet.", tempting: "It is also a zone.", when: "Right for public servers." }
+    - { id: d, text: "An implicit trust zone, in which an attacker moves freely", correct: true, why: "Behind the last check, everything is trusted without asking." }
+  explanation: "The goal is to make this zone as small as possible: an enforcement point in front of each service, and rules for who may talk to whom. Begin with the most valuable server."
+  clues: ["because they are all internal"]
+  misconception: zt-location-trust
+  refs: [comptia-sy0-701]

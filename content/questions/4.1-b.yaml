@@ -1,0 +1,458 @@
+- id: q-4.1-043
+  topics: [4.1/secure-baselines, 4.1/secure-baselines/establish]
+  lesson: 4.1-secure-baselines#what-a-secure-baseline-is
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  stem: "A team adopts a published benchmark with 280 settings word for word for all servers. On the next day, two applications no longer work. What was missing?"
+  choices:
+    - { id: a, text: "A stricter benchmark", why: "Even more settings would have broken even more.", tempting: "Strict sounds secure.", when: "Right in no case here." }
+    - { id: b, text: "A second benchmark in addition", why: "Two templates can contradict each other.", tempting: "More sources seem more thorough.", when: "Right for a comparison before deciding." }
+    - { id: c, text: "The signature of the manufacturer", why: "The settings come from a recognized source.", tempting: "Signatures prove origin.", when: "Right for programs." }
+    - { id: d, text: "Adaptation and a test", correct: true, why: "A benchmark is a starting point, and must fit your own applications." }
+  explanation: "Decide for each setting: accept, change or leave out, with a reason. Test on a few servers, and then roll out in groups. The list of exceptions is part of the baseline."
+  clues: ["word for word", "on the next day"]
+  misconception: baseline-finished
+  refs: [comptia-sy0-701]
+- id: q-4.1-044
+  topics: [4.1/secure-baselines/deploy]
+  lesson: 4.1-secure-baselines#deploy
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "A company creates 20 new cloud servers a week with scripts. Which place is BEST for putting the baseline into practice?"
+  choices:
+    - { id: a, text: "In the script that creates them", correct: true, why: "Every new server is right from the first minute." }
+    - { id: b, text: "In a checklist that is worked through on Fridays", why: "Until then, servers run without protection for up to a week.", tempting: "Checklists prevent forgetting.", when: "Right for single devices set up by hand." }
+    - { id: c, text: "In an email to all administrators", why: "Nobody can prove whether it was followed.", tempting: "Everybody is informed.", when: "Right for announcing a change." }
+    - { id: d, text: "In the contract with the cloud provider", why: "The provider does not set up your operating systems.", tempting: "Contracts are binding.", when: "Right for the provider's part." }
+  explanation: "In addition, a check that rejects servers with deviations before they start, and a nightly comparison with the running ones. In this way, creation and maintenance are both covered."
+  clues: ["20 new servers a week", "scripts"]
+  misconception: image-vs-enforcement
+  refs: [comptia-sy0-701]
+- id: q-4.1-045
+  topics: [4.1/secure-baselines/maintain]
+  lesson: 4.1-secure-baselines#maintain
+  style: next-action
+  difficulty: 4
+  seconds: 90
+  stem: "A new gap shows that a setting in your approved baseline is dangerous. 340 servers use it. What is the right order?"
+  choices:
+    - { id: a, text: "Change all servers by hand, and leave the baseline", why: "The nightly enforcement would undo the change.", tempting: "The servers are what matters.", when: "Right only as an emergency measure without enforcement." }
+    - { id: b, text: "Change the baseline, test it, then roll it out", correct: true, why: "The template must be right first, or the wrong setting comes back." }
+    - { id: c, text: "Wait for the annual review of the baseline", why: "Until then, 340 servers have a known weakness.", tempting: "The date has been planned.", when: "Right for improvements that are not urgent." }
+    - { id: d, text: "Delete the baseline", why: "All other settings would then be without a standard.", tempting: "It has proved to be wrong.", when: "Right in no case." }
+  explanation: "A baseline is a living document with versions. Triggers for a change: new gaps, new versions, incidents, findings from audits. Record who approved it and why."
+  clues: ["approved baseline", "right order"]
+  misconception: baseline-finished
+  refs: [comptia-sy0-701]
+- id: q-4.1-046
+  topics: [4.1/hardening-targets/workstations, 4.1/hardening-targets]
+  lesson: 4.1-hardening-common-targets#workstations
+  style: control-selection
+  difficulty: 3
+  seconds: 75
+  stem: "On all office computers, users are local administrators, \"because of a printer driver\". What is the BEST correction?"
+  choices:
+    - { id: a, text: "A warning before each installation", why: "People click it away, and the rights remain.", tempting: "Warnings seem reasonable.", when: "Right as an addition." }
+    - { id: b, text: "Remove all printers", why: "The employees need them for their work.", tempting: "The reason would be gone.", when: "Right in no case." }
+    - { id: c, text: "Distribute the driver centrally, and withdraw the rights", correct: true, why: "The reason disappears, and malware loses its high rights." }
+    - { id: d, text: "A longer password for local administrators", why: "The user himself is the administrator and logged in.", tempting: "Long passwords are good.", when: "Right for a separate administrator account." }
+  explanation: "Rights that were given for one single reason often remain for years. For rare exceptions, there are tools that raise the rights of one certain program, and not of the user."
+  clues: ["local administrators", "because of a printer driver"]
+  misconception: hide-vs-close
+  refs: [comptia-sy0-701]
+- id: q-4.1-047
+  topics: [4.1/hardening-targets/servers]
+  lesson: 4.1-hardening-common-targets#servers
+  style: config-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nPort 22                 -> 2222\nPermitRootLogin         yes\nPasswordAuthentication  yes\n```"
+  stem: "Somebody has changed the port \"for security\". What do you say?"
+  choices:
+    - { id: a, text: "The server is secure now", why: "Hiding a service does not close any gap.", tempting: "Fewer attempts appear in the log.", when: "Right in no case." }
+    - { id: b, text: "Port 2222 is forbidden for SSH", why: "Any free port can be used technically.", tempting: "22 is the standard.", when: "Right for rules of the company." }
+    - { id: c, text: "The change makes attacks impossible", why: "Attackers simply scan all ports.", tempting: "Automatic tools often try only 22.", when: "Right in no case." }
+    - { id: d, text: "The important settings are still weak", correct: true, why: "Root can log in with a password. A scan finds port 2222 within seconds." }
+  explanation: "Right would be: PermitRootLogin no, PasswordAuthentication no (keys only), and access only from the administration network. The other port may remain, but it only reduces the noise in the log."
+  clues: ["PermitRootLogin yes", "2222"]
+  misconception: hide-vs-close
+  refs: [comptia-sy0-701]
+- id: q-4.1-048
+  topics: [4.1/hardening-targets/switches]
+  lesson: 4.1-hardening-common-targets#switches
+  style: config-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\ninterface Gi0/7\n switchport mode dynamic auto\n no switchport port-security\n spanning-tree portfast\n```\nThe port is in a public corridor."
+  stem: "Which risk is caused by \"dynamic auto\"?"
+  choices:
+    - { id: a, text: "A foreign device can negotiate a trunk", correct: true, why: "It would then receive traffic of several VLANs." }
+    - { id: b, text: "The port becomes too slow", why: "The mode does not influence the speed.", tempting: "auto also appears in speed settings.", when: "Right for wrong duplex settings." }
+    - { id: c, text: "The switch forgets its configuration", why: "It is stored independently of the mode of a port.", tempting: "Dynamic sounds temporary.", when: "Right without saving the configuration." }
+    - { id: d, text: "Loops are always prevented", why: "This is the task of spanning tree.", tempting: "The third line speaks of spanning tree.", when: "Right in no case for this setting." }
+  explanation: "Set \"switchport mode access\" and \"switchport nonegotiate\", assign a VLAN, and shut down unused ports. BPDU Guard and port security complete the protection of an edge port."
+  clues: ["dynamic auto", "public corridor"]
+  misconception: switch-feature-mixup
+  refs: [comptia-sy0-701]
+- id: q-4.1-049
+  topics: [4.1/hardening-targets/routers]
+  lesson: 4.1-hardening-common-targets#routers
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\n%SEC_LOGIN-4-LOGIN_FAILED  user admin   source 203.0.113.41\n%SEC_LOGIN-4-LOGIN_FAILED  user cisco   source 203.0.113.41\n%SEC_LOGIN-4-LOGIN_FAILED  user root    source 198.51.100.6\n(1,140 lines since midnight, all from the internet)\n```"
+  stem: "What should be changed on the router MOST urgently?"
+  choices:
+    - { id: a, text: "Delete the log more often", why: "The attempts would continue without being noticed.", tempting: "1,140 lines are confusing.", when: "Right in no case." }
+    - { id: b, text: "Block administration from the internet", correct: true, why: "Nobody from outside has to reach the login at all." }
+    - { id: c, text: "Rename the user admin", why: "It makes it a little harder, but the login remains reachable.", tempting: "The name appears in the list.", when: "Right as a small addition." }
+    - { id: d, text: "Increase the bandwidth", why: "Login attempts hardly need any.", tempting: "Much is happening on the line.", when: "Right for overload." }
+  explanation: "Permit administration only from an internal management network or through a VPN, with SSH, personal accounts and a second factor. After that, this message is an alert and no longer noise."
+  clues: ["all from the internet"]
+  misconception: hide-vs-close
+  refs: [comptia-sy0-701]
+- id: q-4.1-050
+  topics: [4.1/hardening-targets/cloud-infrastructure]
+  lesson: 4.1-hardening-common-targets#cloud-infrastructure
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "A company uses virtual servers in the cloud (IaaS). Who has to install the updates of the operating system on them?"
+  choices:
+    - { id: a, text: "The cloud provider", why: "He looks after hardware and virtualization.", tempting: "The servers stand at his place.", when: "Right for platform or software as a service." }
+    - { id: b, text: "Nobody, cloud servers update themselves", why: "This happens only if somebody has switched it on.", tempting: "The cloud promises convenience.", when: "Right in no case automatically." }
+    - { id: c, text: "The company itself", correct: true, why: "With infrastructure as a service, the provider's responsibility ends below the operating system." }
+    - { id: d, text: "The manufacturer of the hardware", why: "He delivers firmware to the provider.", tempting: "Manufacturers provide updates.", when: "Right for the provider's devices." }
+  explanation: "Shared responsibility means: the higher the service (IaaS, PaaS, SaaS), the more the provider does. Data, accounts and access always remain with the customer."
+  clues: ["IaaS", "operating system"]
+  misconception: cloud-shared
+  refs: [comptia-sy0-701]
+- id: q-4.1-051
+  topics: [4.1/hardening-targets/mobile-devices]
+  lesson: 4.1-hardening-common-targets#mobile-devices
+  style: control-selection
+  difficulty: 3
+  seconds: 60
+  stem: "Which TWO settings protect company data MOST on a phone that was left in a taxi?"
+  select: 2
+  choices:
+    - { id: a, text: "A screen lock with a strong code", correct: true, why: "The finder does not get to the data directly." }
+    - { id: b, text: "Encryption of the storage", correct: true, why: "The data cannot be read by removing the storage either." }
+    - { id: c, text: "A colorful protective cover", why: "It protects against scratches only.", tempting: "The phone becomes easier to recognize.", when: "Right against damage." }
+    - { id: d, text: "A larger data plan", why: "It has nothing to do with stored data.", tempting: "The phone would remain reachable.", when: "Right for work on the road." }
+    - { id: e, text: "Automatic brightness", why: "It saves power and protects nothing.", tempting: "It is a usual setting.", when: "Right for the battery." }
+  explanation: "Remote deletion comes in addition, but it works only if the phone is online. Lock and encryption work immediately, even without a connection."
+  clues: ["left in a taxi", "TWO"]
+  misconception: wipe-over-encryption
+  refs: [comptia-sy0-701]
+- id: q-4.1-052
+  topics: [4.1/hardening-targets/ics-scada]
+  lesson: 4.1-hardening-specialized-systems#industrial-control-systems
+  style: next-action
+  difficulty: 4
+  seconds: 90
+  stem: "In a waterworks, the controllers need an update. The plant must not stop. Which procedure is BEST?"
+  choices:
+    - { id: a, text: "Test it, and install it in the planned maintenance window", correct: true, why: "Failure would be more dangerous here than a delay with protection." }
+    - { id: b, text: "Install it immediately during operation", why: "An error could interrupt the water supply.", tempting: "Quick patches are right in the office.", when: "Right for ordinary computers." }
+    - { id: c, text: "Never install it", why: "The gap would remain open forever.", tempting: "It never endangers operation.", when: "Right in no case permanently." }
+    - { id: d, text: "Let the automatic update decide", why: "Nobody would know when the controllers restart.", tempting: "It saves work and time.", when: "Right for office computers." }
+  explanation: "Until the window: separation, permitted connections only, monitoring, and agreement with the manufacturer. In such plants, safety and availability come before confidentiality."
+  clues: ["must not stop", "waterworks"]
+  misconception: ot-office-rules
+  refs: [comptia-sy0-701]
+- id: q-4.1-053
+  topics: [4.1/hardening-targets/embedded-systems, 4.1/hardening-targets/rtos]
+  lesson: 4.1-hardening-specialized-systems#embedded-systems
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  stem: "An airbag controller uses a real-time operating system. Why can one not simply install a virus scanner on it?"
+  choices:
+    - { id: a, text: "Airbags cannot be attacked", why: "Vehicles have connections that can be misused.", tempting: "They seem to be simple parts.", when: "Right in no case." }
+    - { id: b, text: "It could delay the guaranteed reaction time", correct: true, why: "The result must be there within milliseconds, every time." }
+    - { id: c, text: "Virus scanners are too expensive for cars", why: "Cost is not the technical reason.", tempting: "Every part costs money in series production.", when: "Right in no case." }
+    - { id: d, text: "Real-time systems have no memory", why: "They have some, but only a little.", tempting: "The resources are indeed scarce.", when: "Right in no case in this form." }
+  explanation: "So protection takes place around it: signed firmware, separation of the vehicle networks, filters between the entertainment system and the controllers, and tests by the manufacturer."
+  clues: ["real-time", "airbag"]
+  misconception: rtos-speed
+  refs: [comptia-sy0-701]
+- id: q-4.1-054
+  topics: [4.1/hardening-targets/iot-devices]
+  lesson: 4.1-hardening-specialized-systems#iot-devices
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "A hotel wants to connect 220 smart thermostats. The manufacturer promises no updates. The purchase has already been made. Which measure is MOST important?"
+  choices:
+    - { id: a, text: "A long name for the Wi-Fi", why: "The name does not protect anything.", tempting: "Long passwords are good, after all.", when: "Right in no case." }
+    - { id: b, text: "Connecting them to the reservation network", why: "A gap would lead directly to guests' data.", tempting: "It would be practical for control.", when: "Right in no case." }
+    - { id: c, text: "A network of their own without a way to other systems", correct: true, why: "If one of them is taken over, the attacker reaches only thermostats." }
+    - { id: d, text: "A sticker with the installation date", why: "It helps with maintenance, and not against attacks.", tempting: "Labels are part of the inventory.", when: "Right as an addition." }
+  explanation: "In addition: permit only the connection to their control server, change passwords, and include them in the inventory with a date for replacement. Next time, ask about updates before buying."
+  clues: ["promises no updates", "220"]
+  misconception: isolate-unpatchable
+  refs: [comptia-sy0-701]
+- id: q-4.1-055
+  topics: [4.1/wireless-devices, 4.1/wireless-devices/installation-considerations]
+  lesson: 4.1-wireless-installation#wireless-devices
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  stem: "In a warehouse, the scanners lose the connection since the shelves were filled with canned beverages. The access points were not changed. What is the cause?"
+  choices:
+    - { id: a, text: "The Wi-Fi password has expired", why: "Then all scanners would be affected everywhere.", tempting: "Expired access data is a frequent cause.", when: "Right for a complete failure of the login." }
+    - { id: b, text: "The scanners have a virus", why: "The time fits the filling of the shelves.", tempting: "Several devices are affected.", when: "Right for strange behavior independent of the place." }
+    - { id: c, text: "The access points are too modern", why: "Newer devices do not lose range because of beverages.", tempting: "Old scanners sometimes have problems.", when: "Right for missing support of old standards." }
+    - { id: d, text: "Metal and liquids weaken the signal", correct: true, why: "The survey was carried out with empty shelves." }
+  explanation: "Repeat the survey in the real condition, with full shelves and moving forklifts. Then add access points or change antennas. Simply turning up the power often makes it worse."
+  clues: ["since the shelves were filled"]
+  misconception: power-fixes-coverage
+  refs: [comptia-sy0-701]
+- id: q-4.1-056
+  topics: [4.1/wireless-devices/installation-considerations/site-surveys, 4.1/wireless-devices/installation-considerations/heat-maps]
+  lesson: 4.1-wireless-installation#site-surveys
+  style: comparison
+  difficulty: 3
+  seconds: 60
+  stem: "What is the difference between a site survey and a heat map?"
+  choices:
+    - { id: a, text: "One is the examination, the other its picture", correct: true, why: "The survey measures, and the map shows the result in colors." }
+    - { id: b, text: "One is for Wi-Fi, the other for heating", why: "Both concern the wireless signal.", tempting: "Heat sounds like temperature.", when: "Right for plans of a building's heating." }
+    - { id: c, text: "One is digital, the other always on paper", why: "Both can exist in either form.", tempting: "Maps used to be printed.", when: "Right in no case." }
+    - { id: d, text: "There is no difference", why: "One is an activity, and the other a representation.", tempting: "Both terms often appear together.", when: "Right in no case." }
+  explanation: "Read the map in both directions: where is it too weak (work), and where is it unnecessarily strong (parking lot)? Both are findings."
+  clues: ["difference"]
+  misconception: survey-types
+  refs: [comptia-sy0-701]
+- id: q-4.1-057
+  topics: [4.1/mobile-solutions/mobile-device-management, 4.1/mobile-solutions]
+  lesson: 4.1-mobile-solutions#mobile-device-management
+  style: config-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nMDM policy \"Field service\"\n screen lock          after 10 min, 4 digits\n encryption           required\n unknown app sources  allowed\n jailbreak            report only\n minimum OS version   not set\n```"
+  stem: "Which TWO changes improve security MOST?"
+  select: 2
+  choices:
+    - { id: a, text: "Forbid unknown app sources", correct: true, why: "Malicious apps mostly arrive in this way." }
+    - { id: b, text: "Set a minimum version of the operating system", correct: true, why: "Without it, devices with known gaps have access." }
+    - { id: c, text: "Switch off encryption", why: "It is the best line of this policy.", tempting: "It costs some power.", when: "Right in no case." }
+    - { id: d, text: "Lock the screen after 60 minutes", why: "A lost phone would be open for longer.", tempting: "Users would be pleased.", when: "Right in no case." }
+    - { id: e, text: "Rename the policy", why: "The name of a policy has no effect on security.", tempting: "A clear name helps with administration.", when: "Right for tidiness." }
+  explanation: "Next: 6 digits or more and a shorter time, and block access from devices with a jailbreak in place of only reporting it. Test changes with a small group, and announce them."
+  clues: ["unknown app sources allowed", "not set", "TWO"]
+  misconception: wipe-over-encryption
+  refs: [comptia-sy0-701]
+- id: q-4.1-058
+  topics: [4.1/mobile-solutions/deployment-models, 4.1/mobile-solutions/deployment-models/corporate-owned-personally-enabled, 4.1/mobile-solutions/deployment-models/choose-your-own-device]
+  lesson: 4.1-mobile-solutions#deployment-models
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  stem: "The company owns the phone, selects the model, and allows private use. Which model is this, and what is different in the \"choose your own\" model?"
+  choices:
+    - { id: a, text: "BYOD, and with CYOD the company chooses", why: "With BYOD, the employee owns the phone.", tempting: "Private use is mentioned.", when: "Right for private devices." }
+    - { id: b, text: "CYOD, and with COPE the employee pays", why: "The company selects here, so it is not CYOD.", tempting: "Both belong to company devices.", when: "Right in no case." }
+    - { id: c, text: "COPE, and with CYOD the employee chooses from a list", correct: true, why: "Ownership can be the same. The choice is what differs." }
+    - { id: d, text: "COPE, and with CYOD private use is always forbidden", why: "This depends on the policy, and not on the name.", tempting: "Many companies do forbid it.", when: "Right in no case in general." }
+  explanation: "Ask three questions: who owns it, who chooses it, and may it be used privately? The answers lead to the right abbreviation."
+  clues: ["company owns", "selects", "private use"]
+  misconception: deployment-models
+  refs: [comptia-sy0-701]
+- id: q-4.1-059
+  topics: [4.1/mobile-solutions/deployment-models/bring-your-own-device]
+  lesson: 4.1-mobile-solutions#bring-your-own-device
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  stem: "An employee uses his private phone for work email. After his resignation, the company deletes the entire phone, including his family photos. What went wrong?"
+  choices:
+    - { id: a, text: "The company should have deleted nothing", why: "Company data must be removed from the device.", tempting: "Photos are private.", when: "Right for the private part." }
+    - { id: b, text: "The employee should have had a newer phone", why: "The age of the phone does not matter here.", tempting: "New phones have more functions.", when: "Right for missing updates." }
+    - { id: c, text: "The photos should have been encrypted", why: "Deleted is deleted, also with encryption.", tempting: "Encryption protects private things.", when: "Right against foreign eyes." }
+    - { id: d, text: "Work and private data were not separated", correct: true, why: "With a work container, only the company's part would have been deleted." }
+  explanation: "Arrange before the first login, in writing: what does the company see, what can it delete, and what happens on departure? Container solutions make this technically possible."
+  clues: ["private phone", "entire phone"]
+  misconception: deployment-models
+  refs: [comptia-sy0-701]
+- id: q-4.1-060
+  topics: [4.1/mobile-solutions/connection-methods, 4.1/mobile-solutions/connection-methods/bluetooth]
+  lesson: 4.1-mobile-solutions#connection-methods
+  style: comparison
+  difficulty: 3
+  seconds: 60
+  stem: "Case 1: Unknown people send unwanted messages to phones nearby. Case 2: Somebody secretly copies the contacts over the same radio technology. Which terms fit?"
+  choices:
+    - { id: a, text: "1: bluejacking, 2: bluesnarfing", correct: true, why: "The first only annoys, and the second steals data." }
+    - { id: b, text: "1: bluesnarfing, 2: bluejacking", why: "It is exactly the other way round.", tempting: "Both begin with blue.", when: "Right in no case." }
+    - { id: c, text: "1: smishing, 2: vishing", why: "These use text messages and telephone calls.", tempting: "Messages and phones are involved.", when: "Right for the mobile network." }
+    - { id: d, text: "1: jamming, 2: cloning", why: "Nothing was disturbed, and no card was copied.", tempting: "Both are attacks by radio.", when: "Right for interference and badges." }
+  explanation: "Memory aid: snarfing means grabbing something. Protection for both: switch Bluetooth off or make it invisible when it is not needed, and install updates."
+  clues: ["unwanted messages", "secretly copies"]
+  misconception: bluetooth-names
+  refs: [comptia-sy0-701]
+- id: q-4.1-061
+  topics: [4.1/mobile-solutions/connection-methods/cellular, 4.1/mobile-solutions/connection-methods/wi-fi]
+  lesson: 4.1-mobile-solutions#cellular
+  style: control-selection
+  difficulty: 3
+  seconds: 75
+  stem: "On a trip, an employee must send a confidential file. She can choose the open Wi-Fi of the airport or her phone's mobile connection. What is BEST?"
+  choices:
+    - { id: a, text: "The open Wi-Fi, because it is faster", why: "Everybody nearby can listen in or imitate it.", tempting: "Large files need speed.", when: "Right for watching films." }
+    - { id: b, text: "The mobile connection, plus the VPN", correct: true, why: "Nobody nearby can imitate it as easily, and the VPN protects the content." }
+    - { id: c, text: "The open Wi-Fi, if a page with terms appears", why: "Such a page does not encrypt anything.", tempting: "Agreeing to something seems official.", when: "Right in no case." }
+    - { id: d, text: "Bluetooth to a stranger's computer", why: "She would hand over the file directly.", tempting: "It is a connection without the internet.", when: "Right in no case." }
+  explanation: "If only the open Wi-Fi is available: use the VPN, check the name with the staff, ignore certificate warnings in no case, and delete the network from the phone afterwards."
+  clues: ["confidential", "open Wi-Fi of the airport"]
+  misconception: wifi-crypto-names
+  refs: [comptia-sy0-701]
+- id: q-4.1-062
+  topics: [4.1/wireless-security-settings, 4.1/wireless-security-settings/cryptographic-protocols]
+  lesson: 4.1-wireless-security#wireless-security-settings
+  style: comparison
+  difficulty: 3
+  seconds: 60
+  stem: "Which order from weakest to strongest is correct?"
+  choices:
+    - { id: a, text: "WPA3, WPA2, WPA, WEP", why: "This is the order from strongest to weakest.", tempting: "The names are correct.", when: "Right for the opposite question." }
+    - { id: b, text: "WPA, WEP, WPA3, WPA2", why: "WEP is the oldest and weakest one.", tempting: "The letters look similar.", when: "Right in no case." }
+    - { id: c, text: "WEP, WPA, WPA2, WPA3", correct: true, why: "Each one corrected weaknesses of its predecessor." }
+    - { id: d, text: "WEP, WPA2, WPA, WPA3", why: "WPA came before WPA2 and is weaker.", tempting: "WPA has no number, so it can be placed wrongly.", when: "Right in no case." }
+  explanation: "The methods behind them: WEP with RC4, WPA with TKIP, WPA2 with AES-based CCMP, WPA3 with GCMP or CCMP and the SAE login. Networks with WEP or TKIP should be switched off."
+  clues: ["weakest to strongest"]
+  misconception: wifi-crypto-names
+  refs: [comptia-sy0-701]
+- id: q-4.1-063
+  topics: [4.1/wireless-security-settings/wi-fi-protected-access-3]
+  lesson: 4.1-wireless-security#wi-fi-protected-access-3
+  style: next-action
+  difficulty: 4
+  seconds: 90
+  stem: "A company wants to switch to WPA3. 15 of 200 devices support only WPA2. What is a sensible path?"
+  choices:
+    - { id: a, text: "Permit WPA2 for everybody permanently", why: "The advantages of WPA3 could be avoided by attackers.", tempting: "No device would be excluded.", when: "Right in no case permanently." }
+    - { id: b, text: "WPA3 only from tomorrow", why: "15 devices would fail without a replacement.", tempting: "It is the safest state.", when: "Right after replacing the devices." }
+    - { id: c, text: "Switch off encryption for the 15 devices", why: "Everybody could read their traffic.", tempting: "They would certainly be able to connect.", when: "Right in no case." }
+    - { id: d, text: "A transition mode with a date, then WPA3 only", correct: true, why: "Everybody can work, and the weak option ends on a fixed day." }
+  explanation: "Even better: a separate network with WPA2 for the 15 old devices, with strict rules, while the main network uses only WPA3. Then nobody can push down modern devices."
+  clues: ["15 of 200", "sensible path"]
+  misconception: personal-vs-enterprise
+  refs: [comptia-sy0-701]
+- id: q-4.1-064
+  topics: [4.1/wireless-security-settings/aaa-remote-authentication-dial-in-user-service, 4.1/wireless-security-settings/authentication-protocols]
+  lesson: 4.1-wireless-security#enterprise-login-with-a-central-server
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  stem: "Since midnight, no laptop can log in to the company's Wi-Fi (802.1X with EAP-TLS). The access points and the switch are working. The RADIUS log says \"certificate expired\". What do you check FIRST?"
+  choices:
+    - { id: a, text: "The certificate of the RADIUS server", correct: true, why: "One expired certificate explains why all laptops fail at the same moment." }
+    - { id: b, text: "The radio channel of the access points", why: "The devices do reach the RADIUS server.", tempting: "Interference is a frequent cause.", when: "Right for unstable connections." }
+    - { id: c, text: "The passwords of the users", why: "EAP-TLS uses certificates and no passwords.", tempting: "All of the logins fail.", when: "Right for PEAP." }
+    - { id: d, text: "The monitors in the offices", why: "They have nothing to do with the login.", tempting: "Users see the error there.", when: "Right in no case." }
+  explanation: "Renew it and restart the service, and check whether the laptops trust the new certificate. For the future: an alert 60, 30 and 7 days before the expiry of each certificate."
+  clues: ["since midnight", "all laptops", "certificate expired"]
+  misconception: unchecked-server-cert
+  refs: [comptia-sy0-701]
+- id: q-4.1-065
+  topics: [4.1/application-security/input-validation, 4.1/application-security]
+  lesson: 4.1-application-security#input-validation
+  style: config-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nBrowser:  <input name=\"price\" type=\"hidden\" value=\"499.00\">\nServer:   total = request.price * request.quantity\n```"
+  stem: "What can a customer do?"
+  choices:
+    - { id: a, text: "Read other customers' orders", why: "No numbers of other orders are used here.", tempting: "Shops have several gaps.", when: "Right for a missing check of authorization." }
+    - { id: b, text: "Set the price himself", correct: true, why: "The server believes a value that comes from the browser." }
+    - { id: c, text: "Crash the server with a script", why: "The lines do not show anything of this kind.", tempting: "Input can be dangerous.", when: "Right for input that is too long." }
+    - { id: d, text: "Nothing, because the field is hidden", why: "Hidden only means that it is not displayed.", tempting: "The customer does not see it.", when: "Right in no case." }
+  explanation: "The server must look up the price itself, using the article number. Basic rule: everything that comes from the browser can be changed. Check it on the server for type, length, range and authorization."
+  clues: ["type=\"hidden\"", "request.price"]
+  misconception: client-side-check
+  refs: [comptia-sy0-701]
+- id: q-4.1-066
+  topics: [4.1/application-security/secure-cookies]
+  lesson: 4.1-application-security#secure-cookies
+  style: config-interpretation
+  difficulty: 3
+  seconds: 75
+  stem: "A page loads over HTTPS. Its session cookie has HttpOnly and SameSite, but not Secure. Which risk remains?"
+  choices:
+    - { id: a, text: "Scripts can read the cookie", why: "HttpOnly prevents exactly this.", tempting: "Stolen cookies often come from scripts.", when: "Right without HttpOnly." }
+    - { id: b, text: "Other sites can trigger requests with it", why: "SameSite restricts exactly this kind of request.", tempting: "Forged requests use cookies.", when: "Right without SameSite." }
+    - { id: c, text: "The cookie can be sent over HTTP", correct: true, why: "One unencrypted call to the same address is enough to reveal it." }
+    - { id: d, text: "The cookie never expires", why: "The validity is determined by a different attribute.", tempting: "Long sessions are a risk.", when: "Right for a missing expiry." }
+  explanation: "Three attributes, three dangers: Secure (listening in), HttpOnly (scripts), SameSite (foreign pages). In addition, HSTS makes the browser use only HTTPS."
+  clues: ["not Secure"]
+  misconception: cookie-attributes
+  refs: [comptia-sy0-701]
+- id: q-4.1-067
+  topics: [4.1/application-security/static-code-analysis]
+  lesson: 4.1-application-security#static-code-analysis
+  style: comparison
+  difficulty: 4
+  seconds: 90
+  stem: "A team can carry out one test in the build process, before the program runs for the first time. Which test fits, and what does it NOT find?"
+  choices:
+    - { id: a, text: "Dynamic analysis, and it misses wrong settings", why: "It needs a program that is already running.", tempting: "It also belongs to testing.", when: "Right after the program has been started." }
+    - { id: b, text: "A penetration test, and it misses nothing", why: "It comes later, and no test finds everything.", tempting: "It is considered thorough.", when: "Right before the release." }
+    - { id: c, text: "A performance test, and it misses slow queries", why: "This is exactly what it would find.", tempting: "It is part of many builds.", when: "Right for questions of speed." }
+    - { id: d, text: "Static analysis, and it misses errors of the running system", correct: true, why: "It reads the source code, and does not see wrong settings of the server." }
+  explanation: "Static analysis finds, for example, passwords in the code and unsafe functions, and it names the line. It also reports false alarms, so adjust the rules, and combine it with dynamic tests."
+  clues: ["before the program runs", "NOT"]
+  misconception: static-vs-dynamic
+  refs: [comptia-sy0-701]
+- id: q-4.1-068
+  topics: [4.1/application-security/code-signing]
+  lesson: 4.1-application-security#code-signing
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  stem: "A downloaded installation program shows: \"Publisher: unknown. The signature is invalid.\" On the website, it says \"Signed by Quillbark Software.\" What do you do?"
+  choices:
+    - { id: a, text: "Do not run it, and ask the publisher", correct: true, why: "The file has been changed, or does not come from the publisher." }
+    - { id: b, text: "Run it, because the website is genuine", why: "Even genuine websites have delivered manipulated files.", tempting: "The website looks trustworthy.", when: "Right in no case with an invalid signature." }
+    - { id: c, text: "Rename it and try again", why: "The name has nothing to do with the signature.", tempting: "Windows sometimes reacts to names.", when: "Right in no case." }
+    - { id: d, text: "Switch off the warning permanently", why: "You would then not notice the next manipulated file either.", tempting: "The message is annoying.", when: "Right in no case." }
+  explanation: "It can be harmless (an incomplete download), so load it once more from the original source. If the message remains, report it to the publisher. You may be the first to notice an attack."
+  clues: ["signature is invalid"]
+  misconception: signature-means-safe
+  refs: [comptia-sy0-701]
+- id: q-4.1-069
+  topics: [4.1/sandboxing]
+  lesson: 4.1-application-security#sandboxing
+  style: control-selection
+  difficulty: 3
+  seconds: 75
+  stem: "Analysts must open 30 suspicious attachments a day. What is the MOST important property of the environment in which they do this?"
+  choices:
+    - { id: a, text: "Especially fast", why: "Speed is pleasant, but it does not protect.", tempting: "30 files take time.", when: "Right as a secondary property." }
+    - { id: b, text: "Separated, and reset after each file", correct: true, why: "Nothing gets out, and the next file starts under clean conditions." }
+    - { id: c, text: "Connected to the company's file server", why: "Malware could spread from there.", tempting: "Results could be stored easily.", when: "Right in no case." }
+    - { id: d, text: "Set up as an administrator's workstation", why: "The highest rights would be in danger.", tempting: "Analysts need many rights.", when: "Right in no case." }
+  explanation: "Some malware notices that it is being observed and does nothing. So good environments look like normal computers, with documents, a history and a user who moves the mouse."
+  clues: ["suspicious attachments", "environment"]
+  misconception: sandbox-purpose
+  refs: [comptia-sy0-701]
+- id: q-4.1-070
+  topics: [4.1/monitoring]
+  lesson: 4.1-application-security#monitoring
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\norder-api   errors 500 per minute\n09:00   2\n09:10   3\n09:20   410   input contains  ' UNION SELECT\n09:30   396   same source\n```"
+  stem: "What does the application log show, and who has to be informed?"
+  choices:
+    - { id: a, text: "A normal morning, so nobody", why: "410 errors in a minute are not normal here.", tempting: "Some errors always occur.", when: "Right for the first two lines." }
+    - { id: b, text: "A defective hard disk, so the hardware team", why: "The input shows a clear cause.", tempting: "Errors 500 are server errors.", when: "Right for read errors of the disk." }
+    - { id: c, text: "Probing for SQL injection, so security and developers", correct: true, why: "The errors show that the input reaches the database." }
+    - { id: d, text: "Too many customers, so the marketing department", why: "One single source is responsible.", tempting: "Many errors appear under load.", when: "Right for many sources without strange input." }
+  explanation: "Block the source for the moment, and look whether a request was answered with 200 and much data. Then correct the query. Applications should send such logs to the central monitoring system."
+  clues: ["UNION SELECT", "same source"]
+  misconception: hide-vs-close
+  refs: [comptia-sy0-701]

@@ -1,0 +1,115 @@
+- id: q-4.2-019
+  topics: [4.2/acquisition-procurement-process]
+  lesson: 4.2-acquire-and-track#acquisition-and-procurement
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "A purchasing department wants to order 50 cameras, because they are on sale until midnight. The security team is asked at 5 p.m. Which question decides MOST quickly whether they can be bought?"
+  choices:
+    - { id: a, text: "What color are they?", why: "It has no influence on security.", tempting: "Appearance matters in shops.", when: "Right in no case." }
+    - { id: b, text: "Is there a larger discount for 100?", why: "More insecure devices make the problem greater.", tempting: "Purchasing asks this.", when: "Right in no case." }
+    - { id: c, text: "Can they be delivered tomorrow?", why: "Speed does not make them better.", tempting: "The offer ends today.", when: "Right for planning the installation." }
+    - { id: d, text: "How long are there security updates?", correct: true, why: "Without updates, they would become a permanent risk." }
+  explanation: "For the future: a short list of minimum requirements (updates, password change, encryption, no forced cloud) that purchasing can check itself. Then nobody has to be asked at 5 p.m."
+  clues: ["until midnight", "MOST quickly"]
+  misconception: security-after-purchase
+  refs: [comptia-sy0-701]
+- id: q-4.2-020
+  topics: [4.2/assignment-accounting, 4.2/assignment-accounting/ownership]
+  lesson: 4.2-acquire-and-track#assignment-and-accounting
+  style: troubleshooting
+  difficulty: 3
+  seconds: 75
+  stem: "A server has been sending warnings for weeks. IT, sales and marketing each say, \"It is not ours.\" What is missing, and what is a way out?"
+  choices:
+    - { id: a, text: "An owner, and switching it off for a trial after notice", correct: true, why: "Whoever needs it then reports, and becomes the owner." }
+    - { id: b, text: "A backup, and copying it three times", why: "Nobody would know whose data that is.", tempting: "Backups do no harm.", when: "Right before the trial." }
+    - { id: c, text: "A new server, and copying everything", why: "The question of the owner would move along with it.", tempting: "Old servers cause warnings.", when: "Right in no case." }
+    - { id: d, text: "Patience, and waiting for the warnings to stop", why: "A neglected server is a way in.", tempting: "It is still running.", when: "Right in no case." }
+  explanation: "Before the trial: look at who connects to it, make a backup, announce a date. And for the future: no system without an owner and an end date in the inventory."
+  clues: ["It is not ours"]
+  misconception: owner-vs-user
+  refs: [comptia-sy0-701]
+- id: q-4.2-021
+  topics: [4.2/assignment-accounting/classification]
+  lesson: 4.2-acquire-and-track#classification
+  style: best-answer
+  difficulty: 3
+  seconds: 60
+  stem: "A USB disk contains the photos of a company party and one file with the salaries of all employees. How is the disk to be classified?"
+  choices:
+    - { id: a, text: "According to the number of files", why: "400 photos do not make the salary list harmless.", tempting: "The majority seems to decide.", when: "Right in no case." }
+    - { id: b, text: "According to the most sensitive file", correct: true, why: "One file is enough for the whole disk to need this protection." }
+    - { id: c, text: "According to its size", why: "Storage space does not say anything about content.", tempting: "Large disks hold a lot.", when: "Right in no case." }
+    - { id: d, text: "Not at all, because it is private fun", why: "The salary list is company data.", tempting: "Photos are harmless.", when: "Right without this file." }
+  explanation: "The better solution: separate them. Then the photos can be shared, and the salary list stays where it belongs. Data that is mixed always gets too much or too little protection."
+  clues: ["one file with the salaries"]
+  misconception: label-without-rules
+  refs: [comptia-sy0-701]
+- id: q-4.2-022
+  topics: [4.2/monitoring-asset-tracking, 4.2/monitoring-asset-tracking/inventory, 4.2/monitoring-asset-tracking/enumeration]
+  lesson: 4.2-acquire-and-track#monitoring-and-asset-tracking
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nInventory   LT-0440  user g.moss   last seen 214 days ago\nInventory   LT-0441  user h.pike   last seen today\nScan        00:0c:29:7e:..         not in inventory, server room\n```"
+  stem: "Which TWO entries need a clarification?"
+  select: 2
+  choices:
+    - { id: a, text: "LT-0440", correct: true, why: "A laptop that has not been seen for seven months may be lost." }
+    - { id: b, text: "The unknown device in the server room", correct: true, why: "Nobody knows who set it up, and what it does there." }
+    - { id: c, text: "LT-0441", why: "It is assigned and was active today.", tempting: "It is also in the list.", when: "Right in no case." }
+    - { id: d, text: "The color of the list", why: "It has no meaning for security.", tempting: "Lists should be clear.", when: "Right in no case." }
+    - { id: e, text: "The number of digits in the names", why: "The names follow the usual pattern.", tempting: "Deviations are interesting.", when: "Right for names that do not fit the pattern." }
+  explanation: "Two directions of comparison: what is in the list but not there (loss)? What is there but not in the list (unknown)? Both once a month, automatically."
+  clues: ["214 days", "not in inventory", "TWO"]
+  misconception: enumeration-vs-inventory
+  refs: [comptia-sy0-701]
+- id: q-4.2-023
+  topics: [4.2/disposal-decommissioning, 4.2/disposal-decommissioning/sanitization, 4.2/disposal-decommissioning/destruction]
+  lesson: 4.2-disposal#decommissioning
+  style: comparison
+  difficulty: 4
+  seconds: 90
+  stem: "For which data carrier is a strong magnet (degausser) useless?"
+  choices:
+    - { id: a, text: "A magnetic tape", why: "Its data disappears in the magnetic field.", tempting: "Tapes seem outdated.", when: "Right in no case." }
+    - { id: b, text: "A hard disk with rotating platters", why: "It is also erased, and is usually unusable afterwards.", tempting: "It looks like an SSD.", when: "Right in no case." }
+    - { id: c, text: "A floppy disk", why: "A floppy disk is magnetic as well.", tempting: "Hardly anybody uses it any more.", when: "Right in no case." }
+    - { id: d, text: "An SSD", correct: true, why: "It stores data in memory chips, and not magnetically." }
+  explanation: "For SSDs: cryptographic erase or the manufacturer's sanitize command, or shredding into very small pieces. Overwriting is unreliable, because the chip distributes data itself."
+  clues: ["magnet", "useless"]
+  misconception: wrong-method-for-ssd
+  refs: [comptia-sy0-701]
+- id: q-4.2-024
+  topics: [4.2/disposal-decommissioning/certification, 4.2/disposal-decommissioning/data-retention]
+  lesson: 4.2-disposal#certification
+  style: next-action
+  difficulty: 4
+  seconds: 90
+  stem: "A certificate of destruction says: \"40 hard disks, shredded.\" You had handed over 42. What do you do?"
+  choices:
+    - { id: a, text: "Clarify at once, with the serial numbers", correct: true, why: "Two disks with data could be somewhere." }
+    - { id: b, text: "File it, because 40 is almost 42", why: "Each single disk can contain thousands of data records.", tempting: "Small deviations occur.", when: "Right in no case." }
+    - { id: c, text: "Correct the number by hand", why: "This would be a falsification.", tempting: "The list would then be right.", when: "Right in no case." }
+    - { id: d, text: "Hand over two more next time", why: "It does not explain where the two are.", tempting: "The sum would be right.", when: "Right in no case." }
+  explanation: "A good certificate names each serial number, the method, date and person. Compare it on the same day, and until then regard the disks as lost: were they encrypted?"
+  clues: ["40", "42"]
+  misconception: certificate-as-formality
+  refs: [comptia-sy0-701]
+- id: q-4.2-025
+  topics: [4.2/disposal-decommissioning/data-retention]
+  lesson: 4.2-disposal#data-retention
+  style: control-selection
+  difficulty: 3
+  seconds: 75
+  stem: "A company keeps all emails since 2003, \"because storage is cheap\". What is the strongest objection?"
+  choices:
+    - { id: a, text: "The search takes a little longer", why: "This is annoying, but not the main thing.", tempting: "Everybody notices it.", when: "Right as an additional reason." }
+    - { id: b, text: "Every old email can be stolen or demanded in a lawsuit", correct: true, why: "What has been deleted according to a rule cannot harm anybody." }
+    - { id: c, text: "Emails lose their color over time", why: "Digital data does not fade like paper.", tempting: "Old paper does.", when: "Right in no case." }
+    - { id: d, text: "Storage is in fact expensive", why: "The premise of cheap storage may be true.", tempting: "Costs are a frequent argument.", when: "Right for very large amounts." }
+  explanation: "Set periods by type: contracts according to law, applications a few months, everything else two years, for example. Then delete automatically, except where a legal hold applies."
+  clues: ["since 2003", "strongest"]
+  misconception: retention-longer-is-better
+  refs: [comptia-sy0-701]
