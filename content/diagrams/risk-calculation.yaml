@@ -1,0 +1,27 @@
+id: risk-calculation
+title: From the asset value to the decision
+alt: The asset value of $400,000 times the exposure factor of 30% gives the single loss of $120,000. Times the rate of 0.25 a year this gives the yearly loss of $30,000. With the control it is $6,000. The reduction of $24,000 minus the cost of $12,000 gives a net benefit of $12,000.
+width: 760
+height: 390
+nodes:
+  - { id: av, label: "$400,000", sub: "asset value", x: 14, y: 14, w: 150, h: 62, tone: plain }
+  - { id: ef, label: "30%", sub: "exposure factor", x: 14, y: 112, w: 150, h: 62, tone: plain }
+  - { id: sle, label: "$120,000", sub: "SLE: one event", x: 232, y: 62, w: 156, h: 66, tone: one }
+  - { id: aro, label: "0.25", sub: "ARO: once in 4 years", x: 220, y: 182, w: 180, h: 62, tone: plain }
+  - { id: ale, label: "$30,000", sub: "ALE: a year, today", x: 470, y: 62, w: 170, h: 66, tone: three }
+  - { id: ale2, label: "$6,000", sub: "ALE with the control", x: 470, y: 182, w: 170, h: 66, tone: two }
+  - { id: cost, label: "$12,000", sub: "cost of the control", x: 14, y: 306, w: 170, h: 62, tone: four }
+  - { id: v, label: "$30,000 - $6,000 - $12,000 = $12,000", sub: "net benefit a year: worthwhile", x: 262, y: 300, w: 378, h: 72, tone: accent }
+edges:
+  - { id: e1, from: av, to: sle }
+  - { id: e2, from: ef, to: sle }
+  - { id: e3, from: sle, to: ale }
+  - { id: e4, from: aro, to: ale }
+  - { id: e5, from: ale, to: ale2, label: "control: ARO 0.05", labelAt: [698, 160] }
+  - { id: e6, from: ale2, to: v }
+  - { id: e7, from: cost, to: v }
+steps:
+  - { title: "1. One event", text: "Asset value × exposure factor. What does one single fire cost?", show: [av, ef, sle, e1, e2] }
+  - { title: "2. A year", text: "Times the frequency. Once in 4 years is 0.25.", show: [sle, aro, ale, e3, e4] }
+  - { title: "3. With the control", text: "The control makes the event rarer or the harm smaller. Calculate the ALE again.", show: [ale, ale2, e5] }
+  - { title: "4. Decision", text: "Compare the reduction with the cost, and not the entire ALE.", show: [ale, ale2, cost, v, e6, e7] }

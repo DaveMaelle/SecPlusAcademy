@@ -1,0 +1,154 @@
+id: lab-5.2-business-impact-analysis
+kind: lab
+objective: "5.2"
+title: "Business impact analysis for a wedding venue"
+topics:
+  - 5.2/business-impact-analysis
+  - 5.2/business-impact-analysis/recovery-time-objective
+  - 5.2/business-impact-analysis/recovery-point-objective
+  - 5.2/business-impact-analysis/mean-time-to-repair
+  - 5.2/business-impact-analysis/mean-time-between-failures
+  - 5.2/risk-register/key-risk-indicators
+  - 5.2/risk-register/risk-threshold
+  - 5.2/risk-tolerance
+  - 5.2/risk-reporting
+difficulty: 4
+minutes: 25
+goals:
+  - Read harm over time, and derive RTO, RPO and order
+  - Calculate MTTR, MTBF and availability from a log
+  - Compare goals with reality, and formulate a message to the management
+scenario: |
+  Goldenrod Estate organizes 140 weddings a year. After a failure in June, during which "everything was somehow important", you carry out a business impact analysis. You have interviewed the departments and collected the measured values.
+evidence:
+  - type: table
+    title: "Results of the interviews"
+    columns: ["Process", "Harm after 4 hours", "After 1 day", "After 3 days", "Emergency solution"]
+    rows:
+      - ["Kitchen: allergy lists of the guests", "Danger to life if there is a wedding", "Danger to life", "Danger to life", "Printout every morning at 8"]
+      - ["Booking of new weddings", "$1,000", "$9,000", "$45,000", "Telephone and paper calendar"]
+      - ["Payments to suppliers", "$0", "$500", "$20,000 (deliveries stop)", "Bank branch in town"]
+      - ["Photo gallery for past guests", "$0", "$50", "$200", "None necessary"]
+  - type: log
+    title: "Failures of the central server, past 12 months (8,760 hours)"
+    body: |
+      Jan 14   3 h    power supply
+      Apr 02   6 h    faulty update
+      Jun 20  14 h    disk
+      Sep 09   5 h    faulty update
+  - type: text
+    title: "Current technology"
+    body: |
+      - Backup of all systems: daily at 02:00
+      - Restoration of the server in the test: 7 hours
+      - Changes to allergy lists: until shortly before the meal
+      - Bookings: about 6 a day, by telephone they could be asked for again
+tasks:
+  - kind: order
+    id: order
+    title: "Determine the order"
+    instructions: "Put the processes in the order in which they are restored."
+    guided: "Not the amount of money decides first, but: after how long does it become unacceptable? People come first."
+    hint: "One process endangers lives."
+    points: 5
+    items:
+      - { id: p0, text: "Network and login service (all processes depend on them)", why: "Nobody named them, but nothing works without them." }
+      - { id: p1, text: "Kitchen: allergy lists", why: "Danger to life. The printout helps, but changes after 8 a.m. are missing on it." }
+      - { id: p2, text: "Booking of new weddings", why: "$9,000 after one day, with an emergency solution for the first hours." }
+      - { id: p3, text: "Payments to suppliers", why: "It becomes serious only after three days." }
+      - { id: p4, text: "Photo gallery", why: "Pleasant, but nobody is harmed." }
+  - kind: table
+    id: goals
+    title: "Set goals"
+    instructions: "Choose the most sensible RTO and RPO."
+    guided: "RTO: when does the harm become unacceptable? RPO: how bad is it if the latest entries are missing?"
+    hint: "For the allergy lists, every single change counts."
+    points: 6
+    rowHeader: Process
+    columns:
+      - id: rto
+        label: "RTO"
+        options:
+          - { id: t1, label: "1 hour" }
+          - { id: t8, label: "8 hours" }
+          - { id: t48, label: "2 days" }
+          - { id: t14, label: "2 weeks" }
+      - id: rpo
+        label: "RPO"
+        options:
+          - { id: d0, label: "Close to zero" }
+          - { id: d4, label: "4 hours" }
+          - { id: d24, label: "24 hours" }
+    rows:
+      - { id: g1, label: "Allergy lists", accept: { rto: [t1], rpo: [d0] }, why: "A forgotten nut allergy cannot be made good again." }
+      - { id: g2, label: "Bookings", accept: { rto: [t8], rpo: [d4, d24] }, why: "Six bookings a day can be asked for again, but it is embarrassing. Both values can be justified." }
+      - { id: g3, label: "Photo gallery", accept: { rto: [t14], rpo: [d24] }, why: "Cheap goals for something unimportant." }
+  - kind: match
+    id: numbers
+    title: "Calculate from the log"
+    instructions: "Assign the correct values."
+    guided: "MTTR = sum ÷ number. MTBF = running time ÷ number. Running time = 8,760 minus failures."
+    hint: "3 + 6 + 14 + 5 = 28 hours. 8,760 − 28 = 8,732."
+    points: 4
+    options:
+      - { id: v7, label: "7 hours" }
+      - { id: v28, label: "28 hours" }
+      - { id: v2183, label: "2,183 hours" }
+      - { id: v997, label: "99.7%" }
+      - { id: v14, label: "14 hours" }
+      - { id: v50, label: "50%" }
+    items:
+      - { id: n1, text: "MTTR", accept: [v7], why: "28 ÷ 4 = 7 hours." }
+      - { id: n2, text: "MTBF", accept: [v2183], why: "8,732 ÷ 4 = 2,183 hours." }
+      - { id: n3, text: "Availability", accept: [v997], why: "2,183 ÷ (2,183 + 7) = 99.7%." }
+      - { id: n4, text: "Share of failures caused by faulty updates", accept: [v50], why: "2 of 4. A test before the installation would be the cheapest measure." }
+  - kind: select
+    id: report
+    title: "What belongs in the message to the management?"
+    instructions: "Select the THREE best statements."
+    guided: "Risk, goal compared with reality, cost, decision."
+    hint: "One percentage sounds good and hides the problem."
+    points: 3
+    choose: 3
+    options:
+      - { id: b1, text: "Allergy lists have to be back within 1 hour. At the moment, we need 7. During this time, lives are at risk", correct: true, why: "Goal, reality, consequence." }
+      - { id: b2, text: "Proposal: a separate tablet in the kitchen with a synchronized copy that also works without the server. $1,200", correct: true, why: "A concrete, cheap solution." }
+      - { id: b3, text: "Half of the failures came from updates. From now on, we test them beforehand. No decision needed", correct: true, why: "The cause, the measure, and that nobody has to do anything." }
+      - { id: b4, text: "Our availability is 99.7%, so everything is fine", correct: false, why: "The 0.3% could fall on a wedding Saturday. It did in June." }
+      - { id: b5, text: "The server has 64 GB of memory and four disks", correct: false, why: "Nobody can decide anything on this basis." }
+  - kind: match
+    id: kri
+    title: "Monitor it"
+    instructions: "Assign the terms to the statements."
+    guided: "Needle, red line, permitted deviation."
+    hint: "The tolerance is what is still acceptable. The message comes earlier."
+    points: 3
+    options:
+      - { id: k1, label: "Key risk indicator" }
+      - { id: k2, label: "Risk threshold" }
+      - { id: k3, label: "Risk tolerance" }
+      - { id: k4, label: "Risk transfer" }
+    items:
+      - { id: m1, text: "Minutes since the last synchronization of the kitchen tablet", accept: [k1], why: "It can be measured at any time and warns early." }
+      - { id: m2, text: "From 10 minutes on, the kitchen manager receives a message", accept: [k2], why: "The exact limit at which somebody acts." }
+      - { id: m3, text: "Up to 30 minutes without synchronization are bearable", accept: [k3], why: "The permitted deviation. The message comes 20 minutes earlier." }
+solution: |
+  **Order:** network and login → allergy lists → bookings → payments → photos.
+
+  | Process | RTO | RPO | Today | Gap? |
+  |---|---|---|---|---|
+  | Allergy lists | 1 hour | Close to zero | 7 hours, up to 24 hours of data | **Dangerous** |
+  | Bookings | 8 hours | 4 to 24 hours | 7 hours, 24 hours | Just about sufficient |
+  | Photos | 2 weeks | 24 hours | 7 hours, 24 hours | Better than necessary |
+
+  **Figures:** MTTR 28 ÷ 4 = **7 h**. MTBF 8,732 ÷ 4 = **2,183 h**. Availability **99.7%**.
+
+  **The most expensive mistake would be** to renew the entire server for $40,000 so that everything is back within an hour. Only *one* process needs this, and it needs only a tablet with a copy that works offline. **A good BIA saves money,** because it shows where high goals are *not* necessary.
+
+  **June 20 was a Saturday.** 14 hours, a wedding with 180 guests, and three changes to the allergy list since 8 a.m. Nothing happened. It was luck.
+mistakes:
+  - "Putting the bookings first because they have the highest amount in dollars."
+  - "Forgetting network and login service, because no department named them."
+  - "Being reassured by 99.7%."
+  - "Setting the same strict goals for all processes."
+lessons: [5.2-business-impact-analysis, 5.2-decide-on-risks]

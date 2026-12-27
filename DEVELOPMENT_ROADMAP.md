@@ -8,7 +8,7 @@
 | 3 | Domain 2 (150 topics) | **Done** |
 | 4 | Domain 3 (129 topics) | **Done** |
 | 5 | Domain 4 (246 topics) | **Done** |
-| 6 | Domain 5 (161 topics), with the risk calculator | Objective 5.1 done. **Next: 5.2** |
+| 6 | Domain 5 (161 topics), with the risk calculator | Objectives 5.1 to 5.2 done. **Next: 5.3** |
 | 7 | Larger bank, certification simulation, offline use, content editor | Exam, lab and PBQ engines done early |
 | 8 | Study planner, readiness, AI tutor | Mastery, FSRS and mistake notebook done early |
 | 9 | Full audit, outside technical review, final tests | Not started |
@@ -19,4 +19,4 @@ Domains 1 to 4 are written. The ports trainer came with 4.5. After Domain 5, pha
 
 ## Tools that come with their content
 
-The ports trainer was built with 4.5. The risk calculator belongs to 5.2 and is built with that lesson, so that it teaches and does not only calculate.
+The ports trainer was built with 4.5. The risk calculator came with 5.2. It shows every step of a calculation, and its random exercises are checked by a test with thousands of runs.

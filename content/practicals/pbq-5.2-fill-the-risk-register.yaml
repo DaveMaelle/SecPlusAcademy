@@ -1,0 +1,118 @@
+id: pbq-5.2-fill-the-risk-register
+kind: pbq
+objective: "5.2"
+title: "Calculate, decide, assign an owner"
+topics:
+  - 5.2/risk-analysis/single-loss-expectancy
+  - 5.2/risk-analysis/annualized-rate-of-occurrence
+  - 5.2/risk-analysis/annualized-loss-expectancy
+  - 5.2/risk-analysis/exposure-factor
+  - 5.2/risk-register
+  - 5.2/risk-register/risk-owners
+  - 5.2/risk-management-strategies
+  - 5.2/risk-management-strategies/transfer
+  - 5.2/risk-management-strategies/accept
+  - 5.2/risk-management-strategies/avoid
+  - 5.2/risk-management-strategies/mitigate
+difficulty: 4
+minutes: 15
+goals:
+  - Calculate SLE, ARO and ALE for four risks
+  - Choose a strategy that fits the figures
+  - Name the right risk owner
+scenario: |
+  Windmere Ferry Company has never kept a risk register. You receive four risks from the departments. The company has reserves of **$1.5 million**, and describes itself as "conservative with safety, and neutral with everything else".
+evidence:
+  - type: table
+    title: "Four risks"
+    columns: ["No.", "Risk", "Value", "Share lost", "Frequency", "Possible measure"]
+    rows:
+      - ["1", "Ticket system fails because of an attack", "$200,000", "30%", "Once in 2 years", "Second factor and segmentation, $8,000 a year. Frequency then once in 20 years"]
+      - ["2", "The terminal building burns down", "$9,000,000", "80%", "Once in 200 years", "Insurance, $41,000 a year"]
+      - ["3", "The old customer forum is hacked (65 users, last post in March)", "$40,000", "50%", "Once a year", "New forum $30,000 a year, or switch it off"]
+      - ["4", "A tablet for crew schedules is lost", "$400", "100%", "3 times a year", "Tracking system, $4,500 a year. All tablets are encrypted"]
+tasks:
+  - kind: table
+    id: calc
+    title: "Calculate"
+    instructions: "Choose the correct values for each risk."
+    guided: "SLE = value × share. ARO: once in 2 years is 0.5. ALE = SLE × ARO."
+    hint: "Risk 2: $9,000,000 × 0.8 = $7,200,000. Once in 200 years is 0.005."
+    points: 12
+    rowHeader: Risk
+    columns:
+      - id: sle
+        label: "SLE"
+        options: &money
+          - { id: m400, label: "$400" }
+          - { id: m1200, label: "$1,200" }
+          - { id: m20k, label: "$20,000" }
+          - { id: m30k, label: "$30,000" }
+          - { id: m36k, label: "$36,000" }
+          - { id: m60k, label: "$60,000" }
+          - { id: m72m, label: "$7,200,000" }
+      - id: aro
+        label: "ARO"
+        options:
+          - { id: a0005, label: "0.005" }
+          - { id: a05, label: "0.5" }
+          - { id: a1, label: "1" }
+          - { id: a3, label: "3" }
+          - { id: a200, label: "200" }
+      - { id: ale, label: "ALE", options: *money }
+    rows:
+      - { id: r1, label: "1: ticket system", accept: { sle: [m60k], aro: [a05], ale: [m30k] }, why: "$200,000 × 0.3 = $60,000. × 0.5 = $30,000." }
+      - { id: r2, label: "2: fire", accept: { sle: [m72m], aro: [a0005], ale: [m36k] }, why: "$9,000,000 × 0.8 = $7,200,000. × 0.005 = $36,000." }
+      - { id: r3, label: "3: forum", accept: { sle: [m20k], aro: [a1], ale: [m20k] }, why: "$40,000 × 0.5 = $20,000. × 1 = $20,000." }
+      - { id: r4, label: "4: tablets", accept: { sle: [m400], aro: [a3], ale: [m1200] }, why: "$400 × 1 = $400. × 3 = $1,200." }
+  - kind: match
+    id: strategy
+    title: "Choose the strategy"
+    instructions: "Assign the BEST strategy to each risk."
+    guided: "Compare the reduction of the ALE with the cost. For risk 2, compare the SLE with the reserves."
+    hint: "Each strategy fits exactly once."
+    points: 4
+    options:
+      - { id: mit, label: "Mitigate" }
+      - { id: tra, label: "Transfer" }
+      - { id: avo, label: "Avoid" }
+      - { id: acc, label: "Accept" }
+    items:
+      - { id: s1, text: "1: ticket system", accept: [mit], why: "New ALE $60,000 × 0.05 = $3,000. Reduction $27,000 for $8,000: net benefit $19,000." }
+      - { id: s2, text: "2: fire", accept: [tra], why: "$7.2 million is almost five times the reserves. The insurance costs more than the ALE, and is right nevertheless." }
+      - { id: s3, text: "3: forum", accept: [avo], why: "65 users do not justify $30,000 a year. Switched off, the risk is gone." }
+      - { id: s4, text: "4: tablets", accept: [acc], why: "$4,500 against $1,200. The data is encrypted, so only the device is lost." }
+  - kind: match
+    id: owner
+    title: "Who is the risk owner?"
+    instructions: "Assign the person who bears the harm and controls the budget."
+    guided: "Not: who knows most about it? But: whose work stands still?"
+    hint: "IT owns only what affects its own operation."
+    points: 4
+    options:
+      - { id: sales, label: "Head of ticket sales" }
+      - { id: gm, label: "Managing director" }
+      - { id: mkt, label: "Head of marketing" }
+      - { id: crew, label: "Head of crew planning" }
+      - { id: adm, label: "The administrator on duty" }
+    items:
+      - { id: o1, text: "1: ticket system", accept: [sales], why: "Without tickets, there is no revenue in this department." }
+      - { id: o2, text: "2: fire of the terminal", accept: [gm], why: "It threatens the existence of the company. Nobody below has the authority." }
+      - { id: o3, text: "3: customer forum", accept: [mkt], why: "Marketing operates it for customers and decides on its end." }
+      - { id: o4, text: "4: tablets for crew schedules", accept: [crew], why: "The tablets belong to this department's budget." }
+solution: |
+  | Risk | SLE | ARO | ALE | Strategy | Reason |
+  |---|---|---|---|---|---|
+  | 1 | $60,000 | 0.5 | $30,000 | Mitigate | Net benefit $27,000 − $8,000 = **$19,000** |
+  | 2 | $7,200,000 | 0.005 | $36,000 | Transfer | **SLE is almost five times the reserves** |
+  | 3 | $20,000 | 1 | $20,000 | Avoid | Benefit too small for $30,000 |
+  | 4 | $400 | 3 | $1,200 | Accept | Protection costs almost four times the harm |
+
+  **The most instructive comparison is 1 and 2:** the ALE is almost the same ($30,000 and $36,000), but the risks are completely different. The company would survive the first. It would not survive the second. *So never look at the ALE alone.*
+
+  **Risk 4 is also a decision:** entry in the register with name, reason ("encrypted, $1,200 a year") and a review next year. If the number rises to 30 tablets, it has to be decided anew.
+mistakes:
+  - "Rejecting the insurance because $41,000 is more than $36,000."
+  - "Entering 200 as the ARO for 'once in 200 years'."
+  - "Making IT the owner of all four."
+lessons: [5.2-identify-and-analyze-risks, 5.2-decide-on-risks]

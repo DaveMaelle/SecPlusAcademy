@@ -95,7 +95,7 @@ for (const l of lessons) { l.related.forEach((r) => { if (!lessonIds.has(r)) err
 const anchorsOf = (id: string) => { const l = lessons.find((x) => x.id === id); if (!l) return null; const s = new GithubSlugger(); return new Set([...l.body.replace(/^```[\s\S]*?^```/gm, '').matchAll(/^##+ (.+)$/gm)].map((m) => s.slug(m[1].replace(/[*_`]/g, '')))) }
 const lessonLink = (where: string, ref: string) => { const [id, a] = ref.split('#'); const as = anchorsOf(id); if (!as) err(where, `links to missing lesson ${id}`); else if (a && !as.has(a)) err(where, `links to missing section ${ref}`) }
 misconceptions.forEach((m) => lessonLink(`misconception ${m.id}`, m.lesson))
-for (const l of lessons) for (const m of l.body.matchAll(/\]\((\/[^)\s]*)\)/g)) { const to = m[1].match(/^\/lessons\/(.+)$/); if (to) lessonLink(`lessons/${l.id}`, to[1]); else if (!/^\/(practice|ports|exams|labs|flashcards|acronyms|coverage)(\/|$)/.test(m[1])) err(`lessons/${l.id}`, `links to unknown page ${m[1]}`) }
+for (const l of lessons) for (const m of l.body.matchAll(/\]\((\/[^)\s]*)\)/g)) { const to = m[1].match(/^\/lessons\/(.+)$/); if (to) lessonLink(`lessons/${l.id}`, to[1]); else if (!/^\/(practice|ports|risk|exams|labs|flashcards|acronyms|coverage)(\/|$)/.test(m[1])) err(`lessons/${l.id}`, `links to unknown page ${m[1]}`) }
 
 // --- questions -------------------------------------------------------------------------------------------------------
 const topicRef = (where: string, t: string, objective?: string) => { const x = topics.get(t); if (!x) err(where, `unknown topic ${t}`); else if (objective && x.objective !== objective) err(where, `${t} is not part of objective ${objective}`) }

@@ -1,0 +1,28 @@
+id: risk-decision
+title: From the risk to the decision
+alt: A risk is compared with the tolerance. If it is below, it is accepted with a name, reason and date. If it is above, there are three ways, avoid by stopping the activity, mitigate by making it smaller, transfer by insurance or contract. After mitigating or transferring, a residual risk remains that is compared with the tolerance again. Everything is entered in the risk register.
+width: 760
+height: 410
+nodes:
+  - { id: r, label: "Risk", sub: "likelihood and impact", x: 14, y: 30, w: 170, h: 64, tone: plain }
+  - { id: q, label: "Above the tolerance?", sub: "the owner decides", x: 262, y: 30, w: 210, h: 64, tone: accent }
+  - { id: ac, label: "Accept", sub: "name, reason, date", x: 566, y: 30, w: 180, h: 64, tone: two }
+  - { id: av, label: "Avoid", sub: "stop the activity", x: 14, y: 176, w: 190, h: 64, tone: four }
+  - { id: mi, label: "Mitigate", sub: "make it smaller", x: 272, y: 176, w: 190, h: 64, tone: one }
+  - { id: tr, label: "Transfer", sub: "insurance, contract", x: 530, y: 176, w: 190, h: 64, tone: three }
+  - { id: rr, label: "Residual risk", sub: "assess again", x: 400, y: 280, w: 190, h: 56, tone: plain }
+  - { id: reg, label: "Risk register: every risk, every decision, one name", sub: "", x: 14, y: 358, w: 732, h: 40, tone: accent }
+edges:
+  - { id: e1, from: r, to: q }
+  - { id: e2, from: q, to: ac, label: "no", labelAt: [518, 52] }
+  - { id: e3, from: q, to: av, label: "yes", labelAt: [196, 128] }
+  - { id: e4, from: q, to: mi, label: "yes", labelAt: [386, 140] }
+  - { id: e5, from: q, to: tr, label: "yes", labelAt: [540, 128] }
+  - { id: e6, from: mi, to: rr }
+  - { id: e7, from: tr, to: rr }
+steps:
+  - { title: "1. Compare", text: "Is the risk above what the company tolerates? The owner decides, and not IT.", show: [r, q, e1] }
+  - { title: "2. Accept", text: "Below the tolerance, it is borne consciously, with a name, a reason and a date.", show: [q, ac, e2] }
+  - { title: "3. Three other ways", text: "Stop the activity, make the risk smaller, or pass on the costs.", show: [q, av, mi, tr, e3, e4, e5] }
+  - { title: "4. What remains", text: "After every measure, a residual risk remains. Compare it with the tolerance again.", show: [mi, tr, rr, e6, e7] }
+  - { title: "5. Write it down", text: "Without an entry, there is no decision. Forgetting is not accepting.", show: [reg] }

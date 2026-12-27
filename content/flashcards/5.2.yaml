@@ -1,0 +1,49 @@
+- { id: fc-5.2-01, topic: 5.2/risk-identification, kind: definition, front: "Four parts of a complete risk?", back: "Threat, weakness, asset, impact." }
+- { id: fc-5.2-02, topic: 5.2/risk-identification, kind: scenario, front: "In the workshop, somebody criticizes every risk immediately. Why is this harmful?", back: "The others no longer say anything. First collect, then assess." }
+- { id: fc-5.2-03, topic: 5.2/risk-assessment, kind: comparison, front: "One-time, ad hoc, recurring, continuous: when?", back: "For a project, after an unexpected event, at fixed intervals, all the time." }
+- { id: fc-5.2-04, topic: 5.2/risk-assessment/ad-hoc, kind: definition, front: "Weakness of an ad hoc risk assessment?", back: "It looks at only one topic and is easily forgotten. Enter the result in the register." }
+- { id: fc-5.2-05, topic: 5.2/risk-assessment/recurring, kind: definition, front: "Strength of a recurring risk assessment?", back: "Nothing is forgotten, and results can be compared over the years." }
+- { id: fc-5.2-06, topic: 5.2/risk-assessment/one-time, kind: scenario, front: "A cloud project is finished. What happens to its one-time risk assessment?", back: "The remaining risks go into the register and the recurring assessment." }
+- { id: fc-5.2-07, topic: 5.2/risk-assessment/continuous, kind: definition, front: "What does a continuous, automated assessment not see?", back: "For example that the only expert is leaving. It supplements people." }
+- { id: fc-5.2-08, topic: 5.2/risk-analysis, kind: comparison, front: "Qualitative or quantitative risk analysis?", back: "Levels and experience, quick. Or dollars and frequency, with data." }
+- { id: fc-5.2-09, topic: 5.2/risk-analysis/qualitative, kind: cloze, front: "In a risk matrix, define beforehand what \"____\" means.", back: "high (for example more than $100,000 or danger to people)" }
+- { id: fc-5.2-10, topic: 5.2/risk-analysis/quantitative, kind: definition, front: "Danger of a quantitative analysis?", back: "A number looks exact, even if it was only guessed." }
+- { id: fc-5.2-11, topic: 5.2/risk-analysis/single-loss-expectancy, kind: cloze, front: "SLE = asset value × ____", back: "exposure factor" }
+- { id: fc-5.2-12, topic: 5.2/risk-analysis/single-loss-expectancy, kind: scenario, front: "Server $50,000, exposure factor 20%. SLE?", back: "$10,000" }
+- { id: fc-5.2-13, topic: 5.2/risk-analysis/annualized-rate-of-occurrence, kind: scenario, front: "Once in 8 years. ARO?", back: "1 ÷ 8 = 0.125" }
+- { id: fc-5.2-14, topic: 5.2/risk-analysis/annualized-rate-of-occurrence, kind: cloze, front: "If something is rarer than once a year, the ARO is ____ 1.", back: "below" }
+- { id: fc-5.2-15, topic: 5.2/risk-analysis/annualized-loss-expectancy, kind: cloze, front: "ALE = SLE × ____", back: "ARO" }
+- { id: fc-5.2-16, topic: 5.2/risk-analysis/annualized-loss-expectancy, kind: definition, front: "How do you calculate the yearly value of a control?", back: "ALE before − ALE after − cost of the control a year." }
+- { id: fc-5.2-17, topic: 5.2/risk-analysis/annualized-loss-expectancy, kind: scenario, front: "ALE $30,000. Will the company lose $30,000 next year?", back: "No. It is an average over many years. Usually nothing happens, and sometimes a lot." }
+- { id: fc-5.2-18, topic: 5.2/risk-analysis/exposure-factor, kind: definition, front: "What is the exposure factor?", back: "The share of the asset value that is lost in one event, 0 to 100%." }
+- { id: fc-5.2-19, topic: 5.2/risk-analysis/probability, kind: comparison, front: "Probability or likelihood?", back: "Usually a number (4% a year), or a level (rare, likely). Many texts use both in the same way." }
+- { id: fc-5.2-20, topic: 5.2/risk-analysis/likelihood, kind: definition, front: "What does the likelihood of an attack depend on?", back: "How attractive we are, how easy it is, and whether attackers have this ability." }
+- { id: fc-5.2-21, topic: 5.2/risk-analysis/impact, kind: definition, front: "Five kinds of impact?", back: "Financial, operational, reputation, legal, people. People come first." }
+- { id: fc-5.2-22, topic: 5.2/risk-register, kind: definition, front: "What belongs in a risk register?", back: "Risk in one sentence, likelihood, impact, decision, one owner, date, state." }
+- { id: fc-5.2-23, topic: 5.2/risk-register/key-risk-indicators, kind: comparison, front: "Key risk indicator or incident statistics?", back: "The indicator looks forward and warns early. The statistics look back." }
+- { id: fc-5.2-24, topic: 5.2/risk-register/risk-owners, kind: definition, front: "Who should own a risk?", back: "Whoever bears the harm and controls the budget. Usually not IT." }
+- { id: fc-5.2-25, topic: 5.2/risk-register/risk-threshold, kind: cloze, front: "The KRI is the needle, and the threshold is the ____.", back: "red line (limit at which somebody acts)" }
+- { id: fc-5.2-26, topic: 5.2/risk-tolerance, kind: comparison, front: "Risk appetite or risk tolerance?", back: "Appetite: general willingness of the company. Tolerance: permitted deviation in a certain case." }
+- { id: fc-5.2-27, topic: 5.2/risk-appetite, kind: comparison, front: "Expansionary, neutral, conservative?", back: "Greater risks for opportunities. Weigh up in each case. Safety first." }
+- { id: fc-5.2-28, topic: 5.2/risk-appetite/expansionary, kind: scenario, front: "A start-up is expansionary. What must still be protected well?", back: "Whatever could destroy it: customer data, bank access, source code." }
+- { id: fc-5.2-29, topic: 5.2/risk-appetite/conservative, kind: definition, front: "Danger of a very conservative risk appetite?", back: "Too slow. Not changing anything, such as delayed patches, is also a risk." }
+- { id: fc-5.2-30, topic: 5.2/risk-appetite/neutral, kind: definition, front: "What does a neutral risk appetite need especially?", back: "Good figures, because it weighs up in each case." }
+- { id: fc-5.2-31, topic: 5.2/risk-management-strategies, kind: definition, front: "Four risk management strategies?", back: "Mitigate, transfer, avoid, accept." }
+- { id: fc-5.2-32, topic: 5.2/risk-management-strategies, kind: definition, front: "What is residual risk?", back: "What remains after a measure. It is compared with the tolerance again." }
+- { id: fc-5.2-33, topic: 5.2/risk-management-strategies/transfer, kind: scenario, front: "For which risks is insurance suitable?", back: "Rare and very expensive ones that the company could not bear itself." }
+- { id: fc-5.2-34, topic: 5.2/risk-management-strategies/accept, kind: comparison, front: "Accepting or ignoring a risk?", back: "Accepting: a decision with a name, reason and date. Ignoring: no decision." }
+- { id: fc-5.2-35, topic: 5.2/risk-management-strategies/accept/exception, kind: comparison, front: "Exception or exemption?", back: "Exception: limited in time, with conditions. Exemption: the rule does not apply at all." }
+- { id: fc-5.2-36, topic: 5.2/risk-management-strategies/accept/exemption, kind: scenario, front: "Service accounts are released from the rule \"change on suspicion by the user\". Exception or exemption?", back: "Exemption: the rule does not fit them in principle." }
+- { id: fc-5.2-37, topic: 5.2/risk-management-strategies/avoid, kind: cloze, front: "Avoiding means ____ the activity that causes the risk.", back: "stopping" }
+- { id: fc-5.2-38, topic: 5.2/risk-management-strategies/mitigate, kind: definition, front: "Two ways to mitigate a risk?", back: "Lower the likelihood (patches, second factor), or lower the impact (backup, segmentation)." }
+- { id: fc-5.2-39, topic: 5.2/risk-reporting, kind: definition, front: "What does the management need in a risk report?", back: "The few greatest risks, trend, money, recommendation, and the decision needed." }
+- { id: fc-5.2-40, topic: 5.2/business-impact-analysis, kind: definition, front: "Five steps of a business impact analysis?", back: "List processes, harm over time, dependencies, goals (RTO, RPO), order." }
+- { id: fc-5.2-41, topic: 5.2/business-impact-analysis, kind: comparison, front: "Risk analysis or business impact analysis?", back: "Risk analysis: what can happen, and how probable is it? BIA: what are the effects if a process fails, whatever the cause?" }
+- { id: fc-5.2-42, topic: 5.2/business-impact-analysis/recovery-time-objective, kind: cloze, front: "The ____ determines the RTO, and IT says what it costs.", back: "business (department)" }
+- { id: fc-5.2-43, topic: 5.2/business-impact-analysis/recovery-point-objective, kind: scenario, front: "RPO of one hour. What follows for the backup?", back: "At least one backup an hour, or journaling." }
+- { id: fc-5.2-44, topic: 5.2/business-impact-analysis/recovery-point-objective, kind: comparison, front: "In which direction do RTO and RPO look?", back: "RTO: forward, until it runs again. RPO: back, to the last backup." }
+- { id: fc-5.2-45, topic: 5.2/business-impact-analysis/mean-time-to-repair, kind: comparison, front: "MTTR or RTO?", back: "MTTR is measured. RTO is a goal." }
+- { id: fc-5.2-46, topic: 5.2/business-impact-analysis/mean-time-to-repair, kind: definition, front: "Why do you have to ask what the R in MTTR means?", back: "Repair, recover, restore, resolve, respond: the clock starts and stops at different points." }
+- { id: fc-5.2-47, topic: 5.2/business-impact-analysis/mean-time-between-failures, kind: cloze, front: "MTBF = total operating time ÷ ____", back: "number of failures" }
+- { id: fc-5.2-48, topic: 5.2/business-impact-analysis/mean-time-between-failures, kind: comparison, front: "MTBF or MTTF?", back: "MTBF: is repaired and continues. MTTF: is replaced." }
+- { id: fc-5.2-49, topic: 5.2/business-impact-analysis/mean-time-between-failures, kind: cloze, front: "Availability = MTBF ÷ (____)", back: "MTBF + MTTR" }

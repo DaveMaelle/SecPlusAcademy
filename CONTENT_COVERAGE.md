@@ -6,15 +6,15 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 
 | Measure | Now |
 |---|---|
-| Topics taught | 672 / 797 (84%) |
-| Objectives with every topic taught | 23 / 28 (82%) |
-| Lessons | 80 (166,390 words) |
-| Practice questions | 704 / 2000 (35%) |
-| Flashcards | 864 / 800 (108%) |
-| Performance-based questions | 32 / 100 (32%) |
-| Laboratories | 29 / 50 (58%) |
+| Topics taught | 710 / 797 (89%) |
+| Objectives with every topic taught | 24 / 28 (86%) |
+| Lessons | 83 (172,499 words) |
+| Practice questions | 739 / 2000 (37%) |
+| Flashcards | 913 / 800 (114%) |
+| Performance-based questions | 33 / 100 (33%) |
+| Laboratories | 30 / 50 (60%) |
 | Acronyms listed with official expansion | 327 / 327 (100%) |
-| Acronyms with a full encyclopedia entry | 278 / 327 (85%) |
+| Acronyms with a full encyclopedia entry | 283 / 327 (87%) |
 
 | Objective | PDF page | Status | Topics taught | Questions | Cards | PBQs | Labs |
 |---|---|---|---|---|---|---|---|
@@ -41,15 +41,13 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 | 4.8 Explain appropriate incident response activities. | 13 | validated | 21/21 | 27 | 29 | 2 | 1 |
 | 4.9 Given a scenario, use data sources to support an investigation. | 13 | validated | 13/13 | 25 | 23 | 1 | 1 |
 | 5.1 Summarize elements of effective security governance. | 14 | validated | 36/36 | 29 | 41 | 1 | 1 |
-| 5.2 Explain elements of the risk management process. | 14 | not started | 0/38 | 0 | 0 | 0 | 0 |
+| 5.2 Explain elements of the risk management process. | 14 | validated | 38/38 | 35 | 49 | 1 | 1 |
 | 5.3 Explain the processes associated with third-party risk assessment and management. | 15 | not started | 0/20 | 0 | 0 | 0 | 0 |
 | 5.4 Summarize elements of effective security compliance. | 15 | not started | 0/24 | 0 | 0 | 0 | 0 |
 | 5.5 Explain types and purposes of audits and assessments. | 15 | not started | 0/21 | 0 | 0 | 0 | 0 |
 | 5.6 Given a scenario, implement security awareness practices. | 16 | not started | 0/22 | 0 | 0 | 0 | 0 |
 
 ## Topics not taught yet
-
-**5.2** (38): all topics
 
 **5.3** (20): all topics
 

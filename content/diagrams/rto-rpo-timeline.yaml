@@ -1,0 +1,21 @@
+id: rto-rpo-timeline
+title: RPO looks back, RTO looks forward
+alt: A timeline from left to right. The last backup at 1 a.m., the failure at 9 a.m., running again at noon. Between backup and failure lie 8 hours of lost data, which is compared with the RPO. Between failure and running again lie 3 hours, which is compared with the RTO. Below, the RPO determines the interval between backups, and the RTO determines the method of recovery.
+width: 760
+height: 330
+nodes:
+  - { id: b, label: "Last backup", sub: "01:00", x: 20, y: 60, w: 150, h: 62, tone: one }
+  - { id: f, label: "FAILURE", sub: "09:00", x: 305, y: 60, w: 150, h: 62, tone: four }
+  - { id: r, label: "Running again", sub: "12:00", x: 590, y: 60, w: 150, h: 62, tone: two }
+  - { id: p, label: "RPO: how much may be lost?", sub: "determines the interval between backups", x: 60, y: 214, w: 290, h: 72, tone: accent }
+  - { id: t, label: "RTO: how long may it take?", sub: "determines the method and the price", x: 410, y: 214, w: 290, h: 72, tone: accent }
+edges:
+  - { id: e1, from: f, to: b, label: "8 hours of data lost", labelAt: [238, 78] }
+  - { id: e2, from: f, to: r, label: "3 hours of waiting", labelAt: [522, 78] }
+  - { id: e3, from: p, to: b, dashed: true }
+  - { id: e4, from: t, to: r, dashed: true }
+steps:
+  - { title: "1. Look back", text: "Everything since the last backup is lost. With a nightly backup, this can be up to 24 hours.", show: [b, f, e1] }
+  - { title: "2. RPO", text: "How much loss is acceptable? The interval between backups must not be greater.", show: [b, p, e3] }
+  - { title: "3. Look forward", text: "Until the system is running again, the harm grows.", show: [f, r, e2] }
+  - { title: "4. RTO", text: "How long is it bearable? This determines the method: cluster, warm site, or new hardware.", show: [r, t, e4] }

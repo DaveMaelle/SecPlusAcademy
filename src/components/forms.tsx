@@ -6,7 +6,7 @@ export function ActionForm({ action, submit, danger, children, className }: { ac
   const [state, run, pending] = useActionState(action, null)
   return <form action={run} className={className ?? 'space-y-4'}>{children}
     <div className="flex flex-wrap items-center gap-3"><button className={`btn ${danger ? 'btn-danger' : 'btn-main'}`} disabled={pending}>{pending ? 'Working' : submit}</button>
-      <p role="status" className={state?.error ? 'text-wrong' : 'text-right'}>{state?.error ?? state?.ok}</p></div></form>
+      <p role="status"><span className={state?.error ? 'text-wrong' : 'text-right'}>{state?.error ?? state?.ok}</span></p></div></form>
 }
 export function Field({ label, hint, ...p }: { label: string; hint?: string } & React.InputHTMLAttributes<HTMLInputElement>) {
   const id = useId() // a page can hold several fields with the same name, such as "confirm"
