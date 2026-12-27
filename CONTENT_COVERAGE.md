@@ -6,15 +6,15 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 
 | Measure | Now |
 |---|---|
-| Topics taught | 754 / 797 (95%) |
-| Objectives with every topic taught | 26 / 28 (93%) |
-| Lessons | 87 (180,723 words) |
-| Practice questions | 783 / 2000 (39%) |
-| Flashcards | 975 / 800 (122%) |
-| Performance-based questions | 35 / 100 (35%) |
-| Laboratories | 32 / 50 (64%) |
+| Topics taught | 775 / 797 (97%) |
+| Objectives with every topic taught | 27 / 28 (96%) |
+| Lessons | 89 (184,342 words) |
+| Practice questions | 802 / 2000 (40%) |
+| Flashcards | 1001 / 800 (125%) |
+| Performance-based questions | 36 / 100 (36%) |
+| Laboratories | 33 / 50 (66%) |
 | Acronyms listed with official expansion | 327 / 327 (100%) |
-| Acronyms with a full encyclopedia entry | 303 / 327 (93%) |
+| Acronyms with a full encyclopedia entry | 315 / 327 (96%) |
 
 | Objective | PDF page | Status | Topics taught | Questions | Cards | PBQs | Labs |
 |---|---|---|---|---|---|---|---|
@@ -44,11 +44,9 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 | 5.2 Explain elements of the risk management process. | 14 | validated | 38/38 | 35 | 49 | 1 | 1 |
 | 5.3 Explain the processes associated with third-party risk assessment and management. | 15 | validated | 20/20 | 21 | 31 | 1 | 1 |
 | 5.4 Summarize elements of effective security compliance. | 15 | validated | 24/24 | 23 | 31 | 1 | 1 |
-| 5.5 Explain types and purposes of audits and assessments. | 15 | not started | 0/21 | 0 | 0 | 0 | 0 |
+| 5.5 Explain types and purposes of audits and assessments. | 15 | validated | 21/21 | 19 | 26 | 1 | 1 |
 | 5.6 Given a scenario, implement security awareness practices. | 16 | not started | 0/22 | 0 | 0 | 0 | 0 |
 
 ## Topics not taught yet
-
-**5.5** (21): all topics
 
 **5.6** (22): all topics

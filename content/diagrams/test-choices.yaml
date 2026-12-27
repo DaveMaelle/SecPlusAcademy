@@ -1,0 +1,24 @@
+id: test-choices
+title: Three decisions before the test
+alt: First decision, what is tested, physical, offensive, defensive or integrated. Second decision, how much does the tester know, known, partially known or unknown, with thoroughness falling and realism rising. Third, how does he collect information, passive without contact or active with contact.
+width: 760
+height: 390
+zones:
+  - { id: z1, label: "1. WHAT IS TESTED?", x: 8, y: 8, w: 744, h: 108 }
+  - { id: z2, label: "2. HOW MUCH DOES THE TESTER KNOW?", x: 8, y: 128, w: 744, h: 128 }
+  - { id: z3, label: "3. HOW DOES HE COLLECT INFORMATION?", x: 8, y: 268, w: 744, h: 114 }
+nodes:
+  - { id: a, label: "Physical", sub: "building, people", x: 22, y: 42, w: 168, h: 58, tone: one }
+  - { id: b, label: "Offensive", sub: "red: attack", x: 204, y: 42, w: 168, h: 58, tone: four }
+  - { id: c, label: "Defensive", sub: "blue: detect", x: 386, y: 42, w: 168, h: 58, tone: one }
+  - { id: d, label: "Integrated", sub: "purple: together", x: 568, y: 42, w: 168, h: 58, tone: accent }
+  - { id: k, label: "Known", sub: "everything: thorough", x: 22, y: 166, w: 210, h: 58, tone: two }
+  - { id: p, label: "Partially known", sub: "one account: compromise", x: 275, y: 166, w: 210, h: 58, tone: two }
+  - { id: u, label: "Unknown", sub: "only the name: realistic", x: 526, y: 166, w: 210, h: 58, tone: two }
+  - { id: pa, label: "Passive", sub: "public sources, no traces", x: 22, y: 304, w: 340, h: 58, tone: three }
+  - { id: ac, label: "Active", sub: "direct contact, traces, permission", x: 396, y: 304, w: 340, h: 58, tone: three }
+edges: []
+steps:
+  - { title: "1. What?", text: "The building, the systems, the detection, or both sides together?", show: [z1, a, b, c, d] }
+  - { title: "2. How much prior knowledge?", text: "From left to right, the test becomes more realistic and less thorough.", show: [z2, k, p, u] }
+  - { title: "3. Which way of collecting?", text: "Passive is not noticed by anybody. Active leaves traces in your logs.", show: [z3, pa, ac] }

@@ -1,0 +1,28 @@
+id: who-examines-whom
+title: Who examines whom?
+alt: At the top, the board with its audit committee. The internal audit department reports directly to the committee, past the management. The internal audit examines the departments. From the right, external examiners come, authority, independent third party and consultants. Departments also assess themselves.
+width: 760
+height: 390
+zones:
+  - { id: z1, label: "OUR ORGANIZATION", x: 8, y: 8, w: 480, h: 374 }
+  - { id: z2, label: "OUTSIDE", x: 520, y: 8, w: 232, h: 374 }
+nodes:
+  - { id: ac, label: "Audit committee", sub: "part of the board", x: 26, y: 44, w: 190, h: 64, tone: accent }
+  - { id: m, label: "Management", sub: "", x: 288, y: 44, w: 180, h: 64, tone: plain }
+  - { id: ia, label: "Internal audit", sub: "nobody examines his own work", x: 26, y: 178, w: 210, h: 64, tone: one }
+  - { id: d, label: "Departments", sub: "self-assessment", x: 270, y: 296, w: 198, h: 64, tone: two }
+  - { id: r, label: "Authority", sub: "cannot be refused", x: 536, y: 80, w: 200, h: 64, tone: four }
+  - { id: t, label: "Third party", sub: "certificate, report", x: 536, y: 186, w: 200, h: 64, tone: three }
+  - { id: c, label: "Consultants", sub: "assess and advise", x: 536, y: 292, w: 200, h: 64, tone: three }
+edges:
+  - { id: e1, from: ia, to: ac, label: "reports directly", labelAt: [190, 148] }
+  - { id: e2, from: ia, to: d, label: "examines", labelAt: [216, 282] }
+  - { id: e3, from: r, to: d }
+  - { id: e4, from: t, to: d }
+  - { id: e5, from: c, to: d }
+  - { id: e6, from: m, to: d }
+steps:
+  - { title: "1. Themselves", text: "Departments assess themselves. Quick, but not independent.", show: [z1, d] }
+  - { title: "2. Internal audit", text: "Own people from a different area draw samples and look at evidence.", show: [ia, d, e2] }
+  - { title: "3. Audit committee", text: "The internal audit reports past the management, so that nothing disappears.", show: [ia, ac, m, e1] }
+  - { title: "4. From outside", text: "Authorities prescribe, third parties certify, consultants advise.", show: [z2, r, t, c, d, e3, e4, e5] }

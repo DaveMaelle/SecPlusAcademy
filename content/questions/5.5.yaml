@@ -1,0 +1,320 @@
+- id: q-5.5-001
+  topics: [5.5/attestation]
+  lesson: 5.5-audits-and-attestation#attestation
+  style: definition
+  difficulty: 2
+  seconds: 60
+  stem: "What is an attestation?"
+  choices:
+    - { id: a, text: "A test in which specialists break in", why: "This is a penetration test with permission.", tempting: "Both deliver evidence about security.", when: "It is right for a penetration test." }
+    - { id: b, text: "A confirmation that something is true", correct: true, why: "The person or body confirming it is responsible for its truth." }
+    - { id: c, text: "A complete list of all devices in the company", why: "This is an inventory of the assets.", tempting: "It is used as evidence.", when: "It is right for asset management." }
+    - { id: d, text: "A course about new laws for employees", why: "This would be training on compliance.", tempting: "It ends with a confirmation of participation.", when: "It is right for a training program." }
+  explanation: "For example, a manager certifies that access rights were reviewed, or an accounting firm confirms a provider's description. Ask on what it is based."
+  clues: ["'attestation'"]
+  misconception: attestation-meaning
+  refs: [comptia-sy0-701]
+- id: q-5.5-002
+  topics: [5.5/internal/audit-committee, 5.5/internal]
+  lesson: 5.5-audits-and-attestation#audit-committee
+  style: scenario
+  difficulty: 3
+  seconds: 75
+  scenario: "The internal auditor finds a serious mistake by the head of IT, who is also his superior. The report disappears in a drawer."
+  stem: "Which structure would have prevented this?"
+  choices:
+    - { id: a, text: "A larger IT department with more auditors", why: "They would have the same superior.", tempting: "More people see more.", when: "It is right for a lack of time." }
+    - { id: b, text: "A self-assessment by the head of IT", why: "He would assess his own mistake.", tempting: "It is quick to carry out.", when: "It is right for a first overview." }
+    - { id: c, text: "An audit committee of the board", correct: true, why: "It belongs to the board, and stands outside the management." }
+    - { id: d, text: "A shorter report with fewer findings", why: "The finding would then be missing completely.", tempting: "Short reports are read more often.", when: "It is right for the summary." }
+  explanation: "The committee also chooses the external auditor and follows up on serious findings. Its members do not belong to the management."
+  clues: ["'also his superior'"]
+  misconception: self-assessment-independent
+  refs: [comptia-sy0-701]
+- id: q-5.5-003
+  topics: [5.5/internal/self-assessments]
+  lesson: 5.5-audits-and-attestation#self-assessments
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "A customer demands independent proof of security. The IT department sends a questionnaire that it filled in about itself."
+  stem: "Why is this not sufficient?"
+  choices:
+    - { id: a, text: "A self-assessment is not independent", correct: true, why: "Nobody likes to give himself a bad grade, or sees his own blind spots." }
+    - { id: b, text: "Questionnaires are generally forbidden for customers", why: "They are widespread and useful.", tempting: "The customer rejects it here.", when: "It is not right." }
+    - { id: c, text: "The questionnaire should have been handwritten", why: "The form has no influence on independence.", tempting: "Signatures are often handwritten.", when: "It is not right." }
+    - { id: d, text: "IT departments may not answer questions", why: "They may, but for this purpose it is not enough.", tempting: "The answer should be coordinated.", when: "It is not right." }
+  explanation: "An audit by an independent third party fits. Self-assessments are good for preparation and for a first overview, with an example for each 'yes'."
+  clues: ["'independent proof'"]
+  misconception: self-assessment-independent
+  refs: [comptia-sy0-701]
+- id: q-5.5-004
+  topics: [5.5/internal/compliance]
+  lesson: 5.5-audits-and-attestation#compliance
+  style: calculation
+  difficulty: 3
+  seconds: 75
+  scenario: "An internal audit checks 25 of 118 leavers. For 3 of them, the account was blocked too late. All three were temporary staff."
+  stem: "What is the BEST measure?"
+  choices:
+    - { id: a, text: "Block the three accounts, and close the finding", why: "They are blocked already, and the cause remains.", tempting: "It solves the three cases found.", when: "It is right only as an immediate step." }
+    - { id: b, text: "Check no more temporary staff in future", why: "The mistake would then no longer be noticed.", tempting: "The rate would look better.", when: "It is not right in any case." }
+    - { id: c, text: "Accept it, because 88% are on time", why: "Temporary staff would continue to have access.", tempting: "It is a large majority.", when: "It is right only with a documented decision." }
+    - { id: d, text: "Find out why these are missed", correct: true, why: "For example, they are not in the personnel system." }
+  explanation: "22 of 25 is 88%. The pattern shows the cause: the trigger is missing for this group. After the measure, a new sample is drawn, only of temporary staff."
+  clues: ["'All three were temporary staff'"]
+  misconception: audit-is-blame
+  refs: [comptia-sy0-701]
+- id: q-5.5-005
+  topics: [5.5/internal/compliance, 5.5/internal]
+  lesson: 5.5-audits-and-attestation#internal
+  style: best-answer
+  difficulty: 2
+  seconds: 60
+  scenario: "In a small company, the administrator who set up the firewall is supposed to audit it as well."
+  stem: "What is the objection?"
+  choices:
+    - { id: a, text: "Firewalls cannot be audited", why: "Rules and settings can be examined very well.", tempting: "It requires special knowledge.", when: "It is not right." }
+    - { id: b, text: "Nobody should examine his own work", correct: true, why: "He overlooks the same things that he overlooked when setting it up." }
+    - { id: c, text: "Only the manufacturer may audit a firewall", why: "He would not be independent either.", tempting: "He knows the product best.", when: "It is right for support." }
+    - { id: d, text: "Audits are necessary only in large companies", why: "Small companies have risks as well.", tempting: "They have less staff.", when: "It is not right." }
+  explanation: "In small companies, two departments can examine each other, or an outsider does it for one day. Independence is more important than the size of the team."
+  clues: ["'who set up the firewall'"]
+  misconception: self-assessment-independent
+  refs: [comptia-sy0-701]
+- id: q-5.5-006
+  topics: [5.5/external/regulatory, 5.5/external]
+  lesson: 5.5-audits-and-attestation#regulatory
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  scenario: "A supervisory authority announces an audit that is prescribed by law. A consulting firm offers to determine the company's level of maturity."
+  stem: "Which statement is correct?"
+  choices:
+    - { id: a, text: "Both can be refused by the company", why: "The one prescribed by law cannot.", tempting: "The offer can be declined.", when: "It is right for the second one." }
+    - { id: b, text: "Both can lead to the loss of the license", why: "Consultants have no such authority.", tempting: "The first can have consequences.", when: "It is right for the first one." }
+    - { id: c, text: "Only the first one is regulatory", correct: true, why: "One examines with consequences, and the other evaluates and advises." }
+    - { id: d, text: "The first is a self-assessment, the second an attestation", why: "An authority and a consultant are both outsiders.", tempting: "These are kinds of examinations too.", when: "It is right for other cases." }
+  explanation: "With an authority: answer truthfully, do not guess, one contact person. With consultants: also show the unattractive sides, because otherwise the money is wasted."
+  clues: ["'prescribed by law'", "'offers'"]
+  misconception: audit-vs-assessment
+  refs: [comptia-sy0-701]
+- id: q-5.5-007
+  topics: [5.5/external/examinations]
+  lesson: 5.5-audits-and-attestation#examinations
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "In the examination by the banking supervisory authority, it is noticed that five findings from last year are still open."
+  stem: "Why is this especially unfavorable?"
+  choices:
+    - { id: a, text: "The bank knew and did nothing", correct: true, why: "Known, unfinished findings show a lack of care." }
+    - { id: b, text: "Old findings are deleted automatically after a year", why: "They remain until they have been corrected.", tempting: "Many periods last a year.", when: "It is not right." }
+    - { id: c, text: "Five findings are more than permitted by law", why: "There is no such permitted number.", tempting: "Fewer would be better.", when: "It is not right." }
+    - { id: d, text: "The authority must not know last year's findings", why: "The authority looks at them on purpose.", tempting: "They come from an earlier examination.", when: "It is not right." }
+  explanation: "Examinations also ask whether an organization is managed sensibly. So follow up findings with a name and date, and report delays with a reason in good time."
+  clues: ["'still open'"]
+  misconception: due-care-vs-diligence
+  refs: [comptia-sy0-701]
+- id: q-5.5-008
+  topics: [5.5/external/independent-third-party-audit]
+  lesson: 5.5-audits-and-attestation#independent-third-party-audit
+  style: scenario
+  difficulty: 2
+  seconds: 60
+  scenario: "200 customers want proof of a provider's security. The provider has a recognized, neutral organization examine it once, and gives everybody the report."
+  stem: "What is this called?"
+  choices:
+    - { id: a, text: "Self-assessment of the provider", why: "He does not examine himself in this case.", tempting: "He commissions the examination.", when: "It is right for a questionnaire about himself." }
+    - { id: b, text: "Regulatory examination by an authority", why: "The organization is not an authority.", tempting: "It is also an external examination.", when: "It is right for a bank supervisory authority." }
+    - { id: c, text: "Integrated penetration test", why: "It is not about joint testing of attacks.", tempting: "It would also deliver a report.", when: "It is right for a purple team exercise." }
+    - { id: d, text: "Independent third-party audit", correct: true, why: "The third party has nothing to gain from the result." }
+  explanation: "First party: the provider. Second party: the customer. Third party: neutral. One report replaces 200 questionnaires. Read its scope, period and exceptions."
+  clues: ["'neutral organization'"]
+  misconception: certificate-is-enough
+  refs: [comptia-sy0-701]
+- id: q-5.5-009
+  topics: [5.5/external/assessment]
+  lesson: 5.5-audits-and-attestation#why-this-matters
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  stem: "What is the MAIN difference between an audit and an assessment?"
+  choices:
+    - { id: a, text: "An audit always takes longer", why: "The duration depends on the scope.", tempting: "Audits can take weeks.", when: "It is not right in general." }
+    - { id: b, text: "One checks, the other advises", correct: true, why: "The first asks: fulfilled or not? The second: how good, and what next?" }
+    - { id: c, text: "An assessment is carried out only by authorities", why: "Consultants and one's own staff do it too.", tempting: "Authorities also evaluate.", when: "It is not right." }
+    - { id: d, text: "An audit needs no evidence", why: "Evidence is its most important basis.", tempting: "Conversations take place too.", when: "It is not right." }
+  explanation: "The result of an audit is a finding against a standard. The result of an assessment is a level of maturity with recommendations and an order."
+  clues: ["'MAIN difference'"]
+  misconception: audit-vs-assessment
+  refs: [comptia-sy0-701]
+- id: q-5.5-010
+  topics: [5.5/external]
+  lesson: 5.5-audits-and-attestation#worked-examples
+  style: next-action
+  difficulty: 4
+  seconds: 90
+  scenario: "Two days before an audit, it is discovered that a quarterly review was not carried out in Q2. A colleague proposes creating it afterwards with a date in June."
+  stem: "What is the right reaction?"
+  choices:
+    - { id: a, text: "Do it now, and name the gap", correct: true, why: "A small honest deviation is better than forged evidence." }
+    - { id: b, text: "Create it with the date in June", why: "This is a falsification with possible legal consequences.", tempting: "The gap would be filled.", when: "It is not right in any case." }
+    - { id: c, text: "Cancel the audit because of illness", why: "The gap would still be there later.", tempting: "It would gain time.", when: "It is not right." }
+    - { id: d, text: "Hope that nobody notices it", why: "Auditors look for exactly such gaps in series.", tempting: "The sample could miss it.", when: "It is not right." }
+  explanation: "Also clarify the cause, for example no replacement during vacation, and correct it. Whoever is caught falsifying is not believed anything any more."
+  clues: ["'with a date in June'"]
+  misconception: audit-is-blame
+  refs: [comptia-sy0-701]
+- id: q-5.5-011
+  topics: [5.5/penetration-testing/known-environment, 5.5/penetration-testing]
+  lesson: 5.5-penetration-testing#known-environment
+  style: control-selection
+  difficulty: 3
+  seconds: 75
+  scenario: "A new customer portal is to be released in eight weeks. In ten days, a tester is supposed to find as many gaps as possible."
+  stem: "Which kind of environment fits BEST?"
+  choices:
+    - { id: a, text: "Unknown environment", why: "Much of the time would go into searching.", tempting: "It is the most realistic one.", when: "It is right for the view of a stranger." }
+    - { id: b, text: "No information, and no permission either", why: "Without permission, it would be a crime.", tempting: "A real attacker has none.", when: "It is not right in any case." }
+    - { id: c, text: "Known environment", correct: true, why: "With code, plans and accounts, no time is lost." }
+    - { id: d, text: "Only a vulnerability scan without a person", why: "It hardly finds mistakes in the logic of the portal.", tempting: "It is quick and cheap.", when: "It is right as a supplement." }
+  explanation: "Thorough and quick, but not realistic. For the question of what a stranger sees, an unknown environment would be the right choice instead."
+  clues: ["'as many gaps as possible'", "'ten days'"]
+  misconception: unknown-is-best
+  refs: [comptia-sy0-701, nist-sp-800-115]
+- id: q-5.5-012
+  topics: [5.5/penetration-testing/unknown-environment, 5.5/penetration-testing/partially-known-environment]
+  lesson: 5.5-penetration-testing#partially-known-environment
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  scenario: "Tester 1 receives only the company's name. Tester 2 receives an ordinary customer account."
+  stem: "In which environments are they testing?"
+  choices:
+    - { id: a, text: "1: known. 2: unknown", why: "It is exactly the other way round for the first one.", tempting: "Both words describe environments.", when: "It is right for other prior knowledge." }
+    - { id: b, text: "1: partially known. 2: known", why: "The first knows nothing, and the second only a part.", tempting: "Both have the name.", when: "It is right for an account and for complete documents." }
+    - { id: c, text: "Both: known", why: "For this, both would need plans and code.", tempting: "Both know the name.", when: "It is right for complete documents." }
+    - { id: d, text: "1: unknown. 2: partially known", correct: true, why: "The first begins like a stranger, and the second like a customer." }
+  explanation: "A partially known environment often shows gaps in the rights: customer 4711 can read the invoices of customer 4712. It is a good compromise for most tests."
+  clues: ["'only the company's name'", "'ordinary customer account'"]
+  misconception: known-vs-unknown-env
+  refs: [comptia-sy0-701, nist-sp-800-115]
+- id: q-5.5-013
+  topics: [5.5/penetration-testing/reconnaissance/passive, 5.5/penetration-testing/reconnaissance]
+  lesson: 5.5-penetration-testing#passive
+  style: comparison
+  difficulty: 2
+  seconds: 60
+  stem: "Which activity is PASSIVE reconnaissance?"
+  choices:
+    - { id: a, text: "Reading job advertisements and social networks", correct: true, why: "Public sources are used, and the target notices nothing." }
+    - { id: b, text: "Scanning all the ports of the web server", why: "Packets reach the target and leave traces.", tempting: "It also collects information.", when: "It is right for active." }
+    - { id: c, text: "Calling the service desk as an alleged employee", why: "It is direct contact with the target.", tempting: "No technology is used.", when: "It is right for active." }
+    - { id: d, text: "Trying out names on the login page", why: "The system is contacted directly.", tempting: "It delivers information about accounts.", when: "It is right for active." }
+  explanation: "The question is: does a packet or a call reach the target? Passive reconnaissance cannot be detected, so reduce what can be found about you."
+  clues: ["'PASSIVE'"]
+  misconception: passive-vs-active-recon
+  refs: [comptia-sy0-701, nist-sp-800-115]
+- id: q-5.5-014
+  topics: [5.5/penetration-testing/reconnaissance/active]
+  lesson: 5.5-penetration-testing#active
+  style: log-interpretation
+  difficulty: 3
+  seconds: 75
+  scenario: "```\n14:02:11 FW deny tcp 198.51.100.44 -> 203.0.113.10:21\n14:02:11 FW deny tcp 198.51.100.44 -> 203.0.113.10:22\n14:02:12 FW deny tcp 198.51.100.44 -> 203.0.113.10:23\n14:02:12 FW permit tcp 198.51.100.44 -> 203.0.113.10:443\n```"
+  stem: "What do the entries show MOST likely?"
+  choices:
+    - { id: a, text: "Passive reconnaissance", why: "It would leave no entries in the firewall.", tempting: "Information is being collected.", when: "It is right for reading public sources." }
+    - { id: b, text: "A customer who opens the website", why: "He would address only port 443.", tempting: "Port 443 was permitted.", when: "It is right for the last entry alone." }
+    - { id: c, text: "Active reconnaissance by a port scan", correct: true, why: "One source tries several ports within two seconds." }
+    - { id: d, text: "A failure of the firewall", why: "It is working and denying as intended.", tempting: "Several connections were denied.", when: "It is right if everything were denied." }
+  explanation: "Active contact leaves traces, if somebody looks. If a penetration test is running, compare the source address with the rules of engagement first."
+  clues: ["one source, several ports, two seconds"]
+  misconception: passive-vs-active-recon
+  refs: [comptia-sy0-701, nist-sp-800-115]
+- id: q-5.5-015
+  topics: [5.5/penetration-testing/offensive, 5.5/penetration-testing/defensive]
+  lesson: 5.5-penetration-testing#defensive
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  scenario: "Team 1 tries to get to the salary data unnoticed. Team 2 tries to notice and stop attacks."
+  stem: "What are the teams typically called?"
+  choices:
+    - { id: a, text: "1: blue. 2: red", why: "It is exactly the other way round here.", tempting: "Both colors are the right ones.", when: "It is right if the tasks are exchanged." }
+    - { id: b, text: "1: red. 2: blue", correct: true, why: "Red attacks, and blue detects and reacts." }
+    - { id: c, text: "Both: purple", why: "They would work together openly.", tempting: "Red and blue make purple.", when: "It is right for joint work." }
+    - { id: d, text: "1: internal audit. 2: audit committee", why: "They examine evidence and supervise auditors.", tempting: "They are also two groups.", when: "It is right for audits." }
+  explanation: "A red team has one goal and tries to remain unnoticed. So it also shows whether the defense notices anything at all, and after how many minutes."
+  clues: ["'unnoticed'", "'notice and stop'"]
+  misconception: red-vs-blue
+  refs: [comptia-sy0-701]
+- id: q-5.5-016
+  topics: [5.5/penetration-testing/integrated]
+  lesson: 5.5-penetration-testing#integrated
+  style: scenario
+  difficulty: 3
+  seconds: 75
+  scenario: "In a three-day workshop, testers show one technique after the other. The defenders immediately check whether an alert came, and adapt their rules."
+  stem: "What is this called?"
+  choices:
+    - { id: a, text: "Integrated testing (purple team)", correct: true, why: "Both sides work together openly and learn at once." }
+    - { id: b, text: "Offensive testing (red team)", why: "It would take place unnoticed, with a report at the end.", tempting: "Techniques of attackers are used.", when: "It is right for a secret exercise." }
+    - { id: c, text: "Unknown environment for the testers", why: "This describes the prior knowledge of the tester.", tempting: "It is also a term for tests.", when: "It is right for 'only the name is known'." }
+    - { id: d, text: "Independent third-party audit", why: "It would examine requirements and evidence.", tempting: "Outsiders may be involved.", when: "It is right for a certificate." }
+  explanation: "For many companies, this is the greatest benefit for the money, because gaps in detection are closed within the hour, and not after a report weeks later."
+  clues: ["'immediately check'", "'adapt their rules'"]
+  misconception: red-vs-blue
+  refs: [comptia-sy0-701]
+- id: q-5.5-017
+  topics: [5.5/penetration-testing/physical]
+  lesson: 5.5-penetration-testing#physical
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "A tester gets into a branch with two pizza boxes, because an employee holds the door open. She connects a device to a free socket and leaves."
+  stem: "Which conclusion is the MOST useful?"
+  choices:
+    - { id: a, text: "Dismiss the employee who held the door open", why: "Others would report nothing any more.", tempting: "He did break a rule.", when: "It is not right." }
+    - { id: b, text: "Forbid pizza in the building", why: "The next pretext will be a different one.", tempting: "It was the pretext here.", when: "It is not right." }
+    - { id: c, text: "Announce every test, so that nobody is surprised", why: "The result would then be worthless.", tempting: "It would be more comfortable.", when: "It is right for some exercises." }
+    - { id: d, text: "Several layers have failed", correct: true, why: "So improve all of them, and not only one." }
+  explanation: "Give employees a friendly sentence ('Let me take you to reception'), switch off sockets in corridors, use 802.1X, and add alerts for new devices."
+  clues: ["'holds the door open'", "'free socket'"]
+  misconception: pentest-finds-all
+  refs: [comptia-sy0-701]
+- id: q-5.5-018
+  topics: [5.5/penetration-testing]
+  lesson: 5.5-penetration-testing#penetration-testing
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "The report of a ten-day test of the website says: 'No critical findings.' The managing director wants to cut the security budget."
+  stem: "What is the BEST answer?"
+  choices:
+    - { id: a, text: "The test was useless, because it found nothing", why: "A good result is also a result.", tempting: "The money was spent without a finding.", when: "It is not right." }
+    - { id: b, text: "It only covers the website", correct: true, why: "Mail, employees, buildings and service providers were not tested." }
+    - { id: c, text: "Agree, because the company is now secure", why: "New gaps and systems appear every month.", tempting: "The result was good.", when: "It is not right." }
+    - { id: d, text: "Repeat the same test until something is found", why: "A different question would bring more.", tempting: "Repeating is useful after changes.", when: "It is right after a large change of the website." }
+  explanation: "A penetration test answers exactly one question. Next time, choose a different one, for example whether an attacker inside would be noticed."
+  clues: ["'of the website'"]
+  misconception: pentest-finds-all
+  refs: [comptia-sy0-701, nist-sp-800-115]
+- id: q-5.5-019
+  topics: [5.5/penetration-testing]
+  lesson: 5.5-penetration-testing#worked-examples
+  style: first-action
+  difficulty: 4
+  seconds: 90
+  scenario: "A test report contains: one local administrator password on 61 servers, a door that was held open, a missing nameplate, and no alert for 14 hours."
+  stem: "What should be corrected FIRST?"
+  choices:
+    - { id: a, text: "The missing nameplate", why: "It has the smallest effect of all the points.", tempting: "It is done quickly.", when: "It is right at the end." }
+    - { id: b, text: "The door, by a new building", why: "It would be out of proportion.", tempting: "The door was the beginning.", when: "It is right to train people and check the door closer." }
+    - { id: c, text: "The password that opens 61 servers", correct: true, why: "It turns one hole into sixty-one, and can be changed today." }
+    - { id: d, text: "Nothing, before the next budget year", why: "Known gaps would remain open for months.", tempting: "Money has to be planned.", when: "It is not right." }
+  explanation: "After that come alerts, sockets and training. Plan money and time for corrections when ordering the test, and test again after six months."
+  clues: ["'on 61 servers'"]
+  misconception: pentest-finds-all
+  refs: [comptia-sy0-701]

@@ -1,0 +1,143 @@
+id: lab-5.5-internal-audit
+kind: lab
+objective: "5.5"
+title: "Carry out an internal audit"
+topics:
+  - 5.5/attestation
+  - 5.5/internal
+  - 5.5/internal/compliance
+  - 5.5/internal/audit-committee
+  - 5.5/internal/self-assessments
+  - 5.5/external
+  - 5.5/external/independent-third-party-audit
+  - 5.5/external/regulatory
+  - 5.5/external/assessment
+difficulty: 4
+minutes: 24
+goals:
+  - Compare a self-assessment with evidence
+  - Evaluate a sample and recognize a pattern
+  - Formulate findings with cause and measure, and report them to the right place
+scenario: |
+  You are the internal auditor of **Bittersweet Chocolates** (300 employees). The external audit takes place in six weeks. You examine three requirements beforehand. The IT department has already filled in a self-assessment.
+evidence:
+  - type: table
+    title: "Self-assessment of the IT department"
+    columns: ["No.", "Requirement", "Answer"]
+    rows:
+      - ["R1", "Backups are restored as a test every quarter", "Yes"]
+      - ["R2", "Changes to the firewall are approved by a second person", "Yes, always"]
+      - ["R3", "Administrator accounts have a second factor", "Mostly"]
+  - type: log
+    title: "Evidence R1: restoration tests"
+    body: |
+      Q1  ticket 3301  created Jan 22   file server, 3.5 h, ok
+      Q2  ticket 3780  created Apr 16   mail, 1 h, ok
+      Q3  ticket 4902  created Dec 11   "test in August", no duration
+      Q4  ticket 4903  created Dec 11   database, 6 h, ok
+  - type: table
+    title: "Evidence R2: sample of 10 out of 64 firewall changes"
+    columns: ["Change", "Requested by", "Approved by", "Day"]
+    rows:
+      - ["C-07, C-11, C-19, C-22", "Weiss", "Tran", "Mon to Fri"]
+      - ["C-30, C-33", "Tran", "Weiss", "Mon to Fri"]
+      - ["C-41", "Weiss", "Weiss", "Saturday"]
+      - ["C-48", "Tran", "Weiss", "Mon to Fri"]
+      - ["C-55", "Weiss", "Weiss", "Sunday"]
+      - ["C-60", "Weiss", "Tran", "Mon to Fri"]
+  - type: text
+    title: "Evidence R3"
+    body: |
+      17 administrator accounts. 15 with a second factor. Without: svc-backup (service account), j.weiss-adm
+      J. Weiss is the head of the IT department and your direct superior.
+tasks:
+  - kind: match
+    id: findings
+    title: "Evaluate the evidence"
+    instructions: "Assign the assessment to each requirement or detail."
+    guided: "Compare the date of creation with the quarter. Compare requester and approver."
+    hint: "When was ticket 4902 created?"
+    points: 5
+    options:
+      - { id: ok, label: "Fulfilled, with good evidence" }
+      - { id: late, label: "Not proven: evidence created afterwards" }
+      - { id: self, label: "Violation: requester and approver are the same person" }
+      - { id: part, label: "Partly fulfilled, two exceptions" }
+      - { id: na, label: "Cannot be examined" }
+    items:
+      - { id: f1, text: "R1, Q1 and Q2", accept: [ok], why: "Ticket at the time, with duration." }
+      - { id: f2, text: "R1, Q3", accept: [late], why: "Created on December 11 for August, without a duration." }
+      - { id: f3, text: "R2, C-41 and C-55", accept: [self], why: "Weiss approved his own changes." }
+      - { id: f4, text: "R3", accept: [part], why: "15 of 17." }
+      - { id: f5, text: "R1, Q4", accept: [ok], why: "December belongs to Q4. The ticket was created on time." }
+  - kind: match
+    id: analyze
+    title: "Calculate and recognize the pattern"
+    instructions: "Assign the correct answer."
+    guided: "2 of 10. Then look at the column 'Day'."
+    hint: "Who can approve on a Sunday?"
+    points: 4
+    options:
+      - { id: v20, label: "20%" }
+      - { id: v13, label: "About 13" }
+      - { id: vwe, label: "At weekends, nobody is there to approve" }
+      - { id: vem, label: "Regulate emergency changes: approval by phone, check on the next working day" }
+      - { id: vno, label: "Forbid weekend work" }
+      - { id: v80, label: "80%" }
+    items:
+      - { id: a1, text: "Share of violations in the sample", accept: [v20], why: "2 ÷ 10." }
+      - { id: a2, text: "Estimated for all 64 changes", accept: [v13], why: "64 × 0.2 = 12.8. A rough estimate with such a small sample." }
+      - { id: a3, text: "Probable cause", accept: [vwe], why: "Both cases were at a weekend, and the eight others were not." }
+      - { id: a4, text: "Measure at the cause", accept: [vem], why: "It gives a workable way for real emergencies." }
+  - kind: match
+    id: who
+    title: "Who, to whom, and what kind?"
+    instructions: "Assign the best answer."
+    guided: "Your superior is affected himself. Who protects your independence?"
+    hint: "The committee belongs to the board and not to the management."
+    points: 5
+    options:
+      - { id: w1, label: "The audit committee" }
+      - { id: w2, label: "J. Weiss alone, in confidence" }
+      - { id: w3, label: "Self-assessment" }
+      - { id: w4, label: "Independent third-party audit" }
+      - { id: w5, label: "Attestation" }
+      - { id: w6, label: "Regulatory audit" }
+    items:
+      - { id: z1, text: "To whom do you report the findings about C-41, C-55 and j.weiss-adm directly?", accept: [w1], why: "Of course you also talk to Weiss. But the report does not depend on him." }
+      - { id: z2, text: "What is the IT department's table with 'Yes, always'?", accept: [w3], why: "Useful as a beginning, but not independent. Here, one of three answers was wrong." }
+      - { id: z3, text: "In six weeks, a recognized neutral organization comes, for the customers' sake", accept: [w4], why: "Neither the company nor the customer." }
+      - { id: z4, text: "Weiss signs: 'All administrator accounts have a second factor as of January 15'", accept: [w5], why: "A formal confirmation. Check it beforehand." }
+      - { id: z5, text: "The food safety authority comes because a law prescribes it", accept: [w6], why: "It cannot be refused." }
+  - kind: select
+    id: prepare
+    title: "What do you do until the external audit?"
+    instructions: "Select the FOUR right measures."
+    guided: "Correct what can be corrected, and be honest about the rest."
+    hint: "Q3 cannot be made up for."
+    points: 4
+    choose: 4
+    options:
+      - { id: m1, text: "Switch on the second factor for j.weiss-adm today", correct: true, why: "Ten minutes of work." }
+      - { id: m2, text: "Document svc-backup as an approved exception with compensating protection", correct: true, why: "A service account cannot type a code. Restrict it, monitor it, record it." }
+      - { id: m3, text: "Name the missing test in Q3 openly, with cause and new reminder", correct: true, why: "A small deviation in place of a big one." }
+      - { id: m4, text: "Introduce the rule for emergency changes, and check the 64 changes completely", correct: true, why: "Cause, and certainty about the extent." }
+      - { id: m5, text: "Change the date of ticket 4902 to August", correct: false, why: "Falsification." }
+      - { id: m6, text: "Remove C-41 and C-55 from the list", correct: false, why: "Destroying evidence. The external auditor draws his own sample." }
+solution: |
+  | Requirement | Result | Cause | Measure |
+  |---|---|---|---|
+  | R1 | 3 of 4 proven. Q3 missing | No replacement in summer | Two people responsible, reminder |
+  | R2 | 8 of 10. About 13 of 64 suspected | No approver at weekends | Rule for emergencies, check afterwards |
+  | R3 | 15 of 17 | Overlooked, and a service account | Switch on, exception documented |
+
+  **The self-assessment** said "yes, yes always, mostly". The honest answer was "mostly, mostly, mostly". *Nobody had lied.* Whoever is in the middle of it does not see it.
+
+  **The difficult part is not technical:** your superior is affected. This is exactly what the audit committee is for. A fair course of action: first tell Weiss *that* and *what* you will report, and then report it. He should not learn it from others.
+
+  **How the external auditor will react:** "Three findings, all recognized by yourselves, causes corrected, one exception documented." This is one of the best results that a company can have.
+mistakes:
+  - "Regarding ticket 4902 as evidence because the text says 'August'."
+  - "Reporting only 'two violations', without the pattern."
+  - "Not mentioning the account j.weiss-adm, in order to avoid trouble."
+lessons: [5.5-audits-and-attestation]

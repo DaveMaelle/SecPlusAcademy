@@ -1,0 +1,118 @@
+id: pbq-5.5-plan-the-test
+kind: pbq
+objective: "5.5"
+title: "Plan the right tests"
+topics:
+  - 5.5/penetration-testing
+  - 5.5/penetration-testing/physical
+  - 5.5/penetration-testing/offensive
+  - 5.5/penetration-testing/defensive
+  - 5.5/penetration-testing/integrated
+  - 5.5/penetration-testing/known-environment
+  - 5.5/penetration-testing/partially-known-environment
+  - 5.5/penetration-testing/unknown-environment
+  - 5.5/penetration-testing/reconnaissance/passive
+  - 5.5/penetration-testing/reconnaissance/active
+difficulty: 4
+minutes: 13
+goals:
+  - Choose kind of test and prior knowledge for a question
+  - Sort activities into passive and active reconnaissance
+scenario: |
+  **Snapdragon Savings Bank** has never had itself tested. The security manager has collected five questions from the departments. You propose a suitable test for each one. Afterwards, you check a tester's activity log.
+evidence:
+  - type: table
+    title: "The five questions"
+    columns: ["No.", "Question"]
+    rows:
+      - ["1", "Our new banking app will be released in 6 weeks. Find as many gaps as possible!"]
+      - ["2", "What can a customer with an ordinary login see that he should not see?"]
+      - ["3", "What does somebody find who only knows our name?"]
+      - ["4", "Can a stranger get to the server room of the branch in Elm Street?"]
+      - ["5", "Which attacks does our monitoring not see? We want to improve the rules immediately, together with the testers"]
+  - type: log
+    title: "Activity log of the tester, days 1 and 2 (question 3)"
+    body: |
+      Day 1  09:10  job advertisement read: "experience with firewall model X9"
+      Day 1  09:40  register of certificates: 14 names, among them vpn-old.snapdragon.example
+      Day 1  11:15  photo in a social network shows a badge with a readable number
+      Day 2  08:30  port scan of vpn-old.snapdragon.example
+      Day 2  09:05  login page opened, version read
+      Day 2  10:20  call to the service desk: "Which VPN program do I need?"
+tasks:
+  - kind: table
+    id: tests
+    title: "Choose test and environment"
+    instructions: "Choose the most suitable kind and the most suitable prior knowledge for each question."
+    guided: "Kind: what is being examined? Prior knowledge: thoroughness or realism?"
+    hint: "For question 5, both sides sit at one table."
+    points: 10
+    rowHeader: Question
+    columns:
+      - id: kind
+        label: "Kind"
+        options:
+          - { id: app, label: "Offensive test of an application" }
+          - { id: phy, label: "Physical test" }
+          - { id: pur, label: "Integrated test" }
+          - { id: rec, label: "Reconnaissance from outside" }
+      - id: env
+        label: "Prior knowledge"
+        options:
+          - { id: kno, label: "Known environment" }
+          - { id: par, label: "Partially known" }
+          - { id: unk, label: "Unknown environment" }
+    rows:
+      - { id: q1, label: "1: new app", accept: { kind: [app], env: [kno] }, why: "Thorough in a short time, with code and plans." }
+      - { id: q2, label: "2: customer login", accept: { kind: [app], env: [par] }, why: "An ordinary account is exactly the prior knowledge of a customer." }
+      - { id: q3, label: "3: only the name", accept: { kind: [rec], env: [unk] }, why: "The view of a stranger." }
+      - { id: q4, label: "4: branch", accept: { kind: [phy], env: [unk] }, why: "A stranger has no plans of the building." }
+      - { id: q5, label: "5: monitoring", accept: { kind: [pur], env: [kno] }, why: "Open cooperation. Both sides know everything." }
+  - kind: match
+    id: recon
+    title: "Passive or active?"
+    instructions: "Assess the tester's six activities."
+    guided: "Did a packet or a call reach Snapdragon?"
+    hint: "Reading a register does not touch the bank's systems."
+    points: 6
+    options:
+      - { id: pas, label: "Passive" }
+      - { id: act, label: "Active" }
+    items:
+      - { id: a1, text: "Job advertisement", accept: [pas], why: "Public, without contact." }
+      - { id: a2, text: "Register of certificates", accept: [pas], why: "Public, operated by others." }
+      - { id: a3, text: "Photo with a badge", accept: [pas], why: "Public in a social network." }
+      - { id: a4, text: "Port scan", accept: [act], why: "Packets reach the server." }
+      - { id: a5, text: "Login page opened, version read", accept: [act], why: "Direct contact with the system." }
+      - { id: a6, text: "Call to the service desk", accept: [act], why: "Direct contact with a person." }
+  - kind: select
+    id: reduce
+    title: "What does the bank reveal about itself?"
+    instructions: "Select the THREE measures against the passive findings."
+    guided: "Passive reconnaissance cannot be blocked. What can you change about the sources?"
+    hint: "The firewall sees nothing of day 1."
+    points: 3
+    choose: 3
+    options:
+      - { id: r1, text: "Job advertisements without exact models and versions", correct: true, why: "'Experience with firewalls' is enough." }
+      - { id: r2, text: "Check forgotten systems such as vpn-old, and switch them off", correct: true, why: "The name in the register shows everybody that there is something old." }
+      - { id: r3, text: "Do not publish photos with badges, and explain why", correct: true, why: "A readable number makes a copy easier." }
+      - { id: r4, text: "Block the tester's address in the firewall", correct: false, why: "It does not help against public sources, and an attacker has many addresses." }
+      - { id: r5, text: "Forbid employees to have profiles in social networks", correct: false, why: "This is hardly permitted and cannot be enforced. A good explanation helps more." }
+solution: |
+  | Question | Kind | Prior knowledge |
+  |---|---|---|
+  | 1 | Test of the application | Known: thorough |
+  | 2 | Test of the application | Partially known: like a customer |
+  | 3 | Reconnaissance | Unknown: like a stranger |
+  | 4 | Physical | Unknown |
+  | 5 | Integrated (purple team) | Known, everything open |
+
+  **Day 1 was passive, and day 2 active.** Your firewall saw nothing on day 1, no matter how good it is. On day 2, three entries would have been visible: the scan, the login page, and (with an attentive service desk) the call.
+
+  **The most valuable finding costs nothing:** `vpn-old`. It has been in a public register for years. Whoever looks at his own names once a year finds it before others do.
+mistakes:
+  - "Choosing an unknown environment for the app, because it is 'more realistic'."
+  - "Regarding the opening of a public login page as passive. It is contact with your system."
+  - "Trying to block passive reconnaissance."
+lessons: [5.5-penetration-testing]
