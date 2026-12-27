@@ -1,0 +1,121 @@
+id: pbq-2.4-sort-indicators
+kind: pbq
+objective: "2.4"
+title: "Sort indicators and find the connection"
+topics:
+  - 2.4/indicators
+  - 2.4/indicators/impossible-travel
+  - 2.4/indicators/concurrent-session-usage
+  - 2.4/indicators/resource-consumption
+  - 2.4/indicators/out-of-cycle-logging
+  - 2.4/network-attacks/on-path
+  - 2.4/network-attacks/domain-name-system-attacks
+difficulty: 4
+minutes: 14
+goals:
+  - Name indicators precisely
+  - Separate harmless from suspicious signs
+  - Recognize that several signs belong together
+scenario: |
+  Monday, 7:30 a.m., Glenrock Labs. Over the weekend, eight signs have accumulated. You have the change calendar and the duty roster at hand.
+evidence:
+  - type: table
+    title: "Signs"
+    columns: ["No.", "Time", "Observation"]
+    rows:
+      - ["1", "Sat 09:14", "Account d.rahimi: 7 failures, locked. Source: her company telephone"]
+      - ["2", "Sat 11:02 / 11:31", "Account p.novak: login in Portland, then in Warsaw. Second device unknown"]
+      - ["3", "Sat 11:40", "Account p.novak: new rule in the mailbox, forwards everything to an external address"]
+      - ["4", "Sun 02:00", "Backup server: full backup runs, normally on Saturday at 02:00"]
+      - ["5", "Sun 03:20", "LAB-9: login with the account p.novak, although nobody was in the building"]
+      - ["6", "Since Sun 03:35", "LAB-9: processor at 100%, process 'svch0st'"]
+      - ["7", "Sun 05:00 to 05:06", "Firewall: no entries. Restart after an update"]
+      - ["8", "Mon 07:10", "Accounts of the finance department: the bank's address leads to a page with a certificate warning"]
+  - type: text
+    title: "Change calendar and notes"
+    body: |
+      - Friday: password change for d.rahimi
+      - Backup: moved from Saturday to Sunday because of maintenance in the building (approved)
+      - Firewall: update on Sunday at 05:00 (approved)
+      - Router of the finance department: no change planned. According to the inventory, still with the factory password
+tasks:
+  - kind: match
+    id: name
+    title: "Name the indicator"
+    instructions: "Assign the BEST fitting indicator or attack to each sign."
+    guided: "What is unusual: place, time, load, silence, or the way?"
+    hint: "In sign 5, there IS an entry, but at an unusual time."
+    points: 6
+    options:
+      - { id: lock, label: "Account lockout" }
+      - { id: trav, label: "Impossible travel" }
+      - { id: ooc, label: "Out-of-cycle logging" }
+      - { id: cons, label: "Resource consumption" }
+      - { id: miss, label: "Missing logs" }
+      - { id: dns, label: "DNS attack" }
+    items:
+      - { id: i1, text: "Sign 1", accept: [lock], why: "The account was locked after several failures." }
+      - { id: i2, text: "Sign 2", accept: [trav], why: "Portland and Warsaw within 29 minutes." }
+      - { id: i5, text: "Sign 5", accept: [ooc], why: "An entry at a time when nobody works." }
+      - { id: i6, text: "Sign 6", accept: [cons], why: "Permanent full load by an unknown process." }
+      - { id: i7, text: "Sign 7", accept: [miss], why: "Entries are missing for six minutes." }
+      - { id: i8, text: "Sign 8", accept: [dns], why: "The right address leads to a wrong page, and only in one department." }
+  - kind: select
+    id: harmless
+    title: "What is harmless?"
+    instructions: "Select the THREE signs for which the documents offer a sufficient explanation."
+    guided: "Compare time and content with the change calendar."
+    hint: "There is no planned change for the finance department's router."
+    points: 3
+    choose: 3
+    options:
+      - { id: h1, text: "Sign 1", correct: true, why: "The password was changed on Friday, and her telephone still uses the old one." }
+      - { id: h4, text: "Sign 4", correct: true, why: "The backup was moved, and the change was approved." }
+      - { id: h7, text: "Sign 7", correct: true, why: "The update was planned for exactly this time, and six minutes fit a restart." }
+      - { id: h2, text: "Sign 2", correct: false, why: "The device is unknown, and sign 3 follows nine minutes later." }
+      - { id: h6, text: "Sign 6", correct: false, why: "'svch0st' with a zero imitates a genuine process name." }
+      - { id: h8, text: "Sign 8", correct: false, why: "No change was planned, and the router has a factory password." }
+  - kind: select
+    id: together
+    title: "What belongs together?"
+    instructions: "Select the FOUR signs that belong to the same attack on the account p.novak."
+    guided: "Look for the account and for the computer LAB-9."
+    hint: "Sign 6 begins 15 minutes after sign 5, on the same computer."
+    points: 4
+    choose: 4
+    options:
+      - { id: t2, text: "Sign 2", correct: true, why: "The attacker logs in for the first time." }
+      - { id: t3, text: "Sign 3", correct: true, why: "He makes sure that he can continue to read mail, even after a password change." }
+      - { id: t5, text: "Sign 5", correct: true, why: "He moves on to a computer in the laboratory with the same account." }
+      - { id: t6, text: "Sign 6", correct: true, why: "He uses LAB-9 for his own purposes." }
+      - { id: t1, text: "Sign 1", correct: false, why: "A different account with a harmless explanation." }
+      - { id: t8, text: "Sign 8", correct: false, why: "So far, nothing connects it with p.novak. It is a second case, and just as urgent." }
+  - kind: order
+    id: act
+    title: "What first?"
+    instructions: "Put the measures in a sensible order."
+    guided: "People are arriving at the finance department right now and want to log in to the bank."
+    hint: "One telephone call can prevent the greatest harm in the next five minutes."
+    points: 4
+    items:
+      - { id: a1, text: "Call the finance department: nobody logs in to the bank or clicks the warning away", why: "It takes one minute and prevents harm that is about to happen." }
+      - { id: a2, text: "End the sessions of p.novak, block the account, delete the forwarding rule", why: "The attacker loses access and the copy of the mail." }
+      - { id: a3, text: "Isolate LAB-9, and leave it running", why: "The load continues, but it can no longer reach anything." }
+      - { id: a4, text: "Correct the router of the finance department: check the DNS server, change the password", why: "Nobody is using the wrong page any more, so there is time for careful work." }
+      - { id: a5, text: "Note signs 1, 4 and 7 as explained, and help d.rahimi with her telephone", why: "Harmless cases are also closed, with a reason." }
+solution: |
+  **Three harmless signs:** 1 (old password in the telephone), 4 (moved backup), 7 (planned update). The change calendar explains them. Without it, you would have lost an hour.
+
+  **One attack on `p.novak`:** 2 → 3 → 5 → 6. Login from Warsaw, forwarding rule, move to LAB-9, stolen computing power or worse.
+
+  **A second case:** sign 8. A router with a factory password, a changed DNS server, a forged page of the bank. The certificate warning is the only thing that protects the department.
+
+  **Why the telephone call first?** The attack on `p.novak` has been running since Saturday. Ten more minutes change little. In the finance department, somebody is about to enter the bank's access data *now*.
+
+  **Forwarding rule:** it is often overlooked. After a password change alone, the attacker would continue to receive every message.
+mistakes:
+  - "Overlooking sign 3. Without deleting the rule, the mail continues to flow out."
+  - "Regarding the zero in 'svch0st' as a typing error. Attackers imitate genuine names."
+  - "Regarding sign 8 as a fault of the bank. Only one department is affected."
+  - "Regarding missing entries as an attack in every case. Here, the change calendar explains them."
+lessons: [2.4-indicators, 2.4-network-attacks]

@@ -5,7 +5,7 @@
 | 0 | Manifest, architecture, schema, standards | Done |
 | 1 | Sign-in, database, layout, lesson reader, progress, tests | Done |
 | 2 | Domain 1 (111 topics) | Written. More questions follow in phase 7 |
-| 3 | Domain 2 (150 topics) | Objectives 2.1 to 2.3 done. **Next: 2.4** |
+| 3 | Domain 2 (150 topics) | Objectives 2.1 to 2.4 done. **Next: 2.5** |
 | 4 | Domain 3 (129 topics) | Not started |
 | 5 | Domain 4 (246 topics) | **Done** |
 | 6 | Domain 5 (161 topics), with the risk calculator | Not started |

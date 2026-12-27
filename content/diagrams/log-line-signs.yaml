@@ -1,0 +1,28 @@
+id: log-line-signs
+title: One place in the line gives it away
+alt: Six signs and their attacks. Dot dot slash means directory traversal. OR one equals one or UNION SELECT means injection. A long row of the letter A and a crash means buffer overflow. Role equals admin from an ordinary account means privilege escalation. A request from a foreign page with a genuine session means forgery. The same request number twice means replay.
+width: 760
+height: 360
+nodes:
+  - { id: a1, label: "../../etc/passwd", sub: "in the address", x: 14, y: 14, w: 230, h: 56, tone: one }
+  - { id: b1, label: "Directory traversal", sub: "out of the folder", x: 14, y: 100, w: 230, h: 56, tone: four }
+  - { id: a2, label: "' OR 1=1, UNION SELECT", sub: "in an input", x: 265, y: 14, w: 230, h: 56, tone: one }
+  - { id: b2, label: "Injection", sub: "input becomes a command", x: 265, y: 100, w: 230, h: 56, tone: four }
+  - { id: a3, label: "AAAAAAAA..., crash", sub: "very long input", x: 516, y: 14, w: 230, h: 56, tone: one }
+  - { id: b3, label: "Buffer overflow", sub: "memory overwritten", x: 516, y: 100, w: 230, h: 56, tone: four }
+  - { id: a4, label: "role=admin", sub: "from an ordinary account", x: 14, y: 200, w: 230, h: 56, tone: one }
+  - { id: b4, label: "Privilege escalation", sub: "more rights than permitted", x: 14, y: 286, w: 230, h: 56, tone: four }
+  - { id: a5, label: "Origin: foreign page", sub: "genuine session", x: 265, y: 200, w: 230, h: 56, tone: one }
+  - { id: b5, label: "Forgery (CSRF)", sub: "in somebody else's name", x: 265, y: 286, w: 230, h: 56, tone: four }
+  - { id: a6, label: "Same number twice", sub: "valid message", x: 516, y: 200, w: 230, h: 56, tone: one }
+  - { id: b6, label: "Replay", sub: "once again", x: 516, y: 286, w: 230, h: 56, tone: four }
+edges:
+  - { id: e1, from: a1, to: b1 }
+  - { id: e2, from: a2, to: b2 }
+  - { id: e3, from: a3, to: b3 }
+  - { id: e4, from: a4, to: b4 }
+  - { id: e5, from: a5, to: b5 }
+  - { id: e6, from: a6, to: b6 }
+steps:
+  - { title: "1. Strange characters", text: "The first three can be recognized by unusual input: dots, quotation marks, endless rows of letters.", show: [a1, e1, b1, a2, e2, b2, a3, e3, b3] }
+  - { title: "2. Strange context", text: "The last three look normal. Suspicious are who is doing it, where it comes from, and that it happens twice.", show: [a4, e4, b4, a5, e5, b5, a6, e6, b6] }

@@ -1,0 +1,25 @@
+id: reflected-amplified
+title: Small question, large answer, wrong recipient
+alt: The attacker sends small requests with the forged source address of the victim to many open servers. The servers send large answers to the victim. The line of the victim is full. The filter at the provider in front of the line helps, and a filter at the victim's firewall comes too late.
+width: 760
+height: 330
+nodes:
+  - { id: at, label: "Attacker", sub: "forged sender: victim", x: 10, y: 130, w: 156, h: 62, tone: four }
+  - { id: s1, label: "Open DNS server", sub: "uninvolved", x: 250, y: 20, w: 160, h: 58, tone: plain }
+  - { id: s2, label: "Open time server", sub: "uninvolved", x: 250, y: 132, w: 160, h: 58, tone: plain }
+  - { id: s3, label: "Thousands more", sub: "uninvolved", x: 250, y: 244, w: 160, h: 58, tone: plain }
+  - { id: pr, label: "Provider", sub: "filter works here", x: 500, y: 130, w: 116, h: 62, tone: two }
+  - { id: vi, label: "Victim", sub: "line is full", x: 654, y: 130, w: 98, h: 62, tone: accent }
+edges:
+  - { id: e1, from: at, to: s1, label: "60 bytes", labelAt: [172, 74] }
+  - { id: e2, from: at, to: s2 }
+  - { id: e3, from: at, to: s3 }
+  - { id: f1, from: s1, to: pr, label: "3,000 bytes", labelAt: [500, 74] }
+  - { id: f2, from: s2, to: pr }
+  - { id: f3, from: s3, to: pr }
+  - { id: g, from: pr, to: vi }
+steps:
+  - { title: "1. Small question", text: "The attacker asks many open servers and gives the victim's address as the sender.", show: [at, e1, s1, e2, s2, e3, s3] }
+  - { title: "2. Reflected", text: "The servers answer honestly, but to the victim. In its log, only innocent addresses appear.", show: [s1, f1, s2, f2, s3, f3, pr, g, vi] }
+  - { title: "3. Amplified", text: "Each answer is many times larger than the question. The line is full.", show: [s1, f1, s2, f2, s3, f3, pr, g, vi] }
+  - { title: "4. The right place", text: "A filter at the victim comes too late. The provider can filter in front of the line.", show: [pr, g, vi] }

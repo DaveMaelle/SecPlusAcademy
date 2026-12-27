@@ -1,0 +1,139 @@
+id: lab-2.4-one-night-in-the-logs
+kind: lab
+objective: "2.4"
+title: "One night in the logs of a web shop"
+topics:
+  - 2.4/application-attacks
+  - 2.4/application-attacks/injection
+  - 2.4/application-attacks/directory-traversal
+  - 2.4/application-attacks/privilege-escalation
+  - 2.4/password-attacks/spraying
+  - 2.4/indicators/missing-logs
+difficulty: 4
+minutes: 28
+goals:
+  - Recognize attacks in log lines and judge whether they succeeded
+  - Reconstruct the course of an attack from three logs
+  - Derive the first measures from it
+scenario: |
+  Fallbrook Outfitters runs a web shop on the server WEB-2 (10.6.0.12). In the morning, customers report strange messages. You receive extracts from three logs. All times are local and correct.
+
+  **Normal values:** `/item` answers with about 3,000 bytes. `/files` delivers price lists with 40,000 to 60,000 bytes. The shop has 12 employee accounts and about 9,000 customer accounts.
+evidence:
+  - type: log
+    title: "1. Web server"
+    body: |
+      01:12:03 198.51.100.66 GET /files?name=../../../../etc/passwd          200    2114
+      01:12:41 198.51.100.66 GET /files?name=../../../../etc/shadow          403     310
+      01:19:20 198.51.100.66 GET /item?id=5' ORDER BY 9--                    500     290
+      01:21:55 198.51.100.66 GET /item?id=5 UNION SELECT mail,pw FROM staff  200    4480
+      01:44:10 198.51.100.66 POST /login user=r.tanaka                       200     812
+      01:46:32 198.51.100.66 POST /profile role=admin user=r.tanaka          200     655
+      01:58:07 198.51.100.66 GET /admin/export?table=customers               200  7340112
+  - type: log
+    title: "2. Login service"
+    body: |
+      01:31:00 - 01:40:30   failed logins: 12 accounts, 1 attempt each, source 198.51.100.66
+      01:43:58              success: r.tanaka, source 198.51.100.66, new device
+      02:02:11              success: root on WEB-2, source 10.6.0.12
+  - type: log
+    title: "3. Security log of WEB-2 and firewall"
+    body: |
+      02:02:11  WEB-2     process /bin/sh started by the web server process, then login as root
+      02:04:00  WEB-2     last entry
+      06:30:12  WEB-2     first entry after that: "log service started"
+      02:05 - 06:30       firewall: WEB-2 -> 198.51.100.66:443, every 60 seconds, 200 to 400 bytes
+tasks:
+  - kind: match
+    id: attacks
+    title: "Name the attacks"
+    instructions: "Assign the attack or indicator to each observation."
+    guided: "Look for the one place in each line that gives it away."
+    hint: "Twelve accounts with one attempt each: compare it with one account and many attempts."
+    points: 7
+    options:
+      - { id: trav, label: "Directory traversal" }
+      - { id: sqli, label: "SQL injection" }
+      - { id: spray, label: "Password spraying" }
+      - { id: priv, label: "Privilege escalation" }
+      - { id: exf, label: "Data exfiltration" }
+      - { id: miss, label: "Missing logs" }
+      - { id: beac, label: "Malicious code with regular contact (beaconing)" }
+      - { id: ddos, label: "DDoS" }
+    items:
+      - { id: o1, text: "01:12, /files?name=../../../../etc/passwd", accept: [trav], why: "../ leads out of the permitted folder." }
+      - { id: o2, text: "01:21, UNION SELECT mail,pw FROM staff", accept: [sqli], why: "A database command stands in the input." }
+      - { id: o3, text: "01:31 to 01:40, 12 accounts, 1 attempt each", accept: [spray], why: "Few attempts on each of several accounts stay below the lockout." }
+      - { id: o4, text: "01:46, POST /profile role=admin", accept: [priv], why: "An ordinary account gives itself the role of an administrator." }
+      - { id: o5, text: "01:58, /admin/export, 7,340,112 bytes", accept: [exf], why: "About 7 MB of customer data leave the shop." }
+      - { id: o6, text: "02:04 to 06:30, no entries on WEB-2", accept: [miss], why: "The firewall proves that the server was running." }
+      - { id: o7, text: "02:05 to 06:30, contact every 60 seconds", accept: [beac], why: "A fixed rhythm with small packets is typical." }
+  - kind: table
+    id: success
+    title: "Attempt or success?"
+    instructions: "Judge each request with the help of status and size."
+    guided: "200 means that the server answered. Compare the size with the normal values."
+    hint: "2,114 bytes are far too few for a price list, but fit a list of accounts."
+    points: 4
+    rowHeader: "Request"
+    columns:
+      - id: res
+        label: "Result"
+        options:
+          - { id: yes, label: "Probably successful" }
+          - { id: no, label: "Refused or failed" }
+    rows:
+      - { id: s1, label: "/etc/passwd, 200, 2,114 bytes", accept: { res: [yes] }, why: "Something was delivered, and it was not a price list." }
+      - { id: s2, label: "/etc/shadow, 403, 310 bytes", accept: { res: [no] }, why: "403 means forbidden. The web server had no right to read this file." }
+      - { id: s3, label: "ORDER BY 9--, 500, 290 bytes", accept: { res: [no] }, why: "The database reported an error. However, the attacker learns from it how many columns the query has." }
+      - { id: s4, label: "UNION SELECT ... staff, 200, 4,480 bytes", accept: { res: [yes] }, why: "About 1,500 bytes more than usual, which fits 12 addresses and password hashes." }
+  - kind: order
+    id: chain
+    title: "Reconstruct the course"
+    instructions: "Put the steps in the right order."
+    guided: "Look around, get access data, log in, get more rights, take data, remain."
+    hint: "The times are in the logs. Watch the login as root at 02:02."
+    points: 6
+    items:
+      - { id: c1, text: "Look for weaknesses: read files outside the folder", why: "01:12" }
+      - { id: c2, text: "Read addresses and password values of the employees from the database", why: "01:21" }
+      - { id: c3, text: "Try a password on all 12 accounts, and log in as r.tanaka", why: "01:31 to 01:44" }
+      - { id: c4, text: "Make the account an administrator", why: "01:46" }
+      - { id: c5, text: "Export the customer table", why: "01:58" }
+      - { id: c6, text: "Take over the server, turn off the recording, and set up regular contact", why: "02:02 to 02:05" }
+  - kind: select
+    id: measures
+    title: "First measures at 8 a.m."
+    instructions: "Select the FOUR measures that belong to the first hour."
+    guided: "What is still going on? What proves something? Whom does it concern?"
+    hint: "The server still contacts the attacker."
+    points: 4
+    choose: 4
+    options:
+      - { id: m1, text: "Isolate WEB-2 from the network, and leave it running", correct: true, why: "The contact ends, and the memory is kept." }
+      - { id: m2, text: "End the sessions of r.tanaka, and block the account", correct: true, why: "It was taken over, and now has administrator rights." }
+      - { id: m3, text: "Search all logs for 198.51.100.66", correct: true, why: "Other systems may be affected." }
+      - { id: m4, text: "Inform management and data protection, because customer data has left the company", correct: true, why: "Deadlines for reports may already be running." }
+      - { id: m5, text: "Restore WEB-2 from last night's backup, and put it back online", correct: false, why: "All the gaps would still be open, and evidence would be lost." }
+      - { id: m6, text: "Block 198.51.100.66, and wait to see what happens", correct: false, why: "The attacker changes his address, and the server remains under his control." }
+solution: |
+  **The night in one sentence:** the attacker read files outside the folder, obtained the employees' access data through an SQL injection, logged in as `r.tanaka`, made himself an administrator, exported the customer table, took over the server, and stopped its log.
+
+  **The four weaknesses** behind it (see objective 2.3):
+
+  1. File names are built from input
+  2. Database queries are built from input
+  3. The program accepts `role=admin` from the user himself
+  4. The web server process was able to become `root`
+
+  Each one would have been bad. Together, they were a staircase.
+
+  **Where did you see it?** The web log shows the requests, the login service the spraying, and the firewall what the server itself concealed. **After 02:04, WEB-2 is no longer a reliable witness.**
+
+  **Open questions:** what happened between 02:04 and 06:30? Who else has used the same gaps, perhaps for weeks? Is the password of `r.tanaka` used elsewhere?
+mistakes:
+  - "Regarding status 500 as harmless. Error messages tell the attacker how the query is built."
+  - "Searching only the server's log. The most important hours are missing there."
+  - "Correcting only the SQL injection. The attack used four weaknesses."
+  - "Blocking the address and going back to daily business."
+lessons: [2.4-application-crypto-and-password-attacks, 2.4-indicators, 2.4-network-attacks]

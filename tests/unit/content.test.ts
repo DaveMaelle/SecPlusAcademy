@@ -6,7 +6,13 @@ import { candidates, coverage, flashcards, lessons, manifest, portDrills, practi
 describe('curriculum', () => {
   it('matches the official blueprint', () => { expect(manifest.domains.map((d) => d.weightPercent)).toEqual([12, 22, 18, 28, 20]); expect(manifest.domains.flatMap((d) => d.objectives)).toHaveLength(28); expect(manifest.domains.map((d) => d.objectives.length)).toEqual([4, 5, 4, 9, 6]); expect(manifest.acronyms).toHaveLength(327) })
   it('keeps acronyms with several meanings apart', () => { for (const [a, n] of [['MAC', 3], ['PAM', 2], ['SAN', 2], ['RBAC', 2], ['RA', 2]] as const) expect(manifest.acronyms.filter((x) => x.acronym === a)).toHaveLength(n) })
-  it('reports missing content instead of hiding it', () => { const o = coverage.objectives.find((x) => x.id === '2.4')!; expect(o.status).toBe('not started'); expect(o.missing).toHaveLength(o.topics) })
+  it('reports missing content instead of hiding it', () => {
+    // Take all material of one objective away. This keeps testing the same thing when every objective has been written.
+    const keep = <T extends { objective: string }>(xs: T[]) => xs.filter((x) => x.objective !== '1.2')
+    const o = compute({ manifest, lessons: keep(lessons), questions: keep(questions), flashcards: flashcards.filter((f) => !f.topic.startsWith('1.2/')), practicals: keep(practicals), references, reviews: {} }).objectives.find((x) => x.id === '1.2')!
+    expect(o.status).toBe('not started'); expect(o.missing).toHaveLength(o.topics)
+    for (const x of coverage.objectives) expect(x.status === 'not started', x.id).toBe(!lessons.some((l) => l.objective === x.id))
+  })
   it('drops an objective below validated when one topic loses its lesson', () => { const cut = lessons.map((l) => ({ ...l, topics: { ...l.topics } })); const l = cut.find((x) => x.objective === '1.2')!; const t = Object.keys(l.topics)[0]; delete l.topics[t]; const c = compute({ manifest, lessons: cut, questions, flashcards, practicals, references, reviews: {} }).objectives.find((x) => x.id === '1.2')!; expect(c.status).toBe('drafted'); expect(c.missing).toHaveLength(1) })
   it('never calls an objective complete without a human review', () => { expect(coverage.objectives.some((o) => o.status === 'complete')).toBe(false) })
 })

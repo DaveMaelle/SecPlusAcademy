@@ -1,0 +1,29 @@
+id: indicator-chain
+title: Five small events, one account
+alt: A timeline of one day for one account. At 8 02 a login in Columbus, at 8 40 a login from Lisbon, impossible travel. At 9 15 a blocked page. At 23 30 entries on a server at an unusual time, out-of-cycle logging. From 23 52 to 1 10 no entries at all, missing logs. All five lead to the same account, and together they form a finding.
+width: 760
+height: 320
+nodes:
+  - { id: a, label: "8:02", sub: "login Columbus", x: 10, y: 20, w: 136, h: 58, tone: plain }
+  - { id: b, label: "8:40", sub: "login Lisbon", x: 162, y: 20, w: 136, h: 58, tone: three }
+  - { id: c, label: "9:15", sub: "page blocked", x: 314, y: 20, w: 136, h: 58, tone: three }
+  - { id: d, label: "23:30", sub: "entries on FS-04", x: 466, y: 20, w: 136, h: 58, tone: three }
+  - { id: e, label: "23:52", sub: "silence on FS-04", x: 618, y: 20, w: 134, h: 58, tone: four }
+  - { id: b2, label: "Impossible travel", sub: "perhaps a VPN?", x: 100, y: 128, w: 150, h: 58, tone: one }
+  - { id: c2, label: "Blocked content", sub: "perhaps a click?", x: 266, y: 128, w: 150, h: 58, tone: one }
+  - { id: d2, label: "Out-of-cycle", sub: "maintenance?", x: 432, y: 128, w: 150, h: 58, tone: one }
+  - { id: e2, label: "Missing logs", sub: "disk full?", x: 598, y: 128, w: 150, h: 58, tone: one }
+  - { id: r, label: "Same account, same day", sub: "no longer a coincidence", x: 240, y: 240, w: 280, h: 62, tone: accent }
+edges:
+  - { id: f1, from: b, to: b2 }
+  - { id: f2, from: c, to: c2 }
+  - { id: f3, from: d, to: d2 }
+  - { id: f4, from: e, to: e2 }
+  - { id: g1, from: b2, to: r }
+  - { id: g2, from: c2, to: r }
+  - { id: g3, from: d2, to: r }
+  - { id: g4, from: e2, to: r }
+steps:
+  - { title: "1. Small events", text: "Five entries on one day. No alert was triggered.", show: [a, b, c, d, e] }
+  - { title: "2. A harmless explanation for each", text: "Each one alone could be a VPN, a wrong click, maintenance or a full disk.", show: [b, f1, b2, c, f2, c2, d, f3, d2, e, f4, e2] }
+  - { title: "3. Together", text: "All of them belong to the same account on the same day. Now act.", show: [b2, g1, c2, g2, d2, g3, e2, g4, r] }
