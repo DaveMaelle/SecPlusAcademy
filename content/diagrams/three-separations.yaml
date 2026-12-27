@@ -1,0 +1,33 @@
+id: three-separations
+title: Three ways of separating networks
+alt: Left, physical isolation. Two networks with their own switches and no connection, crossed only by a stick. Middle, logical segmentation. One switch with two virtual networks and a firewall as the passage. Right, software-defined networking. A controller gives rules to several switches that only forward.
+width: 760
+height: 380
+zones:
+  - { id: z1, label: "PHYSICAL", x: 8, y: 8, w: 238, h: 364 }
+  - { id: z2, label: "LOGICAL", x: 260, y: 8, w: 238, h: 364 }
+  - { id: z3, label: "SOFTWARE-DEFINED", x: 512, y: 8, w: 240, h: 364 }
+nodes:
+  - { id: a1, label: "Office", sub: "own switch", x: 24, y: 48, w: 98, h: 58, tone: one }
+  - { id: a2, label: "Plant", sub: "own switch", x: 132, y: 48, w: 98, h: 58, tone: three }
+  - { id: a3, label: "Stick, laptop", sub: "people cross the gap", x: 42, y: 176, w: 170, h: 56, tone: four }
+  - { id: a4, label: "Withstands mistakes", sub: "expensive, everything twice", x: 24, y: 296, w: 206, h: 56, tone: plain }
+  - { id: b1, label: "VLAN 10", sub: "office", x: 276, y: 48, w: 98, h: 58, tone: one }
+  - { id: b2, label: "VLAN 20", sub: "cameras", x: 384, y: 48, w: 98, h: 58, tone: three }
+  - { id: b3, label: "Firewall, rules", sub: "one switch for both", x: 294, y: 176, w: 170, h: 56, tone: accent }
+  - { id: b4, label: "Cheap and flexible", sub: "as good as its rules", x: 276, y: 296, w: 206, h: 56, tone: plain }
+  - { id: c1, label: "Controller", sub: "decides (control plane)", x: 546, y: 48, w: 172, h: 58, tone: accent }
+  - { id: c2, label: "Switch", sub: "forwards", x: 528, y: 176, w: 96, h: 56, tone: two }
+  - { id: c3, label: "Switch", sub: "forwards", x: 640, y: 176, w: 96, h: 56, tone: two }
+  - { id: c4, label: "One rule for all", sub: "protect the controller", x: 528, y: 296, w: 208, h: 56, tone: plain }
+edges:
+  - { id: e1, from: a1, to: a3, dashed: true }
+  - { id: e2, from: a3, to: a2, dashed: true }
+  - { id: f1, from: b1, to: b3, both: true }
+  - { id: f2, from: b3, to: b2, both: true }
+  - { id: g1, from: c1, to: c2 }
+  - { id: g2, from: c1, to: c3 }
+steps:
+  - { title: "1. Physical isolation", text: "Own devices and cables. A wrong setting cannot build a bridge, but a person with a stick can.", show: [z1, a1, a2, a3, e1, e2, a4] }
+  - { title: "2. Logical segmentation", text: "One switch, several virtual networks. The rules at the passage decide on the protection.", show: [z2, b1, b2, b3, f1, f2, b4] }
+  - { title: "3. Software-defined", text: "A controller decides, and the switches only forward. Whoever has the controller has the network.", show: [z3, c1, c2, c3, g1, g2, c4] }

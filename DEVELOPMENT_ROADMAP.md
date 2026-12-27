@@ -6,7 +6,7 @@
 | 1 | Sign-in, database, layout, lesson reader, progress, tests | Done |
 | 2 | Domain 1 (111 topics) | Written. More questions follow in phase 7 |
 | 3 | Domain 2 (150 topics) | **Done** |
-| 4 | Domain 3 (129 topics) | Not started |
+| 4 | Domain 3 (129 topics) | Objective 3.1 done. **Next: 3.2** |
 | 5 | Domain 4 (246 topics) | **Done** |
 | 6 | Domain 5 (161 topics), with the risk calculator | Not started |
 | 7 | Larger bank, certification simulation, offline use, content editor | Exam, lab and PBQ engines done early |

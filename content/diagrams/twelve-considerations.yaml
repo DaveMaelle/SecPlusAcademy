@@ -1,0 +1,30 @@
+id: twelve-considerations
+title: Twelve considerations in four groups
+alt: Four groups around an architecture decision. Operation contains availability, resilience and ease of recovery. Demand contains scalability, responsiveness and compute. Effort contains cost, ease of deployment and power. Risk contains risk transference, patch availability and inability to patch.
+width: 760
+height: 380
+zones:
+  - { id: z1, label: "OPERATION: what if it fails?", x: 8, y: 8, w: 366, h: 150 }
+  - { id: z2, label: "DEMAND: is it enough?", x: 386, y: 8, w: 366, h: 150 }
+  - { id: z3, label: "EFFORT: what does it cost?", x: 8, y: 222, w: 366, h: 150 }
+  - { id: z4, label: "RISK: who bears it?", x: 386, y: 222, w: 366, h: 150 }
+nodes:
+  - { id: a, label: "Availability", sub: "", x: 22, y: 42, w: 164, h: 44, tone: two }
+  - { id: b, label: "Resilience", sub: "", x: 196, y: 42, w: 164, h: 44, tone: two }
+  - { id: c, label: "Ease of recovery", sub: "", x: 22, y: 98, w: 338, h: 44, tone: two }
+  - { id: d, label: "Scalability", sub: "", x: 400, y: 42, w: 164, h: 44, tone: one }
+  - { id: e, label: "Responsiveness", sub: "", x: 574, y: 42, w: 164, h: 44, tone: one }
+  - { id: f, label: "Compute", sub: "", x: 400, y: 98, w: 338, h: 44, tone: one }
+  - { id: m, label: "Decision", sub: "what matters here? write down why", x: 230, y: 164, w: 300, h: 52, tone: accent }
+  - { id: g, label: "Cost", sub: "", x: 22, y: 256, w: 164, h: 44, tone: three }
+  - { id: h, label: "Power", sub: "", x: 196, y: 256, w: 164, h: 44, tone: three }
+  - { id: i, label: "Ease of deployment", sub: "", x: 22, y: 312, w: 338, h: 44, tone: three }
+  - { id: j, label: "Risk transference", sub: "", x: 400, y: 256, w: 164, h: 44, tone: four }
+  - { id: k, label: "Patch availability", sub: "", x: 574, y: 256, w: 164, h: 44, tone: four }
+  - { id: l, label: "Inability to patch", sub: "", x: 400, y: 312, w: 338, h: 44, tone: four }
+edges: []
+steps:
+  - { title: "1. Operation", text: "Is it running, does it withstand disturbances, and how quickly does it come back?", show: [z1, a, b, c, m] }
+  - { title: "2. Demand", text: "Can it grow, does it react quickly enough, and is the computing power sufficient, for protection as well?", show: [z2, d, e, f, m] }
+  - { title: "3. Effort", text: "What does it cost over its whole life, how simple is the introduction, and is there enough electricity?", show: [z3, g, h, i, m] }
+  - { title: "4. Risk", text: "What can be passed on, are there updates, and what if they cannot be installed?", show: [z4, j, k, l, m] }

@@ -1,0 +1,43 @@
+id: responsibility-matrix
+title: Who is responsible for which layer?
+alt: Four columns, on-premises, IaaS, PaaS and SaaS, and five layers. Data and accounts belong to the customer in all four columns. The application belongs to the customer except with SaaS. The operating system belongs to the customer on-premises and with IaaS, and to the provider with PaaS and SaaS. Virtualization and the data center belong to the provider in all three cloud models.
+width: 760
+height: 400
+nodes:
+  - { id: h1, label: "On-premises", sub: "", x: 150, y: 10, w: 140, h: 40, tone: plain }
+  - { id: h2, label: "IaaS", sub: "", x: 302, y: 10, w: 140, h: 40, tone: plain }
+  - { id: h3, label: "PaaS", sub: "", x: 454, y: 10, w: 140, h: 40, tone: plain }
+  - { id: h4, label: "SaaS", sub: "", x: 606, y: 10, w: 140, h: 40, tone: plain }
+  - { id: l1, label: "Data, accounts", sub: "", x: 8, y: 64, w: 130, h: 48, tone: plain }
+  - { id: l2, label: "Application", sub: "", x: 8, y: 122, w: 130, h: 48, tone: plain }
+  - { id: l3, label: "Operating sys.", sub: "", x: 8, y: 180, w: 130, h: 48, tone: plain }
+  - { id: l4, label: "Virtualization", sub: "", x: 8, y: 238, w: 130, h: 48, tone: plain }
+  - { id: l5, label: "Data center", sub: "", x: 8, y: 296, w: 130, h: 48, tone: plain }
+  - { id: a1, label: "You", sub: "", x: 150, y: 64, w: 140, h: 48, tone: three }
+  - { id: a2, label: "You", sub: "", x: 302, y: 64, w: 140, h: 48, tone: three }
+  - { id: a3, label: "You", sub: "", x: 454, y: 64, w: 140, h: 48, tone: three }
+  - { id: a4, label: "You", sub: "", x: 606, y: 64, w: 140, h: 48, tone: three }
+  - { id: b1, label: "You", sub: "", x: 150, y: 122, w: 140, h: 48, tone: three }
+  - { id: b2, label: "You", sub: "", x: 302, y: 122, w: 140, h: 48, tone: three }
+  - { id: b3, label: "You", sub: "", x: 454, y: 122, w: 140, h: 48, tone: three }
+  - { id: b4, label: "Provider", sub: "", x: 606, y: 122, w: 140, h: 48, tone: two }
+  - { id: c1, label: "You", sub: "", x: 150, y: 180, w: 140, h: 48, tone: three }
+  - { id: c2, label: "You", sub: "", x: 302, y: 180, w: 140, h: 48, tone: three }
+  - { id: c3, label: "Provider", sub: "", x: 454, y: 180, w: 140, h: 48, tone: two }
+  - { id: c4, label: "Provider", sub: "", x: 606, y: 180, w: 140, h: 48, tone: two }
+  - { id: d1, label: "You", sub: "", x: 150, y: 238, w: 140, h: 48, tone: three }
+  - { id: d2, label: "Provider", sub: "", x: 302, y: 238, w: 140, h: 48, tone: two }
+  - { id: d3, label: "Provider", sub: "", x: 454, y: 238, w: 140, h: 48, tone: two }
+  - { id: d4, label: "Provider", sub: "", x: 606, y: 238, w: 140, h: 48, tone: two }
+  - { id: e1, label: "You", sub: "", x: 150, y: 296, w: 140, h: 48, tone: three }
+  - { id: e2, label: "Provider", sub: "", x: 302, y: 296, w: 140, h: 48, tone: two }
+  - { id: e3, label: "Provider", sub: "", x: 454, y: 296, w: 140, h: 48, tone: two }
+  - { id: e4, label: "Provider", sub: "", x: 606, y: 296, w: 140, h: 48, tone: two }
+  - { id: fo, label: "The first row never changes", sub: "", x: 150, y: 356, w: 596, h: 36, tone: accent }
+edges: []
+steps:
+  - { title: "1. On-premises", text: "Everything is your task, from the building to the accounts.", show: [h1, l1, l2, l3, l4, l5, a1, b1, c1, d1, e1] }
+  - { title: "2. IaaS", text: "The provider takes over data center and virtualization. You patch the operating system.", show: [h2, l1, l2, l3, l4, l5, a2, b2, c2, d2, e2] }
+  - { title: "3. PaaS", text: "The provider also takes over the operating system. You bring program and data.", show: [h3, l1, l2, l3, l4, l5, a3, b3, c3, d3, e3] }
+  - { title: "4. SaaS", text: "The provider also takes over the program. Data, accounts and settings remain with you.", show: [h4, l1, l2, l3, l4, l5, a4, b4, c4, d4, e4] }
+  - { title: "5. What never changes", text: "In every model, you are responsible for data and accounts.", show: [l1, a1, a2, a3, a4, fo] }

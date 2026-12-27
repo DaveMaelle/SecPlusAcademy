@@ -1,0 +1,106 @@
+id: pbq-3.1-responsibility-matrix
+kind: pbq
+objective: "3.1"
+title: "Who is responsible for what?"
+topics:
+  - 3.1/architecture-and-infrastructure-concepts/cloud
+  - 3.1/architecture-and-infrastructure-concepts/cloud/responsibility-matrix
+  - 3.1/architecture-and-infrastructure-concepts/cloud/hybrid-considerations
+  - 3.1/architecture-and-infrastructure-concepts/cloud/third-party-vendors
+  - 3.1/architecture-and-infrastructure-concepts/serverless
+  - 3.1/architecture-and-infrastructure-concepts/containerization
+  - 3.1/architecture-and-infrastructure-concepts/on-premises
+difficulty: 3
+minutes: 12
+goals:
+  - Fill in a responsibility matrix for four operating models
+  - Assign events to the party that has to act
+scenario: |
+  Juniper Lane Books uses four operating models at the same time:
+
+  - the **warehouse system** on a server in its own basement (on-premises)
+  - the **web shop** on rented virtual servers (IaaS)
+  - the **recommendation program** on a prepared environment to which only the program is uploaded (PaaS)
+  - **mail and calendar** as a finished service (SaaS)
+
+  After an incident, the owner wants to know for each layer who has to act. No services have been booked in addition to the contracts.
+evidence:
+  - type: table
+    title: "Excerpt from the contracts"
+    columns: ["System", "Model", "The provider undertakes to..."]
+    rows:
+      - ["Warehouse system", "On-premises", "(no provider)"]
+      - ["Web shop", "IaaS", "operate building, devices, network and virtualization"]
+      - ["Recommendations", "PaaS", "additionally look after the operating system and runtime environment"]
+      - ["Mail", "SaaS", "additionally look after the program itself"]
+tasks:
+  - kind: table
+    id: matrix
+    title: "Fill in the matrix"
+    instructions: "Choose for each system who looks after the layer."
+    guided: "Begin at the bottom (devices), and go upward until the provider's part ends. Everything above it belongs to Juniper Lane."
+    hint: "One of the three columns is the same for all four systems."
+    points: 12
+    rowHeader: System
+    columns:
+      - id: os
+        label: "Operating system"
+        options: &who
+          - { id: us, label: "Juniper Lane" }
+          - { id: prov, label: "Provider" }
+      - { id: app, label: "Application", options: *who }
+      - { id: data, label: "Data and accounts", options: *who }
+    rows:
+      - { id: r1, label: "Warehouse system (on-premises)", accept: { os: [us], app: [us], data: [us] }, why: "There is no provider. Everything is a task of its own." }
+      - { id: r2, label: "Web shop (IaaS)", accept: { os: [us], app: [us], data: [us] }, why: "The provider's part ends with the virtualization." }
+      - { id: r3, label: "Recommendations (PaaS)", accept: { os: [prov], app: [us], data: [us] }, why: "The environment is prepared, and the program is its own." }
+      - { id: r4, label: "Mail (SaaS)", accept: { os: [prov], app: [prov], data: [us] }, why: "Only data, accounts and settings remain." }
+  - kind: match
+    id: events
+    title: "Who has to act?"
+    instructions: "Assign each event."
+    guided: "First name the layer, and then look into the matrix."
+    hint: "Two events have to do with accounts or settings."
+    points: 6
+    options:
+      - { id: us, label: "Juniper Lane" }
+      - { id: prov, label: "Provider" }
+    items:
+      - { id: e1, text: "Gap in the Linux kernel of the web shop servers", accept: [us], why: "IaaS: the operating system belongs to the customer." }
+      - { id: e2, text: "Gap in the hypervisor on which the web shop runs", accept: [prov], why: "Virtualization belongs to the provider in every cloud model." }
+      - { id: e3, text: "Gap in the operating system underneath the recommendation program", accept: [prov], why: "With PaaS, the provider patches it." }
+      - { id: e4, text: "A former employee can still read his mailbox", accept: [us], why: "Accounts always belong to the customer." }
+      - { id: e5, text: "The mail program displays attachments incorrectly after an update by the provider", accept: [prov], why: "With SaaS, the program is his task." }
+      - { id: e6, text: "The storage area with the shop's pictures and invoices is public", accept: [us], why: "It is a setting made by the customer." }
+  - kind: select
+    id: next
+    title: "What is missing?"
+    instructions: "Select the THREE measures that Juniper Lane has to take care of itself."
+    guided: "Read once more: 'No services have been booked in addition to the contracts.'"
+    hint: "Does a contract mention backups?"
+    points: 3
+    choose: 3
+    options:
+      - { id: n1, text: "Backups of the web shop, stored separately and with a tested restoration", correct: true, why: "They do not appear in any contract." }
+      - { id: n2, text: "A second factor for all mail accounts", correct: true, why: "The provider offers it, and the customer has to switch it on." }
+      - { id: n3, text: "Patch deadlines for the servers of the web shop", correct: true, why: "Nobody else does it with IaaS." }
+      - { id: n4, text: "Access control to the provider's data center", correct: false, why: "This is the provider's part." }
+      - { id: n5, text: "Replacing defective disks of the mail service", correct: false, why: "This is the provider's part too." }
+solution: |
+  | System | Operating system | Application | Data and accounts |
+  |---|---|---|---|
+  | Warehouse (on-premises) | Juniper Lane | Juniper Lane | Juniper Lane |
+  | Web shop (IaaS) | Juniper Lane | Juniper Lane | Juniper Lane |
+  | Recommendations (PaaS) | Provider | Juniper Lane | Juniper Lane |
+  | Mail (SaaS) | Provider | Provider | Juniper Lane |
+
+  **The staircase:** from line to line, the provider takes over one layer more. *Only the last column never changes.*
+
+  **Notice the first two lines:** they are identical in these three columns. The difference between on-premises and IaaS lies *underneath*: building, power, devices and virtualization. Whoever moves from the basement to IaaS therefore saves himself the hardware, but **not one single patch**.
+
+  **Backups** are the most expensive gap: many people believe that they are included in the cloud. Whether they are is stated in the contract. If it says nothing, they are not.
+mistakes:
+  - "Assigning the operating system to the provider with IaaS, because the server stands in his building."
+  - "Regarding a public storage area as a mistake by the provider. He carries out what the customer sets."
+  - "Assuming that backups are included."
+lessons: [3.1-cloud-and-deployment-models]

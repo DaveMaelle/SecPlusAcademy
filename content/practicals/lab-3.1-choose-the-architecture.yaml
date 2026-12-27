@@ -1,0 +1,143 @@
+id: lab-3.1-choose-the-architecture
+kind: lab
+objective: "3.1"
+title: "Five systems, five architectures"
+topics:
+  - 3.1/architecture-and-infrastructure-concepts/serverless
+  - 3.1/architecture-and-infrastructure-concepts/on-premises
+  - 3.1/architecture-and-infrastructure-concepts/iot
+  - 3.1/architecture-and-infrastructure-concepts/industrial-control-systems-supervisory-control-and-data-acquisition
+  - 3.1/architecture-and-infrastructure-concepts/network-infrastructure/physical-isolation
+  - 3.1/architecture-and-infrastructure-concepts/network-infrastructure/logical-segmentation
+  - 3.1/considerations
+  - 3.1/considerations/cost
+  - 3.1/considerations/responsiveness
+  - 3.1/considerations/inability-to-patch
+  - 3.1/considerations/risk-transference
+  - 3.1/considerations/availability
+difficulty: 4
+minutes: 25
+goals:
+  - Name the decisive consideration for a system
+  - Calculate the costs over the entire period of use
+  - Choose a suitable kind of network separation
+scenario: |
+  Bellweather Dairy produces yogurt and employs 140 people. You are asked to propose an architecture for five systems. The management has one request: "Not everything has to go to the cloud, and not everything has to stay in the basement. But I want to hear a *reason* for each one."
+evidence:
+  - type: table
+    title: "The five systems"
+    columns: ["System", "Description"]
+    rows:
+      - ["A: filling control", "Controls valves and belts. Has to react within 20 ms. The manufacturer forbids changes. Runs for another 9 years. A wrong command could injure people"]
+      - ["B: mail and calendar", "140 mailboxes. Two administrators without experience with mail servers"]
+      - ["C: labels", "When a supplier uploads a picture, it is to be converted. About 30 times a day, 3 seconds each"]
+      - ["D: order portal", "Runs evenly around the clock. In December four times as much load as usual"]
+      - ["E: 60 temperature sensors", "In the cold stores, by radio, battery for 5 years, weak processor. Send one value every 10 minutes"]
+  - type: text
+    title: "Facts"
+    body: |
+      - Internet line: 99.5% available, delay to the cloud 45 ms (there and back)
+      - Offer for D in the cloud: $900 a month, in December $2,400
+      - Offer for D on own servers: $46,000 once (dimensioned for December), plus $350 a month. Period of use: 5 years
+      - Cyber insurance: pays up to $500,000 for restoration, demands a second factor and tested backups
+tasks:
+  - kind: table
+    id: choice
+    title: "Choose place and reason"
+    instructions: "Choose the operating model for each system, and the consideration that decides MOST."
+    guided: "Look for the sentence in the description that excludes most of the models."
+    hint: "For A, compare 20 ms with the delay to the cloud. For E, look at battery and processor."
+    points: 10
+    rowHeader: System
+    columns:
+      - id: model
+        label: "Model"
+        options:
+          - { id: onprem, label: "On-premises, in the plant" }
+          - { id: saas, label: "SaaS" }
+          - { id: faas, label: "Serverless" }
+          - { id: scale, label: "Cloud with automatic scaling" }
+          - { id: iotnet, label: "IoT with a gateway on site" }
+      - id: reason
+        label: "Decisive consideration"
+        options:
+          - { id: resp, label: "Responsiveness" }
+          - { id: ease, label: "Ease of operation, missing knowledge" }
+          - { id: cost, label: "Cost: pay only when it is used" }
+          - { id: scal, label: "Scalability" }
+          - { id: power, label: "Power and compute" }
+    rows:
+      - { id: a, label: "A: filling control", accept: { model: [onprem], reason: [resp] }, why: "45 ms to the cloud are more than the permitted 20 ms. The line also fails now and then." }
+      - { id: b, label: "B: mail", accept: { model: [saas], reason: [ease] }, why: "Mail servers need experience every day. A finished service relieves the two administrators." }
+      - { id: c, label: "C: labels", accept: { model: [faas], reason: [cost] }, why: "30 × 3 seconds are one and a half minutes a day. A server would wait for the rest." }
+      - { id: d, label: "D: order portal", accept: { model: [scale], reason: [scal] }, why: "Four times the load in only one month of the year." }
+      - { id: e, label: "E: sensors", accept: { model: [iotnet], reason: [power] }, why: "Weak processor and battery. The gateway takes over the strong encryption to the outside." }
+  - kind: match
+    id: money
+    title: "Calculate system D"
+    instructions: "Assign the correct result to each question."
+    guided: "Cloud: 11 normal months and one December for each year. Own servers: once, plus 60 months."
+    hint: "11 × $900 = $9,900."
+    points: 4
+    options:
+      - { id: v1, label: "$12,300" }
+      - { id: v2, label: "$61,500" }
+      - { id: v3, label: "$67,000" }
+      - { id: v4, label: "$54,000" }
+      - { id: v5, label: "$5,500" }
+    items:
+      - { id: q1, text: "Cloud, one year", accept: [v1], why: "11 × $900 + $2,400 = $12,300." }
+      - { id: q2, text: "Cloud, five years", accept: [v2], why: "5 × $12,300 = $61,500." }
+      - { id: q3, text: "Own servers, five years", accept: [v3], why: "$46,000 + 60 × $350 = $67,000." }
+      - { id: q4, text: "Difference in favor of the cloud", accept: [v5], why: "$67,000 - $61,500 = $5,500. This is not much, so other considerations decide as well." }
+  - kind: match
+    id: separation
+    title: "How do you separate?"
+    instructions: "Assign the suitable kind of separation."
+    guided: "Ask for each one: what would happen in case of a configuration mistake?"
+    hint: "Only one of them can injure people."
+    points: 4
+    options:
+      - { id: phys, label: "Own switches, values go out through a zone in between" }
+      - { id: vlan, label: "VLAN of its own with few permitted connections" }
+      - { id: none, label: "No separation necessary" }
+      - { id: air, label: "Air-gapped without any connection" }
+    items:
+      - { id: s1, text: "A: filling control, whose production figures the office needs every hour", accept: [phys], why: "Danger to people demands physical separation. An air gap is not possible, because figures have to come out." }
+      - { id: s2, text: "E: sensors in the cold stores", accept: [vlan], why: "A mistake would be annoying, but not dangerous. They may only reach the gateway." }
+      - { id: s3, text: "Guests' Wi-Fi at reception", accept: [vlan], why: "Only the way to the internet, none into the house." }
+      - { id: s4, text: "Laboratory computer with the secret recipes, no exchange of data necessary", accept: [air], why: "Whatever does not need a connection does not get one. Storage media have to be controlled." }
+  - kind: select
+    id: honest
+    title: "Advise the management"
+    instructions: "Select the THREE correct statements."
+    guided: "Check each one against the facts and the responsibility matrix."
+    hint: "What does an insurance policy take over, and what not?"
+    points: 3
+    choose: 3
+    options:
+      - { id: h1, text: "The filling control cannot be patched. Its protection has to come from the surroundings for nine years", correct: true, why: "This is inability to patch: separate, restrict, monitor." }
+      - { id: h2, text: "The insurance pays for restoration, but not for lost customers, and only if we meet its conditions", correct: true, why: "Second factor and tested backups are demanded." }
+      - { id: h3, text: "With 99.5%, the line can fail for almost two days a year. The portal then runs on, but we ourselves cannot reach it", correct: true, why: "0.5% of 8,760 hours is 43.8 hours. A second line should be considered." }
+      - { id: h4, text: "With SaaS, we no longer have to worry about accounts", correct: false, why: "Accounts and data always remain with the customer." }
+      - { id: h5, text: "The cloud is cheaper for every system", correct: false, why: "For D, it is a difference of $5,500 in five years. With even load, it would be the other way round." }
+solution: |
+  | System | Architecture | Decisive |
+  |---|---|---|
+  | A: filling control | On-premises, own switches, zone in between | 20 ms, people, not patchable |
+  | B: mail | SaaS with a second factor | Missing knowledge |
+  | C: labels | Serverless, right only for *this* storage area | Runs for 90 seconds a day |
+  | D: order portal | Cloud with automatic scaling and an upper limit | December |
+  | E: sensors | Gateway on site, VLAN of its own | Battery and processor |
+
+  **Cost of D:** cloud 5 × (11 × $900 + $2,400) = **$61,500**. Own servers $46,000 + 60 × $350 = **$67,000**. The cloud is only slightly ahead. What decides is that own servers would stand around for eleven months with three quarters of their power unused, and that two administrators would have to patch them.
+
+  **What if December were not different?** Then smaller servers would be enough, perhaps for $15,000: $15,000 + $21,000 = $36,000, compared with $54,000 in the cloud. *The same company, a different load, a different answer.*
+
+  **Line:** 0.5% × 8,760 h = **43.8 hours** a year. This is acceptable for mail. The filling control does not notice it, because it stands in the plant. *This is exactly why it stands there.*
+mistakes:
+  - "Placing the filling control in the cloud and calculating only with the average delay."
+  - "Forgetting December in the calculation for D: 60 × $900 = $54,000 is too little."
+  - "Air-gapping the filling control, although the office needs figures every hour. Somebody would soon carry a stick back and forth."
+  - "Regarding the insurance as a replacement for backups. It even demands them."
+lessons: [3.1-cloud-and-deployment-models, 3.1-networks-and-special-systems, 3.1-choosing-an-architecture]

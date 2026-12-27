@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Objective 3.1: three lessons on architecture models (cloud, containers, networks, special systems) and the twelve considerations, 36 questions, 44 flashcards, a lab, a performance-based question and 13 acronym entries.
 - Objective 2.5: mitigation techniques (2 lessons, 24 questions, 27 cards, a lab and a PBQ). Domain 2 is complete.
 - Objective 2.4: indicators of malicious activity (4 lessons, 38 questions, 51 cards, a lab and two PBQs). Long log text in questions and checks now wraps on a phone.
 - Objective 2.3: types of vulnerabilities (3 lessons, 28 questions, 33 cards, a lab and a PBQ).
