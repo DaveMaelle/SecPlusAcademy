@@ -1,0 +1,119 @@
+id: lab-2.1-threat-profile
+kind: lab
+objective: "2.1"
+title: "Create a threat profile for a company"
+topics:
+  - 2.1/threat-actors
+  - 2.1/attributes-of-actors
+  - 2.1/attributes-of-actors/resources-funding
+  - 2.1/motivations
+difficulty: 3
+minutes: 20
+goals:
+  - Rate threat actors by ability, intention and opportunity
+  - Derive priorities for protection from the rating
+scenario: |
+  Bellweather Seeds breeds drought-resistant wheat and has 180 employees. The management asks: "Who could attack us, and what should we do first?" You create a threat profile. For each actor, you give points for **ability** (what he can do), **intention** (how much he wants to) and **opportunity** (how easily he gets at you), each from 1 (low) to 3 (high). The product is the priority: 1 to 27.
+
+  The method is a simple aid to thinking and not an exact measurement.
+evidence:
+  - type: text
+    title: "What you learned in the talks"
+    body: |
+      Research: "Our new variety is worth eight years of work. Two of our partners in other countries were spied on last year."
+      IT: "Mail and remote access have a second factor. The laboratory server has not been updated for 14 months, because the measuring software would stop working."
+      Personnel: "Nobody has been dismissed for three years. The mood is good. But people often send files to the wrong address."
+      Sales: "We store photos and price lists in a private cloud service, because the network drive is full."
+      Finance: "Last month, somebody tried to get us to change a supplier's bank details."
+      Press: "An environmental group criticizes our field trials. It announced a campaign for the spring."
+  - type: table
+    title: "Your rating so far"
+    columns: ["Actor", "Ability", "Intention", "Opportunity"]
+    rows:
+      - ["Nation-state (research espionage)", "3", "3", "2"]
+      - ["Organized crime", "3", "3", "2"]
+      - ["Hacktivist", "2", "3", "1"]
+      - ["Unskilled attacker", "1", "1", "2"]
+      - ["Insider, malicious", "1", "1", "3"]
+      - ["Insider, careless", "1", "2", "3"]
+tasks:
+  - kind: match
+    id: score
+    title: "Calculate the priority"
+    instructions: "Assign the product to each actor."
+    guided: "Ability × intention × opportunity."
+    hint: "3 × 3 × 2 = 18"
+    points: 5
+    options:
+      - { id: p18, label: "18" }
+      - { id: p6, label: "6" }
+      - { id: p2, label: "2" }
+      - { id: p3, label: "3" }
+      - { id: p9, label: "9" }
+    items:
+      - { id: a, text: "Nation-state", accept: [p18], why: "3 × 3 × 2 = 18" }
+      - { id: b, text: "Hacktivist", accept: [p6], why: "2 × 3 × 1 = 6" }
+      - { id: c, text: "Unskilled attacker", accept: [p2], why: "1 × 1 × 2 = 2" }
+      - { id: d, text: "Insider, malicious", accept: [p3], why: "1 × 1 × 3 = 3" }
+      - { id: e, text: "Insider, careless", accept: [p6], why: "1 × 2 × 3 = 6" }
+  - kind: match
+    id: evidence
+    title: "Which statement supports the rating?"
+    instructions: "Assign the statement from the talks that supports each rating."
+    guided: "Look for the person who mentioned the topic."
+    hint: "Finance described an attempt and not a success."
+    points: 5
+    options:
+      - { id: t1, label: "Two partners were spied on last year" }
+      - { id: t2, label: "Attempt to change a supplier's bank details" }
+      - { id: t3, label: "Campaign announced for the spring" }
+      - { id: t4, label: "Files often go to the wrong address" }
+      - { id: t5, label: "Price lists in a private cloud service" }
+      - { id: t6, label: "Laboratory server without updates for 14 months" }
+    items:
+      - { id: r1, text: "High intention of a nation-state or an industrial spy", accept: [t1], why: "Similar companies with the same subject were targets." }
+      - { id: r2, text: "High intention of organized crime", accept: [t2], why: "Somebody already tried it for money." }
+      - { id: r3, text: "High intention of hacktivists", accept: [t3], why: "The group announced its action publicly. An announced campaign is not proof of a planned attack, but it is a reason to prepare." }
+      - { id: r4, text: "Medium rating for careless insiders", accept: [t4], why: "Mistakes already happen regularly." }
+      - { id: r5, text: "Shadow IT exists", accept: [t5], why: "The service was not approved, and the full drive is the reason." }
+  - kind: select
+    id: measures
+    title: "Three measures for this quarter"
+    instructions: "Select the THREE measures that fit the profile BEST."
+    guided: "The two actors with 18 points come first. Which open gap helps both of them?"
+    hint: "One measure acts against both actors at the top. One protects the most valuable data. One costs little and stops an attempt that has already occurred."
+    points: 5
+    choose: 3
+    options:
+      - { id: m1, text: "Move the laboratory server into a separate network with strictly limited access", correct: true, why: "It cannot be updated at the moment and holds the most valuable data. Separation helps against both actors with 18 points." }
+      - { id: m2, text: "Confirm every change of bank details by calling a known number", correct: true, why: "It costs nothing and stops exactly the attempt from last month." }
+      - { id: m3, text: "Watch access to the research data, and keep the logs for a year", correct: true, why: "A spy remains quiet. Without long retention, he would hardly be noticed." }
+      - { id: m4, text: "Search all employees at the exit", correct: false, why: "Malicious insiders have 3 points, and the good mood would suffer." }
+      - { id: m5, text: "Delete all social media accounts because of the campaign", correct: false, why: "Hacktivists have 6 points. Better: a second factor for these accounts and a prepared statement." }
+      - { id: m6, text: "Wait until an incident shows who the attacker is", correct: false, why: "There are already enough signs, and the research data cannot be brought back." }
+  - kind: select
+    id: change
+    title: "When do you have to create the profile again?"
+    instructions: "Select the TWO events that change the rating MOST clearly."
+    guided: "What changes ability, intention or opportunity?"
+    hint: "A new version of the logo changes none of the three."
+    points: 2
+    choose: 2
+    options:
+      - { id: e1, text: "The company announces the sale of its research to a corporation, with 60 dismissals", correct: true, why: "The intention of malicious insiders rises, and so does the interest of criminals and spies." }
+      - { id: e2, text: "The company receives a contract from a ministry", correct: true, why: "The interest of state actors rises." }
+      - { id: e3, text: "The company changes its logo", correct: false, why: "It changes neither ability nor intention nor opportunity." }
+      - { id: e4, text: "The cafeteria gets a new menu", correct: false, why: "It has no influence on the threat situation." }
+solution: |
+  **Priority:** nation-state 18, organized crime 18, hacktivist 6, careless insider 6, malicious insider 3, unskilled attacker 2.
+
+  **Measures:** separate the laboratory server, confirm changes of bank details by telephone, watch access to the research data. In addition, and at little cost: more storage space, so that the private cloud service becomes unnecessary.
+
+  **What the numbers can and cannot do:** they force you to *justify* every rating. They are not a measurement. Whether an actor gets 18 or 12 matters less than the question of why. A different person would give slightly different points, so talk about the differences.
+
+  **Unskilled attackers have only 2 points. Are updates unnecessary?** No. The 2 points apply *because* the basics are in place. The laboratory server shows how quickly this changes.
+mistakes:
+  - "Looking only at ability. The most capable actor is not automatically the most probable one."
+  - "Regarding the profile as finished. It is out of date after every major change in the company."
+  - "Equating the campaign with an attack. Protest is legal. Prepare, but do not treat critics as criminals."
+lessons: [2.1-threat-actors, 2.1-motivations]

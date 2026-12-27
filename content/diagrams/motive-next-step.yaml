@@ -1,0 +1,32 @@
+id: motive-next-step
+title: What he wants tells you what comes next
+alt: From the question what does the attacker want lead five ways. Money and blackmail lead to deleting backups and encrypting. Espionage leads to staying quiet with a second way in. Beliefs lead to publishing a message. Revenge leads to targeted destruction. War and disruption lead to turning off services at the worst moment. Each has a first protective step.
+width: 760
+height: 410
+nodes:
+  - { id: q, label: "What does he want?", sub: "observe, do not assume", x: 10, y: 170, w: 170, h: 66, tone: accent }
+  - { id: m1, label: "Money, blackmail", sub: "deletes backups, encrypts", x: 240, y: 10, w: 220, h: 58, tone: four }
+  - { id: m2, label: "Espionage", sub: "stays quiet, second way in", x: 240, y: 92, w: 220, h: 58, tone: one }
+  - { id: m3, label: "Beliefs", sub: "publishes, alters the website", x: 240, y: 174, w: 220, h: 58, tone: two }
+  - { id: m4, label: "Revenge", sub: "destroys what hurts most", x: 240, y: 256, w: 220, h: 58, tone: three }
+  - { id: m5, label: "War, disruption", sub: "waits for the worst moment", x: 240, y: 338, w: 220, h: 58, tone: four }
+  - { id: p1, label: "Separate the backups", sub: "", x: 530, y: 10, w: 220, h: 58, tone: plain }
+  - { id: p2, label: "Find all ways in first", sub: "then block all at once", x: 530, y: 92, w: 220, h: 58, tone: plain }
+  - { id: p3, label: "Protect public pages", sub: "prepare communication", x: 530, y: 174, w: 220, h: 58, tone: plain }
+  - { id: p4, label: "Block all his access", sub: "also shared passwords", x: 530, y: 256, w: 220, h: 58, tone: plain }
+  - { id: p5, label: "Separate control systems", sub: "prepare manual operation", x: 530, y: 338, w: 220, h: 58, tone: plain }
+edges:
+  - { id: a1, from: q, to: m1, via: [[208, 203], [208, 39]] }
+  - { id: a2, from: q, to: m2, via: [[208, 203], [208, 121]] }
+  - { id: a3, from: q, to: m3 }
+  - { id: a4, from: q, to: m4, via: [[208, 203], [208, 285]] }
+  - { id: a5, from: q, to: m5, via: [[208, 203], [208, 367]] }
+  - { id: b1, from: m1, to: p1 }
+  - { id: b2, from: m2, to: p2 }
+  - { id: b3, from: m3, to: p3 }
+  - { id: b4, from: m4, to: p4 }
+  - { id: b5, from: m5, to: p5 }
+steps:
+  - { title: "1. Ask about the motive", text: "It tells you what the attacker will probably do next.", show: [q, a1, m1, a2, m2, a3, m3, a4, m4, a5, m5] }
+  - { title: "2. Loud or quiet?", text: "Blackmailers and hacktivists get in touch. Spies want to stay, and saboteurs wait.", show: [m1, m2, m3, m4, m5] }
+  - { title: "3. The first step", text: "Each motive has a different first protective step. If you do not know the motive, begin with the worst consequence.", show: [m1, b1, p1, m2, b2, p2, m3, b3, p3, m4, b4, p4, m5, b5, p5] }

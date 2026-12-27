@@ -6,13 +6,13 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 
 | Measure | Now |
 |---|---|
-| Topics taught | 357 / 797 (45%) |
-| Objectives with every topic taught | 13 / 28 (46%) |
-| Lessons | 54 (110,557 words) |
-| Practice questions | 394 / 2000 (20%) |
-| Flashcards | 478 / 800 (60%) |
-| Performance-based questions | 20 / 100 (20%) |
-| Laboratories | 19 / 50 (38%) |
+| Topics taught | 379 / 797 (48%) |
+| Objectives with every topic taught | 14 / 28 (50%) |
+| Lessons | 56 (114,157 words) |
+| Practice questions | 418 / 2000 (21%) |
+| Flashcards | 504 / 800 (63%) |
+| Performance-based questions | 21 / 100 (21%) |
+| Laboratories | 20 / 50 (40%) |
 | Acronyms listed with official expansion | 327 / 327 (100%) |
 | Acronyms with a full encyclopedia entry | 181 / 327 (55%) |
 
@@ -22,7 +22,7 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 | 1.2 Summarize fundamental security concepts. | 4 | validated | 36/36 | 24 | 44 | 1 | 1 |
 | 1.3 Explain the importance of change management processes and the impact to security. | 5 | validated | 21/21 | 16 | 24 | 1 | 1 |
 | 1.4 Explain the importance of using appropriate cryptographic solutions. | 5 | validated | 42/42 | 44 | 54 | 2 | 2 |
-| 2.1 Compare and contrast common threat actors and motivations. | 6 | not started | 0/22 | 0 | 0 | 0 | 0 |
+| 2.1 Compare and contrast common threat actors and motivations. | 6 | validated | 22/22 | 24 | 26 | 1 | 1 |
 | 2.2 Explain common threat vectors and attack surfaces. | 6 | not started | 0/32 | 0 | 0 | 0 | 0 |
 | 2.3 Explain various types of vulnerabilities. | 7 | not started | 0/29 | 0 | 0 | 0 | 0 |
 | 2.4 Given a scenario, analyze indicators of malicious activity. | 7 | not started | 0/47 | 0 | 0 | 0 | 0 |
@@ -48,8 +48,6 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 | 5.6 Given a scenario, implement security awareness practices. | 16 | not started | 0/22 | 0 | 0 | 0 | 0 |
 
 ## Topics not taught yet
-
-**2.1** (22): all topics
 
 **2.2** (32): all topics
 

@@ -1,0 +1,22 @@
+id: actor-map
+title: Capability and resources of the six actors
+alt: A map with capability on the horizontal axis and resources on the vertical axis. Unskilled attackers are at the bottom left. Shadow IT and insiders are marked as internal with their own access. Hacktivists are in the middle. Organized crime is at the upper right, and nation-states are at the very top right.
+width: 760
+height: 400
+zones:
+  - { id: ex, label: "EXTERNAL: has to get in first", x: 250, y: 8, w: 502, h: 342 }
+  - { id: in, label: "INTERNAL: already has access", x: 8, y: 8, w: 228, h: 342, tone: accent }
+nodes:
+  - { id: ins, label: "Insider threat", sub: "on purpose or by mistake", x: 24, y: 120, w: 196, h: 62, tone: three }
+  - { id: sh, label: "Shadow IT", sub: "wants to work, not to harm", x: 24, y: 236, w: 196, h: 62, tone: two }
+  - { id: un, label: "Unskilled attacker", sub: "tools of others", x: 268, y: 272, w: 170, h: 62, tone: plain }
+  - { id: ha, label: "Hacktivist", sub: "wants attention", x: 390, y: 190, w: 160, h: 62, tone: one }
+  - { id: oc, label: "Organized crime", sub: "wants money", x: 480, y: 108, w: 170, h: 62, tone: four }
+  - { id: ns, label: "Nation-state", sub: "patient and quiet", x: 566, y: 36, w: 170, h: 58, tone: accent }
+  - { id: ax, label: "More resources and capability", sub: "from bottom left to top right", x: 330, y: 358, w: 300, h: 40, tone: plain }
+edges: []
+steps:
+  - { title: "1. Internal", text: "Insiders and shadow IT do not have to break in. Their most important resource is access.", show: [in, ins, sh] }
+  - { title: "2. External, little effort", text: "Unskilled attackers are numerous. Missing basics are enough for them.", show: [ex, un] }
+  - { title: "3. External, with a goal", text: "Hacktivists seek attention, and organized crime seeks money.", show: [ex, ha, oc] }
+  - { title: "4. External, with staying power", text: "Nation-states have the most resources, and often remain unnoticed for years.", show: [ex, ns, ax] }

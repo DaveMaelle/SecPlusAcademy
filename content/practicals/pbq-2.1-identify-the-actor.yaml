@@ -1,0 +1,112 @@
+id: pbq-2.1-identify-the-actor
+kind: pbq
+objective: "2.1"
+title: "Identify actors and motives from four reports"
+topics:
+  - 2.1/threat-actors
+  - 2.1/attributes-of-actors
+  - 2.1/motivations
+difficulty: 3
+minutes: 12
+goals:
+  - Derive the actor and the motive from observations
+  - Choose the first protective step that fits
+scenario: |
+  You work for a security service with many customers. This morning, four short reports arrived. For each one, you determine the actor, the motive and the first step.
+evidence:
+  - type: text
+    title: "Report A: Granite Peak Mining"
+    body: |
+      Two days after the approval of a new open-pit mine, the website showed a picture of a dead river and the sentence "This is your profit". A group with a name of its own claims responsibility and has published 200 internal emails. There was no demand.
+  - type: text
+    title: "Report B: Lakeside Credit Union"
+    body: |
+      All branch computers show a message: "Your files are encrypted. $250,000 within 72 hours, or we publish the loan applications." A chat with "support" is linked. The backups on the network drive were deleted beforehand.
+  - type: text
+    title: "Report C: Halvorsen Optics"
+    body: |
+      By chance, an auditor noticed a second mail rule in the account of the head of development. For 16 months, it had been forwarding all messages with the word "lens" to an external address. The attacker used a previously unknown gap in the mail server and logged in only during local office hours.
+  - type: text
+    title: "Report D: Pine Street Accounting"
+    body: |
+      The marketing department shares client lists in a free online table that is accessible to anybody with the link. The head of department says: "The official tool takes three weeks to set up. We have been doing it like this for a year." There is no sign of access by strangers so far.
+tasks:
+  - kind: table
+    id: classify
+    title: "Actor and motive"
+    instructions: "Choose the most likely actor and the main motive for each report."
+    guided: "What does the actor do with his success: publish, demand, remain silent, or simply work?"
+    hint: "One of the four reports has no attack motive at all."
+    points: 8
+    rowHeader: "Report"
+    columns:
+      - id: actor
+        label: "Actor"
+        options:
+          - { id: ns, label: "Nation-state" }
+          - { id: un, label: "Unskilled attacker" }
+          - { id: ha, label: "Hacktivist" }
+          - { id: ins, label: "Insider threat" }
+          - { id: oc, label: "Organized crime" }
+          - { id: sh, label: "Shadow IT" }
+      - id: motive
+        label: "Main motive"
+        options:
+          - { id: esp, label: "Espionage" }
+          - { id: fin, label: "Financial gain through blackmail" }
+          - { id: bel, label: "Philosophical or political beliefs" }
+          - { id: rev, label: "Revenge" }
+          - { id: cha, label: "Disruption and chaos" }
+          - { id: non, label: "No attack motive" }
+    rows:
+      - { id: ra, label: "A: Granite Peak Mining", accept: { actor: [ha], motive: [bel] }, why: "A target from the news, a message, a claim of responsibility and publication without a demand." }
+      - { id: rb, label: "B: Lakeside Credit Union", accept: { actor: [oc], motive: [fin] }, why: "A demand for money with a threat, a support chat, and backups deleted beforehand are the methods of a business." }
+      - { id: rc, label: "C: Halvorsen Optics", accept: { actor: [ns], motive: [esp] }, why: "16 months of quiet, an unknown gap and a targeted topic point to espionage with large resources. A state is the most likely actor, although a competitor cannot be ruled out." }
+      - { id: rd, label: "D: Pine Street Accounting", accept: { actor: [sh], motive: [non] }, why: "Employees use unapproved technology in order to work. Nobody wants to do harm, but the lists are open to anybody." }
+  - kind: match
+    id: first
+    title: "First step"
+    instructions: "Assign the most suitable first step to each report."
+    guided: "What would the actor do next, or what is still open right now?"
+    hint: "In report C, blocking only one way in would warn the attacker."
+    points: 4
+    options:
+      - { id: f1, label: "Restore the website from a clean copy, close the way in, prepare a statement" }
+      - { id: f2, label: "Isolate the affected systems, look for a copy of the backups outside the network" }
+      - { id: f3, label: "Quietly look for all ways in, and then block them at the same time" }
+      - { id: f4, label: "Restrict access to the table, and offer an approved tool quickly" }
+      - { id: f5, label: "Transfer the demanded sum immediately" }
+    items:
+      - { id: s1, text: "Report A", accept: [f1], why: "The public effect is the goal of the attack. So page, gap and communication belong together." }
+      - { id: s2, text: "Report B", accept: [f2], why: "The spread has to stop, and the question of a surviving backup decides on everything else." }
+      - { id: s3, text: "Report C", accept: [f3], why: "A patient attacker usually has several ways in. If he is warned, he changes to another one." }
+      - { id: s4, text: "Report D", accept: [f4], why: "First close the open access, and then remove the reason for going around the official way." }
+  - kind: select
+    id: careful
+    title: "Which statements are justified?"
+    instructions: "Select the TWO statements that you may write in your summary."
+    guided: "Observation or assumption?"
+    hint: "Look for words such as 'certain' and 'proven'."
+    points: 3
+    choose: 2
+    options:
+      - { id: c1, text: "In report C, the attacker had large resources, because he used an unknown gap over a long period", correct: true, why: "This is a well-founded conclusion from two observations." }
+      - { id: c2, text: "In report C, it is proven which country is behind the attack", correct: false, why: "Nothing in the report names an origin, and such statements are only ever probable." }
+      - { id: c3, text: "In report B, a separate backup alone would remove the whole threat", correct: false, why: "The threat of publication would remain." }
+      - { id: c4, text: "In report D, data may have been exposed, although no attack is known", correct: true, why: "Anybody with the link had access for a year. No known access does not mean that there was none." }
+solution: |
+  | Report | Actor | Motive | Decisive sign |
+  |---|---|---|---|
+  | A | Hacktivist | Beliefs | Message, claim of responsibility, no demand |
+  | B | Organized crime | Financial gain through blackmail | Demand, deadline, support chat |
+  | C | Probably nation-state | Espionage | 16 months, unknown gap, quiet |
+  | D | Shadow IT | No attack motive | "The official tool takes three weeks" |
+
+  **On C:** a competitor with a lot of money would also be conceivable. The exam expects *nation-state* with this combination of patience, unknown gap and targeted secrets. In a real report, you write "probably".
+
+  **On D:** do not treat the department like a perpetrator. Close the open link today, check with the provider whether there is an access log, clarify a possible duty to report, and shorten the three weeks.
+mistakes:
+  - "Assigning every skilled attack to a nation-state. In report B, the demand for money decides."
+  - "Blocking the mail rule in report C at once and regarding the case as closed. The gap and further ways in would remain."
+  - "Calling report D an insider threat. Both are internal, but the point here is unapproved technology."
+lessons: [2.1-threat-actors, 2.1-motivations]

@@ -93,3 +93,4 @@
 - { id: mitre-attack-v19, title: "ATT&CK Updates, April 2026 (version 19)", publisher: "MITRE", url: "https://attack.mitre.org/resources/updates/updates-april-2026/", published: "April 2026", verification: verified, verified_on: "2026-12-26" }
 - { id: ms-audit-logon, title: "Audit Logon", publisher: "Microsoft", url: "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/audit-logon", verification: verified, verified_on: "2026-12-26" }
 - { id: ms-events-to-monitor, title: "Appendix L: Events to Monitor", publisher: "Microsoft", url: "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/appendix-l--events-to-monitor", verification: verified, verified_on: "2026-12-26" }
+- { id: nist-sp-800-30r1, title: "SP 800-30 Rev. 1, Guide for Conducting Risk Assessments", publisher: "NIST", url: "https://csrc.nist.gov/pubs/sp/800/30/r1/final", published: "September 2012", verification: verified, verified_on: "2026-12-26" }
