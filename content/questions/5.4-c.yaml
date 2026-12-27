@@ -1,0 +1,406 @@
+- id: q-5.4-036
+  topics: [5.4/compliance-reporting/internal]
+  lesson: 5.4-compliance#internal-reporting
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "The management receives a 60-page compliance report every month and reads none of it. Which form helps MOST?"
+  choices:
+    - { id: a, text: "One page with open requirements, risk, owner and date", correct: true, why: "The management can see what it has to decide, and the details stay available." }
+    - { id: b, text: "A 90-page report with additional tables for every department", why: "More pages make reading even less likely.", tempting: "Complete information seems better.", when: "Right for the auditors' files." }
+    - { id: c, text: "A report once every three years instead of every month", why: "Problems would stay unknown for years.", tempting: "Rare reports get more attention.", when: "Right in no case." }
+    - { id: d, text: "A mail saying that everything is fine if nothing serious happened", why: "The management would not learn about growing gaps.", tempting: "It takes no time to read.", when: "Right in no case." }
+  explanation: "Internal reports serve decisions. For each open point: what is missing, what can happen, who takes care of it, until when. Trends over several months say more than a single number."
+  clues: ["reads none of it", "management"]
+  misconception: internal-vs-external-reporting
+  refs: [comptia-sy0-701]
+- id: q-5.4-037
+  topics: [5.4/compliance-reporting/external]
+  lesson: 5.4-compliance#external-reporting
+  style: first-action
+  difficulty: 3
+  seconds: 80
+  stem: "A company notices a data breach on Friday evening. Which question has to be answered FIRST, with regard to external reports?"
+  choices:
+    - { id: a, text: "Which newspaper should be the first to receive the story", why: "The press has no right to the first information.", tempting: "The public will learn about it.", when: "Right later, when a public statement is planned." }
+    - { id: b, text: "Which laws and contracts set a deadline for whom", correct: true, why: "Some periods are only hours or days, and they are already running." }
+    - { id: c, text: "Which employee caused the breach and how to punish him", why: "This does not influence any deadline.", tempting: "Somebody has made a mistake.", when: "Right in no case." }
+    - { id: d, text: "Which figures can be left out of the report to look better", why: "Misleading an authority makes everything worse.", tempting: "The reputation is in danger.", when: "Right in no case." }
+  explanation: "Keep a table ready before anything happens: authority, customers, insurer, card brands, affected persons, with deadline and contact for each. On a Friday evening, nobody wants to look for contracts."
+  clues: ["FIRST", "external reports"]
+  misconception: internal-vs-external-reporting
+  refs: [comptia-sy0-701]
+- id: q-5.4-038
+  topics: [5.4/compliance-reporting]
+  lesson: 5.4-compliance#compliance-reporting
+  style: comparison
+  difficulty: 2
+  seconds: 60
+  stem: "Which report is EXTERNAL compliance reporting?"
+  choices:
+    - { id: a, text: "The monthly list of open measures for the chief executive", why: "This list stays inside the company.", tempting: "It is an official report.", when: "Right as an example of internal reporting." }
+    - { id: b, text: "The note of the audit department for the audit committee", why: "The committee belongs to the company's board.", tempting: "It is about audits.", when: "Right as an example of internal reporting." }
+    - { id: c, text: "The yearly proof to the card brands that PCI DSS is fulfilled", correct: true, why: "It goes to somebody outside, who demands it." }
+    - { id: d, text: "The dashboard of missing training on the intranet page", why: "Only the company's own employees see it.", tempting: "It shows whether duties are fulfilled.", when: "Right as an example of internal reporting." }
+  explanation: "Look at the recipient. External reports go to authorities, customers, partners or card brands. Their form and date are usually prescribed, and false statements have consequences."
+  clues: ["EXTERNAL"]
+  misconception: internal-vs-external-reporting
+  refs: [comptia-sy0-701]
+- id: q-5.4-039
+  topics: [5.4/consequences-of-non-compliance/loss-of-license]
+  lesson: 5.4-compliance#loss-of-license
+  style: scenario
+  difficulty: 3
+  seconds: 70
+  stem: "A small pharmacy ignores the rules for protecting prescriptions for years. Which consequence would threaten its existence MOST directly?"
+  choices:
+    - { id: a, text: "A critical comment by a single customer on the internet", why: "It is unpleasant, and the pharmacy goes on working.", tempting: "Reputation matters to a small shop.", when: "Right as an example of reputational damage." }
+    - { id: b, text: "A letter with a request for a statement within four weeks", why: "This is an early step in the procedure.", tempting: "It comes from the authority.", when: "Right as a typical beginning." }
+    - { id: c, text: "An additional training for two of its employees", why: "It is a measure of improvement, and hardly a danger.", tempting: "It costs working time.", when: "Right as a result of a small finding." }
+    - { id: d, text: "The loss of its permission to sell medicines", correct: true, why: "Without the permission, the business ends on the same day." }
+  explanation: "Money can be earned again, a permission cannot. In regulated professions such as health care, banking and transport, the license is the strongest consequence, and it applies to people as well as to companies."
+  clues: ["existence", "permission"]
+  misconception: fines-only
+  refs: [comptia-sy0-701]
+- id: q-5.4-040
+  topics: [5.4/consequences-of-non-compliance/contractual-impacts]
+  lesson: 5.4-compliance#contractual-impacts
+  style: scenario
+  difficulty: 3
+  seconds: 70
+  stem: "A service provider reports an incident to its customer after nine days. The contract says 24 hours. No law was broken. What can follow?"
+  choices:
+    - { id: a, text: "Penalty, termination and claims by the customer", correct: true, why: "The contract itself was broken, and it contains the consequences." }
+    - { id: b, text: "Nothing, because no law was broken", why: "A contract binds without any special law.", tempting: "Laws are the best known duties.", when: "Right in no case." }
+    - { id: c, text: "A prison sentence for the provider's service desk", why: "A late report under a contract is not a crime of the service desk.", tempting: "The incident was serious.", when: "Right in no case." }
+    - { id: d, text: "The loss of the provider's domain name", why: "There is no connection between the contract and the domain.", tempting: "It would hurt the provider.", when: "Right in no case." }
+  explanation: "Non-compliance also concerns contracts. Consequences can be a reduced price, a penalty, claims for damage, or the end of the contract. Many providers lose more through this than through fines."
+  clues: ["The contract says 24 hours", "No law was broken"]
+  misconception: fines-only
+  refs: [comptia-sy0-701]
+- id: q-5.4-041
+  topics: [5.4/consequences-of-non-compliance/sanctions]
+  lesson: 5.4-compliance#sanctions
+  style: comparison
+  difficulty: 3
+  seconds: 70
+  stem: "What distinguishes a sanction from a fine?"
+  choices:
+    - { id: a, text: "A sanction is always smaller and less serious than a fine", why: "Restrictions can cost much more than the fine.", tempting: "The fine shows an amount.", when: "Right in no case." }
+    - { id: b, text: "A sanction restricts what the company may do, and a fine takes money", correct: true, why: "Examples are a ban on new customers or years of supervision." }
+    - { id: c, text: "A sanction applies only to countries, and a fine only to companies", why: "Authorities also impose sanctions on companies.", tempting: "Sanctions against countries are in the news.", when: "Right in no case." }
+    - { id: d, text: "A sanction is imposed by customers, and a fine by employees", why: "Neither group can impose them. Authorities do.", tempting: "Somebody has to impose them.", when: "Right in no case." }
+  explanation: "In questions, look at the effect. An amount is a fine. A ban, a condition or an order is a sanction. If the right to work in the profession is taken away, it is the loss of a license."
+  clues: ["distinguishes"]
+  misconception: fines-only
+  refs: [comptia-sy0-701]
+- id: q-5.4-042
+  topics: [5.4/consequences-of-non-compliance/reputational-damage]
+  lesson: 5.4-compliance#reputational-damage
+  style: log-interpretation
+  difficulty: 3
+  seconds: 80
+  scenario: "```\nMonth    New customers   Cancelled\nJan      420             60\nFeb      410             55     (data breach in the news on Feb 26)\nMar      150             390\nApr      170             310\n```"
+  stem: "Which consequence do these figures show?"
+  choices:
+    - { id: a, text: "A fine by the authority", why: "A fine would be a payment, and not a change in the number of customers.", tempting: "Both follow a breach.", when: "Right for an amount in the books." }
+    - { id: b, text: "A loss of the license", why: "The company still wins customers, so it is still working.", tempting: "The numbers fall strongly.", when: "Right if the business had been forbidden." }
+    - { id: c, text: "Reputational damage", correct: true, why: "Customers leave and new ones stay away, because they have lost their trust." }
+    - { id: d, text: "A sanction against new contracts", why: "New customers are still accepted, only fewer of them come.", tempting: "The number of new customers has dropped.", when: "Right if the authority had forbidden new customers." }
+  explanation: "Reputational damage is real money, although nobody sends a bill for it. It often lasts for years. Honest and early communication makes it smaller, and hiding the facts makes it larger."
+  clues: ["Cancelled 390", "in the news"]
+  misconception: fines-only
+  refs: [comptia-sy0-701]
+- id: q-5.4-043
+  topics: [5.4/compliance-monitoring/due-diligence-care]
+  lesson: 5.4-compliance#due-diligence-and-due-care
+  style: comparison
+  difficulty: 3
+  seconds: 70
+  scenario: "Statement 1: \"Before buying the cloud service, we examined its reports, its owners and its incidents.\"\nStatement 2: \"Since then, we patch every week, check the logs and train everybody.\""
+  stem: "Which terms fit?"
+  choices:
+    - { id: a, text: "1 is due care, and 2 is due diligence", why: "The two terms are swapped here.", tempting: "Both words sound like conscientious work.", when: "Right in the opposite order." }
+    - { id: b, text: "Both are attestation", why: "Nobody signs a binding statement here.", tempting: "Both sentences confirm something.", when: "Right if somebody certified them with a signature." }
+    - { id: c, text: "Both are external monitoring", why: "The company itself does both of these things.", tempting: "Examining sounds like monitoring.", when: "Right if outsiders examined the company." }
+    - { id: d, text: "1 is due diligence, and 2 is due care", correct: true, why: "Diligence is finding out before a decision, and care is acting reasonably every day." }
+  explanation: "A memory aid: diligence = do your research, care = do what is right. Courts ask for both after an incident: did you know what you were getting into, and did you act on it?"
+  clues: ["Before buying", "every week"]
+  misconception: due-care-vs-diligence
+  refs: [comptia-sy0-701]
+- id: q-5.4-044
+  topics: [5.4/compliance-monitoring/due-diligence-care]
+  lesson: 5.4-compliance#due-diligence-and-due-care
+  style: scenario
+  difficulty: 4
+  seconds: 90
+  stem: "A company knew from a scan in January that a server had a critical gap. It was exploited in June. Backups, training and policy were exemplary. Which accusation is MOST likely?"
+  choices:
+    - { id: a, text: "Missing due care, because the known gap was left open", correct: true, why: "A reasonable company acts on what it knows within a suitable time." }
+    - { id: b, text: "Missing due diligence, because no scan was carried out", why: "The scan did take place. This is why the company knew about the gap.", tempting: "The gap was not handled.", when: "Right if nobody had ever looked." }
+    - { id: c, text: "Missing training of the employees who work with the server", why: "The training was exemplary according to the case.", tempting: "People cause many incidents.", when: "Right in no case." }
+    - { id: d, text: "No accusation, because the other areas were exemplary", why: "One known and ignored gap is enough.", tempting: "Good work elsewhere counts as well.", when: "Right in no case." }
+  explanation: "Knowing and not acting is worse than not knowing. Every finding needs a decision: correct it, protect it differently, or accept the risk in writing with a reason. An open finding without a decision is evidence against you."
+  clues: ["knew", "January", "June"]
+  misconception: due-care-vs-diligence
+  refs: [comptia-sy0-701]
+- id: q-5.4-045
+  topics: [5.4/compliance-monitoring/attestation-and-acknowledgement]
+  lesson: 5.4-compliance#attestation-and-acknowledgement
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "You want to be able to prove that an employee knew the rule about private cloud storage. What is BEST?"
+  choices:
+    - { id: a, text: "A sentence about it in the minutes of a management meeting", why: "The employee never sees these minutes.", tempting: "It is in writing.", when: "Right in no case." }
+    - { id: b, text: "A signed acknowledgement with version and date, after a short training", correct: true, why: "It shows which text he received, when, and that it was explained." }
+    - { id: c, text: "A poster next to the coffee machine in every building", why: "Nobody can prove who has read it.", tempting: "Everybody passes by.", when: "Right as a reminder in addition." }
+    - { id: d, text: "The assumption that everybody knows such a rule anyway", why: "Assumptions do not help in a dispute.", tempting: "The rule seems obvious.", when: "Right in no case." }
+  explanation: "Acknowledgement answers \"did he know?\", and it needs a version and a date, because rules change. It does not prove that he understood. For this, add a few questions or an example from his work."
+  clues: ["prove", "knew"]
+  misconception: attestation-is-reading
+  refs: [comptia-sy0-701]
+- id: q-5.4-046
+  topics: [5.4/compliance-monitoring/attestation-and-acknowledgement]
+  lesson: 5.4-compliance#attestation-and-acknowledgement
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nQuarterly attestation \"All accounts in my team are correct\"\nManager A   opened 09:02:10   signed 09:02:14   214 accounts\nManager B   opened 10:15:00   signed 11:05:33    37 accounts, 4 removed\n```"
+  stem: "What do these entries suggest?"
+  choices:
+    - { id: a, text: "Manager B works too slowly and should be replaced", why: "Fifty minutes for 37 accounts with four corrections is careful work.", tempting: "He needed much more time.", when: "Right in no case." }
+    - { id: b, text: "Manager A has the better organized team", why: "The time shows only that he did not look at the list.", tempting: "No corrections were necessary.", when: "Right if somebody had checked before, with evidence." }
+    - { id: c, text: "Manager A signed without checking", correct: true, why: "Nobody can judge 214 accounts in four seconds." }
+    - { id: d, text: "Both have fulfilled the purpose of the attestation", why: "The purpose is a true statement, and A cannot know whether his is true.", tempting: "Both signatures are there.", when: "Right only for the form, not for the content." }
+  explanation: "A signature without checking is a risk for the person who signs, too. Short lists, only changed rights, and the question \"still needed?\" for each account make checking possible. Watch the time that people take."
+  clues: ["09:02:10", "09:02:14", "214"]
+  misconception: attestation-is-reading
+  refs: [comptia-sy0-701]
+- id: q-5.4-047
+  topics: [5.4/compliance-monitoring/internal-and-external]
+  lesson: 5.4-compliance#internal-and-external-monitoring
+  style: best-answer
+  difficulty: 3
+  seconds: 70
+  stem: "Why does a company monitor its compliance itself, although an external auditor comes every year?"
+  choices:
+    - { id: a, text: "The external auditor is allowed to examine only the internal reports", why: "He examines systems, records and people as well.", tempting: "He asks for the reports first.", when: "Right in no case." }
+    - { id: b, text: "Internal monitoring makes the external audit unnecessary", why: "Customers and authorities want an independent view.", tempting: "The company knows its systems better.", when: "Right where no external audit is prescribed." }
+    - { id: c, text: "Internal monitoring is cheaper, because it needs no staff", why: "Somebody has to do it, with time or with tools.", tempting: "The people are already employed.", when: "Right in no case." }
+    - { id: d, text: "It finds deviations between the audits and can correct them at once", correct: true, why: "Eleven months without looking are enough for many gaps." }
+  explanation: "External audits are a picture, and internal monitoring is a film. Both belong together: one gives independence, the other gives speed. Whoever looks only once a year cleans up only once a year."
+  clues: ["every year", "itself"]
+  misconception: compliant-means-secure
+  refs: [comptia-sy0-701]
+- id: q-5.4-048
+  topics: [5.4/compliance-monitoring/automation]
+  lesson: 5.4-compliance#automation
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nAutomated check \"disk encryption active\"\nLaptops in the check     612\nLaptops in the inventory 655\nResult                   612 of 612 compliant, 100%\n```"
+  stem: "What is wrong with the 100%?"
+  choices:
+    - { id: a, text: "43 laptops are not included in the check", correct: true, why: "They are in the inventory, and nobody knows whether they are encrypted." }
+    - { id: b, text: "Disk encryption cannot be checked automatically", why: "This is one of the easiest checks to automate.", tempting: "It concerns a setting deep in the system.", when: "Right in no case." }
+    - { id: c, text: "100% is impossible for any security check", why: "It is possible for a clear setting on the examined devices.", tempting: "Perfect numbers arouse suspicion.", when: "Right in no case." }
+    - { id: d, text: "The inventory contains 43 devices too many for certain", why: "Perhaps, but nobody has checked it yet.", tempting: "Old devices often remain on lists.", when: "Right if the 43 have demonstrably been disposed of." }
+  explanation: "Automation answers only for what it sees. Always compare the number of examined devices with the inventory. The missing ones are often exactly those that have been unattended for months."
+  clues: ["612", "655"]
+  misconception: compliant-means-secure
+  refs: [comptia-sy0-701]
+- id: q-5.4-049
+  topics: [5.4/privacy/data-subject]
+  lesson: 5.4-privacy#data-subject
+  style: comparison
+  difficulty: 2
+  seconds: 60
+  scenario: "In a hotel, guest Mara Lindqvist gives her passport to the receptionist. The hotel stores a copy with a cloud provider."
+  stem: "Who is who?"
+  choices:
+    - { id: a, text: "The receptionist is the data subject, the hotel the processor, the provider the controller", why: "The passport is not about the receptionist, and the hotel makes the decisions.", tempting: "All three terms are used.", when: "Right in no case." }
+    - { id: b, text: "The guest is the data subject, the hotel the controller, the provider the processor", correct: true, why: "The data is about her, the hotel decides on the purpose, and the provider stores it on its behalf." }
+    - { id: c, text: "The hotel is the data subject, the guest the controller, the provider the owner of the data", why: "A company is not a data subject, and the guest does not decide on the hotel's storage.", tempting: "The guest hands over the data.", when: "Right in no case." }
+    - { id: d, text: "The provider is the controller, because the copy is stored on its servers and disks", why: "Storage does not decide. The purpose does.", tempting: "It has the data physically.", when: "Right if the provider used the data for its own purposes." }
+  explanation: "Three questions help: Who is it about? Who decides why it is stored? Who works on the order of the other? The place of the server does not matter for these roles."
+  clues: ["passport", "stores a copy"]
+  misconception: data-subject-is-employee
+  refs: [comptia-sy0-701]
+- id: q-5.4-050
+  topics: [5.4/privacy/data-subject]
+  lesson: 5.4-privacy#data-subject
+  style: next-action
+  difficulty: 3
+  seconds: 70
+  stem: "A customer writes: \"Which data do you have about me? Please send me a copy.\" The request looks genuine. What is the right order?"
+  choices:
+    - { id: a, text: "Send everything at once and check the identity afterwards", why: "The data would be with a stranger before anybody noticed.", tempting: "Quick service is friendly.", when: "Right in no case." }
+    - { id: b, text: "Delete all the data and confirm the deletion to the customer", why: "She asked for a copy, and not for a deletion.", tempting: "Without data, there is no problem.", when: "Right after a justified request for deletion." }
+    - { id: c, text: "Check the identity, collect the data, answer within the legal period", correct: true, why: "Without a check, a stranger could receive the data by means of such a request." }
+    - { id: d, text: "Wait until she asks a second time, since many requests are jokes", why: "The period begins with the first request.", tempting: "It saves work and time.", when: "Right in no case." }
+  explanation: "Rights of data subjects include access, correction and deletion. Each request needs a check of identity that fits the risk, a date, and an answer. A data inventory turns this into minutes instead of weeks."
+  clues: ["Which data", "right order"]
+  misconception: forgotten-is-absolute
+  refs: [comptia-sy0-701]
+- id: q-5.4-051
+  topics: [5.4/privacy/right-to-be-forgotten]
+  lesson: 5.4-privacy#right-to-be-forgotten
+  style: scenario
+  difficulty: 4
+  seconds: 90
+  stem: "A customer demands the deletion of her data. The shop deletes the account, but must keep invoices for several years by tax law. What is the correct answer to her?"
+  choices:
+    - { id: a, text: "Everything is deleted, because her right stands above every other law", why: "Legal duties to keep records limit the right.", tempting: "Her request is justified.", when: "Right if no duty to keep records existed." }
+    - { id: b, text: "Nothing is deleted, because the invoices must be kept anyway", why: "The duty covers only the invoices, and not the account or the advertising profile.", tempting: "One part must stay.", when: "Right in no case." }
+    - { id: c, text: "The invoices are kept, and she is not told about it", why: "Hiding it breaks the duty to inform her.", tempting: "She might complain.", when: "Right in no case." }
+    - { id: d, text: "The account is deleted, and invoices are kept for the legal period only", correct: true, why: "The right has limits, and she is told about the limit and the reason." }
+  explanation: "Deletion is decided for each kind of data: which purpose, which duty, which period. Kept records get blocked for every other use and are deleted at the end of the period. Tell the person openly."
+  clues: ["invoices", "tax law"]
+  misconception: forgotten-is-absolute
+  refs: [comptia-sy0-701]
+- id: q-5.4-052
+  topics: [5.4/privacy/right-to-be-forgotten]
+  lesson: 5.4-privacy#right-to-be-forgotten
+  style: troubleshooting
+  difficulty: 3
+  seconds: 80
+  stem: "A person was deleted from the customer database a year ago. Today, she receives an advertising letter from the company. What is the MOST likely cause?"
+  choices:
+    - { id: a, text: "A copy of her data in another system was not deleted", correct: true, why: "Marketing lists, exports and providers often keep their own copies." }
+    - { id: b, text: "The deletion in the database expires automatically after one year", why: "Deleted records do not come back by themselves.", tempting: "A year has passed.", when: "Right in no case." }
+    - { id: c, text: "The post office stored her address and wrote to her", why: "The letter comes from the company.", tempting: "It delivers the letters.", when: "Right in no case." }
+    - { id: d, text: "She has registered again without noticing it", why: "This is possible, but much less likely than a forgotten copy.", tempting: "It would explain the letter.", when: "Right if a new account with a recent date exists." }
+  explanation: "Deletion must reach all the copies: other systems, exports, providers, and backups when they are restored. An inventory of data flows shows where they are. A small list of deleted ids helps after a restore."
+  clues: ["deleted", "advertising letter"]
+  misconception: forgotten-is-absolute
+  refs: [comptia-sy0-701]
+- id: q-5.4-053
+  topics: [5.4/privacy/data-inventory-and-retention]
+  lesson: 5.4-privacy#data-inventory-and-retention
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "An online shop keeps all orders since 2009 with names and addresses. Which measure lowers the damage of a future breach MOST?"
+  choices:
+    - { id: a, text: "Buy a faster database server for the old orders", why: "Speed does not make a breach smaller.", tempting: "The database has become large.", when: "Right for a problem with performance." }
+    - { id: b, text: "Delete what is older than the retention period", correct: true, why: "Data that no longer exists cannot be stolen." }
+    - { id: c, text: "Copy the old orders to a second location as well", why: "Now there are two places to steal from.", tempting: "Old data seems valuable.", when: "Right for data that has to be kept." }
+    - { id: d, text: "Tell the customers that their data is kept forever", why: "Openness does not reduce the damage.", tempting: "Informing people is a duty.", when: "Right in no case." }
+  explanation: "Retention periods protect twice: they fulfill privacy law, and they make every breach smaller. Set a period for each kind of data, with a reason, and let the deletion run automatically."
+  clues: ["since 2009", "lowers the damage"]
+  misconception: privacy-equals-security
+  refs: [comptia-sy0-701]
+- id: q-5.4-054
+  topics: [5.4/privacy/data-inventory-and-retention]
+  lesson: 5.4-privacy#data-inventory-and-retention
+  style: config-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nData             Purpose            Kept    Legal basis\nOrders           delivery, tax      8 y     tax law\nApplicants       hiring             6 m     consent\nVisitor camera   security           90 d    ?\nBirthday         \"maybe later\"      -       ?\n```"
+  stem: "Which entry violates the principle of collecting only what is needed?"
+  choices:
+    - { id: a, text: "Orders", why: "They have a purpose, a period and a basis.", tempting: "Eight years is the longest period.", when: "Right if the period were longer than the law demands." }
+    - { id: b, text: "Applicants", why: "They have a purpose, a short period and a basis.", tempting: "Applications contain a lot of personal data.", when: "Right if they were kept for years." }
+    - { id: c, text: "Birthday", correct: true, why: "There is no present purpose, no period and no basis. \"Maybe later\" is not a purpose." }
+    - { id: d, text: "Visitor camera", why: "It has a purpose and a period. Only the basis still has to be clarified.", tempting: "Something is missing here as well.", when: "Right as the second point that needs work." }
+  explanation: "Data minimization: collect for a clear purpose, keep only as long as needed. An inventory shows at a glance which rows have no answer. Every question mark is a task."
+  clues: ["\"maybe later\""]
+  misconception: privacy-equals-security
+  refs: [comptia-sy0-701]
+- id: q-5.4-055
+  topics: [5.4/privacy/controller-vs-processor]
+  lesson: 5.4-privacy#controller-and-processor
+  style: next-action
+  difficulty: 3
+  seconds: 80
+  stem: "A payroll provider wants to use its customers' salary data for a study about wages, which it will sell. What does this change?"
+  choices:
+    - { id: a, text: "Nothing, because the data is already stored on its own servers", why: "Storage gives no right to use it for other purposes.", tempting: "It has the data in the building.", when: "Right in no case." }
+    - { id: b, text: "The customers become processors of the payroll provider", why: "They still decide about their own payroll.", tempting: "The roles do change somehow.", when: "Right in no case." }
+    - { id: c, text: "The employees lose their rights, because the study is scientific", why: "Their rights remain, whatever the purpose is called.", tempting: "Science enjoys certain freedoms.", when: "Right in no case." }
+    - { id: d, text: "It would become a controller for this use and needs its own legal basis", correct: true, why: "Whoever decides on a new purpose is no longer only following orders." }
+  explanation: "A processor acts only on instructions. A new purpose of its own turns it into a controller, with all the duties. Usually, the contract forbids this, and only really anonymous data could change the answer."
+  clues: ["study", "sell"]
+  misconception: processor-has-no-duties
+  refs: [comptia-sy0-701]
+- id: q-5.4-056
+  topics: [5.4/privacy/controller-vs-processor]
+  lesson: 5.4-privacy#controller-and-processor
+  style: config-interpretation
+  difficulty: 3
+  seconds: 80
+  stem: "Which clause belongs in a contract between a controller and a processor?"
+  choices:
+    - { id: a, text: "\"The provider processes data only on documented instructions.\"", correct: true, why: "This is the core of the relationship between the two." }
+    - { id: b, text: "\"The provider decides freely what the data is used for.\"", why: "Then it would be a controller itself.", tempting: "It gives flexibility.", when: "Right in no case." }
+    - { id: c, text: "\"The customer gives up all the rights of the persons affected.\"", why: "Nobody can give up other people's rights.", tempting: "It would simplify the work.", when: "Right in no case." }
+    - { id: d, text: "\"The provider does not have to report any incidents.\"", why: "The controller needs the report to keep its own deadlines.", tempting: "Reports cause effort.", when: "Right in no case." }
+  explanation: "Such contracts contain: instructions, purpose, kinds of data, security, subcontractors, help with requests, reports of incidents, and deletion or return at the end. Without them, both sides are exposed."
+  clues: ["clause", "processor"]
+  misconception: processor-has-no-duties
+  refs: [comptia-sy0-701]
+- id: q-5.4-057
+  topics: [5.4/privacy/ownership]
+  lesson: 5.4-privacy#ownership
+  style: scenario
+  difficulty: 3
+  seconds: 70
+  stem: "A customer database contains wrong addresses, and three departments use it. Who has to decide which rules apply to its quality and access?"
+  choices:
+    - { id: a, text: "The administrator who creates the nightly backups", why: "He carries out rules and does not make them.", tempting: "He works with the database every day.", when: "Right for the technical implementation." }
+    - { id: b, text: "The data owner in the business", correct: true, why: "He is responsible for the meaning, the quality and the use of the data." }
+    - { id: c, text: "The cloud provider on whose servers the database runs", why: "It stores the data and does not know its meaning.", tempting: "It has the technical control.", when: "Right in no case." }
+    - { id: d, text: "Whichever department changes the database first", why: "Then three different rules would exist.", tempting: "Everybody uses it.", when: "Right in no case." }
+  explanation: "Without an owner, everybody uses the data and nobody cares for it. The owner comes from the business side. He decides on classification, access and period, and IT implements this as the custodian."
+  clues: ["Who has to decide"]
+  misconception: processor-has-no-duties
+  refs: [comptia-sy0-701]
+- id: q-5.4-058
+  topics: [5.4/privacy/legal-implications/global]
+  lesson: 5.4-privacy#global
+  style: scenario
+  difficulty: 4
+  seconds: 90
+  stem: "A US company with a US server lets a team in a third country view records of customers from the EU. The files never leave the server. What applies?"
+  choices:
+    - { id: a, text: "Nothing applies, because the files remain on the server in the USA", why: "The place of storage is only one part of the question.", tempting: "No file is copied.", when: "Right in no case." }
+    - { id: b, text: "Only the law of the third country applies to the records", why: "The customers keep the protection of their own law.", tempting: "The team sits there.", when: "Right in no case." }
+    - { id: c, text: "Viewing from abroad can count as a transfer and needs a legal basis", correct: true, why: "For the law, access from a country matters, and not only the place of the disk." }
+    - { id: d, text: "The encryption of the connection replaces every legal question", why: "Encryption is a security measure and not a permission.", tempting: "The data is protected on its way.", when: "Right in no case." }
+  explanation: "International access raises legal questions: where the persons live, where the company sits, from where the data is seen. Technicians should name such access, and lawyers should clarify it before the first login."
+  clues: ["view", "third country", "customers from the EU"]
+  misconception: privacy-equals-security
+  refs: [comptia-sy0-701]
+- id: q-5.4-059
+  topics: [5.4/privacy/legal-implications/national, 5.4/privacy/legal-implications/local-regional]
+  lesson: 5.4-privacy#national
+  style: comparison
+  difficulty: 3
+  seconds: 70
+  stem: "A company in Kansas has customers in many states. Its lawyer names a federal law for health data and laws of several states for reporting breaches. How do they relate?"
+  choices:
+    - { id: a, text: "The federal law always replaces every law of the states", why: "This is true only where the federal law says so.", tempting: "It applies to the whole country.", when: "Right for certain subjects that a federal law regulates alone." }
+    - { id: b, text: "Only the law of Kansas applies, because the company is there", why: "The residence of the customers often decides.", tempting: "The company pays its taxes there.", when: "Right if all the customers lived there." }
+    - { id: c, text: "The company may choose the law that is easiest to fulfill", why: "No company may choose which law applies to it.", tempting: "Several laws exist next to each other.", when: "Right in no case." }
+    - { id: d, text: "Both levels can apply at the same time", correct: true, why: "The federal law covers one kind of data, and state laws protect the residents of each state." }
+  explanation: "US privacy law is a patchwork by sector and by state. Make a table: which data, which residents, which law, which period. In practice, many companies follow the strictest period for everybody."
+  clues: ["federal law", "laws of several states"]
+  misconception: only-home-law
+  refs: [comptia-sy0-701]
+- id: q-5.4-060
+  topics: [5.4/privacy/legal-implications]
+  lesson: 5.4-privacy#legal-implications
+  style: best-answer
+  difficulty: 3
+  seconds: 70
+  stem: "What is the difference between privacy and security?"
+  choices:
+    - { id: a, text: "Privacy asks whether data may be used, and security protects it from unauthorized access", correct: true, why: "Perfectly protected data can still be used in a way that is not allowed." }
+    - { id: b, text: "Privacy concerns companies, and security concerns only private persons and their homes", why: "Both concern companies and persons.", tempting: "Privacy contains the word private.", when: "Right in no case." }
+    - { id: c, text: "There is none, since encrypted data automatically fulfills every privacy law that exists", why: "Encryption does not give a purpose or a consent.", tempting: "Encryption is important for both.", when: "Right in no case." }
+    - { id: d, text: "Security is prescribed by law, and privacy is only a recommendation by experts", why: "Privacy laws are binding and can be expensive.", tempting: "Security has many standards.", when: "Right in no case." }
+  explanation: "You need security for privacy, but it is not enough. Example: a shop protects its customers' data perfectly and sells it to advertisers without asking. Secure, and still a violation of privacy."
+  clues: ["difference"]
+  misconception: privacy-equals-security
+  refs: [comptia-sy0-701]

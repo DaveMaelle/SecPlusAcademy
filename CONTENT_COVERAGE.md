@@ -9,7 +9,7 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 | Topics taught | 797 / 797 (100%) |
 | Objectives with every topic taught | 28 / 28 (100%) |
 | Lessons | 92 (190,626 words) |
-| Practice questions | 1342 / 2000 (67%) |
+| Practice questions | 1493 / 2000 (75%) |
 | Flashcards | 1032 / 800 (129%) |
 | Performance-based questions | 61 / 100 (61%) |
 | Laboratories | 38 / 50 (76%) |
@@ -40,12 +40,12 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 | 4.7 Explain the importance of automation and orchestration related to secure operations. | 13 | validated | 24/24 | 40 | 28 | 1 | 1 |
 | 4.8 Explain appropriate incident response activities. | 13 | validated | 21/21 | 44 | 29 | 3 | 2 |
 | 4.9 Given a scenario, use data sources to support an investigation. | 13 | validated | 13/13 | 34 | 23 | 2 | 1 |
-| 5.1 Summarize elements of effective security governance. | 14 | validated | 36/36 | 46 | 41 | 2 | 1 |
-| 5.2 Explain elements of the risk management process. | 14 | validated | 38/38 | 51 | 49 | 2 | 2 |
-| 5.3 Explain the processes associated with third-party risk assessment and management. | 15 | validated | 20/20 | 34 | 31 | 2 | 1 |
-| 5.4 Summarize elements of effective security compliance. | 15 | validated | 24/24 | 35 | 31 | 2 | 1 |
-| 5.5 Explain types and purposes of audits and assessments. | 15 | validated | 21/21 | 29 | 26 | 1 | 1 |
-| 5.6 Given a scenario, implement security awareness practices. | 16 | validated | 22/22 | 34 | 31 | 1 | 1 |
+| 5.1 Summarize elements of effective security governance. | 14 | validated | 36/36 | 73 | 41 | 2 | 1 |
+| 5.2 Explain elements of the risk management process. | 14 | validated | 38/38 | 77 | 49 | 2 | 2 |
+| 5.3 Explain the processes associated with third-party risk assessment and management. | 15 | validated | 20/20 | 59 | 31 | 2 | 1 |
+| 5.4 Summarize elements of effective security compliance. | 15 | validated | 24/24 | 60 | 31 | 2 | 1 |
+| 5.5 Explain types and purposes of audits and assessments. | 15 | validated | 21/21 | 56 | 26 | 1 | 1 |
+| 5.6 Given a scenario, implement security awareness practices. | 16 | validated | 22/22 | 55 | 31 | 1 | 1 |
 
 ## Topics not taught yet
 
