@@ -23,8 +23,8 @@
   stem: "Due diligence shows that a young vendor has excellent security, but money for only seven more months. Why does this belong in a security assessment?"
   choices:
     - { id: a, text: "If the vendor closes, the service and the data are at risk", correct: true, why: "Availability is part of security, and somebody has to be able to return the data." }
-    - { id: b, text: "A vendor without money always sells customer data", why: "This is an accusation without evidence.", tempting: "Money problems create temptation.", when: "Right in no case." }
-    - { id: c, text: "Financial facts are required by every privacy law", why: "Privacy laws ask about data protection and not about bank accounts.", tempting: "Laws ask for careful selection.", when: "Right in no case." }
+    - { id: b, text: "A vendor without money may not sign any contracts", why: "He may, as long as he is not insolvent.", tempting: "Legal questions do arise with insolvency.", when: "It fits a vendor in insolvency proceedings." }
+    - { id: c, text: "The purchase price will rise after seven months", why: "It is possible, but the end of the service is the greater danger.", tempting: "Vendors in need do raise prices.", when: "It fits the negotiation of a fixed price." }
     - { id: d, text: "It does not belong there, because only technology counts", why: "The best technology is useless when nobody operates it any more.", tempting: "Security teams look at systems.", when: "Right for a purely technical test." }
   explanation: "Due diligence looks at money, reputation, legal matters and security. A risky vendor can still be chosen if there is a plan for the end: export of the data, a second provider, source code in escrow."
   clues: ["seven more months", "excellent security"]
@@ -71,8 +71,8 @@
   seconds: 70
   stem: "A contract without a right to audit runs for two more years. After reports about gaps at the vendor, the customer wants certainty. What is the BEST next step?"
   choices:
-    - { id: a, text: "Send testers against the vendor's systems without asking", why: "Without permission, this would be an attack and could be a crime.", tempting: "The customer's own data is there.", when: "Right in no case." }
-    - { id: b, text: "Wait for two years, since nothing can be done", why: "Vendors often share reports voluntarily, in order to keep the customer.", tempting: "The contract gives no right.", when: "Right in no case." }
+    - { id: a, text: "Commission an own penetration test of the vendor's systems", why: "Without his permission, it would be an attack.", tempting: "It would bring certainty.", when: "It fits after the vendor has agreed in writing." }
+    - { id: b, text: "Rely on the vendor's promise by phone that everything is fine", why: "A promise is not proof, and nobody could check it later.", tempting: "It is quick and costs nothing.", when: "It fits as the first contact, before a written request." }
     - { id: c, text: "Stop paying until the vendor permits an audit", why: "This would be a breach of the customer's own contract.", tempting: "Money creates pressure.", when: "Right only if the contract permits it." }
     - { id: d, text: "Ask for a current independent report, and negotiate the clause for the renewal", correct: true, why: "The report brings facts now, and the clause solves the problem for later." }
   explanation: "Without a clause, there is no right, but there are still ways: independent reports, a meeting with the vendor's security team, references. Write the missing clause into the next contract, before signing."
@@ -88,9 +88,9 @@
   stem: "A vendor offers two documents: the summary of an internal audit with findings and dates of correction, and a brochure \"Our Security Promise\". Why is the first one worth more?"
   choices:
     - { id: a, text: "It shows that weaknesses are looked for and corrected", correct: true, why: "Findings with dates prove a working process, even if they are not flattering." }
-    - { id: b, text: "It proves that the vendor has no weaknesses left at present", why: "It names weaknesses, and new ones can exist today.", tempting: "All the findings have been corrected.", when: "Right in no case." }
+    - { id: b, text: "It proves that the vendor is certified", why: "An internal audit is not a certificate.", tempting: "Audits often lead to certificates.", when: "It fits a certificate by an accredited body." }
     - { id: c, text: "It was written by neutral auditors from outside the company", why: "It is an internal audit, so the vendor's own employees did it.", tempting: "It is an audit report.", when: "Right for a report by a third party." }
-    - { id: d, text: "A brochure is forbidden as part of a vendor assessment", why: "Nobody forbids it. It simply contains no evidence.", tempting: "Advertising is not neutral.", when: "Right in no case." }
+    - { id: d, text: "It is longer and more detailed", why: "The number of pages does not matter. Its content does.", tempting: "More details seem more honest.", when: "It fits only if the details are about controls and gaps." }
   explanation: "An internal audit is weaker than an independent one, and much stronger than a promise. Reports with findings are more believable than reports without any. Ask what happened after each finding."
   clues: ["findings and dates of correction"]
   misconception: questionnaire-is-proof
@@ -120,8 +120,8 @@
   seconds: 90
   stem: "Three of your five most important services run at different vendors. A supply chain analysis shows that all three use the same cloud region. What is the MAIN insight?"
   choices:
-    - { id: a, text: "Three vendors in one region make attacks impossible", why: "The number of customers does not prevent anything.", tempting: "Large providers have good security.", when: "Right in no case." }
-    - { id: b, text: "The three vendors work together against your interests secretly", why: "Sharing a cloud region is common and proves no agreement.", tempting: "They have something in common.", when: "Right in no case." }
+    - { id: a, text: "The three vendors should be combined into one", why: "One single vendor would make the dependence greater.", tempting: "Fewer vendors are easier to manage.", when: "It fits a question about effort and costs." }
+    - { id: b, text: "The region is secure, because three vendors trust it", why: "Popularity does not protect against a failure.", tempting: "Three vendors have chosen it independently.", when: "It fits a statement about its reputation." }
     - { id: c, text: "One failure there would stop all three services at once", correct: true, why: "The vendors look independent, and they share a common point of failure." }
     - { id: d, text: "You need three more vendors for the same three services", why: "They could sit in the same region again. The common point has to be known first.", tempting: "More vendors sound like more safety.", when: "Right if they demonstrably use a different region." }
   explanation: "Analysis of the supply chain looks behind the direct vendor: who delivers to whom? Shared dependencies stay invisible in single assessments. Ask vendors about their providers, regions and most important components."
@@ -153,9 +153,9 @@
   stem: "You want to test a vendor's customer portal, which contains your data. The portal runs at a cloud provider. Whose permission is needed?"
   choices:
     - { id: a, text: "The vendor's, and compliance with the cloud provider's rules", correct: true, why: "The portal belongs to the vendor, and the platform below it has its own conditions." }
-    - { id: b, text: "Nobody's, because it is about your own data", why: "The data is yours, but the systems are not.", tempting: "The owner of the data has rights.", when: "Right in no case." }
+    - { id: b, text: "The cloud provider's alone, because the servers belong to him", why: "The application belongs to the vendor, so he has to agree.", tempting: "The provider does have rules for tests.", when: "It fits a test of one's own application at this provider." }
     - { id: c, text: "Only your own management's permission in writing", why: "Your management cannot allow an attack on systems of others.", tempting: "Tests need approval from above.", when: "Right for tests of your own systems." }
-    - { id: d, text: "Only the police's permission, since a test resembles an attack", why: "The police do not give such permissions.", tempting: "Attacks are a crime.", when: "Right in no case." }
+    - { id: d, text: "The data protection authority's, because personal data is affected", why: "An authority does not approve such tests.", tempting: "Personal data does need protection.", when: "It fits a notification after a breach." }
   explanation: "The owner of each system must agree, in writing, before the first packet. For cloud platforms, read the provider's rules for tests. Your contract with the vendor should already say how such tests are requested."
   clues: ["Whose permission", "vendor's customer portal"]
   misconception: pentest-without-rules
@@ -185,9 +185,9 @@
   stem: "What does a good SLA contain besides the promised value?"
   choices:
     - { id: a, text: "The names and addresses of all the provider's employees", why: "They are not needed, and they are personal data.", tempting: "You know who is responsible.", when: "Right only for a few contact persons." }
-    - { id: b, text: "A guarantee that the service will never fail during the term", why: "Nobody can promise this honestly.", tempting: "It would be the best for the customer.", when: "Right in no case." }
+    - { id: b, text: "A list of all the provider's other customers", why: "It is confidential, and it does not help with the measurement.", tempting: "References create trust.", when: "It fits the selection of a provider." }
     - { id: c, text: "How it is measured, and what happens if it is missed", correct: true, why: "Without these two, nobody can prove a violation or derive a consequence from it." }
-    - { id: d, text: "The source code of the provider's monitoring system", why: "The method matters, and not the program.", tempting: "It would create transparency.", when: "Right in no case." }
+    - { id: d, text: "The technical design of the provider's data center", why: "The result matters, and not how it is achieved.", tempting: "The design does influence the availability.", when: "It fits a technical check before the contract." }
   explanation: "Value, method, period, exceptions such as announced maintenance, and consequence belong together. Also ask who measures. If only the provider does, an independent measurement of your own is useful."
   clues: ["besides the promised value"]
   misconception: sla-prevents-failure
@@ -233,10 +233,10 @@
   scenario: "```\nSOW 7: \"Provider migrates the mail system to the cloud.\"\nDone.  Old mail server still running, reachable from the internet,\n       without updates for 5 months.\n```"
   stem: "What was missing in the SOW?"
   choices:
-    - { id: a, text: "A sentence saying that the provider has to work carefully", why: "Such a sentence can hardly be examined.", tempting: "Careless work seems to be the cause.", when: "Right in no case." }
+    - { id: a, text: "A date for the start of the migration", why: "The migration was carried out. The end of the old server is missing.", tempting: "Dates belong in every SOW.", when: "It fits a project that did not begin in time." }
     - { id: b, text: "Switching off the old server as a task with acceptance", correct: true, why: "Nobody was ordered to do it, so nobody did, and nobody noticed." }
     - { id: c, text: "The number of mailboxes in the old mail system", why: "It helps with the price and does not switch off a server.", tempting: "Exact numbers belong in an SOW.", when: "Right for calculating the effort." }
-    - { id: d, text: "A higher price, so that the provider does more than agreed", why: "Money does not replace a described task.", tempting: "More money buys more effort.", when: "Right in no case." }
+    - { id: d, text: "A clause about secrecy", why: "It would not have switched off the server.", tempting: "The mails are confidential.", when: "It fits an NDA." }
   explanation: "An SOW describes the end state: what runs, what is gone, who checks it. Cleaning up is part of every migration: old servers, accounts, firewall rules, DNS entries. What is not written down stays behind."
   clues: ["still running", "Done"]
   misconception: msa-vs-sow
@@ -249,10 +249,10 @@
   seconds: 60
   stem: "What does a non-disclosure agreement do, and what does it NOT do?"
   choices:
-    - { id: a, text: "It encrypts the exchanged files, but does not oblige anybody", why: "It is a contract, and it does not encrypt anything.", tempting: "It is about protection of information.", when: "Right in no case." }
-    - { id: b, text: "It prevents every leak, but applies only to employees of the company", why: "No paper prevents leaks, and vendors often sign one too.", tempting: "Employees often sign it.", when: "Right in no case." }
+    - { id: a, text: "It sets the price, but not the quality of the service", why: "An NDA contains neither of them.", tempting: "It is one of several contracts.", when: "It fits an offer without a service level." }
+    - { id: b, text: "It protects the data by encryption, but not on paper", why: "An NDA is a contract and not a technical method.", tempting: "Confidentiality is also the goal of encryption.", when: "It fits the encryption of files." }
     - { id: c, text: "It obliges people to keep secrets, but it does not prevent a leak technically", correct: true, why: "A signature creates a duty and consequences, and it does not protect any file." }
-    - { id: d, text: "It gives the vendor a right to audit your company every year", why: "Rights to audit stand in other clauses.", tempting: "It is signed at the same time.", when: "Right in no case." }
+    - { id: d, text: "It gives a right to audit, but no right to terminate", why: "Both belong in other contracts.", tempting: "Rights are regulated in contracts.", when: "It fits a comparison between two clauses of an MSA." }
   explanation: "An NDA is an administrative and deterrent control. Combine it with technical ones: give only the necessary documents, with rights that expire. Sign it before the first secret is shown, and not afterwards."
   clues: ["NOT", "non-disclosure"]
   misconception: certificate-is-enough
@@ -314,10 +314,10 @@
   seconds: 80
   stem: "A company sends all 140 vendors the same questionnaire with 260 questions. Few answers arrive, and nobody reads them. What is the BEST improvement?"
   choices:
-    - { id: a, text: "Add 100 questions, so that nothing is forgotten any more", why: "Even fewer vendors would answer, and even less would be read.", tempting: "More questions, more knowledge.", when: "Right in no case." }
-    - { id: b, text: "Stop all the vendor assessments, since they lead to nothing", why: "The risk stays, and only the knowledge about it disappears.", tempting: "The effort is wasted today.", when: "Right in no case." }
+    - { id: a, text: "Send a reminder every week, until all 260 answers are there", why: "Nobody reads the answers anyway.", tempting: "More answers seem to be more security.", when: "It fits a few vendors with a high risk." }
+    - { id: b, text: "Reduce the questionnaire to 10 questions for all the vendors", why: "It would be too little for vendors with a high risk.", tempting: "It lowers the effort for everybody.", when: "It fits vendors with a low risk." }
     - { id: c, text: "Fit the number of questions to the vendor's risk", correct: true, why: "The caterer gets five questions, and the data center gets many, with evidence." }
-    - { id: d, text: "Accept every vendor who answers within one week", why: "Speed says nothing about security.", tempting: "It rewards cooperation.", when: "Right in no case." }
+    - { id: d, text: "Buy a tool that sorts the answers", why: "It helps with the reading, but the wrong questions would remain.", tempting: "140 × 260 answers are a lot.", when: "It fits after the questions have been adjusted." }
   explanation: "Sort the vendors into classes first: data, access, importance. For most, a few questions are enough. The time saved goes into the ten vendors that could really harm you, and into reading their answers."
   clues: ["same questionnaire", "140 vendors"]
   misconception: questionnaire-is-proof
@@ -330,9 +330,9 @@
   seconds: 70
   stem: "A vendor answers the question \"Do you encrypt customer data?\" with \"Yes\". Which follow-up question brings the MOST clarity?"
   choices:
-    - { id: a, text: "\"Are you completely sure that your answer is really correct?\"", why: "The answer will be \"yes\" again.", tempting: "Doubt is healthy.", when: "Right in no case." }
-    - { id: b, text: "\"Do you also encrypt the data of your other customers?\"", why: "This is none of your business and does not help you.", tempting: "It shows the vendor's habits.", when: "Right in no case." }
-    - { id: c, text: "\"Would you say that your encryption is modern and strong?\"", why: "It asks for an opinion and suggests the answer.", tempting: "It is about quality.", when: "Right in no case." }
+    - { id: a, text: "\"Since when have you been encrypting it?\"", why: "The time says little about how well it is protected.", tempting: "Experience is a good sign.", when: "It fits the question whether old backups are encrypted." }
+    - { id: b, text: "\"Do you encrypt the data of all the customers in the same way?\"", why: "It is interesting, but does not say how.", tempting: "Differences between customers would be conspicuous.", when: "It fits a question about the separation of customers." }
+    - { id: c, text: "\"Can you confirm this in writing?\"", why: "A written \"Yes\" is still only a \"Yes\".", tempting: "Written answers are more binding.", when: "It fits as an addition, after the details are clear." }
     - { id: d, text: "\"Where, with which method, and who manages the keys?\"", correct: true, why: "It forces concrete facts that can be compared with evidence." }
   explanation: "Yes-or-no questions get a yes. Questions with how, where, who and since when need knowledge. Ask for one piece of evidence for each important answer, for example a screenshot of the setting or a page of the audit report."
   clues: ["MOST clarity"]
@@ -366,8 +366,8 @@
   choices:
     - { id: a, text: "He attacks it briefly, because the result will interest the client", why: "Outside the scope, he has no permission at all.", tempting: "The client wants to know weaknesses.", when: "Right after a written extension of the scope." }
     - { id: b, text: "He leaves it alone and asks the contact person", correct: true, why: "Only the client can extend the scope, and he should learn about the server." }
-    - { id: c, text: "He ignores it and does not mention it to anybody", why: "The client loses important information.", tempting: "It does not belong to the order.", when: "Right in no case." }
-    - { id: d, text: "He attacks it after the test, in his own free time", why: "This would be a crime without any order.", tempting: "Then it is not part of the project.", when: "Right in no case." }
+    - { id: c, text: "He mentions it only in the final report, some weeks later", why: "The gap would be open until then, and the client could extend the scope now.", tempting: "The report is the place for results.", when: "It fits a small observation without urgency." }
+    - { id: d, text: "He scans it only lightly, without attacking it", why: "Even a scan outside the scope is not permitted.", tempting: "A light scan seems harmless.", when: "It fits a server that lies within the scope." }
   explanation: "The scope protects both sides. Notes about things outside are welcome, attacks are not. A quick call can turn the observation into a written extension within an hour."
   clues: ["outside the scope"]
   misconception: pentest-without-rules
@@ -381,10 +381,10 @@
   scenario: "| | Vendor A | Vendor B |\n|---|---|---|\n| Price per year | $30,000 | $36,000 |\n| Data export at the end | not offered | included |\n| Report of incidents | \"as soon as possible\" | within 24 hours |"
   stem: "The data is important for the business. Which argument for B is the STRONGEST?"
   choices:
-    - { id: a, text: "B is more expensive, and expensive vendors are more secure", why: "The price alone proves nothing about security.", tempting: "Quality has its price.", when: "Right in no case." }
-    - { id: b, text: "A will certainly lose the data within the first year", why: "Nobody can know this in advance.", tempting: "Its offer has gaps.", when: "Right in no case." }
+    - { id: a, text: "B costs more and can therefore afford better security", why: "The price does not prove any security.", tempting: "Security does cost money.", when: "It fits no argument without further proof." }
+    - { id: b, text: "A cannot guarantee any availability", why: "Nothing in the table speaks of availability.", tempting: "A is weaker in two rows.", when: "It fits a comparison of two SLAs." }
     - { id: c, text: "You can leave B with your data and learn about incidents in time", correct: true, why: "These two points cannot be bought afterwards when they are needed." }
-    - { id: d, text: "B will never have an incident because it promises a report", why: "The report comes after an incident, so the vendor expects them too.", tempting: "It takes security seriously.", when: "Right in no case." }
+    - { id: d, text: "B has fewer incidents, because it reports them within 24 hours", why: "The period for the report says nothing about the number.", tempting: "Whoever reports quickly seems to be careful.", when: "It fits a comparison of the reported incidents over several years." }
   explanation: "Compare offers also by their end and by their worst day. \"As soon as possible\" is not a period. If A is preferred for other reasons, negotiate exactly these two points into the contract."
   clues: ["Data export", "within 24 hours"]
   misconception: certificate-is-enough
@@ -399,8 +399,8 @@
   stem: "Which documents belong to these four steps, in this order?"
   choices:
     - { id: a, text: "SLA, SOW, MSA, NDA", why: "The secret plans would be shown before anybody is obliged to keep silent.", tempting: "All four names are correct.", when: "Right in the opposite order of the steps." }
-    - { id: b, text: "NDA, SOW, MSA, SLA", why: "The project would come before the conditions that apply to it.", tempting: "Only two are swapped.", when: "Right in no case." }
-    - { id: c, text: "MOU, MSA, SOW, NDA", why: "A letter of intent does not protect the plans, and secrecy would come last.", tempting: "It begins with an understanding.", when: "Right in no case." }
+    - { id: b, text: "NDA, SOW, MSA, SLA", why: "The general conditions (MSA) come before the first single project (SOW).", tempting: "The first and the last are right.", when: "It fits if the project came before the general conditions." }
+    - { id: c, text: "MOU, MSA, SOW, SLA", why: "Network plans need a binding agreement about secrecy. A memorandum is only a declaration of intent.", tempting: "The last three are right.", when: "It fits if the first meeting were only about a general cooperation." }
     - { id: d, text: "NDA, MSA, SOW, SLA", correct: true, why: "Secrecy first, then general conditions, then the single job, then measurable service." }
   explanation: "Find the key word of each step: secret plans, general conditions for years, one project with a date, measurable time. This is how the four abbreviations are told apart in questions too."
   clues: ["Before the first meeting", "five years", "until June", "four hours"]

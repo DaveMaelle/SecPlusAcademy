@@ -24,10 +24,10 @@
   scenario: "A company discovers that a competitor uses its secret manufacturing process. The file with the description lay on a shared drive that all 210 employees could open."
   stem: "Why could legal protection fail?"
   choices:
-    - { id: a, text: "Processes can never be protected", why: "Manufacturing processes are typical trade secrets.", tempting: "They are not objects.", when: "It is not right." }
+    - { id: a, text: "Secret processes can be protected only by a patent", why: "Trade secrets can be protected without a patent, if they are really kept secret.", tempting: "A patent is the best-known protection.", when: "It fits an invention that has been published." }
     - { id: b, text: "The company did not protect it", correct: true, why: "Whoever does not treat something as secret can hardly claim it as a secret." }
     - { id: c, text: "The file was not encrypted with 256 bits", why: "The law does not demand a certain method.", tempting: "Encryption would have been a sign of care.", when: "It is right as one of several measures." }
-    - { id: d, text: "Only patents may be stolen", why: "No kind of intellectual property may be stolen.", tempting: "Patents are the best-known protection.", when: "It is not right." }
+    - { id: d, text: "The competitor has used the process for longer than a year", why: "Time alone does not decide. The missing protection does.", tempting: "Legal claims do have time limits.", when: "It fits a claim that is made much too late." }
   explanation: "Reasonable measures are access for a few, confidentiality agreements, marking and records. Classification therefore also has a legal effect."
   clues: ["'all 210 employees'"]
   misconception: trade-secret-vs-patent
@@ -59,8 +59,8 @@
   stem: "What should he do?"
   choices:
     - { id: a, text: "Delete them, because the period is over", why: "The hold has priority over the period.", tempting: "This is the normal rule.", when: "It is right without a legal hold." }
-    - { id: b, text: "Delete half of them", why: "The data concerned must be kept completely.", tempting: "It would be a compromise.", when: "It is not right in any case." }
-    - { id: c, text: "Move them to his private storage", why: "Legal information does not belong there.", tempting: "They would not be lost.", when: "It is not right in any case." }
+    - { id: b, text: "Delete them, and keep a list with their titles", why: "The content could be the evidence.", tempting: "A list shows what existed.", when: "It fits files whose deletion only has to be documented." }
+    - { id: c, text: "Encrypt them, and delete the key after the lawsuit", why: "Encryption is not necessary, and the decision about deletion comes later with the legal department.", tempting: "Destroying a key is a way of deleting.", when: "It fits the secure deletion of large amounts of data." }
     - { id: d, text: "Keep them until the hold is lifted", correct: true, why: "A legal hold suspends the normal deletion." }
   explanation: "Legal information has special rules: confidentiality between client and lawyer, proof that nothing was changed, and no deletion during a legal hold."
   clues: ["'legal hold'"]
@@ -94,8 +94,8 @@
   choices:
     - { id: a, text: "That is right, bar codes are encrypted", why: "A bar code is only a different way of writing.", tempting: "It looks like a secret writing.", when: "It is right if the content was encrypted beforehand." }
     - { id: b, text: "Any phone can read it", correct: true, why: "Not readable for people does not mean protected." }
-    - { id: c, text: "Bar codes contain no data", why: "They contain numbers or text that a scanner reads.", tempting: "They look like a pattern.", when: "It is not right." }
-    - { id: d, text: "Only the hospital's devices can read it", why: "The formats are public standards.", tempting: "The hospital uses special scanners.", when: "It is not right for ordinary bar codes." }
+    - { id: c, text: "That is right, a number alone is not personal data", why: "In the hospital, the number leads to the patient.", tempting: "It contains no name.", when: "It fits a random number that nobody can assign." }
+    - { id: d, text: "That is right, as long as the wristband stays in the hospital", why: "Visitors and other patients are in the hospital as well.", tempting: "Patients do take it off at home.", when: "It fits a sign inside a closed operating room." }
   explanation: "The same applies to base64, binary files and data packets. A program is all that is needed. Conversely, printed lists need protection as well."
   clues: ["'nobody can read that'"]
   misconception: unreadable-means-secret
@@ -142,9 +142,9 @@
   stem: "What is the difference between 'critical' and 'confidential'?"
   choices:
     - { id: a, text: "Critical: needed. Confidential: secret", correct: true, why: "The first is about availability, and the second about secrecy." }
-    - { id: b, text: "Critical is always more secret than confidential", why: "Critical data can even be public.", tempting: "Critical sounds more serious.", when: "It is not right." }
-    - { id: c, text: "Confidential applies only to authorities", why: "Companies use the same word for their own data.", tempting: "Authorities have schemes of their own.", when: "It is not right." }
-    - { id: d, text: "There is no difference", why: "Both can occur together, but they mean different things.", tempting: "Both demand protection.", when: "It is not right." }
+    - { id: b, text: "Critical: a legal duty. Confidential: a promise", why: "Both can come from laws or from contracts.", tempting: "Laws and contracts play a role in classification.", when: "It fits the distinction between regulated data and data under an agreement." }
+    - { id: c, text: "Critical: for authorities. Confidential: for companies", why: "Both words are used everywhere.", tempting: "Authorities do use their own levels.", when: "It fits levels such as Secret and Top Secret, which governments use." }
+    - { id: d, text: "Critical: technical data. Confidential: personal data", why: "Personal data can be critical, and technical data can be confidential.", tempting: "Many examples seem to fit.", when: "It fits a list of data types." }
   explanation: "Data can be both, for example the current order database with customer names. Then it needs measures for both: strict access, and copies with a tested restoration."
   clues: ["'difference'"]
   misconception: critical-vs-confidential
@@ -158,9 +158,9 @@
   scenario: "A company wants to introduce the highest level 'restricted'. In a first attempt, the departments mark 60% of all files with it."
   stem: "What is the main problem?"
   choices:
-    - { id: a, text: "The word is too long for the header", why: "The length of the word plays no role.", tempting: "Labels should be short.", when: "It is not right." }
+    - { id: a, text: "The departments have used different fonts for the mark", why: "The look of the mark does not change the meaning.", tempting: "A uniform look helps to recognize it.", when: "It fits the design of a template." }
     - { id: b, text: "Nobody takes the level seriously", correct: true, why: "The special effort can no longer be managed either." }
-    - { id: c, text: "Restricted files cannot be opened any more", why: "Authorized people can open them.", tempting: "Access is strongly limited.", when: "It is not right." }
+    - { id: c, text: "The files become too large through the mark", why: "A mark needs almost no space in a file.", tempting: "Metadata does need some space.", when: "It fits documents with large embedded pictures." }
     - { id: d, text: "Too little is marked", why: "The opposite is the case, far too much is marked.", tempting: "Something could have been forgotten.", when: "It is right at 0%." }
   explanation: "The highest level needs named people, individual approval and records. This is possible only for a small part. So help the departments with examples for each level."
   clues: ["'60%'"]
@@ -192,9 +192,9 @@
   scenario: "A colleague asks you for the home address and date of birth of an employee, because she wants to organize a surprise party."
   stem: "What is the BEST reaction?"
   choices:
-    - { id: a, text: "Give her both, because it is for something nice", why: "The purpose is not covered by the work.", tempting: "The intention is good.", when: "It is not right without the person's consent." }
-    - { id: b, text: "Put both on the intranet for everybody", why: "Then all employees would see it.", tempting: "It would save further questions.", when: "It is not right in any case." }
-    - { id: c, text: "Send her the entire personnel file", why: "It would be even more private data.", tempting: "It contains both.", when: "It is not right in any case." }
+    - { id: a, text: "Give her only the date, because a birthday is harmless", why: "The date of birth is personal data and is used for identity checks.", tempting: "A birthday is known to many colleagues.", when: "It fits if the employee herself has agreed." }
+    - { id: b, text: "Send both in an encrypted email", why: "The protection of the way does not make the disclosure right.", tempting: "Encryption is a sign of care.", when: "It fits a recipient who may have the data." }
+    - { id: c, text: "Ask the manager for approval, and then give her both", why: "A manager cannot decide about private data for a private purpose.", tempting: "Approval by a manager is a normal way.", when: "It fits a business purpose with a legal basis." }
     - { id: d, text: "Do not give it out: it is private data", correct: true, why: "The information was collected for the employment, and not for this." }
   explanation: "Private data is seen only by those who need it for their work. A friendly alternative: the personnel department asks the employee, or passes a card on."
   clues: ["'home address and date of birth'"]
@@ -210,8 +210,8 @@
   choices:
     - { id: a, text: "The owner of the data", correct: true, why: "He knows its value and the harm in case of loss." }
     - { id: b, text: "The network administrator", why: "He carries out the technical protection.", tempting: "He manages the storage.", when: "It is right for setting up the access rights." }
-    - { id: c, text: "The newest employee", why: "He does not know the value yet.", tempting: "He handles data as well.", when: "It is not right." }
-    - { id: d, text: "The manufacturer of the storage", why: "He does not know the content of the storage.", tempting: "The data is stored on his device.", when: "It is not right." }
+    - { id: c, text: "The data custodian who makes the backups", why: "He carries out the protection that the owner has chosen.", tempting: "He looks after the data every day.", when: "It fits the question who implements the controls." }
+    - { id: d, text: "The user who opens the data most often", why: "Users have to follow the classification.", tempting: "They know the content well.", when: "It fits as advice to the owner." }
   explanation: "The owner decides, IT carries it out, and everybody follows the rules. Few levels with clear rules and a visible label work better than many."
   clues: ["'decides'"]
   misconception: owner-vs-user
@@ -278,8 +278,8 @@
   choices:
     - { id: a, text: "Which laws apply to the copies there", correct: true, why: "Data is subject to the law of the country in which it is stored." }
     - { id: b, text: "Whether the backup is quick enough", why: "It is a technical question that comes later.", tempting: "Speed is important when restoring.", when: "It is right for the recovery time." }
-    - { id: c, text: "Which color the data center has", why: "This is of no importance at all.", tempting: "It is a feature of the place.", when: "It is not right." }
-    - { id: d, text: "Whether backups are necessary at all", why: "Nobody seriously doubts that they are necessary.", tempting: "They cause the problem here.", when: "It is not right." }
+    - { id: c, text: "Whether the provider gives a discount for this region", why: "The price is not the first question.", tempting: "Regions do have different prices.", when: "It fits a comparison of costs." }
+    - { id: d, text: "Whether the encryption keys were changed recently", why: "It matters for the protection, but not for the question which law applies.", tempting: "Keys are important for data abroad.", when: "It fits the technical check of the backups." }
   explanation: "Data sovereignty concerns copies, logs and support access as well, and not only the main database. The legal assessment is made by specialists, and IT provides the facts."
   clues: ["'in another country'"]
   misconception: region-choice-is-enough
@@ -292,10 +292,10 @@
   seconds: 60
   stem: "Which statement distinguishes data sovereignty and geolocation correctly?"
   choices:
-    - { id: a, text: "Both mean encryption of location data", why: "Neither of the two is encryption.", tempting: "Both have to do with places.", when: "It is not right." }
+    - { id: a, text: "One is about encryption, one about addresses", why: "Neither one is an encryption method.", tempting: "An address is used for finding a position.", when: "It fits the comparison between TLS and IP." }
     - { id: b, text: "One is about law, one about position", correct: true, why: "The first asks whose rules apply, and the second where something is." }
-    - { id: c, text: "Geolocation is a law, sovereignty a device", why: "It is the wrong way round, and also imprecise.", tempting: "Both words are often mentioned together.", when: "It is not right." }
-    - { id: d, text: "Sovereignty applies only to kings", why: "It means the validity of a country's laws here.", tempting: "The word comes from the exercise of power.", when: "It is not right in this context." }
+    - { id: c, text: "Both are about the place where the user is", why: "Sovereignty concerns the place and the law of the data.", tempting: "Geolocation does concern the user.", when: "It fits geolocation and geofencing." }
+    - { id: d, text: "Both are contracts between a customer and a provider", why: "A contract can mention both, but they are not contracts.", tempting: "Cloud contracts name regions.", when: "It fits a service-level agreement and a data processing agreement." }
   explanation: "Geolocation can help to comply with rules about places, for example by blocking access from certain countries. It is a clue and not proof, because VPNs change the apparent place."
   clues: ["'correctly'"]
   misconception: sovereignty-vs-geolocation
@@ -327,9 +327,9 @@
   stem: "Which statement about this measure is correct?"
   choices:
     - { id: a, text: "It helps, but a VPN gets around it", correct: true, why: "So it is one additional layer and not the only protection." }
-    - { id: b, text: "It makes a second factor unnecessary", why: "An attacker with a VPN in the USA would get in.", tempting: "It does reduce attacks.", when: "It is not right in any case." }
-    - { id: c, text: "It encrypts the data for foreign countries", why: "It only controls from where access is possible.", tempting: "Both protect data.", when: "It is not right." }
-    - { id: d, text: "It prevents employees from making mistakes", why: "Mistakes happen in the USA too.", tempting: "Fewer places are involved.", when: "It is not right." }
+    - { id: b, text: "It stops an employee's stolen password from being used", why: "It can still be used from an address in the USA or Canada.", tempting: "Many attacks do come from other countries.", when: "It fits a second factor that resists phishing." }
+    - { id: c, text: "It keeps the company's data inside the two countries", why: "It decides about logins and not about storage.", tempting: "Both are rules by country.", when: "It fits a rule for the region of the storage." }
+    - { id: d, text: "It makes logins from the two countries trustworthy", why: "An attacker can rent a server there.", tempting: "Employees do work there.", when: "It fits as one of several signals." }
   explanation: "For business trips, there is an exception with an end date. Geographic restrictions can also determine where data may be stored."
   clues: ["'except the USA and Canada'"]
   misconception: sovereignty-vs-geolocation
@@ -345,8 +345,8 @@
   choices:
     - { id: a, text: "Hashing makes the numbers too long", why: "The length is not the obstacle.", tempting: "A fingerprint is often longer than the number.", when: "It is right only as a minor aspect." }
     - { id: b, text: "The numbers cannot be recovered from a hash", correct: true, why: "For calling back, a reversible method is necessary." }
-    - { id: c, text: "Hashing is forbidden for numbers", why: "Numbers can be hashed like everything else.", tempting: "There are rules for personal data.", when: "It is not right." }
-    - { id: d, text: "The customers would have to remember the hash", why: "They have nothing to do with it.", tempting: "The number belongs to them.", when: "It is not right." }
+    - { id: c, text: "Two customers with the same number would get different hashes", why: "Without a salt, the same input gives the same hash, and this is not the point here.", tempting: "With a salt, this would happen.", when: "It fits a question about passwords with a salt." }
+    - { id: d, text: "The hash would have to be renewed each month", why: "A hash does not expire, and renewing it would not bring the numbers back.", tempting: "Keys and passwords are often renewed.", when: "It fits the rotation of keys." }
   explanation: "Encryption or tokenization fits here. In addition, hashes of telephone numbers can be found by trying them all, because there are only a few billion possibilities."
   clues: ["'call them back later'"]
   misconception: hashing-hides
@@ -445,9 +445,9 @@
   stem: "What is the benefit?"
   choices:
     - { id: a, text: "Whoever gets one database cannot assign the diagnoses", correct: true, why: "The harm of a break-in is limited." }
-    - { id: b, text: "The databases need no backups any more", why: "Each one of the databases still needs them.", tempting: "There are two of them.", when: "It is not right." }
+    - { id: b, text: "The clinic no longer needs to encrypt the two databases", why: "Encryption is still useful, for example against theft of a disk.", tempting: "Separation is a protection of its own.", when: "It fits data that has been made completely anonymous." }
     - { id: c, text: "Queries become quicker in every case", why: "Two queries usually take longer.", tempting: "Small databases are fast.", when: "It is right for other kinds of division." }
-    - { id: d, text: "The law no longer applies", why: "The data can still be assigned to people.", tempting: "The risk is lower.", when: "It is not right in this form." }
+    - { id: d, text: "The number allows the public to use the data for research", why: "The clinic can still assign the data, so it remains personal data.", tempting: "Research does use such numbers.", when: "It fits data whose assignment has been destroyed." }
   explanation: "This is segmentation according to the need for protection. The table that connects both is now the most sensitive part and needs the narrowest rights."
   clues: ["'connected only by a number'"]
   misconception: segmentation-vs-isolation

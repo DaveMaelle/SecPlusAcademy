@@ -6,8 +6,8 @@
   seconds: 90
   stem: "A purchasing department wants to order 50 cameras, because they are on sale until midnight. The security team is asked at 5 p.m. Which question decides MOST quickly whether they can be bought?"
   choices:
-    - { id: a, text: "What color are they?", why: "It has no influence on security.", tempting: "Appearance matters in shops.", when: "Right in no case." }
-    - { id: b, text: "Is there a larger discount for 100?", why: "More insecure devices make the problem greater.", tempting: "Purchasing asks this.", when: "Right in no case." }
+    - { id: a, text: "Which resolution do they have?", why: "It decides about the picture and not about security.", tempting: "It is the first thing on a data sheet.", when: "It fits the choice between two suitable models." }
+    - { id: b, text: "Is there a longer warranty for 100?", why: "A warranty covers broken devices, but not security gaps.", tempting: "A warranty sounds like support by the manufacturer.", when: "It fits the negotiation about the price." }
     - { id: c, text: "Can they be delivered tomorrow?", why: "Speed does not make them better.", tempting: "The offer ends today.", when: "Right for planning the installation." }
     - { id: d, text: "How long are there security updates?", correct: true, why: "Without updates, they would become a permanent risk." }
   explanation: "For the future: a short list of minimum requirements (updates, password change, encryption, no forced cloud) that purchasing can check itself. Then nobody has to be asked at 5 p.m."
@@ -24,8 +24,8 @@
   choices:
     - { id: a, text: "An owner, and switching it off for a trial after notice", correct: true, why: "Whoever needs it then reports, and becomes the owner." }
     - { id: b, text: "A backup, and copying it three times", why: "Nobody would know whose data that is.", tempting: "Backups do no harm.", when: "Right before the trial." }
-    - { id: c, text: "A new server, and copying everything", why: "The question of the owner would move along with it.", tempting: "Old servers cause warnings.", when: "Right in no case." }
-    - { id: d, text: "Patience, and waiting for the warnings to stop", why: "A neglected server is a way in.", tempting: "It is still running.", when: "Right in no case." }
+    - { id: c, text: "A newer server, and moving everything to it", why: "Nobody knows what has to be moved.", tempting: "Old servers often give warnings.", when: "It fits after an owner has decided that the service is needed." }
+    - { id: d, text: "A rule in the monitoring, and hiding the warnings", why: "The problem would remain, without anybody seeing it.", tempting: "It would end the disturbance.", when: "It fits a warning that has been proved to be harmless." }
   explanation: "Before the trial: look at who connects to it, make a backup, announce a date. And for the future: no system without an owner and an end date in the inventory."
   clues: ["It is not ours"]
   misconception: owner-vs-user
@@ -38,9 +38,9 @@
   seconds: 60
   stem: "A USB disk contains the photos of a company party and one file with the salaries of all employees. How is the disk to be classified?"
   choices:
-    - { id: a, text: "According to the number of files", why: "400 photos do not make the salary list harmless.", tempting: "The majority seems to decide.", when: "Right in no case." }
+    - { id: a, text: "According to the majority of the files", why: "One single file with salaries is enough to cause the harm.", tempting: "Nearly everything on it is harmless.", when: "It fits no data carrier with mixed content." }
     - { id: b, text: "According to the most sensitive file", correct: true, why: "One file is enough for the whole disk to need this protection." }
-    - { id: c, text: "According to its size", why: "Storage space does not say anything about content.", tempting: "Large disks hold a lot.", when: "Right in no case." }
+    - { id: c, text: "According to the owner of the disk", why: "The content decides and not the owner of the device.", tempting: "Owners do decide about the classification.", when: "It fits the question who has to set the level." }
     - { id: d, text: "Not at all, because it is private fun", why: "The salary list is company data.", tempting: "Photos are harmless.", when: "Right without this file." }
   explanation: "The better solution: separate them. Then the photos can be shared, and the salary list stays where it belongs. Data that is mixed always gets too much or too little protection."
   clues: ["one file with the salaries"]
@@ -58,8 +58,8 @@
   choices:
     - { id: a, text: "LT-0440", correct: true, why: "A laptop that has not been seen for seven months may be lost." }
     - { id: b, text: "The unknown device in the server room", correct: true, why: "Nobody knows who set it up, and what it does there." }
-    - { id: c, text: "LT-0441", why: "It is assigned and was active today.", tempting: "It is also in the list.", when: "Right in no case." }
-    - { id: d, text: "The color of the list", why: "It has no meaning for security.", tempting: "Lists should be clear.", when: "Right in no case." }
+    - { id: c, text: "LT-0441", why: "It was seen today, and its user is known.", tempting: "It stands in the same list.", when: "It fits if h.pike had left the company." }
+    - { id: d, text: "The scan, because it uses another format", why: "A MAC address is a normal result of a scan.", tempting: "The entry looks different from the others.", when: "It fits a question about merging data sources." }
     - { id: e, text: "The number of digits in the names", why: "The names follow the usual pattern.", tempting: "Deviations are interesting.", when: "Right for names that do not fit the pattern." }
   explanation: "Two directions of comparison: what is in the list but not there (loss)? What is there but not in the list (unknown)? Both once a month, automatically."
   clues: ["214 days", "not in inventory", "TWO"]
@@ -73,9 +73,9 @@
   seconds: 90
   stem: "For which data carrier is a strong magnet (degausser) useless?"
   choices:
-    - { id: a, text: "A magnetic tape", why: "Its data disappears in the magnetic field.", tempting: "Tapes seem outdated.", when: "Right in no case." }
-    - { id: b, text: "A hard disk with rotating platters", why: "It is also erased, and is usually unusable afterwards.", tempting: "It looks like an SSD.", when: "Right in no case." }
-    - { id: c, text: "A floppy disk", why: "A floppy disk is magnetic as well.", tempting: "Hardly anybody uses it any more.", when: "Right in no case." }
+    - { id: a, text: "An LTO backup tape", why: "It stores data magnetically, so a degausser works.", tempting: "Tapes are robust and used for archives.", when: "It fits a method that works only for optical disks." }
+    - { id: b, text: "A hard disk with rotating platters", why: "It stores data magnetically, so a degausser works.", tempting: "It is the best-known data carrier.", when: "It fits the question which one is useless after degaussing." }
+    - { id: c, text: "A bank card with a magnetic stripe", why: "The stripe loses its data in a strong magnetic field.", tempting: "The chip on the card is not affected.", when: "It fits the chip and not the stripe." }
     - { id: d, text: "An SSD", correct: true, why: "It stores data in memory chips, and not magnetically." }
   explanation: "For SSDs: cryptographic erase or the manufacturer's sanitize command, or shredding into very small pieces. Overwriting is unreliable, because the chip distributes data itself."
   clues: ["magnet", "useless"]
@@ -90,9 +90,9 @@
   stem: "A certificate of destruction says: \"40 hard disks, shredded.\" You had handed over 42. What do you do?"
   choices:
     - { id: a, text: "Clarify at once, with the serial numbers", correct: true, why: "Two disks with data could be somewhere." }
-    - { id: b, text: "File it, because 40 is almost 42", why: "Each single disk can contain thousands of data records.", tempting: "Small deviations occur.", when: "Right in no case." }
-    - { id: c, text: "Correct the number by hand", why: "This would be a falsification.", tempting: "The list would then be right.", when: "Right in no case." }
-    - { id: d, text: "Hand over two more next time", why: "It does not explain where the two are.", tempting: "The sum would be right.", when: "Right in no case." }
+    - { id: b, text: "File it, and note \"42\" on the certificate", why: "Then the document would claim something that nobody has checked.", tempting: "The number seems to be a slip.", when: "It fits after the provider has confirmed and corrected it." }
+    - { id: c, text: "Ask for a discount for the two missing disks", why: "The question is where the two disks are and not what they cost.", tempting: "The provider has delivered less than agreed.", when: "It fits a pure mistake in the invoice." }
+    - { id: d, text: "Hand over the two missing disks next time", why: "They have already left the company.", tempting: "It would close the gap in the numbers.", when: "It fits if the two disks are found in the company." }
   explanation: "A good certificate names each serial number, the method, date and person. Compare it on the same day, and until then regard the disks as lost: were they encrypted?"
   clues: ["40", "42"]
   misconception: certificate-as-formality

@@ -24,8 +24,8 @@
   scenario: "A new application cannot reach its server. The log of the firewall shows denied connections from 10.4.2.15 to 10.9.0.8, TCP 8443. The application is approved."
   stem: "Which rule should be added?"
   choices:
-    - { id: a, text: "permit any -> any, any", why: "It would make the firewall useless.", tempting: "The application would work at once.", when: "It is not suitable in production." }
-    - { id: b, text: "permit 10.4.0.0/16 -> 10.9.0.0/16, any", why: "Thousands of systems could reach all servers on all ports.", tempting: "It would also cover future applications.", when: "It is not suitable for a single application." }
+    - { id: a, text: "permit 10.4.2.15 -> any, TCP 8443", why: "The computer could then reach every other target on this port.", tempting: "It contains the right source and the right port.", when: "It fits a service that has many changing targets." }
+    - { id: b, text: "permit 10.4.0.0/16 -> 10.9.0.8, TCP 8443", why: "More than 65,000 addresses would get access, and one needs it.", tempting: "Later, more computers may need it.", when: "It fits if the application runs on many computers of this network." }
     - { id: c, text: "permit 10.4.2.15 -> 10.9.0.8, TCP 8443", correct: true, why: "It permits exactly what the log shows and what has been approved." }
     - { id: d, text: "permit 10.9.0.8 -> 10.4.2.15, TCP 8443", why: "The direction is wrong. The application opens the connection.", tempting: "Source and server are correct.", when: "It is right if the server opened the connection." }
   explanation: "The log delivers source, destination and port. A good rule repeats them exactly, stands at the right position, and has a comment with purpose, owner and change number."
@@ -92,9 +92,9 @@
   scenario: "The web server in the screened subnet needs data from an internal database (TCP 5432). The administrator considers four designs."
   stem: "Which one is BEST?"
   choices:
-    - { id: a, text: "Database in the screened subnet, directly beside the web server", why: "A takeover of the web server would lead directly to the database.", tempting: "The two would communicate without a firewall in between.", when: "It is not suitable for sensitive data." }
-    - { id: b, text: "Web server with a second network card in the internal network", why: "The server would bridge the two networks and bypass the firewall.", tempting: "It is fast and simple.", when: "It is not suitable for exposed servers." }
-    - { id: c, text: "Database reachable from the internet, with a login", why: "The database would be exposed to the entire world.", tempting: "The web server could be anywhere.", when: "It is not suitable for a database." }
+    - { id: a, text: "Database in the screened subnet, with a firewall on the server itself", why: "It would stand in the zone that attackers reach first.", tempting: "The way would be short, and a local firewall helps.", when: "It fits a small database that contains only public data." }
+    - { id: b, text: "Database internal, one rule from the web server to any port", why: "A compromised web server could then attack every service of the database server.", tempting: "The place is right.", when: "It fits only while somebody tests which ports are needed." }
+    - { id: c, text: "A copy of the whole database on the web server", why: "Whoever takes over the web server would have all the data.", tempting: "No connection to the inside would be needed.", when: "It fits a small extract that may be public." }
     - { id: d, text: "Database internal, one rule from the web server to TCP 5432", correct: true, why: "Only one source, one destination and one port cross the inner border." }
   explanation: "The web server has to be regarded as possibly taken over. The narrow rule limits what an attacker can reach. The rights of the web application in the database have to be minimal as well."
   clues: ["'needs data from an internal database'"]
@@ -432,8 +432,8 @@
   scenario: "An administrator moves SSH from port 22 to port 50022. He now considers it unnecessary to disable password logins."
   stem: "Which assessment is right?"
   choices:
-    - { id: a, text: "The new port replaces key-based logins, because nobody can find it", why: "A port scan finds it within a short time.", tempting: "The log becomes much quieter.", when: "It is not right for any service." }
-    - { id: b, text: "The new port is forbidden by the standard", why: "The port can be chosen freely.", tempting: "Port 22 is registered for SSH.", when: "It is not right, although it can confuse colleagues." }
+    - { id: a, text: "The new port replaces a limit on login attempts", why: "Attackers find the port with a scan and can go on guessing.", tempting: "The number of attempts really falls.", when: "It fits only the first days after the change." }
+    - { id: b, text: "The new port makes the server invisible to scanners", why: "A full scan covers all the 65,535 ports.", tempting: "Quick scans look only at the best-known ports.", when: "It fits a quick scan of the usual ports." }
     - { id: c, text: "The new port encrypts the connection more strongly", why: "The encryption stays the same on every port.", tempting: "A change of the configuration sounds like improvement.", when: "It is right for a change of the algorithm." }
     - { id: d, text: "The new port reduces noise and does not replace keys", correct: true, why: "Concealment is at best an addition." }
   explanation: "Security through concealment ends with the first complete scan. Keys in place of passwords, access only from the management network, and updates protect the service."
@@ -552,8 +552,8 @@
   stem: "Why does DMARC not help here?"
   choices:
     - { id: a, text: "The attackers have broken the signature of the bank", why: "They use their own domain with their own key.", tempting: "The result says 'passed'.", when: "It would be right if the key of the bank had been stolen." }
-    - { id: b, text: "The policy reject is weaker than quarantine", why: "Reject is the strictest policy.", tempting: "The names of the policies can be mixed up.", when: "It is not right." }
-    - { id: c, text: "DMARC works only for messages within the bank", why: "It is evaluated by recipients worldwide.", tempting: "Internal mail is often treated separately.", when: "It is not right for messages to customers." }
+    - { id: b, text: "The bank has not published a DKIM key", why: "Its own messages are not the problem.", tempting: "DKIM is part of the same protection.", when: "It fits messages of the bank that fail the check." }
+    - { id: c, text: "The customers' providers ignore the policy reject", why: "The policy applies to riverton-bank and not to a different domain.", tempting: "Some providers do follow their own rules.", when: "It fits forged messages with the genuine domain that are nevertheless delivered." }
     - { id: d, text: "The attackers use a domain of their own", correct: true, why: "DMARC protects only the exact domain of the bank." }
   explanation: "Look-alike domains pass all checks, because they really are who they claim to be. Helpful measures: gateway rules for similar names, registering obvious variants, informing customers, and a second factor."
   clues: ["'riverton-bamk'", "'DMARC passed'"]
@@ -586,9 +586,9 @@
   stem: "After how many minutes does a computer in 'Reception' lock?"
   choices:
     - { id: a, text: "After 15 minutes, because the domain stands above the unit", why: "Higher policies are applied earlier and are overwritten.", tempting: "The domain sounds more important.", when: "It is right if the domain policy is enforced." }
-    - { id: b, text: "After 18 minutes, because the values are added", why: "Settings from several policies are never added.", tempting: "Both policies apply to the computer.", when: "It is not right for any setting." }
+    - { id: b, text: "After 15 minutes, because the first policy is kept", why: "The later one overwrites the earlier one if the settings contradict each other.", tempting: "In a firewall, the first match counts.", when: "It fits a firewall list." }
     - { id: c, text: "After 3 minutes, because this policy is applied last", correct: true, why: "The order is local, site, domain, organizational unit." }
-    - { id: d, text: "Never, because the policies contradict each other", why: "The last one wins, so there is always a result.", tempting: "Contradictions cause errors in some systems.", when: "It is not right for Group Policy." }
+    - { id: d, text: "After the time that the user chooses himself", why: "A setting from a policy cannot be changed by the user.", tempting: "On a private computer, this is so.", when: "It fits a computer outside the domain." }
   explanation: "The last applied policy wins, and this is the one closest to the computer. An enforced policy cannot be overwritten. gpresult shows what really arrived."
   clues: ["'no policy is enforced'"]
   misconception: allow-any-convenience
@@ -637,8 +637,8 @@
   stem: "What is the BEST solution?"
   choices:
     - { id: a, text: "Correct the labels of the files", correct: true, why: "The cause is removed, and the protection remains active." }
-    - { id: b, text: "Turn off SELinux permanently", why: "It would solve the symptom and remove the protection.", tempting: "It is the most frequent advice on the internet.", when: "It is not suitable for a server on the internet." }
-    - { id: c, text: "Give all users full rights to the folder", why: "The normal permissions are not the problem.", tempting: "More rights often help with access problems.", when: "It is not suitable for a website." }
+    - { id: b, text: "Run the web server in permissive mode permanently", why: "Violations would then only be logged, and the protection would be gone.", tempting: "The error message disappears.", when: "It fits a short test in order to find missing rules." }
+    - { id: c, text: "Give the web server's group write access to the folder", why: "The normal permissions are already correct, and SELinux decides separately.", tempting: "Missing permissions are the most frequent reason.", when: "It fits the message \"Permission denied\" without an SELinux entry." }
     - { id: d, text: "Restart the server every hour", why: "The labels would still be wrong after each restart.", tempting: "A restart helps with some problems.", when: "It is right for loading a new configuration." }
   explanation: "The log names the cause. Permissive mode can help during the search. After the correction, enforcing has to be active again."
   clues: ["'because of a wrong label'"]

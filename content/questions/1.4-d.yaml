@@ -41,8 +41,8 @@
   choices:
     - { id: a, text: "Nothing, because each website brings its own trust", why: "A website brings its certificate, and the computer decides whether to trust it.", tempting: "The certificates are still valid by date.", when: "Right in no case." }
     - { id: b, text: "Browsers show a warning about them", correct: true, why: "Trust begins at the root, and so does distrust." }
-    - { id: c, text: "The websites are deleted from the internet", why: "They go on existing, and other computers can still reach them.", tempting: "They seem to have disappeared.", when: "Right in no case." }
-    - { id: d, text: "The websites become faster, because one check is missing", why: "The check takes place, and it fails.", tempting: "Something has been removed.", when: "Right in no case." }
+    - { id: c, text: "They work as before, but browsers no longer show the name of the authority", why: "The trust itself is gone, so the check of the chain fails.", tempting: "The server and its certificate have not changed.", when: "It would fit a change that concerns only the display." }
+    - { id: d, text: "They are reached by HTTP from now on", why: "A browser does not simply go back to an unprotected connection.", tempting: "In the past, some old pages offered both ways.", when: "It would fit a server that redirects to HTTP on purpose." }
   explanation: "The list of trusted roots is one of the most powerful settings of a computer. Manage it centrally, remove what is not needed, and be suspicious of every program that adds a root."
   clues: ["removes a root certificate"]
   misconception: padlock-honest
@@ -72,8 +72,8 @@
   stem: "Two users have chosen the same password. Why does the table nevertheless show two different hashes?"
   choices:
     - { id: a, text: "The hash method gives a different result each time", why: "The same input always gives the same result.", tempting: "The results are different.", when: "Right in no case." }
-    - { id: b, text: "One of the two users has made a typing mistake", why: "Then the passwords would not be the same.", tempting: "Mistakes happen.", when: "Right in no case." }
-    - { id: c, text: "The table is sorted by name and not by hash", why: "The order does not change a value.", tempting: "The names are different.", when: "Right in no case." }
+    - { id: b, text: "The second hash was calculated with the first one as its input", why: "Password hashes are not chained to the entries of other users.", tempting: "Chaining is known from blockchains and logs.", when: "It fits a log in which every entry secures the one before." }
+    - { id: c, text: "The administrator has encrypted the table", why: "Encryption protects the table as a whole and is not needed for this effect.", tempting: "Encrypted data also looks random.", when: "It fits a backup of the table on another system." }
     - { id: d, text: "A random salt was added to each password", correct: true, why: "Different salts make different inputs out of the same password." }
   explanation: "The salt is stored openly next to the hash. It is no secret. Its purpose: finished tables become useless, and an attacker has to attack each user separately."
   clues: ["same password", "different hashes"]

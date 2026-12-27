@@ -7,10 +7,10 @@
   scenario: "```\ncluster: node A and node B lost contact with each other at 02:10 (network fault)\n02:10  node A: \"B is dead, I am active\"\n02:10  node B: \"A is dead, I am active\"\n```"
   stem: "What is this situation called, and what prevents it?"
   choices:
-    - { id: a, text: "Load balancing, prevented by a faster network", why: "Both nodes write, and they do not share the work in an orderly way.", tempting: "Both nodes are active.", when: "Right in no case." }
-    - { id: b, text: "A cold site, prevented by more hardware", why: "No alternative location is involved.", tempting: "Two nodes seem to be two places.", when: "Right in no case." }
+    - { id: a, text: "Failover, prevented by a longer waiting time", why: "A failover is wanted. Here, both nodes are active at the same time.", tempting: "Both nodes took over.", when: "It fits a node that switches too early." }
+    - { id: b, text: "A replication gap, prevented by synchronous copies", why: "The problem is not old data, but two active nodes.", tempting: "The data of the two will really differ afterwards.", when: "It fits a second site that lags behind." }
     - { id: c, text: "Split brain, prevented by a third vote", correct: true, why: "With a quorum, only the side with the majority may go on writing." }
-    - { id: d, text: "A snapshot, prevented by a daily backup", why: "No copy of an earlier state was made.", tempting: "Data is in danger.", when: "Right in no case." }
+    - { id: d, text: "A denial of service, prevented by a second network", why: "Nobody attacked. A second connection does reduce the risk, but a third vote decides.", tempting: "The network was interrupted.", when: "A second connection between the nodes is a sensible addition." }
   explanation: "Two active nodes change the same data in different ways, and nobody can put it together again. Use a witness, a second connection between the nodes, and a mechanism that switches off the other node safely."
   clues: ["I am active", "I am active"]
   misconception: balancing-vs-clustering
@@ -40,9 +40,9 @@
   stem: "What is the difference between platform diversity and multi-cloud?"
   choices:
     - { id: a, text: "Diversity means different kinds of technology, and multi-cloud means several cloud providers", correct: true, why: "Two firewalls of different makers are diverse, without any cloud." }
-    - { id: b, text: "Diversity means many employees, and multi-cloud means many offices all over the world", why: "Both terms concern technology.", tempting: "Diversity is also a word for teams.", when: "Right in no case in this objective." }
-    - { id: c, text: "Diversity is a kind of backup, and multi-cloud is a kind of encryption for the backup", why: "Neither of the two is a copy or a method of encryption.", tempting: "Both serve security.", when: "Right in no case." }
-    - { id: d, text: "There is none, because every company with diversity uses several clouds at the same time", why: "Diversity is possible within one building.", tempting: "Several clouds are one form of it.", when: "Right in no case." }
+    - { id: b, text: "Diversity concerns the manufacturers, and multi-cloud concerns the employees' devices", why: "Multi-cloud means that several providers are used.", tempting: "The first half is right.", when: "The second half fits a mobile device policy." }
+    - { id: c, text: "Diversity is used for backups, and multi-cloud is used for live systems", why: "Both can be used for backups and for live systems.", tempting: "A second provider often holds the backups.", when: "It fits the design of a single company." }
+    - { id: d, text: "Diversity prevents failures, and multi-cloud prevents attacks", why: "Both can help against failures, and neither prevents attacks.", tempting: "Both increase resilience.", when: "It fits the comparison between availability and confidentiality." }
   explanation: "Both protect against a common cause: a faulty update, a gap in one product, a failed provider. Both cost knowledge and care. Choose them where one single mistake would stop everything."
   clues: ["difference"]
   misconception: multicloud-automatic
@@ -55,10 +55,10 @@
   seconds: 70
   stem: "A hospital's emergency plan says: \"If the computer system fails, we use the paper forms.\" In an exercise, nobody finds the forms. What follows?"
   choices:
-    - { id: a, text: "Delete the sentence from the plan, because it does not work", why: "Then there would be no way at all to work without computers.", tempting: "The plan would be true again.", when: "Right in no case." }
+    - { id: a, text: "Buy tablets that work without a network, and leave out paper", why: "It can be a second way, but tablets need power and care as well.", tempting: "Digital forms avoid searching.", when: "It fits as an addition that is practiced, too." }
     - { id: b, text: "Print forms, store them at fixed places, and practice again", correct: true, why: "The exercise has done its job: it found the gap before the emergency." }
-    - { id: c, text: "Stop the exercises, because they only upset the staff", why: "Without them, the gap would have been found in an emergency.", tempting: "They cost time.", when: "Right in no case." }
-    - { id: d, text: "Blame the ward that did not find the forms", why: "Nobody could find what was not there.", tempting: "Somebody should have known.", when: "Right in no case." }
+    - { id: c, text: "Note in the plan that the forms are in the printer room, and close the exercise", why: "Nobody has checked whether they are there and whether they are current.", tempting: "The missing information seems to be the place.", when: "It fits if the forms had been found there." }
+    - { id: d, text: "Repeat the same exercise next week without changes", why: "The forms would still be missing.", tempting: "Repetition is part of learning.", when: "It fits after the forms have been printed and distributed." }
   explanation: "A plan is an assumption until somebody has tried it. After each exercise: what was missing, who takes care of it, until when? Repeat it with other shifts, at night, too."
   clues: ["nobody finds the forms"]
   misconception: untested-backup
@@ -72,9 +72,9 @@
   stem: "A shop doubles its servers for the holiday season. On the first day, orders pile up, because the customer service is overloaded. What was overlooked?"
   choices:
     - { id: a, text: "The servers should have been tripled and not only doubled", why: "The servers were not the bottleneck.", tempting: "More orders came than expected.", when: "Right with overloaded servers." }
-    - { id: b, text: "The holiday season should have been moved to the summer", why: "Customers decide when they buy.", tempting: "The load would be spread.", when: "Right in no case." }
+    - { id: b, text: "The servers should have been tested at night", why: "The servers worked. The people were overloaded.", tempting: "A load test is part of the preparation.", when: "It fits a failure of the technology." }
     - { id: c, text: "Capacity planning includes people, not only technology", correct: true, why: "The slowest part decides how much the whole can do." }
-    - { id: d, text: "The customer service should be reachable only by letter", why: "The questions would pile up as well.", tempting: "Letters are slower.", when: "Right in no case." }
+    - { id: d, text: "The orders should have been limited to the number of servers", why: "It would mean fewer sales, and the bottleneck was the customer service.", tempting: "Limits do protect systems.", when: "It fits a waiting room for visitors when the servers are overloaded." }
   explanation: "Follow an order from the click to the parcel: website, payment, service, warehouse, delivery. At each station, ask: how much can it do in an hour, and who replaces somebody who is ill?"
   clues: ["doubles its servers"]
   misconception: capacity-only-hardware
@@ -120,10 +120,10 @@
   seconds: 70
   stem: "What is the main argument for keeping a second backup at a distant place?"
   choices:
-    - { id: a, text: "The restore becomes faster because of the distance", why: "It usually becomes slower because of it.", tempting: "Distance sounds like quality.", when: "Right in no case." }
+    - { id: a, text: "The distant backup can be stored without encryption", why: "It needs encryption even more, because it leaves the building.", tempting: "Few people know the place.", when: "It fits public data." }
     - { id: b, text: "One event can then not destroy both together", correct: true, why: "Fire, flood, theft and many attacks hit one place." }
-    - { id: c, text: "The backup then no longer needs any encryption", why: "On the way and at the other place, it needs it even more.", tempting: "It is far away from attackers.", when: "Right in no case." }
-    - { id: d, text: "The law forbids two copies at the same place", why: "Some rules demand distance, but no general law does.", tempting: "Rules for backups exist.", when: "Right in no case." }
+    - { id: c, text: "Two places reduce the time for making the backup", why: "A second copy takes additional time.", tempting: "Two places sound like divided work.", when: "It fits several backup servers in one building." }
+    - { id: d, text: "The employees can fetch the backup more easily", why: "A distant place is harder to reach.", tempting: "Access in an emergency is important.", when: "It fits the copy in the own building." }
   explanation: "Near copy: quick restore of a deleted file. Far copy: survival after a disaster. Unchangeable or offline copy: protection from ransomware. Three purposes, and often three copies."
   clues: ["distant place"]
   misconception: replication-is-backup
@@ -136,10 +136,10 @@
   seconds: 80
   stem: "After ransomware, a company wants to restore its file server from last night's backup. What has to be checked BEFORE?"
   choices:
-    - { id: a, text: "Whether the backup has a nice and understandable name", why: "The content matters, and not the name.", tempting: "Order helps with the search.", when: "Right in no case." }
-    - { id: b, text: "Whether the attackers agree with the restore", why: "Nobody has to ask attackers for permission.", tempting: "They still have the key.", when: "Right in no case." }
+    - { id: a, text: "Whether last night's backup is smaller than the one before", why: "The size can be a hint, but it does not prove that the state is clean.", tempting: "A sudden change is conspicuous.", when: "It fits as a quick first look." }
+    - { id: b, text: "Whether the server has enough space for both the encrypted and the restored files", why: "It can be solved, but a restore with malware inside would repeat the incident.", tempting: "Space is a practical question.", when: "It fits the technical preparation." }
     - { id: c, text: "Whether the backup was made before the attackers came in", correct: true, why: "Otherwise, their tools would be restored as well." }
-    - { id: d, text: "Whether the server could be sold in the meantime", why: "The company needs the server for its work.", tempting: "It is standing still.", when: "Right in no case." }
+    - { id: d, text: "Whether the users have saved their files again", why: "The files are encrypted, and saving does not matter.", tempting: "The users know their newest files.", when: "It fits the question what was lost since the backup." }
   explanation: "Attackers are often in the network for days or weeks before they encrypt. Determine the date of the entry, restore into an isolated network, scan, and only then connect. Data and system can come from different days."
   clues: ["BEFORE", "ransomware"]
   misconception: untested-backup
@@ -170,9 +170,9 @@
   stem: "What is the value of this test?"
   choices:
     - { id: a, text: "It found a dependency that nobody had in the plan", correct: true, why: "In a real emergency, payroll would have failed." }
-    - { id: b, text: "It failed completely, so the second location is useless", why: "Two of three systems worked after a few minutes.", tempting: "One system did not work.", when: "Right in no case." }
-    - { id: c, text: "It proves that everything is ready for an emergency", why: "Payroll is not ready for an emergency.", tempting: "The switch-over took only three minutes.", when: "Right in no case." }
-    - { id: d, text: "It shows that licenses should never be bought", why: "The manufacturer can issue one for the second server.", tempting: "The license caused the trouble.", when: "Right in no case." }
+    - { id: b, text: "It failed, because the goal of a test is that everything works", why: "A test is meant to find such surprises.", tempting: "A failure looks like a bad result.", when: "It fits the final acceptance of a contract." }
+    - { id: c, text: "It shows that mail and shop are no longer to be tested", why: "They worked today. Changes can break them at any time.", tempting: "Both of them were marked OK.", when: "It fits a shorter test in between for the payroll system alone." }
+    - { id: d, text: "It shows that the payroll system does not belong in the plan", why: "Salaries have to be paid in an emergency as well.", tempting: "It caused the problem.", when: "It fits a system that nobody needs for weeks." }
   explanation: "A test without findings is often a test that did not look closely. Write down each finding with an owner and a date, and repeat the test after the correction, at least for this system."
   clues: ["license bound to server primary"]
   misconception: parallel-vs-failover
@@ -185,10 +185,10 @@
   seconds: 70
   stem: "Two hot sites are offered. Site 1 is 4 miles away in the same river valley. Site 2 is 220 miles away with its own power grid. What speaks for site 2?"
   choices:
-    - { id: a, text: "Its servers calculate faster because of the greater height", why: "The distance and height do not influence the computing.", tempting: "Different places have different conditions.", when: "Right in no case." }
+    - { id: a, text: "Its data arrives faster, because its power grid is more modern", why: "The distance increases the delay, and the grid does not change it.", tempting: "Its own power grid is an advantage.", when: "It fits only the argument about availability." }
     - { id: b, text: "A flood or a power failure hardly hits both places", correct: true, why: "A second site is worth its money only if it survives the first one's disaster." }
     - { id: c, text: "Employees can walk there within one hour", why: "This would speak for site 1 and not for 2.", tempting: "Staff must reach the site.", when: "Right for the near site." }
-    - { id: d, text: "Synchronous copies are easier over a longer distance", why: "They become harder, because each confirmation takes longer.", tempting: "Copies are needed for a hot site.", when: "Right in no case." }
+    - { id: d, text: "It needs no tests, because it is independent", why: "Every site has to be tested, independent or not.", tempting: "Independence is the reason for choosing it.", when: "It fits no site at all, near or far." }
   explanation: "List the dangers for the main site: river, power grid, fault line, access road. Then check for each one whether the second site shares it. For staff, plan transport, rooms, and remote work."
   clues: ["same river valley", "own power grid"]
   misconception: dispersion-too-close

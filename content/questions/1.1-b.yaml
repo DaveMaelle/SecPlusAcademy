@@ -55,9 +55,9 @@
   stem: "A rule demands that two people approve each payment. In a branch with only one employee, this is impossible. Which measure is a suitable compensating control?"
   choices:
     - { id: a, text: "The head office checks each payment on the same day", correct: true, why: "It pursues the same goal in a different way." }
-    - { id: b, text: "The employee approves twice", why: "One person twice is not a second person.", tempting: "Formally, there are two approvals.", when: "Right in no case." }
-    - { id: c, text: "The rule is deleted for everybody", why: "Protection would disappear in all branches.", tempting: "The conflict would be solved.", when: "Right in no case." }
-    - { id: d, text: "The branch gets a new sign", why: "It has nothing to do with payments.", tempting: "Signs are controls too.", when: "Right as a deterrent elsewhere." }
+    - { id: b, text: "The employee approves the payment again on the next day", why: "The same person decides twice, so nobody else notices a mistake or a fraud.", tempting: "Sleeping on a decision sounds like a second look.", when: "It helps against careless mistakes of the same person, not against fraud." }
+    - { id: c, text: "Payments up to $500 need no second approval in this branch", why: "An exception lowers the risk limit and puts nothing in the place of the missing control.", tempting: "Limits like this are common, and they are practical.", when: "It fits if the management accepts the remaining risk in writing. That is an exception, not a compensating control." }
+    - { id: d, text: "A camera records the desk where payments are made", why: "The recording shows who sat there, but not whether the payment was justified.", tempting: "A camera is a well-known way to supervise people.", when: "It fits as a detective control for cash that is handled at a counter." }
   explanation: "A compensating control has to be about as strong, documented, and approved. Ask: which danger was the original rule meant for? Here, one person who makes a mistake or cheats."
   clues: ["impossible", "same goal"]
   misconception: compensating-vs-corrective

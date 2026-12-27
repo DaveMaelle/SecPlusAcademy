@@ -550,9 +550,9 @@
   stem: "What is wrong with this idea?"
   choices:
     - { id: a, text: "Insurance does not prevent the attack", correct: true, why: "The outage, the loss of trust and the responsibility remain. The insurer may refuse to pay if known weaknesses were ignored." }
-    - { id: b, text: "Insurance is permitted only for banks", why: "Companies of all kinds can buy it.", tempting: "Banks do have special rules.", when: "It is not right in any industry." }
+    - { id: b, text: "The insurance begins only after the first damage", why: "A contract covers future damage. Uncorrected gaps can cost the protection.", tempting: "Insurance does pay only after damage.", when: "It fits the description of when it pays." }
     - { id: c, text: "Insurance raises the CVSS score of the weaknesses", why: "The score does not depend on contracts.", tempting: "Both deal with risk.", when: "No contract changes a score." }
-    - { id: d, text: "Insurance covers all damage without conditions", why: "The opposite is true: there are conditions, limits and exclusions.", tempting: "Advertising sometimes sounds like this.", when: "It is not right for any real policy." }
+    - { id: d, text: "The insurance pays only for stolen devices", why: "Cyber insurance often covers interruptions and investigations.", tempting: "Other insurance contracts work like this.", when: "It fits an insurance against theft." }
   explanation: "Insurance is a way to transfer the financial part of the remaining risk. It is an addition to updates, backups and a second factor, which many insurers require anyway."
   clues: ["'cancel the update project'"]
   misconception: insurance-prevents

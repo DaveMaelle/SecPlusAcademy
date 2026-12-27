@@ -40,8 +40,8 @@
   stem: "Which statement about viruses and worms is correct?"
   choices:
     - { id: a, text: "A worm needs a file that somebody opens, and a virus spreads by itself", why: "The two descriptions are swapped here.", tempting: "Both of them spread.", when: "Right in the opposite order." }
-    - { id: b, text: "A virus attacks only Windows computers, and a worm attacks only servers", why: "The system does not make the difference.", tempting: "Many viruses were written for Windows.", when: "Right in no case." }
-    - { id: c, text: "A virus deletes files, and a worm encrypts them until a ransom has been paid", why: "The damage does not define the two names.", tempting: "Both can cause damage.", when: "Right in no case." }
+    - { id: b, text: "A virus needs an internet connection, and a worm works without a network", why: "It is the worm that lives on the network, while a virus travels with files.", tempting: "Both spread from computer to computer.", when: "It is the wrong way round. A worm depends on the network." }
+    - { id: c, text: "A virus is always harmful, and a worm only copies itself", why: "Even mere copying can overload a network, and most worms carry more.", tempting: "The first worm mainly copied itself.", when: "It fits a worm without any payload." }
     - { id: d, text: "A virus needs a file to be opened, and a worm spreads by itself", correct: true, why: "This is why worms can infect a whole network overnight." }
   explanation: "Ask how it gets to the next computer: with a host file and a person (virus), or over the network without help (worm). What it does there is a different question."
   clues: ["correct"]
@@ -57,8 +57,8 @@
   stem: "What is it, and what has to be done after its removal?"
   choices:
     - { id: a, text: "A keylogger: change all the passwords typed on it", correct: true, why: "Everything typed since the infection has to be considered known." }
-    - { id: b, text: "A backup program: nothing, because it saves only small amounts", why: "No backup records the keyboard of all windows.", tempting: "It copies data regularly.", when: "Right in no case." }
-    - { id: c, text: "A keylogger: nothing more, because it has been removed", why: "The passwords are already with the attacker.", tempting: "The danger on the computer is gone.", when: "Right in no case." }
+    - { id: b, text: "A remote support tool: ask the service desk whether it is needed", why: "A support tool does not collect keyboard input in a file and send it to a foreign address every evening.", tempting: "Support tools do transmit input.", when: "It fits a program that is on the list of approved software." }
+    - { id: c, text: "A keylogger: remove it, and enlarge the disk", why: "The stolen passwords remain valid after the removal.", tempting: "The growing file stands out in the report.", when: "The growth matters for calculating how much was stolen." }
     - { id: d, text: "A worm: all the computers in the network have to be reinstalled", why: "Nothing shows that it spreads.", tempting: "It uses the network.", when: "Right for a real spread to others." }
   explanation: "Removing malware ends the theft and does not bring anything back. Think of what was typed: passwords, card numbers, letters. Change passwords on a different device, and end all the open sessions."
   clues: ["keyboard input", "after its removal"]
@@ -72,10 +72,10 @@
   seconds: 70
   stem: "Why is it not enough to delete the files that a scanner finds after a rootkit infection?"
   choices:
-    - { id: a, text: "The files come back, because every scanner makes a copy of them", why: "Scanners put files into quarantine and do not bring them back.", tempting: "Files do reappear in some cases.", when: "Right in no case." }
+    - { id: a, text: "The files are only quarantined and can be restored by any user", why: "Restoring needs a decision by an administrator in most products.", tempting: "Quarantine keeps the files at first.", when: "It fits a wrong alarm in which a file has to come back." }
     - { id: b, text: "The system itself shows a false picture", correct: true, why: "A rootkit controls what the scanner gets to see." }
-    - { id: c, text: "The scanner needs an additional license for a rootkit", why: "Licenses do not decide on what is visible.", tempting: "Special tools exist for it.", when: "Right in no case." }
-    - { id: d, text: "The files belong to the operating system and are needed by all the users", why: "The files of a rootkit are foreign files.", tempting: "They pretend to be system files.", when: "Right in no case." }
+    - { id: c, text: "The signatures of the scanner are one day old", why: "Even with current signatures, a hacked system can hide files from the scanner.", tempting: "Outdated signatures are a common weakness.", when: "It fits new malware that has just become known." }
+    - { id: d, text: "The files are needed as evidence by the police", why: "It may be true, and it does not explain why deleting fails to clean the system.", tempting: "Evidence has to be preserved before cleaning.", when: "It answers why an image is made first." }
   explanation: "A system with a rootkit cannot be trusted any more. Examine it from outside, for example with a boot medium, and then install it again from a clean source. Think of the firmware, too."
   clues: ["not enough", "rootkit"]
   misconception: delete-malware-done
@@ -104,8 +104,8 @@
   seconds: 50
   stem: "A school buys 200 tablets with 30 preinstalled games and trial programs. What is the BEST way to handle them?"
   choices:
-    - { id: a, text: "Leave the programs, because the manufacturer has checked them", why: "They still need updates and collect data.", tempting: "They came from a known company.", when: "Right in no case." }
-    - { id: b, text: "Ask the pupils to delete what they do not need", why: "200 different states would be the result.", tempting: "Everybody can press a button.", when: "Right in no case." }
+    - { id: a, text: "Leave the programs, but forbid their use", why: "They keep running in the background, collect data and need updates.", tempting: "A rule is quick and costs nothing.", when: "It fits programs that cannot be removed for technical reasons." }
+    - { id: b, text: "Let a cleaning program from the app store remove them", why: "It is another program from an unknown source with far-reaching rights.", tempting: "Such programs promise exactly this.", when: "It fits a private device, if the tool comes from a known manufacturer." }
     - { id: c, text: "Return the tablets, because they are infected with malware", why: "Bloatware is annoying and usually no malware.", tempting: "Nobody ordered the programs.", when: "Right if a real infection were found." }
     - { id: d, text: "Install a clean image of its own before the tablets are handed out", correct: true, why: "Fewer programs mean fewer gaps, less data collection and more storage." }
   explanation: "Bloatware increases the attack surface without a benefit. An image or a device management system brings all the devices into the same known state, now and after every reset."
@@ -121,8 +121,8 @@
   stem: "Ransomware has been stopped on 40 servers. The backups are intact. What has to be clear BEFORE the restore begins?"
   choices:
     - { id: a, text: "How the attackers got in, and if they still are", correct: true, why: "Otherwise the restored servers will be encrypted again." }
-    - { id: b, text: "Whether the attackers would give a discount on the ransom", why: "With intact backups, nobody needs their key.", tempting: "Negotiating is common in such cases.", when: "Right in no case with intact backups." }
-    - { id: c, text: "Which employee opened the message, so that he can be dismissed", why: "This does not close the way in.", tempting: "The beginning is important.", when: "Right in no case." }
+    - { id: b, text: "Whether the insurance pays for the restore", why: "It matters for the budget, but not for a safe order of the steps.", tempting: "Insurers do have to be informed quickly.", when: "It has to be clarified in parallel, according to the contract." }
+    - { id: c, text: "Which files were changed on the last day before the attack", why: "It helps with choosing the backup, but a restore through an open gap would fail again.", tempting: "The loss of the last day has to be known.", when: "It is the next question when the right backup is chosen." }
     - { id: d, text: "Whether new servers with more memory should be bought", why: "The restore can take place on the existing ones.", tempting: "Everything is being rebuilt anyway.", when: "Right for a planned replacement later." }
   explanation: "First the way in and back doors, then all the passwords, then the restore in a clean network, the most important systems first. Backups can also contain the malware, so choose a point in time before the entry."
   clues: ["BEFORE the restore"]
@@ -186,9 +186,9 @@
   stem: "A web shop's line has 500 Mbit/s. An attack brings 9 Gbit/s. The administrator writes rules on the shop's own firewall. Why does this not help?"
   choices:
     - { id: a, text: "The line is already full before the packets reach the firewall", correct: true, why: "Only somebody in front of the line can filter, such as the provider or a DDoS service." }
-    - { id: b, text: "Firewalls cannot block packets that come from many addresses", why: "They can, as long as the packets arrive in a manageable amount.", tempting: "There are too many sources for single rules.", when: "Right in no case." }
-    - { id: c, text: "The rules take effect only after 24 hours", why: "Firewall rules take effect at once.", tempting: "DNS changes take some time.", when: "Right in no case." }
-    - { id: d, text: "The attack uses encrypted packets, which no firewall can count", why: "Counting does not need the content.", tempting: "Encryption hides content.", when: "Right in no case." }
+    - { id: b, text: "Firewalls let encrypted packets pass without checking them", why: "They can still block by address and number. The bottleneck lies before the firewall.", tempting: "Encrypted traffic does limit what a firewall can see.", when: "It fits malware that is hidden in an encrypted download." }
+    - { id: c, text: "The rules have to be approved by the change board first", why: "It may delay them, but approved rules would not help either.", tempting: "Changes do need approval.", when: "It fits a planned change of the rule base." }
+    - { id: d, text: "The firewall would need a rule for each single address, and there are too many", why: "Even a perfect list would not free the line.", tempting: "Thousands of addresses take part in the attack.", when: "It is a problem when the line has enough capacity left." }
   explanation: "Compare the attack with the line and not with the firewall. Prepare before the attack: contract with a protection service, contact at the provider, a DNS name with a short lifetime for a quick change."
   clues: ["500 Mbit/s", "9 Gbit/s"]
   misconception: reflected-vs-amplified
@@ -269,10 +269,10 @@
   scenario: "```\nA  cursor.execute(\"SELECT * FROM users WHERE mail = '\" + mail + \"'\")\nB  cursor.execute(\"SELECT * FROM users WHERE mail = %s\", (mail,))\n```"
   stem: "Why is B safe against SQL injection?"
   choices:
-    - { id: a, text: "B checks whether the address contains the word SELECT", why: "No word is checked in this line.", tempting: "Filters are a well-known idea.", when: "Right in no case." }
+    - { id: a, text: "B checks whether the address contains quotation marks", why: "Nothing is searched for or removed. The value is handed over separately.", tempting: "Removing special characters is a well-known method.", when: "It fits a filter, which is weaker than separation." }
     - { id: b, text: "The value never becomes part of the command", correct: true, why: "Even an apostrophe in the address remains just a character." }
-    - { id: c, text: "B encrypts the address before it goes to the database", why: "Nothing is encrypted in this line.", tempting: "The \"%s\" looks mysterious.", when: "Right in no case." }
-    - { id: d, text: "B is shorter, so there is less space for an attack", why: "The length of a line has no influence.", tempting: "Less code often means fewer mistakes.", when: "Right in no case." }
+    - { id: c, text: "B limits the length of the address", why: "No limit appears in the code, and short inputs can be harmful as well.", tempting: "Limits do belong to input validation.", when: "It fits the protection against overlong inputs." }
+    - { id: d, text: "B runs with fewer rights in the database", why: "The code says nothing about rights.", tempting: "Few rights do limit the harm of an injection.", when: "It fits a separate database account for the website." }
   explanation: "Command and data travel separately: this is the whole secret of parameterized queries. It works for every input, and nobody has to think of all the dangerous characters."
   clues: ["%s", "(mail,)"]
   misconception: csrf-vs-xss
@@ -319,9 +319,9 @@
   stem: "The address /download?file=../../config/db.ini delivers the database password. Which correction is BEST?"
   choices:
     - { id: a, text: "The program accepts only names from a fixed list", correct: true, why: "A name with ../ is not on the list, no matter how it is written." }
-    - { id: b, text: "The file db.ini gets a different, longer name", why: "The attacker reads other files, and finds the new name as well.", tempting: "The old address would no longer work.", when: "Right in no case." }
-    - { id: c, text: "The program removes the characters \"../\" once", why: "The input \"....//\" becomes \"../\" after removal.", tempting: "The dangerous characters would be gone.", when: "Right in no case as the only measure." }
-    - { id: d, text: "The page is available only during working hours", why: "Attackers work during the day, too.", tempting: "It reduces the time.", when: "Right in no case." }
+    - { id: b, text: "The database password is changed every month", why: "The new password can be read in the same way.", tempting: "Changing a known password is necessary.", when: "It is a necessary additional step, because the old one is known." }
+    - { id: c, text: "The program removes the characters \"../\" once from the name", why: "\"....//\" becomes \"../\" after a single removal.", tempting: "The attack uses exactly these characters.", when: "It fits only as an additional check behind a fixed list." }
+    - { id: d, text: "The page can be reached only after a login", why: "Every user with a login could still read all the files.", tempting: "A login limits who can try it.", when: "It fits a page whose files are meant only for registered users." }
   explanation: "Never build a path from an input. Use numbers or names that the program itself assigns to files. In addition, the web server's account should have no right to read files outside its folder."
   clues: ["../../", "correction"]
   misconception: csrf-vs-xss
@@ -351,9 +351,9 @@
   stem: "A monitoring tool reports: the service \"scan2mail\" crashed 14 times tonight, each time after an input of about 9,000 characters from the same address. What is the right conclusion?"
   choices:
     - { id: a, text: "The service needs more memory: double it, and close the ticket", why: "Memory does not explain 14 inputs of the same length.", tempting: "Crashes are often caused by a lack of memory.", when: "Right with slowly growing consumption." }
-    - { id: b, text: "A user sends very long messages: ask him to be brief", why: "Nobody types 9,000 characters 14 times at night.", tempting: "Long texts exist.", when: "Right in no case." }
+    - { id: b, text: "The service has a fault in its calendar: restart it every night", why: "The crashes follow the long inputs and not the time.", tempting: "Services do sometimes fail at fixed times.", when: "It fits crashes that always happen at midnight." }
     - { id: c, text: "Somebody is testing an overflow: block him, and update the service", correct: true, why: "Repeated crashes with very long inputs are typical of the search for a working attack." }
-    - { id: d, text: "Nothing, because a crashed service cannot be attacked", why: "A crash is often the step before success.", tempting: "The attack has obviously failed.", when: "Right in no case." }
+    - { id: d, text: "The disk is full: delete old scans, and start the service again", why: "A full disk does not fit crashes after inputs of the same size from one address.", tempting: "Full disks are a frequent reason for failing services.", when: "It fits a message about missing space." }
   explanation: "Crashes are security events, too. Keep the input for analysis, look for an update, and check whether one attempt succeeded: new processes, new connections, new files."
   clues: ["crashed 14 times", "9,000 characters"]
   misconception: one-indicator-proof
@@ -367,8 +367,8 @@
   scenario: "```\nClient hello:  TLS 1.3, 1.2 offered\n(on the way):  changed to \"TLS 1.0 only\"\nServer hello:  TLS 1.0 selected\n```"
   stem: "What is happening, and what stops it?"
   choices:
-    - { id: a, text: "A collision attack: the server needs a longer key", why: "No two inputs with the same hash are involved.", tempting: "Both concern cryptography.", when: "Right in no case." }
-    - { id: b, text: "A birthday attack: the client needs a new certificate", why: "This is about the probability of equal hashes.", tempting: "The name belongs to cryptographic attacks.", when: "Right in no case." }
+    - { id: a, text: "An expired certificate: the server needs a new one", why: "The message shows a changed offer of versions, and no error about a certificate.", tempting: "Expired certificates are the most frequent problem with TLS.", when: "It fits a warning about the date of validity." }
+    - { id: b, text: "A replay attack: the client has to use a new random number", why: "An old message is not repeated here, but a new one is changed on its way.", tempting: "Both are attacks by somebody in between.", when: "It fits a recorded login that is sent again." }
     - { id: c, text: "A normal negotiation: nothing has to be done", why: "Somebody on the way changed the offer.", tempting: "Both sides agree on a version in the end.", when: "Right without the change on the way." }
     - { id: d, text: "A downgrade attack: the server must refuse old versions", correct: true, why: "What it does not support cannot be forced on it." }
   explanation: "The attacker does not break the strong method. He makes sure that the weak one is used. Remove the weak ones on both sides. TLS 1.3 also protects its negotiation against changes."
@@ -385,8 +385,8 @@
   choices:
     - { id: a, text: "About 2^80", correct: true, why: "For any pair, the effort is about the square root of the number of possible values." }
     - { id: b, text: "About 2^160", why: "This is the effort for finding a second input to one given hash.", tempting: "The hash has 160 bits.", when: "Right for a given target value." }
-    - { id: c, text: "About 160", why: "This is the number of bits and not of attempts.", tempting: "The number is in the question.", when: "Right in no case." }
-    - { id: d, text: "About 2^320", why: "This would be the square and not the root.", tempting: "Two inputs are needed.", when: "Right in no case." }
+    - { id: c, text: "About 2^40", why: "This is far too few. Half of 160 bits is 80.", tempting: "Somebody may halve the number twice.", when: "It is the value for a hash with 80 bits." }
+    - { id: d, text: "About 2^159", why: "This is the average effort for finding an input for one certain hash.", tempting: "On average, half of all possibilities have to be tried.", when: "It fits the search for an input with a given hash." }
   explanation: "In a group of 23 people, two have the same birthday with a chance of about 50%, although nobody was chosen before. In the same way, collisions are easier than expected. Therefore use 256 bits or more."
   clues: ["ANY two", "160 bits"]
   misconception: collision-vs-birthday
@@ -416,10 +416,10 @@
   seconds: 80
   stem: "60 accounts are locked within five minutes. The service desk wants to unlock them all at once. What should happen BEFORE that?"
   choices:
-    - { id: a, text: "Double the number of permitted attempts for all the accounts", why: "The attacker would get more attempts.", tempting: "Fewer lockouts mean fewer calls.", when: "Right in no case during an attack." }
-    - { id: b, text: "Give all 60 people the same new password for today", why: "One stolen password would then open 60 accounts.", tempting: "They could work again quickly.", when: "Right in no case." }
+    - { id: a, text: "Ask all 60 people to choose a longer password", why: "The lockout is caused by the attempts, no matter how long the password is.", tempting: "Longer passwords are better against guessing.", when: "It fits after a password has really been guessed." }
+    - { id: b, text: "Unlock the accounts of the management first", why: "They would be locked again within minutes, because the attempts continue.", tempting: "A sensible order by importance seems right.", when: "It fits the order after the source has been blocked." }
     - { id: c, text: "Find the source of the attempts, and block it", correct: true, why: "Otherwise the accounts are locked again in the next minute." }
-    - { id: d, text: "Switch off the lockout until the end of the week", why: "The attack would continue without any brake.", tempting: "The lockout is the visible problem.", when: "Right in no case." }
+    - { id: d, text: "Raise the limit to 100 attempts until the end of the week", why: "It would give the attacker more chances.", tempting: "Fewer people would be locked out.", when: "It fits a limit that is so low that normal typing mistakes lock accounts." }
   explanation: "A mass lockout is an indicator: attack, broken script, or a changed service password. The source tells which one it is. Attackers also cause lockouts on purpose, to stop work."
   clues: ["60 accounts", "five minutes"]
   misconception: one-indicator-proof
@@ -484,9 +484,9 @@
   stem: "An agency publishes 12 addresses that a group of attackers uses. The web filter now blocks them. What else should be done?"
   choices:
     - { id: a, text: "Nothing, because the addresses can no longer be reached", why: "An infection from last month is still in the network.", tempting: "The block works.", when: "Right in no case." }
-    - { id: b, text: "Test from an office computer whether the addresses still answer", why: "This warns the attackers and can cause an infection.", tempting: "Testing creates certainty.", when: "Right in no case." }
+    - { id: b, text: "Ask the provider of each address for the name of the customer", why: "Providers give such information only to authorities.", tempting: "The owner of an address is of interest.", when: "It fits a request by the police." }
     - { id: c, text: "Search the logs of the last months for these addresses", correct: true, why: "The block helps from today on, and the logs show whether somebody was already there." }
-    - { id: d, text: "Delete old logs, because the addresses are known now", why: "They are exactly the evidence that is needed.", tempting: "Storage is expensive.", when: "Right in no case." }
+    - { id: d, text: "Write to all employees that they must not open these addresses", why: "The filter blocks them already, and the question is whether something happened before.", tempting: "Informing employees is often useful.", when: "It fits a deceptive page that is not blocked yet." }
   explanation: "Published indicators look forward and backward: block and search. A hit in old logs is a reason for an investigation. No hit is a good sign and no proof, because attackers change addresses."
   clues: ["What else"]
   misconception: no-logs-no-incident
@@ -517,9 +517,9 @@
   stem: "How should this be judged?"
   choices:
     - { id: a, text: "As a weak hint: ask her briefly, and look for further signs", correct: true, why: "Only the time is unusual, and everything else fits." }
-    - { id: b, text: "As proof of an attack: dismiss her and inform the police", why: "One deviation alone is no proof.", tempting: "The time is suspicious.", when: "Right in no case." }
-    - { id: c, text: "As irrelevant: delete the entry from the log", why: "Logs are never deleted because of a judgment.", tempting: "It looks harmless.", when: "Right in no case." }
-    - { id: d, text: "As proof of a stolen laptop: lock all the accounts of the department", why: "Second factor and city speak against it, and the others are not involved.", tempting: "Laptops do get stolen.", when: "Right in no case." }
+    - { id: b, text: "As a clear attack: lock her account, and reinstall the laptop", why: "One unusual hour alone does not justify this effort.", tempting: "Quick action is right in real incidents.", when: "It fits if further signs appear, such as an unknown device or a forwarding rule." }
+    - { id: c, text: "As normal: everybody works early sometimes, so exclude her from the monitoring", why: "An exception would hide a real attack later.", tempting: "Many such alerts are harmless.", when: "It fits adjusting the rule, if she permanently works at this hour." }
+    - { id: d, text: "As proof of a stolen laptop: wipe it remotely", why: "Device, city and second factor fit her, and wiping would destroy her work.", tempting: "A stolen laptop is a serious case.", when: "It fits after she has reported the loss." }
   explanation: "One indicator raises a question, and several together give an answer. Count what fits and what does not. A friendly question to the user often clears up the case in a minute."
   clues: ["04:12", "usual laptop"]
   misconception: one-indicator-proof

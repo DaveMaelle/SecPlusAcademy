@@ -92,8 +92,8 @@
   scenario: "The gateway blocks all files with the extension .exe. Nevertheless, malware arrives by email."
   stem: "Which explanation is MOST likely?"
   choices:
-    - { id: a, text: "Only files with the extension .exe can contain malware, so the gateway is broken", why: "Many other types can carry an attack.", tempting: "The extension .exe is the best-known one.", when: "It is not right for any gateway." }
-    - { id: b, text: "The malware came in through the power supply", why: "Power supplies do not carry malware into mail systems.", tempting: "Not all ways are known.", when: "It is not right here." }
+    - { id: a, text: "The gateway's list of virus signatures is a day old", why: "A day hardly matters, and the case is about the type of file.", tempting: "Outdated signatures are a common weakness.", when: "It fits when a known .exe file is not recognized." }
+    - { id: b, text: "Employees have renamed files to .exe", why: "Then the gateway would have blocked them.", tempting: "Renaming is a well-known trick, only in the other direction.", when: "It fits an .exe that was renamed to .txt before sending." }
     - { id: c, text: "It was in a document with macros or in an archive with a password", correct: true, why: "Neither ends in .exe, and the filter cannot look into the archive." }
     - { id: d, text: "The gateway checks only outgoing messages", why: "Then .exe files would arrive as well.", tempting: "Direction is an important setting.", when: "It is right if nothing at all is blocked." }
   explanation: "Block dangerous types, macros from the internet and archives that cannot be checked. An application allow list also stops what still gets through."
@@ -164,8 +164,8 @@
   choices:
     - { id: a, text: "He is right, because attackers need months for this", why: "Often it takes only days, and sometimes hours.", tempting: "Development does take time.", when: "It is right for gaps that are very difficult to use." }
     - { id: b, text: "The race starts now, because attackers examine the update", correct: true, why: "The update shows what was wrong." }
-    - { id: c, text: "Updates should always be installed only once a year", why: "The gap would be open for up to a year.", tempting: "It means less work.", when: "It is not suitable for security updates." }
-    - { id: d, text: "The gap disappears when nobody talks about it", why: "It remains until it is corrected.", tempting: "Attention attracts attackers.", when: "It is not right for any gap." }
+    - { id: c, text: "He is right, if the company has a good firewall", why: "A firewall lets the necessary services pass, and those can be affected by the gap.", tempting: "A firewall does reduce the number of reachable services.", when: "It fits a service that cannot be reached from outside at all." }
+    - { id: d, text: "The update should wait until other companies have reported their experience", why: "During this time, attackers build their tools from the update.", tempting: "Bad updates do happen, so caution seems wise.", when: "It fits a new function, or an update without importance for security." }
   explanation: "Sort by danger: reachable from the internet and already used in attacks comes first. An inventory shows where the software is running at all."
   clues: ["'only just become known'"]
   misconception: eol-still-works
@@ -179,9 +179,9 @@
   scenario: "A company replaces management software that ran as a program on every device. The new one logs in to all devices from a central server."
   stem: "How does the attack surface change?"
   choices:
-    - { id: a, text: "It disappears, because nothing is installed any more", why: "The central access is a new and valuable target.", tempting: "No agent has to be updated any more.", when: "It is not right for any solution." }
+    - { id: a, text: "It becomes smaller, because the server needs only one update instead of many", why: "Fewer updates are an advantage, but the server now has access to everything.", tempting: "Maintenance does become easier.", when: "It answers which solution costs less work." }
     - { id: b, text: "It stays exactly the same, because the functions are the same", why: "The location of the risk changes.", tempting: "The tasks are the same.", when: "It is right only for the scope of the functions." }
-    - { id: c, text: "It only gets smaller, because servers cannot be attacked", why: "Servers are attacked as well, and this one holds many keys.", tempting: "A server is easier to protect than 4,000 devices.", when: "It is not right as a general statement." }
+    - { id: c, text: "It moves to the devices, because they now need a password each", why: "They needed logins before as well. What is new is one server that holds access to all of them.", tempting: "Remote logins do need access data on the devices.", when: "It fits a solution in which each device has its own local account." }
     - { id: d, text: "It shifts to the central server and its access data", correct: true, why: "Whoever takes it over reaches all devices." }
   explanation: "With an agent, a gap exists on every device. Without one, a single account opens all devices. Protect it with a vault, second factor, restricted source and monitoring."
   clues: ["'logs in to all devices from a central server'"]
@@ -198,8 +198,8 @@
   choices:
     - { id: a, text: "Install the manufacturer's monthly patches", why: "There are none any more, because support has ended.", tempting: "Patches are normally the first choice.", when: "It is right for supported systems." }
     - { id: b, text: "Isolate it with only the necessary connections", correct: true, why: "The gaps remain, but hardly anybody reaches them." }
-    - { id: c, text: "Leave it as it is, because it still works", why: "New gaps remain open forever, and the danger grows.", tempting: "Nothing has happened so far.", when: "It is not suitable without a documented decision." }
-    - { id: d, text: "Rename it, so that attackers do not recognize it", why: "Scanners recognize the system by its behavior.", tempting: "The name does reveal something.", when: "It is not suitable as protection." }
+    - { id: c, text: "Put a warning sign on the device", why: "People are warned, but attackers reach it over the network.", tempting: "A visible sign helps colleagues to be careful.", when: "It fits as an addition, so that nobody connects it elsewhere." }
+    - { id: d, text: "Scan it for gaps every week", why: "The scan shows known gaps again and again, and closes none.", tempting: "Scans are part of dealing with gaps.", when: "It fits devices for which updates exist." }
   explanation: "This is a compensating measure. Add blocked ports, monitoring for every unusual connection, a backup, and a documented decision with an end date."
   clues: ["'without support'", "'cannot be replaced'"]
   misconception: eol-still-works
@@ -230,9 +230,9 @@
   stem: "What is the danger?"
   choices:
     - { id: a, text: "The laptop could be intercepting the traffic", correct: true, why: "Anybody can choose this name, so it may be a trap." }
-    - { id: b, text: "Two networks with the same name destroy the telephone", why: "This does not cause any damage to devices.", tempting: "Interference is possible.", when: "It is not right." }
+    - { id: b, text: "The hotel's network becomes slower because of the second one", why: "This can happen, but it is not the danger here.", tempting: "Two networks on one channel do disturb each other.", when: "It fits a complaint about speed." }
     - { id: c, text: "The hotel has more bandwidth than necessary", why: "The second network does not belong to the hotel.", tempting: "Hotels do have several access points with one name.", when: "It is right for real, additional access points." }
-    - { id: d, text: "The laptop provides better encryption than the hotel", why: "Nothing is known about it, and it would not be a reason for trust.", tempting: "Encryption is important.", when: "It is not right here." }
+    - { id: d, text: "The laptop learns the password of every guest's email account at once", why: "Mail programs use encryption, so it sees passwords only if somebody ignores a warning or types them into a forged page.", tempting: "Somebody in the middle can in fact read much.", when: "It fits old services that log in without encryption." }
   explanation: "This is called an evil twin. Use your own mobile connection or a VPN, pay attention to certificate warnings, and ask the staff for the right name."
   clues: ["'comes from a laptop'"]
   misconception: vector-vs-surface
@@ -298,9 +298,9 @@
   stem: "When should the passwords be changed?"
   choices:
     - { id: a, text: "At the first yearly audit", why: "The devices could be found within hours.", tempting: "Audits do check passwords.", when: "It is right as an additional check." }
-    - { id: b, text: "After the first attack", why: "The harm would already have been done.", tempting: "It would then be urgent.", when: "It is not suitable." }
+    - { id: b, text: "After the installation has been accepted by the building management", why: "Until then, all 200 cameras are reachable with a known password.", tempting: "The acceptance is a natural final point of a project.", when: "It fits passwords that the installers have used and that were already individual." }
     - { id: c, text: "Before the cameras are connected to the network", correct: true, why: "There is then no moment at which the known password works." }
-    - { id: d, text: "Never, because the manual is not public", why: "Manuals can be found on the internet.", tempting: "Only customers receive the paper version.", when: "It is not right for common products." }
+    - { id: d, text: "When the first firmware update appears", why: "It can take months, and an update does not change the password.", tempting: "Updates and passwords both belong to hardening.", when: "It fits the plan for regular maintenance." }
   explanation: "Give each device its own password, record it in a vault, and scan regularly for factory passwords. Also ask before buying whether the manufacturer still delivers common passwords at all."
   clues: ["'password from the manual'"]
   misconception: vector-vs-surface
@@ -399,10 +399,10 @@
   scenario: "A caller tells the help desk: 'I'm the sales manager, my telephone was stolen, I have to present in ten minutes. Please reset my second factor.'"
   stem: "Which rule protects BEST?"
   choices:
-    - { id: a, text: "Help managers especially quickly, because their time is expensive", why: "Exactly this is what the attacker uses.", tempting: "Good service is a goal.", when: "It is not suitable as a security rule." }
+    - { id: a, text: "Reset it, and inform the sales manager by email afterwards", why: "The attacker would already be logged in, and he may also read the mail.", tempting: "An information afterwards reveals a fraud at some time.", when: "It fits as an addition to a check before the reset." }
     - { id: b, text: "Ask for the date of birth and the name of the department", why: "Both can often be found on the internet.", tempting: "These are common questions.", when: "It is not enough as proof of identity." }
     - { id: c, text: "Check the identity by a fixed second way, without exceptions", correct: true, why: "The check does not depend on pressure or rank." }
-    - { id: d, text: "Refuse all calls to the help desk", why: "Employees really do lose their telephones.", tempting: "It would stop the attack.", when: "It is not suitable in practice." }
+    - { id: d, text: "Reset it for one hour only", why: "An hour is enough to register a new device or to copy data.", tempting: "A time limit reduces the risk in many cases.", when: "It fits temporary rights after the identity has been checked." }
   explanation: "For example: call back on the recorded number, confirmation by the superior, or a video call with a badge. The rule has to protect the employee at the help desk who says no."
   clues: ["'in ten minutes'", "'sales manager'"]
   misconception: pretext-vs-impersonation
@@ -535,10 +535,10 @@
   scenario: "After a successful fraud, the management wants to publish the name of the employee concerned 'as a deterrent'."
   stem: "What is the BEST advice?"
   choices:
-    - { id: a, text: "Publish it, so that everybody is more careful", why: "The next person will conceal a mistake.", tempting: "It creates attention.", when: "It is not suitable for improving security." }
+    - { id: a, text: "Publish the case with the name of the department only", why: "In a small company, everybody would know who is meant.", tempting: "It seems to be a fair compromise.", when: "It fits a report without any hint to people, only with the procedure." }
     - { id: b, text: "Leave it out, and change the procedure", correct: true, why: "Nobody should be able to cause such harm alone." }
     - { id: c, text: "Dismiss her, because she is a risk", why: "The next person would work with the same weak procedure.", tempting: "It would be a clear signal.", when: "It is right only for intentional acts." }
-    - { id: d, text: "Do nothing, because it was bad luck", why: "The same thing can happen again tomorrow.", tempting: "Not every incident can be prevented.", when: "It is not suitable after a fraud." }
+    - { id: d, text: "Repeat the general training for all employees", why: "Training alone does not change the procedure that made the fraud possible.", tempting: "Training is the usual reaction to a fraud.", when: "It fits as an addition to the changed procedure." }
   explanation: "Fear costs the most valuable time: the first minutes after a mistake. Tell the story without a name, and show which procedure stops it from now on."
   clues: ["'as a deterrent'"]
   misconception: phishing-only-stupid

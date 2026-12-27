@@ -7,9 +7,9 @@
   stem: "The security certificate of an important vendor expires next month, and he does not answer questions about it. What do you do?"
   choices:
     - { id: a, text: "Ask in writing, and prepare an alternative", correct: true, why: "Silence about an expiring proof is a warning sign." }
-    - { id: b, text: "Do nothing, because the certificate is still valid today", why: "Next month, the proof will be missing.", tempting: "It has not expired yet.", when: "Right in no case." }
-    - { id: c, text: "Extend the vendor's certificate yourself by one year", why: "Only the certifying body can do this.", tempting: "The date would fit again.", when: "Right in no case." }
-    - { id: d, text: "Publish on the internet that the vendor is insecure", why: "This is an unproven claim with legal consequences.", tempting: "It would create pressure.", when: "Right in no case." }
+    - { id: b, text: "Wait for the expiry date, and ask then", why: "Finding an alternative takes time.", tempting: "The certificate is still valid today.", when: "It fits a vendor with a low risk." }
+    - { id: c, text: "Ask the certification body for the vendor's internal reports", why: "It must not hand them out without his consent.", tempting: "It knows the results.", when: "It fits the question whether a certificate is genuine and valid." }
+    - { id: d, text: "Terminate the contract today", why: "The certificate is still valid, and the reason for the silence is unknown.", tempting: "His silence is a bad sign.", when: "It fits after the period in a written request has passed." }
   explanation: "Enter the end dates of all proofs in a calendar, with a reminder three months before. The contract should say what happens without a valid certificate: a right to audit, a reduction, or termination."
   clues: ["expires next month"]
   misconception: vendor-check-once
@@ -39,10 +39,10 @@
   scenario: "```\nRules of engagement\nFound data:   testers may download samples of customer data as evidence\nStorage:      testers' private laptops, no deletion date\n```"
   stem: "What has to be changed?"
   choices:
-    - { id: a, text: "Nothing, because testers are trustworthy people", why: "Laptops get lost, no matter how trustworthy their owners are.", tempting: "Testers sign agreements.", when: "Right in no case." }
-    - { id: b, text: "The testers should download all the data and not only samples", why: "The danger would grow even further.", tempting: "Complete evidence is better.", when: "Right in no case." }
+    - { id: a, text: "Nothing, because the samples are deleted when the report is finished", why: "The rules expressly name no date for deletion.", tempting: "It would be the usual way.", when: "It fits if it were written there." }
+    - { id: b, text: "The samples should be taken from the test database only", why: "It helps with evidence, but the storage on private laptops remains.", tempting: "Test data is less sensitive.", when: "It fits as one part of the change." }
     - { id: c, text: "Evidence without real data, encrypted storage, deletion date", correct: true, why: "Otherwise, the test itself creates a data breach." }
-    - { id: d, text: "The testers must not write down any results at all", why: "Then the test would be worthless.", tempting: "No notes, no leak.", when: "Right in no case." }
+    - { id: d, text: "The testers should send the samples by email to the client", why: "Real customer data would then be in one more place.", tempting: "The client would have the data under his control.", when: "It fits a report without real data, sent encrypted." }
   explanation: "A screenshot with masked names proves the finding just as well. Rules of engagement regulate not only the attack, but also what happens with everything that is found, until it has been deleted."
   clues: ["private laptops", "no deletion date"]
   misconception: pentest-without-rules

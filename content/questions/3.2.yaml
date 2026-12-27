@@ -41,9 +41,9 @@
   scenario: "A scan of a company's own public addresses shows an open remote desktop port. Nobody can say what it is needed for."
   stem: "What is the BEST next measure?"
   choices:
-    - { id: a, text: "Give it a more complicated name", why: "The port would remain open and could be found.", tempting: "It would look less conspicuous.", when: "It is not right." }
+    - { id: a, text: "Allow it only with a strong password", why: "Nobody knows what it is needed for, and remote desktop is attacked all the time.", tempting: "Strong passwords help against guessing.", when: "It fits as a part of the solution if the access is really needed behind a VPN." }
     - { id: b, text: "Close it, and find out who opened it", correct: true, why: "What nobody needs does not have to be reachable." }
-    - { id: c, text: "Install a second screen on the server", why: "This has nothing to do with the opening.", tempting: "Remote desktop shows a screen.", when: "It is not right." }
+    - { id: c, text: "Add the service to the inventory, and look at it again next quarter", why: "The open service would be a target for months.", tempting: "An inventory is exactly what is missing.", when: "It fits a service that is known and protected." }
     - { id: d, text: "Wait until somebody complains", why: "It can be attacked during this time.", tempting: "Somebody could need it.", when: "It is right only for harmless changes." }
   explanation: "Removing comes before restricting and hardening. If it is needed after all, it goes behind the VPN with a second factor. The exception gets an end date."
   clues: ["'Nobody can say what it is needed for'"]
@@ -75,9 +75,9 @@
   stem: "What was MOST likely overlooked?"
   choices:
     - { id: a, text: "Both lines used the same trench", correct: true, why: "Two providers do not help if the way is the same." }
-    - { id: b, text: "The lines were too fast", why: "The speed has nothing to do with the failure.", tempting: "High speeds are demanding.", when: "It is not right." }
+    - { id: b, text: "The two providers used routers of the same manufacturer", why: "A cable that has been cut has nothing to do with routers.", tempting: "A common weakness in devices can hit both.", when: "It fits a failure after a faulty update." }
     - { id: c, text: "The firewall was missing a rule", why: "A rule does not cut any cable.", tempting: "Rules can interrupt connections.", when: "It is right if only certain services fail." }
-    - { id: d, text: "The providers knew each other", why: "This does not cause a failure by itself.", tempting: "Providers sometimes share networks.", when: "It is not right in this form." }
+    - { id: d, text: "The failover needed too much time", why: "Both lines were cut, so there was nothing to switch to.", tempting: "Slow switching is a frequent problem.", when: "It fits if the second line had been intact." }
   explanation: "Redundancy has to go all the way: different providers, different ways into the building, different power supply. A mobile connection as a third way is independent of cables."
   clues: ["'construction work'", "'both'"]
   misconception: resilience-vs-availability
@@ -109,9 +109,9 @@
   stem: "Which setting is right?"
   choices:
     - { id: a, text: "Fail-closed, because patient data is sensitive", why: "The doctors would no longer see an emergency.", tempting: "Confidentiality is important in a hospital.", when: "It is right in front of the archive with patient files." }
-    - { id: b, text: "Switch off the monitoring permanently", why: "There would be no protection any more.", tempting: "It could then not fail.", when: "It is not right." }
+    - { id: b, text: "Fail-open, without an alert, in order not to worry the staff", why: "Nobody would notice that the monitoring has failed.", tempting: "The patients' values would still be visible.", when: "It fits only if the device reports its state in another way." }
     - { id: c, text: "Fail-open, with an immediate alert", correct: true, why: "Life comes before the check, and the alert makes the gap visible." }
-    - { id: d, text: "Restart the network every hour", why: "This would cause the interruptions that are to be avoided.", tempting: "Restarts sometimes help.", when: "It is not right." }
+    - { id: d, text: "Fail-closed, with a printed emergency plan", why: "The doctors would lose sight of the values during the failure.", tempting: "An emergency plan is necessary in a hospital.", when: "It fits a system on which nobody's life depends." }
   explanation: "Whether open or closed is right depends on what is worse at this place. Where lives depend on operation, open is the right choice."
   clues: ["'intensive care unit'", "'must continue'"]
   misconception: fail-open-always-bad
@@ -144,8 +144,8 @@
   choices:
     - { id: a, text: "It only sees a copy", correct: true, why: "The original packet reaches its destination regardless." }
     - { id: b, text: "It needs a faster processor", why: "Even the fastest device cannot stop anything at a tap.", tempting: "Slow devices overlook packets.", when: "It is right if packets are lost." }
-    - { id: c, text: "It is switched off at night", why: "The question is about its fundamental abilities.", tempting: "It would explain gaps.", when: "It is not right." }
-    - { id: d, text: "Attacks cannot be stopped by any device", why: "An inline IPS can discard packets.", tempting: "No device stops everything.", when: "It is not right in this general form." }
+    - { id: c, text: "Its rules have not been switched to \"block\"", why: "Even with this setting, it could not stop packets that it receives only as a copy.", tempting: "Many devices do have such a switch.", when: "It fits an inline IPS in detection mode." }
+    - { id: d, text: "The attacks are encrypted, so it cannot see them", why: "Encryption does limit what it sees, but even a visible attack would pass.", tempting: "Most of the traffic is encrypted today.", when: "It fits the question why it misses certain attacks." }
   explanation: "Only whoever stands in the way can stop something. In return, a device at a tap disturbs nothing, and its failure does not interrupt anything."
   clues: ["'copy'", "'tap'"]
   misconception: inline-vs-tap
@@ -246,8 +246,8 @@
   choices:
     - { id: a, text: "That is right, it checks all the content", why: "By itself, it does not check any content.", tempting: "It sees all requests.", when: "It is right only for models with a built-in WAF." }
     - { id: b, text: "It passes injections on like other requests", correct: true, why: "A WAF and corrected code are needed for this." }
-    - { id: c, text: "Injections only concern routers", why: "They concern databases behind applications.", tempting: "Load balancers belong to the network.", when: "It is not right." }
-    - { id: d, text: "It divides the injection into three harmless parts", why: "A request goes completely to one server.", tempting: "It distributes the load.", when: "It is not right." }
+    - { id: c, text: "Injections reach only one of the servers, so the harm is small", why: "All the servers use the same database.", tempting: "A load balancer sends each request to one server.", when: "It fits an attack that overloads a single server." }
+    - { id: d, text: "It stops them only if it checks the health of the servers", why: "The health check looks at whether a server responds.", tempting: "The word \"check\" sounds like an examination of content.", when: "It fits the question how a failed server is noticed." }
   explanation: "Some products combine load balancing and WAF. Then the WAF is what protects. The gap is closed only by prepared statements in the code."
   clues: ["'load balancer'", "'SQL injections'"]
   misconception: load-balancer-security
@@ -261,9 +261,9 @@
   scenario: "A company installs a new inline IPS in front of its order system. It is afraid that legitimate orders could be blocked."
   stem: "What is the BEST way to begin?"
   choices:
-    - { id: a, text: "Block everything immediately and wait for complaints", why: "Orders would be lost, and with them customers.", tempting: "It would be the strictest protection.", when: "It is not suitable for an order system." }
-    - { id: b, text: "Leave it switched off permanently", why: "It would then protect nothing.", tempting: "No order would be blocked.", when: "It is not right." }
-    - { id: c, text: "Connect it only at weekends", why: "Attacks take place at any time.", tempting: "There are fewer orders then.", when: "It is not right." }
+    - { id: a, text: "Block at once, with a hotline for customers whose orders fail", why: "Orders would be lost, and many customers do not call.", tempting: "A quick correction seems to be possible.", when: "It fits an attack that is already under way." }
+    - { id: b, text: "Place it behind the order system", why: "It would then see only what the order system sends out.", tempting: "It could not disturb any orders there.", when: "It fits a sensor for outgoing data." }
+    - { id: c, text: "Test it for a weekend in blocking mode", why: "Weekend orders differ from those on working days, and customers would be hit without warning.", tempting: "A test period is a good idea.", when: "It fits a system that is not used at weekends." }
     - { id: d, text: "Only report at first, and then block step by step", correct: true, why: "False alarms are found before they do harm." }
   explanation: "After some weeks of observation, rules that never raise a false alarm are switched to blocking. The failure mode is determined beforehand as well."
   clues: ["'afraid that legitimate orders could be blocked'"]
@@ -279,9 +279,9 @@
   stem: "Why?"
   choices:
     - { id: a, text: "The traffic does not leave the host", correct: true, why: "It stays in the virtual switch, so a sensor is needed there." }
-    - { id: b, text: "Virtual machines do not send any packets", why: "They send ordinary packets, but inside the host.", tempting: "The word virtual suggests it.", when: "It is not right." }
+    - { id: b, text: "The switch has no mirror port for virtual machines", why: "Even with a mirror port, the traffic would not arrive at the switch.", tempting: "A mirror port is necessary for a physical sensor.", when: "It fits traffic between two hosts." }
     - { id: c, text: "The sensor sees only encrypted traffic", why: "It sees all traffic that passes by it.", tempting: "Encryption hides content.", when: "It is right for unreadable content." }
-    - { id: d, text: "The host has no network card", why: "Then it would not be reachable from outside.", tempting: "It would explain the silence.", when: "It is not right." }
+    - { id: d, text: "The two machines are in different VLANs", why: "Then their traffic would normally go through a router and possibly past the sensor.", tempting: "VLANs do separate traffic.", when: "It fits the question why the two machines cannot reach each other." }
   explanation: "When planning sensors, ask: which passages exist, and what do I not see so far? Traffic between machines on one host is a frequent blind spot."
   clues: ["'on the same host'"]
   misconception: inline-vs-tap
@@ -482,8 +482,8 @@
   choices:
     - { id: a, text: "On request, for a limited time, recorded", correct: true, why: "The entrance is closed for the rest of the year." }
     - { id: b, text: "A permanent VPN connection to the entire network", why: "It would be open for 363 days without a purpose.", tempting: "He could help immediately.", when: "It is right for locations of one's own." }
-    - { id: c, text: "Remote desktop directly from the internet", why: "Such ports are attacked all the time.", tempting: "It would need no VPN.", when: "It is not right in any case." }
-    - { id: d, text: "The administrator's password by mail", why: "It gives access to everything and to everybody who reads along.", tempting: "It would be simple.", when: "It is not right in any case." }
+    - { id: c, text: "An own local account on the machine, with a password for the whole year", why: "It would be valid on 363 days on which nobody needs it.", tempting: "An own account makes his actions traceable.", when: "It fits with an expiry date and a release for each visit." }
+    - { id: d, text: "A mobile modem that is always connected to the machine", why: "It bypasses every control of the company.", tempting: "Many machines have been delivered with one.", when: "It fits only if it is switched on for the session under supervision." }
   explanation: "In addition: a second factor, an account of his own, and a person at the machine who starts and ends the access. Whatever is not needed all the time is not open all the time."
   clues: ["'one machine'", "'twice a year'"]
   misconception: supplier-trust
@@ -549,9 +549,9 @@
   scenario: "Employees on business trips cannot connect to the IPSec VPN in many hotels, because only web traffic works there."
   stem: "Which solution fits BEST?"
   choices:
-    - { id: a, text: "Ask every hotel for a new firewall rule", why: "This is not practical on trips.", tempting: "It would solve the cause.", when: "It is not suitable." }
+    - { id: a, text: "Connect to the VPN from the phone, and copy the files by cable", why: "The phone's VPN would meet the same problem in the hotel's Wi-Fi.", tempting: "A second device often helps.", when: "It fits as a hotspot over the mobile network, with the VPN on the laptop." }
     - { id: b, text: "A longer IPSec key", why: "The connection is blocked and not guessed.", tempting: "It would be stronger.", when: "It is right for a weak key." }
-    - { id: c, text: "Work without a VPN there", why: "The data would be unprotected or not reachable.", tempting: "It would work immediately.", when: "It is not right." }
+    - { id: c, text: "Use IPSec in transport mode in place of tunnel mode", why: "The hotel blocks IPSec as a whole, no matter which mode.", tempting: "The mode is one of the well-known settings.", when: "It fits a connection between two single computers in an own network." }
     - { id: d, text: "A VPN over TLS on port 443", correct: true, why: "It looks like an ordinary secure website on the way." }
   explanation: "TLS VPNs get through almost everywhere and can open single applications in place of the whole network. The client has to check the certificate of the gateway."
   clues: ["'only web traffic works'"]

@@ -7,9 +7,9 @@
   scenario: "```\n01:12:09 allow tcp 10.4.0.31:50122 -> 192.0.2.55:22   bytes_out=1.8 GB  duration=2h10m\nHost 10.4.0.31 = reception PC\n```"
   stem: "Why does this ALLOWED connection deserve attention?"
   choices:
-    - { id: a, text: "It does not, because the firewall has examined and approved it", why: "The firewall compares address and port, and it does not judge the purpose.", tempting: "\"Allow\" sounds like an approval.", when: "Right in no case." }
+    - { id: a, text: "Because port 22 is always blocked in companies", why: "Many administrators use SSH every day.", tempting: "Blocking it for office computers is a good rule.", when: "It fits a rule for the reception's network." }
     - { id: b, text: "Because SSH is unencrypted, and everybody could read along", why: "SSH is encrypted. This is why the content remains unknown.", tempting: "The port number is low.", when: "Right for Telnet." }
-    - { id: c, text: "Because port 50122 is reserved for the reception", why: "This is a random source port of the client.", tempting: "The number is unusual.", when: "Right in no case." }
+    - { id: c, text: "Because the source port 50122 is unusual", why: "Clients use high source ports that change with each connection.", tempting: "It looks random.", when: "It fits an unusual target port." }
     - { id: d, text: "A reception PC does not normally send 1.8 GB over SSH at night", correct: true, why: "The rule permits it, but time, amount, protocol and computer do not fit together." }
   explanation: "\"Allow\" means that a rule exists. Ask four questions: who, where to, when, how much? Then look at the computer: which process, which user, and which files were read before?"
   clues: ["allow", "1.8 GB", "reception PC"]
@@ -43,8 +43,8 @@
   choices:
     - { id: a, text: "The server has too little memory for so many coupons", why: "Nothing in the log speaks of memory.", tempting: "There are many requests.", when: "Right for a monitoring system." }
     - { id: b, text: "One source uses the same coupon under thousands of accounts", correct: true, why: "The firewall sees only web requests on port 443." }
-    - { id: c, text: "The attacker has broken the encryption of the website", why: "He uses the application normally, only thousands of times.", tempting: "He is successful.", when: "Right in no case." }
-    - { id: d, text: "The users 8831 and 8832 are neighbors", why: "The numbers follow each other because the accounts were created by a program.", tempting: "The numbers are close together.", when: "Right in no case." }
+    - { id: c, text: "The coupon has expired", why: "The entries say \"applied\", so the coupon was still valid.", tempting: "Expired coupons do cause trouble.", when: "It fits the entry \"code rejected: expired\"." }
+    - { id: d, text: "The accounts were taken over by stolen passwords", why: "It is possible, but the entries show only the use of the coupon.", tempting: "Many accounts are involved.", when: "It fits thousands of failed and successful logins in the authentication log." }
   explanation: "Fraud in the logic of an application looks technically correct. Only the application knows users, orders and coupons. Limit the number per source, and check accounts that are created in rows."
   clues: ["4,100 more", "same source"]
   misconception: one-log-is-enough
@@ -74,8 +74,8 @@
   stem: "A journalist wants to protect her source and sends only encrypted emails. What can somebody who sees the traffic still learn?"
   choices:
     - { id: a, text: "The complete text of all the emails", why: "This is what the encryption protects.", tempting: "The emails can be recorded.", when: "Right for unencrypted emails." }
-    - { id: b, text: "Nothing at all, because everything is encrypted", why: "The addresses have to be readable for the transport.", tempting: "Encryption sounds complete.", when: "Right in no case for ordinary email." }
-    - { id: c, text: "The password of her mailbox", why: "It is not contained in the emails.", tempting: "Passwords are used for the login.", when: "Right in no case." }
+    - { id: b, text: "The subject and the attachments", why: "Depending on the method, the subject may be readable, but an encrypted attachment is not.", tempting: "The subject is often sent openly.", when: "It fits emails without any encryption." }
+    - { id: c, text: "The key with which the emails are encrypted", why: "The private key stays with the recipient.", tempting: "Public keys are exchanged.", when: "It fits the public key, which everybody may know." }
     - { id: d, text: "Who writes to whom, when and how often", correct: true, why: "Sender, receiver, time and size are not covered by the encryption of the text." }
   explanation: "Metadata is data about data: times, places, addresses, devices, sizes. It is often enough to recognize relationships. In investigations, this helps the defense. In privacy, it is a danger."
   clues: ["still learn"]
@@ -106,10 +106,10 @@
   seconds: 70
   stem: "A server was attacked on Tuesday. The team has scans from the Sunday before and the Wednesday after. How do they help?"
   choices:
-    - { id: a, text: "Wednesday's scan names the attacker", why: "Scans show states and no people.", tempting: "It was made after the attack.", when: "Right in no case." }
+    - { id: a, text: "Wednesday's scan shows which commands the attacker entered", why: "A scan shows open ports and versions.", tempting: "It was made after the attack.", when: "It fits the log of the endpoint." }
     - { id: b, text: "Sunday shows possible ways in, and the comparison shows what is new", correct: true, why: "A new open port on Wednesday could be a back door." }
-    - { id: c, text: "Sunday's scan proves that nothing happened on Tuesday", why: "It was made two days before the attack.", tempting: "It is the more recent one before the attack.", when: "Right in no case." }
-    - { id: d, text: "They do not help, because scans contain no times", why: "Every scan has a date, and this makes the comparison possible.", tempting: "Scans are no logs.", when: "Right in no case." }
+    - { id: c, text: "Sunday's scan shows that the server was safe on Tuesday", why: "A gap could have been found after Sunday, or the attacker used a password.", tempting: "A scan without findings is reassuring.", when: "It fits only the statement about known gaps on Sunday." }
+    - { id: d, text: "They help only if both were made with the same scanner", why: "The same tool makes the comparison easier, but others help as well.", tempting: "Different tools name things differently.", when: "It fits as an advice for regular scans." }
   explanation: "A scan is a photo and not a film. Two photos show the difference. Combine them with logs, which show the movement in between."
   clues: ["Sunday before", "Wednesday after"]
   misconception: scan-shows-attack
@@ -156,9 +156,9 @@
   stem: "Which logs answer them, in this order?"
   choices:
     - { id: a, text: "DHCP, proxy or DNS, login log of the system", correct: true, why: "Address to device, device to website, device to person." }
-    - { id: b, text: "Proxy, DHCP, firewall", why: "DHCP knows no websites, and a firewall usually knows no users.", tempting: "All three belong to the network.", when: "Right in no case." }
-    - { id: c, text: "Login log, IDS, DHCP", why: "The IDS reports attacks, and DHCP knows no users.", tempting: "All three can contain the address.", when: "Right in no case." }
-    - { id: d, text: "DNS, NetFlow, antivirus log", why: "DNS assigns no internal devices to people.", tempting: "All three contain addresses.", when: "Right in no case." }
+    - { id: b, text: "DNS, DHCP, login log of the system", why: "DHCP knows which device had which address, and DNS shows names of websites.", tempting: "The third one is right.", when: "It fits if questions 1 and 2 were exchanged." }
+    - { id: c, text: "Login log of the system, proxy or DNS, DHCP", why: "The addresses are assigned by DHCP, and the user appears in the login log.", tempting: "The second one is right.", when: "It fits if questions 1 and 3 were exchanged." }
+    - { id: d, text: "DHCP, NetFlow, firewall", why: "NetFlow and firewall show addresses and ports, but usually no website names and no users.", tempting: "The first one is right.", when: "It fits the question how much data was sent." }
   explanation: "Investigations connect logs like a chain. The common links are address, device name, user and time. This is why correct clocks and a long enough retention matter in all of them."
   clues: ["Which device", "Which website", "Which user"]
   misconception: one-log-is-enough

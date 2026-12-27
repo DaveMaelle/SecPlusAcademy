@@ -8,8 +8,8 @@
   stem: "What are the two sentences?"
   choices:
     - { id: a, text: "1 comes from a guideline, and 2 from a standard", why: "The two descriptions are swapped here.", tempting: "Both concern everyday work.", when: "Right in the opposite order." }
-    - { id: b, text: "1 comes from a policy, and 2 from a procedure", why: "A policy names aims without technical values, and a procedure lists steps.", tempting: "Policies are binding too.", when: "Right in no case." }
-    - { id: c, text: "Both come from a playbook for incidents", why: "Nothing in them describes a reaction to an event.", tempting: "Both concern security.", when: "Right in no case." }
+    - { id: b, text: "1 comes from a policy, and 2 from a procedure", why: "A policy names goals and no key lengths, and sentence 2 describes no steps.", tempting: "Policies do contain the word \"must\".", when: "It fits \"Data on laptops is protected\" and \"1. Open the settings.\"" }
+    - { id: c, text: "1 comes from a procedure, and 2 from a standard", why: "Sentence 1 names a value and no steps, and sentence 2 is only a suggestion.", tempting: "Procedures often contain exact values.", when: "It fits \"Switch on the encryption in this way: ...\" and \"Rooms must have a door.\"" }
     - { id: d, text: "1 comes from a standard, and 2 from a guideline", correct: true, why: "\"Must\" with a measurable value is binding, and \"we suggest\" gives advice." }
   explanation: "Look at the verb and at the value. Must + number = standard. Should, recommend, suggest = guideline. Why and who = policy. First, then, finally = procedure."
   clues: ["must", "suggest"]
@@ -56,10 +56,10 @@
   scenario: "```\nInformation Security Policy, draft\n1  Management supports the protection of information.\n2  All data is classified and protected accordingly.\n3  Firewall rule 214 permits TCP 8443 to 10.2.0.7.\n4  Violations have consequences under labor law.\n```"
   stem: "Which line does NOT belong in a policy?"
   choices:
-    - { id: a, text: "Line 1", why: "The support of the management belongs at the beginning.", tempting: "It contains nothing technical.", when: "Right in no case." }
+    - { id: a, text: "Line 1, because support cannot be measured", why: "A policy may name the attitude of the management. It gives the document its weight.", tempting: "Measurable sentences are better in a standard.", when: "It fits the demand on a standard." }
     - { id: b, text: "Line 2", why: "This is a typical basic statement of a policy.", tempting: "It sounds very general.", when: "Right if it named the methods in detail." }
     - { id: c, text: "Line 3", correct: true, why: "A single rule changes often, and belongs in a configuration document." }
-    - { id: d, text: "Line 4", why: "Consequences belong in a policy, so that everybody knows them.", tempting: "Labor law seems to be a different subject.", when: "Right in no case." }
+    - { id: d, text: "Line 4, because consequences belong only in the employment contract", why: "A policy often names consequences, so that everybody knows them.", tempting: "Labor law does decide in the end.", when: "It fits the exact kind of the penalty." }
   explanation: "A policy should survive for years. Products, addresses and version numbers do not. If a new server forces you to change the policy, there is too much detail in it."
   clues: ["NOT"]
   misconception: policy-vs-standard
@@ -90,9 +90,9 @@
   stem: "Which decision should an incident response policy make in advance?"
   choices:
     - { id: a, text: "Who may switch off an important system at night", correct: true, why: "In an incident, looking for permission costs the time that the attacker uses." }
-    - { id: b, text: "Which attacker will attack the company in the next year", why: "Nobody can know this in advance.", tempting: "It would help with the preparation.", when: "Right in no case." }
+    - { id: b, text: "Which tool the analysts use for copying memory", why: "Tools change, and they belong in a procedure.", tempting: "The tool should be known in advance.", when: "It fits the procedure for securing evidence." }
     - { id: c, text: "Which command isolates a client on the current firewall", why: "Commands belong in a playbook, because they change with the product.", tempting: "It is needed quickly.", when: "Right for a playbook." }
-    - { id: d, text: "Which employee will be blamed after the incident is over", why: "Blame prevents honest reports.", tempting: "Somebody will be responsible.", when: "Right in no case." }
+    - { id: d, text: "How many incidents are permitted in a year", why: "Incidents cannot be permitted or forbidden.", tempting: "Goals need numbers.", when: "It fits a key figure in a report." }
   explanation: "The policy gives authority: who leads, who decides, who informs whom, when does an event count as an incident. The playbook gives the steps. Without authority, even the best playbook waits for a signature."
   clues: ["in advance"]
   misconception: procedure-vs-playbook
@@ -123,9 +123,9 @@
   stem: "What are the two texts?"
   choices:
     - { id: a, text: "A is the procedure, and B is the policy", why: "The two are swapped here. Numbered steps are a sign of a procedure.", tempting: "Both concern changes.", when: "Right in the opposite order." }
-    - { id: b, text: "A is a guideline, and B is a standard", why: "A is binding, and B contains no measurable values.", tempting: "Both are documents with rules.", when: "Right in no case." }
+    - { id: b, text: "A is the standard, and B is the guideline", why: "A names no values, and B is binding and in fixed steps.", tempting: "A sounds like a demand, and B like a help.", when: "It fits \"The test lasts 48 hours\" and \"We suggest a Tuesday.\"" }
     - { id: c, text: "A is the policy, and B is the procedure", correct: true, why: "A says what always applies, and B says who does what in which order." }
-    - { id: d, text: "A is a contract, and B is a law", why: "Both are internal documents of the company.", tempting: "Both sound official.", when: "Right in no case." }
+    - { id: d, text: "A is the guideline, and B is the policy", why: "A is binding for every change, and B describes how it is done.", tempting: "Both are part of the rules for changes.", when: "It fits texts with \"should\" and with goals." }
   explanation: "The same subject appears at several levels. In questions, do not look at the subject but at the form: principle, value, step or advice."
   clues: ["Every change", "1. 2. 3."]
   misconception: policy-vs-standard
@@ -139,9 +139,9 @@
   scenario: "```\nPassword standard v3\nLength           minimum 8\nComplexity       upper, lower, digit, symbol\nChange           every 60 days\nBlocklist        none\n```"
   stem: "According to current NIST guidance, which change improves this standard MOST?"
   choices:
-    - { id: a, text: "A change every 30 days instead of 60, so that stolen passwords expire faster", why: "People then only count up a number at the end.", tempting: "It sounds stricter.", when: "Right in no case." }
-    - { id: b, text: "Two symbols instead of one, and no word from any dictionary of the world", why: "Such rules create patterns such as P@ssw0rd!!.", tempting: "More kinds of characters increase the number of combinations.", when: "Right in no case." }
-    - { id: c, text: "A maximum length of 12 characters, so that people do not forget them", why: "A maximum forbids good passphrases.", tempting: "Short passwords are easier to remember.", when: "Right in no case." }
+    - { id: a, text: "A change every 30 days, so that stolen passwords expire faster", why: "Frequent changes lead to weak patterns such as Summer1, Summer2.", tempting: "A shorter time seems to limit the harm.", when: "It fits a password that is known to have been stolen: then change it at once." }
+    - { id: b, text: "Two symbols and two digits, so that there are more combinations", why: "Length helps more than forced characters.", tempting: "More kinds of characters do increase the number.", when: "It fits systems that permit only short passwords." }
+    - { id: c, text: "A minimum of 10 characters, and a change every 90 days", why: "It is a small step in the right direction, but the forced change remains, and the blocklist is missing.", tempting: "Both values get better.", when: "It fits a transition for an old system." }
     - { id: d, text: "At least 15 characters, a blocklist, and no change without a reason", correct: true, why: "Length and a blocklist stop guessing, and forced changes lead to weak patterns." }
   explanation: "NIST SP 800-63B-4 asks for at least 15 characters when the password is the only factor, for a comparison with a blocklist, and for no change without evidence of a leak. The exam may still show older rules."
   clues: ["current NIST guidance"]
@@ -156,9 +156,9 @@
   stem: "Which sentence can an auditor check exactly?"
   choices:
     - { id: a, text: "\"Rights of leavers are removed within four hours after the end of employment.\"", correct: true, why: "Event, action and time can be compared with records." }
-    - { id: b, text: "\"Rights should be removed as soon as this is reasonably possible for the team.\"", why: "Everybody understands something else by it.", tempting: "It sounds realistic.", when: "Right in no case." }
+    - { id: b, text: "\"Rights of leavers are removed promptly.\"", why: "Everybody understands something different by \"promptly\".", tempting: "It sounds strict.", when: "It fits a policy, together with a standard that names the time." }
     - { id: c, text: "\"We take the removal of rights very seriously in all parts of our company.\"", why: "An attitude cannot be measured.", tempting: "It shows good will.", when: "Right as an introduction to a policy." }
-    - { id: d, text: "\"Rights of leavers are removed by employees who are suitable for this task.\"", why: "Time and evidence are missing.", tempting: "It regulates who does it.", when: "Right in no case." }
+    - { id: d, text: "\"Rights of leavers are removed by trained employees.\"", why: "It says who does it, but not until when.", tempting: "\"Trained\" could be checked.", when: "It fits a check of the training records." }
   explanation: "A good standard contains a number, a date or a state. Test: could two auditors come to different results? If so, the sentence is too vague."
   clues: ["check exactly"]
   misconception: policy-vs-standard
@@ -187,8 +187,8 @@
   seconds: 70
   stem: "An encryption standard demands TLS 1.2 or later. A laboratory device can only use TLS 1.0 and will be replaced in ten months. What is the right way?"
   choices:
-    - { id: a, text: "Lower the standard to TLS 1.0 for the whole company", why: "One old device would weaken all the others.", tempting: "Then nobody would violate it.", when: "Right in no case." }
-    - { id: b, text: "Say nothing, because the replacement is planned anyway", why: "Ten months are a long time, and plans get delayed.", tempting: "The problem solves itself.", when: "Right in no case." }
+    - { id: a, text: "Permit TLS 1.0 for all the laboratory devices", why: "One device needs it, and all the others would be allowed to become weaker.", tempting: "It avoids single exceptions.", when: "It fits no case in which most devices can do better." }
+    - { id: b, text: "Note the replacement in the budget, and leave the device as it is", why: "The risk would remain for ten months without a decision or protection.", tempting: "The end is already planned.", when: "It fits as one part of the exception." }
     - { id: c, text: "A documented exception with an end date and additional protection", correct: true, why: "The device is isolated, the risk is known, and the exception ends with the replacement." }
     - { id: d, text: "Switch the device off at once, whatever the laboratory needs it for", why: "Patients or production could be harmed.", tempting: "The standard is binding.", when: "Right if the device is not needed." }
   explanation: "Standards need a path for special cases: who asks, who decides, what protects in the meantime, when does it end. A hidden violation is worse than an open exception."
@@ -203,9 +203,9 @@
   seconds: 80
   stem: "Two administrators set up new servers. The results differ every time, although both know the standard. What is missing?"
   choices:
-    - { id: a, text: "A stricter policy signed by the chief executive in person", why: "The aim is clear already. The way differs.", tempting: "More authority seems to help.", when: "Right in no case." }
-    - { id: b, text: "A second standard for the same servers with different values", why: "Two standards would cause even more differences.", tempting: "Each of them would have his own.", when: "Right in no case." }
-    - { id: c, text: "A dismissal of the administrator who works more slowly", why: "Speed is not the problem in this case.", tempting: "One of them could be wrong.", when: "Right in no case." }
+    - { id: a, text: "A clearer policy about the goals of server operation", why: "Goals do not say how something is set up.", tempting: "Policies stand above the standards.", when: "It fits a team that does not know why it does something." }
+    - { id: b, text: "A standard with more exact values", why: "Both know the standard. The way of carrying it out differs.", tempting: "Inexact values do lead to differences.", when: "It fits a standard that leaves room for interpretation." }
+    - { id: c, text: "A comparison of the two results by the head of the team", why: "It finds differences afterwards, and does not avoid them.", tempting: "A second look is useful.", when: "It fits as a check of the finished servers." }
     - { id: d, text: "A procedure with fixed steps, or a script that performs them", correct: true, why: "The standard says what the result has to be, and nobody has described the way." }
   explanation: "If people know the aim and still arrive at different results, describe the steps. Even better, automate them: a template or a script is a procedure that does not forget anything."
   clues: ["results differ every time"]
@@ -222,8 +222,8 @@
   choices:
     - { id: a, text: "Removing the old rights when somebody changes the department", correct: true, why: "Otherwise, people collect rights with every change, which is called privilege creep." }
     - { id: b, text: "Blocking the account completely on the day of the transfer", why: "He still works for the company and needs his account.", tempting: "Offboarding means blocking.", when: "Right on the last working day." }
-    - { id: c, text: "Adding the new group some days before the transfer takes place", why: "He would have rights that he does not need yet.", tempting: "He could start faster.", when: "Right in no case." }
-    - { id: d, text: "Asking the employee whether he would like to keep the rights", why: "Wishes are not a basis for rights.", tempting: "He knows his work.", when: "Right in no case." }
+    - { id: c, text: "An approval of the new group by the head of legal", why: "It is important, but the open problem is the old group.", tempting: "New rights need an approval.", when: "It fits a group that was given without asking anybody." }
+    - { id: d, text: "A longer transition, in which both groups are active", why: "It is sometimes agreed for a handover, but it would have ended long before Sep 30.", tempting: "Handovers need time.", when: "It fits a few days with a fixed end." }
   explanation: "Joiner, mover, leaver: the middle case is forgotten most often. The procedure should first remove everything and then give what the new role needs. Regular reviews catch what slipped through."
   clues: ["transfer", "still active"]
   misconception: policy-is-paperwork
@@ -252,10 +252,10 @@
   seconds: 70
   stem: "Which pair is assigned correctly?"
   choices:
-    - { id: a, text: "Court order to keep emails: industry. Rules of the banking authority: guideline", why: "A court is not an industry association, and the authority's rules are binding.", tempting: "Banks are an industry.", when: "Right in no case." }
-    - { id: b, text: "Court order to keep emails: voluntary. Rules of the banking authority: contract", why: "Neither of them can be negotiated.", tempting: "Contracts contain duties as well.", when: "Right in no case." }
+    - { id: a, text: "Court order to keep emails: regulatory. Rules of the banking authority: legal", why: "It is the wrong way round. An order of a court is a legal matter, and an authority's rules are regulatory.", tempting: "Both are binding.", when: "It fits with the two words exchanged." }
+    - { id: b, text: "Court order to keep emails: legal. Rules of the banking authority: industry", why: "Industry standards come from the industry itself, such as PCI DSS.", tempting: "Banks are an industry.", when: "It fits a standard that the banks have agreed among themselves." }
     - { id: c, text: "Court order to keep emails: legal. Rules of the banking authority: regulatory", correct: true, why: "One comes from a lawsuit, and the other from an authority for a sector." }
-    - { id: d, text: "Court order to keep emails: internal. Rules of the banking authority: internal", why: "Both come from outside the company.", tempting: "The company has to implement both.", when: "Right in no case." }
+    - { id: d, text: "Court order to keep emails: internal. Rules of the banking authority: regulatory", why: "A court is outside the company.", tempting: "The company does turn the order into an internal instruction.", when: "It fits the company's own rule for keeping emails." }
   explanation: "Legal: laws, courts, contracts, evidence. Regulatory: authorities for a sector. Industry: common rules such as PCI DSS. In practice, they overlap, and the question is who can enforce them."
   clues: ["Court order", "banking authority"]
   misconception: contract-standard-is-law
@@ -268,9 +268,9 @@
   seconds: 70
   stem: "A shop accepts credit cards. Who can take away this possibility if PCI DSS is ignored?"
   choices:
-    - { id: a, text: "The police, because PCI DSS is a criminal law", why: "PCI DSS is a standard and not a law.", tempting: "Violations have serious consequences.", when: "Right in no case." }
+    - { id: a, text: "The data protection authority, because card data is personal data", why: "It can impose fines under data protection law, but it does not decide about accepting cards.", tempting: "Card data does concern people.", when: "It fits a breach of a data protection law." }
     - { id: b, text: "Nobody, because a standard of an industry is only advice", why: "The contract makes it binding.", tempting: "No parliament has passed it.", when: "Right for standards that no contract refers to." }
-    - { id: c, text: "The manufacturer of the cash registers, as part of the warranty", why: "The manufacturer has no part in card contracts.", tempting: "It delivers the technology.", when: "Right in no case." }
+    - { id: c, text: "The auditor who examines the shop", why: "He reports the result, and others decide about the consequences.", tempting: "A failed audit has consequences.", when: "It fits the question who confirms compliance." }
     - { id: d, text: "The bank or the card brands, on the basis of the contract", correct: true, why: "PCI DSS is an industry standard, and it becomes binding through contracts." }
   explanation: "Ask how a rule becomes binding: by law, by an authority, or by a contract. For PCI DSS it is the contract. The consequences are real anyway: higher fees, penalties, or no more card payments."
   clues: ["credit cards", "Who can take away"]
@@ -285,8 +285,8 @@
   stem: "A company from Texas opens an office in Chicago with a fingerprint reader at the entrance. What has to be examined FIRST?"
   choices:
     - { id: a, text: "Whether Illinois has special rules for biometric data", correct: true, why: "Laws of single states can differ strongly, and Illinois is known for a strict one." }
-    - { id: b, text: "Whether the reader has the same color as the one in Texas", why: "The appearance has no legal meaning.", tempting: "Offices should look alike.", when: "Right in no case." }
-    - { id: c, text: "Whether the rules of Texas are printed in the new office", why: "Rules of the home state do not simply apply elsewhere.", tempting: "The company knows them well.", when: "Right in no case." }
+    - { id: b, text: "Whether the reader stores more than 1,000 fingerprints", why: "It is a technical detail, and the legal question comes first.", tempting: "The office may grow.", when: "It fits the choice of the model." }
+    - { id: c, text: "Whether the employees in Texas had agreed at that time", why: "Consent there does not replace the rules in Illinois.", tempting: "Consent is an important word with biometrics.", when: "It fits an examination of the office in Texas." }
     - { id: d, text: "Whether an EU law permits fingerprints at the entrance", why: "Without any connection to the EU, it does not apply.", tempting: "EU law is strict about biometrics.", when: "Right for an office in Dublin." }
   explanation: "A new place brings new law: state, city, country. Biometrics, surveillance and labor law differ especially often. Ask a lawyer before the installation, and not after the first complaint."
   clues: ["Chicago", "fingerprint"]
@@ -302,8 +302,8 @@
   choices:
     - { id: a, text: "Nine completely separate processes, without any common parts", why: "Nobody has an overview in an emergency, and mistakes multiply.", tempting: "Each country gets exactly its rules.", when: "Right if the rules contradict each other completely." }
     - { id: b, text: "One common process that fulfills the strictest period, with local additions", correct: true, why: "Employees learn one way, and special features are listed per country." }
-    - { id: c, text: "The rules of the headquarters apply in all nine countries", why: "Local laws do not disappear through this.", tempting: "It is uniform and simple.", when: "Right in no case." }
-    - { id: d, text: "The easiest rule is chosen, because it is fulfilled everywhere", why: "Then the stricter ones are violated.", tempting: "It causes the least work.", when: "Right in no case." }
+    - { id: c, text: "The rules of the headquarters, and a lawyer when somebody complains", why: "In eight countries, deadlines could be missed.", tempting: "One set of rules is simple.", when: "It fits a company that works in only one country." }
+    - { id: d, text: "The average of all the periods, so that the effort is fair", why: "In the stricter countries, the average is too late.", tempting: "An average sounds like a compromise.", when: "It fits no legal deadline." }
   explanation: "Take the strictest common rule as a basis, and keep a table of deviations. One team maintains the table, because laws change. In an incident, the table shows who has to be informed until when."
   clues: ["nine countries", "MOST practical"]
   misconception: only-home-law
@@ -317,9 +317,9 @@
   stem: "A policy is reviewed every two years. Which event should lead to an EARLIER review?"
   choices:
     - { id: a, text: "A new employee finds the policy a little long", why: "This is useful feedback, and no reason to act at once.", tempting: "Short texts are better.", when: "Right if many people report it." }
-    - { id: b, text: "The file format of the word processor has changed", why: "Converting a file is not a review of the content.", tempting: "The document has to be opened anyway.", when: "Right in no case." }
+    - { id: b, text: "A new version of the operating system has been introduced", why: "The policy names goals. Standards and procedures have to be adjusted.", tempting: "Technology has changed.", when: "It fits a review of the standard for hardening." }
     - { id: c, text: "An incident shows that the policy did not cover the case", correct: true, why: "The gap is known now, and waiting would mean accepting it." }
-    - { id: d, text: "The department that wrote it has moved to a different floor", why: "The content is not affected by this.", tempting: "The address may be written there.", when: "Right in no case." }
+    - { id: d, text: "The author of the policy has left the company", why: "A new owner has to be named, but the content remains right.", tempting: "Nobody seems to be responsible.", when: "It fits an update of the field \"owner\"." }
   explanation: "Fixed dates plus triggers: incident, new law, new technology, merger, audit finding. Each review ends with a new date, even if nothing changes. Then everybody can see that somebody looked at it."
   clues: ["EARLIER review"]
   misconception: policy-is-paperwork
@@ -332,8 +332,8 @@
   seconds: 70
   stem: "How do a board and a committee typically share the work on security?"
   choices:
-    - { id: a, text: "The board configures the firewalls, and the committee answers the users' calls to the service desk every day", why: "Neither body does operational work.", tempting: "Both are responsible for security.", when: "Right in no case." }
-    - { id: b, text: "The committee stands above the board and can dismiss its members at any time without giving a reason", why: "A committee gets its task from above.", tempting: "It consists of experts.", when: "Right in no case." }
+    - { id: a, text: "The board writes the standards, and the committee approves the budget", why: "Standards are written by specialists, and the board decides about large budgets.", tempting: "Both have to do with approval.", when: "It fits a very small company in which a few people do everything." }
+    - { id: b, text: "The board handles incidents, and the committee informs the public", why: "Incidents are handled by the response team, and the press office informs the public.", tempting: "The board is informed about large incidents.", when: "It fits a crisis team with both groups." }
     - { id: c, text: "They have the same task, so a company needs only one of the two and can save the other", why: "Direction and preparation are different tasks.", tempting: "Both hold meetings.", when: "Right in very small companies, where the same people sit in both." }
     - { id: d, text: "The board sets the direction and the accepted risk, and the committee works out proposals and follows up", correct: true, why: "The committee has the time and the experts, and the board has the authority." }
   explanation: "From top to bottom: board (direction, risk), committee (coordination, proposals), management (implementation), teams (operation). In questions, check whether somebody decides, prepares or carries out."
@@ -366,8 +366,8 @@
   choices:
     - { id: a, text: "Everything central, so that the laboratory uses the same settings as a cash register", why: "Laboratory technology could stop working with these settings.", tempting: "Uniform rules are easy to check.", when: "Right if all the units worked in the same way." }
     - { id: b, text: "Central rules for the shops, and more freedom above a common minimum for research", correct: true, why: "Same situations get the same rules, and special ones get room." }
-    - { id: c, text: "Everything decentralized, so that each of the 30 shops writes its own standard", why: "Thirty versions for the same cash register waste time and create gaps.", tempting: "Each manager knows his own shop.", when: "Right in no case." }
-    - { id: d, text: "No structure at all, because the units are too different to be compared", why: "Then nobody would be responsible for the common risk.", tempting: "They really are different.", when: "Right in no case." }
+    - { id: c, text: "Everything decentralized, so that the shops can react to local wishes", why: "30 shops with the same cash registers would do the same work 30 times.", tempting: "Shops do know their customers.", when: "It fits shops with completely different systems." }
+    - { id: d, text: "Central rules for research, and more freedom for the shops", why: "It is the wrong way round: the shops are all the same, and the laboratory is special.", tempting: "Research holds valuable data.", when: "It fits a group whose shops differ and whose laboratories are all the same." }
   explanation: "Central brings uniformity and economy, decentralized brings speed and closeness. Many companies mix: a common minimum for all, plus local responsibility. Decide by how similar the units are."
   clues: ["same cash registers", "special laboratory technology"]
   misconception: central-always-better
@@ -398,8 +398,8 @@
   stem: "Which roles are these?"
   choices:
     - { id: a, text: "A is the custodian, and B is the data steward", why: "The two descriptions are swapped here.", tempting: "Both take care of the same data.", when: "Right in the opposite order." }
-    - { id: b, text: "A is the controller, and B is the data subject", why: "B works with the data, and the data is not about him.", tempting: "A seems to control the data.", when: "Right in no case." }
-    - { id: c, text: "A and B are both owners of the data", why: "Neither of them decides on purpose and access.", tempting: "Both are responsible for something.", when: "Right in no case." }
+    - { id: b, text: "A is the owner, and B is the processor", why: "An owner decides about use and protection, and a processor is an outside company.", tempting: "A is responsible for something, and B processes data.", when: "It fits a head of sales and an external service provider." }
+    - { id: c, text: "A is the custodian, and B is the owner", why: "B only carries out rights that somebody else has decided.", tempting: "B has the control over the database.", when: "It fits only with other tasks: A makes backups, and B decides." }
     - { id: d, text: "A is the data steward, and B is the custodian", correct: true, why: "A takes care of quality and meaning, and B of technology and protection." }
   explanation: "Steward: is the data right and understandable? Custodian: is it available and protected? Owner: may it be used, by whom, for what? Small companies often combine these roles, and should still name them."
   clues: ["unique", "backups"]
@@ -414,9 +414,9 @@
   stem: "A gym uses a provider for its newsletter. Members complain about advertising from other companies. It turns out that the provider sold the addresses. Which statement is correct?"
   choices:
     - { id: a, text: "The provider acted outside its instructions, and the gym still has to answer to its members", correct: true, why: "The gym chose the provider and remains the contact as the controller." }
-    - { id: b, text: "The gym has nothing to do with it, because it did not sell anything itself", why: "As the controller, it is responsible for choosing and checking its processor.", tempting: "The provider made the mistake.", when: "Right in no case." }
-    - { id: c, text: "The provider was allowed to do so, because the addresses were stored on its servers", why: "Storage gives no right to use them for its own purposes.", tempting: "It had access to them.", when: "Right in no case." }
-    - { id: d, text: "The members are responsible, because they entered their addresses voluntarily", why: "They agreed to a newsletter and not to a sale.", tempting: "They gave the data themselves.", when: "Right in no case." }
+    - { id: b, text: "The provider is the only one responsible, because it sold the addresses", why: "The gym chose the provider and gave it the data.", tempting: "The provider did break the rules.", when: "It fits the question who has to pay the damage back to the gym in the end." }
+    - { id: c, text: "The provider was allowed to do so, unless the contract forbids it expressly", why: "A processor may only do what it was told to do.", tempting: "Contracts often name forbidden things.", when: "It fits a controller that has received the data for its own purposes." }
+    - { id: d, text: "The gym only has to delete the addresses at the provider", why: "The addresses have already been sold, and the members have to be informed where the law demands it.", tempting: "Deletion is a sensible step.", when: "It fits the normal end of a contract." }
   explanation: "The controller can hand over work, but not responsibility. It needs a contract with instructions, a check of the provider and a plan for the end. The provider, in turn, becomes liable when it acts for its own purposes."
   clues: ["sold the addresses"]
   misconception: controller-vs-processor
@@ -431,8 +431,8 @@
   choices:
     - { id: a, text: "Rewrite the policy, so that it matches the 38%", why: "The rule is good, and lowering it would only hide the problem.", tempting: "Then everybody would follow it.", when: "Right if the rule was impossible to follow." }
     - { id: b, text: "Enforce the rule technically, and find out why it was not followed", correct: true, why: "A setting on the server reaches every account, and the reasons prevent the next deviation." }
-    - { id: c, text: "Send the policy to everybody once more by email", why: "They received it before, and nothing changed.", tempting: "Perhaps some people do not know it.", when: "Right in no case." }
-    - { id: d, text: "Remove the policy, because it obviously has no effect", why: "Then the basis for every measure would be missing.", tempting: "Nobody seems to follow it.", when: "Right in no case." }
+    - { id: c, text: "Send the policy to everybody once more, with a signature as confirmation", why: "The 38% probably know the rule. The systems permit the violation.", tempting: "A signature creates commitment.", when: "It fits a rule that nobody knew." }
+    - { id: d, text: "Check again next year, because 62% are a good start", why: "The open accounts would remain a year longer.", tempting: "Progress needs time.", when: "It fits a new rule with an agreed step-by-step plan." }
   explanation: "A rule on paper is only half. Where technology can enforce it, use it: directory settings, templates, automatic checks. Where it cannot, somebody has to look regularly. Ask why people deviated before you punish."
   clues: ["38%", "do not follow it"]
   misconception: policy-is-paperwork

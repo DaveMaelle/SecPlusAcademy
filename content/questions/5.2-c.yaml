@@ -54,9 +54,9 @@
   seconds: 70
   stem: "What is the main advantage of continuous risk assessment?"
   choices:
-    - { id: a, text: "It needs no people, because the tool makes all the decisions", why: "Somebody still has to judge and act.", tempting: "Much of it is automated.", when: "Right in no case." }
-    - { id: b, text: "It makes a register of the risks superfluous", why: "The register keeps owners, decisions and dates.", tempting: "The data is always up to date.", when: "Right in no case." }
-    - { id: c, text: "It finds even the risks that nobody can measure", why: "Tools see only what they measure.", tempting: "It runs day and night.", when: "Right in no case." }
+    - { id: a, text: "The effort becomes smaller than with a yearly assessment", why: "It usually needs more tools and more care.", tempting: "Much of it is automatic.", when: "It fits a single measured value after everything has been set up." }
+    - { id: b, text: "The register of the risks is replaced by a dashboard", why: "A dashboard shows values, but no owners and no decisions.", tempting: "Both give an overview.", when: "It fits as an addition to the register." }
+    - { id: c, text: "It also finds risks that have never been thought of", why: "Only what is measured is monitored.", tempting: "More measurements show more.", when: "It fits workshops with people from several departments." }
     - { id: d, text: "Changes are noticed within hours and not at the next yearly date", correct: true, why: "New servers, gaps and configurations change the risk every day." }
   explanation: "Continuous assessment lives from data: scans, inventories, logs. For strategic risks, such as a new competitor or a new law, people have to sit together from time to time. Both complete each other."
   clues: ["main advantage"]
@@ -72,9 +72,9 @@
   stem: "What should the leader of the workshop do FIRST?"
   choices:
     - { id: a, text: "Define together what low, medium and high mean", correct: true, why: "For example, \"high\" could mean more than $100,000 of damage or more than one day." }
-    - { id: b, text: "Take the average of the three values, which is medium", why: "The average hides that everybody means something different.", tempting: "It looks fair to everybody.", when: "Right in no case." }
-    - { id: c, text: "Take the value of the person with the highest position", why: "Position does not replace knowledge.", tempting: "Somebody has to decide in the end.", when: "Right in no case." }
-    - { id: d, text: "Remove the risk from the list, because nobody agrees", why: "Disagreement is a hint that it is worth a closer look.", tempting: "It saves time in the workshop.", when: "Right in no case." }
+    - { id: b, text: "Take the average of the three values", why: "An average of three different scales has no meaning.", tempting: "It seems to be fair.", when: "It fits three estimates that use the same scale." }
+    - { id: c, text: "Take the highest value, to be on the safe side", why: "Then almost everything would be rated high in the end.", tempting: "Caution is often right.", when: "It fits a decision that must be made at once, as an interim value." }
+    - { id: d, text: "Rate the risk again at next year's workshop", why: "The same misunderstanding would return.", tempting: "The situation may be clearer then.", when: "It fits a risk about which information is really missing." }
   explanation: "Qualitative analysis is fast and serious if the levels are defined. Write next to each level an amount, a duration or a number of people. Then the reasons for different views become visible."
   clues: ["high", "low", "medium"]
   misconception: qualitative-is-unserious
@@ -169,10 +169,10 @@
   seconds: 60
   stem: "What distinguishes probability from likelihood, as the terms are often used in risk analysis?"
   choices:
-    - { id: a, text: "Probability concerns the damage, and likelihood concerns the time", why: "Both concern whether or how often something happens.", tempting: "Both belong to a risk.", when: "Right in no case." }
-    - { id: b, text: "Probability is used by insurers only, and likelihood by IT only", why: "Both terms appear in all the professions.", tempting: "Insurers calculate a lot.", when: "Right in no case." }
+    - { id: a, text: "Probability applies to attacks, and likelihood applies to accidents", why: "Both words can be used for both.", tempting: "Accidents can be counted better.", when: "It fits examples in which numbers exist only for accidents." }
+    - { id: b, text: "Probability describes the damage, and likelihood describes how often it happens", why: "Both concern how often or how probably something happens.", tempting: "Frequency and damage belong to every risk.", when: "It fits the pair impact and likelihood." }
     - { id: c, text: "Probability is a number, and likelihood is usually a rating in words", correct: true, why: "\"0.2 a year\" belongs to one, and \"rather unlikely\" to the other." }
-    - { id: d, text: "Probability is always 100%, and likelihood is always lower", why: "No such rule exists for either of them.", tempting: "Percentages belong to it.", when: "Right in no case." }
+    - { id: d, text: "Probability is estimated, and likelihood is measured", why: "It is rather the other way round.", tempting: "Both are often uncertain.", when: "It fits only with the two words exchanged." }
   explanation: "Quantitative analysis uses probabilities, and qualitative analysis uses likelihoods such as low, medium and high. In everyday language, they are often mixed. In questions, look for a number or a word."
   clues: ["distinguishes"]
   misconception: ale-is-forecast
@@ -186,8 +186,8 @@
   stem: "A hospital's system for medication could show wrong doses after an attack. The financial damage would be small. How is the impact rated?"
   choices:
     - { id: a, text: "Low, because the financial damage would be small", why: "Money is only one of several dimensions.", tempting: "Risk is often calculated in dollars.", when: "Right for a system without danger to people." }
-    - { id: b, text: "Not at all, because lives cannot be expressed in dollars", why: "A qualitative rating is made for exactly such cases.", tempting: "A calculation is really not possible.", when: "Right in no case." }
-    - { id: c, text: "Medium, as the average of a small and a very large damage", why: "The most serious dimension decides, and not the average.", tempting: "It looks balanced.", when: "Right in no case." }
+    - { id: b, text: "It is not rated, because no amount can be named", why: "A qualitative rating in words works without an amount.", tempting: "Lives cannot be expressed in dollars.", when: "It fits a purely quantitative analysis." }
+    - { id: c, text: "Medium, as a compromise between money and patient safety", why: "The most serious kind of harm counts.", tempting: "A compromise seems balanced.", when: "It fits two kinds of harm that are both moderate." }
     - { id: d, text: "Very high, because lives are in danger", correct: true, why: "Impact is more than money: people, law, reputation and operation count as well." }
   explanation: "Rate the impact for each dimension separately: safety, money, law, reputation, operation. Then the highest value counts. Safety of people always comes first."
   clues: ["wrong doses", "financial damage would be small"]
@@ -204,8 +204,8 @@
   choices:
     - { id: a, text: "18, because nobody is responsible and nothing has been decided", correct: true, why: "Without an owner, not even the question gets asked." }
     - { id: b, text: "17, because its rating is high and its date has passed", why: "It is serious, and an owner can be asked about it today.", tempting: "The date passed long ago.", when: "Right as the second entry to be handled." }
-    - { id: c, text: "19, because a risk must never be accepted", why: "Accepting a small risk is a normal decision.", tempting: "Accepting sounds like doing nothing.", when: "Right in no case." }
-    - { id: d, text: "All three are equally bad, because none of them is closed", why: "Open risks are normal in a register.", tempting: "All of them are still there.", when: "Right in no case." }
+    - { id: c, text: "19, because the coffee machine has no date", why: "A low risk may be accepted, and an owner is named.", tempting: "An acceptance should have an end date.", when: "It fits as a small improvement of the entry." }
+    - { id: d, text: "17 and 19, because neither of them has been closed", why: "Open entries are normal, if somebody works on them.", tempting: "An entry seems to be finished only when it is closed.", when: "It fits a count of the open entries." }
   explanation: "A register lives from owner, decision and date. Go through it regularly: which entries have no owner, which dates have passed, which ratings have changed? 17 needs a new date with a reason, and 18 needs a person today."
   clues: ["WORST", "Owner -"]
   misconception: accept-means-ignore
@@ -234,10 +234,10 @@
   seconds: 70
   stem: "The owner of the largest risk has left the company. What has to happen NEXT?"
   choices:
-    - { id: a, text: "The risk is closed, because its owner no longer exists", why: "The risk does not leave together with the person.", tempting: "The entry is out of date.", when: "Right in no case." }
+    - { id: a, text: "The risk is marked as \"in transition\" until the position is filled again", why: "Months could pass in which nobody decides.", tempting: "Positions are filled again at some time.", when: "It fits only together with a named deputy." }
     - { id: b, text: "The security team takes over all the risks of the business", why: "It cannot decide about the business and its money.", tempting: "It knows risks best.", when: "Right for risks of its own systems." }
     - { id: c, text: "A new owner with the authority for this area is named", correct: true, why: "Otherwise nobody decides about budget, date and acceptance." }
-    - { id: d, text: "The risk remains with the former owner until the year ends", why: "He has neither access nor authority.", tempting: "He knows the subject.", when: "Right in no case." }
+    - { id: d, text: "The successor in the same position is asked at the next yearly review", why: "The largest risk cannot wait for a year.", tempting: "The successor is often the right person.", when: "It fits a small risk without any changes." }
   explanation: "The owner is a role with authority over money and priorities, and not simply a name. Connect it with the offboarding procedure: which risks, data and exceptions does this person own?"
   clues: ["has left the company"]
   misconception: it-decides-rto
@@ -252,8 +252,8 @@
   stem: "What should have happened, and when?"
   choices:
     - { id: a, text: "Nothing until week 5, because the value was permitted before", why: "The rise from 1% to 4% was a reason to ask.", tempting: "4% is below 5%.", when: "Right only for the mandatory action." }
-    - { id: b, text: "An increase of the threshold to 10% after week 5", why: "This hides the problem and corrects nothing.", tempting: "Then the value would be permitted again.", when: "Right in no case." }
-    - { id: c, text: "A stop of all the backups in week 2, to look for the cause", why: "This would create a much larger risk.", tempting: "A cause should be found early.", when: "Right in no case." }
+    - { id: b, text: "Action in week 1, because one failure is one too many", why: "The threshold of 5% was chosen because single failures happen.", tempting: "Backups are important.", when: "It fits a threshold of 0%." }
+    - { id: c, text: "An alert only when the value has been above 5% for four weeks", why: "By then, many backups would be missing.", tempting: "It avoids false alarms.", when: "It fits an indicator that varies strongly for harmless reasons." }
     - { id: d, text: "Attention at the rise in week 3, action at the latest in week 5", correct: true, why: "The trend warned early, and the threshold makes the action mandatory." }
   explanation: "A threshold is the last line, not the first sign. Look at the direction too: a value that doubles every week will pass the line soon. Changing the line needs a decision by the owner and a reason."
   clues: ["threshold 5%", "1% 2% 4%"]
@@ -270,8 +270,8 @@
   choices:
     - { id: a, text: "1 is the risk appetite, and 2 is the risk tolerance", correct: true, why: "1 gives the general attitude, and 2 a measurable limit for one area." }
     - { id: b, text: "1 is the risk tolerance, and 2 is the risk appetite", why: "The two descriptions are swapped here.", tempting: "Both describe how much risk is acceptable.", when: "Right in the opposite order." }
-    - { id: c, text: "1 is a key risk indicator, and 2 is a control", why: "1 contains no figure, and 2 does not prevent anything.", tempting: "Both belong to risk management.", when: "Right in no case." }
-    - { id: d, text: "1 is a transfer of risk, and 2 is an avoidance of risk", why: "Neither of them describes how a risk is treated.", tempting: "Both speak about dealing with risks.", when: "Right in no case." }
+    - { id: c, text: "1 is the risk appetite, and 2 is a key risk indicator", why: "A key risk indicator is a measured value that warns. Sentence 2 names the limit that is accepted.", tempting: "Hours of downtime can be measured.", when: "It fits \"In May, the shop was down for 3.2 hours.\"" }
+    - { id: d, text: "1 is a risk strategy of acceptance, and 2 is an avoidance", why: "Neither one treats a single risk. They set the frame.", tempting: "Sentence 1 speaks of taking risks.", when: "It fits decisions about one entry in the register." }
   explanation: "Appetite is the hunger: how much risk do we want in order to reach our aims? Tolerance is the limit in a single case, usually with a number. The board sets the first, and the areas derive the second."
   clues: ["want to grow", "At most four hours"]
   misconception: appetite-vs-tolerance
@@ -301,9 +301,9 @@
   stem: "A company hands over its data center to a provider with a good SLA. What remains with the company in any case?"
   choices:
     - { id: a, text: "The duty to replace broken disks in the data center", why: "This is the task of the provider now.", tempting: "Broken disks endanger the data.", when: "Right if the company operated it itself." }
-    - { id: b, text: "Nothing, because the risk was transferred completely", why: "Money and work can be transferred, and responsibility and reputation cannot.", tempting: "A contract was signed.", when: "Right in no case." }
+    - { id: b, text: "The task of monitoring the temperature in the server room", why: "The provider operates the building.", tempting: "Monitoring is part of operation.", when: "It fits a data center of one's own." }
     - { id: c, text: "The responsibility toward its own customers", correct: true, why: "They have a contract with the company and not with the provider." }
-    - { id: d, text: "The electricity bill of the provider's building", why: "The provider pays it and includes it in the price.", tempting: "Somebody has to pay it.", when: "Right in no case." }
+    - { id: d, text: "The duty to renew the provider's certificates", why: "The provider has to do this. The company only checks it.", tempting: "Certificates matter to the customer.", when: "It fits the company's own certificates, such as the one of its website." }
   explanation: "Transfer means that somebody else carries a part of the consequences, usually the financial one. After a failure, the customers call you. Plan for this: a second way, an export of the data, a message for the customers."
   clues: ["in any case", "provider"]
   misconception: zero-risk
@@ -351,8 +351,8 @@
   choices:
     - { id: a, text: "None, because the measures have already been successful", why: "The risk became smaller, but not small enough.", tempting: "From high to medium is progress.", when: "Right with a limit of \"medium\"." }
     - { id: b, text: "Further measures, transfer, or giving up the activity", correct: true, why: "The remaining risk is above the limit, so it cannot simply be accepted." }
-    - { id: c, text: "Entering \"low\" in the register, so that the limit is kept", why: "A changed word does not change the risk.", tempting: "Then everything would fit on paper.", when: "Right in no case." }
-    - { id: d, text: "Waiting until the board has forgotten its limit", why: "The limit applies until it is changed by a decision.", tempting: "Attention often fades.", when: "Right in no case." }
+    - { id: c, text: "Rating the risk again with a different scale", why: "The number would change, but not the risk.", tempting: "Scales are adjusted from time to time.", when: "It fits a scale that was used wrongly by mistake." }
+    - { id: d, text: "A new measurement in a year", why: "The limit has been exceeded today, and not in a year.", tempting: "Some measures work only after a while.", when: "It fits a risk within the accepted limit." }
   explanation: "What is left after the measures is called residual risk. It is compared with the limit. If it is above, the work goes on, or the board changes its limit openly and in writing."
   clues: ["\"medium\"", "\"low\" at most"]
   misconception: zero-risk
@@ -417,8 +417,8 @@
   choices:
     - { id: a, text: "Pump A, because it fails less often", why: "It fails less often, but then it stands still for 100 hours.", tempting: "Its MTBF is much higher.", when: "Right if both were repaired equally fast." }
     - { id: b, text: "Pump B, with 99.5%", correct: true, why: "1,990 ÷ 2,000 = 99.5%. Pump A: 4,900 ÷ 5,000 = 98%." }
-    - { id: c, text: "Pump A, with 99.5%", why: "This result belongs to pump B and not to A.", tempting: "The number is correct.", when: "Right in no case." }
-    - { id: d, text: "Both are equal, because the values balance each other", why: "98% and 99.5% differ by more than 100 hours a year.", tempting: "One is better at each value.", when: "Right in no case." }
+    - { id: c, text: "Pump A, with 99.5%", why: "A: 4,900 ÷ 5,000 = 98%. The 99.5% belong to B.", tempting: "A has the larger MTBF.", when: "It fits if A were repaired within about 25 hours." }
+    - { id: d, text: "Both are equal, with 98%", why: "B is available for 1,990 ÷ 2,000 = 99.5% of the time.", tempting: "A really has 98%.", when: "It fits if B needed about 40 hours for a repair." }
   explanation: "Availability = MTBF ÷ (MTBF + MTTR). Fast repair can be worth more than rare failures. Spare parts on the shelf and a practiced exchange lower the MTTR immediately."
   clues: ["MTBF", "MTTR"]
   misconception: mtbf-lifetime

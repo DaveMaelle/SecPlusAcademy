@@ -8,9 +8,9 @@
   stem: "What is the right conclusion on Friday?"
   choices:
     - { id: a, text: "The team has corrected 1,856 findings within four days", why: "Then the hosts would still answer.", tempting: "The number has become much smaller.", when: "Right with 210 hosts in both scans." }
-    - { id: b, text: "The firewall has repaired the hosts behind it", why: "A firewall filters and does not install any updates.", tempting: "It came on Wednesday.", when: "Right in no case." }
+    - { id: b, text: "The firewall has closed the gaps of the hosts", why: "A firewall can hide a gap, but the gap remains.", tempting: "The findings have disappeared since then.", when: "It fits the statement that the hosts are harder to reach for attackers from this side." }
     - { id: c, text: "The scanner can no longer reach most of the hosts", correct: true, why: "The number of hosts has collapsed together with the number of findings." }
-    - { id: d, text: "201 hosts have been stolen since Monday", why: "Nobody would overlook such a theft.", tempting: "They no longer appear.", when: "Right in no case." }
+    - { id: d, text: "201 hosts were switched off for the weekend", why: "The number fell exactly after the change of the network, and Friday is a working day.", tempting: "Fewer devices are switched on at the weekend.", when: "It fits a scan on Sunday." }
   explanation: "Always look at the denominator: how many systems were examined? A falling number of findings is good news only if the number of hosts stays the same. Give the scanner its own permitted way through the firewall."
   clues: ["210 hosts", "9 hosts"]
   misconception: credentialed-scan-riskier
@@ -24,9 +24,9 @@
   scenario: "Gap X: CVSS 9.8 on a laboratory computer without a network.\nGap Y: CVSS 7.5 on the login page of the customer portal, exploited in the wild."
   stem: "Why is Y corrected first?"
   choices:
-    - { id: a, text: "Because 7.5 is a higher risk class than 9.8", why: "9.8 is critical, and 7.5 is high.", tempting: "The classes are easily confused.", when: "Right in no case." }
-    - { id: b, text: "Because laboratory computers never have to be patched", why: "They do as well, only later in this case.", tempting: "It has no network.", when: "Right in no case as a rule." }
-    - { id: c, text: "Because customer portals have older programs in general", why: "The age does not matter for this decision.", tempting: "Portals are often old.", when: "Right in no case." }
+    - { id: a, text: "Because the CVSS score of Y includes the attacks in the wild", why: "The base score does not contain this.", tempting: "The temporal or threat metrics do take it into account.", when: "It fits a score with threat metrics." }
+    - { id: b, text: "Because X can be corrected only by the manufacturer", why: "Nothing in the question says so.", tempting: "Laboratory devices often depend on the manufacturer.", when: "It fits a device with a certified state." }
+    - { id: c, text: "Because customer portals are easier to patch", why: "The effort is not what decides here.", tempting: "Quick successes are popular.", when: "It fits two gaps with the same risk." }
     - { id: d, text: "Everybody can reach Y, and attackers are already using it", correct: true, why: "The score describes the gap, and the environment decides on the risk." }
   explanation: "Base score plus three questions: reachable? exploited? important? The list of known exploited gaps and the EPSS value help with the second question, and only you can answer the third one."
   clues: ["without a network", "exploited in the wild"]
@@ -59,8 +59,8 @@
   choices:
     - { id: a, text: "srv-08 is a false negative, and srv-09 is a false positive", why: "The two are swapped here. A negative result reports nothing.", tempting: "Both are mistakes.", when: "Right in the opposite order." }
     - { id: b, text: "srv-08 is a false positive, and srv-09 is a false negative", correct: true, why: "One was reported wrongly, and the other one was overlooked." }
-    - { id: c, text: "Both are true positives, because the version number is the same", why: "The package of srv-08 contains the correction, and srv-09 was not reported.", tempting: "3.1 appears in the banner.", when: "Right in no case." }
-    - { id: d, text: "Both are true negatives, because the scanner has found no attack", why: "Scanners look for gaps and not for attacks.", tempting: "Nobody was attacked.", when: "Right in no case." }
+    - { id: c, text: "Both are true positives, because the same gap is reported", why: "On srv-08 the correction is contained, and srv-09 was not reported at all.", tempting: "Both servers run the same package.", when: "It fits if the version on srv-08 had not been corrected." }
+    - { id: d, text: "srv-08 is a true positive, and srv-09 is a true negative", why: "The check by hand shows the opposite in both cases.", tempting: "It is what the scanner claims.", when: "It fits if the check by hand had confirmed the scanner." }
   explanation: "The false negative is more dangerous, because nobody looks for it. A login for the scanner and all the ports reduce both kinds. Note false positives with a reason, so that they do not return every week."
   clues: ["backport includes fix", "not scanned"]
   misconception: fp-vs-fn
@@ -73,10 +73,10 @@
   seconds: 70
   stem: "A feed reports that 40 login names of your company are offered in a forum. The passwords are said to be from this week. What do you do NEXT?"
   choices:
-    - { id: a, text: "Buy the list from the seller, to be the only owner", why: "He can sell it as often as he likes, and buying can be illegal.", tempting: "Then nobody else would have it.", when: "Right in no case." }
-    - { id: b, text: "Wait until one of the accounts is really misused", why: "Then the damage would be done.", tempting: "Such offers are sometimes false.", when: "Right in no case." }
+    - { id: a, text: "Ask the forum to delete the list", why: "The seller already has the data, and so do the buyers.", tempting: "The entry would disappear.", when: "It fits as an additional step through the authorities." }
+    - { id: b, text: "Watch the 40 accounts, and lock them at the first misuse", why: "An attacker could copy data at the very first login.", tempting: "It would show who uses the data.", when: "It fits only with a decoy account." }
     - { id: c, text: "Reset the 40 passwords, end the sessions, and look for the source", correct: true, why: "Fresh passwords mean that something is stealing them now." }
-    - { id: d, text: "Forbid the 40 employees to visit forums", why: "They have most likely nothing to do with it.", tempting: "The list is in a forum.", when: "Right in no case." }
+    - { id: d, text: "Remind the 40 employees to use longer passwords", why: "A stolen password does not become safe through its length.", tempting: "It is a usual piece of advice.", when: "It fits a general campaign." }
   explanation: "A feed is worth as much as the reaction to it. The source could be malware on private computers, a forged login page, or a hacked service. Look for a common sign among the 40."
   clues: ["from this week"]
   misconception: feed-equals-protection

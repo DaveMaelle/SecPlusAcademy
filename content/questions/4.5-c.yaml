@@ -8,8 +8,8 @@
   stem: "SPF passed for a foreign domain. Why did DMARC pass?"
   choices:
     - { id: a, text: "SPF alone is enough, whatever domain it belongs to", why: "The domain of SPF must fit the one in From, and here it does not.", tempting: "SPF shows \"pass\".", when: "Right with mailfrom in lakeview.example." }
-    - { id: b, text: "DMARC checks only whether a message contains links", why: "It looks at the sender's domain and not at the content.", tempting: "It protects against phishing.", when: "Right in no case." }
-    - { id: c, text: "DMARC always passes if the message comes from a newsletter service", why: "The kind of service does not matter.", tempting: "Newsletters are often sent this way.", when: "Right in no case." }
+    - { id: b, text: "DMARC checks only DKIM and never SPF", why: "DMARC accepts either of them, if the domain matches.", tempting: "DKIM decided here.", when: "It fits this one message and not the rule." }
+    - { id: c, text: "DMARC passes, because the policy is p=none", why: "The policy decides what happens after a failure, and not whether the check passes.", tempting: "Many domains begin with p=none.", when: "It fits a message that is delivered although the check has failed." }
     - { id: d, text: "DKIM passed for the same domain that stands in From", correct: true, why: "DMARC needs only one of the two checks to fit the visible sender." }
   explanation: "The key word is alignment: at least one successful check must belong to the domain that the reader sees. For external services, set up DKIM with your own domain. Then forwarding also survives."
   clues: ["header.d=lakeview.example", "From"]
@@ -25,9 +25,9 @@
   stem: "An infected office computer, 10.1.8.8, wants to send data to 203.0.113.5 on port 443. What happens?"
   choices:
     - { id: a, text: "Rule 1 permits it", correct: true, why: "Any target on port 443 is allowed for the whole office network." }
-    - { id: b, text: "Rule 2 denies it, because it permits only one target", why: "Rule 2 concerns a different computer and port. An allow rule does not deny.", tempting: "It is narrower than rule 1.", when: "Right in no case." }
+    - { id: b, text: "Rule 2 denies it, because it permits only port 22", why: "A rule that does not match does nothing. The list goes on, and here rule 1 has already matched.", tempting: "Rule 2 names a narrow permission.", when: "It fits the statement that rule 2 does not permit it." }
     - { id: c, text: "Rule 3 denies it, because it covers everything", why: "Rule 1 has already matched before.", tempting: "It stands at the end as a safety net.", when: "Right for a different port, such as 4444." }
-    - { id: d, text: "Rule 3 permits it and writes it into the log", why: "The word deny forbids, and log only adds a record.", tempting: "Only rule 3 has a log.", when: "Right in no case." }
+    - { id: d, text: "Rule 3 only writes it into the log", why: "Rule 3 is not reached, and it would deny.", tempting: "The word \"log\" stands there.", when: "It fits a rule that only observes." }
   explanation: "Outgoing \"any 443\" is the favorite way of malware. Better: send web traffic through a proxy or filter, log allowed connections as well, and give servers only named targets."
   clues: ["any 443", "10.1.8.8"]
   misconception: allow-any-convenience
@@ -40,10 +40,10 @@
   seconds: 70
   stem: "What can detection by signature do well, and what can detection by trends do better?"
   choices:
-    - { id: a, text: "Signatures recognize unknown attacks, and trends recognize only known ones", why: "The two descriptions are swapped here.", tempting: "Both find attacks.", when: "Right in no case." }
+    - { id: a, text: "Signatures recognize variants well, and trends recognize exact copies", why: "It is the other way round: a changed variant often escapes a signature.", tempting: "Both can find malware.", when: "It fits a description with the two exchanged." }
     - { id: b, text: "Signatures recognize known attacks exactly, and trends show unusual changes", correct: true, why: "One compares with a pattern, and the other one with the normal state." }
-    - { id: c, text: "Signatures work only at night, and trends work only during the day", why: "Both of them work all the time.", tempting: "The normal state changes during the day.", when: "Right in no case." }
-    - { id: d, text: "Signatures never produce false alarms, and trends never miss an attack", why: "Both make mistakes of both kinds.", tempting: "Each of them has strengths.", when: "Right in no case." }
+    - { id: c, text: "Signatures work on the network, and trends work only on computers", why: "Both kinds exist on the network and on computers.", tempting: "The best-known examples seem to say so.", when: "It fits a comparison between an IDS and an EDR product." }
+    - { id: d, text: "Signatures create many false alarms, and trends create few", why: "Usually it is the other way round.", tempting: "Every method creates some false alarms.", when: "It fits a poorly written signature." }
   explanation: "Signature: precise, needs updates, blind for the new. Trend: sees the new, needs a learning phase, produces more questions. An attacker who is slow enough can become a part of the \"normal state\"."
   clues: ["do well", "do better"]
   misconception: signature-vs-trend
@@ -56,10 +56,10 @@
   seconds: 70
   stem: "NAC moves laptops without current updates to a repair network. An employee has been stuck there for two hours before an important meeting. What should have been planned?"
   choices:
-    - { id: a, text: "The check is switched off for everybody before meetings", why: "Attackers also know this time.", tempting: "The meeting is important.", when: "Right in no case." }
-    - { id: b, text: "The employee gets the administrator's password for the switch", why: "This creates a much larger problem.", tempting: "He could free himself.", when: "Right in no case." }
+    - { id: a, text: "A list of employees who are exempt from the check", why: "The exempt laptops would be exactly the unprotected ones.", tempting: "Managers often ask for this.", when: "It fits a device that has been checked in another way." }
+    - { id: b, text: "A longer deadline for all the updates", why: "The laptop would only have been stopped later.", tempting: "More time means fewer surprises.", when: "It fits as an addition, with an early warning." }
     - { id: c, text: "The repair network offers the updates, and a page explains what to do", correct: true, why: "Without a way out, people look for a way around." }
-    - { id: d, text: "The laptop is wiped automatically after two hours", why: "The missing update does not justify this.", tempting: "A clean laptop would be up to date.", when: "Right in no case." }
+    - { id: d, text: "A message to the manager that the laptop has no updates", why: "It informs, but the employee would still be stuck.", tempting: "Managers can plan the time.", when: "It fits the monthly report." }
   explanation: "NAC checks before access: identity, updates, protection. A good design repairs automatically and informs the user. Measure how many people end up there and for how long."
   clues: ["stuck there"]
   misconception: nac-vs-firewall
@@ -72,9 +72,9 @@
   seconds: 70
   stem: "Which tool fits these tasks: (1) forbid the storage of passwords in the browser on 2,000 Windows computers, (2) limit what a web server process may read on Linux, even as root?"
   choices:
-    - { id: a, text: "1 SELinux, 2 Group Policy", why: "SELinux belongs to Linux, and Group Policy to Windows domains.", tempting: "Both enforce rules.", when: "Right in no case." }
-    - { id: b, text: "1 DNS filter, 2 web filter", why: "Both filter addresses and no settings or processes.", tempting: "A browser and a web server are involved.", when: "Right in no case." }
-    - { id: c, text: "1 antivirus program, 2 DLP", why: "They look for malicious files and for data that is leaving.", tempting: "Both run on computers.", when: "Right in no case." }
+    - { id: a, text: "1 SELinux, 2 file permissions", why: "SELinux exists on Linux, and normal permissions do not limit root.", tempting: "Permissions do limit ordinary users.", when: "File permissions fit a process that does not run as root." }
+    - { id: b, text: "1 a login script, 2 a firewall rule", why: "A user can avoid a script, and a firewall sees the network and not the files.", tempting: "Both are used by administrators.", when: "They fit a simple default and the limits of connections." }
+    - { id: c, text: "1 Group Policy, 2 Group Policy", why: "Group Policy is made for Windows.", tempting: "The first one is right.", when: "It fits two tasks on Windows." }
     - { id: d, text: "1 Group Policy, 2 SELinux", correct: true, why: "One distributes settings centrally, and the other one enforces rules for processes." }
   explanation: "Group Policy: from the domain to many computers. SELinux: from the policy to each process, mandatory even for root. If SELinux blocks something, adapt the label or the rule, and do not switch it off."
   clues: ["2,000 Windows computers", "even as root"]
@@ -90,8 +90,8 @@
   stem: "What should be assumed?"
   choices:
     - { id: a, text: "The program was replaced by somebody without permission", correct: true, why: "No planned change and no update explain the new hash." }
-    - { id: b, text: "FIM has prevented the change, so nothing has to be done", why: "FIM reports and does not stop anything.", tempting: "An alert was raised.", when: "Right in no case." }
-    - { id: c, text: "The hash changes by itself after a certain time", why: "An unchanged file always has the same hash.", tempting: "The file has been in use for long.", when: "Right in no case." }
+    - { id: b, text: "The antivirus program has replaced it with a clean version", why: "Then the package manager or the antivirus log would show it.", tempting: "Scanners do repair some files.", when: "It fits a message in the log of the scanner." }
+    - { id: c, text: "The file system was moved to another disk", why: "The content stays the same, so the hash does not change.", tempting: "A move changes some attributes.", when: "It fits a changed time or a changed path." }
     - { id: d, text: "The administrator has only read the file", why: "Reading does not change a hash.", tempting: "Somebody has accessed the file.", when: "Right for an entry in the access log." }
   explanation: "A replaced sshd can record passwords and let the attacker in. Isolate the server, secure the evidence, and rebuild it. Keep the reference values of FIM on a different system."
   clues: ["hash changed", "no maintenance", "no update"]
@@ -106,10 +106,10 @@
   scenario: "Alert 1: \"Word started a command line that deletes the shadow copies.\"\nAlert 2: \"This user normally opens 40 files a day, and today 3,000.\""
   stem: "Which tools produce such alerts?"
   choices:
-    - { id: a, text: "1 user behavior analytics, 2 EDR", why: "The two descriptions are swapped here.", tempting: "Both recognize the unusual.", when: "Right in no case." }
+    - { id: a, text: "1 DLP, 2 EDR", why: "DLP watches data that leaves the company.", tempting: "Files play a role in the second alert.", when: "DLP fits \"Somebody is sending a file with card numbers.\"" }
     - { id: b, text: "1 EDR, 2 user behavior analytics", correct: true, why: "One watches processes on the device, and the other one compares a person with his normal behavior." }
-    - { id: c, text: "1 classic antivirus, 2 DNS filter", why: "No known malicious file is named, and no name is resolved.", tempting: "Both protect users.", when: "Right in no case." }
-    - { id: d, text: "1 file integrity monitoring, 2 SPF", why: "No system file was changed, and SPF concerns email.", tempting: "Files are mentioned.", when: "Right in no case." }
+    - { id: c, text: "1 vulnerability scanner, 2 NetFlow", why: "A scanner finds gaps and no running programs, and NetFlow knows no files.", tempting: "Both also produce messages.", when: "They fit \"Version is outdated\" and \"Unusual amount of traffic\"." }
+    - { id: d, text: "1 file integrity monitoring, 2 DNS filter", why: "FIM reports changed files, but not which program starts another one.", tempting: "Deleted copies are changes to files.", when: "They fit \"System file changed\" and \"Blocked domain requested\"." }
   explanation: "EDR: what does a process do? UBA: does this fit this person? XDR connects endpoints, mail, network and cloud. In both cases, the alert is the beginning: isolate, ask, examine."
   clues: ["command line", "normally"]
   misconception: edr-vs-antivirus

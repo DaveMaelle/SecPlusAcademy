@@ -7,9 +7,9 @@
   scenario: "File 1: bank details of 300 suppliers. File 2: a pending patent application. File 3: a contract under dispute."
   stem: "Which data types fit, in this order?"
   choices:
-    - { id: a, text: "Legal, financial, intellectual property", why: "None of the files fits its type here.", tempting: "All three terms are used.", when: "Right in no case." }
+    - { id: a, text: "Legal, trade secret, financial", why: "A bank account is not a legal matter.", tempting: "A patent application is related to law.", when: "It fits other files in this order." }
     - { id: b, text: "Financial, intellectual property, legal", correct: true, why: "Payments, an invention, and a matter for lawyers." }
-    - { id: c, text: "Intellectual property, legal, financial", why: "Bank details are not an invention.", tempting: "A patent application is a legal procedure.", when: "Right in no case." }
+    - { id: c, text: "Financial, legal, intellectual property", why: "The patent application is intellectual property, and the contract is legal information.", tempting: "A patent is a legal right.", when: "It fits if files 2 and 3 were exchanged." }
     - { id: d, text: "Public, critical, private", why: "These are classifications and not data types.", tempting: "They describe data as well.", when: "Right as an answer to a different question." }
   explanation: "Type: what is the data about? Classification: how strongly must it be protected? From the type often follows which rules apply, and from the classification which measures."
   clues: ["bank details", "patent", "dispute"]
@@ -24,10 +24,10 @@
   scenario: "```\nold_backup.bin  4 GB   \"binary, not readable, may be published for testing\"\n$ strings old_backup.bin | head -3\nINSERT INTO customers VALUES (1,'Rosa Lind','rosa@...\n```"
   stem: "What does this example show?"
   choices:
-    - { id: a, text: "Binary files never contain personal data", why: "The third line proves the opposite.", tempting: "They look like chaos.", when: "Right in no case." }
+    - { id: a, text: "A backup may be published after all the names have been replaced", why: "It would be a possible way, but nobody has done it here.", tempting: "Test data is often made in this way.", when: "It fits data that has really been made anonymous." }
     - { id: b, text: "The file is encrypted with a weak method", why: "It is not encrypted at all, only stored in a compact form.", tempting: "One cannot read it directly.", when: "Right if the tool had found nothing." }
     - { id: c, text: "Binary does not mean secret", correct: true, why: "A simple tool shows the customer data in the file." }
-    - { id: d, text: "The tool has changed the file", why: "It only reads and shows text parts.", tempting: "The content became visible.", when: "Right in no case." }
+    - { id: d, text: "Backups should be stored as text and not as binary files", why: "The format changes nothing about who may read the content.", tempting: "A readable format would have shown the problem earlier.", when: "It fits a question about long-term archives." }
   explanation: "\"I cannot read it\" is not a protection goal. Classify by content and not by appearance. Databases, backups, memory images and logs contain more than their owners think."
   clues: ["not readable", "Rosa Lind"]
   misconception: unreadable-means-secret
@@ -40,9 +40,9 @@
   seconds: 70
   stem: "A company has nine levels of classification. Employees mark nearly everything with the middle one. What is the BEST improvement?"
   choices:
-    - { id: a, text: "Twelve levels, so that every document finds its place", why: "Even more people would choose the middle one.", tempting: "More levels are more exact.", when: "Right in no case." }
-    - { id: b, text: "One single level for all the documents of the company", why: "Then the lunch menu and the salaries would be treated in the same way.", tempting: "Nobody can make a mistake.", when: "Right in no case." }
-    - { id: c, text: "A penalty for everybody who chooses the middle level", why: "People would choose another one, and not the right one.", tempting: "The middle level is used too often.", when: "Right in no case." }
+    - { id: a, text: "A program that chooses the level by itself, without the employees", why: "Automatic rules find card numbers, but no strategic plans.", tempting: "Automation avoids different decisions.", when: "It fits as a suggestion that employees confirm." }
+    - { id: b, text: "A long training about the nine levels", why: "Nobody remembers nine levels, even after a training.", tempting: "Training is the usual answer.", when: "It fits after the number of levels has been reduced." }
+    - { id: c, text: "The highest level as the default", why: "Then everything would carry the highest level, and nobody would take it seriously.", tempting: "It seems to be the safe choice.", when: "It fits a system that contains only such data." }
     - { id: d, text: "Three or four levels with clear examples", correct: true, why: "People can only use what they can remember." }
   explanation: "Test each level with a question: what do I do differently from the level below? If there is no difference, the level is unnecessary. A good default setting helps more than a long guideline."
   clues: ["nine levels"]
@@ -76,8 +76,8 @@
   choices:
     - { id: a, text: "Where backups and copies are stored", correct: true, why: "They often lie in a second region that is chosen automatically." }
     - { id: b, text: "From where the support staff can access the data", correct: true, why: "Access from abroad can count like a transfer." }
-    - { id: c, text: "Which color the provider's logo has", why: "This has no connection with the place of the data.", tempting: "Logos show the origin of a company.", when: "Right in no case." }
-    - { id: d, text: "How many employees the provider has in total", why: "The number says nothing about the place of the data.", tempting: "Large providers have many locations.", when: "Right in no case." }
+    - { id: c, text: "How quickly the provider answers support requests", why: "It is a question of service and not of the place.", tempting: "Support is part of the contract.", when: "It fits the choice between service levels." }
+    - { id: d, text: "Which encryption method the storage uses", why: "It is important, but it does not say in which country the data is.", tempting: "Encryption is a part of every such check.", when: "It fits the technical part of the examination." }
   explanation: "Follow the data: main storage, copy, backup, logs, support, subcontractors. For each station, ask for the country, in writing. Technical limits by policy prevent that somebody chooses a wrong region by mistake."
   clues: ["TWO", "besides the main storage"]
   misconception: region-choice-is-enough
@@ -90,10 +90,10 @@
   seconds: 70
   stem: "A streaming service shows a film only to visitors from one country. It decides by the IP address. What is this, and what is its weakness?"
   choices:
-    - { id: a, text: "Data sovereignty, which can be deceived with a password", why: "Sovereignty asks which law applies to data.", tempting: "Countries play a part in both.", when: "Right in no case." }
-    - { id: b, text: "Tokenization, which can be deceived with a longer key", why: "No value is replaced by another one here.", tempting: "Licenses are a kind of token.", when: "Right in no case." }
+    - { id: a, text: "Data sovereignty, which can be avoided with a foreign bank card", why: "Sovereignty asks which law applies to data.", tempting: "Both have to do with countries.", when: "It fits the storage of customer data abroad." }
+    - { id: b, text: "Digital rights management, which can be avoided by filming the screen", why: "This protects against copying and does not decide by country.", tempting: "Streaming services do use it.", when: "It fits the protection against copies." }
     - { id: c, text: "Geolocation, which can be deceived with a VPN", correct: true, why: "The address shows the exit of the connection, and not the person." }
-    - { id: d, text: "Data masking, which can be deceived with a new screen", why: "Nothing is hidden in the display.", tempting: "Some people do not see the film.", when: "Right in no case." }
+    - { id: d, text: "Load balancing by region, which can be avoided with another DNS server", why: "It sends visitors to a near server and forbids nothing.", tempting: "It also uses the location.", when: "It fits the distribution of visitors." }
   explanation: "Geolocation estimates a place from address, GPS or radio cells. It is good for a first decision and weak as the only proof. For important cases, combine several signals."
   clues: ["decides by the IP address"]
   misconception: sovereignty-vs-geolocation
@@ -106,9 +106,9 @@
   seconds: 90
   stem: "A shop stores tokens in place of card numbers. Its own systems are attacked, and all the tokens are stolen. Why is this less serious than the theft of encrypted card numbers?"
   choices:
-    - { id: a, text: "Tokens are longer than every encryption key", why: "The length does not matter for this.", tempting: "Long values are safer.", when: "Right in no case." }
-    - { id: b, text: "Tokens delete themselves when they are copied", why: "They remain, but they are worthless outside the shop.", tempting: "They are useless for the thief.", when: "Right in no case." }
-    - { id: c, text: "Encrypted numbers are always stored without a key", why: "The key exists, and it could be stolen as well.", tempting: "Keys should be separate.", when: "Right in no case." }
+    - { id: a, text: "Tokens are stored in a different database from the names", why: "It helps, but the reason lies in the token itself.", tempting: "Separation does reduce the harm.", when: "It fits a question about segmentation." }
+    - { id: b, text: "Tokens expire after a few minutes", why: "Tokens for card numbers are often valid for years.", tempting: "Session tokens do expire quickly.", when: "It fits tokens for a login session." }
+    - { id: c, text: "Tokens are encrypted twice", why: "A token is not an encrypted number. It is a random replacement value.", tempting: "It looks like an encrypted text.", when: "It fits a layered encryption." }
     - { id: d, text: "A token cannot be calculated back, not even with a key", correct: true, why: "Only the payment provider's vault knows the connection." }
   explanation: "Encrypted data is a locked box: whoever finds the key opens it. A token is a cloakroom ticket: without the cloakroom, it is only a number. The protection of the vault becomes the most important task."
   clues: ["less serious"]
@@ -139,10 +139,10 @@
   seconds: 70
   stem: "A hotel chain stores the guests' card data, preferences and loyalty points in one database. Card data falls under PCI DSS. What does separating the card data achieve?"
   choices:
-    - { id: a, text: "The rules for card data no longer apply to the hotel chain at all", why: "They still apply to the separated part.", tempting: "The area becomes smaller.", when: "Right in no case." }
+    - { id: a, text: "The card data no longer has to be encrypted", why: "Encryption remains a duty in the smaller area.", tempting: "Separation is already a protection.", when: "It fits data that has been replaced by tokens." }
     - { id: b, text: "Fewer systems fall under the strict rules of PCI DSS", correct: true, why: "The protection concentrates on a small area." }
-    - { id: c, text: "The guests can no longer pay by card in the hotels", why: "Payment goes on, only through the separate part.", tempting: "The data is moved.", when: "Right in no case." }
-    - { id: d, text: "The database becomes unreadable for everybody from now on", why: "Separation of data is no encryption.", tempting: "Protection sounds like locking away.", when: "Right in no case." }
+    - { id: c, text: "The guests' preferences may now be sold to partners", why: "Other laws and the guests' consent decide about this.", tempting: "Preferences are not card data.", when: "It fits a question about marketing and privacy." }
+    - { id: d, text: "The hotel chain no longer needs an audit", why: "The smaller area still has to be examined.", tempting: "A smaller area does mean less work in an audit.", when: "It fits only for systems outside this area." }
   explanation: "Separate by the need for protection: own network, own accounts, own keys. This lowers risk and the cost of examinations. Even better: do not store card data at all, but use tokens of the payment provider."
   clues: ["PCI DSS", "separating"]
   misconception: critical-vs-confidential
@@ -172,9 +172,9 @@
   seconds: 70
   stem: "A company wants to publish statistics about its customers without anybody being recognized. Which way is BEST?"
   choices:
-    - { id: a, text: "Publish all the records with hashed names", why: "Birthday, place and purchase are often enough to recognize somebody.", tempting: "The names are gone.", when: "Right in no case for publication." }
-    - { id: b, text: "Publish all the records, but reverse the names", why: "Everybody can read them backwards.", tempting: "They look strange at first.", when: "Right in no case." }
-    - { id: c, text: "Publish the records on a page with a long address", why: "Hidden pages are found sooner or later.", tempting: "Nobody knows the address.", when: "Right in no case." }
+    - { id: a, text: "Publish the records with names replaced by hashes", why: "The same name always gives the same hash, and other fields can reveal a person.", tempting: "A hash cannot be turned back.", when: "It fits comparing two lists inside a company." }
+    - { id: b, text: "Publish the records without names, but with date of birth and postal code", why: "These two together identify many people.", tempting: "The names are gone.", when: "It fits an internal analysis with an agreement." }
+    - { id: c, text: "Publish the records after a year", why: "The people can still be recognized in them.", tempting: "Old data seems to be less sensitive.", when: "It fits figures of a company after their publication." }
     - { id: d, text: "Publish only totals, and leave out very small groups", correct: true, why: "Nobody can be found in \"2,140 customers aged 30 to 39\"." }
   explanation: "Removing names is not enough, because combinations identify people. Totals, rounded values and a minimum size for each group protect better. Ask: could I find my neighbor in it?"
   clues: ["without anybody being recognized"]
@@ -204,10 +204,10 @@
   seconds: 70
   stem: "A company wants to accept credit cards in its shop for the first time. What does it clarify FIRST with regard to the data?"
   choices:
-    - { id: a, text: "Where it can buy the largest database for card numbers", why: "Large collections attract attackers.", tempting: "Data needs storage.", when: "Right in no case." }
+    - { id: a, text: "Which database encrypts card numbers most quickly", why: "First, it should be clear whether card numbers have to be stored at all.", tempting: "Encryption is a demand of PCI DSS.", when: "It fits if storing them cannot be avoided." }
     - { id: b, text: "Whether it has to store card data at all", correct: true, why: "What is not stored does not have to be protected and cannot be stolen." }
-    - { id: c, text: "How long card numbers can be kept for advertising", why: "Card numbers do not serve advertising.", tempting: "Customer data is valuable.", when: "Right in no case." }
-    - { id: d, text: "Which employee has the best handwriting for the card numbers", why: "Card numbers must not be written down.", tempting: "Some orders come by phone.", when: "Right in no case." }
+    - { id: c, text: "How long card numbers may be kept for returns", why: "A payment provider can handle returns with a token.", tempting: "Returns are a real process in a shop.", when: "It fits after the decision to store them." }
+    - { id: d, text: "Which employees will be allowed to see card numbers", why: "It is better if nobody sees them, because they do not enter the shop's systems.", tempting: "Limiting access is always right.", when: "It fits as a rule if storing them is necessary." }
   explanation: "Payment providers take over the collection, and give back a token. Then only a small part of PCI DSS remains. This is the cheapest protection: less data."
   clues: ["for the first time"]
   misconception: type-vs-classification
@@ -220,10 +220,10 @@
   seconds: 80
   stem: "A court asks a company how it protected its secret recipe. Which answer supports the claim BEST?"
   choices:
-    - { id: a, text: "\"Everybody in the company knew that the recipe is important.\"", why: "Knowing is not a measure, and everybody is far too many.", tempting: "It shows awareness.", when: "Right in no case." }
+    - { id: a, text: "\"Every employee has promised in the training to keep it secret.\"", why: "A training alone, without restricted access and agreements, is weak proof.", tempting: "A promise shows an effort.", when: "It fits as an addition to agreements and limited access." }
     - { id: b, text: "\"We have been using the recipe successfully for forty years.\"", why: "Success and age do not show any protection.", tempting: "It proves the value.", when: "Right for the value of the secret." }
     - { id: c, text: "Few people with access, signed agreements, and logs", correct: true, why: "Only what is really treated as a secret is protected as a trade secret." }
-    - { id: d, text: "\"The recipe was on our website, but nobody noticed it.\"", why: "Then the recipe was already published.", tempting: "Nobody used it.", when: "Right in no case." }
+    - { id: d, text: "\"The recipe was in a folder with a password that the whole team knew.\"", why: "Many people knew it, and nobody can say who opened it.", tempting: "A password is a measure of protection.", when: "It fits if only a few named people had known the password." }
   explanation: "For trade secrets, the law asks for reasonable measures: rights, contracts, marking, training, leaving interviews. Collect the evidence before there is a dispute."
   clues: ["how it protected"]
   misconception: trade-secret-vs-patent
@@ -238,8 +238,8 @@
   stem: "What is doubtful about this classification?"
   choices:
     - { id: a, text: "Names must never appear on a website", why: "With consent and a purpose, this is usual.", tempting: "Names are personal data.", when: "Right for employees without contact to customers." }
-    - { id: b, text: "The page must be classified as \"Critical\"", why: "A failure of this page would hardly do any harm.", tempting: "It sounds stricter.", when: "Right in no case." }
-    - { id: c, text: "Nothing, because everything on a website is public", why: "The question is whether it should be there.", tempting: "It really can be read by everybody.", when: "Right in no case." }
+    - { id: b, text: "The page should carry the level \"Internal\", because it shows employees", why: "Names and photos of contact persons may be public with their consent.", tempting: "Data about employees is often internal.", when: "It fits a list with private addresses." }
+    - { id: c, text: "Nothing, because the employees agreed to their photos", why: "Consent answers the legal question. Birthdays and mobile numbers still help with deceptive calls.", tempting: "Consent is necessary for photos.", when: "It fits a check of data protection alone." }
     - { id: d, text: "Some of the details help attackers", correct: true, why: "Personal data does not become harmless because somebody publishes it." }
   explanation: "Before publishing, ask for each detail: who needs this, and what could somebody do with it? Birthdays are used for security questions, and numbers for text messages with links."
   clues: ["birthdays", "Public"]

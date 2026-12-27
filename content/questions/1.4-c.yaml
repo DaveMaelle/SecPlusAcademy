@@ -89,8 +89,8 @@
   stem: "For which use is a certificate from a public authority necessary?"
   choices:
     - { id: a, text: "A test server that only one developer uses", why: "He can check and trust a self-signed certificate himself.", tempting: "A test should be realistic.", when: "Right if strangers were to test it." }
-    - { id: b, text: "A connection between two of the company's own servers", why: "An internal authority is enough for this.", tempting: "Encryption is needed here as well.", when: "Right in no case as a necessity." }
-    - { id: c, text: "A printer in the company's own network", why: "The company can distribute its own trust.", tempting: "Printers show warnings, too.", when: "Right in no case as a necessity." }
+    - { id: b, text: "A connection between two servers of the company, where both belong to its domain", why: "The company's own authority can issue these, because it controls both sides.", tempting: "A public certificate would work here, too.", when: "It fits if a partner outside the company has to trust the connection." }
+    - { id: c, text: "Laptops that log in to the company's Wi-Fi with certificates", why: "The company's own authority issues them, and its own servers check them.", tempting: "Many devices are involved, so a public authority seems natural.", when: "It fits devices that strangers have to trust." }
     - { id: d, text: "An online shop for customers from everywhere", correct: true, why: "Strangers' browsers trust only authorities that they already know." }
   explanation: "The strength of the encryption is the same. The difference is who vouches for the identity, and who believes him. Public for strangers, internal for your own devices, self-signed for tests."
   clues: ["necessary", "public authority"]
@@ -106,7 +106,7 @@
   choices:
     - { id: a, text: "The attacker can pretend to be any of the 25 servers", correct: true, why: "They all use the same certificate and the same private key." }
     - { id: b, text: "Only the test server is affected, because each server has its own name", why: "The names are different, but the key is the same.", tempting: "Only one server was attacked.", when: "Right with a separate certificate for each server." }
-    - { id: c, text: "The certificate becomes invalid automatically in this case", why: "Nobody knows about it until it is revoked.", tempting: "The key is known now.", when: "Right in no case." }
+    - { id: c, text: "All the other 24 servers have to be reinstalled", why: "They have not been hacked. Their shared key and certificate have to be replaced.", tempting: "The same key lies on all of the servers.", when: "It fits if traces of the attacker are found on them." }
     - { id: d, text: "The domain firm.example belongs to the attacker from now on", why: "A certificate gives no rights to the domain.", tempting: "He can use the names.", when: "Right in no case." }
   explanation: "Wildcards are convenient and spread the risk. Use single certificates with automatic renewal, or keep the wildcard key only in one well-protected place, for example on the load balancer."
   clues: ["*.firm.example", "hacked"]
@@ -202,8 +202,8 @@
   scenario: "```\nfile:       contract.pdf\nsignature:  valid key, but \"digest mismatch\"\n```"
   stem: "What does this message mean?"
   choices:
-    - { id: a, text: "The signer has used a wrong password", why: "Signatures contain no password.", tempting: "Something does not fit.", when: "Right in no case." }
-    - { id: b, text: "The file is encrypted and cannot be opened", why: "It can be read. Only the check fails.", tempting: "Both work with keys.", when: "Right in no case." }
+    - { id: a, text: "The certificate authority is not trusted by this computer", why: "Then the message would concern the certificate and not the digest.", tempting: "An unknown authority is a frequent warning for signatures.", when: "It fits the message \"signer's identity is unknown\"." }
+    - { id: b, text: "The document was encrypted for another recipient", why: "A signature hides nothing, and the message speaks about the digest.", tempting: "Encryption and signing are often used together.", when: "It fits the message that no private key for reading was found." }
     - { id: c, text: "The file was changed after it had been signed", correct: true, why: "The hash in the signature does not fit the hash of the present file." }
     - { id: d, text: "The certificate of the signer has expired", why: "Then the message would concern the certificate.", tempting: "Certificates do expire.", when: "Right for the message \"certificate expired\"." }
   explanation: "A signature is a hash that was signed with the private key. The check answers two questions: is the key right, and is the hash the same? Here, the first answer is yes, and the second one no."
@@ -220,8 +220,8 @@
   stem: "What fits?"
   choices:
     - { id: a, text: "1 HSM, 2 TPM", why: "500 expensive devices for laptops, and a slow chip for thousands of signatures.", tempting: "Both protect keys.", when: "Right in no case." }
-    - { id: b, text: "1 key escrow, 2 steganography", why: "One stores copies of keys, and the other hides messages.", tempting: "Both terms belong to this objective.", when: "Right in no case." }
-    - { id: c, text: "1 blockchain, 2 salting", why: "Neither of them protects a private key.", tempting: "Both use cryptography.", when: "Right in no case." }
+    - { id: b, text: "1 key escrow, 2 a wildcard certificate", why: "Escrow stores copies of keys, and a wildcard certificate names many servers.", tempting: "Both terms have to do with managing keys.", when: "Escrow fits recovering files of an employee who has left." }
+    - { id: c, text: "1 a self-signed certificate, 2 certificate pinning", why: "Neither one protects a private key in hardware.", tempting: "Both terms appear in connection with keys.", when: "Pinning fits an app that accepts only one certain certificate." }
     - { id: d, text: "1 TPM, 2 HSM", correct: true, why: "One is a small chip in each device, and the other one a fast device for a data center." }
   explanation: "TPM: built in, for one device, cheap, also proves the state at startup. HSM: separate or as a service, for many applications, fast, tested. In both, the key never leaves the hardware."
   clues: ["500 laptops", "thousands of transactions"]
@@ -236,7 +236,7 @@
   stem: "A program needs a key to decrypt its database. At present, the key is in the program's configuration file. What is the BEST improvement?"
   choices:
     - { id: a, text: "The program fetches the key at the start from a key management system", correct: true, why: "Access is checked, logged and can be withdrawn." }
-    - { id: b, text: "The key is moved to the last line of the same file", why: "Whoever reads the file finds it there as well.", tempting: "It is less obvious.", when: "Right in no case." }
+    - { id: b, text: "The configuration file is compressed and renamed", why: "Anybody with access to the server can unpack it.", tempting: "The key is then no longer visible at first sight.", when: "It saves space for old files, and it is no protection." }
     - { id: c, text: "The key is written into the program code", why: "Everybody with the code has the key, and a change needs a new version.", tempting: "The file no longer contains it.", when: "Right in no case." }
     - { id: d, text: "The key is stored in the database itself", why: "It would lie in the box that it opens.", tempting: "Databases are protected.", when: "Right in no case." }
   explanation: "Keys and data belong in different places with different rights. A key management system also does the renewal, and it tells after an incident who fetched which key, and when."
@@ -333,9 +333,9 @@
   stem: "The private key of a mail server was found in a public code repository. The certificate is valid for another seven months. What is right?"
   choices:
     - { id: a, text: "Renew the certificate with the same key for another year", why: "The attacker would have a valid pair for even longer.", tempting: "A renewal sounds like a fresh start.", when: "Right in no case." }
-    - { id: b, text: "Delete the file from the repository, and leave the rest as it is", why: "Copies and the history remain.", tempting: "The key is no longer visible.", when: "Right in no case as the only step." }
+    - { id: b, text: "Delete the file from the repository and its history, and keep the certificate", why: "Copies may exist already, so the key has to be treated as known.", tempting: "The key is then no longer visible to new visitors.", when: "It is a sensible additional step after the key has been replaced." }
     - { id: c, text: "New key pair, new certificate, revoke the old one, and look for misuse", correct: true, why: "The old key is known, whatever is done with the certificate." }
-    - { id: d, text: "Wait for seven months, until the certificate expires", why: "The attacker can read or pretend until then.", tempting: "The problem ends by itself.", when: "Right in no case." }
+    - { id: d, text: "Move the repository to private, and watch the mail server for a week", why: "The key stays valid for anybody who has copied it.", tempting: "Closing the source of the leak seems to solve the problem.", when: "It fits code that contains no secrets but was not meant to be public." }
   explanation: "Renew = same identity, more time. Revoke = no longer trust. After a leak, both the key and the certificate must be replaced. Then find out how the key got into the repository, and scan for others."
   clues: ["public code repository"]
   misconception: renew-vs-revoke

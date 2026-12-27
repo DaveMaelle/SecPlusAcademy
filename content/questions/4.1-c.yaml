@@ -57,10 +57,10 @@
   scenario: "Company A: \"Employees use their own phones, with a protected area for work.\"\nCompany B: \"We buy the phones, and private use is allowed.\""
   stem: "Which models are these, and which one gives the company more control?"
   choices:
-    - { id: a, text: "A COPE, B BYOD; A gives more control", why: "The two are swapped here. In A, the phones belong to the employees.", tempting: "Both permit private and company use.", when: "Right in no case." }
-    - { id: b, text: "A CYOD, B BYOD; both give the same control", why: "In CYOD, employees choose from a list of the company.", tempting: "Employees have a say in A.", when: "Right in no case." }
+    - { id: a, text: "A CYOD, B BYOD; B gives more control", why: "In A the phones belong to the employees, and in B to the company.", tempting: "B really gives more control.", when: "It fits if A let people choose from a list." }
+    - { id: b, text: "A BYOD, B CYOD; both give the same control", why: "A company has more rights over a device that it owns.", tempting: "A is BYOD, and in B the company buys.", when: "It fits only the comparison of the costs." }
     - { id: c, text: "A BYOD, B COPE; B gives more control", correct: true, why: "Whoever owns the device may set the rules for the whole device." }
-    - { id: d, text: "A BYOD, B COPE; A gives more control", why: "The terms are right, but the company controls only its area on private phones.", tempting: "The protected area is strictly managed.", when: "Right in no case." }
+    - { id: d, text: "A BYOD, B COPE; A gives more control", why: "The employee owns the device in A, so the company controls only the protected area.", tempting: "The names are right.", when: "It fits the question which model gives the employee more control." }
   explanation: "BYOD: own device. CYOD: choice from a list. COPE: the company's device, private use allowed. The more private the device, the more important are containers, agreements, and wiping only the company's part."
   clues: ["their own", "We buy"]
   misconception: deployment-models
@@ -74,8 +74,8 @@
   stem: "A café wants to encrypt the connection of every guest without giving out a password. Which technology is made for this?"
   choices:
     - { id: a, text: "WPA3-Enterprise", why: "It needs an account or a certificate for every guest.", tempting: "It is the strongest form.", when: "Right for employees of a company." }
-    - { id: b, text: "WPA2-Personal with the password on the menu", why: "Everybody who knows the password can calculate other guests' keys from the recorded start.", tempting: "Many cafés do this.", when: "Right in no case for this aim." }
-    - { id: c, text: "WEP with a hidden network name", why: "WEP is broken, and hiding a name protects nothing.", tempting: "It is very old and simple.", when: "Right in no case." }
+    - { id: b, text: "WPA2-Personal with the password on the menu", why: "A password would then be given out, and every guest could use it to read other connections.", tempting: "It is what many cafés do.", when: "It fits a café that only wants to keep neighbors out." }
+    - { id: c, text: "WPA3-Personal with a password that changes every day", why: "The café does not want to give out any password.", tempting: "WPA3 encrypts each connection separately.", when: "It fits a small office." }
     - { id: d, text: "Enhanced Open (OWE)", correct: true, why: "It encrypts each connection, but it does not check who operates the network." }
   explanation: "Open networks no longer have to be unencrypted. Against a false access point, OWE does not help, so guests still need HTTPS or a VPN. Older devices connect without encryption in a transition mode."
   clues: ["without giving out a password"]
@@ -90,8 +90,8 @@
   stem: "A shop checks in the browser whether a voucher is valid, and stores the result in a cookie: voucher=valid. What is wrong?"
   choices:
     - { id: a, text: "The customer controls both the browser and the cookie", correct: true, why: "He can change the value and pay less, so the server has to check." }
-    - { id: b, text: "The cookie should be called differently, so that nobody understands it", why: "Whoever tries a little will find out.", tempting: "Clear names help attackers.", when: "Right in no case." }
-    - { id: c, text: "The voucher should be checked twice in the browser", why: "Both checks run on the customer's side.", tempting: "Twice is safer than once.", when: "Right in no case." }
+    - { id: b, text: "The value should be encoded, so that nobody understands it", why: "An encoded value can be decoded and changed.", tempting: "It looks less readable.", when: "It fits special characters that would disturb the cookie." }
+    - { id: c, text: "The browser should check the voucher again before the payment", why: "The customer controls this check as well.", tempting: "A second check seems to be safer.", when: "It fits a check on the server before the payment." }
     - { id: d, text: "The cookie needs the attribute Secure, and then the value is genuine", why: "Secure protects the way and not the content against the customer.", tempting: "It is an important attribute.", when: "Right for session cookies in addition." }
   explanation: "Checks in the browser are a service for honest users: quick hints. Decisions are made on the server, with data that the server itself has stored. A cookie should contain only a random session number."
   clues: ["in the browser", "voucher=valid"]
@@ -105,10 +105,10 @@
   seconds: 70
   stem: "What does a signature say about a program, and what does a sandbox say?"
   choices:
-    - { id: a, text: "The signature shows the behavior, and the sandbox shows the origin", why: "The two descriptions are swapped here.", tempting: "Both help with unknown programs.", when: "Right in no case." }
+    - { id: a, text: "The signature shows that the program is up to date, and the sandbox shows the origin", why: "A signature says nothing about the newest version.", tempting: "A signature often has a date.", when: "The second half fits the signature." }
     - { id: b, text: "The signature shows the origin, and the sandbox shows the behavior", correct: true, why: "One answers \"from whom?\", and the other one \"what does it do?\"." }
-    - { id: c, text: "Both prove that the program has no mistakes at all", why: "A genuine program can have gaps, and a sandbox sees only a short time.", tempting: "Both are signs of quality.", when: "Right in no case." }
-    - { id: d, text: "Both encrypt the program, so that nobody can read it", why: "Neither of them hides the content.", tempting: "Signatures use cryptography.", when: "Right in no case." }
+    - { id: c, text: "Both show that the program is free of malware", why: "Signed malware exists, and malware can wait until it has left the sandbox.", tempting: "Both are used before a program is released.", when: "It fits no single method, but several together lower the risk." }
+    - { id: d, text: "The signature protects against copying, and the sandbox protects against mistakes", why: "Neither of them is meant for this.", tempting: "Licenses also use cryptography.", when: "It fits copy protection and a test environment." }
   explanation: "Together, they are stronger: known origin and harmless behavior. Some malware waits or notices the sandbox. Therefore, monitoring on the real computer remains necessary."
   clues: ["signature", "sandbox"]
   misconception: sandbox-purpose
@@ -123,9 +123,9 @@
   stem: "What has to be done, and by whom?"
   choices:
     - { id: a, text: "The provider closes the port, because it operates the network", why: "It offers the function, and the customer sets it.", tempting: "The provider owns the cables.", when: "Right for faults of the platform." }
-    - { id: b, text: "Nobody, because the rule was only temporary", why: "It has been open to the whole internet for 14 months.", tempting: "The word sounds harmless.", when: "Right in no case." }
+    - { id: b, text: "The customer deletes the database after the migration", why: "It is in use. Only the rule was temporary.", tempting: "The word \"temporary\" stands there.", when: "It fits a database that was created only for the migration." }
     - { id: c, text: "The customer limits the source to the servers that need the database", correct: true, why: "Rules for access belong to the customer's part of the responsibility." }
-    - { id: d, text: "The customer moves the database to port 3307", why: "A scan finds this port just as quickly.", tempting: "The standard port attracts attention.", when: "Right in no case." }
+    - { id: d, text: "The customer moves the database to port 3307", why: "A scan would find it there as well.", tempting: "Many automatic attacks try the usual port.", when: "It fits only for avoiding a conflict of ports." }
   explanation: "\"Temporary\" needs a date that a machine checks. Automatic rules can refuse 0.0.0.0/0 for databases, or remove it after some hours. Also check who has connected in these 14 months."
   clues: ["0.0.0.0/0", "14 months"]
   misconception: cloud-shared

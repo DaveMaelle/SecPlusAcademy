@@ -7,9 +7,9 @@
   stem: "A document contains payment card numbers. It carries the stamp \"Restricted\". Which word describes the TYPE, and which one the LEVEL?"
   choices:
     - { id: a, text: "Type: restricted. Level: regulated", why: "The two words are swapped in this answer.", tempting: "Both words sound like protection.", when: "Right in no case." }
-    - { id: b, text: "Both words are types", why: "Restricted is an instruction for handling, and not a kind of content.", tempting: "Both are written on documents.", when: "Right in no case." }
+    - { id: b, text: "Type: payment. Level: financial", why: "\"Payment\" and \"financial\" both describe the content and not the protection.", tempting: "Both words fit card numbers.", when: "It fits if a company has really named its levels in this way." }
     - { id: c, text: "Type: regulated financial data. Level: restricted", correct: true, why: "The type says what it is, and the level how strictly it is protected." }
-    - { id: d, text: "Both words are levels", why: "Regulated says that a rule from outside applies.", tempting: "Rules sound like levels.", when: "Right in no case." }
+    - { id: d, text: "Type: restricted. Level: financial", why: "It is the wrong way round. \"Restricted\" says how strictly the data is protected.", tempting: "Both words appear in the question.", when: "It fits with the two words exchanged." }
   explanation: "The type often determines the lowest permitted level: card data can never be \"public\". So link the two in your policy: this type gets at least this level."
   clues: ["TYPE", "LEVEL"]
   misconception: type-vs-classification
@@ -54,10 +54,10 @@
   seconds: 75
   stem: "A company throws away old label printers. The labels contain only bar codes. An auditor objects. Why?"
   choices:
-    - { id: a, text: "Bar codes are encrypted, and the key is missing", why: "Bar codes are a public way of writing.", tempting: "Lines look encrypted.", when: "Right in no case." }
+    - { id: a, text: "The bar codes are protected by copyright", why: "A bar code is only a way of writing. The content is what matters.", tempting: "Codes look like a technical invention.", when: "It fits a logo or a picture on the label." }
     - { id: b, text: "Every phone can read the bar codes", correct: true, why: "Not readable for people does not mean secret." }
-    - { id: c, text: "Printers do not contain any data", why: "Many printers store the last jobs.", tempting: "They seem to be simple devices.", when: "Right in no case." }
-    - { id: d, text: "Bar codes must be printed in color", why: "This has nothing to do with protection.", tempting: "Color is noticeable.", when: "Right in no case." }
+    - { id: c, text: "The printers may still be under warranty", why: "A warranty is a matter of costs and not a reason for an auditor of security.", tempting: "Old devices are sometimes returned.", when: "It fits a broken device that can be exchanged." }
+    - { id: d, text: "The bar codes may be read twice in the warehouse", why: "A mix-up in the warehouse is a question of quality.", tempting: "Double codes do cause trouble in logistics.", when: "It fits labels that go back into use." }
   explanation: "For classification, content counts, and not the form. Bar codes, databases, memory cards and chips often contain the same customer number as the letter next to them."
   clues: ["only bar codes"]
   misconception: unreadable-means-secret
@@ -70,10 +70,10 @@
   seconds: 75
   stem: "A company has the levels public, internal, confidential and restricted. Employees mark nearly everything as confidential, \"to be on the safe side\". What is the consequence, and what helps?"
   choices:
-    - { id: a, text: "Everything is better protected, so nothing needs to be changed", why: "Work becomes slower, and people get around the rules.", tempting: "More protection sounds good.", when: "Right in no case." }
-    - { id: b, text: "The levels are superfluous, so abolish them", why: "Then the menu and salaries would be treated the same.", tempting: "They evidently do not work.", when: "Right in no case." }
+    - { id: a, text: "Everything is protected more strongly, so only the storage becomes more expensive", why: "People get used to breaking a rule that applies to everything.", tempting: "Too much protection seems to be harmless.", when: "It fits if the protection worked by itself and disturbed nobody." }
+    - { id: b, text: "Employees need more time, so only the security team should classify", why: "The team does not know the content of the files. The owners do.", tempting: "Specialists would decide consistently.", when: "It fits as support in cases of doubt." }
     - { id: c, text: "Nobody takes the level seriously, and examples per department help", correct: true, why: "If everything is confidential, really sensitive things no longer stand out." }
-    - { id: d, text: "Four levels are too few, so introduce ten", why: "More choice makes decisions harder.", tempting: "Finer sounds more exact.", when: "Right in no case." }
+    - { id: d, text: "Four levels are too few, so confidential should be divided into three", why: "More levels make the choice even harder.", tempting: "A more exact scale seems to help.", when: "It fits if two kinds of data really need different protection." }
   explanation: "Give a standard level for each kind of document (invoice: internal, contract: confidential), set it in templates, and let the owner decide in doubtful cases."
   clues: ["nearly everything", "to be on the safe side"]
   misconception: type-vs-classification
@@ -87,8 +87,8 @@
   stem: "Press release after its publication, press release two days before it, list of all alarm codes. Which order from the lowest to the highest protection is right?"
   choices:
     - { id: a, text: "Alarm codes, unpublished release, published one", why: "This is the order from the highest to the lowest.", tempting: "The elements are correct.", when: "Right for the opposite question." }
-    - { id: b, text: "Unpublished release, published one, alarm codes", why: "After publication, everybody may know it.", tempting: "Both have the same text.", when: "Right in no case." }
-    - { id: c, text: "All three are equal", why: "The damage caused by disclosure differs greatly.", tempting: "They all belong to the company.", when: "Right in no case." }
+    - { id: b, text: "Unpublished release, published one, alarm codes", why: "The unpublished release still needs protection, and the published one does not.", tempting: "Both releases have the same content.", when: "It fits a release that was never confidential." }
+    - { id: c, text: "Published release, alarm codes, unpublished one", why: "The alarm codes open the whole building, while the release becomes public in two days anyway.", tempting: "Leaks of news are embarrassing.", when: "It fits figures of a listed company before their publication." }
     - { id: d, text: "Published release, unpublished one, alarm codes", correct: true, why: "The same text can be public today and confidential the day before." }
   explanation: "Classification can change with time. So note a date with it: \"confidential until May 4, 8 a.m., then public\". Systems can do this change by themselves."
   clues: ["after its publication", "two days before"]
@@ -104,8 +104,8 @@
   choices:
     - { id: a, text: "Without it, treatment stops", correct: true, why: "Critical describes how badly a failure would affect the company." }
     - { id: b, text: "Because nobody may see it", why: "This would be about confidentiality.", tempting: "Health data is sensitive.", when: "Right for the level confidential." }
-    - { id: c, text: "Because it is stored in a database", why: "The place of storage does not decide.", tempting: "Databases seem important.", when: "Right in no case." }
-    - { id: d, text: "Because it is encrypted", why: "Encryption is a measure, and not a reason.", tempting: "Sensitive data is encrypted.", when: "Right in no case." }
+    - { id: c, text: "Because medical data must always be critical", why: "Medical data is usually confidential. \"Critical\" concerns whether it is needed at every moment.", tempting: "Health data gets the strongest protection.", when: "It fits the question about confidentiality." }
+    - { id: d, text: "Because the screen can be seen by several people", why: "This is about confidentiality and the place of the screen.", tempting: "A visible screen sounds like a risk.", when: "It fits a rule about screens in the waiting room." }
   explanation: "So two questions: what happens if a stranger reads it (confidential)? What happens if it is missing (critical)? The second leads to availability: a second system, a printed list, practiced procedures."
   clues: ["every nurse may see it", "critical"]
   misconception: critical-vs-confidential
@@ -134,10 +134,10 @@
   seconds: 90
   stem: "A database server runs day and night. Its disks are encrypted. A stolen administrator password is used to copy the tables. Which additional measure would have protected the card numbers?"
   choices:
-    - { id: a, text: "A second disk encryption", why: "The running system decrypts it as well.", tempting: "Double sounds stronger.", when: "Right in no case." }
-    - { id: b, text: "A faster disk", why: "It would even have speeded up the theft.", tempting: "Performance matters for databases.", when: "Right in no case." }
+    - { id: a, text: "Encrypting the network connection to the server", why: "The attacker used a valid login, and his connection would have been encrypted as well.", tempting: "Encryption in transit is a necessary part.", when: "It fits data that is read on its way." }
+    - { id: b, text: "A second copy of the database in another building", why: "It protects against loss, and the attacker copied the data.", tempting: "A backup is part of every protection.", when: "It fits a failure or ransomware." }
     - { id: c, text: "Encrypting this column in the application", correct: true, why: "The database would then only have delivered unreadable values." }
-    - { id: d, text: "A larger room for the server", why: "The attack came over the network.", tempting: "Physical protection matters too.", when: "Right in no case." }
+    - { id: d, text: "Switching off the server at night", why: "During the day, the same password works.", tempting: "The disk encryption protects a server that is switched off.", when: "It fits the theft of the device." }
   explanation: "The key belongs in a separate system, and not on the database server. Even better: replace card numbers by tokens, so that there is nothing to steal in the first place."
   clues: ["administrator password", "disks are encrypted"]
   misconception: states-mixup
@@ -168,8 +168,8 @@
   stem: "A company chooses the region \"Frankfurt\" for its cloud storage. Its lawyer nevertheless asks which country the provider belongs to. Why?"
   choices:
     - { id: a, text: "The law of the provider's country can also apply", correct: true, why: "The place of storage is only one of several connections." }
-    - { id: b, text: "Because the time zone matters for the lawyer", why: "It is unimportant for this question.", tempting: "Regions have time zones.", when: "Right in no case." }
-    - { id: c, text: "Because data cannot be stored in Frankfurt", why: "It is an ordinary region for storing data.", tempting: "The lawyer seems to object.", when: "Right in no case." }
+    - { id: b, text: "Because the provider's support speaks another language", why: "This is a question of comfort and not of law.", tempting: "Support from another country can cause difficulties.", when: "It fits the choice of a service level." }
+    - { id: c, text: "Because the data is copied to the provider's country each night", why: "This may happen, but the question of law arises even without any copy.", tempting: "Backups abroad are a real topic.", when: "It fits if the contract mentions such copies." }
     - { id: d, text: "Because the speed depends on it", why: "Speed depends on the distance to the users.", tempting: "Regions are chosen for speed.", when: "Right for technical planning." }
   explanation: "Also ask: where are backups and logs? From where does support access the data? Who has the key? A key that only the company has reduces many of these questions."
   clues: ["which country the provider belongs to"]
@@ -233,9 +233,9 @@
   stem: "A developer hides a password in the program by reversing the order of its letters. What is the right assessment?"
   choices:
     - { id: a, text: "It delays the search by minutes only", correct: true, why: "Obfuscation makes reading harder, but it is no protection for secrets." }
-    - { id: b, text: "It is as strong as AES", why: "No key is needed to undo the reversal.", tempting: "The password is no longer readable at once.", when: "Right in no case." }
-    - { id: c, text: "It is a hash", why: "A hash cannot be reversed so easily.", tempting: "The value looks different.", when: "Right in no case." }
-    - { id: d, text: "It is tokenization", why: "No vault and no replacement value exist here.", tempting: "Something was exchanged.", when: "Right in no case." }
+    - { id: b, text: "It is hashing, because the original can no longer be seen", why: "The order can simply be reversed again. A hash cannot.", tempting: "The result looks like a random word.", when: "It fits a one-way calculation such as SHA-256." }
+    - { id: c, text: "It is encryption, because a rule was used", why: "Encryption needs a secret key. Here, the method itself is the only secret.", tempting: "A simple substitution was once called a cipher.", when: "It fits a method with a key that is stored elsewhere." }
+    - { id: d, text: "It is tokenization, because another value is stored", why: "A token has no calculable connection with the original, and a vault knows both.", tempting: "A replacement value stands in the program.", when: "It fits a random value whose original lies in a vault." }
   explanation: "Secrets do not belong in the program at all, but in a secrets store that the program asks at runtime. Obfuscation has its place in making copying of a program more laborious."
   clues: ["reversing the order"]
   misconception: masking-vs-tokenization

@@ -25,9 +25,9 @@
   stem: "What happens if one of them fails?"
   choices:
     - { id: a, text: "The other one takes over everything without a problem", why: "It would need 140% of its power.", tempting: "This is the purpose of a cluster.", when: "It is right with a load of up to about 50% each." }
-    - { id: b, text: "Nothing, because there are two", why: "The load of the failed one has to go somewhere.", tempting: "Redundancy does exist.", when: "It is not right." }
+    - { id: b, text: "Both servers slow down to 35%, until the failed one is back", why: "The load does not halve. The remaining server has to carry all of it.", tempting: "35 is half of 70.", when: "It fits if the number of users were halved." }
     - { id: c, text: "The remaining server is overloaded", correct: true, why: "70% + 70% = 140%. It cannot carry this." }
-    - { id: d, text: "The failed server continues with half its power", why: "It has failed, and delivers nothing.", tempting: "Half sounds plausible with two.", when: "It is not right." }
+    - { id: d, text: "The cluster switches to active/passive and goes on without a loss", why: "The remaining server would need 140% of its power.", tempting: "Active/passive is the other form of a cluster.", when: "It fits servers that run at less than 50% each." }
   explanation: "Redundancy without capacity is an illusion. With two nodes, neither should be permanently above about 50%, or it has to be clear what is switched off in an emergency."
   clues: ["'70% load'"]
   misconception: capacity-only-hardware
@@ -43,8 +43,8 @@
   choices:
     - { id: a, text: "Look for single points of failure", correct: true, why: "Perhaps both hang on the same switch, circuit or person." }
     - { id: b, text: "Buy a third server", why: "It would hang on the same weak point.", tempting: "More servers sound like more safety.", when: "It is right if the servers really are the bottleneck." }
-    - { id: c, text: "Switch off the monitoring", why: "Failures would then be noticed later.", tempting: "It uses up some power.", when: "It is not right in any case." }
-    - { id: d, text: "Give both servers the same name", why: "It would cause disturbances in the network.", tempting: "They do the same task.", when: "It is not right." }
+    - { id: c, text: "Move both servers into one rack, so that they are easier to maintain", why: "It creates a new common point of failure.", tempting: "Easier maintenance shortens repairs.", when: "It fits a question about effort." }
+    - { id: d, text: "Buy a longer warranty for both servers", why: "It shortens repairs but does not prevent an interruption.", tempting: "A warranty is part of the planning.", when: "It fits spare parts for a single device." }
   explanation: "Go along the way from user to data: line, router, switch, server, disk, power, building, provider, people. The weakest link determines the availability."
   clues: ["FIRST"]
   misconception: resilience-vs-availability
@@ -93,9 +93,9 @@
   stem: "Which site fits BEST?"
   choices:
     - { id: a, text: "Hot site", why: "It is the most expensive one, and minutes are not necessary.", tempting: "It is the quickest one.", when: "It is right for payment systems." }
-    - { id: b, text: "Two hot sites", why: "It would be even more expensive.", tempting: "It would be especially safe.", when: "It is not suitable here." }
+    - { id: b, text: "Warm site", why: "It costs clearly more, and the museum can wait for two weeks.", tempting: "It is a compromise between cost and speed.", when: "It fits if only one or two days were bearable." }
     - { id: c, text: "Cold site", correct: true, why: "Room, power and lines are enough, because there is time." }
-    - { id: d, text: "No plan at all", why: "Even with much time, a place and a list are necessary.", tempting: "It costs nothing.", when: "It is not right." }
+    - { id: d, text: "A second location with synchronous replication", why: "It is the most expensive way and is made for minutes.", tempting: "It would solve every case.", when: "It fits a bank whose bookings must not be lost." }
   explanation: "The delivery of devices should be agreed on beforehand, because after a disaster in the region, many people need some at the same time."
   clues: ["'Two weeks'", "'budget is very small'"]
   misconception: hot-always-right
@@ -144,9 +144,9 @@
   stem: "Which problem arises?"
   choices:
     - { id: a, text: "Every booking becomes slower because of the way", correct: true, why: "Synchronous copying has to wait for the answer from far away." }
-    - { id: b, text: "The data can no longer be encrypted", why: "Encryption works over any distance.", tempting: "The way is longer.", when: "It is not right." }
+    - { id: b, text: "Bookings could be stored twice and paid twice", why: "Storing a copy does not carry out a second payment.", tempting: "Two places seem to double everything.", when: "It fits a fault in the program for payments." }
     - { id: c, text: "The second data center is hit by the same flood", why: "At 900 miles, this is very improbable.", tempting: "It would be the case nearby.", when: "It is right for short distances." }
-    - { id: d, text: "Backups are no longer necessary", why: "Copying never replaces a backup.", tempting: "There are two copies.", when: "It is not right." }
+    - { id: d, text: "The first data center has to wait for a backup every night", why: "Synchronous copies are made with every booking and not at night.", tempting: "Backups do need time at night.", when: "It fits a nightly full backup over a slow line." }
   explanation: "Over long distances, data is usually copied asynchronously. In return, the last seconds can be missing. The management has to accept this consciously."
   clues: ["'before it counts'", "'900 miles'"]
   misconception: replication-is-backup
@@ -179,8 +179,8 @@
   choices:
     - { id: a, text: "That is right, one always works", why: "Without payment, the shop is of no use.", tempting: "Two providers rarely fail together.", when: "It is right if both could take over everything." }
     - { id: b, text: "No, both of them are needed", correct: true, why: "The two depend on each other and do not replace each other." }
-    - { id: c, text: "Two clouds are forbidden", why: "Multi-cloud is a common model.", tempting: "It requires more effort.", when: "It is not right." }
-    - { id: d, text: "It is a hybrid cloud, so it is safe", why: "Hybrid means one's own data center plus a cloud.", tempting: "The words are easily mixed up.", when: "It is not right." }
+    - { id: c, text: "Yes, if both clouds are in different regions", why: "The shop still needs A for the website and B for the payment.", tempting: "Regions do protect against local failures.", when: "It fits if A could also run in a second region." }
+    - { id: d, text: "Yes, because an attack hits only one provider", why: "One of the two is enough to stop the shop.", tempting: "Attacks usually hit one provider.", when: "It fits if each provider could run the entire shop." }
   explanation: "Multi-cloud increases availability only if the same service can run with both, and the switch from one to the other has been tested."
   clues: ["'website with A'", "'payment with B'"]
   misconception: multicloud-automatic
@@ -193,9 +193,9 @@
   seconds: 60
   stem: "What is the goal of continuity of operations?"
   choices:
-    - { id: a, text: "To find the guilty person quickly", why: "It is not about blame but about tasks.", tempting: "After disturbances, people look for causes.", when: "It is not right." }
+    - { id: a, text: "Every system is restored within one hour", why: "The essential tasks matter. Other systems may wait.", tempting: "A short time is a common goal.", when: "It fits the recovery time objective of one single system." }
     - { id: b, text: "To replace all devices every three years", why: "This is a part of maintenance.", tempting: "It reduces failures.", when: "It is right for the life cycle of devices." }
-    - { id: c, text: "To forbid interruptions", why: "Interruptions cannot simply be forbidden.", tempting: "The goal is to have few of them.", when: "It is not right." }
+    - { id: c, text: "Interruptions are announced to customers early", why: "Communication is one part and not the goal.", tempting: "It is a part of every plan.", when: "It fits the communication plan." }
     - { id: d, text: "Essential tasks continue", correct: true, why: "Perhaps with paper and pen, until the systems are back." }
   explanation: "The question is: how do we serve the customer until then? Essential tasks, replacement people, aids and the end of the emergency operation belong in the printed plan."
   clues: ["'continuity'"]
@@ -212,8 +212,8 @@
   choices:
     - { id: a, text: "It must be reachable offline", correct: true, why: "For example printed out, and at several people's homes." }
     - { id: b, text: "The plan was too long", why: "The length is not the reason here.", tempting: "Short plans are better.", when: "It is right as an additional improvement." }
-    - { id: c, text: "The plan should have been public", why: "It contains sensitive details.", tempting: "It would then be reachable.", when: "It is not right." }
-    - { id: d, text: "The file server needed a different name", why: "The name does not prevent a failure.", tempting: "Names help with administration.", when: "It is not right." }
+    - { id: c, text: "It was not encrypted", why: "Encryption does not help when the file server has failed.", tempting: "The plan contains sensitive details.", when: "It fits a printed copy that somebody loses." }
+    - { id: d, text: "It was not approved by the management", why: "Even an approved plan could not be read now.", tempting: "Approval is necessary for a plan.", when: "It fits the check of the plan by an auditor." }
   explanation: "The same applies to telephone lists, passwords for emergencies and instructions for restoring. Whatever you need in an emergency must not depend on what has failed."
   clues: ["'only on the file server'"]
   misconception: untested-backup
@@ -344,10 +344,10 @@
   scenario: "A company makes a backup every night on a device in the same server room. A fire destroys the room."
   stem: "Which principle was violated?"
   choices:
-    - { id: a, text: "Backups must be made only at weekends", why: "The frequency was not the problem.", tempting: "There is less load then.", when: "It is not right." }
+    - { id: a, text: "Backups must be made several times a day", why: "More copies in the same room would have burned as well.", tempting: "The interval decides about the loss.", when: "It fits a short recovery point objective." }
     - { id: b, text: "One copy belongs elsewhere", correct: true, why: "Offsite protects against events that hit the entire building." }
-    - { id: c, text: "Backups must not be encrypted", why: "Encryption had nothing to do with the loss.", tempting: "Keys can be a problem.", when: "It is not right in any case." }
-    - { id: d, text: "A backup may contain only text files", why: "The content was not the problem.", tempting: "Text files are small.", when: "It is not right." }
+    - { id: c, text: "Backups must be encrypted", why: "Encryption does not protect against fire.", tempting: "It is a principle for copies outside.", when: "It fits a stolen device." }
+    - { id: d, text: "Backups must be tested once a month", why: "Tested copies would have burned as well.", tempting: "Untested backups are a well-known mistake.", when: "It fits a backup that turns out to be incomplete." }
   explanation: "The 3-2-1 rule: three copies, two media, one in another place. Because of ransomware, one of them should also be offline or unchangeable."
   clues: ["'same server room'"]
   misconception: dispersion-too-close
@@ -430,9 +430,9 @@
   stem: "What is the consequence?"
   choices:
     - { id: a, text: "The restoration works as usual", why: "Without the key, nothing can be decrypted.", tempting: "The backups are intact.", when: "It is right if a copy of the key exists." }
-    - { id: b, text: "The backups decrypt themselves after a time", why: "Encrypted data never decrypts itself.", tempting: "It would be convenient.", when: "It is not right." }
+    - { id: b, text: "The backups can be opened with the administrator's password", why: "The password for a login is not the key for the encryption.", tempting: "Administrators have wide rights.", when: "It fits a system in which the key is protected by this password and stored elsewhere." }
     - { id: c, text: "The backups cannot be used", correct: true, why: "The key was lost together with the server." }
-    - { id: d, text: "Only the encryption has to be repeated", why: "The content is unreachable without the key.", tempting: "It sounds like a small effort.", when: "It is not right." }
+    - { id: d, text: "The backups can be opened after a longer calculation", why: "With strong encryption, trying all the keys would take longer than anybody can wait.", tempting: "Fast computers can calculate a lot.", when: "It fits an outdated method with a short key." }
   explanation: "The key belongs in a separate place, for example in a safe and with two people. Its use is tested at every restoration, so that nobody has to search for it."
   clues: ["'on the server that is backed up'"]
   misconception: key-beside-data
@@ -446,9 +446,9 @@
   scenario: "Before an update, an administrator creates a snapshot of a virtual machine. He says: 'So we no longer need a backup.'"
   stem: "What is the BEST answer?"
   choices:
-    - { id: a, text: "That is right, a snapshot is a full backup", why: "It often contains only the differences.", tempting: "It brings back a state.", when: "It is not right." }
-    - { id: b, text: "Snapshots are forbidden before updates", why: "They are recommended for exactly this.", tempting: "They have disadvantages.", when: "It is not right." }
-    - { id: c, text: "Snapshots work only on paper", why: "They are a technical function.", tempting: "The word comes from photography.", when: "It is not right." }
+    - { id: a, text: "Right, if the snapshot is kept for 30 days", why: "Even an old snapshot is lost together with the storage.", tempting: "A fixed period sounds like a plan.", when: "It fits as a rule for tidying up snapshots." }
+    - { id: b, text: "Wrong, a snapshot contains only the memory and no files", why: "Snapshots contain the state of the disk, and often of the memory as well.", tempting: "Memory is part of some snapshots.", when: "It fits a memory image for an investigation." }
+    - { id: c, text: "Wrong, a snapshot cannot be used after an update", why: "It exists exactly for going back after a failed update.", tempting: "Changes after the snapshot make people doubt it.", when: "It fits a snapshot that has been damaged." }
     - { id: d, text: "It is on the same storage", correct: true, why: "It helps with a failed update, and not with a defective storage." }
   explanation: "Snapshots are made in seconds, and are deleted a few days after the change. The backup lies separately and keeps older states."
   clues: ["'no longer need a backup'"]

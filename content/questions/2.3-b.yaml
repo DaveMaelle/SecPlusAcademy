@@ -314,8 +314,8 @@
   stem: "A company buys 300 network switches. It wants to reduce the danger of manipulated or counterfeit devices. Which combination is BEST?"
   choices:
     - { id: a, text: "Authorized dealers, checked serial numbers", correct: true, why: "Source, identity and software are each checked independently." }
-    - { id: b, text: "The cheapest offer, and a visual check of the box", why: "Counterfeit goods have good boxes.", tempting: "Checking boxes is quick.", when: "Right in no case for security." }
-    - { id: c, text: "A different dealer for each switch", why: "More sources mean more unknown ones.", tempting: "Spreading sounds like less dependence.", when: "Right in no case." }
+    - { id: b, text: "Dealers with the best ratings on an online marketplace", why: "Ratings say nothing about where a device comes from, and they can be bought.", tempting: "Many good ratings create trust.", when: "It fits the purchase of goods for which counterfeits do no harm." }
+    - { id: c, text: "Devices from several dealers, so that not all of them are affected", why: "It spreads the risk but does not reveal a single manipulated device.", tempting: "Not depending on one source is a sound idea.", when: "It fits the risk that a dealer cannot deliver." }
     - { id: d, text: "An encrypted email with the order", why: "It protects the order, and not the goods.", tempting: "Confidential orders are sensible.", when: "Right for secret projects." }
   explanation: "Ask the manufacturer about the serial numbers: some appear twice, or belong to a different model. Load the firmware from the manufacturer's website, compare the hash, and install it before connecting the device."
   clues: ["manipulated or counterfeit", "300 switches"]
@@ -366,8 +366,8 @@
     - { id: a, text: "cipher_mode = ECB", correct: true, why: "The same blocks lead to the same encrypted text, and patterns remain visible." }
     - { id: b, text: "random_source = system time in seconds", correct: true, why: "An attacker can guess the time and calculate the \"random\" keys." }
     - { id: c, text: "key_length = 256", why: "This is the longest length of AES, and very strong.", tempting: "Any setting could be wrong.", when: "Right in no case as a weakness." }
-    - { id: d, text: "The missing entry for the color", why: "It has nothing to do with encryption.", tempting: "Missing entries are often a problem.", when: "Right in no case." }
-    - { id: e, text: "The order of the lines", why: "The order in a configuration file usually does not matter here.", tempting: "Order matters with firewall rules.", when: "Right for access lists." }
+    - { id: d, text: "ssl_library = current version", why: "The file does not contain this line, and a current version would be good.", tempting: "A missing entry can be a weakness in some files.", when: "It would be a finding if the file named an outdated library." }
+    - { id: e, text: "The missing entry for the padding", why: "Padding can matter for security, but nothing in this file proves a mistake there.", tempting: "Attacks on padding are well known.", when: "It fits CBC mode together with error messages that reveal the padding." }
   explanation: "Suitable are GCM as the mode, and the cryptographic random source of the operating system. A 256-bit key that was created from the time of day is as weak as the time."
   clues: ["ECB", "system time", "TWO"]
   misconception: misconfig-needs-patch

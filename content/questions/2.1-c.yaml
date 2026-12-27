@@ -41,8 +41,8 @@
   choices:
     - { id: a, text: "A search for spies among the employees of the last ten years", why: "The announcement points to a public protest and not to espionage.", tempting: "Insiders can support such groups.", when: "Right with hints that internal data leaks out." }
     - { id: b, text: "Protection of the website against overload, and a check for easy gaps", correct: true, why: "Hacktivists like to choose visible targets, such as websites and social media accounts." }
-    - { id: c, text: "The shutdown of all the systems from Friday to Monday", why: "The company would do the protesters' work itself.", tempting: "What is off cannot be attacked.", when: "Right in no case." }
-    - { id: d, text: "A counterattack on the chat platform on Friday evening", why: "This is a crime, and it hits people who are not involved.", tempting: "It would stop the call.", when: "Right in no case." }
+    - { id: c, text: "A backup of the website on tape, stored outside the company", why: "It helps after a loss of data, but not against an overload on Saturday.", tempting: "A backup is always a good idea before a threat.", when: "It fits the preparation for ransomware." }
+    - { id: d, text: "A report to the platform, so that the chat is closed", why: "The group will meet elsewhere, and the website is still not prepared.", tempting: "Without the chat, the call would reach fewer people.", when: "It is a useful addition after the website has been protected." }
   explanation: "Hacktivists announce their actions, because they want attention. This gives time: DDoS protection, second factor for social media accounts, a prepared statement, more people on duty on Saturday."
   clues: ["digital protest", "Saturday"]
   misconception: hacktivist-vs-nation
@@ -89,8 +89,8 @@
   choices:
     - { id: a, text: "Nobody checks, protects or secures the data in this tool", correct: true, why: "No contract, no backup, no removal of accounts when people leave." }
     - { id: b, text: "The marketing employees want to harm the company on purpose", why: "They want to work faster and mean no harm.", tempting: "They ignored the rules.", when: "Right for a malicious insider." }
-    - { id: c, text: "The tool is illegal, because IT did not buy it", why: "Buying without IT breaks an internal rule and no law.", tempting: "It was not approved.", when: "Right in no case." }
-    - { id: d, text: "The credit card will be blocked by the bank in the end", why: "The bank does not care who uses which tool.", tempting: "The purchase was unusual.", when: "Right in no case." }
+    - { id: c, text: "The tool cannot be used by several people at the same time", why: "Most online tools are made for teams, and this would not be a security problem.", tempting: "A single credit card suggests a single user.", when: "It fits software with a license for one person only." }
+    - { id: d, text: "The invoices are booked to the wrong department", why: "It is a matter of accounting and does not endanger data.", tempting: "The way of payment is the first thing that stands out.", when: "It is the main problem for the controller, but not for security." }
   explanation: "Shadow IT is a sign of an unmet need. First find out what the tool does and which data it holds. Then approve it with rules, or offer an equivalent one. A quick ban only moves the problem to the next tool."
   clues: ["MAIN", "by chance"]
   misconception: shadow-it-malicious
@@ -121,9 +121,9 @@
   stem: "The attacker used a finished tool with a list of the most common passwords. What does this example teach?"
   choices:
     - { id: a, text: "Attackers with little knowledge are never successful", why: "This one was successful after one second.", tempting: "He only used a finished tool.", when: "Right in no case." }
-    - { id: b, text: "Only a nation-state can guess passwords so quickly", why: "Every free tool can send three requests in a second.", tempting: "The speed is impressive.", when: "Right in no case." }
+    - { id: b, text: "The account was locked too late, after three attempts", why: "Three attempts are few. The password would have been guessed within any usual limit.", tempting: "A lockout does stop many guessing attacks.", when: "It fits a list with thousands of passwords for one account." }
     - { id: c, text: "Simple attacks succeed where the basics are missing", correct: true, why: "No skill was needed, because the password was one of the first three guesses." }
-    - { id: d, text: "The website must have had an unknown gap in its software", why: "A weak password is a mistake of configuration and not a gap in the software.", tempting: "Somebody got in without permission.", when: "Right in no case." }
+    - { id: d, text: "The website must have an unknown gap in its software", why: "The login worked as intended. The password was the weakness.", tempting: "A break-in is often explained by a gap.", when: "It fits a login page that can be passed without any password." }
   explanation: "Unskilled attackers try the same thing on thousands of systems. Strong passwords, a second factor, limits for attempts and updates stop nearly all of them. This is why the basics come first."
   clues: ["third attempt", "most common passwords"]
   misconception: unskilled-harmless
@@ -153,9 +153,9 @@
   stem: "Why does a company describe threat actors by attributes and not only by names of groups?"
   choices:
     - { id: a, text: "Attributes show which protection makes sense", correct: true, why: "Access from inside, money and skill influence which controls work." }
-    - { id: b, text: "Names of groups are secret and may be known only by authorities", why: "Many names are published in reports.", tempting: "Authorities investigate such groups.", when: "Right in no case." }
+    - { id: b, text: "Attributes replace the search for technical indicators", why: "Both are needed: attributes for planning, and indicators for detection.", tempting: "Both describe attackers.", when: "It would fit a purely strategic report for the management." }
     - { id: c, text: "Attributes prove beyond doubt who carried out an attack", why: "They describe and prove nothing.", tempting: "They are collected from evidence.", when: "Right in no case." }
-    - { id: d, text: "Every group uses only one technique during its whole life", why: "Groups change their methods all the time.", tempting: "Reports list typical techniques.", when: "Right in no case." }
+    - { id: d, text: "Attributes stay the same for every group during its whole life", why: "Groups gain money and knowledge, and change their aims.", tempting: "A stable description would be convenient.", when: "It fits the location of an actor, inside or outside, more than its resources." }
   explanation: "Three attributes are enough for a start: internal or external, resources, skill. For a small shop, protection against simple mass attacks matters more than the name of a famous group."
   clues: ["attributes"]
   misconception: attribution-certain
@@ -202,9 +202,9 @@
   seconds: 80
   stem: "A hotel receives a mail: \"We have filmed you through your webcam. Pay $900 in Bitcoin.\" The same text was sent to thousands of addresses, and it contains an old password from a leak. What should the employee do?"
   choices:
-    - { id: a, text: "Pay quickly, because the password proves that the video exists", why: "It only proves that it was contained in a leak at some time.", tempting: "The password is genuine.", when: "Right in no case." }
-    - { id: b, text: "Answer the message, and ask for a longer period for the payment", why: "The sender learns that the address is active and the reader afraid.", tempting: "It would gain some time.", when: "Right in no case." }
-    - { id: c, text: "Delete the message without telling anybody about it", why: "Colleagues received it too and may be afraid.", tempting: "It is a mass message.", when: "Right in no case." }
+    - { id: a, text: "Pay a part of the money, to gain time for the investigation", why: "Payment shows that the threat works, and leads to further demands.", tempting: "Negotiators sometimes use small steps to gain time.", when: "It is discussed only in real extortion cases, with specialists." }
+    - { id: b, text: "Answer, and demand a sample of the video as proof", why: "Any answer confirms that the address is in use.", tempting: "Proof of the claim seems a sensible demand.", when: "It fits real extortion with stolen data, handled by specialists." }
+    - { id: c, text: "Delete the message, because it was sent to thousands of people", why: "The old password may still be in use somewhere, and colleagues are not warned.", tempting: "It is mass mail, so it seems to be harmless.", when: "It fits ordinary advertising." }
     - { id: d, text: "Not pay, report the message, and change the password wherever it is still used", correct: true, why: "The old password comes from a known leak, and nothing proves a video." }
   explanation: "Blackmail works with fear and time pressure. Look for evidence: general text, no detail except an old password. Real blackmail usually contains a sample of the data. In both cases: do not pay alone, and report it."
   clues: ["thousands of addresses", "old password"]
@@ -268,8 +268,8 @@
   seconds: 70
   stem: "During an armed conflict, a logistics company that delivers food to the region is attacked with malware that deletes data and demands no money. Why is a company without any political role hit?"
   choices:
-    - { id: a, text: "The attackers have mistaken it for a bank with a lot of money", why: "They demand nothing, so money is not the aim.", tempting: "Most attacks want money.", when: "Right in no case." }
-    - { id: b, text: "Food companies are always the first target of every attacker", why: "No such rule exists for attackers.", tempting: "Food is important.", when: "Right in no case." }
+    - { id: a, text: "It uses the same software as an army", why: "Nothing in the case speaks of common software. The effect on the supply is the point.", tempting: "Attacks often spread through common software.", when: "It fits a supply chain attack through an update." }
+    - { id: b, text: "The attackers want to sell the customer data later", why: "Deleting data brings nothing that could be sold.", tempting: "Money is the most frequent motive.", when: "It fits data theft without destruction." }
     - { id: c, text: "It must have insulted the attackers publicly at some time before", why: "The connection to the conflict explains it better.", tempting: "Attacks can be personal.", when: "Right for hacktivists after a scandal." }
     - { id: d, text: "Its failure weakens the supply of the other side", correct: true, why: "In a conflict, infrastructure and suppliers become targets, too." }
   explanation: "Destruction without a demand, together with a conflict, points to a military or political aim. For companies, this means: include wipers in the plan, keep offline backups, and know your role in the supply of others."
@@ -318,9 +318,9 @@
   stem: "An attack came from an employee's account at 02:00. The employee was asleep, as the hotel's records and her phone confirm. How should the incident be handled?"
   choices:
     - { id: a, text: "As a malicious insider, because the account belongs to an employee", why: "The hotel's records and her phone speak for her.", tempting: "The log names her account.", when: "Right if she had used it herself." }
-    - { id: b, text: "As shadow IT, because the use was not approved", why: "Shadow IT is unapproved technology used by employees.", tempting: "Nobody had permitted the access.", when: "Right in no case." }
+    - { id: b, text: "As an insider by negligence, because her password was too weak", why: "How the account was taken over is not known yet.", tempting: "Weak passwords are a frequent cause.", when: "It fits if the investigation shows that she had passed on her password." }
     - { id: c, text: "As an external actor with a stolen account", correct: true, why: "The account was internal, and the person behind it was not." }
-    - { id: d, text: "As a false alarm, because she was asleep", why: "Somebody worked with her account, so it is a real incident.", tempting: "She did nothing.", when: "Right in no case." }
+    - { id: d, text: "As a technical fault in the clock of the log server", why: "The hotel's records and the phone confirm the time.", tempting: "Wrong clocks do cause strange log entries.", when: "It fits if other entries from this night are shifted as well." }
   explanation: "Separate account and person. A stolen account gives an outsider the rights of an insider, and logs show only the account. Reset it, end the sessions, and look for how the login data was lost."
   clues: ["asleep", "employee's account"]
   misconception: insider-only-malicious

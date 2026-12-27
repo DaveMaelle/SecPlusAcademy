@@ -120,9 +120,9 @@
   stem: "The logo of a company was encrypted with AES in ECB mode. Its outline can still be recognized in the result. Why?"
   choices:
     - { id: a, text: "Equal blocks give equal encrypted blocks", correct: true, why: "Areas of the same color remain recognizable as patterns." }
-    - { id: b, text: "AES is broken", why: "AES is safe, and the mode is unsuitable here.", tempting: "The result looks weak.", when: "Right in no case." }
+    - { id: b, text: "AES keeps the size of the picture, so the outline remains", why: "The size of a file does not reveal an outline. Repeated patterns do.", tempting: "The encrypted file is in fact about as large as the original.", when: "It explains why somebody can guess the length of an encrypted message." }
     - { id: c, text: "The key was too short", why: "Every key length shows the same pattern in this mode.", tempting: "Short keys are a weakness.", when: "Right for trying out keys." }
-    - { id: d, text: "The picture was not encrypted", why: "The single values are unreadable, and only the pattern remains.", tempting: "One can see something.", when: "Right in no case." }
+    - { id: d, text: "The initialization vector was sent along with the file", why: "ECB uses no initialization vector, and sending one openly is harmless in other modes.", tempting: "Somebody who hears \"vector\" may think that it has to be secret.", when: "It would be a fault only if the same vector were used again and again." }
   explanation: "Suitable modes mix in a changing value, such as GCM with a nonce. GCM also notices changes. In configurations, therefore, always read the complete name: method, length, mode."
   clues: ["ECB", "outline"]
   misconception: mode-ignored
@@ -137,7 +137,7 @@
   choices:
     - { id: a, text: "A TPM in each laptop", why: "It protects the keys of a single device.", tempting: "It also stores keys.", when: "Right for disk encryption of a laptop." }
     - { id: b, text: "A key management system", correct: true, why: "It looks after the entire life of the keys and records every use." }
-    - { id: c, text: "A spreadsheet with a password", why: "Whoever opens it has all 900 keys.", tempting: "It is one place.", when: "Right in no case." }
+    - { id: c, text: "A password manager for the administrators", why: "It stores passwords for people, and does not create, rotate or revoke keys for applications.", tempting: "Both store secrets in one protected place.", when: "It fits the personal and shared passwords of the team." }
     - { id: d, text: "A longer key for each application", why: "Length does not replace renewing and blocking.", tempting: "Long keys are stronger.", when: "Right in no case here." }
   explanation: "Good systems keep the most important master key in an HSM and never hand out keys in readable form if possible, but encrypt on request. Then a key cannot be forgotten in a program."
   clues: ["created, renewed, blocked and logged"]
@@ -169,8 +169,8 @@
   stem: "Why does the browser trust the shop, although the last certificate is signed by itself?"
   choices:
     - { id: a, text: "Self-signed certificates are always trusted", why: "Browsers warn about unknown ones.", tempting: "The last line shows one.", when: "Right in no case." }
-    - { id: b, text: "The shop has the longest name", why: "Names alone do not create any trust.", tempting: "The name must fit.", when: "Right in no case." }
-    - { id: c, text: "Three certificates are more than two", why: "The number is unimportant, the end of the chain counts.", tempting: "More looks safer.", when: "Right in no case." }
+    - { id: b, text: "The shop's certificate has the most recent date", why: "The date matters for validity and not for trust.", tempting: "Browsers do check the period of validity.", when: "It would answer why the certificate is not expired." }
+    - { id: c, text: "The server sent the complete chain, including the root", why: "Anybody can send a chain. The browser trusts only roots that it already has.", tempting: "A complete chain is necessary, so it seems to be the reason.", when: "It explains why the browser needs no further download." }
     - { id: d, text: "R1 is already in its list of trusted roots", correct: true, why: "Trust begins with this list, and the chain leads there." }
   explanation: "Every root is self-signed, because nobody stands above it. What is decisive is who put it into the list. This is why adding a foreign root is so dangerous."
   clues: ["issuer", "Trusted Root R1"]
@@ -185,9 +185,9 @@
   stem: "You want a certificate from a public certificate authority. What do you send there?"
   choices:
     - { id: a, text: "A request with public key and name", correct: true, why: "The authority checks the name and signs both." }
-    - { id: b, text: "The private key, so that it can be checked", why: "Nobody except you may ever have it.", tempting: "It belongs to the certificate.", when: "Right in no case." }
+    - { id: b, text: "The private key, protected with a password", why: "The private key never leaves the server, with or without a password.", tempting: "A password seems to make the transfer safe.", when: "It fits moving a key between two of your own servers." }
     - { id: c, text: "The finished certificate", why: "This is what you receive from the authority.", tempting: "It is about a certificate.", when: "Right in no case." }
-    - { id: d, text: "The password of the web server", why: "The authority does not need any access to it.", tempting: "It wants proof of control.", when: "Right in no case." }
+    - { id: d, text: "The fingerprint of the server's hard disk encryption", why: "It has nothing to do with the identity of the website.", tempting: "Fingerprints appear in many places around keys.", when: "It fits comparing a key by phone, as with SSH." }
   explanation: "The proof that the name belongs to you is given, for example, by a certain entry in the DNS or a file on the website. If a service offers to \"create the private key for you\", decline."
   clues: ["What do you send"]
   misconception: csr-private-key
@@ -235,8 +235,8 @@
   stem: "A device in a tunnel is only online once a day. It has to check certificates for doors at all times. Which way of checking for revocation is suitable?"
   choices:
     - { id: a, text: "An online query for each door", why: "Without a connection, no answer comes.", tempting: "It is more up to date.", when: "Right for devices that are always online." }
-    - { id: b, text: "No check, because it is offline", why: "Revoked badges would open doors forever.", tempting: "Offline sounds like impossible.", when: "Right in no case." }
-    - { id: c, text: "A call to the certificate authority", why: "Nobody waits on the telephone in front of a door.", tempting: "The authority knows the state.", when: "Right in no case." }
+    - { id: b, text: "OCSP stapling by the door locks", why: "Stapling needs a server that regularly fetches a fresh answer from the authority.", tempting: "Stapling saves the client an online query.", when: "It fits a web server that is always online." }
+    - { id: c, text: "Certificates that are valid for ten years, so that no check is needed", why: "A lost badge would stay valid for years.", tempting: "A long validity avoids frequent renewals.", when: "It fits only where a stolen key would do no harm." }
     - { id: d, text: "A downloaded list", correct: true, why: "It can be used offline, with the state of the last download." }
   explanation: "The disadvantage: a badge revoked at 9 a.m. still works until the next download. So plan how old the list may be, and what happens if it is older (no access except emergency exits)."
   clues: ["online once a day", "at all times"]
@@ -253,7 +253,7 @@
   choices:
     - { id: a, text: "Lea and Omar use the same password, because the salt is the same", correct: true, why: "With different salts, nobody could see this." }
     - { id: b, text: "The passwords are encrypted", why: "These are hashes, and there is no key for them.", tempting: "They are unreadable.", when: "Right in no case." }
-    - { id: c, text: "Priya has the strongest password", why: "Nothing about strength can be seen from a hash.", tempting: "Her line is different.", when: "Right in no case." }
+    - { id: c, text: "Priya's hash is longer than the others, so her password is longer", why: "Hashes of one method always have the same length.", tempting: "A longer password seems to need a longer hash.", when: "It is right for encrypted passwords, whose length depends on the input." }
     - { id: d, text: "The salt has to be secret, and so everything is lost", why: "A salt may be known. It must be unique for each user.", tempting: "Secret sounds safer.", when: "Right for the pepper, an additional secret." }
   explanation: "The salt was probably assigned by a faulty program. Correct: a new random value for each password, at least 16 bytes long, and in addition a slow method such as Argon2."
   clues: ["9f31 twice", "c71e twice"]

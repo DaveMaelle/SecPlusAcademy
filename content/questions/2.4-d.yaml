@@ -59,8 +59,8 @@
   choices:
     - { id: a, text: "End this session, and take the login offline", correct: true, why: "Everybody can become an administrator with this input at the moment." }
     - { id: b, text: "Change the administrator's password to a longer one", why: "The attack does not need the password.", tempting: "The account \"admin\" was used.", when: "Right in addition, if the password could be read." }
-    - { id: c, text: "Increase the limit for the size of exports", why: "This would only help the thief.", tempting: "6.1 MB have been transferred.", when: "Right in no case." }
-    - { id: d, text: "Remove the word \"admin\" from the page's text", why: "The gap is in the query and not in the text.", tempting: "The attacker used this word.", when: "Right in no case." }
+    - { id: c, text: "Inform the customers about the export of their data", why: "The attacker is still active, and the extent is not known yet.", tempting: "There may be a legal duty to inform them.", when: "It follows after the access has been stopped and examined." }
+    - { id: d, text: "Write a rule that limits exports to 1 MB", why: "The attacker would export several small parts.", tempting: "Limits can reveal unusual amounts.", when: "It fits as a later addition for detecting data theft." }
   explanation: "The two characters -- turn the rest of the query into a comment, and so the password check disappears. Correct with parameterized queries. The export means a data breach: start the process for reports now."
   clues: ["admin'--", "6.1 MB"]
   misconception: one-indicator-proof
@@ -91,9 +91,9 @@
   stem: "In an office, laptops are repeatedly thrown out of the Wi-Fi by forged messages. Which setting prevents this kind of attack?"
   choices:
     - { id: a, text: "A stronger signal of the access points", why: "Forged messages would still be accepted.", tempting: "A weak signal also causes disconnections.", when: "Right for poor coverage." }
-    - { id: b, text: "A hidden name of the wireless network", why: "The attacker sees the name in the traffic.", tempting: "What is hidden seems safe.", when: "Right in no case." }
+    - { id: b, text: "A hidden name of the wireless network", why: "The name appears in the traffic of each connected device.", tempting: "Whatever is hidden seems harder to attack.", when: "It keeps the list of networks tidy, but it is no protection." }
     - { id: c, text: "Protected management frames", correct: true, why: "The access point and the laptop then recognize forged disconnect messages." }
-    - { id: d, text: "A longer lifetime of the IP addresses", why: "The attack works below the IP level.", tempting: "Addresses are given out again after each disconnection.", when: "Right in no case." }
+    - { id: d, text: "A longer password for the Wi-Fi", why: "The forged messages work without knowing the password.", tempting: "A long password helps against guessing.", when: "It fits an attack that guesses the common password." }
   explanation: "Such disconnections are often only the beginning: afterwards, the attacker records the new login or offers a false network. An alarm for many disconnect messages is therefore useful."
   clues: ["forged messages"]
   misconception: on-path-vs-replay
@@ -107,8 +107,8 @@
   stem: "The phone of a manager gets warm, its battery is empty by noon, and its data usage has tripled since a trip. What is the BEST next step?"
   choices:
     - { id: a, text: "Buy a stronger battery, and go on using it", why: "This treats one sign and ignores the others.", tempting: "Batteries do grow old.", when: "Right if the battery were the only sign." }
-    - { id: b, text: "Delete some photos, and continue as before", why: "Photos do not explain the use of data.", tempting: "The phone is overloaded.", when: "Right in no case." }
-    - { id: c, text: "Install three security apps from an unknown store on it", why: "This could bring even more malware.", tempting: "More protection sounds good.", when: "Right in no case." }
+    - { id: b, text: "Restart the phone, and see whether the data usage goes down", why: "Malware can start again, and the usage has been conspicuous for days.", tempting: "A restart solves many everyday problems.", when: "It fits an app that hangs once." }
+    - { id: c, text: "Turn off mobile data, and go on using it only in the office Wi-Fi", why: "The phone would then stand in the company's network.", tempting: "It limits the costs for data.", when: "It fits high costs without a suspicion of malware." }
     - { id: d, text: "Have it examined, and use a replacement phone until then", correct: true, why: "Several signs together point to spyware, and one alone would not." }
   explanation: "Think of what the phone hears and sees: meetings, messages, places. Do not discuss the suspicion near it. For risky trips, many companies hand out travel devices that are wiped afterwards."
   clues: ["tripled since a trip"]
@@ -123,9 +123,9 @@
   stem: "A program still checks its updates with MD5. What is the danger, and what helps?"
   choices:
     - { id: a, text: "Two files can have the same hash; use a signature", correct: true, why: "The harmless file is checked, and the malicious one is delivered." }
-    - { id: b, text: "MD5 reveals the content of the update; use a longer password", why: "A hash does not reveal the content of a file, and no password is involved.", tempting: "MD5 is known as weak.", when: "Right in no case." }
-    - { id: c, text: "MD5 takes too long for large files; use a faster computer", why: "MD5 is one of the fastest methods.", tempting: "Checks cost time.", when: "Right in no case." }
-    - { id: d, text: "MD5 works only with text files; use a different file format", why: "It works with every kind of file.", tempting: "Updates are not text.", when: "Right in no case." }
+    - { id: b, text: "MD5 can be reversed, so the update can be read; use a longer hash", why: "A hash cannot be turned back, and an update is usually public anyway.", tempting: "A broken method seems to reveal the content.", when: "It fits short passwords, which can be found by guessing." }
+    - { id: c, text: "MD5 is slow for large files; use a faster method", why: "MD5 is very fast. Its problem is collisions.", tempting: "Large updates do take time to check.", when: "It fits password hashes, which are slow on purpose." }
+    - { id: d, text: "MD5 needs a secret key that has to be distributed; use a public one", why: "A plain hash needs no key at all.", tempting: "Signatures and message codes do use keys.", when: "It fits HMAC, which uses a shared key." }
   explanation: "For checks against attackers, MD5 and SHA-1 are out of the question, because collisions can be made. A hash alone also says nothing about the origin. Only a signature proves who made the file."
   clues: ["MD5"]
   misconception: collision-vs-birthday

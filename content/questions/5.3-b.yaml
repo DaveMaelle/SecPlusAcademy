@@ -6,10 +6,10 @@
   seconds: 90
   stem: "A large cloud provider refuses to let every customer into its data center. How can a customer nevertheless examine its security in a reasonable way?"
   choices:
-    - { id: a, text: "A visit without an appointment", why: "He would be turned away, and rightly so.", tempting: "Surprise shows reality.", when: "Right in no case." }
-    - { id: b, text: "Believing the advertising", why: "Advertising shows only strengths.", tempting: "It looks professional.", when: "Right in no case." }
+    - { id: a, text: "A visit together with other customers once a year", why: "The provider refuses visits by every customer, and a tour shows little.", tempting: "Groups would be less effort.", when: "It fits a small provider who offers it." }
+    - { id: b, text: "A questionnaire that the provider's sales department fills in", why: "It is better than nothing, but nobody has checked the answers.", tempting: "Questionnaires are usual with vendors.", when: "It fits small vendors, together with proof." }
     - { id: c, text: "Reports of independent auditors, with their exceptions", correct: true, why: "They examine for all customers together." }
-    - { id: d, text: "Attacking the data center as a test", why: "This would be a crime without permission.", tempting: "It would be an honest test.", when: "Right in no case." }
+    - { id: d, text: "An own vulnerability scan of the data center", why: "Without permission, it is forbidden, and it shows only a small part.", tempting: "It would be an own examination.", when: "It fits the customer's own systems there, within the provider's rules." }
   explanation: "Read three places in the report: which services are covered, for which period, and which deviations were found. And the part that describes what the customer has to do himself."
   clues: ["refuses", "every customer"]
   misconception: no-clause-no-audit
@@ -22,9 +22,9 @@
   seconds: 75
   stem: "Vendor A: internal audit report, 3 months old. Vendor B: report of a neutral auditor, 26 months old. What do you demand?"
   choices:
-    - { id: a, text: "Nothing, both are sufficient", why: "One is not independent, and the other is outdated.", tempting: "Both have an audit report.", when: "Right in no case." }
+    - { id: a, text: "Nothing from A, because the report is current", why: "It was written by A's own employees.", tempting: "Three months are very recent.", when: "It fits a vendor with a low risk." }
     - { id: b, text: "From both a lower price", why: "It does not say anything about security.", tempting: "Weaknesses are a reason to negotiate.", when: "Right for purchasing only." }
-    - { id: c, text: "From both a new logo", why: "It is meaningless for the assessment.", tempting: "Certificates have logos.", when: "Right in no case." }
+    - { id: c, text: "Nothing from B, because the auditor was neutral", why: "In 26 months, a lot can change.", tempting: "Neutral reports are worth more.", when: "It fits a report from the last 12 months." }
     - { id: d, text: "From A something independent, from B something current", correct: true, why: "Each document lacks one of the two properties." }
   explanation: "Ask B what has changed since then: new data center, new owner, incidents? Reports usually apply for twelve months. For the time after that, there are confirmations by the vendor."
   clues: ["internal", "26 months old"]
@@ -55,9 +55,9 @@
   seconds: 90
   stem: "Your vendor uses 14 subcontractors. Three of them can access your customers' data. What do you demand?"
   choices:
-    - { id: a, text: "Contracts of your own with all 14", why: "Eleven of them have nothing to do with your data.", tempting: "It would be complete control.", when: "Right in no case usually." }
+    - { id: a, text: "A contract of your own with each of the three", why: "They work for the vendor. The obligations are passed on through his contract.", tempting: "It would give a direct claim.", when: "It fits an especially critical subcontractor, by agreement." }
     - { id: b, text: "To know these three, and the same obligations for them", correct: true, why: "The chain is only as strong as its weakest link with access." }
-    - { id: c, text: "Nothing, because the vendor is responsible", why: "You are responsible to your customers all the same.", tempting: "The contract is with him.", when: "Right in no case." }
+    - { id: c, text: "A list of all 14 with their prices", why: "Prices say nothing about the protection of the data.", tempting: "A complete list sounds thorough.", when: "It fits a check of the costs." }
     - { id: d, text: "That he does everything himself", why: "This is hardly feasible, and not necessarily safer.", tempting: "Fewer parties mean less risk.", when: "Right for especially sensitive data." }
   explanation: "Demand a list, information before every change, and a right to object. Also ask where they are based and what happens if one of them fails."
   clues: ["14", "three can access"]
@@ -71,10 +71,10 @@
   seconds: 90
   stem: "For the operation of a central system for ten years, a very cheap start-up applies with excellent technology. Which question belongs to due diligence ABOVE ALL?"
   choices:
-    - { id: a, text: "Do its employees wear ties?", why: "Clothing says nothing about reliability.", tempting: "The impression counts for some.", when: "Right in no case." }
-    - { id: b, text: "Does its founder have many followers?", why: "Fame does not pay any bills in five years.", tempting: "He appears successful.", when: "Right in no case." }
+    - { id: a, text: "Does it use the same technology as we do?", why: "It makes the connection easier, but does not say whether it will still exist.", tempting: "Compatibility is an important criterion.", when: "It fits the technical comparison." }
+    - { id: b, text: "Does it have the lowest price in the long run, too?", why: "The price is useless if the vendor disappears.", tempting: "Ten years are a long time for costs.", when: "It fits the comparison of two stable vendors." }
     - { id: c, text: "Will it still exist in five years?", correct: true, why: "Financial health decides about support and updates." }
-    - { id: d, text: "Is its office nicer than ours?", why: "It has nothing to do with the service.", tempting: "Visits are part of the selection.", when: "Right in no case." }
+    - { id: d, text: "Does it have more than 100 employees?", why: "The number alone says little. Its finances matter.", tempting: "Larger companies seem more stable.", when: "It fits as one of several signs." }
   explanation: "If you choose it all the same: deposit of the source code with a third party, right to your data in an open format, and a plan for changing. Then its end would be a problem, but not a catastrophe."
   clues: ["ten years", "start-up"]
   misconception: vendor-check-once
@@ -88,8 +88,8 @@
   stem: "A consultant helps your company to choose a firewall. Later, you learn that he receives 12% commission from one of the manufacturers. What was wrong?"
   choices:
     - { id: a, text: "Commissions are always forbidden", why: "They are usual in sales, but have to be known here.", tempting: "It feels wrong.", when: "Right for certain offices and professions." }
-    - { id: b, text: "The firewall must be bad", why: "The product can be good all the same.", tempting: "The advice was biased.", when: "Right in no case automatically." }
-    - { id: c, text: "Consultants must work free of charge", why: "Paid advice is normal and permitted.", tempting: "The money is the problem.", when: "Right in no case." }
+    - { id: b, text: "He recommended a product that he knows well", why: "Experience with a product is an advantage.", tempting: "He could be biased by habit.", when: "It fits the wish for a comparison of several products." }
+    - { id: c, text: "He received money from two sides", why: "It can be permitted, if everybody knows about it.", tempting: "It looks like a conflict.", when: "It fits only if the contract forbids it." }
     - { id: d, text: "He did not disclose his interest", correct: true, why: "You could not take it into account when weighing his advice." }
   explanation: "So ask at the beginning in writing: \"Do you receive advantages from any of the bidders?\" For your own employees, the same applies: shares, relatives, a job offer."
   clues: ["learn later", "12%"]
@@ -170,8 +170,8 @@
   choices:
     - { id: a, text: "A new review, in 2024 at the latest", correct: true, why: "A new owner, incidents and more access are each a reason." }
     - { id: b, text: "Nothing, because the review of 2023 was positive", why: "Three things have changed since then.", tempting: "ok seems final.", when: "Right without any changes, for a limited time." }
-    - { id: c, text: "Termination in 2023", why: "At that time, everything was all right.", tempting: "Today, there are problems.", when: "Right in no case." }
-    - { id: d, text: "A review in 2033", why: "Ten years are far too long for a vendor with customer data.", tempting: "A fixed rhythm is sensible.", when: "Right in no case." }
+    - { id: c, text: "A termination after the first outage", why: "One outage is a reason for a talk and not always for a termination.", tempting: "Outages do harm the business.", when: "It fits a serious breach of the contract." }
+    - { id: d, text: "A new review in 2028, because five years are usual", why: "New owners, outages and more data are reasons for an earlier one.", tempting: "A fixed interval gives order.", when: "It fits a vendor without any changes and with a low risk." }
   explanation: "Set reasons for a review: change of owner, incident, more access, new country. And a rhythm according to risk: yearly for vendors with sensitive data, every three years for the flower service."
   clues: ["new owner", "access extended"]
   misconception: vendor-check-once
@@ -185,10 +185,10 @@
   scenario: "```\nQ14  Do you test restoring backups?      \"Yes, of course.\"\nQ15  When was the last test?             (blank)\nQ16  How long did it take?               \"It depends.\"\n```"
   stem: "What do you do with these answers?"
   choices:
-    - { id: a, text: "Enter \"yes\" for Q14, and continue", why: "The blank answer contradicts it.", tempting: "It was clearly affirmed.", when: "Right in no case." }
+    - { id: a, text: "Rate Q14 as fulfilled and Q15 and Q16 as open", why: "The \"yes\" is doubtful, because he does not know when the last test was.", tempting: "It keeps to the form.", when: "It fits answers that are independent of each other." }
     - { id: b, text: "Ask for the record of the last test", correct: true, why: "The three answers together suggest that there was none." }
     - { id: c, text: "Exclude the vendor immediately", why: "The answers can also be careless.", tempting: "They look bad at first.", when: "Right if he cannot deliver evidence." }
-    - { id: d, text: "Delete Q15, because he could not answer it", why: "It is the most revealing question.", tempting: "The form would be complete.", when: "Right in no case." }
+    - { id: d, text: "Ask the same questions again in a year", why: "The doubt exists now, and a year is too long.", tempting: "Vendors improve over time.", when: "It fits as part of the regular review." }
   explanation: "Good questionnaires ask for facts: date, number, name of the document. Yes-or-no questions are almost always answered with yes. Check a few answers with a sample."
   clues: ["(blank)", "It depends"]
   misconception: questionnaire-is-proof
@@ -204,9 +204,9 @@
   choices:
     - { id: a, text: "Permitted times and systems", correct: true, why: "The tester must know what he may touch, and when." }
     - { id: b, text: "Emergency contact on both sides", correct: true, why: "If something fails, somebody must be able to stop it at once." }
-    - { id: c, text: "The private hobby of the tester", why: "It has no influence on the test.", tempting: "One gets to know each other.", when: "Right in no case." }
-    - { id: d, text: "A guarantee that nothing will be found", why: "Nobody can promise this, and it would make the test pointless.", tempting: "It would be reassuring.", when: "Right in no case." }
-    - { id: e, text: "The password of the managing director as a gift", why: "He should receive only what the agreed kind of test provides for.", tempting: "Some tests include access data.", when: "Right in no case in this form." }
+    - { id: c, text: "The names of the tools' manufacturers", why: "Tools may be chosen freely by the tester, as long as the limits are kept.", tempting: "Some tools can disturb systems.", when: "It fits a limit such as \"no tests for denial of service\"." }
+    - { id: d, text: "The number of gaps that have to be found", why: "Nobody can know it in advance.", tempting: "The client wants a result for his money.", when: "It fits no serious agreement." }
+    - { id: e, text: "The passwords of all the administrators", why: "A test with known information may use test accounts, but no personal passwords.", tempting: "The tester needs access in some tests.", when: "It fits test accounts for a test with known environment." }
   explanation: "In addition: permitted methods, dealing with data that was found, notification of critical findings, signature of the person who may give permission. For cloud systems, note the provider's rules as well."
   clues: ["TWO", "rules of engagement"]
   misconception: pentest-without-rules

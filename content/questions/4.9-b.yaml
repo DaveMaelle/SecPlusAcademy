@@ -57,10 +57,10 @@
   seconds: 75
   stem: "Entry A: \"ET SQL injection, action: alert\". Entry B: \"ET SQL injection, action: drop\". What is the difference for you?"
   choices:
-    - { id: a, text: "With B, the attack reached the target", why: "drop means that the packet was discarded.", tempting: "Both have the same name.", when: "Right in no case." }
+    - { id: a, text: "With A, the source is known, and with B it is not", why: "Both entries name the source address.", tempting: "\"Alert\" sounds more exact.", when: "It fits entries of two different devices." }
     - { id: b, text: "With A, the attack reached the target", correct: true, why: "It was only reported, and you have to check the server." }
     - { id: c, text: "There is none, both were stopped", why: "The action alert only reports, and stops nothing.", tempting: "Both come from the same tool.", when: "Right for a system that always blocks." }
-    - { id: d, text: "A is harmless, because only alert is written there", why: "On the contrary, the packet arrived.", tempting: "Alert sounds weaker than drop.", when: "Right in no case." }
+    - { id: d, text: "With A, the attack failed, and with B it was stopped", why: "\"Alert\" says only that it was reported. Nobody knows yet whether it succeeded.", tempting: "Many attempts do fail.", when: "It fits after the web server's log has been checked." }
   explanation: "\"Arrived\" does not mean \"successful\". Next: the log of the web server at the same second. Status 200 with an unusually large answer is a bad sign."
   clues: ["alert", "drop"]
   misconception: alert-means-success
@@ -74,9 +74,9 @@
   stem: "An anonymous letter to the management arrives as a document. In its properties: \"Author: c.lind, company: Riverton Print, printer: 3F-East\". What does this show?"
   choices:
     - { id: a, text: "The letter was certainly written by c.lind", why: "Properties can be copied from a template or changed.", tempting: "A name is there.", when: "Right only with further evidence." }
-    - { id: b, text: "Documents never contain hidden information", why: "This one contains three details.", tempting: "Only the text is visible.", when: "Right in no case." }
+    - { id: b, text: "The letter was printed on the third floor and then scanned", why: "The properties belong to the document file and not to a scan.", tempting: "A printer is named.", when: "It fits a scanned PDF with the name of the device." }
     - { id: c, text: "Metadata can reveal origin and habits", correct: true, why: "The content is anonymous, and the properties are not." }
-    - { id: d, text: "The printer has been hacked", why: "Its name merely appears in the properties.", tempting: "Printers are targets too.", when: "Right in no case here." }
+    - { id: d, text: "The properties are worthless, because they can be changed", why: "They can be changed, but often nobody thinks of it. They are a hint, not proof.", tempting: "Forged properties do exist.", when: "It fits as a warning against a hasty conclusion." }
   explanation: "For investigators, metadata is a lead and no proof. For yourself, it is a warning: before publishing documents and photos, remove the properties, also the place of a photo."
   clues: ["anonymous", "Author"]
   misconception: metadata-is-harmless
@@ -89,9 +89,9 @@
   seconds: 90
   stem: "During an investigation, you receive last week's vulnerability scan of the attacked server. What can it contribute?"
   choices:
-    - { id: a, text: "Who the attacker was", why: "Scans look at systems, and not at people.", tempting: "This is what everybody wants to know.", when: "Right in no case." }
+    - { id: a, text: "Which data was copied", why: "A scan shows gaps and not the use of data.", tempting: "It is the most important question.", when: "It fits the network logs and the logs of the application." }
     - { id: b, text: "When the attack took place", why: "Only logs show times of events.", tempting: "It has a date on it.", when: "Right for the date of the scan itself." }
-    - { id: c, text: "That the server was attacked", why: "A gap alone is no proof that it was used.", tempting: "Critical gaps often lead to attacks.", when: "Right in no case alone." }
+    - { id: c, text: "Which accounts the attacker used", why: "A scan does not record any logins.", tempting: "Accounts are often part of a finding.", when: "It fits the authentication logs." }
     - { id: d, text: "Which ways in were possible", correct: true, why: "It narrows down where to look in the logs." }
   explanation: "With login data, it is even more useful: it lists installed programs and versions. Compare it with an older scan: what is new? A web shell or a new service can be noticed in this way."
   clues: ["contribute", "last week's scan"]
@@ -123,8 +123,8 @@
   choices:
     - { id: a, text: "Only sender and recipient", why: "This is what flow data would show.", tempting: "Recordings are often encrypted.", when: "Right for encrypted connections, roughly." }
     - { id: b, text: "The transferred file itself, with user name and password", correct: true, why: "FTP transmits everything in readable form." }
-    - { id: c, text: "Nothing, recordings contain only times", why: "They contain complete packets.", tempting: "Logs contain times.", when: "Right in no case." }
-    - { id: d, text: "The disk of the attacker", why: "Only what went over the line was recorded.", tempting: "It would be useful.", when: "Right in no case." }
+    - { id: c, text: "The file, but not the user name", why: "FTP transmits user name and password in plain text as well.", tempting: "Logins are usually protected.", when: "It fits a protocol that encrypts only the login." }
+    - { id: d, text: "Only the name of the file", why: "The whole content is in the recording, too.", tempting: "Names are visible in the commands.", when: "It fits a log of the FTP server." }
   explanation: "With encrypted connections, you would see addresses, sizes, times, certificates and names, but no content. Recordings are large and sensitive, so store them only for a short time and with protection."
   clues: ["unencrypted FTP", "content"]
   misconception: one-log-is-enough

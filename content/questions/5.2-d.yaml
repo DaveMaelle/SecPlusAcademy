@@ -23,9 +23,9 @@
   scenario: "```\nR-31  Failure of payment provider   accepted by: CFO   valid until: 2025-12-31\nToday: 2026-10-12     Incidents in 2026: 3\n```"
   stem: "What is wrong with this entry?"
   choices:
-    - { id: a, text: "Risks must never be accepted by a CFO", why: "Somebody with authority over the money is a suitable person.", tempting: "Security is not his field.", when: "Right in no case as a rule." }
+    - { id: a, text: "A CFO may only transfer risks and not accept them", why: "Whoever has the authority for this area may accept a risk.", tempting: "Insurance is often a matter for the CFO.", when: "It fits a rule of a single company." }
     - { id: b, text: "The entry must be deleted after its date", why: "The risk itself does still exist.", tempting: "The date has passed.", when: "Right if the risk no longer existed." }
-    - { id: c, text: "Three incidents are too few to be mentioned", why: "Together with the expired date, they are a clear signal.", tempting: "Three is a small number.", when: "Right in no case." }
+    - { id: c, text: "The entry should name the provider's phone number", why: "It belongs in the emergency plan.", tempting: "It would help with a failure.", when: "It fits the plan for a failure of the provider." }
     - { id: d, text: "The acceptance has expired since then", correct: true, why: "Three incidents this year are a reason for a new decision." }
   explanation: "An acceptance is a decision for a limited time, based on facts at that time. If the facts change or the date passes, the question goes back to the owner: accept again, mitigate, transfer or avoid?"
   clues: ["valid until: 2025-12-31", "Incidents in 2026: 3"]
@@ -40,9 +40,9 @@
   stem: "What distinguishes accepting a risk from ignoring it?"
   choices:
     - { id: a, text: "Somebody with authority has decided on it knowingly, and it is documented", correct: true, why: "The risk is known, justified, and looked at again." }
-    - { id: b, text: "Accepting costs money, and ignoring is always free of charge", why: "Both can become expensive when the risk occurs.", tempting: "Decisions cause effort.", when: "Right in no case." }
-    - { id: c, text: "Accepting is forbidden, and ignoring is permitted in small companies", why: "It is the other way round, if at all.", tempting: "Small companies have fewer rules.", when: "Right in no case." }
-    - { id: d, text: "There is no difference, because nothing is done in both cases", why: "The decision, the monitoring and the date make the difference.", tempting: "No control is added.", when: "Right in no case." }
+    - { id: b, text: "Accepting is done for small risks, and ignoring for large ones", why: "Large risks can be accepted as well, and none should be ignored.", tempting: "Small risks are accepted more often.", when: "It fits a statement about frequency." }
+    - { id: c, text: "Accepting needs insurance, and ignoring does not", why: "Insurance transfers a part of the risk.", tempting: "Insurance is another treatment.", when: "It fits the difference between transferring and accepting." }
+    - { id: d, text: "Accepting lowers the risk, and ignoring leaves it unchanged", why: "Neither one lowers the risk by itself.", tempting: "Accepting sounds like an action.", when: "It fits the difference between mitigating and accepting." }
   explanation: "Test questions: who accepted it, when, why, until when, what would change the decision? If nobody can answer, it was ignored. After an incident, this difference matters in court as well."
   clues: ["ignoring"]
   misconception: accept-means-ignore

@@ -38,10 +38,10 @@
   seconds: 80
   stem: "97% completed the online course. In the interviews, many say that they let the video run in the background. What should be changed?"
   choices:
-    - { id: a, text: "A longer video, which cannot be stopped or skipped", why: "It would run in the background for even longer.", tempting: "It enforces attendance.", when: "Right in no case." }
+    - { id: a, text: "A video that pauses when the window is in the background", why: "It forces people to look, but not to think.", tempting: "It stops exactly this trick.", when: "It fits as a small technical addition." }
     - { id: b, text: "Short units with decisions that people have to make", correct: true, why: "Whoever has to decide thinks along, and three minutes fit into every day." }
-    - { id: c, text: "A higher target of 99% completed courses", why: "The number measures presence and not learning.", tempting: "97% is not everybody.", when: "Right in no case." }
-    - { id: d, text: "A written warning for the people who told the truth", why: "Next time, nobody will be honest.", tempting: "They did not pay attention.", when: "Right in no case." }
+    - { id: c, text: "A course twice a year in place of once", why: "The video would then run in the background twice.", tempting: "Repetition helps with learning.", when: "It fits after the form has been changed." }
+    - { id: d, text: "A reminder that the course is mandatory", why: "97% have already completed it.", tempting: "Duties are taken more seriously.", when: "It fits a low rate of completion." }
   explanation: "Completed is not learned. Better are small scenes with a question, an exercise at one's own mailbox, and repetition after some weeks. The interviews were valuable, because they explain the number."
   clues: ["97%", "in the background"]
   misconception: participation-is-success
@@ -71,9 +71,9 @@
   seconds: 60
   stem: "Why is a first measurement taken BEFORE the program starts?"
   choices:
-    - { id: a, text: "To find out which employees should be dismissed before the start", why: "A measurement serves the program and not punishment.", tempting: "It shows who makes mistakes.", when: "Right in no case." }
-    - { id: b, text: "Because the law demands a measurement in every country", why: "There is no such general duty.", tempting: "Programs are often required by rules.", when: "Right in no case." }
-    - { id: c, text: "To frighten the employees, so that they take the course seriously", why: "Fear leads to silence, and silence hides incidents.", tempting: "Attention rises for a short time.", when: "Right in no case." }
+    - { id: a, text: "To choose the most difficult messages for the practice campaign", why: "The start should show the normal state and not the hardest case.", tempting: "Difficulty has to be planned.", when: "It fits the planning of later campaigns." }
+    - { id: b, text: "To compare the company with others in the industry", why: "It is possible, but the main purpose is the own progress.", tempting: "Comparisons are popular with managers.", when: "It fits as a second use of the values." }
+    - { id: c, text: "To show the employees that they are being tested", why: "Fear reduces the willingness to report.", tempting: "Attention does rise after an announcement.", when: "It fits an announcement without threats." }
     - { id: d, text: "Without a starting value, nobody can show what the program has changed", correct: true, why: "An improvement is a difference between two measurements." }
   explanation: "Measure the starting point quietly: reporting rate, clicks, tickets, questions. Repeat the same measurement later in the same way. Only then can you tell the management what its money has achieved."
   clues: ["BEFORE the program starts"]
@@ -103,10 +103,10 @@
   seconds: 70
   stem: "In the elevator, two strangers without badges talk loudly about their \"appointment in the server room on 4\". Which behavior shows situational awareness?"
   choices:
-    - { id: a, text: "Looking at the phone, because visitors are none of his business", why: "This is exactly the opposite of awareness.", tempting: "He does not want to be impolite.", when: "Right in no case." }
+    - { id: a, text: "Noting the time, and telling the team about it in the next meeting", why: "By then, the two could have been in the server room for hours.", tempting: "It shows attention.", when: "It fits a small observation without urgency." }
     - { id: b, text: "Asking politely whom they are visiting, and informing reception", correct: true, why: "The employee notices what does not fit, and acts without putting himself in danger." }
-    - { id: c, text: "Blocking the elevator door and searching their bags", why: "An employee has no right to do so, and it can become dangerous.", tempting: "The danger would be stopped.", when: "Right in no case." }
-    - { id: d, text: "Writing a post about the two strangers on social media", why: "It informs outsiders and changes nothing in the building.", tempting: "Many people would be warned.", when: "Right in no case." }
+    - { id: c, text: "Following them to the fourth floor without a word", why: "It can be dangerous, and nobody has been informed.", tempting: "He could see what they are doing.", when: "It fits only security staff." }
+    - { id: d, text: "Assuming that reception has already checked them", why: "Nobody can see this, because they wear no badges.", tempting: "Reception does check visitors.", when: "It fits visitors with a visible visitor's badge." }
   explanation: "Situational awareness: notice your surroundings, recognize what is unusual, react suitably. A friendly question is enough in most cases. Real visitors are glad about help, and others become nervous."
   clues: ["without badges", "server room"]
   misconception: risky-vs-unintentional
@@ -135,9 +135,9 @@
   seconds: 60
   stem: "Which advice about passwords should a training give today?"
   choices:
-    - { id: a, text: "Change all the passwords every 30 days by adding a new number", why: "People choose weak patterns that attackers know.", tempting: "Old passwords lose their value.", when: "Right in no case." }
-    - { id: b, text: "Use one very complicated password, and use it everywhere", why: "After one leak, all the accounts are open.", tempting: "It is easy to remember one of them.", when: "Right in no case." }
-    - { id: c, text: "Write the passwords into a file on the desktop, so none is lost", why: "Malware reads such files first.", tempting: "It is quick and always there.", when: "Right in no case." }
+    - { id: a, text: "Change all the passwords every 30 days", why: "Without a sign of a theft, this leads to weak patterns.", tempting: "It was common advice for years.", when: "It fits one password about which there is a suspicion: change it at once." }
+    - { id: b, text: "Use one very long password for the most important services", why: "If one of the services is attacked, all of them are open.", tempting: "Length is good.", when: "It fits the one master password of a password manager." }
+    - { id: c, text: "Let the browser on the shared computer remember the passwords", why: "The next user of this computer could use them.", tempting: "It is convenient, and each password can be different.", when: "It fits a personal device with a screen lock." }
     - { id: d, text: "Use a password manager with a different password everywhere", correct: true, why: "One stolen password then opens only one door." }
   explanation: "Length and uniqueness matter more than strange characters. A manager remembers them, and it fills them in only on the genuine address. Add a second factor wherever it is offered."
   clues: ["today"]
@@ -152,9 +152,9 @@
   stem: "An employee finds a USB stick labeled \"Bonus 2026\" in the parking lot. What should the training have taught him?"
   choices:
     - { id: a, text: "Hand it in to the security team without plugging it in", correct: true, why: "The label makes people curious on purpose, and plugging it in can be enough for an infection." }
-    - { id: b, text: "Plug it in at home, where the company network is not in danger", why: "His own computer, and later the company through it, would be in danger.", tempting: "The company's network is not touched.", when: "Right in no case." }
-    - { id: c, text: "Plug it in only to find the owner, and open no files", why: "Some devices act as a keyboard and need no opened file.", tempting: "He wants to help somebody.", when: "Right in no case." }
-    - { id: d, text: "Throw it back to where he found it, and tell nobody", why: "The next person will find it, and the attack stays unknown.", tempting: "Then it is not his problem.", when: "Right in no case." }
+    - { id: b, text: "Plug it in at home, on a private computer", why: "It could infect this computer, and with it perhaps the way into the company.", tempting: "The company's network seems to be safe then.", when: "It fits no unknown stick." }
+    - { id: c, text: "Plug it in only to read the owner's name", why: "Some sticks act as a keyboard as soon as they are plugged in.", tempting: "He wants to give it back.", when: "It fits a separate computer of the security team." }
+    - { id: d, text: "Leave it there, and tell nobody", why: "The next person might plug it in.", tempting: "He himself is not in danger.", when: "It fits only a call to the security team, if touching it is forbidden." }
   explanation: "Lost sticks and borrowed cables can contain a small computer. Handing them in protects others too, because the security team can warn everybody. Give employees their own sticks and chargers."
   clues: ["\"Bonus 2026\"", "parking lot"]
   misconception: awareness-vs-training
@@ -167,10 +167,10 @@
   seconds: 70
   stem: "A caller says he is from the bank, knows the company's name and the last transfer, and asks for a confirmation code \"to stop a fraud\". What does the accountant do NEXT?"
   choices:
-    - { id: a, text: "Give the code, because the caller knows the last transfer", why: "Such details come from stolen mails or invoices.", tempting: "Only the bank should know this.", when: "Right in no case." }
+    - { id: a, text: "Ask for more details about the last transfer, and then give the code", why: "Attackers often have such details from stolen mails.", tempting: "More questions seem to be a check.", when: "It fits a call that she has made herself." }
     - { id: b, text: "Hang up and call the bank on the number she already knows", correct: true, why: "This way, she decides whom she talks to, and the caller's story is checked." }
     - { id: c, text: "Ask the caller for his number and call him back there", why: "He would simply give his own number.", tempting: "Calling back is a good principle.", when: "Right only with a number from an independent source." }
-    - { id: d, text: "Give half of the code, to see how he reacts", why: "She would still help him, and she gains no certainty.", tempting: "It seems to be a test.", when: "Right in no case." }
+    - { id: d, text: "Send the code by email, so that there is a record", why: "The attacker would have the code all the same.", tempting: "A record is useful in business.", when: "It fits no confirmation code; it is never passed on." }
   explanation: "Knowledge of details is not proof of identity. Pressure plus a code is the pattern of this fraud. The code confirms a transfer that the attacker has prepared. No bank asks for it on the phone."
   clues: ["confirmation code", "knows the last transfer"]
   misconception: awareness-vs-training
@@ -185,9 +185,9 @@
   stem: "What is the lesson for operational security?"
   choices:
     - { id: a, text: "None of the posts contains a secret, so nothing has happened", why: "This is the mistake: the combination is the problem.", tempting: "No post is marked as confidential.", when: "Right for each of the posts seen alone." }
-    - { id: b, text: "Employees must not have any private accounts on social media", why: "Such a ban can hardly be enforced, and it would not solve the problem.", tempting: "The posts were written there.", when: "Right in no case." }
+    - { id: b, text: "The posts should have been written by the press department", why: "It is a possible rule, but the lesson is what facts reveal together.", tempting: "Specialists are more careful.", when: "It fits official statements." }
     - { id: c, text: "Harmless single facts add up to a useful picture", correct: true, why: "Date, missing guard and technology together help him to plan." }
-    - { id: d, text: "Only the third post is dangerous, because it names a product by its name", why: "The other two name a time and a weakness.", tempting: "Product names help attackers.", when: "Right in no case." }
+    - { id: d, text: "Only the second post is dangerous, because it is about a person", why: "All three help an attacker: place, time, missing guard and technology.", tempting: "The missing guard is the most striking point.", when: "It fits the question which post helps a burglar most." }
   explanation: "OPSEC looks at one's own information with the eyes of an opponent: what would I learn from this? Teach people to post after the event and without details, for example about guards, dates and products."
   clues: ["Three posts"]
   misconception: opsec-is-secrets
@@ -203,8 +203,8 @@
   choices:
     - { id: a, text: "Lock the screen whenever leaving the place", correct: true, why: "Children and visitors then see and change nothing." }
     - { id: b, text: "Use the company's laptop for work only, and nobody else uses it", correct: true, why: "Games and downloads by others would endanger the data." }
-    - { id: c, text: "Let the older children check the laptop for malware", why: "Nobody without permission should work on it.", tempting: "They know a lot about technology.", when: "Right in no case." }
-    - { id: d, text: "Print the most important records, so that the screen stays free", why: "Paper lies around and cannot be locked.", tempting: "Others cannot see the screen.", when: "Right in no case." }
+    - { id: c, text: "Save the patients' files on the family's network drive", why: "Everybody at home could then open them.", tempting: "It would be a backup.", when: "It fits the family's photos." }
+    - { id: d, text: "Use a long password that the whole family knows, for emergencies", why: "A password that others know protects nothing.", tempting: "A long password is good.", when: "It fits a password for the children's tablet." }
   explanation: "At home, the reception, the door with a badge and the shredder are missing. So the simple habits count more: lock the screen, separate devices, make calls in private, bring papers back for shredding."
   clues: ["TWO", "shares the kitchen table"]
   misconception: awareness-vs-training
@@ -221,8 +221,8 @@
   choices:
     - { id: a, text: "The link leads to login-portal.example", correct: true, why: "The end of the host name decides who owns the page, and the company's name in front is decoration." }
     - { id: b, text: "The sender's domain is a different one than the company's", correct: true, why: "fernhollow-benefits.example can be registered by anybody." }
-    - { id: c, text: "The message uses the word \"Benefits\" in the subject", why: "Genuine messages from HR do this too.", tempting: "It is a popular bait.", when: "Right in no case." }
-    - { id: d, text: "The message is written without any spelling mistakes", why: "Good language says nothing today.", tempting: "Earlier, mistakes were a sign.", when: "Right in no case." }
+    - { id: c, text: "The message is about benefits", why: "A genuine message from HR can have this topic, too.", tempting: "Money and insurance are popular baits.", when: "It fits as a reason to look more closely." }
+    - { id: d, text: "The link begins with https", why: "Forged pages use HTTPS as well.", tempting: "People look at the lock symbol.", when: "It fits no sign in either direction." }
   explanation: "Read addresses from right to left: the last two parts before the first slash name the owner. Pressure and a different Reply-To support the suspicion. Look up benefits through the intranet, and not through the link."
   clues: ["TWO", "login-portal.example"]
   misconception: signed-is-trained
@@ -252,10 +252,10 @@
   seconds: 70
   stem: "How does a company treat employees who have clicked in three campaigns in a row?"
   choices:
-    - { id: a, text: "A list with their names on the intranet page of the company", why: "Shame leads to hiding, and others will not report either.", tempting: "It would frighten the others.", when: "Right in no case." }
-    - { id: b, text: "No more practice messages, since they will not learn anyway", why: "These people need the practice most of all.", tempting: "It avoids frustration.", when: "Right in no case." }
+    - { id: a, text: "The manager receives their names and decides about a consequence", why: "Fear of consequences leads to fewer reports.", tempting: "Managers are responsible for their team.", when: "It fits deliberate violations after a conversation." }
+    - { id: b, text: "They receive the same course again automatically", why: "They have already seen it three times, and it did not help.", tempting: "Repetition helps many people.", when: "It fits somebody who has missed the course." }
     - { id: c, text: "A personal conversation and suitable help", correct: true, why: "Perhaps their work consists of opening unknown attachments, and then a technical solution is better." }
-    - { id: d, text: "The removal of their mail accounts for the rest of the year", why: "They could no longer do their work.", tempting: "Without mail, there is no phishing.", when: "Right in no case." }
+    - { id: d, text: "Their emails are read by a colleague first", why: "It violates privacy and does not teach anything.", tempting: "It would stop some attacks.", when: "It fits a technical filter with stricter rules for this group." }
   explanation: "Ask why: role, workload, language, or missing knowledge? Somebody who reads applications has to open attachments. A protected viewer helps him more than a fourth course. Keep the conversation friendly and confidential."
   clues: ["three campaigns in a row"]
   misconception: punish-clickers
@@ -270,8 +270,8 @@
   stem: "Which change improves learning MOST?"
   choices:
     - { id: a, text: "After a click, show nothing at all, so that nobody feels bad", why: "The moment for learning would pass unused.", tempting: "It avoids embarrassment.", when: "Right if a real attack is simulated without a warning." }
-    - { id: b, text: "Choose a bait that promises a bonus shortly before Christmas", why: "Such baits hurt people and destroy trust.", tempting: "Many would click.", when: "Right in no case." }
-    - { id: c, text: "Inform the manager's manager as well, to increase the pressure", why: "Fear makes people hide clicks.", tempting: "It shows that the subject is serious.", when: "Right in no case." }
+    - { id: b, text: "Send the messages with a harder bait", why: "The number of clicks would rise, but nobody would learn more from \"You failed\".", tempting: "Difficulty can be increased step by step.", when: "It fits after the explanation page has been improved." }
+    - { id: c, text: "Send the messages at different times of the day", why: "It avoids that people warn each other, but it does not change what they learn after a click.", tempting: "900 messages at once are conspicuous.", when: "It fits as a second improvement." }
     - { id: d, text: "After a click, show kindly which signs could have been noticed", correct: true, why: "This is the best moment to learn, because the situation is still fresh." }
   explanation: "The aim is a reflex: stop, look, report. A friendly page with the three signs of this message teaches it in 30 seconds. Also spread the messages over several days, otherwise colleagues warn each other at once."
   clues: ["\"You failed\"", "learning"]
@@ -319,10 +319,10 @@
   seconds: 60
   stem: "What is the difference between awareness and training?"
   choices:
-    - { id: a, text: "Awareness is for managers, and training is for all the other employees", why: "Both are for everybody, with different content.", tempting: "Managers need an overview.", when: "Right in no case." }
-    - { id: b, text: "Awareness is voluntary, and training is always required by a law", why: "Both can be required, by a law or by a contract.", tempting: "Courses are often mandatory.", when: "Right in no case." }
+    - { id: a, text: "Awareness is for everybody, and training is only for the IT department", why: "Training is also needed by accounting, reception or drivers, each for its own tasks.", tempting: "IT needs many skills.", when: "It fits only the technical courses." }
+    - { id: b, text: "Awareness takes place online, and training takes place in a room", why: "Both of them exist online and in a room.", tempting: "Many know posters and seminars.", when: "It fits the organization of one company." }
     - { id: c, text: "Awareness creates attention, and training teaches a skill", correct: true, why: "A poster reminds people to lock the screen, and a course shows how to use a password manager." }
-    - { id: d, text: "Awareness takes place once, and training is repeated every single week", why: "Both have to be repeated at sensible intervals.", tempting: "Courses take longer.", when: "Right in no case." }
+    - { id: d, text: "Awareness is measured by clicks, and training is measured by hours", why: "Hours say nothing about whether somebody can do something.", tempting: "Both numbers appear in reports.", when: "It fits the recording of participation." }
   explanation: "Ask about the aim: should people think of something, or be able to do something? A program needs both, and education for specialists as a third step."
   clues: ["difference"]
   misconception: awareness-vs-training
@@ -336,8 +336,8 @@
   stem: "After a real incident at a neighboring company, everybody talks about ransomware. How does a security team use this moment BEST?"
   choices:
     - { id: a, text: "A long analysis in the yearly course, eleven months later", why: "By then, nobody remembers the case.", tempting: "The course is already planned.", when: "Right as an addition in the next course." }
-    - { id: b, text: "A message that such a thing could never happen here", why: "It is untrue and makes people careless.", tempting: "It calms the employees.", when: "Right in no case." }
-    - { id: c, text: "No message, so as not to frighten the employees", why: "They hear rumors anyway, and without any advice.", tempting: "Fear does not help.", when: "Right in no case." }
+    - { id: b, text: "An immediate practice campaign with the name of the neighboring company", why: "It uses somebody else's misfortune, and it frightens people.", tempting: "The topic is on everybody's mind.", when: "It fits a later campaign with a neutral example." }
+    - { id: c, text: "A detailed technical report for all the employees", why: "Most people need only three sentences about what they can do.", tempting: "Details show competence.", when: "It fits the IT department." }
     - { id: d, text: "A short message this week: what happened, what you can do, whom to call", correct: true, why: "Interest is high now, and a real case is remembered better than a theory." }
   explanation: "Good programs keep some space for current events. Short, concrete, without blame for the neighbor. Three sentences and one phone number do more in this week than a course does at any other time."
   clues: ["this moment"]

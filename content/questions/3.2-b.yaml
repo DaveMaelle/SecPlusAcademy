@@ -40,9 +40,9 @@
   stem: "A company has 6 public services. Two can be moved behind the VPN, and one is no longer used. Two of the remaining ones are combined behind one address with a WAF. What is right?"
   choices:
     - { id: a, text: "Three public services remain, two of them behind the WAF", correct: true, why: "6 − 2 − 1 = 3. A common address does not reduce the number of services." }
-    - { id: b, text: "One remains", why: "This would count only addresses, and wrongly.", tempting: "Combined sounds like one.", when: "Right in no case." }
+    - { id: b, text: "Two remain, both behind the WAF", why: "One further public service remains besides the two that are combined.", tempting: "Six minus two minus one minus one looks like the calculation.", when: "It fits if the last service were also combined with the others." }
     - { id: c, text: "Four remain", why: "The unused service was forgotten here.", tempting: "6 − 2 is indeed 4.", when: "Right without switching off the unused one." }
-    - { id: d, text: "Six remain, only better protected", why: "Three can no longer be reached from the internet.", tempting: "Nothing was deleted except one.", when: "Right in no case." }
+    - { id: d, text: "Six remain, but only one address is visible", why: "Services behind the VPN and a service that has been switched off no longer count as public.", tempting: "A common address hides several services.", when: "It fits if all six were only placed behind one proxy." }
   explanation: "Removing beats protecting. Then: moving behind a login, and then a filter in front. Do this exercise once a year with a scan from outside."
   clues: ["6", "two behind the VPN", "one no longer used"]
   misconception: vpn-makes-trusted
@@ -55,9 +55,9 @@
   seconds: 90
   stem: "A branch has a main line and a backup line by mobile network. When the main line failed, the branch was online, but the card payments did not work. What was forgotten MOST likely?"
   choices:
-    - { id: a, text: "The color of the cable", why: "It has no influence on payments.", tempting: "Cables are part of the change.", when: "Right in no case." }
+    - { id: a, text: "The backup line has less bandwidth than the main line", why: "The branch was online, and card payments need very little bandwidth.", tempting: "Mobile networks are often slower.", when: "It fits if everything had been slow." }
     - { id: b, text: "The address of the backup line at the payment provider", correct: true, why: "He accepts connections only from known addresses." }
-    - { id: c, text: "Mobile networks cannot encrypt", why: "Encryption works over every kind of line.", tempting: "Radio seems insecure.", when: "Right in no case." }
+    - { id: c, text: "The mobile network blocks encrypted connections", why: "Encrypted websites work over mobile networks every day.", tempting: "Card payments are always encrypted.", when: "It fits a network with a filter that breaks up connections." }
     - { id: d, text: "The cash registers need a restart", why: "They worked before, and other things are online.", tempting: "Restarting often helps.", when: "Right for some devices." }
   explanation: "Switching over is more than a line: addresses, firewall rules, DNS and bandwidth belong to it. Only an exercise shows this. So pull the main line once a quarter, at a quiet time."
   clues: ["was online, but", "backup line"]
@@ -153,9 +153,9 @@
   seconds: 90
   stem: "A sensor at a mirror port of a busy switch misses attacks in the afternoon that it recognizes at night. What is the MOST likely reason?"
   choices:
-    - { id: a, text: "Attackers work only at night", why: "The question says that attacks take place in the afternoon too.", tempting: "Night is a popular time.", when: "Right in no case." }
+    - { id: a, text: "The rules of the sensor are updated every afternoon", why: "An update takes seconds or minutes, and not the whole afternoon.", tempting: "Updates can interrupt a sensor for a short time.", when: "It fits a gap at exactly the same minute every day." }
     - { id: b, text: "The sensor has the wrong time zone", why: "Recognition does not depend on the time.", tempting: "Day and night are mentioned.", when: "Right for wrong times in the log." }
-    - { id: c, text: "The signatures expire at noon", why: "Signatures are updated, and do not have hours of validity.", tempting: "Updates are a frequent subject.", when: "Right in no case." }
+    - { id: c, text: "Attacks during the day are encrypted, and those at night are not", why: "The same attacks are recognized at night, so their form is not the reason.", tempting: "Encryption does hide content from a sensor.", when: "It fits if the sensor never saw the content of these connections." }
     - { id: d, text: "The mirror port is overloaded", correct: true, why: "If more is copied than fits through it, packets are missing." }
   explanation: "Compare the traffic of the copied ports with the speed of the mirror port. A network tap, a faster port or several sensors solve it. And watch the counter of lost packets."
   clues: ["busy", "in the afternoon"]
@@ -171,9 +171,9 @@
   stem: "What do you do?"
   choices:
     - { id: a, text: "Check the device, register it, and enable the port again", correct: true, why: "The protection worked, and the reason is plausible." }
-    - { id: b, text: "Switch off port security on all ports", why: "The next foreign device would get in.", tempting: "It hinders people at work.", when: "Right in no case." }
+    - { id: b, text: "Turn off port security on this port, so that it does not happen again", why: "From then on, any foreign device could be connected there.", tempting: "It would solve the user's problem permanently.", when: "It fits a port to which many devices are connected on purpose, with another check instead." }
     - { id: c, text: "Replace the switch", why: "It did exactly what was configured.", tempting: "The port is down.", when: "Right for a defect." }
-    - { id: d, text: "Report the user to the police", why: "A docking station is not a crime.", tempting: "It is called a violation.", when: "Right in no case." }
+    - { id: d, text: "Let the port recover by itself after five minutes, and close the ticket", why: "The unknown address would trigger the same violation again.", tempting: "Automatic recovery is a common setting.", when: "It fits a port at which the foreign device has already been removed." }
   explanation: "Look at the device yourself, because a \"docking station\" could be something else. If it happens often, permit two addresses per port, or change to 802.1X with certificates."
   clues: ["err-disabled", "docking station"]
   misconception: active-vs-passive-device
@@ -186,9 +186,9 @@
   seconds: 90
   stem: "Why does one speak of EAP as a framework, and not of one method?"
   choices:
-    - { id: a, text: "It replaces every firewall", why: "It only controls who gets into the network.", tempting: "Access is a subject of both.", when: "Right in no case." }
+    - { id: a, text: "It defines the encryption of the wireless traffic", why: "The encryption belongs to WPA2 or WPA3. EAP carries the login.", tempting: "Both appear in the settings of a Wi-Fi.", when: "It fits a description of AES in WPA2." }
     - { id: b, text: "It transports different login methods", correct: true, why: "Passwords, certificates or tokens can be used, depending on the variant." }
-    - { id: c, text: "It works only with Wi-Fi", why: "It is used with cables in 802.1X as well.", tempting: "It is best known from Wi-Fi.", when: "Right in no case." }
+    - { id: c, text: "It is used only between the access point and the RADIUS server", why: "The conversation runs between the device and the RADIUS server, through the access point or switch.", tempting: "This part of the way uses RADIUS.", when: "It fits the RADIUS protocol." }
     - { id: d, text: "It always sends the password unencrypted", why: "This depends on the variant, and modern ones protect it.", tempting: "Old variants were weak.", when: "Right for very old methods." }
   explanation: "In the exam: EAP-TLS needs certificates on both sides. PEAP and EAP-TTLS need one on the server and protect the login of the user in a tunnel."
   clues: ["framework"]
@@ -219,9 +219,9 @@
   seconds: 90
   stem: "A web application firewall has been in \"learning mode, log only\" for 5 months. The management believes that the shop is protected. What is correct?"
   choices:
-    - { id: a, text: "The shop is protected completely", why: "No single tool offers this, and certainly not in this mode.", tempting: "A WAF is installed.", when: "Right in no case." }
-    - { id: b, text: "Learning takes one year at least", why: "A few weeks usually suffice for normal traffic.", tempting: "Learning sounds long.", when: "Right in no case." }
-    - { id: c, text: "It protects all other servers too", why: "It stands in front of the web application only.", tempting: "It is called a firewall.", when: "Right in no case." }
+    - { id: a, text: "The shop is protected against known attacks, but not against new ones", why: "In this mode, known attacks are only logged as well.", tempting: "Many protection systems recognize only known patterns.", when: "It fits a firewall in blocking mode with signatures." }
+    - { id: b, text: "It protects the shop as soon as somebody reads the log", why: "Reading reveals attacks, but does not stop any.", tempting: "A log is useful only if somebody reads it.", when: "It fits the question what makes a detective control effective." }
+    - { id: c, text: "It blocks attacks, but does not write them into the log", why: "It is exactly the other way round.", tempting: "Both functions exist in the product.", when: "It fits a device whose logging has been switched off." }
     - { id: d, text: "It only watches, and blocks nothing", correct: true, why: "Attacks are recorded, and reach the shop." }
   explanation: "Set a date for switching to blocking, rule group by rule group. Look at the log of the 5 months first: which normal requests would have been blocked? And correct the gaps in the application all the same."
   clues: ["log only", "5 months"]
@@ -236,8 +236,8 @@
   stem: "What is the MAIN disadvantage of a UTM device that unites firewall, VPN, web filter and virus scanner?"
   choices:
     - { id: a, text: "If it fails, everything fails", correct: true, why: "One device is a single point of failure." }
-    - { id: b, text: "It needs four separate power supplies", why: "One device needs one or two of them.", tempting: "Four functions are united.", when: "Right in no case." }
-    - { id: c, text: "It is suitable only for large companies", why: "It is especially popular with small ones.", tempting: "Many functions sound like large.", when: "Right in no case." }
+    - { id: b, text: "Its rules can be changed only by the manufacturer", why: "The company sets the rules itself.", tempting: "Such devices are often maintained by a partner.", when: "It fits a managed service with a contract of this kind." }
+    - { id: c, text: "Its functions cannot be switched on one by one", why: "Normally, each function can be used separately.", tempting: "\"Unified\" sounds as if everything belonged together.", when: "It fits a very simple product." }
     - { id: d, text: "It cannot be updated", why: "Regular updates are part of it.", tempting: "Old devices do lack updates.", when: "Right after the end of support." }
   explanation: "In addition, performance: with all functions switched on, the throughput is often far below the figure in the advertisement. For small offices, simple administration usually outweighs this."
   clues: ["unites", "MAIN disadvantage"]
@@ -251,10 +251,10 @@
   seconds: 90
   stem: "With a full tunnel, video conferences of employees at home are jerky, and the company's line is full. Which change is a sensible compromise?"
   choices:
-    - { id: a, text: "Switch off the VPN for everybody", why: "All applications would then be without this protection.", tempting: "The line would be relieved.", when: "Right in no case without a replacement." }
+    - { id: a, text: "Send everything past the tunnel, and use the VPN only on demand", why: "Access to internal data would then depend on people remembering it.", tempting: "The line would be relieved the most.", when: "It fits if hardly any internal systems are used." }
     - { id: b, text: "Send only the video service past the tunnel", correct: true, why: "One known, encrypted service relieves the line, and everything else stays under control." }
-    - { id: c, text: "Forbid video conferences", why: "The employees need them for their work.", tempting: "The cause would be gone.", when: "Right in no case." }
-    - { id: d, text: "Send everything past the tunnel except email", why: "Web filter and logs would no longer see anything.", tempting: "It relieves the most.", when: "Right in no case with these requirements." }
+    - { id: c, text: "Reduce the quality of the pictures in the video conferences", why: "It relieves the line a little, but all the traffic still takes the detour.", tempting: "Lower quality does need less bandwidth.", when: "It fits as a short-term step on one bad day." }
+    - { id: d, text: "Send everything past the tunnel except email", why: "Other internal systems would then be reached without protection.", tempting: "Mail is the most common application.", when: "It fits a company whose only internal system is the mail server." }
   explanation: "This is called split tunneling with a narrow exception. Write down which destinations are excepted and why. Protection on the endpoint has to cover the part that no longer passes through the company."
   clues: ["full tunnel", "video"]
   misconception: vpn-makes-trusted
@@ -268,9 +268,9 @@
   stem: "A service provider needs access to one web application, and nothing else. Today, he receives a VPN into the entire network. What is BETTER?"
   choices:
     - { id: a, text: "A VPN with a longer password", why: "He would still reach the entire network.", tempting: "The login becomes stronger.", when: "Right as a small improvement." }
-    - { id: b, text: "An account of an employee", why: "Nobody could tell them apart afterwards.", tempting: "It has the right permissions.", when: "Right in no case." }
+    - { id: b, text: "An employee account with a second factor", why: "Actions could no longer be told apart from those of an employee, and the account opens more than one application.", tempting: "A second factor makes the login stronger.", when: "It fits an external person who works like an employee, with an account of his own." }
     - { id: c, text: "Access to this one application after identity and device check", correct: true, why: "He never gets into the network itself." }
-    - { id: d, text: "The application open to the internet", why: "Everybody on the internet could attack it.", tempting: "The VPN would no longer be needed.", when: "Right in no case." }
+    - { id: d, text: "The application on the internet, with an address that only he knows", why: "Addresses become known through links, logs and scanners.", tempting: "Only he receives the link.", when: "It fits information that may be public anyway." }
   explanation: "This corresponds to the idea of Zero Trust: access to applications in place of networks. It is limited in time, recorded, and ends with the contract."
   clues: ["one web application", "entire network"]
   misconception: vpn-makes-trusted
@@ -302,9 +302,9 @@
   choices:
     - { id: a, text: "Permit only TLS 1.2 and 1.3", correct: true, why: "Old versions have known weaknesses." }
     - { id: b, text: "Demand a second factor", correct: true, why: "A stolen password must not be sufficient for the network." }
-    - { id: c, text: "Move it to port 8443", why: "A scan finds the new port all the same.", tempting: "Unusual ports have fewer attempts.", when: "Right in no case as protection." }
+    - { id: c, text: "Move it to port 8443", why: "Scanners find it there as well, and hotels often block this port.", tempting: "A different port reduces automatic attempts.", when: "It fits as a small measure against noise in the log." }
     - { id: d, text: "Change the welcome text", why: "A legal notice is useful, but protects little.", tempting: "It mentions rules.", when: "Right as an addition." }
-    - { id: e, text: "Switch off the log", why: "You would no longer notice any attacks.", tempting: "It saves storage.", when: "Right in no case." }
+    - { id: e, text: "Limit the speed for each user", why: "It distributes the line fairly and does not make the login more secure.", tempting: "Limits make guessing a little slower.", when: "It fits a line that a few users occupy completely." }
   explanation: "In addition: install updates for VPN devices with the highest priority, because they stand openly on the internet and are attacked within hours after a gap becomes known."
   clues: ["TLS 1.0", "only name and password", "TWO"]
   misconception: transport-vs-tunnel

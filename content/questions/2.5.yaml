@@ -59,8 +59,8 @@
   stem: "What is the reason?"
   choices:
     - { id: a, text: "Rule 30 permits everything that is left over", why: "It denies everything that is left over.", tempting: "The word 'any' appears twice.", when: "It is right for 'permit ip any any'." }
-    - { id: b, text: "A computer cannot be named in an access list", why: "The word 'host' names exactly one computer.", tempting: "Often whole networks are named.", when: "It is not right." }
-    - { id: c, text: "Port 443 cannot be denied", why: "Every port can be denied by a rule.", tempting: "It is needed almost everywhere.", when: "It is not right." }
+    - { id: b, text: "Rule 20 needs the network mask of the entire network", why: "\"host\" names exactly one address, and that is what is wanted.", tempting: "Masks are a frequent source of mistakes.", when: "It fits a rule that is meant for several computers." }
+    - { id: c, text: "The computer uses HTTP on port 80", why: "Rule 30 would block port 80, so this way is closed.", tempting: "Websites can also be reached over port 80.", when: "It fits a list that permits port 80 at the end." }
     - { id: d, text: "Rule 10 matches first, so rule 20 is never reached", correct: true, why: "The list is processed from top to bottom, and the first match counts." }
   explanation: "The more specific rule has to come first: put rule 20 in front of rule 10. Rules that can never match are a sign of an order that has grown over time."
   clues: ["order of the rules"]
@@ -77,8 +77,8 @@
   choices:
     - { id: a, text: "The file is too large; compress it", why: "The size is not a security problem.", tempting: "It contains 9,120 bytes.", when: "It is right for a lack of space." }
     - { id: b, text: "Everybody may read and change it; use 640", correct: true, why: "777 opens the file to every account on the server." }
-    - { id: c, text: "The owner has no rights; give him 777", why: "He already has all the rights.", tempting: "The owner is named.", when: "It is not right in any case." }
-    - { id: d, text: "The file is hidden; rename it", why: "It is visible, as the listing shows.", tempting: "Names of hidden files begin with a dot.", when: "It is not right here." }
+    - { id: c, text: "The owner may not execute the file; use 700", why: "The owner has all rights here, and a configuration file need not be executable.", tempting: "700 keeps all the others out.", when: "It fits a script that only its owner runs." }
+    - { id: d, text: "The group is wrong; make \"root\" the owner, and keep the rights", why: "Everybody could still read and change the file.", tempting: "Root sounds like the safest owner.", when: "It fits as an addition, once the rights have been limited." }
   explanation: "600 or 640 fit here. In addition, a password belongs in a vault and not in a file. Whoever sets 777 because something does not work has not found the missing right."
   clues: ["'rwxrwxrwx'"]
   misconception: least-privilege-once
@@ -125,8 +125,8 @@
   scenario: "A company switched on an allow list for all 80 computers in one day. The design department cannot work any more."
   stem: "What would have been the better procedure?"
   choices:
-    - { id: a, text: "Permit all programs for all computers", why: "The list would then have no effect.", tempting: "Nobody would complain.", when: "It is not suitable." }
-    - { id: b, text: "Forbid the design department to complain", why: "The work would still not get done.", tempting: "It would be quiet.", when: "It is not right." }
+    - { id: a, text: "First switch it on for the management, and then for everybody", why: "The management uses few programs, so the needs of the design department would not have been noticed.", tempting: "A small group limits the harm.", when: "A pilot group fits if it contains people from every department." }
+    - { id: b, text: "First train the design department in the new rules", why: "Training does not add missing programs to the list.", tempting: "New rules need explanation.", when: "It fits as an addition to the preparation." }
     - { id: c, text: "Introduce the list only on the manager's computer", why: "The other computers would remain unprotected.", tempting: "It would be a small beginning.", when: "It is right as a first test, but not as the final state." }
     - { id: d, text: "First only record what would be blocked", correct: true, why: "Then approve what is needed, and switch it on step by step." }
   explanation: "A quick way of requesting new programs belongs with it. Otherwise, people look for ways around the list, and shadow IT arises."
@@ -345,10 +345,10 @@
   scenario: "On 400 computers, the local administrator has the same password. It is long and random."
   stem: "Why is this a problem all the same?"
   choices:
-    - { id: a, text: "Long passwords are easier to guess", why: "It is exactly the other way round.", tempting: "People like to write them down.", when: "It is not right." }
+    - { id: a, text: "Long passwords are written down more often", why: "A device management system sets them, so nobody has to remember them.", tempting: "Users do write down long passwords.", when: "It fits passwords that people type every day." }
     - { id: b, text: "Local administrators must not have a password", why: "Without one, it would be worse.", tempting: "The account could be deactivated.", when: "It is right to deactivate the account if it is not needed." }
     - { id: c, text: "Whoever learns it from one computer has all 400", correct: true, why: "The length does not protect against reuse." }
-    - { id: d, text: "Random passwords are not permitted", why: "They are expressly recommended for such accounts.", tempting: "They are hard to remember.", when: "It is not right." }
+    - { id: d, text: "The password was not changed after 90 days", why: "Regular changes would not solve the problem that all devices share it.", tempting: "Many rules demand regular changes.", when: "It fits as a rule for accounts that several people use." }
   explanation: "Tools give each computer its own random password, store it centrally and change it regularly. The same applies to switches, cameras and management cards."
   clues: ["'the same password'"]
   misconception: least-privilege-once
@@ -364,8 +364,8 @@
   choices:
     - { id: a, text: "Because they slow down the internet connection", why: "Unused programs hardly cause any traffic.", tempting: "They do use memory.", when: "It is right for programs that load data." }
     - { id: b, text: "Because each program can have gaps and needs updates", correct: true, why: "Fewer programs mean a smaller attack surface." }
-    - { id: c, text: "Because file servers may not contain more than one program", why: "There is no such rule, but one task for each server is good practice.", tempting: "Few programs are better.", when: "It is not right as a ban." }
-    - { id: d, text: "Because removed programs increase the security of the passwords", why: "There is no connection between the two.", tempting: "Both are part of hardening.", when: "It is not right." }
+    - { id: c, text: "Because each program needs a license of its own", why: "Costs are an argument, but not the security reason.", tempting: "Unused licenses do cost money.", when: "It fits a review of the software costs." }
+    - { id: d, text: "Because the file server then starts more quickly after a failure", why: "A quicker start is pleasant, but the reason is the attack surface.", tempting: "Less software does shorten the start.", when: "It fits a question about recovery time." }
   explanation: "The list of patches also becomes shorter. Best of all, unnecessary software is not installed in the first place, because the template does not contain it."
   clues: ["'that nobody uses'"]
   misconception: hide-vs-close
@@ -396,10 +396,10 @@
   scenario: "A manager says: 'We have an excellent virus scanner, so we can save ourselves updates and network separation.'"
   stem: "What is the BEST answer?"
   choices:
-    - { id: a, text: "Agree, because one good layer is enough", why: "No scanner recognizes everything.", tempting: "A good scanner stops a lot.", when: "It is not right for any product." }
-    - { id: b, text: "Agree, but buy a second virus scanner", why: "Both would have similar gaps and disturb each other.", tempting: "Two seem safer.", when: "It is not right as a replacement for other layers." }
+    - { id: a, text: "Agree, as long as the scanner is updated every hour", why: "New malware and attacks without malware remain unnoticed.", tempting: "Frequent updates improve the scanner.", when: "It fits the question how a scanner is operated well." }
+    - { id: b, text: "Agree for servers, but not for laptops", why: "Servers have gaps and connections as well.", tempting: "Laptops travel and are attacked more visibly.", when: "It fits a question about where to begin." }
     - { id: c, text: "Disagree: every single layer has gaps", correct: true, why: "Several cover each other: if one fails, the next is still there." }
-    - { id: d, text: "Disagree: virus scanners are always useless", why: "They stop a great deal of known malware.", tempting: "They do not recognize everything.", when: "It is not right." }
+    - { id: d, text: "Disagree: updates replace the virus scanner", why: "Each measure covers what the other one misses.", tempting: "Updates are often the more effective measure.", when: "It fits a ranking of measures, but not a replacement." }
   explanation: "This is called defense in depth. The layers should be of different kinds, so that their gaps do not lie in the same place."
   clues: ["'so we can save ourselves'"]
   misconception: mitigation-means-closed

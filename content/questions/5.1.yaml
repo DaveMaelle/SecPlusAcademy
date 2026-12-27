@@ -126,8 +126,8 @@
   stem: "What does an SDLC policy demand instead?"
   choices:
     - { id: a, text: "Security checks only after the release", why: "Then gaps would already be exposed.", tempting: "It would not delay the release.", when: "It is right as an addition, for example a reward program." }
-    - { id: b, text: "Security is checked by customers", why: "They are not responsible for it.", tempting: "They find mistakes too.", when: "It is not right." }
-    - { id: c, text: "Development without a plan", why: "Mistakes would become more frequent.", tempting: "It would be quicker at first.", when: "It is not right." }
+    - { id: b, text: "A penetration test by an outside company before each release", why: "A test at the end finds expensive mistakes late.", tempting: "Outside experts find a lot.", when: "It fits as one of the steps in the last phase." }
+    - { id: c, text: "A security team that writes the critical parts itself", why: "The team would become a bottleneck, and the other parts would not be checked.", tempting: "Specialists make fewer mistakes.", when: "It fits a small part such as the login or the cryptography." }
     - { id: d, text: "Security in every phase from the start", correct: true, why: "The later a mistake is found, the more expensive it becomes." }
   explanation: "Requirements, design, development, test, operation, end: each phase has its own security task, for example considering attacks in the design phase."
   clues: ["'for the first time'"]
@@ -193,8 +193,8 @@
   stem: "What should the standard contain in addition?"
   choices:
     - { id: a, text: "A longer introduction", why: "It does not help with the decision.", tempting: "It explains the background.", when: "It is right for training." }
-    - { id: b, text: "The keys themselves", why: "They would then be known to every reader.", tempting: "Keys belong to encryption.", when: "It is not right in any case." }
-    - { id: c, text: "The names of all employees", why: "They have nothing to do with methods.", tempting: "They use the systems.", when: "It is not right." }
+    - { id: b, text: "The settings for each server", why: "They belong in a procedure or a template.", tempting: "A standard should be concrete.", when: "It fits a guide for setting up servers." }
+    - { id: c, text: "The reasons for each mathematical method", why: "They are interesting, but nobody can act on them.", tempting: "Reasons make rules easier to accept.", when: "It fits a training or an appendix." }
     - { id: d, text: "Forbidden methods, exceptions", correct: true, why: "So everybody knows that 3DES has to go, and by when." }
   explanation: "For systems that cannot be converted at once: an exception with an owner, compensating protection and an end date. In addition, a review date, because methods age."
   clues: ["'still uses 3DES'"]
@@ -244,8 +244,8 @@
   choices:
     - { id: a, text: "The employees are undisciplined", why: "All of them have an approved exception.", tempting: "Rules are being bypassed.", when: "It is right if exceptions were missing." }
     - { id: b, text: "The rule has to be revised", correct: true, why: "So many exceptions are a sign that reality has changed." }
-    - { id: c, text: "Exceptions should be forbidden", why: "Then nobody could work any more.", tempting: "There are too many of them.", when: "It is not right here." }
-    - { id: d, text: "Policies are useless", why: "Only an outdated policy is useless.", tempting: "It has no effect here.", when: "It is not right in general." }
+    - { id: c, text: "The exceptions should be renewed each month", why: "More work would follow, and the rule would still not fit.", tempting: "Exceptions do need an end date.", when: "It fits a few exceptions to a rule that makes sense." }
+    - { id: d, text: "Work from home should be stopped", why: "The company has worked in this way for years. The rule no longer fits.", tempting: "It would match the policy again.", when: "It fits if the work from home created a risk that nobody can accept." }
   explanation: "Check at least once a year, and after events such as new laws, incidents or new ways of working. Every document has an owner and a review date."
   clues: ["'480 exceptions'"]
   misconception: policy-is-paperwork
@@ -312,8 +312,8 @@
   choices:
     - { id: a, text: "Because the company has 12 offices", why: "The text mentions only customers.", tempting: "Offices can play a role too.", when: "It is right for labor law." }
     - { id: b, text: "Because the customers' state usually counts", correct: true, why: "Almost every state has a law of its own with its own deadlines." }
-    - { id: c, text: "Because federal law is not valid in the USA", why: "Federal law is valid in addition.", tempting: "Both levels exist.", when: "It is not right." }
-    - { id: d, text: "Because every lawyer has a different opinion", why: "It is about different laws, not opinions.", tempting: "Opinions do differ.", when: "It is not right." }
+    - { id: c, text: "Because the data was stored in 12 states", why: "The place of storage can matter, but these laws usually go by where the people live.", tempting: "Cloud storage is distributed.", when: "It fits questions about data sovereignty." }
+    - { id: d, text: "Because each state has its own version of PCI DSS", why: "PCI DSS is the same everywhere.", tempting: "Card data is often affected.", when: "It fits no state; the standard comes from the card industry." }
   explanation: "This is why many companies take the strictest deadline as their own standard. Local and regional rules exist in addition to national ones."
   clues: ["'customers from 12 states'"]
   misconception: only-home-law
@@ -329,8 +329,8 @@
   choices:
     - { id: a, text: "It can apply, because the app is offered to people there", correct: true, why: "What counts is not only the place of the office." }
     - { id: b, text: "It never applies outside Europe", why: "It can also apply to companies elsewhere.", tempting: "It is a European law.", when: "It is right if nobody in Europe is addressed." }
-    - { id: c, text: "It applies only to companies with more than 1,000 employees", why: "There is no such general limit in the law.", tempting: "Size plays a role for some duties.", when: "It is not right." }
-    - { id: d, text: "It applies only to paper files", why: "It applies especially to electronic data.", tempting: "Paper can be included too.", when: "It is not right." }
+    - { id: c, text: "It applies only if the company opens a branch in Ireland", why: "A branch is one of several ways. Offering goods to people there is enough.", tempting: "A branch would make it clear.", when: "It fits another sufficient reason." }
+    - { id: d, text: "It applies only if the data is stored in Europe", why: "The place of storage does not decide here.", tempting: "European data centers are often mentioned.", when: "It fits a question about data transfers to other countries." }
   explanation: "Whether it applies in a certain case is assessed by lawyers. IT provides the facts: which data, of whom, stored where, passed on to whom."
   clues: ["'specifically to customers in Ireland'"]
   misconception: only-home-law
@@ -446,9 +446,9 @@
   scenario: "An advertising agency receives members' data from a fitness chain in order to send a newsletter. It also uses the list for a different customer of its own."
   stem: "What is the consequence in terms of roles?"
   choices:
-    - { id: a, text: "Nothing changes, because it has the data already", why: "The purpose was the newsletter only.", tempting: "It was given the data legally.", when: "It is not right." }
-    - { id: b, text: "The fitness chain becomes the processor", why: "It gave no instruction for this.", tempting: "Roles can change.", when: "It is not right." }
-    - { id: c, text: "The agency becomes a steward", why: "This role is about the quality of content.", tempting: "It works with the data.", when: "It is not right." }
+    - { id: a, text: "Nothing changes, as long as the newsletter is sent as agreed", why: "The second use has a purpose of its own that the agency decided.", tempting: "The order was carried out correctly.", when: "It fits the agency without the second use." }
+    - { id: b, text: "The agency becomes the owner of the data", why: "Within the fitness chain, an owner decides. A purpose decided by oneself makes the agency a controller.", tempting: "It behaves as if the list belonged to it.", when: "It fits a colloquial description." }
+    - { id: c, text: "Both become processors of the other customer", why: "The other customer has given no order for this data.", tempting: "The list is used for him.", when: "It fits if the other customer had delivered his own list." }
     - { id: d, text: "The agency becomes a controller for this use", correct: true, why: "It has determined a purpose of its own, with all the duties." }
   explanation: "In addition, it violates the contract. The fitness chain should have agreed on checks and use only numbers in place of names where possible."
   clues: ["'different customer of its own'"]
@@ -464,9 +464,9 @@
   stem: "What is the BEST reaction?"
   choices:
     - { id: a, text: "Ask for the owner's approval first", correct: true, why: "The administrator is the custodian and does not decide." }
-    - { id: b, text: "Open it, because he is a colleague", why: "It would be a decision without authority.", tempting: "Colleagues help each other.", when: "It is not right." }
+    - { id: b, text: "Open it, and write a ticket afterwards", why: "The access would exist before anybody has decided about it.", tempting: "It would at least be documented.", when: "It fits an emergency procedure that permits this expressly." }
     - { id: c, text: "Open it, and close it again tomorrow", why: "One day is enough for causing harm.", tempting: "It would be limited in time.", when: "It is right after approval." }
-    - { id: d, text: "Refuse, and never speak to him again", why: "There may be a justified reason.", tempting: "It would protect the data.", when: "It is not right." }
+    - { id: d, text: "Send him the files that he needs", why: "It avoids the check in another way.", tempting: "He gets no permanent access.", when: "It fits after the owner has approved these files." }
   explanation: "Offer to send the request on right away, so that it is quick. Set up approved access with an end date and note the ticket."
   clues: ["'as a favor'"]
   misconception: owner-vs-custodian
@@ -482,8 +482,8 @@
   choices:
     - { id: a, text: "A higher penalty", why: "People would only hide it better.", tempting: "It would create pressure.", when: "It is right for repeated deliberate violations." }
     - { id: b, text: "A permitted way", correct: true, why: "The need for exchanging files did not disappear." }
-    - { id: c, text: "A longer document", why: "More text does not solve the need.", tempting: "Details could help.", when: "It is not right." }
-    - { id: d, text: "A prohibition of mails", why: "Then nobody could work any more.", tempting: "It would close this way too.", when: "It is not right." }
+    - { id: c, text: "A technical block of the USB ports", why: "The ban seems to work. People need another way to send large files.", tempting: "Technical enforcement is a usual addition.", when: "It fits if employees went on using USB sticks." }
+    - { id: d, text: "A size limit for emails", why: "It would make the search for private ways even stronger.", tempting: "Large files are the problem.", when: "It fits the protection of the mail server." }
   explanation: "A prohibition without an alternative creates shadow IT. Ask why people do it, and offer an easier safe way, for example a sharing service with an expiration date."
   clues: ["'private mail accounts'"]
   misconception: shadow-it-malicious

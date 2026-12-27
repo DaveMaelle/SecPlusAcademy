@@ -39,8 +39,8 @@
   stem: "A company reports a breach four weeks too late. The authority finds the breach itself \"minor\". What will MOST likely still cause trouble?"
   choices:
     - { id: a, text: "Nothing, because the breach was only minor", why: "The size does not replace the deadline.", tempting: "Small matters are often dropped.", when: "Right if no duty to report had existed." }
-    - { id: b, text: "The minor breach will become a major one afterwards", why: "Facts do not grow because of a late report.", tempting: "Trouble often grows.", when: "Right in no case." }
-    - { id: c, text: "The authority has to pay for the investigation", why: "This has no effect on the company's violation.", tempting: "Investigations cost money.", when: "Right in no case." }
+    - { id: b, text: "The authority will examine the technology of the whole company", why: "It is possible, but the late report is the clear violation.", tempting: "Authorities do ask further questions.", when: "It fits a serious breach with many people affected." }
+    - { id: c, text: "The customers can no longer withdraw their consent", why: "A late report does not change their rights.", tempting: "Customers are affected.", when: "It fits no case of a late report." }
     - { id: d, text: "The late report as a violation of its own", correct: true, why: "The duty to report applies independently of the size of the damage." }
   explanation: "In many cases, the handling was punished harder than the event. When in doubt: report on time with what is known, and add the rest later. Practice this with lawyers before it is needed."
   clues: ["four weeks too late"]

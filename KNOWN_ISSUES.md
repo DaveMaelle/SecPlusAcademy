@@ -4,7 +4,7 @@
 |---|---|---|
 | No outside expert has reviewed the content | Errors may remain. No objective is marked complete | Needs a qualified reviewer |
 | Fresh questions run out after about 23 simulations | The bank has 2,000 questions, and a simulation uses 86. The smallest objectives have 37, so theirs repeat earlier | Accepted. Older and missed questions come back on purpose |
-| Some wrong choices are easy to exclude | About one in six wrong choices is never right in any situation, and a few of them are obvious | Replace the weakest ones when results show that nobody picks them |
+| Some wrong choices are easy to exclude | In December 2026, about 1,500 weak wrong choices were rewritten. About one in ten of the 5,989 wrong choices is still never right in any situation, and 62 of the 2,000 questions have two or more of them | Replace the weakest ones when results show that nobody picks them |
 | PBQs have fixed scenarios | Repeating one tests memory as well. The order of the options changes | Random numbers exist in the risk calculator. Variants for PBQs could follow |
 | Flashcards contain no pictures | Diagrams are trained in lessons and labs only | Could follow |
 | Difficulty and mastery are not calibrated | Labels are the author's judgment | Review when there is real data |

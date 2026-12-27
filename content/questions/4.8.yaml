@@ -8,8 +8,8 @@
   choices:
     - { id: a, text: "Analysis, containment, eradication, recovery, lessons learned", correct: true, why: "First understand, then stop, remove, restore and learn." }
     - { id: b, text: "Containment, analysis, recovery, eradication, lessons learned", why: "Without analysis, you do not know what has to be contained, and recovery needs a removed cause.", tempting: "In practice, quick containment sometimes runs alongside analysis.", when: "It is not the order that the objectives give." }
-    - { id: c, text: "Analysis, eradication, containment, recovery, lessons learned", why: "Whoever removes before stopping the spread cleans the same system twice.", tempting: "Removing malware feels like the most urgent thing.", when: "It is not suitable for any incident." }
-    - { id: d, text: "Recovery, analysis, containment, eradication, lessons learned", why: "A restored system would immediately be attacked again.", tempting: "The business wants to work again quickly.", when: "It is not suitable, however great the pressure." }
+    - { id: c, text: "Analysis, eradication, containment, recovery, lessons learned", why: "Whoever removes before containing will be overtaken by the spread.", tempting: "All five steps are there.", when: "It fits a single device that is already separated." }
+    - { id: d, text: "Analysis, containment, recovery, eradication, lessons learned", why: "The restored systems would be attacked again through the same gap.", tempting: "The business wants its systems back quickly.", when: "It fits no incident whose cause still exists." }
   explanation: "Preparation and detection come before it. The complete order is preparation, detection, analysis, containment, eradication, recovery, lessons learned."
   clues: ["'after detection'"]
   misconception: contain-before-eradicate

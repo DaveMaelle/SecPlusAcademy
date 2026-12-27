@@ -122,9 +122,9 @@
   stem: "A developer cannot change an old program for two months, but it has an SQL injection. Which measure helps BEST until then?"
   choices:
     - { id: a, text: "A longer password for all of the program's users", why: "The attacker needs no password for this gap.", tempting: "Passwords protect accounts.", when: "Right against guessed passwords." }
-    - { id: b, text: "A note on the website that attacks are forbidden", why: "It does not stop anybody from attacking.", tempting: "It makes the legal position clear.", when: "Right in no case." }
+    - { id: b, text: "Encrypting the database files on the disk", why: "The program itself reads the data in plain form, and so does the injection.", tempting: "Encryption protects data in many cases.", when: "It fits the theft of a disk or a backup." }
     - { id: c, text: "A web application firewall, and fewer rights for the database account", correct: true, why: "It blocks known patterns, and a successful attack reaches less." }
-    - { id: d, text: "A faster database, so that long queries end sooner", why: "The attack would only become faster.", tempting: "Attacks put load on the database.", when: "Right in no case." }
+    - { id: d, text: "Moving the program to a new server with current updates", why: "The mistake is in the program and moves with it.", tempting: "Updates do close many gaps.", when: "It fits a gap in the operating system or in the web server." }
   explanation: "These are compensating measures, and they buy time. The cause disappears only with parameterized queries. Set an end date and watch the logs of the firewall, because attackers try to get around filters."
   clues: ["until then", "cannot change"]
   misconception: filter-instead-of-parameters
@@ -156,8 +156,8 @@
   choices:
     - { id: a, text: "With SQL injection the database, and with cross-site scripting the visitors", correct: true, why: "The one runs commands on the server's side, and the other one scripts in browsers." }
     - { id: b, text: "With SQL injection the visitors, and with cross-site scripting the database", why: "The two descriptions are swapped here.", tempting: "Both abuse a website.", when: "Right in the opposite order." }
-    - { id: c, text: "In both cases only the administrator of the web server and his own computer", why: "He can be hit as well, but he is not the typical target.", tempting: "He is responsible for the server.", when: "Right in no case." }
-    - { id: d, text: "In both cases the manufacturer of the browser that the visitor uses at the moment", why: "The browser does what the page tells it.", tempting: "Scripts run in browsers.", when: "Right in no case." }
+    - { id: c, text: "In both cases the database, because both insert foreign code", why: "With cross-site scripting, the code runs in the browser of the visitor.", tempting: "Both are injections, so the target seems to be the same.", when: "It fits SQL injection alone." }
+    - { id: d, text: "In both cases the visitors, because both misuse an input field", why: "SQL injection makes the database execute commands. The visitors do not have to do anything.", tempting: "Both begin with an input on a website.", when: "It fits stored and reflected cross-site scripting." }
   explanation: "Ask where the foreign command is executed. Database: SQL injection. Browser of others: cross-site scripting. Both begin with an input that the program treats as a command."
   clues: ["attacked directly"]
   misconception: sqli-vs-xss
@@ -202,9 +202,9 @@
   seconds: 70
   stem: "Why is an escape from a virtual machine so serious?"
   choices:
-    - { id: a, text: "The virtual machine then uses more memory than before", why: "This is a question of performance.", tempting: "Attacks cost resources.", when: "Right in no case." }
-    - { id: b, text: "The virtual machine can no longer be switched off", why: "The host can still do this, if it is under control.", tempting: "The attacker has control.", when: "Right in no case." }
-    - { id: c, text: "The licenses of all the virtual machines become invalid", why: "Licenses have nothing to do with it.", tempting: "The host manages the machines.", when: "Right in no case." }
+    - { id: a, text: "The virtual machine can then be copied without a license", why: "Copying is possible without an escape, and it is not the danger here.", tempting: "Copies of machines are a real problem of virtualization.", when: "It fits uncontrolled growth in the number of machines." }
+    - { id: b, text: "The virtual machine loses its connection to the network", why: "The attacker leaves the machine, and its network can go on working.", tempting: "A disturbed machine seems a likely effect.", when: "It fits a failure of the virtual switch." }
+    - { id: c, text: "The snapshots of the machine can no longer be restored", why: "Snapshots do not depend on an escape.", tempting: "Snapshots are important for restoring a hacked machine.", when: "It fits a damaged storage system." }
     - { id: d, text: "The attacker can reach the other machines on the same host", correct: true, why: "The border between the machines was the most important protection." }
   explanation: "From one machine to the hypervisor, and from there to all of them. Therefore: patch the hypervisor quickly, use few extra functions, and do not mix public test machines with important ones on one host."
   clues: ["escape"]
@@ -220,8 +220,8 @@
   choices:
     - { id: a, text: "Overwriting the resources before giving them to somebody else", correct: true, why: "Released storage keeps its content until it is overwritten or its key is destroyed." }
     - { id: b, text: "Patching the hypervisor against an escape between machines", why: "The second tenant broke out of nothing. He received the old storage.", tempting: "Data went from one tenant to another.", when: "Right for an attack through the hypervisor." }
-    - { id: c, text: "A stronger password for the second tenant's account", why: "He is a legitimate customer and did nothing wrong.", tempting: "Foreign data was seen.", when: "Right in no case." }
-    - { id: d, text: "A larger disk, so that there is room for both", why: "Size does not separate the data.", tempting: "Both data sets were on one disk.", when: "Right in no case." }
+    - { id: c, text: "Encrypting the connection of the new tenant to the cloud", why: "The remains lie in memory and on disk, and not on the network.", tempting: "Encryption is the usual answer to foreign eyes.", when: "It fits data that is read on its way." }
+    - { id: d, text: "Checking the identity of the new tenant", why: "Even an honest tenant would find these remains.", tempting: "Foreign data in the wrong hands suggests a problem with identity.", when: "It fits accounts that are opened with false names." }
   explanation: "This is resource reuse. As a customer, encrypt with your own key: then the next tenant sees only unreadable remains. When you leave, destroy the key."
   clues: ["given back", "old files"]
   misconception: escape-vs-reuse
@@ -284,9 +284,9 @@
   stem: "Which measure helps against manipulated hardware as well as against manipulated software in the supply chain?"
   choices:
     - { id: a, text: "Buying from known sources, and checking authenticity before use", correct: true, why: "Seals, serial numbers and signatures are checked before anything is connected." }
-    - { id: b, text: "Buying the cheapest offer, because it is replaced sooner anyway", why: "Low prices are a typical sign of forged goods.", tempting: "Short use limits the damage.", when: "Right in no case." }
+    - { id: b, text: "Encrypting all the connections to the supplier", why: "It protects orders and downloads on their way, but not a product that was manipulated earlier.", tempting: "A secure connection seems to secure the delivery.", when: "It fits a manipulation during the transfer." }
     - { id: c, text: "Connecting everything first and watching what happens in the network", why: "The damage could be done already.", tempting: "Behavior reveals a lot.", when: "Right in an isolated test network only." }
-    - { id: d, text: "Changing the manufacturer every year, so that nobody can prepare", why: "Every new source has to be checked again.", tempting: "Attackers need time.", when: "Right in no case." }
+    - { id: d, text: "Signing a contract with a high penalty for the supplier", why: "A penalty applies after the harm, and the supplier may not know about the manipulation.", tempting: "Contracts are part of managing suppliers.", when: "It fits as an addition that regulates liability." }
   explanation: "Known dealers, contracts, checks on arrival, signatures and hash values, lists of components. For important systems, add a test in an isolated network before going into operation."
   clues: ["hardware as well as", "software"]
   misconception: zero-day-old
@@ -332,9 +332,9 @@
   seconds: 70
   stem: "A public search engine for devices shows the management page of your firewall. What do you do FIRST?"
   choices:
-    - { id: a, text: "Ask the search engine to remove the entry from its list", why: "The page stays reachable, and others will find it, too.", tempting: "Then it would no longer be found so easily.", when: "Right in no case as a solution." }
+    - { id: a, text: "Ask the operator of the search engine to remove the entry", why: "The page would still be reachable, and other search engines would find it.", tempting: "The entry is what made the problem visible.", when: "It fits for personal data in a search result." }
     - { id: b, text: "Install the newest version of the firewall's software", why: "It is useful, and it does not close the page.", tempting: "Firewalls have gaps.", when: "Right as the next step." }
-    - { id: c, text: "Change the color and the title of the login page", why: "Attackers recognize the product anyway.", tempting: "The search engine would no longer recognize it.", when: "Right in no case." }
+    - { id: c, text: "Move the login page to an unusual port", why: "Such search engines examine all ports.", tempting: "The entry would no longer be correct for a short time.", when: "It reduces automatic attempts on a service that has to be public." }
     - { id: d, text: "Close the access from the internet to this page", correct: true, why: "Everybody can try to log in there until it is closed." }
   explanation: "A misconfiguration is corrected by a setting. Management pages belong in a separate network or behind a VPN. Then look in the logs for logins, because the page has perhaps been visible for a long time."
   clues: ["management page", "internet"]

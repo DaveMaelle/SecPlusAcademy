@@ -6,10 +6,10 @@
   seconds: 70
   stem: "Employees use an AI assistant on the internet and enter customer data. There is no rule for it. What is the BEST first step?"
   choices:
-    - { id: a, text: "Dismiss the employees who have used it", why: "They have broken no rule, because there is none.", tempting: "Customer data has left the company.", when: "Right in no case here." }
-    - { id: b, text: "Wait until a law for such assistants has been passed", why: "Every day, more data leaves the company.", tempting: "Laws give certainty.", when: "Right in no case." }
+    - { id: a, text: "Warn the employees who used it, and wait for the next audit", why: "Without a rule, they have not broken any, and the use would go on.", tempting: "It sends a signal.", when: "It fits a known rule that was broken on purpose." }
+    - { id: b, text: "Buy a license for all the employees at once", why: "A contract can protect the data, but first somebody has to decide what may be entered.", tempting: "A company account often has better conditions.", when: "It fits as one step after the decision." }
     - { id: c, text: "Decide what is permitted, write it down and explain it", correct: true, why: "People need a clear answer now, and an approved tool for their work." }
-    - { id: d, text: "Block the entire internet for all the employees", why: "Nobody could do his work any more.", tempting: "Then no data could be entered.", when: "Right in no case." }
+    - { id: d, text: "Block all the known assistants permanently, without saying why", why: "Employees would switch to private devices.", tempting: "It stops the flow of data at once.", when: "It fits as a short measure until the rule is ready." }
   explanation: "New technology is always faster than the policy. A short interim rule is better than a perfect one in a year: which data never, which tool yes, whom to ask. Then check whether earlier entries have to be reported."
   clues: ["There is no rule"]
   misconception: policy-is-paperwork
@@ -23,9 +23,9 @@
   scenario: "```\nRequest: access to \"contracts\" for a new colleague\nIT:      \"Legal decides that.\"\nLegal:   \"IT manages that.\"\nStatus:  open for 16 days\n```"
   stem: "What is missing here?"
   choices:
-    - { id: a, text: "A faster ticket system for both departments", why: "The system has delivered the request to both.", tempting: "The request has been open for long.", when: "Right in no case." }
+    - { id: a, text: "A deadline of two days for all the tickets", why: "Without somebody who may decide, the deadline would only pass.", tempting: "16 days are too long.", when: "It fits after the responsibility has been settled." }
     - { id: b, text: "A second administrator in the IT department", why: "More hands do not make a decision.", tempting: "IT seems overloaded.", when: "Right with a lack of staff." }
-    - { id: c, text: "A copy of all the contracts for the new colleague", why: "This would go around the question of access.", tempting: "He could begin to work.", when: "Right in no case." }
+    - { id: c, text: "A standard that names the encryption of the contracts", why: "It protects the contracts, but does not decide who may read them.", tempting: "Contracts are confidential.", when: "It fits a question about the technical protection." }
     - { id: d, text: "A named owner of the data who decides", correct: true, why: "IT carries out, but somebody in the business has to say yes or no." }
   explanation: "Write the owner next to every data collection, with a deputy. The rule for requests: the owner decides within two days, and the custodian implements within one. Then nobody passes the ball."
   clues: ["Legal decides", "IT manages"]
@@ -55,9 +55,9 @@
   seconds: 70
   stem: "Security, law, IT and HR each decide on their own about a new tool for monitoring employees. The decisions contradict each other. Which structure helps?"
   choices:
-    - { id: a, text: "Four separate committees, one for each department", why: "The contradictions would only become official.", tempting: "Committees create order.", when: "Right in no case." }
+    - { id: a, text: "The IT department decides, because it has to run the tool", why: "Questions of law and of the employees' rights would be missing.", tempting: "IT knows the technology best.", when: "It fits the choice between two tools of the same kind." }
     - { id: b, text: "A committee of all four with a clear mandate", correct: true, why: "They hear each other's reasons, and prepare one common decision." }
-    - { id: c, text: "The loudest department decides for all the others", why: "Volume does not replace responsibility.", tempting: "It would be quick.", when: "Right in no case." }
+    - { id: c, text: "A monthly email in which each department names its decision", why: "Contradictions would be written down, but not resolved.", tempting: "Everybody would be informed.", when: "It fits information about decisions that do not touch each other." }
     - { id: d, text: "An external company decides without any conversation", why: "It does not know the reasons and is not responsible for the result.", tempting: "Outsiders are neutral.", when: "Right as an adviser for the committee." }
   explanation: "Subjects that touch several departments need a place where they meet. The mandate says: what may the committee decide itself, and what goes to the management? Without it, there are only meetings."
   clues: ["contradict each other"]

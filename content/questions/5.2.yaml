@@ -193,8 +193,8 @@
   stem: "Which consideration is the MOST important?"
   choices:
     - { id: a, text: "$20,000 a year is little, so do nothing", why: "The single event would ruin the company.", tempting: "Compared with the reserves, it is small.", when: "It is right for a small SLE." }
-    - { id: b, text: "The event will only happen in 200 years", why: "It can happen tomorrow just as well.", tempting: "The text says once in 200 years.", when: "It is not right, because it is an average." }
-    - { id: c, text: "$4 million has to be saved every year", why: "The ALE shows that this is far too much.", tempting: "The harm is indeed large.", when: "It is not right for any rare event." }
+    - { id: b, text: "The event happens in 200 years at the earliest", why: "\"Once in 200 years\" is an average. It can happen tomorrow.", tempting: "The number sounds like a date.", when: "It fits no statement about a probability." }
+    - { id: c, text: "Measures may cost at most $20,000 a year", why: "This is a useful guide for ordinary risks. Here, a single loss threatens the company's existence.", tempting: "The ALE is a usual upper limit for measures.", when: "It fits a frequent, smaller damage." }
     - { id: d, text: "One loss would ruin the company", correct: true, why: "So insurance is worthwhile, although the ALE is small." }
   explanation: "Always look at both numbers: the ALE for comparing, and the SLE for the question of survival. Rare and very expensive is the typical case for transferring."
   clues: ["'reserves of $900,000'"]
@@ -294,8 +294,8 @@
   choices:
     - { id: a, text: "Nothing, because 4.6% is below 5%", why: "The reporting limit of 4% has been crossed.", tempting: "The tolerance is still being complied with.", when: "It is right for a value below 4%." }
     - { id: b, text: "The head of IT is informed, and the cause is examined", correct: true, why: "The threshold was crossed, and the trend has been rising." }
-    - { id: c, text: "All servers are switched off immediately", why: "The tolerance has not even been exceeded.", tempting: "It would remove the risk.", when: "It is not right here." }
-    - { id: d, text: "The tolerance is raised to 10%", why: "The limit would be adapted to the problem.", tempting: "There would be no message any more.", when: "It is not right without a decision about the risk." }
+    - { id: c, text: "The updates are installed at once on all the servers without a test", why: "The value is still within the tolerance, and hasty updates can cause failures.", tempting: "The trend is clearly bad.", when: "It fits a gap that is being attacked right now." }
+    - { id: d, text: "The limit for the information is raised to 5%", why: "The warning would then come only when the tolerance has been reached.", tempting: "It avoids an unpleasant message.", when: "It fits a limit that was proved to be useless." }
   explanation: "The indicator is the needle, and the threshold the red line. The warning comes before the tolerance is exceeded, so that there is still time."
   clues: ["'From 4% on'", "4.6%"]
   misconception: appetite-vs-tolerance
@@ -411,10 +411,10 @@
   scenario: "Two years ago, somebody mentioned a risk in a meeting. Nobody has done anything since. After the incident, IT says: 'We had accepted the risk.'"
   stem: "What is wrong with this statement?"
   choices:
-    - { id: a, text: "Risks may never be accepted at all", why: "Accepting is one of the four strategies.", tempting: "It turned out badly here.", when: "It is not right." }
+    - { id: a, text: "Only the insurance can accept a risk", why: "An insurance takes over a part of the damage. The company accepts risks itself.", tempting: "Insurers do accept risks in their business.", when: "It fits the transfer of a risk." }
     - { id: b, text: "Accepting needs a documented decision", correct: true, why: "Silence is not a decision by anybody." }
     - { id: c, text: "IT should have taken out insurance immediately", why: "This would have been one of several possibilities.", tempting: "It would have reduced the cost.", when: "It is right for rare, expensive events." }
-    - { id: d, text: "Two years are too short a time for a decision", why: "A decision would have been possible on the same day.", tempting: "Some measures take a long time.", when: "It is not right." }
+    - { id: d, text: "A risk can be accepted only for one year", why: "There is no general rule of this kind, but an end date is sensible.", tempting: "Many companies do set such a period.", when: "It fits an internal rule of a company." }
   explanation: "In addition, the person has to have the authority, so usually the owner of the process and not IT. An entry in the register makes the difference visible."
   clues: ["'mentioned'", "'Nobody has done anything'"]
   misconception: accept-means-ignore

@@ -6,10 +6,10 @@
   seconds: 70
   stem: "What distinguishes segmentation from isolation?"
   choices:
-    - { id: a, text: "Segments are always in different cities, and isolated systems are in one room", why: "The place does not matter for this.", tempting: "Distance separates.", when: "Right in no case." }
-    - { id: b, text: "Segmentation is done after an attack, and isolation is done before each attack", why: "It is usually the other way round.", tempting: "Both limit attacks.", when: "Right in no case." }
+    - { id: a, text: "Segmentation works with firewalls, and isolation works only with separate cables", why: "Isolation can also be done with a rule or through the endpoint protection.", tempting: "Physical separation is the strongest form of isolation.", when: "It fits the comparison between logical and physical separation." }
+    - { id: b, text: "Segmentation is planned by the network team, and isolation by the users", why: "Isolation is also decided by the security team.", tempting: "Users can pull the cable in an emergency.", when: "It fits an instruction for the first minute of an emergency." }
     - { id: c, text: "Segments may exchange permitted traffic, and an isolated system none", correct: true, why: "One is a permanent structure with rules, and the other one a cut." }
-    - { id: d, text: "Segmentation protects only servers, and isolation protects only the users' phones", why: "Both can be applied to every device.", tempting: "Servers are often in segments.", when: "Right in no case." }
+    - { id: d, text: "Segmentation is a detective control, and isolation is a corrective one", why: "Segmentation prevents spreading. It is not made for detecting.", tempting: "Isolation does limit harm after an incident.", when: "It fits the comparison between monitoring and isolation." }
   explanation: "Segmentation: a house with doors and rules for who may go where. Isolation: a closed room. Infected computers are isolated, and old machines are isolated or put into a very narrow segment."
   clues: ["distinguishes"]
   misconception: segmentation-vs-isolation
@@ -41,8 +41,8 @@
   choices:
     - { id: a, text: "An allow list for the usual program folders, where users may not write", correct: true, why: "What lies in the download folder can then no longer be started." }
     - { id: b, text: "A block list with the names of all the bad programs in the world", why: "Nobody can write this list, and names can be changed.", tempting: "Known things are stopped.", when: "Right as a small addition." }
-    - { id: c, text: "Administrator rights for all the users, so that they take care themselves", why: "They could then start and install everything.", tempting: "Responsibility educates people.", when: "Right in no case." }
-    - { id: d, text: "A smaller download folder, so that fewer programs fit into it", why: "One malicious program needs little space.", tempting: "Less space, fewer files.", when: "Right in no case." }
+    - { id: c, text: "A warning before each start of a program from the download folder", why: "People click on it without reading after a few days.", tempting: "A warning keeps the choice with the user.", when: "It fits as a transition until the list is complete." }
+    - { id: d, text: "A daily cleaning of the download folder", why: "A program needs only seconds after the download.", tempting: "It removes old files that nobody needs.", when: "It fits saving space." }
   explanation: "The two parts need each other: the allow list names the places, and the rights keep strangers' files out of them. Begin in the monitoring mode, and look at what would have been blocked."
   clues: ["download folder"]
   misconception: allow-vs-block-list
@@ -57,8 +57,8 @@
   choices:
     - { id: a, text: "Let the tool run every hour, and close the ticket", why: "The deviation would still be there for part of the day.", tempting: "More frequent corrections help a little.", when: "Right as an interim solution." }
     - { id: b, text: "Look for the person or program that changes it during the day", correct: true, why: "The tool treats the symptom, and somebody creates it again." }
-    - { id: c, text: "Take this server out of the tool, so that the report is clean", why: "The deviation would then be permanent.", tempting: "The report would show 100%.", when: "Right in no case." }
-    - { id: d, text: "Change the approved settings to the deviating ones for all", why: "One exception would weaken 299 servers.", tempting: "Then everything would match.", when: "Right in no case." }
+    - { id: c, text: "Exclude the server, and correct it by hand once a month", why: "It would run with the wrong settings for up to a month.", tempting: "The report would show no deviation any more.", when: "It fits a server with an approved exception." }
+    - { id: d, text: "Restore the server from the last backup", why: "The backup probably contains the same cause.", tempting: "A restore brings back a known state.", when: "It fits a damaged system without a known cause." }
   explanation: "A repeated deviation is information: a script, an application that needs the setting, or an attacker. The log of changes shows the account and the time. Then decide: correct, or approve an exception."
   clues: ["every morning", "two weeks"]
   misconception: mitigation-means-closed

@@ -23,8 +23,8 @@
   seconds: 90
   stem: "In a list with 300 rules, rule 12 permits everything from the network of the subsidiary. Rule 140 denies it access to the personnel server. The subsidiary can reach the server. What is the BEST correction?"
   choices:
-    - { id: a, text: "Repeat rule 140 at the end", why: "It would be reached even later.", tempting: "Repeating it sounds emphatic.", when: "Right in no case." }
-    - { id: b, text: "Restart the firewall", why: "The order would remain the same.", tempting: "Restarting often helps.", when: "Right in no case here." }
+    - { id: a, text: "Copy rule 140 to position 300 as well", why: "Rule 12 would still be read first.", tempting: "The rule seems to be overlooked.", when: "It fits no list that is read from top to bottom, only one in which the last match counts." }
+    - { id: b, text: "Limit rule 12 to port 443", why: "The personnel server could still be reached on this port.", tempting: "A narrower rule is right in principle.", when: "It fits if the server used only other ports." }
     - { id: c, text: "Delete rule 12 without asking", why: "The subsidiary could no longer work at all.", tempting: "It is too wide.", when: "Right after agreeing on narrower rules." }
     - { id: d, text: "Move the narrow rule up", correct: true, why: "The first match decides, so the exception has to come first." }
   explanation: "In the long term: replace rule 12 by exact rules. Rules that permit everything were often meant to be temporary. A regular review with a date and a person responsible finds them."
@@ -60,8 +60,8 @@
   choices:
     - { id: a, text: "web to database: any", correct: true, why: "Only the port of the database is needed." }
     - { id: b, text: "web to internet: any", correct: true, why: "A taken-over server could load tools and send data anywhere." }
-    - { id: c, text: "Internet to web: 443", why: "A public website has to be reachable.", tempting: "It is open to everybody.", when: "Right in no case for a public page." }
-    - { id: d, text: "A missing rule for the canteen menu", why: "It has nothing to do with these systems.", tempting: "Lists are often incomplete.", when: "Right in no case." }
+    - { id: c, text: "Internet to web: 443", why: "Visitors have to reach the website, and it is limited to one port.", tempting: "It is open to the whole internet.", when: "It fits if the server were meant only for employees." }
+    - { id: d, text: "Internet to web: it allows no ping", why: "The missing rule for ping blocks something and permits nothing.", tempting: "Ping is often useful for troubleshooting.", when: "It fits a question about a rule that is missing." }
     - { id: e, text: "The name DMZ in the list", why: "Names do not change what is permitted.", tempting: "The official term is screened subnet.", when: "Right for the vocabulary only." }
   explanation: "A server in the screened subnet is regarded as one that can fall. So ask of every rule: what could an attacker do with it from there? Updates come from one named address."
   clues: ["any", "TWO"]
@@ -93,8 +93,8 @@
   stem: "What helps here, although no signature has matched?"
   choices:
     - { id: a, text: "Loading more signatures", why: "They describe known patterns, and nothing known was found.", tempting: "More signatures find more.", when: "Right for known attacks." }
-    - { id: b, text: "Ignoring it until a signature matches", why: "An unknown attack would continue.", tempting: "Without a match, everything seems fine.", when: "Right in no case." }
-    - { id: c, text: "Switching off DNS", why: "The department could no longer work.", tempting: "The queries would stop.", when: "Right in no case." }
+    - { id: b, text: "Raising the log level of the DNS server", why: "More details do not show by themselves that 31,400 is unusual.", tempting: "More details help with an investigation.", when: "It fits after the deviation has been noticed." }
+    - { id: c, text: "Limiting DNS to 2,100 queries an hour", why: "It would disturb legitimate queries and hide the cause.", tempting: "The number is the usual average.", when: "It fits protection of a DNS server against overload." }
     - { id: d, text: "Comparing with the usual values", correct: true, why: "Fifteen times as many queries are noticeable without knowing the attack." }
   explanation: "Now find the computer that causes the increase, and look at the names: long, random parts below one domain point to a tunnel. A new program with a mistake would also be possible."
   clues: ["average", "31,400", "no signature"]
@@ -109,9 +109,9 @@
   stem: "After the introduction of 802.1X, conference phones in meeting rooms no longer get a connection. They cannot log in themselves. What is the BEST solution?"
   choices:
     - { id: a, text: "Permit them in a narrow segment", correct: true, why: "The weak recognition is balanced by strict limits." }
-    - { id: b, text: "Switch off 802.1X in the entire building", why: "The protection would be lost for thousands of ports.", tempting: "All devices would work.", when: "Right in no case." }
-    - { id: c, text: "Give the phones access to the network of the administrators", why: "Whoever imitates a phone would then be in the most sensitive network.", tempting: "They would have a connection.", when: "Right in no case." }
-    - { id: d, text: "Permit any device in meeting rooms", why: "Visitors sit in exactly these rooms.", tempting: "It would solve the problem.", when: "Right in no case for the internal network." }
+    - { id: b, text: "Switch off 802.1X in the meeting rooms", why: "Guests often sit in exactly these rooms and could then connect anything.", tempting: "The phones would work at once.", when: "It fits a room without a connection to the internal network." }
+    - { id: c, text: "Permit the phones by their MAC address in the employees' network", why: "A MAC address is easily imitated, and the way into the whole network would be open.", tempting: "It is a usual method for devices without a login.", when: "It fits together with a narrow segment." }
+    - { id: d, text: "Give the phones an employee's login", why: "The account would then belong to a device, and its password would be known to many.", tempting: "The phones would then have a login.", when: "It fits devices that support an own certificate." }
   explanation: "This method is called MAC authentication bypass. Addresses can be copied, so the phone segment may reach only the telephone system. When buying new phones, demand support for 802.1X."
   clues: ["cannot log in themselves"]
   misconception: nac-vs-firewall
@@ -142,9 +142,9 @@
   stem: "The web application has to use this database. What is right?"
   choices:
     - { id: a, text: "Set SELinux to permissive permanently", why: "The protection for the whole server would be lost.", tempting: "The error would disappear.", when: "Right for a short examination on a test system." }
-    - { id: b, text: "Run the web server as root", why: "Its label would still be httpd_t, and the damage would be greater.", tempting: "Root may do everything, one thinks.", when: "Right in no case." }
+    - { id: b, text: "Run the web server under the account of the database", why: "It would mix the rights of two services, and SELinux would still decide by the label.", tempting: "The database account has access to its own files.", when: "It fits no design with separate services." }
     - { id: c, text: "Switch on the matching SELinux setting for httpd", correct: true, why: "It permits exactly database connections, and nothing else." }
-    - { id: d, text: "Change the port of the database to 443", why: "It would only deceive the rule and confuse everybody.", tempting: "443 is usually permitted.", when: "Right in no case." }
+    - { id: d, text: "Change the port of the database to one that httpd may already use", why: "It works around the rule and makes the assignment of ports unclear.", tempting: "The log names the port.", when: "It fits a service that has to use another port anyway, with a matching label." }
   explanation: "For many cases, there are ready switches (booleans), here for database connections of the web server. The message tells you everything: who (httpd), what (connect), where (port 5432)."
   clues: ["httpd", "5432", "denied"]
   misconception: selinux-turn-off
@@ -189,10 +189,10 @@
   seconds: 90
   stem: "A filter blocks the page of a new customer: \"Reputation: unknown, domain 6 days old.\" The sales department needs access today. What is the BEST way?"
   choices:
-    - { id: a, text: "Switch off the reputation check for the sales team", why: "They receive the most links from strangers.", tempting: "It is quick and easy.", when: "Right in no case." }
+    - { id: a, text: "Raise the permitted risk level for the sales team", why: "Then all the unknown pages would be open to them, and not only this one.", tempting: "The team does need new customers' pages.", when: "It fits a team that examines unknown pages in a separated environment." }
     - { id: b, text: "Check it, and permit exactly this domain", correct: true, why: "The need is fulfilled without a general hole." }
     - { id: c, text: "Refuse, because unknown always means malicious", why: "New companies have new domains.", tempting: "Caution is right.", when: "Right if the examination confirms the suspicion." }
-    - { id: d, text: "Have the page opened on the managing director's computer", why: "This would be the most valuable target.", tempting: "He has the most rights.", when: "Right in no case." }
+    - { id: d, text: "Send the employee the page as a screenshot from a private phone", why: "It avoids the control, and a form cannot be used in this way.", tempting: "The page would not run on the company's computer.", when: "It fits a page that somebody only wants to look at, opened in a separated environment." }
   explanation: "Examine it in an isolated environment, call the customer on a known number, and set an end date. If such requests are frequent, a clear way with an answer within an hour is worthwhile."
   clues: ["6 days old", "today"]
   misconception: category-vs-reputation
@@ -205,10 +205,10 @@
   seconds: 60
   stem: "A school blocks the category \"Games\". A page with learning games is blocked as well. What does this show about categories?"
   choices:
-    - { id: a, text: "They are always wrong", why: "They are right in most cases, but not in all.", tempting: "Here, the result is annoying.", when: "Right in no case." }
+    - { id: a, text: "They sort by the age of the domain", why: "This is a part of the reputation.", tempting: "Filters do evaluate the age.", when: "It fits the reputation check." }
     - { id: b, text: "They recognize malware reliably", why: "A page about games can be harmless, and a page about gardening infected.", tempting: "Blocking protects.", when: "Right for the category \"malware\" in part." }
     - { id: c, text: "They sort by subject only", correct: true, why: "Exceptions therefore always belong to them." }
-    - { id: d, text: "They make a reputation check unnecessary", why: "Both answer different questions.", tempting: "Both evaluate addresses.", when: "Right in no case." }
+    - { id: d, text: "They sort by the language of the page", why: "The language does not decide about the category.", tempting: "Some filters recognize the language.", when: "It fits a rule for content in certain languages." }
   explanation: "Category: what is it about? Reputation: how trustworthy is it? Give people an easy way of reporting wrong assignments, and have decisions made quickly."
   clues: ["learning games", "category"]
   misconception: category-vs-reputation
@@ -222,9 +222,9 @@
   scenario: "```\n10.7.3.19  query  login.fernhill-support.example   blocked: phishing\n10.7.3.19  query  login.fernhill-support.example   blocked: phishing\n10.7.3.51  query  login.fernhill-support.example   blocked: phishing\n```"
   stem: "What does the DNS filter achieve here, and what remains to be done?"
   choices:
-    - { id: a, text: "Everything is done, because it was blocked successfully", why: "On a private phone, the link works.", tempting: "The word blocked sounds final.", when: "Right in no case." }
+    - { id: a, text: "It has removed the message from the two mailboxes", why: "A DNS filter does not touch any mailboxes.", tempting: "The attack has been stopped here.", when: "It fits an email security system that recalls messages." }
     - { id: b, text: "Both people have lost their passwords", why: "The page was never opened, because it was blocked.", tempting: "They did click on it.", when: "Right if the page had been loaded." }
-    - { id: c, text: "The company's DNS server is infected", why: "It answered correctly and protected people.", tempting: "It appears in the log.", when: "Right in no case." }
+    - { id: c, text: "It has blocked the sender for all the future messages", why: "It blocks the name in the link and not the sender.", tempting: "The name of the domain is known now.", when: "It fits a block list on the email gateway." }
     - { id: d, text: "It protected two people. The message must be removed", correct: true, why: "Two people have clicked, so it is in several mailboxes." }
   explanation: "The filter works before any connection comes about. It delivers a free hint: who clicked, and when? Search the mailboxes for the link, and thank whoever reports it."
   clues: ["blocked: phishing", "two addresses"]
@@ -273,9 +273,9 @@
   stem: "Two servers use TLS. Server A accepts any certificate of the other side. Server B checks name, issuer and validity. What does A lose?"
   choices:
     - { id: a, text: "The encryption of the data", why: "Data is encrypted with both of the servers.", tempting: "The mistake sounds serious.", when: "Right if TLS were switched off." }
-    - { id: b, text: "The speed of the connection", why: "Checking takes hardly any time.", tempting: "Checks cost something.", when: "Right in no case." }
+    - { id: b, text: "The protection against changes to the data on the way", why: "TLS checks integrity with keys, even with the wrong partner.", tempting: "A wrong certificate seems to destroy everything.", when: "It fits a connection without TLS." }
     - { id: c, text: "The proof of identity", correct: true, why: "The connection is encrypted, but possibly to the attacker." }
-    - { id: d, text: "The possibility of using port 443", why: "The port does not depend on checking.", tempting: "TLS often uses 443.", when: "Right in no case." }
+    - { id: d, text: "The possibility of renewing its own certificate", why: "Its own certificate has nothing to do with the check of the other side.", tempting: "The question is about certificates.", when: "It fits a server whose issuer has blocked it." }
   explanation: "\"Ignore certificate errors\" is one of the most frequent and most dangerous settings in programs between servers. Set up your own certificate authority properly in place of switching off the check."
   clues: ["accepts any certificate"]
   misconception: port-equals-security
@@ -289,8 +289,8 @@
   stem: "Since the company has sent its newsletter through a new service, many recipients find it in the spam folder. The SPF record is: \"v=spf1 ip4:203.0.113.5 -all\". What is missing?"
   choices:
     - { id: a, text: "A longer subject line", why: "The length does not decide about SPF.", tempting: "Subjects influence filters.", when: "Right for problems with the content." }
-    - { id: b, text: "The private key of the recipients", why: "Recipients do not need one for this.", tempting: "Keys belong to DKIM.", when: "Right in no case." }
-    - { id: c, text: "A second domain for the managing director", why: "It has nothing to do with the newsletter.", tempting: "Separate domains can help.", when: "Right in no case here." }
+    - { id: b, text: "The DKIM key of the recipients", why: "The sender signs, and the recipient reads the sender's public key.", tempting: "DKIM also influences the spam folder.", when: "A DKIM key of the new service fits as an addition." }
+    - { id: c, text: "A longer list of recipients", why: "The number of recipients does not change the SPF check.", tempting: "Many recipients are part of a newsletter.", when: "It fits a question about the reach of the newsletter." }
     - { id: d, text: "The servers of the new service", correct: true, why: "They are not on the list, and \"-all\" rejects everybody else." }
   explanation: "Add the include statement of the service, set up DKIM with it, and then check the DMARC reports. Think of it before the change next time: who is allowed to send in our name?"
   clues: ["new service", "-all"]
@@ -322,8 +322,8 @@
   choices:
     - { id: a, text: "Remain at p=none forever", why: "Forged messages continue to be delivered.", tempting: "Nothing can go wrong.", when: "Right only during the observation." }
     - { id: b, text: "p=quarantine, and later p=reject", correct: true, why: "The company's own mail passes, so the policy can take effect now." }
-    - { id: c, text: "Delete the SPF record", why: "Then an important basis for the check would be missing.", tempting: "Fewer records are easier.", when: "Right in no case." }
-    - { id: d, text: "Write to the 9,000 senders", why: "The senders are forged or infected computers.", tempting: "They cause the problem.", when: "Right in no case." }
+    - { id: c, text: "p=reject for the reports only", why: "The policy applies to messages and not to reports.", tempting: "\"Reject\" is the final goal.", when: "It fits as the last step, for all the messages." }
+    - { id: d, text: "Add the 9,000 senders to the SPF record", why: "They would then be allowed to send in the company's name.", tempting: "Missing senders are a frequent reason for failures.", when: "It fits an own service that was forgotten." }
   explanation: "p=none only observes. Its purpose is to find forgotten senders of your own. After that, tighten it step by step, and continue to read the reports."
   clues: ["all of its own senders pass", "p=none"]
   misconception: dmarc-stops-all-phishing
@@ -352,9 +352,9 @@
   seconds: 90
   stem: "File integrity monitoring reports 6,000 changes a day, nearly all from updates. Real changes get lost. What improves it MOST?"
   choices:
-    - { id: a, text: "Watching all files on all disks", why: "The number would increase many times over.", tempting: "More sounds more thorough.", when: "Right in no case." }
-    - { id: b, text: "Reading the reports once a year", why: "An attack would be discovered months later.", tempting: "It saves a lot of time.", when: "Right in no case." }
-    - { id: c, text: "Switching it off during updates", why: "Attackers could use exactly this time.", tempting: "The noise comes from updates.", when: "Right in no case without a replacement." }
+    - { id: a, text: "Watching all the files, but only on servers", why: "The updates of the servers would still create most of the messages.", tempting: "Servers are the most important computers.", when: "It fits as a first limit, together with a choice of files." }
+    - { id: b, text: "Sending the reports to a second team as well", why: "Two teams would then be flooded.", tempting: "More people see more.", when: "It fits a small number of important messages." }
+    - { id: c, text: "Accepting all the changes that happen at night", why: "Attackers like to work at night, too.", tempting: "Updates often run at night.", when: "It fits only changes that match an announced maintenance." }
     - { id: d, text: "Watching important files only", correct: true, why: "What fits a change ticket is confirmed automatically." }
   explanation: "Suitable: system programs, configuration, start entries, and the web folder. Not suitable: logs and temporary files. Remember: this tool notices, and does not prevent."
   clues: ["6,000 changes", "nearly all from updates"]
@@ -371,8 +371,8 @@
   choices:
     - { id: a, text: "Talk to him, and offer a secure way", correct: true, why: "The reason is plausible, and the need is real." }
     - { id: b, text: "Dismiss him immediately for theft", why: "Nothing proves an intention to steal.", tempting: "4,212 card numbers are serious.", when: "Right after a proven theft." }
-    - { id: c, text: "Release the message, because he gave a reason", why: "Card data would lie in a private mailbox.", tempting: "He was honest about it.", when: "Right in no case with card data." }
-    - { id: d, text: "Switch off the rule", why: "It did exactly what it was meant to do.", tempting: "It hindered somebody's work.", when: "Right in no case." }
+    - { id: c, text: "Release the message, and log the exception", why: "The card numbers would then lie in a private mailbox.", tempting: "He has given a plausible reason.", when: "It fits data that may leave the company." }
+    - { id: d, text: "Lower the sensitivity of the rule to 5,000 numbers", why: "The next message with 4,000 numbers would pass.", tempting: "The rule stops legitimate work.", when: "It fits a rule that reports single harmless numbers." }
   explanation: "Check quietly whether it happened earlier, or whether he has given notice. And ask why a spreadsheet with full card numbers exists at all: this is the greater finding."
   clues: ["blocked", "work at home"]
   misconception: fim-prevents

@@ -7,9 +7,9 @@
   scenario: "Message 1: the same text to 400,000 addresses.\nMessage 2: written for one project manager, with the name of her current project.\nMessage 3: written for the chief executive, about a confidential purchase."
   stem: "Which terms describe the three messages?"
   choices:
-    - { id: a, text: "Whaling, phishing, spear phishing", why: "The mass message has no chosen target.", tempting: "All three terms are used.", when: "Right in no case." }
+    - { id: a, text: "Phishing, whaling, spear phishing", why: "The second message goes to a project manager and not to the top management.", tempting: "All three terms are right, only their order is not.", when: "It fits if message 2 is for the chief executive and message 3 for a specialist." }
     - { id: b, text: "Smishing, vishing, phishing", why: "These differ by the channel: text message, phone, email.", tempting: "They sound alike.", when: "Right for the question of the channel." }
-    - { id: c, text: "Spam, watering hole, pretexting", why: "No website was infected here, and spam is mainly advertising.", tempting: "All of them are unwanted.", when: "Right in no case." }
+    - { id: c, text: "Spam, business email compromise, pretexting", why: "The messages try to deceive, and no real account of the company is used.", tempting: "Each term appears in connection with mail.", when: "Business email compromise fits an order for payment from a taken-over account." }
     - { id: d, text: "Phishing, spear phishing, whaling", correct: true, why: "From the crowd to a chosen person to a top manager." }
   explanation: "The more personal the message, the better it works, and the more preparation it needs. What is public about projects and trips helps the attackers. Filters recognize mass messages much better than single ones."
   clues: ["400,000", "one project manager", "chief executive"]
@@ -24,9 +24,9 @@
   stem: "Which payment process stops business email compromise MOST reliably?"
   choices:
     - { id: a, text: "New account details are confirmed by phone on a known number", correct: true, why: "A forged or hacked mailbox cannot answer this call." }
-    - { id: b, text: "New account details are accepted if the email has no spelling mistakes", why: "Good language is no proof today.", tempting: "Forgeries used to be clumsy.", when: "Right in no case." }
-    - { id: c, text: "New account details are confirmed by answering the same email", why: "The attacker would answer himself.", tempting: "Asking back is a good idea.", when: "Right in no case." }
-    - { id: d, text: "New account details are accepted only on Mondays", why: "The day does not check anything.", tempting: "Fixed days bring order.", when: "Right in no case." }
+    - { id: b, text: "New account details are accepted if the email comes from the known address", why: "In this fraud, the mailbox of the supplier has often been taken over.", tempting: "The right address seems to prove the sender.", when: "It stops only clumsy forgeries from other addresses." }
+    - { id: c, text: "New account details are confirmed by answering the same email", why: "The answer goes to the attacker, and he confirms everything.", tempting: "It is quick and leaves a written trace.", when: "It fits questions that have nothing to do with money." }
+    - { id: d, text: "New account details are entered by two employees together", why: "Both see the same forged message, so neither notices the fraud.", tempting: "Two people are a good rule for payments.", when: "It fits as an addition after the call has confirmed the details." }
   explanation: "Confirm through a second, known channel, and have a second person release the payment. Write the rule in such a way that nobody has to be brave: \"Without a call back, the system does not permit the change.\""
   clues: ["MOST reliably"]
   misconception: pretext-vs-impersonation
@@ -56,10 +56,10 @@
   scenario: "```\n198.51.100.12:21   vsftpd 2.3.4        (released 2011)\n198.51.100.12:80   Apache 2.2.15       (end of support 2017)\n198.51.100.12:443  nginx 1.27          (current)\n```"
   stem: "Which statement about this server is correct?"
   choices:
-    - { id: a, text: "It is secure, because the newest service runs on port 443", why: "The oldest door decides, and not the newest one.", tempting: "One service is up to date.", when: "Right in no case." }
-    - { id: b, text: "It is secure, because old programs are no longer attacked", why: "Attackers love them, because the gaps are well known.", tempting: "Attackers follow the news.", when: "Right in no case." }
+    - { id: a, text: "It is safe, because the encrypted service is up to date", why: "The two old services can be attacked independently of it.", tempting: "Port 443 is the one that visitors use.", when: "It fits a server on which only port 443 is open." }
+    - { id: b, text: "It needs a new certificate for port 443", why: "Nothing in the scan speaks about the certificate.", tempting: "Certificates belong to port 443.", when: "It fits when the scan reports an expired certificate." }
     - { id: c, text: "Two of the three services no longer get updates", correct: true, why: "Every known gap in them stays open for everybody on the internet." }
-    - { id: d, text: "Only the port numbers have to be changed", why: "The programs behind them would remain the same.", tempting: "Ports are visible from outside.", when: "Right in no case." }
+    - { id: d, text: "It is protected if the version numbers are hidden", why: "The gaps remain, and attackers also try without knowing the version.", tempting: "Less information makes the search harder.", when: "It fits as a small addition after the updates." }
   explanation: "Look for the reason: probably a forgotten old application. Find the owner, move what is needed to current software, close the rest. Version banners make such servers easy to find for attackers and for you."
   clues: ["2011", "end of support 2017"]
   misconception: eol-still-works
@@ -72,9 +72,9 @@
   seconds: 60
   stem: "An employee must send a confidential file from an airport. The open Wi-Fi is the only network besides her phone's mobile connection. What is BEST?"
   choices:
-    - { id: a, text: "Use the open Wi-Fi, because many people are using it", why: "Many users do not make a network trustworthy.", tempting: "Popular things seem safe.", when: "Right in no case." }
-    - { id: b, text: "Ask a stranger to send the file for her", why: "She would give the file to a stranger.", tempting: "He has a connection.", when: "Right in no case." }
-    - { id: c, text: "Rename the file, and then use the open Wi-Fi", why: "The content would be the same.", tempting: "The name reveals nothing any more.", when: "Right in no case." }
+    - { id: a, text: "Use the open Wi-Fi, but open only pages with HTTPS", why: "Many programs send in the background, and a forged network can redirect the first request.", tempting: "HTTPS does protect the content of websites.", when: "It is acceptable for reading public pages." }
+    - { id: b, text: "Ask the airport for the password of its staff network", why: "It is not meant for guests, and it is also a foreign network.", tempting: "A network with a password sounds safer.", when: "It fits an official guest network with its own password for each visitor." }
+    - { id: c, text: "Compress the file with a password, and send the password in the same email", why: "Whoever reads the message has both.", tempting: "The file is then encrypted.", when: "It fits if the password is passed on by another way, such as a call." }
     - { id: d, text: "Use the phone as a hotspot, with the company's VPN", correct: true, why: "The mobile connection belongs to a provider, and the VPN protects the rest." }
   explanation: "Prepare people for this situation: hotspot set up, VPN tested, enough data volume. If only the open network is available, use the VPN from the first second."
   clues: ["confidential", "airport"]
@@ -104,10 +104,10 @@
   seconds: 60
   stem: "Why do forged text messages often succeed better than forged emails?"
   choices:
-    - { id: a, text: "Text messages are always checked for authenticity by the phone company", why: "They are not, and the sender can be forged.", tempting: "People trust their provider.", when: "Right in no case." }
+    - { id: a, text: "Text messages are encrypted from end to end, so nobody can check them", why: "Ordinary text messages are not encrypted from end to end.", tempting: "Some messenger apps do encrypt in this way.", when: "It fits certain messenger apps, where filters cannot see the content." }
     - { id: b, text: "Phones show little of the address, and hardly any filter protects them", correct: true, why: "People also read them quickly, between two other things." }
-    - { id: c, text: "Links in text messages cannot lead to forged pages", why: "They can, exactly like links in emails.", tempting: "Short messages seem simple.", when: "Right in no case." }
-    - { id: d, text: "Text messages can only be sent by people whom one knows", why: "Anybody can send one to any number.", tempting: "Friends often write this way.", when: "Right in no case." }
+    - { id: c, text: "Phones open attachments of text messages by themselves", why: "Normally, the user has to tap a link.", tempting: "Some gaps have worked without a tap.", when: "It fits rare attacks with gaps in the messaging program." }
+    - { id: d, text: "Text messages reach only people who have shared their number publicly", why: "Numbers can be tried one after the other or bought.", tempting: "Many people are careful with their number.", when: "It fits calls to numbers from a public directory." }
   explanation: "Teach one habit: do not use links in text messages, but open the bank's or parcel service's app yourself. Forward suspicious messages to the security team, too, even from private phones used for work."
   clues: ["succeed better"]
   misconception: phishing-only-stupid

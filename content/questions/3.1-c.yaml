@@ -23,8 +23,8 @@
   stem: "A company uses an online program for human resources (SaaS). A former manager still reads personnel files three weeks after leaving. Who made the mistake?"
   choices:
     - { id: a, text: "The provider, because the program runs on its servers", why: "Its servers work as ordered, and the login was valid.", tempting: "The files are stored there.", when: "Right after an attack on the platform." }
-    - { id: b, text: "The manager's internet provider at home", why: "It only transports packets from place to place.", tempting: "He used its line.", when: "Right in no case." }
-    - { id: c, text: "Nobody, because this cannot be avoided with SaaS", why: "Single sign-on and an offboarding checklist prevent it.", tempting: "The program is far away.", when: "Right in no case." }
+    - { id: b, text: "The former manager, because he should have logged out", why: "Whether he acts correctly or not, his access should have ended with his contract.", tempting: "He really acts wrongly.", when: "It fits the question who may be liable for misuse." }
+    - { id: c, text: "The provider's support, because it should have asked after 90 days", why: "The provider does not know who has left.", tempting: "Some providers do report unused accounts.", when: "It fits a contract in which the provider manages the accounts." }
     - { id: d, text: "The company, because it manages the accounts", correct: true, why: "The provider cannot know who has left the customer's company." }
   explanation: "With every service model, accounts and rights are the customer's job. Connect cloud programs with the company's directory, so that one deactivated account closes all the doors."
   clues: ["SaaS", "three weeks after leaving"]
@@ -55,10 +55,10 @@
   seconds: 70
   stem: "A reporting tool by a third party asks for access to a company's cloud account. Which access is BEST?"
   choices:
-    - { id: a, text: "The password of the main account, so that the setup is quick", why: "This opens everything, and nobody can tell who did what.", tempting: "It always works.", when: "Right in no case." }
+    - { id: a, text: "An administrator account of its own, with a second factor", why: "The tool needs only billing data, so administrator rights are far too many.", tempting: "A separate account with a second factor sounds careful.", when: "It fits a person who really administers the account." }
     - { id: b, text: "A role that may only read the billing data", correct: true, why: "The tool gets what it needs, and nothing else." }
-    - { id: c, text: "A role with all the rights, limited to one year", why: "One year with all the rights is more than enough for damage.", tempting: "It ends at some time.", when: "Right in no case." }
-    - { id: d, text: "No limits, because the vendor has a good reputation", why: "A good vendor can be attacked as well.", tempting: "Trust is important.", when: "Right in no case." }
+    - { id: c, text: "A role with all the rights, limited to one year", why: "A year is long, and reading the billing data is enough.", tempting: "A time limit is a good rule.", when: "The time limit fits as an addition to the role with few rights." }
+    - { id: d, text: "The access keys of an employee in accounting", why: "Actions of the tool and of the employee could no longer be told apart.", tempting: "Accounting may see the billing data anyway.", when: "It fits nothing that runs by itself. Use a role for programs." }
   explanation: "Third parties in the cloud: a role of their own, few rights, no shared passwords, logs, and an end date. Before the start, check which permissions the tool really asks for."
   clues: ["reporting tool"]
   misconception: transfer-removes-risk
@@ -71,10 +71,10 @@
   seconds: 70
   stem: "Which advantage does infrastructure as code have for security?"
   choices:
-    - { id: a, text: "Mistakes are impossible, because a machine carries out the text", why: "The machine also carries out a wrong text, on all the servers.", tempting: "Machines do not get tired.", when: "Right in no case." }
-    - { id: b, text: "Nobody needs rights in the cloud any more", why: "The tool itself needs rights, and often a lot of them.", tempting: "People do less by hand.", when: "Right in no case." }
+    - { id: a, text: "Mistakes occur less often, because nobody writes anything by hand", why: "The code is written by people, and a mistake is repeated everywhere.", tempting: "Automation does prevent typing mistakes in repeated work.", when: "It fits the comparison with repeated manual work." }
+    - { id: b, text: "The provider takes over the responsibility for the configuration", why: "The customer writes the code and remains responsible.", tempting: "The provider executes the code.", when: "It fits SaaS for some of the settings." }
     - { id: c, text: "Changes can be reviewed and undone like program code", correct: true, why: "Every server is created from the same checked text." }
-    - { id: d, text: "The code contains all the passwords in one place", why: "This would be a serious mistake.", tempting: "One place is practical.", when: "Right in no case." }
+    - { id: d, text: "Servers no longer need patches, because they are created from code", why: "The code has to name current versions, and somebody has to update them.", tempting: "New servers do begin in a clean state.", when: "It fits only if images are rebuilt regularly." }
   explanation: "The text is the truth: who changed what, when and why is in the history. This makes reviews possible and a rebuild fast. Protect the code and the account of the tool as if they were the servers themselves."
   clues: ["advantage"]
   misconception: iac-needs-no-review
@@ -89,8 +89,8 @@
   stem: "What does this report show?"
   choices:
     - { id: a, text: "The code contains a mistake and opens port 3389", why: "The code permits only port 443.", tempting: "Both states are in the report.", when: "Right if 3389 stood under \"code\"." }
-    - { id: b, text: "The report is out of date and can be ignored", why: "It is from this morning and names a change from Saturday.", tempting: "Reports are often delayed.", when: "Right in no case." }
-    - { id: c, text: "The server was replaced by a new one on Saturday", why: "The change concerns one rule and not the server.", tempting: "Replacement is usual with code.", when: "Right in no case." }
+    - { id: b, text: "The code was changed on Saturday and not rolled out yet", why: "The code still permits only 443, and the change came from the console.", tempting: "Differences also arise when a rollout is missing.", when: "It fits if the code showed 3389 and the server did not." }
+    - { id: c, text: "The server was attacked through port 443", why: "The report names a login at the console and no attack over the web.", tempting: "An open port at night looks like an attack.", when: "It would have to be examined whether the account \"ops-shared\" was stolen." }
     - { id: d, text: "Somebody opened a port by hand, past the code", correct: true, why: "The actual state differs from the approved one, and a shared account hides who it was." }
   explanation: "Drift is the difference between code and reality. Restore the approved state, ask about the reason, and get rid of shared accounts. Good tools do the first step automatically."
   clues: ["code =", "actual ="]
@@ -137,10 +137,10 @@
   seconds: 70
   stem: "Why should a container not run as root?"
   choices:
-    - { id: a, text: "Because root containers need twice as much memory", why: "The user does not influence the memory.", tempting: "Root sounds powerful.", when: "Right in no case." }
-    - { id: b, text: "Because the container could then not be updated any more", why: "Containers are replaced and not updated, whoever runs them.", tempting: "Rights influence updates.", when: "Right in no case." }
+    - { id: a, text: "Because root containers can be started only once", why: "Several copies can run at the same time.", tempting: "Special rights sound like special limits.", when: "It fits a program that locks a file for itself." }
+    - { id: b, text: "Because files that root creates are not saved", why: "Whether files are kept depends on the storage and not on the user.", tempting: "Data in containers does disappear when they are deleted.", when: "It fits the question why containers need a volume." }
     - { id: c, text: "After an escape, the attacker is root on the host", correct: true, why: "All the containers share the kernel of the host." }
-    - { id: d, text: "Because the provider charges a fee for root containers", why: "There is no such fee for containers.", tempting: "Cloud prices are complicated.", when: "Right in no case." }
+    - { id: d, text: "Because the image becomes larger with a root user", why: "The user hardly changes the size of an image.", tempting: "Small images are part of hardening.", when: "It fits unnecessary programs in the image." }
   explanation: "The border between containers is thinner than between virtual machines. A user without special rights, no privileged mode, a read-only file system and few capabilities make an escape much harder."
   clues: ["root", "container"]
   misconception: container-vs-vm
@@ -153,8 +153,8 @@
   seconds: 70
   stem: "A scan finds a serious gap in the base image of 80 running containers. What is the right way?"
   choices:
-    - { id: a, text: "Log in to each of the 80 containers and install the update there", why: "After the next restart, the old image would be back.", tempting: "The gap would be closed quickly.", when: "Right in no case as a lasting solution." }
-    - { id: b, text: "Delete the scan report, because containers live only briefly", why: "New ones start from the same image with the same gap.", tempting: "Short life limits the risk.", when: "Right in no case." }
+    - { id: a, text: "Install the update in the 80 running containers with a script", why: "With the next start, the old image comes back with the gap.", tempting: "A script is quick and reaches all of them.", when: "It fits virtual machines that run for years." }
+    - { id: b, text: "Restart the 80 containers, so that the gap is removed from memory", why: "They start from the same image with the same gap.", tempting: "A restart brings a clean state.", when: "It fits malware that exists only in the memory of a container." }
     - { id: c, text: "Update only the host, because all the containers share it", why: "The libraries inside the containers would remain old.", tempting: "They do share the kernel.", when: "Right for a gap in the kernel." }
     - { id: d, text: "Build a new image, and replace the containers", correct: true, why: "The new state is then the same everywhere and stays after a restart." }
   explanation: "Containers are cattle and not pets: change the image, and replace them. Scan images before they go into the registry, and again regularly, because new gaps become known in old images."
@@ -170,9 +170,9 @@
   stem: "On one physical host, 30 virtual machines run, among them a public test server and the payroll system. What is the MAIN concern?"
   choices:
     - { id: a, text: "A break out of the test server could reach the payroll system", correct: true, why: "Both depend on the same hypervisor." }
-    - { id: b, text: "Virtual machines cannot be backed up as long as they run", why: "They can, for example with snapshots.", tempting: "Running systems change.", when: "Right in no case." }
+    - { id: b, text: "The payroll system slows down whenever the test server is busy", why: "It can happen, but it is not the main concern of security.", tempting: "They do share processor and memory.", when: "It fits a question about performance." }
     - { id: c, text: "The payroll system cannot use its own operating system", why: "Every virtual machine has its own.", tempting: "They share hardware.", when: "Right for containers with regard to the kernel." }
-    - { id: d, text: "The host becomes invisible for every monitoring tool", why: "Hosts can be monitored very well.", tempting: "There are many layers.", when: "Right in no case." }
+    - { id: d, text: "Both need the same version of the operating system", why: "Virtual machines can run different systems.", tempting: "Containers on one host do share the kernel.", when: "It fits containers." }
   explanation: "Do not put systems with very different need for protection on one host. Patch the hypervisor first, limit access to its management, and turn off functions such as shared folders."
   clues: ["public test server", "payroll"]
   misconception: container-vs-vm
@@ -185,10 +185,10 @@
   seconds: 70
   stem: "How do physical isolation and logical segmentation differ?"
   choices:
-    - { id: a, text: "One is always free of charge, and the other always needs expensive licenses", why: "Separate devices usually cost more.", tempting: "Both cause costs.", when: "Right in no case." }
+    - { id: a, text: "One is used for servers, and the other for users' computers", why: "Both can be used for any kind of device.", tempting: "Servers often stand in separate rooms.", when: "It fits a description of zones in a certain company." }
     - { id: b, text: "One uses separate devices and cables, and the other rules on shared devices", correct: true, why: "A wrong setting can open a VLAN border, but not a missing cable." }
-    - { id: c, text: "One protects against viruses, and the other protects only against broken disks", why: "Both limit who can reach whom.", tempting: "Both belong to protection.", when: "Right in no case." }
-    - { id: d, text: "One exists only in the cloud, and the other exists only in offices and factories", why: "In the cloud, too, there are both forms.", tempting: "The cloud works with rules.", when: "Right in no case." }
+    - { id: c, text: "One works at layer 3, and the other at layer 7", why: "Physical isolation is not a matter of layers, and logical segmentation often works at layers 2 and 3.", tempting: "Network terms are often sorted by layers.", when: "It fits the comparison between a router and a proxy." }
+    - { id: d, text: "One protects against outside attackers, and the other against insiders", why: "Both limit whom somebody can reach, no matter who it is.", tempting: "Isolation reminds people of the outside world.", when: "It fits a comparison between a fence and a separation of duties." }
   explanation: "Logical segmentation is flexible and enough for most cases. Physical isolation is chosen where a mistake in the configuration must not have any effect, for example in safety systems."
   clues: ["differ"]
   misconception: airgap-absolute
@@ -202,9 +202,9 @@
   stem: "Data has to get out of an air-gapped plant network into the office, but nothing may ever get in. Which device fits BEST?"
   choices:
     - { id: a, text: "A firewall with a rule that forbids the way back", why: "A mistake or a gap could open the way back.", tempting: "Rules can forbid directions.", when: "Right where a rule is safe enough." }
-    - { id: b, text: "A USB stick that is carried back and forth every day", why: "The stick also brings things in.", tempting: "There is no cable.", when: "Right in no case for this requirement." }
+    - { id: b, text: "An encrypted USB stick that only one employee may use", why: "It is carried in both directions, so it can bring malware into the plant.", tempting: "Encryption and one responsible person sound careful.", when: "It fits rare transfers, if the stick is checked on the way back." }
     - { id: c, text: "A data diode, which transports in only one direction", correct: true, why: "The way back does not exist physically." }
-    - { id: d, text: "A wireless bridge with a very long password", why: "It is a connection in both directions.", tempting: "The password protects the way.", when: "Right in no case." }
+    - { id: d, text: "A VPN tunnel that is opened only for the transfer", why: "A tunnel works in both directions while it is open.", tempting: "A short time reduces the risk.", when: "It fits remote maintenance with approval." }
   explanation: "A diode usually works with light: on one side a sender, on the other side only a receiver. It fits well for measurements that leave a plant. Updates still need their own controlled way."
   clues: ["nothing may ever get in"]
   misconception: airgap-absolute
@@ -217,9 +217,9 @@
   seconds: 70
   stem: "In an SDN, a security team wants to cut off an infected host within seconds, no matter where it is connected. Why is this easier than in a classic network?"
   choices:
-    - { id: a, text: "SDN switches recognize malware by themselves", why: "They follow rules and do not judge programs.", tempting: "Software is involved.", when: "Right in no case." }
-    - { id: b, text: "In an SDN, there are no switches at all any more", why: "The switches still forward the packets.", tempting: "The name suggests it.", when: "Right in no case." }
-    - { id: c, text: "Every host receives its own controller in an SDN", why: "There are only a few central controllers.", tempting: "Control is distributed to the switches.", when: "Right in no case." }
+    - { id: a, text: "Each switch checks the traffic for malware itself", why: "Switches forward according to rules. Recognizing malware is the task of other systems.", tempting: "Modern networks have many security functions.", when: "It fits an intrusion prevention system in the path." }
+    - { id: b, text: "Hosts have no fixed connection in an SDN", why: "They are still connected to a port or an access point.", tempting: "\"Software-defined\" sounds as if there were no hardware.", when: "It fits hosts in a wireless network." }
+    - { id: c, text: "The host receives an agent that switches off its network card", why: "This would be endpoint protection and not SDN.", tempting: "Isolation through an agent is a common function.", when: "It fits endpoint detection and response." }
     - { id: d, text: "One command at the controller reaches every switch", correct: true, why: "Nobody has to log in to single devices and look for the port." }
   explanation: "Control plane: decides centrally. Data plane: forwards locally. Management plane: administrators. The central view is a gift for the defense, and it also makes the controller the most valuable target."
   clues: ["controller", "within seconds"]
@@ -234,9 +234,9 @@
   stem: "A hotel wants smart lamps in 300 rooms. The lamps receive updates for only one year. Which design is BEST?"
   choices:
     - { id: a, text: "An own network without internet, controlled by a local gateway", correct: true, why: "When updates end, the lamps can hardly be reached by strangers." }
-    - { id: b, text: "Direct access to each lamp from the internet, with one password", why: "300 devices without updates would be open to the world.", tempting: "Guests could use an app.", when: "Right in no case." }
-    - { id: c, text: "The same network as the hotel's booking computers", why: "A lamp would become a way to the booking data.", tempting: "It saves equipment.", when: "Right in no case." }
-    - { id: d, text: "Exchange of all the lamps after every single gap", why: "Nobody can pay for this in the long run.", tempting: "Then no gap would remain.", when: "Right in no case." }
+    - { id: b, text: "Access over the manufacturer's cloud, with a strong password for the hotel", why: "After a year, nobody corrects gaps, and the lamps are still connected to the internet.", tempting: "A strong password is part of every good design.", when: "It fits devices that receive updates for a long time." }
+    - { id: c, text: "The guests' Wi-Fi, because it is separated from the booking computers", why: "Every guest could then reach all the lamps.", tempting: "It is a separate network without confidential data.", when: "It fits devices that guests bring themselves." }
+    - { id: d, text: "A contract that obliges the manufacturer to replace hacked lamps", why: "It regulates costs, but does not prevent an attack.", tempting: "A contract is useful when buying.", when: "It fits as an addition for defects." }
   explanation: "Cheap devices often live longer than their support. Separate them, let them talk only to the gateway, and ask before buying: how long are there updates, does it work without the cloud?"
   clues: ["updates for only one year"]
   misconception: scaled-means-protected
@@ -265,10 +265,10 @@
   seconds: 70
   stem: "What is the difference between an embedded system and an RTOS?"
   choices:
-    - { id: a, text: "The one is always connected to the internet, and the other one never", why: "Both exist with and without a connection.", tempting: "Many devices are online today.", when: "Right in no case." }
-    - { id: b, text: "The one is used only in cars, and the other one only in office computers", why: "Office computers have ordinary systems, and embedded ones are everywhere.", tempting: "Cars contain both.", when: "Right in no case." }
+    - { id: a, text: "The one has no operating system, and the other has no hardware", why: "Many embedded systems have an operating system, and an RTOS runs on hardware.", tempting: "Small devices seem to run without a system.", when: "It fits very simple controllers without any operating system." }
+    - { id: b, text: "The one is programmed by the manufacturer, and the other by the user", why: "Both normally come from the manufacturer.", tempting: "Users can change settings of some devices.", when: "It fits the comparison with a normal computer." }
     - { id: c, text: "The one is a computer inside a device, and the other a system with guaranteed response times", correct: true, why: "An airbag controller is an embedded system and often uses an RTOS." }
-    - { id: d, text: "The one can be patched every hour, and the other one patches itself", why: "Both are hard to patch in practice.", tempting: "Both contain software.", when: "Right in no case." }
+    - { id: d, text: "The one is part of a plant, and the other is part of an office", why: "Both occur in cars, medical devices and plants.", tempting: "Real-time systems are well known from industry.", when: "It fits the comparison between SCADA and office IT." }
   explanation: "Embedded: built in, one task, little power. RTOS: the answer comes within a fixed time, always. For security, this means: little room for protection software, long life, updates only with tests."
   clues: ["difference"]
   misconception: airgap-absolute
@@ -281,9 +281,9 @@
   seconds: 90
   stem: "One server is available 95% of the time. A second, independent one is added, and one of them is enough. What is the combined availability?"
   choices:
-    - { id: a, text: "190%", why: "More than 100% availability is impossible.", tempting: "Both values were added.", when: "Right in no case." }
+    - { id: a, text: "95%", why: "The second server would then bring nothing, although it takes over when the first one fails.", tempting: "Each of the two still has 95%.", when: "It fits two servers that always fail together." }
     - { id: b, text: "90.25%", why: "This is the probability that both run at the same time.", tempting: "0.95 × 0.95 was calculated.", when: "Right if both servers were needed." }
-    - { id: c, text: "97.5%", why: "Here the gap of 5% was simply halved.", tempting: "Two servers sound like half the risk.", when: "Right in no case." }
+    - { id: c, text: "97.5%", why: "Half of the missing 5% is a guess. The probabilities of failure have to be multiplied.", tempting: "Two servers seem to halve the failure.", when: "It is the average of 95% and 100%, which answers no question here." }
     - { id: d, text: "99.75%", correct: true, why: "Both fail at the same time with 0.05 × 0.05 = 0.0025." }
   explanation: "Multiply the probabilities of failure, and subtract the result from 1. This applies only if the two really fail independently: not the same power line, not the same faulty update."
   clues: ["one of them is enough", "independent"]
@@ -365,8 +365,8 @@
   stem: "A manufacturer publishes updates only twice a year. A serious gap in the product becomes known two weeks after the last update. What does this mean for the architecture?"
   choices:
     - { id: a, text: "The product needs protection in front of it for several months", correct: true, why: "Examples are a separate zone, a filter for this gap, and few connections." }
-    - { id: b, text: "Nothing, because the next update will certainly come at some time", why: "Until then, the gap is open and known.", tempting: "Updates are promised.", when: "Right in no case." }
-    - { id: c, text: "The product has to be connected directly to the internet to receive updates faster", why: "This makes the attack easier, and no update exists.", tempting: "Updates come from the internet.", when: "Right in no case." }
+    - { id: b, text: "The product has to be replaced within two weeks", why: "It may be the right decision in the long run, but it takes longer and is not possible for every device.", tempting: "Getting rid of the gap completely sounds best.", when: "It fits if there is no way to shield it, and a replacement is ready." }
+    - { id: c, text: "The product needs a longer maintenance window", why: "There is no update that could be installed in the window.", tempting: "Updates need time.", when: "It fits when the update exists and takes very long." }
     - { id: d, text: "The company has to write the missing update itself", why: "It has neither the source code nor the right to do so.", tempting: "Somebody has to close the gap.", when: "Right for software of one's own." }
   explanation: "Ask before buying: how often, how fast and for how long are there updates? The rarer the updates, the more protection has to be around the product. Put this into the comparison of offers."
   clues: ["only twice a year"]
@@ -396,8 +396,8 @@
   seconds: 70
   stem: "Sensors on trees measure humidity and have to run for five years on one battery. Which security design fits?"
   choices:
-    - { id: a, text: "A full virus scanner in each of the sensors", why: "The battery would be empty after days.", tempting: "Every computer needs protection.", when: "Right in no case." }
-    - { id: b, text: "No protection at all, because humidity is not a secret", why: "Forged values could trigger watering or alarms.", tempting: "The data seems worthless.", when: "Right in no case." }
+    - { id: a, text: "The same certificates and logs as on the servers", why: "The calculations and the transmission would empty the battery early.", tempting: "One standard for all the devices is easy to manage.", when: "It fits devices with a power supply." }
+    - { id: b, text: "No encryption, but a very low transmission power", why: "False values could still be sent to the gateway from nearby.", tempting: "A short range does limit who can listen.", when: "It fits as an addition to encryption." }
     - { id: c, text: "Light encryption in the sensor, and the heavy checks in the gateway", correct: true, why: "The weak device does the minimum, and the strong one does the rest." }
     - { id: d, text: "Daily updates of several megabytes for each sensor", why: "The radio would use the battery up quickly.", tempting: "Updates are important.", when: "Right for devices with a power supply." }
   explanation: "Compute and power limit what a device can do. Then choose methods for small devices, sign the values, and place filtering and monitoring where there is enough power."
@@ -412,9 +412,9 @@
   seconds: 70
   stem: "A company moves its shop to a provider that promises to pay for failures. What does the company still need?"
   choices:
-    - { id: a, text: "Nothing, because the provider now carries every risk", why: "It carries a part of the financial one, up to the limit in the contract.", tempting: "The contract mentions payments.", when: "Right in no case." }
-    - { id: b, text: "A second contract with the same provider", why: "It would fail together with the first one.", tempting: "Two contracts sound safer.", when: "Right in no case." }
-    - { id: c, text: "A lawyer in place of the IT department", why: "A lawsuit does not bring the shop back.", tempting: "Contracts are a legal matter.", when: "Right in no case." }
+    - { id: a, text: "A higher refund in the contract", why: "Money comes afterwards. The shop still has to go on when the provider fails.", tempting: "The refund seems too small.", when: "It fits the negotiation about the contract." }
+    - { id: b, text: "A daily report of the provider about its availability", why: "Reports show the past and replace no plan.", tempting: "Checking the provider is a duty of the customer.", when: "It fits as a part of monitoring the contract." }
+    - { id: c, text: "An insurance against failures instead of a plan", why: "Insurance pays, but does not bring the shop back online.", tempting: "Insurance is another way to transfer risk.", when: "It fits as an addition to the plan." }
     - { id: d, text: "A plan for the time when the provider fails", correct: true, why: "Money comes later, and customers want to buy today." }
   explanation: "Transfer moves costs and work, and not the consequences for your customers. Keep an export of the data, a message for customers, and a way to run without the provider for some time."
   clues: ["promises to pay"]

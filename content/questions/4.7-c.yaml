@@ -7,9 +7,9 @@
   scenario: "```\n06:00 sync: HR file read, 0 employees found\n06:00 sync: 1,412 accounts not in HR file -> disable\n06:01 1,412 accounts disabled\n```"
   stem: "Which safeguard was missing in this script?"
   choices:
-    - { id: a, text: "A faster server, so that the accounts are disabled sooner", why: "The damage would have happened even faster.", tempting: "It took one minute.", when: "Right in no case." }
+    - { id: a, text: "A second reading of the file one minute later", why: "It might have shown the same empty file.", tempting: "A temporary error can disappear.", when: "It fits a short network problem, as an addition." }
     - { id: b, text: "A stop when an unusually large number of accounts is affected", correct: true, why: "An empty file should have been a reason to ask, and not to disable everybody." }
-    - { id: c, text: "A second script that disables the accounts in the evening", why: "The mistake would only happen later.", tempting: "At night, nobody is disturbed.", when: "Right in no case." }
+    - { id: c, text: "A log entry for each disabled account", why: "It helps with the repair, but does not stop the script.", tempting: "Logs are important for every automation.", when: "It fits the restoration afterwards." }
     - { id: d, text: "A longer password for the account of the script", why: "The script did what it was told.", tempting: "Scripts have many rights.", when: "Right against theft of the account." }
   explanation: "Automation repeats mistakes at machine speed. Build in limits: \"not more than 2% of the accounts per run\", a check whether the input is plausible, a dry run, and a quick way back."
   clues: ["0 employees found"]
@@ -23,10 +23,10 @@
   seconds: 70
   stem: "What distinguishes a guard rail from an approval gate?"
   choices:
-    - { id: a, text: "A guard rail applies to people only, and a gate applies to computers only and never to anybody else", why: "Both can apply to people and programs.", tempting: "Rails and gates are for traffic.", when: "Right in no case." }
-    - { id: b, text: "A guard rail is only a recommendation, and a gate is a law that has been passed by a parliament", why: "A guard rail really stops forbidden actions.", tempting: "One sounds softer than the other.", when: "Right in no case." }
+    - { id: a, text: "A guard rail applies to people, and a gate applies to programs", why: "Both of them can apply to people and to programs.", tempting: "Words from traffic suggest people.", when: "It fits single examples only." }
+    - { id: b, text: "A guard rail is a recommendation, and a gate is a rule", why: "A technical guard rail is enforced, too.", tempting: "A guideline is really only a recommendation.", when: "It fits the difference between a guideline and a policy." }
     - { id: c, text: "A guard rail allows free movement within limits, and a gate stops everybody until somebody decides", correct: true, why: "One works all the time and automatically, and the other one costs waiting time." }
-    - { id: d, text: "A guard rail works only at night, and a gate works only on working days during office hours", why: "Guard rails work around the clock.", tempting: "People approve during the day.", when: "Right in no case." }
+    - { id: d, text: "A guard rail works before the change, and a gate works after it", why: "A gate works before the change.", tempting: "Both are controls in the process.", when: "It fits a preventive and a detective control." }
   explanation: "Use rails for what can be described clearly (\"no public storage\"), and gates for what needs judgment (\"new connection to a partner\"). Many rails and few gates make teams fast and safe."
   clues: ["distinguishes"]
   misconception: guard-rail-vs-gate
@@ -39,9 +39,9 @@
   seconds: 80
   stem: "New employees receive their groups automatically by department. Since a reorganization, \"Sales\" has been called \"Customer Success\" in the HR system. New salespeople have no access. What is the cause?"
   choices:
-    - { id: a, text: "The new employees have chosen weak passwords", why: "Passwords do not influence the membership in groups.", tempting: "They cannot work.", when: "Right in no case." }
-    - { id: b, text: "The old employees have used up all the places in the group", why: "Groups in a directory have no such limit.", tempting: "The old ones still have access.", when: "Right in no case." }
-    - { id: c, text: "The network is too slow for the additional employees", why: "Then others would be affected as well.", tempting: "New people cause load.", when: "Right in no case." }
+    - { id: a, text: "The synchronization runs only once a day", why: "Then access would arrive on the next day.", tempting: "New employees often have to wait.", when: "It fits if the access is missing only on the first day." }
+    - { id: b, text: "The group has reached its maximum size", why: "It would lead to an error message and would not depend on the name.", tempting: "Some systems do limit groups.", when: "It fits an error message about the size." }
+    - { id: c, text: "The new employees have not logged in yet", why: "Groups are assigned without a login.", tempting: "Some accounts are activated by the first login.", when: "It fits an account that is not active." }
     - { id: d, text: "The rule in the automation still looks for the old name", correct: true, why: "Nobody adapted the rule when the department was renamed." }
   explanation: "Automation depends on names and formats from other systems. Put it on the list of stakeholders for changes. A test that creates an invented employee every day would have noticed it at once."
   clues: ["Since a reorganization"]
@@ -56,9 +56,9 @@
   stem: "Critical alerts create tickets, and on weekends nobody sees them before Monday. Which automation solves this BEST?"
   choices:
     - { id: a, text: "If nobody accepts the ticket within 15 minutes, the next person is called", correct: true, why: "Escalation makes sure that somebody really reacts." }
-    - { id: b, text: "Every ticket is sent to all the 600 employees by email", why: "Everybody thinks that somebody else will do it.", tempting: "Somebody will read it.", when: "Right in no case." }
-    - { id: c, text: "Tickets are closed automatically on Sunday evening", why: "The problems would remain, and only the list would be empty.", tempting: "Monday would begin quietly.", when: "Right in no case." }
-    - { id: d, text: "Alerts are switched off from Friday to Monday", why: "Attackers like weekends especially.", tempting: "Nobody is disturbed.", when: "Right in no case." }
+    - { id: b, text: "Every ticket is sent to the whole security team by email", why: "Emails are not read at night and on weekends.", tempting: "Many people would know about it.", when: "It fits as information, in addition to the call." }
+    - { id: c, text: "Tickets get a red mark on Monday morning", why: "The ticket would still lie there until Monday.", tempting: "A mark makes them easy to find.", when: "It fits the order of the work during the week." }
+    - { id: d, text: "Critical alerts are collected in one daily report", why: "A report does not wake anybody.", tempting: "It would give a clear overview.", when: "It fits alerts of low priority." }
   explanation: "Alert, ticket, acceptance, escalation: each step has a time limit. Test the chain once a month with an invented alert, including the phone numbers. An outdated list of numbers is a frequent weakness."
   clues: ["on weekends nobody"]
   misconception: full-auto-response
@@ -88,10 +88,10 @@
   seconds: 70
   stem: "A script needs access to the ticket system. How should this access be set up?"
   choices:
-    - { id: a, text: "The personal account of the administrator who wrote the script", why: "It has more rights than necessary, and ends when he leaves.", tempting: "It works at once.", when: "Right in no case." }
-    - { id: b, text: "The access key as a comment in the first line of the script", why: "Everybody who reads the script has the key.", tempting: "It is always at hand.", when: "Right in no case." }
+    - { id: a, text: "The account of the administrator who wrote it, with a long password", why: "The script would stop when he leaves, and its actions would look like his.", tempting: "A long password is a good protection.", when: "It fits his own work with the system." }
+    - { id: b, text: "A key in a file next to the script, readable by all the administrators", why: "The key would spread with every copy.", tempting: "It is not in the script itself.", when: "It fits a test system without real data." }
     - { id: c, text: "An own account with only the necessary rights, and its secret in a vault", correct: true, why: "If the script is stolen or replaced, only this access has to be changed." }
-    - { id: d, text: "No login at all, because it is only an internal script", why: "Then everybody could change tickets.", tempting: "Internal systems seem safe.", when: "Right in no case." }
+    - { id: d, text: "No login, because only internal computers can reach the system", why: "Every internal computer could then change tickets.", tempting: "The network does limit access.", when: "It fits a page with information that everybody may read." }
   explanation: "Every integration is a user: identity, rights, secret, expiry, log. Ask for each one: what could somebody do with it, and how do we notice misuse?"
   clues: ["script needs access"]
   misconception: api-key-in-code
@@ -121,9 +121,9 @@
   stem: "A script for backups was written six years ago in a language version that nobody supports any more. It still works. What is the BEST decision?"
   choices:
     - { id: a, text: "Plan its replacement now, while it still works", correct: true, why: "Debt is cheapest to pay back when nothing is on fire." }
-    - { id: b, text: "Leave it alone, because it has worked for six years", why: "The next system update can break it, and nobody could repair it quickly.", tempting: "Working things should not be touched.", when: "Right in no case as a lasting decision." }
-    - { id: c, text: "Never install system updates again, to protect the script", why: "One old script would then hold back the security of the whole server.", tempting: "It would go on working.", when: "Right in no case." }
-    - { id: d, text: "Copy it to ten more servers, so that it cannot be lost", why: "The debt would be ten times as large.", tempting: "Copies protect against loss.", when: "Right in no case." }
+    - { id: b, text: "Leave it alone, and check once a month whether it still works", why: "It will stop at some time, and gaps in the old language remain open.", tempting: "A check is better than nothing.", when: "It fits the time until the replacement is ready." }
+    - { id: c, text: "Freeze the server, so that no update can disturb it", why: "The server would collect gaps year after year.", tempting: "Updates could break the script.", when: "It fits a short time with a separated server." }
+    - { id: d, text: "Put it on a second server as a reserve", why: "The second server would have the same old language version.", tempting: "Redundancy helps against failures.", when: "It fits the failure of a computer." }
   explanation: "Automation is software: owner, version control, tests, documentation, updates. Enter scripts in the inventory, with the question \"who can change this tomorrow?\""
   clues: ["nobody supports"]
   misconception: script-is-done
@@ -139,7 +139,7 @@
     - { id: a, text: "After about 9 months", why: "Here the maintenance was forgotten.", tempting: "$18,000 ÷ $24,000 = 0.75 years.", when: "Right without any maintenance." }
     - { id: b, text: "After about 11 months", correct: true, why: "10 × 50 × 48 = $24,000 a year, minus $4,000 is $20,000. $18,000 ÷ $20,000 = 0.9 years." }
     - { id: c, text: "After about 4.5 years", why: "Here the building costs were divided by the maintenance.", tempting: "Both numbers are in the text.", when: "Right in no case." }
-    - { id: d, text: "Never, because automation always costs more than it saves", why: "The calculation shows the opposite.", tempting: "Projects often become more expensive.", when: "Right in no case as a general rule." }
+    - { id: d, text: "After about 13 months", why: "The maintenance is counted twice here: in the costs and in the yearly savings.", tempting: "($18,000 + $4,000) ÷ $20,000 = 1.1 years.", when: "It fits if another $4,000 had to be paid once at the beginning." }
   explanation: "Include building, maintenance, training and the plan for a failure. If all the processes run through the automation, somebody still has to be able to do the most important ones by hand."
   clues: ["$18,000", "$4,000 a year", "10 hours a week"]
   misconception: script-is-done

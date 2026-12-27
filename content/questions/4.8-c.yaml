@@ -39,8 +39,8 @@
   stem: "An attacker is in the network and does not know that he has been discovered. The team has found two of his accounts, and suspects more. What is the BEST way?"
   choices:
     - { id: a, text: "Block the first account at once, and look for the others next week", why: "He would notice it and change his methods.", tempting: "Quick action is usually right.", when: "Right if he is destroying data at this moment." }
-    - { id: b, text: "Send him a message that he has been discovered", why: "He would destroy traces and perhaps systems.", tempting: "He might give up.", when: "Right in no case." }
-    - { id: c, text: "Watch him for some months, in order to learn as much as possible", why: "The damage would grow every day.", tempting: "Knowledge is valuable.", when: "Right in no case for so long." }
+    - { id: b, text: "Reset the passwords of all the employees at once, without preparation", why: "The attacker would be warned and could use other ways.", tempting: "It would close many accounts.", when: "It fits as a part of the agreed common step." }
+    - { id: c, text: "Watch him until every one of his accounts is known", why: "He could steal or destroy data in the meantime, and nobody knows when the list is complete.", tempting: "More knowledge makes the removal easier.", when: "It fits a short, limited time with a clear limit for stopping." }
     - { id: d, text: "Collect evidence quickly, and then close all the ways at one agreed time", correct: true, why: "If only two are closed, he will use the others and hide better." }
   explanation: "The decision depends on the danger: destruction or theft that is happening now calls for immediate action. A quiet attacker with several ways in calls for a short, complete preparation."
   clues: ["suspects more", "does not know"]
@@ -55,9 +55,9 @@
   stem: "Which pair assigns the activities correctly?"
   choices:
     - { id: a, text: "Closing the gap: eradication. Putting the server back with close monitoring: recovery", correct: true, why: "First the cause disappears, and then the work returns." }
-    - { id: b, text: "Closing the gap: recovery. Putting the server back with close monitoring: detection", why: "Detection was at the beginning.", tempting: "Monitoring sounds like detection.", when: "Right in no case." }
-    - { id: c, text: "Closing the gap: preparation. Putting the server back with close monitoring: containment", why: "Containment limits the spread and does not bring back systems.", tempting: "A closed gap prevents the next attack.", when: "Right in no case." }
-    - { id: d, text: "Closing the gap: containment. Putting the server back with close monitoring: eradication", why: "Both are one step too early here.", tempting: "The order is right.", when: "Right in no case." }
+    - { id: b, text: "Closing the gap: containment. Putting the server back with close monitoring: recovery", why: "Containment stops the spread. Closing the gap removes the cause.", tempting: "The second half is right.", when: "It fits if the server is only separated from the network at first." }
+    - { id: c, text: "Closing the gap: eradication. Putting the server back with close monitoring: lessons learned", why: "Lessons learned is the meeting afterwards.", tempting: "The first half is right.", when: "It fits writing down what should be improved." }
+    - { id: d, text: "Closing the gap: recovery. Putting the server back with close monitoring: detection", why: "Monitoring belongs to detection in general, but here a system returns to operation.", tempting: "Monitoring does discover attacks.", when: "It fits an ordinary day without an incident." }
   explanation: "Eradication: malware, accounts, back doors and gaps disappear. Recovery: restore, test, put into operation step by step, and watch closely, because attackers like to come back."
   clues: ["Closing the gap", "back"]
   misconception: recovery-is-end
@@ -70,10 +70,10 @@
   seconds: 70
   stem: "The meeting after an incident has produced a list of nine improvements. What has to happen so that it is not forgotten?"
   choices:
-    - { id: a, text: "The list is read aloud at the next summer party", why: "Entertainment does not implement any measure.", tempting: "Many people would hear it.", when: "Right in no case." }
+    - { id: a, text: "The list is attached to the report", why: "Nobody feels responsible for an attachment.", tempting: "It would at least be documented.", when: "It fits as a record, in addition to owners and dates." }
     - { id: b, text: "Each point gets an owner and a date, and somebody checks it", correct: true, why: "Without this, the same list will be written after the next incident." }
     - { id: c, text: "The list is kept secret, because it shows weaknesses", why: "The people who have to correct them must know them.", tempting: "Weaknesses are sensitive.", when: "Right toward outsiders." }
-    - { id: d, text: "The person who made the mistake has to do all nine points", why: "Most of the points concern processes and not one person.", tempting: "He knows the case best.", when: "Right in no case." }
+    - { id: d, text: "The security team takes over all the nine points", why: "Some of them belong to other departments, and nine points at once remain undone.", tempting: "The team knows the subject.", when: "It fits the points that lie in its area." }
   explanation: "Lessons learned within two weeks, without blame, with facts: what happened when, what went well, what delayed us? Then update the plan, the playbooks and the training, and test the changes."
   clues: ["not forgotten"]
   misconception: lessons-learned-blame
@@ -121,8 +121,8 @@
   choices:
     - { id: a, text: "A testable assumption, and the data to check it", correct: true, why: "For example: \"Attackers use remote access tools that we do not use ourselves.\"" }
     - { id: b, text: "An alarm from the SIEM that they can follow", why: "This would be an ordinary investigation.", tempting: "Alarms show where something happens.", when: "Right for the analysis of an incident." }
-    - { id: c, text: "A list of employees who seem suspicious to them", why: "This would be spying on colleagues without a reason.", tempting: "Insiders exist.", when: "Right in no case." }
-    - { id: d, text: "A tool that finds all the attackers automatically", why: "There is no such tool, and hunting is made for what tools overlook.", tempting: "Tools save time.", when: "Right in no case." }
+    - { id: c, text: "A list of the newest attacks from the news", why: "News gives ideas, but an assumption about the own network and data are needed.", tempting: "Current attacks are a good source.", when: "It fits as a source for an assumption." }
+    - { id: d, text: "A penetration test, so that there is something to find", why: "A hunt looks for real attackers.", tempting: "It would show whether the hunt works.", when: "It fits an exercise for the two analysts." }
   explanation: "Hunting: assumption, data, search, result, new rule. Even without a hit, it is worthwhile: missing logs and forgotten systems come to light, and a good search becomes a permanent rule."
   clues: ["begin with threat hunting"]
   misconception: hunting-waits-for-alert
@@ -136,10 +136,10 @@
   scenario: "Paper 1: \"Do not delete any mails about project Lumen until further notice.\"\nPaper 2: \"Please deliver all mails about project Lumen from 2024 as searchable files.\"\nPaper 3: \"Mar 3, 10:20: disk 7 handed over from Baker to Osei, seal intact.\""
   stem: "What are the three papers?"
   choices:
-    - { id: a, text: "E-discovery, legal hold, chain of custody", why: "The first one forbids deletion, and the second one asks for delivery.", tempting: "The third one is right.", when: "Right in no case." }
+    - { id: a, text: "Legal hold, chain of custody, e-discovery", why: "Paper 2 asks for a delivery, and paper 3 records a handover.", tempting: "The first one is right.", when: "It fits if papers 2 and 3 were exchanged." }
     - { id: b, text: "Legal hold, e-discovery, chain of custody", correct: true, why: "Keep, find and deliver, prove who had it." }
-    - { id: c, text: "Chain of custody, e-discovery, legal hold", why: "The first one mentions no handover.", tempting: "The second one is right.", when: "Right in no case." }
-    - { id: d, text: "Legal hold, chain of custody, e-discovery", why: "The second one asks for mails, and the third one records a handover.", tempting: "The first one is right.", when: "Right in no case." }
+    - { id: c, text: "Data retention policy, e-discovery, chain of custody", why: "A retention policy applies permanently, and paper 1 concerns one project until further notice.", tempting: "Both decide about deletion.", when: "It fits a rule such as \"Mails are kept for three years.\"" }
+    - { id: d, text: "E-discovery, legal hold, chain of custody", why: "Paper 1 forbids deletion, and paper 2 asks for a delivery.", tempting: "The third one is right.", when: "It fits if papers 1 and 2 were exchanged." }
   explanation: "Hold = nothing disappears. E-discovery = search, sort and hand over electronic documents. Chain of custody = a gapless list of who had a piece of evidence, when, and what for."
   clues: ["Do not delete", "deliver", "handed over"]
   misconception: legal-hold-vs-custody
@@ -170,8 +170,8 @@
   stem: "For whom should a forensic report be understandable?"
   choices:
     - { id: a, text: "Only for the investigator who wrote it", why: "He will have to explain it to others.", tempting: "He knows the details.", when: "Right for his private notes." }
-    - { id: b, text: "Only for the manufacturer of the forensic tool", why: "The manufacturer does not decide on the case.", tempting: "The tool is mentioned in it.", when: "Right in no case." }
-    - { id: c, text: "For nobody, because the evidence speaks for itself", why: "Hash values and log lines do not speak to a layperson.", tempting: "Evidence is objective.", when: "Right in no case." }
+    - { id: b, text: "For the technicians of the opposing party, because they will check it", why: "They will check it, but others decide.", tempting: "They look for mistakes.", when: "It fits the technical appendix." }
+    - { id: c, text: "For the management of the company, so without any technical details", why: "Without details, nobody could check the findings.", tempting: "The management often gives the order.", when: "It fits the summary at the beginning." }
     - { id: d, text: "For a judge who does not know any technology", correct: true, why: "He decides on the basis of it, so facts, methods and terms must be explained." }
   explanation: "Structure: question, material, method, facts, conclusions, limits. Separate what was seen from what is concluded. Somebody else must be able to reach the same facts with the same method."
   clues: ["understandable"]
@@ -188,8 +188,8 @@
   choices:
     - { id: a, text: "Cut the network connection, and keep the laptop switched on", correct: true, why: "The remote person can no longer delete anything, and memory and the open disk are kept." }
     - { id: b, text: "Switch the laptop off, and put it into an evidence bag", why: "The disk would be locked, and the memory would be lost.", tempting: "Bags belong to evidence.", when: "Right for a laptop that is already off." }
-    - { id: c, text: "Read the chat, and answer in the name of the user", why: "This changes evidence and can be forbidden.", tempting: "The chat could explain a lot.", when: "Right in no case." }
-    - { id: d, text: "Start a virus scan on the laptop", why: "It changes thousands of files and times.", tempting: "Malware could be there.", when: "Right in no case on the original." }
+    - { id: c, text: "Copy the open documents to a USB stick, and leave the connection open", why: "The remote connection could still delete data.", tempting: "The content is accessible right now.", when: "It fits securing data after the connection has been cut." }
+    - { id: d, text: "Wait until the user comes back, and ask for the password", why: "In the meantime, the connection could be used, or the laptop could lock itself.", tempting: "The password would be helpful.", when: "It fits a laptop that is locked and not connected." }
   explanation: "Order of volatility: memory, connections, running programs, disk, backups. Photograph the screen, note the time, capture the memory. The laptop must not fall asleep, so connect it to power."
   clues: ["unlocked", "remote connection"]
   misconception: pull-the-plug-first
@@ -204,8 +204,8 @@
   choices:
     - { id: a, text: "A forensics course of several weeks for the reception", why: "She does not need to examine any disks.", tempting: "More knowledge is better.", when: "Right for investigators." }
     - { id: b, text: "A short one for all the employees: what is suspicious, and which number to call", correct: true, why: "Everybody can be the first to notice something." }
-    - { id: c, text: "A programming course for the management", why: "It has nothing to do with reporting.", tempting: "Management should understand technology.", when: "Right in no case." }
-    - { id: d, text: "No training, because the reception does not belong to IT", why: "Attackers often come through the front door.", tempting: "Incidents seem to be an IT subject.", when: "Right in no case." }
+    - { id: c, text: "A crisis exercise for the management", why: "It is useful, but the reception would still not know whom to call.", tempting: "Exercises are a part of preparation.", when: "It fits decisions during a large incident." }
+    - { id: d, text: "A phishing test for the IT department", why: "The first sign was noticed at the reception.", tempting: "IT is often in the focus of attackers.", when: "It fits administrators with wide rights." }
   explanation: "Training by role: everybody reports, the service desk sorts, the team examines, management decides. The number belongs on the back of the badge, because nobody looks for it in an emergency."
   clues: ["did not know whom to call"]
   misconception: tabletop-vs-simulation

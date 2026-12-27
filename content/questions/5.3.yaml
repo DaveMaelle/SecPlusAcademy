@@ -58,8 +58,8 @@
   stem: "Which statement is correct?"
   choices:
     - { id: a, text: "Both reports are equally independent", why: "A's report comes from his own staff.", tempting: "Both contain findings.", when: "It is right if both came from outside." }
-    - { id: b, text: "Internal reports are always worthless", why: "They are often detailed and show how mistakes are handled.", tempting: "They come from the company itself.", when: "It is not right in this general form." }
-    - { id: c, text: "Only A's report may be used in a contract", why: "There is no such rule for contracts.", tempting: "It is closer to daily work.", when: "It is not right." }
+    - { id: b, text: "A's report is worth more, because the department knows the company best", why: "Knowledge is an advantage, but independence is missing.", tempting: "Insiders find a lot.", when: "It fits the search for improvements inside a company." }
+    - { id: c, text: "B's report is always newer", why: "The age depends on the date and not on the author.", tempting: "External audits often take place every year.", when: "It fits a comparison of the dates." }
     - { id: d, text: "B is more independent, A can be detailed", correct: true, why: "Both are useful, with different weight." }
   explanation: "With internal audits, look at whether findings have a name and a date and are completed. A company that finds and corrects mistakes is more credible than one that never has any."
   clues: ["'own audit department'", "'accounting firm'"]
@@ -140,10 +140,10 @@
   scenario: "The purchasing manager notices that one of the three bidders belongs to his sister."
   stem: "What is the BEST way of acting?"
   choices:
-    - { id: a, text: "Say nothing, and choose the best offer", why: "If it becomes known, every decision looks like a favor.", tempting: "He may decide fairly.", when: "It is not right, because it is concealed." }
+    - { id: a, text: "Compare the offers especially carefully, and decide alone", why: "Even a careful decision would look biased, as long as nobody knows.", tempting: "The best offer should win.", when: "It fits a person without any connection." }
     - { id: b, text: "Disclose it, and let somebody else decide", correct: true, why: "The best offer can then still win." }
     - { id: c, text: "Exclude the sister's company without a reason", why: "Her company could have the best offer.", tempting: "It would avoid the appearance of a favor.", when: "It is right only if a rule demands it." }
-    - { id: d, text: "Resign immediately", why: "A conflict of interest is not misconduct.", tempting: "He takes the matter seriously.", when: "It is not right." }
+    - { id: d, text: "Ask his sister for a better price", why: "It would make the conflict worse.", tempting: "The company would save money.", when: "It fits no case with a personal relationship." }
   explanation: "A conflict of interest is a situation and not yet an offense. It becomes one if it is concealed. The decision and its reasons are documented."
   clues: ["'his sister'"]
   misconception: conflict-is-guilt
@@ -158,9 +158,9 @@
   stem: "Which statement is correct?"
   choices:
     - { id: a, text: "B is better, because 99.99% is more than 99.9%", why: "The weekend does not count with B at all.", tempting: "The number is indeed higher.", when: "It is right if weekends do not matter." }
-    - { id: b, text: "Both promises are the same", why: "The period and the days counted differ.", tempting: "Both sound like high availability.", when: "It is not right." }
+    - { id: b, text: "Both are the same, because both promise at least 99.9%", why: "They differ in the period and in the hours that count.", tempting: "Both start with 99.9.", when: "It fits a comparison without looking at the details." }
     - { id: c, text: "A, because it covers weekends", correct: true, why: "Permitted are about 43 minutes a month, at any time." }
-    - { id: d, text: "Neither of them may ever fail", why: "An SLA is no guarantee against failures.", tempting: "It sounds like a promise.", when: "It is not right." }
+    - { id: d, text: "B, because a year is a longer period than a month", why: "A long period allows a long failure at one time, and weekends do not count.", tempting: "A longer promise sounds better.", when: "It fits a service that is used only on weekdays." }
   explanation: "30 days are 43,200 minutes, and 0.1% of this is 43. Read period, exceptions, who measures, and the refund. And have a plan of your own for the failure."
   clues: ["'around the clock'", "'Monday to Friday'"]
   misconception: sla-prevents-failure
@@ -328,8 +328,8 @@
   choices:
     - { id: a, text: "Stop, and call the contact", correct: true, why: "Otherwise, evidence is lost, and both become mixed up." }
     - { id: b, text: "Continue testing, and mention it in the report", why: "The attacker would have further weeks.", tempting: "The report comes in any case.", when: "It is right for ordinary findings." }
-    - { id: c, text: "Fight the attacker on his own responsibility", why: "This is the task of the response team.", tempting: "He has the ability.", when: "It is not right without an order." }
-    - { id: d, text: "Delete the traces, so that the test is not disturbed", why: "He would destroy evidence of a crime.", tempting: "It would create a clean state.", when: "It is not right in any case." }
+    - { id: c, text: "Observe the attacker for some days, and collect evidence", why: "It is not part of the order, and the client has to decide at once.", tempting: "Evidence would be valuable.", when: "It fits the client's response team." }
+    - { id: d, text: "Close the gap that the attacker is using", why: "A tester must not change systems without an order, and evidence could be lost.", tempting: "It would stop the attack.", when: "It fits the client's administrators, after securing the evidence." }
   explanation: "This is why contacts belong in it who can be reached around the clock, with a code word. The tester's own activities are recorded exactly, so that they can be separated."
   clues: ["'real attacker'"]
   misconception: pentest-without-rules

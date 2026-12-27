@@ -8,8 +8,8 @@
   choices:
     - { id: a, text: "Fewer employees in the IT department", why: "The goal is better work, and not fewer people.", tempting: "25 hours a month are saved.", when: "Right as a question of cost only." }
     - { id: b, text: "Fewer mistakes in the rights", correct: true, why: "Every new account receives exactly the rights of its role." }
-    - { id: c, text: "A more beautiful welcome page", why: "It has nothing to do with rights.", tempting: "New employees like it.", when: "Right in no case." }
-    - { id: d, text: "Less electricity", why: "The effect would be negligible.", tempting: "Scripts are efficient.", when: "Right in no case." }
+    - { id: c, text: "Lower costs for licenses", why: "Each account needs the same license.", tempting: "Automation is often sold with savings.", when: "It fits the automatic removal of unused licenses." }
+    - { id: d, text: "Shorter names for the accounts", why: "Automation makes names uniform, but not the reason for the wrong rights.", tempting: "Uniform names are a side effect.", when: "It fits a question about naming standards." }
   explanation: "60 × 25 minutes are 25 hours a month, which is a good side effect. For security, sameness counts: no \"copy the account of Mr. Meyer\", which brings his old rights along."
   clues: ["1 in 10", "too many rights"]
   misconception: automate-broken-process
@@ -22,8 +22,8 @@
   seconds: 75
   stem: "A team describes servers, networks and rules in files that are checked by a second person before they take effect. Which advantage does this have over clicking?"
   choices:
-    - { id: a, text: "Mistakes are no longer possible", why: "A wrong line creates 80 wrong servers.", tempting: "Files look exact.", when: "Right in no case." }
-    - { id: b, text: "Nobody has to understand networks any more", why: "Whoever writes the files needs this knowledge.", tempting: "Templates make a lot easier.", when: "Right in no case." }
+    - { id: a, text: "Mistakes are found by the computer before a person sees them", why: "Automatic checks find some mistakes, but not the wrong intention.", tempting: "Files can be tested automatically.", when: "It fits an additional automatic test." }
+    - { id: b, text: "Changes take effect without approval", why: "A second person checks them on purpose.", tempting: "Files can be applied automatically.", when: "It fits a test environment." }
     - { id: c, text: "Every change is visible and can be undone", correct: true, why: "The files show who changed what and when." }
     - { id: d, text: "The servers become faster", why: "Their speed does not depend on how they were created.", tempting: "The creation is faster.", when: "Right for the time until they are ready." }
   explanation: "This is infrastructure as code. The most important word is \"checked\": one mistake is multiplied, but so is one good review. Test changes first in an environment of their own."
@@ -56,8 +56,8 @@
   choices:
     - { id: a, text: "An alert when unusually many rights change", correct: true, why: "The system would have stopped and asked before 90 people were locked out." }
     - { id: b, text: "Assign all groups by hand again", why: "The old mistakes and delays would return.", tempting: "People would have noticed it.", when: "Right for a few special cases." }
-    - { id: c, text: "Forbid the personnel department to change titles", why: "The department has good reasons for new titles.", tempting: "The change was the trigger.", when: "Right in no case." }
-    - { id: d, text: "Give everybody all groups", why: "Then nobody would lose anything, but there would be no protection.", tempting: "The complaints would stop.", when: "Right in no case." }
+    - { id: c, text: "A second script that restores the groups every night", why: "It would only repeat the same rule with the old title.", tempting: "A quick repair is valuable.", when: "It fits restoring a saved, checked state after a mistake." }
+    - { id: d, text: "A wider rule that accepts every title", why: "Then everybody would get the group.", tempting: "Nobody would lose access any more.", when: "It fits a group that all the employees need." }
   explanation: "Use a stable identifier for the role and not a text that somebody can rename. And a limit: more than 10 changes at once need a confirmation."
   clues: ["renamed", "90 people"]
   misconception: automate-broken-process
@@ -70,10 +70,10 @@
   seconds: 75
   stem: "Alerts create tickets automatically. On Saturday, a critical ticket lay unread for 31 hours. What is missing?"
   choices:
-    - { id: a, text: "More tickets for the same alert", why: "Nobody read the first one either.", tempting: "Repetition attracts attention.", when: "Right in no case." }
+    - { id: a, text: "A higher priority for the ticket", why: "It was already critical, but nobody was looking.", tempting: "Priorities decide about the order.", when: "It fits a ticket that was classified wrongly." }
     - { id: b, text: "Escalation to the on-call person", correct: true, why: "If nobody accepts it, the next one must be called." }
     - { id: c, text: "A different color for tickets", why: "Nobody was looking at the list on Saturday.", tempting: "Critical ones should be noticeable.", when: "Right as an addition during the day." }
-    - { id: d, text: "Deleting old tickets", why: "The alert would disappear unread.", tempting: "The list would be shorter.", when: "Right in no case." }
+    - { id: d, text: "A longer period for closing tickets", why: "The problem was that nobody noticed it.", tempting: "Deadlines are part of the process.", when: "It fits a team that is overloaded during the week." }
   explanation: "Good chains: 5 minutes by app, then a call, then the replacement, then the manager. Test it once a month, including the telephone numbers."
   clues: ["unread for 31 hours", "Saturday"]
   misconception: full-auto-response
@@ -120,9 +120,9 @@
   stem: "The ticket system is to block addresses on the firewall through its interface. Which access for it is BEST?"
   choices:
     - { id: a, text: "An account of its own that may only change one block list", correct: true, why: "If the ticket system is hacked, nobody can open the firewall." }
-    - { id: b, text: "The administrator account of the firewall", why: "The ticket system could then change everything.", tempting: "It works immediately.", when: "Right in no case." }
-    - { id: c, text: "No login, because both are internal", why: "Anybody in the network could change the firewall.", tempting: "Internal sounds trustworthy.", when: "Right in no case." }
-    - { id: d, text: "The account of the employee who set it up", why: "It stops working when he leaves, and has too many rights.", tempting: "It is practical.", when: "Right in no case." }
+    - { id: b, text: "A shared account of the security team", why: "Nobody could tell who changed what, and it has far too many rights.", tempting: "The team is responsible for the firewall.", when: "It fits no automation; each system should have an account of its own." }
+    - { id: c, text: "Access without a password, limited to the IP address of the ticket system", why: "An address can be imitated, and the rights are not limited.", tempting: "A limit by address is a good addition.", when: "It fits in addition to an own account." }
+    - { id: d, text: "The account of the employee who set it up, with a second factor", why: "It would stop when he leaves, and a machine cannot confirm a second factor.", tempting: "A second factor is a strong protection.", when: "It fits his own personal work." }
   explanation: "In addition: keep the key in a secrets store, permit it only from the address of the ticket system, limit the number of requests, and exclude your own important addresses from being blocked."
   clues: ["block addresses", "interface"]
   misconception: api-key-in-code
@@ -168,8 +168,8 @@
   stem: "A video service starts 200 additional servers during a final match. All of them come from an image that was last updated 14 months ago. What is the problem?"
   choices:
     - { id: a, text: "200 servers are always too many", why: "The number fits the demand during the match.", tempting: "Large numbers seem risky.", when: "Right for costs at most." }
-    - { id: b, text: "The image should have been older", why: "An older image would have even more gaps.", tempting: "Proven versions are stable.", when: "Right in no case." }
-    - { id: c, text: "Scaling is impossible in the cloud", why: "This is one of its most important advantages.", tempting: "It requires preparation.", when: "Right in no case." }
+    - { id: b, text: "The image should have been encrypted", why: "Encryption does not close gaps in the programs.", tempting: "Images can contain sensitive data.", when: "It fits an image with secrets inside." }
+    - { id: c, text: "The servers should have been started one after the other", why: "The order does not change the old state.", tempting: "200 starts at once are a load.", when: "It fits a limit on the use of a shared database." }
     - { id: d, text: "It multiplies old gaps by 200", correct: true, why: "Fast growth is secure only if the template is up to date." }
   explanation: "Build the image anew every week, check it with a scan, and permit only checked images to be started. Then every new server is born with today's patches."
   clues: ["14 months ago", "200"]
@@ -186,9 +186,9 @@
   choices:
     - { id: a, text: "They have time for difficult cases", correct: true, why: "Routine no longer fills the day." }
     - { id: b, text: "They can cover more devices than before", correct: true, why: "The same people achieve several times as much." }
-    - { id: c, text: "They become superfluous", why: "The remaining 20% are the difficult ones, and rules need care.", tempting: "Much of the work disappears.", when: "Right in no case." }
-    - { id: d, text: "There are no more incidents", why: "The platform reacts, and does not prevent every attack.", tempting: "Quick reactions reduce damage.", when: "Right in no case." }
-    - { id: e, text: "Their passwords become longer", why: "It has nothing to do with automation.", tempting: "It would be desirable.", when: "Right in no case." }
+    - { id: c, text: "They no longer need rules for the platform", why: "The rules have to be cared for all the time.", tempting: "The platform works by itself.", when: "It fits no platform; rules become outdated." }
+    - { id: d, text: "The number of attacks falls to 20%", why: "The platform answers alerts. It does not prevent attacks.", tempting: "80% of the alerts disappear from the list.", when: "It fits the number of routine alerts that people still see." }
+    - { id: e, text: "The remaining alerts become easier", why: "The easy ones are done by the platform, so the difficult ones remain.", tempting: "There are fewer of them.", when: "It fits the total effort and not the single case." }
   explanation: "The first is called employee retention, because interesting work keeps people. The second is called workforce multiplier. Neither works if nobody maintains the rules."
   clues: ["80% of the routine", "TWO"]
   misconception: automation-replaces-people
@@ -217,10 +217,10 @@
   seconds: 90
   stem: "The only person who understands the automation has given notice. It consists of 31 scripts in 4 languages. What should be done in his last four weeks FIRST?"
   choices:
-    - { id: a, text: "Have him write 10 further scripts", why: "It would enlarge the problem even more.", tempting: "He is still there.", when: "Right in no case." }
-    - { id: b, text: "Switch off all the scripts on his last day", why: "Accounts and firewall rules depend on them.", tempting: "Then nothing unknown would be running.", when: "Right in no case without a replacement." }
+    - { id: a, text: "Have him rewrite all the 31 scripts in one language", why: "Four weeks are hardly enough for this, and nobody would know the purpose afterwards.", tempting: "One language is easier to maintain.", when: "It fits as a later project of the successor." }
+    - { id: b, text: "Lock his access to the scripts at once", why: "The knowledge would be lost before anybody has written it down.", tempting: "Rights do have to be removed at the end.", when: "It fits his last day." }
     - { id: c, text: "Write down purpose and dependencies, and train a second person", correct: true, why: "Without this knowledge, nobody can correct or safely stop anything." }
-    - { id: d, text: "Hope that nothing changes", why: "Interfaces change all the time.", tempting: "It has been running well so far.", when: "Right in no case." }
+    - { id: d, text: "Ask him to stay available by phone after leaving", why: "A favor is not a plan, and he may not be reachable.", tempting: "A short call can often help.", when: "It fits as an addition with a contract." }
   explanation: "After that: reduce to one language, delete what is superfluous, manage versions, add tests. For every automation, there should be two people who can explain it, and a way of doing the task by hand."
   clues: ["only person", "31 scripts"]
   misconception: script-is-done
@@ -234,8 +234,8 @@
   stem: "The automation platform is down. Nobody can create accounts, block departing employees or isolate computers. What should have been prepared?"
   choices:
     - { id: a, text: "A longer contract with the manufacturer", why: "It does not help on the day of the failure.", tempting: "Contracts give security.", when: "Right for support times." }
-    - { id: b, text: "Automating more tasks as well", why: "Even more would then have failed.", tempting: "Automation had proved itself.", when: "Right in no case." }
-    - { id: c, text: "A poster with the logo of the platform", why: "It has no influence on failures.", tempting: "People would know it.", when: "Right in no case." }
+    - { id: b, text: "A daily backup of the platform's logs", why: "Logs do not create any accounts.", tempting: "A backup is part of the emergency plan.", when: "It fits the investigation of the failure." }
+    - { id: c, text: "A faster ticket system for complaints", why: "It would only record that nothing works.", tempting: "Users have to report failures.", when: "It fits the communication during the failure." }
     - { id: d, text: "A practiced way by hand, and a second instance", correct: true, why: "The most important actions must work without the platform." }
   explanation: "Write emergency instructions for the three most important actions, store them outside the platform, and practice them once every six months. Protect the platform itself like a domain controller."
   clues: ["down", "nobody can"]

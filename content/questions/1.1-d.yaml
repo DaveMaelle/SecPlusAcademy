@@ -72,9 +72,9 @@
   stem: "In a small association, one person has to do both the bookkeeping and the payments. A second person is not available. What is a suitable compensating control?"
   choices:
     - { id: a, text: "The board checks all the bank statements every month", correct: true, why: "It cannot separate the duties, but misuse would be noticed quickly." }
-    - { id: b, text: "The person promises in writing not to steal", why: "A promise does not replace any control.", tempting: "It shows good will.", when: "Right in no case." }
-    - { id: c, text: "The bookkeeping is given up completely", why: "Then nobody would notice anything.", tempting: "One of the two duties would disappear.", when: "Right in no case." }
-    - { id: d, text: "The person receives a faster computer for the payments", why: "Speed has nothing to do with misuse.", tempting: "The work would be easier.", when: "Right in no case." }
+    - { id: b, text: "The person confirms each month in writing that everything was correct", why: "The statement comes from the person whose work is to be checked.", tempting: "A signature creates responsibility and sounds binding.", when: "It fits as an addition, if somebody else also compares it with the bank statements." }
+    - { id: c, text: "The bank blocks all payments above a fixed limit", why: "It limits a single loss, but many small false payments stay unnoticed.", tempting: "A limit really reduces the harm of one payment.", when: "It fits as an addition that limits the harm of one single mistake." }
+    - { id: d, text: "The person changes the password of the bank account every month", why: "The person who could misuse the account is the one who knows the new password.", tempting: "A new password locks out strangers.", when: "It fits when a stranger may have learned the password." }
   explanation: "The original control would be separation of duties, a preventive one. The compensating one is detective here. It fulfills the same purpose in a different way: nobody can enrich himself unnoticed."
   clues: ["A second person is not available"]
   misconception: compensating-vs-corrective

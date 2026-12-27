@@ -22,10 +22,10 @@
   seconds: 90
   stem: "A group works like a company: one sells access, one writes the malware, one negotiates with the victims. What follows from this for a medium-sized firm?"
   choices:
-    - { id: a, text: "It is safe, because it is not famous", why: "These groups choose by opportunity and ability to pay.", tempting: "Famous companies are in the news.", when: "Right in no case." }
+    - { id: a, text: "It is safe as long as it stores no credit card data", why: "Extortion works with any data that the company needs in order to work.", tempting: "Card data is the best-known loot.", when: "It would lower the risk of card fraud, but not the risk of extortion." }
     - { id: b, text: "It needs protection only against its own employees", why: "The division of work described takes place outside.", tempting: "Insiders are a real risk too.", when: "Right as one of several subjects." }
     - { id: c, text: "It can be a target although nobody knows it", correct: true, why: "Access is sold in bulk, and whoever can pay is interesting." }
-    - { id: d, text: "It should pay in advance", why: "Nobody offers such protection seriously.", tempting: "It sounds like insurance.", when: "Right in no case." }
+    - { id: d, text: "It should agree on a price with the gang before an attack", why: "This finances criminals, may be illegal, and does not bind any other group.", tempting: "A known price seems easier to plan than an open demand.", when: "Agreements in advance make sense with a legitimate incident response company." }
   explanation: "Because access is a product, the basics are especially worthwhile: second factor, patches for everything that faces the internet, and tested backups. They make you more expensive than the neighbor."
   clues: ["one sells access", "medium-sized firm"]
   misconception: hacker-stereotype
@@ -39,8 +39,8 @@
   stem: "A city council decides on a disputed building project. In a social network, a group announces: \"On Friday, your website will belong to us.\" What is the BEST preparation?"
   choices:
     - { id: a, text: "Encrypt the backups once more", why: "It does no harm, but it does not help against this kind of attack.", tempting: "Backups help in many cases.", when: "Right against theft of the backup." }
-    - { id: b, text: "Cancel the decision", why: "Security preparation does not decide about politics.", tempting: "It would remove the reason.", when: "Right in no case as a security measure." }
-    - { id: c, text: "Ignore it, because announcements are never serious", why: "Some announcements are followed by attacks.", tempting: "Many threats remain without consequences.", when: "Right in no case without preparation." }
+    - { id: b, text: "Take the website offline until Friday is over", why: "The group would have reached its aim without an attack.", tempting: "Whatever is offline cannot be attacked.", when: "It fits a page with a known open gap that cannot be closed in time." }
+    - { id: c, text: "Wait for the police to find the group before Friday", why: "The report is right, but the investigation will take longer than a few days.", tempting: "The threat should indeed be reported.", when: "It is a good step in addition to the technical protection." }
     - { id: d, text: "Protect the public pages and mail, and plan the communication", correct: true, why: "Hacktivists look for visibility, so overload and altered pages are likely." }
   explanation: "In concrete terms: overload protection with the provider, administrator accounts with a second factor, a copy of the page for quick restoration, monitoring on Friday, and a prepared text for the press."
   clues: ["announces", "website", "disputed"]
@@ -135,9 +135,9 @@
   seconds: 90
   stem: "A network administrator is to be dismissed tomorrow at 10 a.m. There are concerns that he might react angrily. Which preparation is BEST?"
   choices:
-    - { id: a, text: "Block the access a week later, out of politeness", why: "A week with full rights and anger is a great risk.", tempting: "He may still have things to hand over.", when: "Right in no case with such rights." }
+    - { id: a, text: "Block the access on the evening before, so that nothing can happen", why: "He would notice it before the conversation, and might react early on another way.", tempting: "Early blocking looks like the safest option.", when: "It fits when misuse has already been noticed." }
     - { id: b, text: "Block all access at the same moment as the conversation", correct: true, why: "There is then no time in which he knows about it and still has access." }
-    - { id: c, text: "Announce it by email and let him work until evening", why: "He would have a whole day for changes.", tempting: "It seems fair and transparent.", when: "Right in no case here." }
+    - { id: c, text: "Leave the access open until he has handed over all his passwords", why: "During this time, he could delete or copy data.", tempting: "A proper handover is important for operation.", when: "It fits an employee who leaves on good terms and with a planned handover." }
     - { id: d, text: "Take away only the badge", why: "He could still get in from outside through the VPN.", tempting: "It prevents entry to the building.", when: "Right as one part." }
   explanation: "Include shared accounts, keys, tokens, remote access and accounts with service providers. And treat him with respect: a decent conversation prevents more revenge than any tool."
   clues: ["might react angrily", "tomorrow at 10"]
@@ -168,8 +168,8 @@
   stem: "A company publishes: \"Whoever finds gaps within this scope and reports them confidentially receives a reward and will not be sued.\" Which statement is right?"
   choices:
     - { id: a, text: "It permits attacks on everything the company owns", why: "Only what lies within the scope is permitted.", tempting: "It sounds generous.", when: "Right in no case." }
-    - { id: b, text: "It replaces every other test", why: "Nobody knows whether and when somebody looks.", tempting: "Many people search along.", when: "Right in no case." }
-    - { id: c, text: "It invites criminals, and should be deleted", why: "Criminals do not need an invitation.", tempting: "It draws attention to the company.", when: "Right in no case." }
+    - { id: b, text: "It replaces the penetration test that the company's contract demands", why: "Reports arrive by chance, and nobody promises complete coverage.", tempting: "Many people testing sounds more thorough than one team.", when: "A bounty program fits as an addition to planned tests." }
+    - { id: c, text: "It means that the company is no longer responsible for its gaps", why: "The company stays responsible and has to correct what is reported.", tempting: "Others now search for the gaps.", when: "No agreement with outside finders takes over this responsibility." }
     - { id: d, text: "It gives ethical hackers permission in advance", correct: true, why: "Scope and assurance turn an attack into permitted research." }
   explanation: "Such a program needs somebody who answers quickly, and time for corrections. Otherwise, 200 reports lie around, and the people who found them become impatient."
   clues: ["within this scope", "reward"]

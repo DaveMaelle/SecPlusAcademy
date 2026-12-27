@@ -40,10 +40,10 @@
   seconds: 90
   stem: "Attackers build a forged login page that passes on everything a user enters, including the six-digit code. Why does a security key (FIDO2) resist this?"
   choices:
-    - { id: a, text: "Its code has eight digits and not only six", why: "A security key shows no code at all.", tempting: "Longer codes are harder to guess.", when: "Right in no case." }
-    - { id: b, text: "It warns the user with a red light on forged pages", why: "It does not judge pages. The binding works without any attention.", tempting: "It has a light.", when: "Right in no case." }
+    - { id: a, text: "Its code is valid for only ten seconds", why: "It has no code that somebody could type in.", tempting: "A short time does make an attack harder.", when: "It fits a code from an app with a shorter time." }
+    - { id: b, text: "It checks the page against a list of forged pages", why: "It needs no list, because the browser passes on the genuine address.", tempting: "Browsers do use such lists.", when: "It fits a warning of the browser." }
     - { id: c, text: "Its answer is tied to the address of the genuine page", correct: true, why: "On the forged page, the browser asks for a different address, and no usable answer exists." }
-    - { id: d, text: "It works only when the computer has no internet connection", why: "The login takes place over the internet.", tempting: "Devices without a network are safe.", when: "Right in no case." }
+    - { id: d, text: "It sends the code over a separate mobile connection", why: "It is connected with the computer or the phone and sends no code.", tempting: "Separate ways are a good idea.", when: "It fits a push message." }
   explanation: "Codes, SMS and push messages can be passed on by a page in between. Passkeys and security keys cannot, because the address is part of the calculation. This is called phishing-resistant."
   clues: ["passes on", "address"]
   misconception: all-mfa-equal
@@ -56,9 +56,9 @@
   seconds: 90
   stem: "Password A: 8 random characters out of 95. Password B: 16 random lower-case letters (26). About how many combinations are there?"
   choices:
-    - { id: a, text: "A about 4.4 × 10^22, B about 6.6 × 10^15", why: "The two descriptions are swapped here.", tempting: "More kinds of characters seem stronger.", when: "Right in no case." }
-    - { id: b, text: "Both about the same, because 8 × 95 and 16 × 26 are similar", why: "Powers are needed and not products.", tempting: "760 and 416 are close.", when: "Right in no case." }
-    - { id: c, text: "A about 760, B about 416", why: "Here, multiplication took the place of powers.", tempting: "Both numbers are in the text.", when: "Right in no case." }
+    - { id: a, text: "A about 6.6 × 10^15, B about 4.4 × 10^15", why: "B is much larger: 26 to the power of 16 has 23 digits.", tempting: "The first number is right.", when: "It fits B with about 11 letters." }
+    - { id: b, text: "A about 5.3 × 10^15, B about 4.4 × 10^22", why: "95 to the power of 8 is 6.6 × 10^15.", tempting: "The second number is right.", when: "It fits A with about 92 possible characters." }
+    - { id: c, text: "A about 8 × 10^15, B about 16 × 10^22", why: "The length is the exponent and not a factor.", tempting: "Both lengths appear in the numbers.", when: "It fits no password; it is a mix of multiplying and raising to a power." }
     - { id: d, text: "A about 6.6 × 10^15, B about 4.4 × 10^22", correct: true, why: "95^8 and 26^16: the length beats the larger set of characters." }
   explanation: "Every additional character multiplies the work. This applies to random choices. \"passwordpassword\" also has 16 letters and is among the first guesses. So: long, random or a phrase of random words, and a check against known passwords."
   clues: ["8", "16"]
@@ -73,9 +73,9 @@
   stem: "An administrator requests rights at 10:00, receives them for one hour, and works with a password that nobody else knows and that expires at 11:00. Which two ideas are combined here?"
   choices:
     - { id: a, text: "Just-in-time permissions and ephemeral credentials", correct: true, why: "The rights come only when needed, and the login data lives only briefly." }
-    - { id: b, text: "Discretionary access and password reuse", why: "Nobody shares his own file, and nothing is used twice.", tempting: "A password is involved.", when: "Right in no case." }
+    - { id: b, text: "Time-of-day restrictions and password vaulting", why: "The time depends on the request and not on working hours, and the password is not kept.", tempting: "A period of one hour is mentioned.", when: "It fits an account that may be used only from 9 a.m. to 5 p.m., with a password in a vault." }
     - { id: c, text: "Single sign-on and federation", why: "Nobody signs in to a partner's system.", tempting: "Both make work easier.", when: "Right for access across companies." }
-    - { id: d, text: "Attestation and identity proofing", why: "No list is confirmed, and no identity card is checked.", tempting: "Somebody approves the request.", when: "Right in no case." }
+    - { id: d, text: "Role-based access and single sign-on", why: "A role gives rights permanently, and single sign-on opens many applications.", tempting: "He is an administrator by role.", when: "It fits an employee's daily login." }
   explanation: "What does not exist cannot be stolen. At 11:01, a thief finds neither rights nor a valid password. In addition, each request leaves a trace with a reason."
   clues: ["for one hour", "expires"]
   misconception: admin-all-day
@@ -91,8 +91,8 @@
   choices:
     - { id: a, text: "The login is permitted by rule 5", why: "The time fits, and the day does not.", tempting: "10:00 lies between 07:00 and 21:00.", when: "Right on Saturday." }
     - { id: b, text: "The login is refused by rule 9", correct: true, why: "Sunday does not fit rule 5, so the next matching rule applies." }
-    - { id: c, text: "The login is permitted, because cashiers always need access", why: "The rules decide and not the need.", tempting: "It is their work.", when: "Right in no case." }
-    - { id: d, text: "The system asks the cashier whether he is allowed", why: "The rules know only allow and deny.", tempting: "Unclear cases are often asked.", when: "Right in no case." }
+    - { id: c, text: "The login is permitted, because the time is within 07:00 to 21:00", why: "The day has to match as well, and Sunday is missing.", tempting: "10:00 fits the time window.", when: "It fits a login on Saturday at 10:00." }
+    - { id: d, text: "The login is refused by rule 5", why: "Rule 5 simply does not match. The refusal comes from rule 9.", tempting: "Rule 5 contains the days.", when: "It fits the explanation why rule 5 does not permit it." }
   explanation: "Conditions are connected with \"and\": group, resource, day and time must all fit. If the shop opens on a special Sunday, somebody has to change the rule in time, and change it back."
   clues: ["Sunday", "Mon-Sat"]
   misconception: rbac-rubac
@@ -105,10 +105,10 @@
   seconds: 90
   stem: "A company accepts logins of a partner through federation. The partner gives accounts to people without checking who they are. What is the danger?"
   choices:
-    - { id: a, text: "The partner can read all the passwords of the company", why: "Passwords are not exchanged in a federation.", tempting: "Both systems are connected.", when: "Right in no case." }
-    - { id: b, text: "The company's own employees can no longer log in", why: "Their login does not depend on the partner.", tempting: "Changes to logins cause failures.", when: "Right in no case." }
+    - { id: a, text: "The partner learns the passwords of the company's employees", why: "With federation, no passwords are exchanged.", tempting: "The two login systems trust each other.", when: "It fits a common list of passwords." }
+    - { id: b, text: "The company has to create an account by hand for each of the partner's employees", why: "Federation avoids exactly this.", tempting: "Somebody has to manage the accounts.", when: "It fits a cooperation without federation." }
     - { id: c, text: "The company trusts identities that nobody has checked", correct: true, why: "Federation passes on trust, including its weaknesses." }
-    - { id: d, text: "The logins of the partner's employees become slower", why: "Speed is not the danger in this case.", tempting: "An additional step is needed.", when: "Right in no case as the main danger." }
+    - { id: d, text: "The partner decides which rights its people have in the company", why: "The company normally assigns the rights itself.", tempting: "The partner does send attributes.", when: "It fits a configuration that takes over the partner's groups without checking." }
   explanation: "Before trusting, ask: how are people checked, which factors are required, how quickly do accounts end? Write the answers into the contract, and give partner accounts only narrow rights."
   clues: ["without checking who they are"]
   misconception: proofing-vs-authentication

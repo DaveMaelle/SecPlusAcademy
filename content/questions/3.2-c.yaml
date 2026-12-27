@@ -7,9 +7,9 @@
   scenario: "```\ninternet -> firewall 1 -> [web server, mail relay] -> firewall 2 -> [database, file server]\nfirewall 2 rule 7: allow any -> database port 5432\n```"
   stem: "Which change improves this design MOST?"
   choices:
-    - { id: a, text: "Move the database next to the web server, in front of firewall 2", why: "Then only one firewall would protect the data.", tempting: "The way would be shorter.", when: "Right in no case." }
-    - { id: b, text: "Remove firewall 2, because firewall 1 already filters everything", why: "Firewall 1 does not see traffic between the two zones.", tempting: "One firewall is simpler.", when: "Right in no case." }
-    - { id: c, text: "Allow port 5432 on firewall 1 as well, for administrators", why: "The database could then be reached from the internet.", tempting: "Administrators need access.", when: "Right in no case." }
+    - { id: a, text: "Add a second database for the web server in the same network", why: "The rule that lets everybody reach port 5432 would remain.", tempting: "Separate data can be a protection.", when: "It fits a question about load or availability." }
+    - { id: b, text: "Replace both firewalls with one that has three interfaces", why: "It would be a simpler design, but the wide rule would remain.", tempting: "A screened subnet can be built with a single firewall.", when: "It fits a question about costs." }
+    - { id: c, text: "Move the rule for port 5432 to the end of the list", why: "The rule still allows any source, wherever it stands.", tempting: "The order of rules often matters.", when: "It fits if a rule before it should block certain sources." }
     - { id: d, text: "Limit rule 7 to the web server as the source", correct: true, why: "Otherwise a taken-over mail relay can reach the database as well." }
   explanation: "A screened subnet is only as good as the rules of the inner firewall. Each rule names source, destination and port. \"Any\" as a source gives every system in the outer zone the same way."
   clues: ["allow any -> database"]
@@ -24,9 +24,9 @@
   stem: "External technicians maintain three machines in a factory. The factory wants to approve each session and to see later what was done. What fits BEST?"
   choices:
     - { id: a, text: "A jump server with approval and recording of sessions", correct: true, why: "All the access goes through one controlled and recorded place." }
-    - { id: b, text: "A direct firewall rule for the technicians to each of the machines", why: "Nobody approves or records the sessions.", tempting: "It is quickly set up.", when: "Right in no case for this requirement." }
+    - { id: b, text: "A VPN for each technician into the network of the machines", why: "Nobody approves the single session, and nobody sees what was done.", tempting: "Each technician then has his own login.", when: "It fits as a way to the jump server." }
     - { id: c, text: "A reverse proxy in front of the factory's public website", why: "It handles visitors of a website and not maintenance.", tempting: "It stands in between, too.", when: "Right for web applications." }
-    - { id: d, text: "A shared account on the machines for all the technicians", why: "It would not even be clear who worked there.", tempting: "It simplifies the administration.", when: "Right in no case." }
+    - { id: d, text: "Remote maintenance through the internet connection of the machines", why: "The factory loses control over who connects and when.", tempting: "Many manufacturers offer exactly this.", when: "It fits only with approval and recording on the side of the factory." }
   explanation: "Jump servers bundle administrative access: second factor, approval, time window, recording. They need special protection themselves, because they lead to everything important."
   clues: ["approve each session", "see later"]
   misconception: jump-vs-proxy
@@ -73,9 +73,9 @@
   scenario: "```\nvisitors   -> load balancer -> web1, web2, web3\nweb2 log:  all requests come from 10.0.0.5 (load balancer)\n```"
   stem: "The security team wants to see the visitors' real addresses in the web servers' logs. What helps?"
   choices:
-    - { id: a, text: "The visitors enter their address in a form before every visit", why: "They could enter anything they like.", tempting: "They know their address best.", when: "Right in no case." }
-    - { id: b, text: "The load balancer is removed, so that visitors reach web2 directly", why: "The distribution and the failover would be lost.", tempting: "The address would be visible again.", when: "Right in no case." }
-    - { id: c, text: "The logs are read only at night, when fewer visitors come", why: "The address is still missing at night.", tempting: "Fewer entries are easier to read.", when: "Right in no case." }
+    - { id: a, text: "The firewall in front of the load balancer writes its own log", why: "It knows the addresses, but the web servers' logs still show 10.0.0.5.", tempting: "The information exists there.", when: "It fits if the two logs are combined by time and port." }
+    - { id: b, text: "The web servers get public addresses", why: "Visitors could then go around the load balancer.", tempting: "The servers would then see each visitor directly.", when: "It fits a site without a load balancer." }
+    - { id: c, text: "The time of all the servers is synchronized", why: "It helps with combining logs, but does not add an address.", tempting: "Synchronized time is important for every analysis.", when: "It fits a question about the order of events." }
     - { id: d, text: "The load balancer adds the original address, and the servers log it", correct: true, why: "A header such as X-Forwarded-For carries it, and it is accepted only from the load balancer." }
   explanation: "Every device in between hides something from the next one. Plan logs along the whole way, with the same clock. Servers must ignore the header from anybody else, because visitors can forge it."
   clues: ["all requests come from 10.0.0.5"]
@@ -124,9 +124,9 @@
   stem: "All employees of one floor cannot connect this morning. What should be checked FIRST?"
   choices:
     - { id: a, text: "Whether all the employees have forgotten their passwords", why: "Hardly an entire floor on the same morning.", tempting: "The login fails.", when: "Right for a single employee." }
-    - { id: b, text: "Whether the laptops need a new virus scanner", why: "The message names the server and not the laptops.", tempting: "Laptops are involved.", when: "Right in no case." }
+    - { id: b, text: "Whether the certificates of the laptops have expired", why: "The message says that the server does not respond, so no certificate was checked at all.", tempting: "Expired certificates are a frequent reason with 802.1X.", when: "It fits the message \"certificate expired\" at the RADIUS server." }
     - { id: c, text: "Whether the switch can reach the RADIUS server", correct: true, why: "Without the server, nobody can be checked, and the port stays closed." }
-    - { id: d, text: "Whether 802.1X should be removed from the whole building", why: "This would open every socket to strangers.", tempting: "Then everybody could work.", when: "Right in no case." }
+    - { id: d, text: "Whether the switch has too many VLANs", why: "The number of VLANs has nothing to do with the server not responding.", tempting: "802.1X often assigns a VLAN.", when: "It fits an error message about a missing VLAN." }
   explanation: "Three roles: the laptop asks, the switch passes it on, the server decides. Therefore the server needs a second one next to it. Decide in advance what a port does when no server answers."
   clues: ["not responding"]
   misconception: active-vs-passive-device
@@ -139,9 +139,9 @@
   seconds: 80
   stem: "A company wants to prevent laptops from giving their login data to a false access point. Which setting in the Wi-Fi profile is decisive?"
   choices:
-    - { id: a, text: "Hide the name of the network, so that it cannot be copied", why: "The name can be heard as soon as somebody uses the network.", tempting: "Hidden things seem safe.", when: "Right in no case." }
-    - { id: b, text: "Permit a certificate warning to be clicked away", why: "Then the user would confirm the false server.", tempting: "The work could go on.", when: "Right in no case." }
-    - { id: c, text: "Use the same password for all the laptops", why: "One stolen laptop would open the network.", tempting: "The setup is simple.", when: "Right in no case." }
+    - { id: a, text: "Use the strongest encryption that the laptops support", why: "The laptop would build up an encrypted connection to the false access point.", tempting: "Strong encryption is always right.", when: "It fits protection against listening." }
+    - { id: b, text: "Connect automatically only to networks with the company's name", why: "An attacker chooses exactly this name.", tempting: "It keeps laptops out of most foreign networks.", when: "It fits as an addition to checking the certificate." }
+    - { id: c, text: "Change the password of the Wi-Fi every month", why: "With their own logins, there is no common password, and a false access point would collect the new data as well.", tempting: "Regular changes limit the use of stolen data.", when: "It fits a network with one common password." }
     - { id: d, text: "Check the certificate and the name of the authentication server", correct: true, why: "The laptop then sends nothing to a server that cannot prove who it is." }
   explanation: "With PEAP or EAP-TTLS, everything depends on checking the server. With EAP-TLS, the laptop shows a certificate as well, and there is no password that could be stolen."
   clues: ["false access point"]
@@ -173,10 +173,10 @@
   scenario: "```\nFW: ALLOW tcp 10.1.1.8 -> 203.0.113.9:443\nLater analysis: an SSH tunnel ran inside this connection.\n```"
   stem: "Why did a layer 4 firewall allow this?"
   choices:
-    - { id: a, text: "It cannot read any addresses, only names", why: "It reads exactly addresses and ports.", tempting: "Names are more readable.", when: "Right in no case." }
+    - { id: a, text: "It does not know the address 203.0.113.9", why: "It sees addresses and ports, and both fit a permitted rule.", tempting: "Unknown targets seem suspicious.", when: "It fits a filter by reputation." }
     - { id: b, text: "It saw only the permitted port 443", correct: true, why: "What runs inside the connection is visible only from layer 7." }
-    - { id: c, text: "SSH is always permitted on every firewall", why: "Port 22 can be forbidden easily.", tempting: "SSH is encrypted and useful.", when: "Right in no case." }
-    - { id: d, text: "Port 443 is reserved for SSH tunnels", why: "Port 443 is registered for HTTPS.", tempting: "The tunnel used it.", when: "Right in no case." }
+    - { id: c, text: "SSH uses the same port as HTTPS by default", why: "SSH uses port 22. Here, somebody has hidden it in port 443.", tempting: "Both encrypt their traffic.", when: "It fits a service that was set up on port 443 on purpose." }
+    - { id: d, text: "It decrypted the connection and found nothing", why: "A layer 4 firewall does not decrypt anything.", tempting: "Newer firewalls do look inside.", when: "It fits a next-generation firewall with TLS inspection." }
   explanation: "A port is a convention and not a proof. Layer 7 looks at the protocol itself. For encrypted traffic, more information is needed: inspection, names of servers, amounts and duration."
   clues: ["443", "SSH tunnel"]
   misconception: waf-vs-ngfw
@@ -190,9 +190,9 @@
   stem: "For which company is a UTM device the MOST suitable?"
   choices:
     - { id: a, text: "A bank with 40,000 employees and its own specialists", why: "Special devices are faster and more precise there.", tempting: "A bank needs every function.", when: "Right for a small branch." }
-    - { id: b, text: "A provider that filters 900 Gbit/s for its customers", why: "One combined device would be far too slow.", tempting: "Many functions are needed.", when: "Right in no case." }
+    - { id: b, text: "A provider that needs a special device for each task", why: "Separate devices are faster and can be exchanged one by one.", tempting: "It needs all the functions of a UTM.", when: "It fits the opposite of a UTM." }
     - { id: c, text: "A travel agency with 15 employees and no security team", correct: true, why: "One device with one console covers the most important functions." }
-    - { id: d, text: "A company that uses no network at all", why: "There is nothing to filter without a network.", tempting: "No risk should be left.", when: "Right in no case." }
+    - { id: d, text: "A software company whose servers are all in the cloud", why: "A device in the office does not see the traffic to the cloud from outside.", tempting: "It also needs a firewall, a filter and a VPN.", when: "It fits SASE better." }
   explanation: "UTM: firewall, VPN, web filter, IPS and virus scan in one box. It is simple and cheap, and it is a single point of failure. The more functions are active, the slower it becomes."
   clues: ["UTM", "no security team"]
   misconception: waf-vs-ngfw
@@ -205,8 +205,8 @@
   seconds: 70
   stem: "After a merger, the new company has 41 services on the internet, and nobody knows 13 of them. What is the BEST next step?"
   choices:
-    - { id: a, text: "Install a larger firewall in front of all the 41 services", why: "The 13 unknown ones would remain reachable.", tempting: "More protection sounds good.", when: "Right in no case as the only step." }
-    - { id: b, text: "Give the 13 services new names in the DNS", why: "Attackers find them by address as well.", tempting: "Unknown names are harder to find.", when: "Right in no case." }
+    - { id: a, text: "Scan all 41 services for gaps, and repair the worst ones", why: "Work would be spent on services that perhaps nobody needs.", tempting: "A scan is part of taking stock.", when: "It is the next step for the services that remain." }
+    - { id: b, text: "Put all 41 services behind a web application firewall", why: "The unknown services would go on running without an owner.", tempting: "It protects many services at once.", when: "It fits the services that have to remain public." }
     - { id: c, text: "Wait until somebody complains about one of them", why: "Attackers will certainly not complain.", tempting: "Perhaps they are important.", when: "Right as a careful last step, after a switch-off with a way back." }
     - { id: d, text: "Find an owner and a purpose for each, and switch off the rest", correct: true, why: "Every service without an owner is a door that nobody watches." }
   explanation: "What is not there cannot be attacked. Inventory, owner, purpose, date of the next check. For unknown services: switch off for a time, keep them ready, and see whether anybody misses them."
@@ -222,9 +222,9 @@
   stem: "A hospital has two internet lines from different providers. A single excavator cuts both. What is the lesson?"
   choices:
     - { id: a, text: "Two providers do not mean two different ways", correct: true, why: "Both cables lay in the same trench." }
-    - { id: b, text: "Two lines are useless, and one is enough", why: "Two lines help, if they are really separate.", tempting: "Both failed at once.", when: "Right in no case." }
-    - { id: c, text: "Excavators must be forbidden within the whole city", why: "This is not in the hospital's power.", tempting: "The cause would be gone.", when: "Right in no case." }
-    - { id: d, text: "The hospital needs a third line in the same trench", why: "It would be cut together with the others.", tempting: "More lines sound safer.", when: "Right in no case." }
+    - { id: b, text: "The hospital should have bought lines with a higher speed", why: "A faster line in the same trench would have been cut as well.", tempting: "The quality of the lines seems to be the problem.", when: "It fits complaints about slow connections." }
+    - { id: c, text: "The hospital needs a contract with a shorter repair time", why: "It shortens the failure but does not prevent it.", tempting: "Repair times are a usual part of such contracts.", when: "It fits as an addition to separate routes." }
+    - { id: d, text: "The hospital needs a third line from a third provider", why: "It could run through the same trench again.", tempting: "More lines sound like more safety.", when: "It fits only if the route is really different." }
   explanation: "Redundancy needs independence: different trenches, different entrances into the building, different technology such as mobile or satellite. Ask providers for the route, in writing."
   clues: ["A single excavator"]
   misconception: vpn-makes-trusted
@@ -254,8 +254,8 @@
   seconds: 70
   stem: "Which device can delay the traffic or bring it to a stop if it fails?"
   choices:
-    - { id: a, text: "An IDS at a tap", why: "It receives only a copy, and the original goes on.", tempting: "It analyzes the same packets.", when: "Right in no case." }
-    - { id: b, text: "A log server", why: "It stores messages, and no traffic passes through it.", tempting: "Its failure is annoying.", when: "Right in no case." }
+    - { id: a, text: "A sensor that receives a copy from a network tap", why: "It gets only a copy, so its failure does not touch the traffic.", tempting: "A tap sits in the line.", when: "It fits a poorly built tap, but not the sensor." }
+    - { id: b, text: "A load balancer that is switched to standby", why: "The active one goes on working.", tempting: "A load balancer does stand in the path.", when: "It fits the active load balancer without a second one." }
     - { id: c, text: "An inline IPS", correct: true, why: "All the packets pass through it, so its failure is felt at once." }
     - { id: d, text: "A vulnerability scanner that is switched off", why: "It is not in the way of any packet.", tempting: "Scanners can disturb systems.", when: "Right for a scan with too much load." }
   explanation: "Inline: can block, can disturb. Tap or mirror port: can only see, disturbs nothing. Therefore inline devices need enough power, a decided failure mode, and often a bypass."
@@ -271,9 +271,9 @@
   scenario: "```\nVPN login ok  user=p.dorsey  device=unknown  03:20\n10.8.0.14 -> 10.1.0.0/16  port scan, 8,000 connections in 2 min\n```"
   stem: "What does this show about the VPN?"
   choices:
-    - { id: a, text: "It is broken, because it should have encrypted the port scan", why: "The scan was encrypted on its way through the tunnel.", tempting: "A VPN encrypts.", when: "Right in no case." }
-    - { id: b, text: "It has proven that the user is harmless", why: "It has checked the login data only.", tempting: "The login was successful.", when: "Right in no case." }
-    - { id: c, text: "It has caused the port scan itself", why: "The scan comes from the client that has been connected.", tempting: "The address belongs to the VPN.", when: "Right in no case." }
+    - { id: a, text: "It should have detected the port scan and dropped the tunnel", why: "A VPN does not examine what users do inside the tunnel.", tempting: "Some gateways do have additional functions.", when: "It fits an intrusion prevention system behind the VPN." }
+    - { id: b, text: "It was attacked from outside before the login", why: "The log shows a successful login of a valid user.", tempting: "03:20 and an unknown device are conspicuous.", when: "It fits log entries with many failed logins." }
+    - { id: c, text: "It gave the user an address from the wrong network", why: "10.8.0.14 is a normal address for VPN clients here.", tempting: "Address ranges are easily mixed up.", when: "It fits if the address belonged to the servers' network." }
     - { id: d, text: "It let in a valid user, and it cannot judge what he does afterwards", correct: true, why: "A login with an unknown device should not open the whole network." }
   explanation: "A VPN is a tunnel and not a filter. Check the device before access, permit only necessary targets, and watch the behavior. Isolate 10.8.0.14, and call the user."
   clues: ["device=unknown", "port scan"]
@@ -289,8 +289,8 @@
   choices:
     - { id: a, text: "TLS for the employees, IPSec for the warehouse", correct: true, why: "TLS runs over port 443, and IPSec connects whole networks permanently." }
     - { id: b, text: "IPSec for the employees, TLS for the warehouse", why: "Many hotels block IPSec connections.", tempting: "Both protect connections.", when: "Right in the opposite order." }
-    - { id: c, text: "No VPN for the employees, because hotels are safe", why: "Hotel networks are open to strangers.", tempting: "They have a password.", when: "Right in no case." }
-    - { id: d, text: "A shared VPN account for both, to save work", why: "Nobody could tell who is connected.", tempting: "One solution is simple.", when: "Right in no case." }
+    - { id: c, text: "IPSec for both, because it is the stronger method", why: "In many hotels, IPSec is blocked, because only web traffic works.", tempting: "IPSec is a good choice for permanent connections.", when: "It fits employees who mostly work from home." }
+    - { id: d, text: "A remote desktop over the internet for both", why: "It would open an attacked service to the whole internet.", tempting: "It works with little effort.", when: "It fits only behind a VPN." }
   explanation: "Remote access: usually TLS, because it gets through everywhere. Site-to-site: usually IPSec between two gateways. In both cases: current methods, second factor or certificates, few permitted targets."
   clues: ["only web traffic", "permanent connection"]
   misconception: transport-vs-tunnel
@@ -303,10 +303,10 @@
   seconds: 80
   stem: "Why is ESP used today and AH hardly any more?"
   choices:
-    - { id: a, text: "ESP is older and therefore tested better than AH", why: "Age is not the reason for this choice.", tempting: "Proven methods are preferred.", when: "Right in no case." }
+    - { id: a, text: "AH needs certificates, and ESP needs none", why: "Both can use keys that were agreed with IKE in different ways.", tempting: "Certificates do play a role with IPSec.", when: "It fits a comparison of methods for authentication in IKE." }
     - { id: b, text: "ESP can encrypt and check integrity, and AH can only check", correct: true, why: "In addition, AH does not get along with address translation." }
-    - { id: c, text: "AH works only in wireless networks and not over cables", why: "Both of them work wherever IP works.", tempting: "Some protocols belong to Wi-Fi.", when: "Right in no case." }
-    - { id: d, text: "AH encrypts too strongly, which slows networks down", why: "AH does not encrypt anything at all.", tempting: "Encryption costs time.", when: "Right in no case." }
+    - { id: c, text: "AH works only in tunnel mode, and ESP works only in transport mode", why: "Both of them work in tunnel mode and in transport mode.", tempting: "The two pairs are often taught together.", when: "It fits a question about the modes." }
+    - { id: d, text: "AH uses outdated encryption, and ESP uses a modern one", why: "AH does not encrypt anything, neither old nor new.", tempting: "An unused method seems to be outdated.", when: "It fits the comparison between 3DES and AES." }
   explanation: "AH: authentication header, proves origin and integrity, everything stays readable. ESP: encapsulating security payload, encryption and integrity. In tunnel mode, ESP also hides the inner addresses."
   clues: ["ESP", "AH"]
   misconception: ah-vs-esp
@@ -320,9 +320,9 @@
   stem: "A company connects branches cleverly over cheap lines, and now it wants the same security checks for people at home as well. What does it have, and what does it want?"
   choices:
     - { id: a, text: "It has SASE and wants SD-WAN", why: "The two are swapped here. The security for all the places is missing.", tempting: "Both terms belong together.", when: "Right in the opposite order." }
-    - { id: b, text: "It has a jump server and wants a load balancer", why: "Neither of them connects branches or checks people at home.", tempting: "Both are network devices.", when: "Right in no case." }
+    - { id: b, text: "It has a VPN and wants SD-WAN", why: "It already distributes its traffic over cheap lines cleverly, and this is SD-WAN.", tempting: "Many companies come from a VPN.", when: "It fits a company with fixed tunnels between its branches." }
     - { id: c, text: "It has SD-WAN and wants SASE", correct: true, why: "SD-WAN chooses the best way, and SASE adds security functions from the cloud for every place." }
-    - { id: d, text: "It has a tap and wants a cold site", why: "These terms have nothing to do with lines and users.", tempting: "Both are from the exam objectives.", when: "Right in no case." }
+    - { id: d, text: "It has SD-WAN and wants an air gap", why: "An air gap separates networks completely, and people at home could not work.", tempting: "The first half is right.", when: "An air gap fits a control system in a plant." }
   explanation: "SD-WAN = routing with software. SASE = SD-WAN + web filter, CASB, firewall and zero trust access as a cloud service. With SASE, protection follows the user, wherever he works."
   clues: ["cheap lines", "people at home as well"]
   misconception: sdwan-vs-sase

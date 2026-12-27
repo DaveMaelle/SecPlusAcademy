@@ -58,8 +58,8 @@
   choices:
     - { id: a, text: "Line 30 permits every protocol from every address to the server", why: "It permits only port 443 and not SSH.", tempting: "It contains \"any\".", when: "Right if the port were missing in line 30." }
     - { id: b, text: "Line 10 matches first, because 10.4.7.0/24 is a part of 10.4.0.0/16", correct: true, why: "The list is read from top to bottom, and the first match counts." }
-    - { id: c, text: "Line 20 uses the wrong protocol, because SSH runs over UDP", why: "SSH runs over TCP port 22, so the line is written correctly.", tempting: "The line has no effect.", when: "Right in no case." }
-    - { id: d, text: "An access list cannot filter by network, only by single hosts", why: "Lines 10 and 20 both filter by network.", tempting: "Line 20 seems to be ignored.", when: "Right in no case." }
+    - { id: c, text: "Line 20 is only checked for traffic that leaves the server", why: "Nothing in the list suggests a direction, and the order explains the effect.", tempting: "Access lists do have a direction.", when: "It fits a list that was bound to the wrong direction of an interface." }
+    - { id: d, text: "Line 20 needs the keyword \"log\" in order to work", why: "This keyword only creates messages.", tempting: "It appears in many real access lists.", when: "It fits when somebody misses entries in the log." }
   explanation: "Specific rules belong above general ones. Move line 20 above line 10. Then check with a test from the interns' network, and look at the hit counters of both lines."
   clues: ["10.4.7.0/24", "line 10"]
   misconception: segmentation-vs-isolation
@@ -108,8 +108,8 @@
   choices:
     - { id: a, text: "A ticket machine that always runs the same three programs", correct: true, why: "The list is short and changes only with an official update." }
     - { id: b, text: "A developer's computer with new tools every day", why: "The list would have to be changed all the time.", tempting: "Developers have many rights.", when: "Right with rules by signature and a quick approval." }
-    - { id: c, text: "A lecturer's private laptop with different software for each course", why: "It does not belong to the company, and the software changes often.", tempting: "It connects to the network.", when: "Right in no case." }
-    - { id: d, text: "A test laboratory in which unknown programs are examined", why: "Unknown programs are the purpose of the laboratory.", tempting: "The danger is high there.", when: "Right in no case." }
+    - { id: c, text: "A reception computer with a different trainee every week", why: "Different people may start different programs, but the tasks are the same, so exceptions are needed again and again.", tempting: "The tasks of a reception are limited.", when: "It would be a good second choice if the set of programs is fixed." }
+    - { id: d, text: "A server of the marketing department on which agencies install plugins", why: "New plugins would have to be approved all the time.", tempting: "Servers usually change less than laptops.", when: "It fits a server with a fixed task, such as printing." }
   explanation: "The fewer programs and changes, the better an allow list works: cash registers, kiosks, controls, servers with one task. There, it stops even unknown malware, because the unknown is forbidden."
   clues: ["easiest", "same three programs"]
   misconception: allow-vs-block-list
@@ -172,8 +172,8 @@
   stem: "An urgent update for the hospital's radiology system may be installed only by the manufacturer, in five days. What is done UNTIL then?"
   choices:
     - { id: a, text: "Limit the network access, and monitor it closely", correct: true, why: "The gap remains, but fewer people can reach it, and an attack is noticed." }
-    - { id: b, text: "Install the update without the manufacturer, tonight", why: "The device could fail, and the approval could be lost.", tempting: "The gap would be closed.", when: "Right in no case for an approved medical device." }
-    - { id: c, text: "Wait, because the appointment has already been made", why: "Five days without protection are too long for an urgent gap.", tempting: "A solution is in sight.", when: "Right in no case." }
+    - { id: b, text: "Install the update tonight, and let the manufacturer check it later", why: "The approval of the medical system could be lost, and patients could be harmed.", tempting: "The gap would be closed quickly.", when: "It fits systems without such a condition." }
+    - { id: c, text: "Ask the manufacturer to come sooner, and change nothing until then", why: "Asking is right, but the gap would be open without any protection in the meantime.", tempting: "An earlier date would shorten the risk.", when: "It fits as an addition to limiting the access." }
     - { id: d, text: "Switch off the radiology department completely for the five days", why: "Patients would be in danger without it.", tempting: "Nobody could attack it.", when: "Right only if an attack is already running." }
   explanation: "Between the news and the patch, compensating measures help: segmentation, rules, monitoring, switched-off functions. Write down what was done and when it ends, so that it does not become permanent."
   clues: ["in five days", "UNTIL"]
@@ -205,9 +205,9 @@
   stem: "How should the \"no alarms\" be understood?"
   choices:
     - { id: a, text: "Both servers are secure, because there are no alarms", why: "One of them has not reported anything for nine days.", tempting: "Green is a good sign.", when: "Right if both sensors were active." }
-    - { id: b, text: "db-05 is in danger, because it contacts the sensor so often", why: "Regular contact is exactly the desired state.", tempting: "Two minutes sounds hectic.", when: "Right in no case." }
+    - { id: b, text: "db-04 is switched off, so no alarms are to be expected", why: "The sensor may have been stopped or blocked, and the server may be running.", tempting: "A silent system often is switched off.", when: "It fits if the inventory shows that the server has been retired." }
     - { id: c, text: "For db-04, nobody knows, because its sensor is silent", correct: true, why: "No alarm and no data look the same on a dashboard." }
-    - { id: d, text: "The dashboard is broken, because it shows two servers together", why: "A summary is normal. The missing contact should be shown there.", tempting: "The display is misleading.", when: "Right in no case." }
+    - { id: d, text: "The alarms were already handled by a colleague", why: "Then they would appear as closed, and the silence of the sensor would still be open.", tempting: "An empty list often means that the work is done.", when: "It fits a list that shows only open alarms while all sensors report." }
   explanation: "Monitor the monitoring: a silent sensor needs its own alarm. Attackers often switch off sensors first. \"Since when has it been silent?\" also tells you when to look for traces."
   clues: ["9 days ago", "no alarms"]
   misconception: mitigation-means-closed
@@ -304,8 +304,8 @@
   choices:
     - { id: a, text: "Every device gets its own password during installation", correct: true, why: "The known password disappears, and one stolen password does not open 899 others." }
     - { id: b, text: "All the devices get the same new password, which is long", why: "One stolen or opened device would give the key to all of them.", tempting: "The factory password is gone.", when: "Right only as a short temporary solution." }
-    - { id: c, text: "The factory passwords stay, because the devices are internal", why: "They are printed in every manual on the internet.", tempting: "They cannot be reached from outside.", when: "Right in no case." }
-    - { id: d, text: "The passwords are switched off, so that nobody can steal them", why: "Then everybody could change the devices.", tempting: "Without a password, there is nothing to guess.", when: "Right in no case." }
+    - { id: c, text: "The factory passwords stay, and the thermostats are blocked from the internet", why: "Anybody in the building's network could still log in to all 900 devices.", tempting: "The most dangerous way is closed.", when: "It fits as an addition to passwords of their own." }
+    - { id: d, text: "Each device gets the number of its room as a password", why: "Anybody who stands in front of the door knows it.", tempting: "Every password is then different.", when: "It fits a name for the device, but not a secret." }
   explanation: "Factory passwords are the first thing that attackers try. With many devices, generate passwords in a management system during installation, and store them there. Then check with a scan whether one was forgotten."
   clues: ["900", "factory passwords"]
   misconception: mitigation-means-closed
@@ -318,10 +318,10 @@
   seconds: 60
   stem: "Why does unused software on a server increase the risk, even if nobody starts it?"
   choices:
-    - { id: a, text: "It makes the server's disk so full that attackers get in", why: "A full disk causes failures and no intrusion.", tempting: "Unused things take up space.", when: "Right in no case." }
+    - { id: a, text: "It is updated automatically and restarts the server without warning", why: "Automatic restarts can disturb the operation, but the danger lies in the gaps themselves.", tempting: "Unexpected restarts are a known annoyance.", when: "It fits a question about availability." }
     - { id: b, text: "It can contain gaps and serve attackers as a tool", correct: true, why: "It has to be patched as well, and often nobody thinks of it." }
-    - { id: c, text: "It sends its license number to every other server on its own", why: "Unused programs do not do this.", tempting: "Programs often contact their manufacturer.", when: "Right in no case." }
-    - { id: d, text: "It does not, because only running programs can be attacked", why: "Attackers start existing tools themselves.", tempting: "What does not run seems harmless.", when: "Right in no case." }
+    - { id: c, text: "It makes the inventory longer, so that audits take more time", why: "This is true, but it is not the reason for the higher risk.", tempting: "A tidy inventory does help in an audit.", when: "It fits an argument about effort." }
+    - { id: d, text: "It does not, as long as the firewall blocks its ports", why: "An attacker who is already on the server can use it without any open port.", tempting: "A blocked port really prevents access from outside.", when: "It fits a service that can only be attacked over the network." }
   explanation: "What is not there needs no patch, no monitoring and no explanation. Begin with a minimal installation, and add only what the task needs. Compilers and scanners do not belong on a web server."
   clues: ["unused"]
   misconception: allow-vs-block-list
@@ -350,9 +350,9 @@
   seconds: 90
   stem: "A new file server is to go into operation. Which order is BEST?"
   choices:
-    - { id: a, text: "Connect, wait for the first users, then patch and harden", why: "Automatic scans find a new server within minutes.", tempting: "Users can work sooner.", when: "Right in no case." }
-    - { id: b, text: "Harden, connect, then patch in the next maintenance window", why: "Known gaps would be open until then.", tempting: "Hardening came first.", when: "Right in no case." }
-    - { id: c, text: "Check, connect, then install the software that is needed", why: "A check before the installation examines nothing.", tempting: "The check comes first.", when: "Right in no case." }
+    - { id: a, text: "Connect, install, patch, harden, then check", why: "The server stands unprotected in the network during all the steps before.", tempting: "All the steps are there, only the order is wrong.", when: "It fits a separate network for installations." }
+    - { id: b, text: "Install, harden, connect, then patch in the next maintenance window", why: "It would be online with known gaps until then.", tempting: "Hardening before connecting is right.", when: "It fits only if the image already contains the current patches." }
+    - { id: c, text: "Install, connect, check, then harden according to the findings", why: "The findings would be open in the live network until they are corrected.", tempting: "A check shows what has to be hardened.", when: "It fits a test system in a separate network." }
     - { id: d, text: "Install in a protected network, patch, harden, check, then connect", correct: true, why: "The server is never reachable while it is still weak." }
   explanation: "From the first second on the network, a server has to be able to protect itself. A finished image with patches and a baseline makes the order automatic. Then a scan confirms the result."
   clues: ["order", "go into operation"]
@@ -368,9 +368,9 @@
   stem: "Which three mitigation techniques were missing, in this order?"
   choices:
     - { id: a, text: "Patching, segmentation, least privilege", correct: true, why: "Old gap, direct way, too many rights: each sentence names one missing barrier." }
-    - { id: b, text: "Encryption, monitoring, decommissioning", why: "The report mentions none of these three subjects.", tempting: "They are all mitigation techniques.", when: "Right in no case." }
+    - { id: b, text: "Patching, monitoring, encryption", why: "Direct access from the kiosk and too many rights need other measures.", tempting: "The first one is right, and the others are useful measures.", when: "Monitoring fits a report that says nobody noticed the attack." }
     - { id: c, text: "Segmentation, least privilege, patching", why: "The right three, but the old gap comes first in the report.", tempting: "All three terms fit.", when: "Right in a different order of events." }
-    - { id: d, text: "Allow list, isolation, encryption", why: "An allow list might have helped at the kiosk, and the other two do not fit the report.", tempting: "The first one is a good idea.", when: "Right in no case." }
+    - { id: d, text: "Allow list, segmentation, encryption", why: "The attacker used an old gap and wide rights. Encryption would not have changed that.", tempting: "Segmentation is right, in the second place.", when: "An allow list fits when a foreign program has been started." }
   explanation: "Read incident reports like this: at each step, ask which barrier would have stopped it. One of the three would have been enough. This is the idea of defense in depth."
   clues: ["old gap", "directly", "rights for all the shares"]
   misconception: mitigation-means-closed
@@ -383,10 +383,10 @@
   seconds: 70
   stem: "Ransomware has encrypted the file server. The manager is surprised: \"But our files were encrypted already!\" What is the BEST explanation?"
   choices:
-    - { id: a, text: "The encryption was too weak, and a longer key would have helped", why: "The malware did not break any key.", tempting: "Longer keys are stronger.", when: "Right in no case." }
+    - { id: a, text: "The key for the encryption was stolen, so it was no longer effective", why: "Ransomware does not need the old key. It simply writes the files anew.", tempting: "A stolen key is a real danger for confidentiality.", when: "It fits an attacker who reads files in a stolen backup." }
     - { id: b, text: "The malware worked with the rights of a user and encrypted the files a second time", correct: true, why: "Encryption keeps strangers from reading, and it does not stop changes." }
-    - { id: c, text: "The files were not really encrypted before", why: "Nothing points to this, and it would not have changed anything.", tempting: "They could be damaged after all.", when: "Right in no case." }
-    - { id: d, text: "Encrypted files are the favorite target of ransomware", why: "Ransomware takes every file that it can change.", tempting: "Encrypted files are valuable.", when: "Right in no case." }
+    - { id: c, text: "Encryption protects only files on laptops and not on servers", why: "It works on servers as well, against theft of the disk.", tempting: "Laptops are the best-known example of disk encryption.", when: "It fits the question where a lost device is most likely." }
+    - { id: d, text: "The files were encrypted only during the transfer", why: "The question says that the files were encrypted. Even then, a user with rights can overwrite them.", tempting: "Encryption in transit is a different thing from encryption at rest.", when: "It fits a server that uses only TLS." }
   explanation: "Encryption protects confidentiality. Against ransomware, what helps is integrity and availability: few rights to write, backups that cannot be changed, and quick isolation."
   clues: ["encrypted already"]
   misconception: encryption-stops-all

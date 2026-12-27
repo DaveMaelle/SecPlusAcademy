@@ -41,9 +41,9 @@
   stem: "Why is this not sufficient?"
   choices:
     - { id: a, text: "A self-assessment is not independent", correct: true, why: "Nobody likes to give himself a bad grade, or sees his own blind spots." }
-    - { id: b, text: "Questionnaires are generally forbidden for customers", why: "They are widespread and useful.", tempting: "The customer rejects it here.", when: "It is not right." }
-    - { id: c, text: "The questionnaire should have been handwritten", why: "The form has no influence on independence.", tempting: "Signatures are often handwritten.", when: "It is not right." }
-    - { id: d, text: "IT departments may not answer questions", why: "They may, but for this purpose it is not enough.", tempting: "The answer should be coordinated.", when: "It is not right." }
+    - { id: b, text: "The questionnaire has no date", why: "A date is important, but the main problem is who filled it in.", tempting: "Outdated answers are worthless.", when: "It fits a questionnaire of unknown age." }
+    - { id: c, text: "The questionnaire was not signed by the management", why: "A signature would make it more binding, but still not independent.", tempting: "Signatures carry weight.", when: "It fits an attestation." }
+    - { id: d, text: "The questionnaire contains no technical proof", why: "Proof would help, but the customer expressly wants independence.", tempting: "Screenshots are often attached.", when: "It fits a customer who accepts a self-assessment with evidence." }
   explanation: "An audit by an independent third party fits. Self-assessments are good for preparation and for a first overview, with an example for each 'yes'."
   clues: ["'independent proof'"]
   misconception: self-assessment-independent
@@ -74,10 +74,10 @@
   scenario: "In a small company, the administrator who set up the firewall is supposed to audit it as well."
   stem: "What is the objection?"
   choices:
-    - { id: a, text: "Firewalls cannot be audited", why: "Rules and settings can be examined very well.", tempting: "It requires special knowledge.", when: "It is not right." }
+    - { id: a, text: "He does not have an auditor's certificate", why: "A certificate would not change that he examines his own work.", tempting: "Auditors often have certificates.", when: "It fits a requirement of a certain program." }
     - { id: b, text: "Nobody should examine his own work", correct: true, why: "He overlooks the same things that he overlooked when setting it up." }
     - { id: c, text: "Only the manufacturer may audit a firewall", why: "He would not be independent either.", tempting: "He knows the product best.", when: "It is right for support." }
-    - { id: d, text: "Audits are necessary only in large companies", why: "Small companies have risks as well.", tempting: "They have less staff.", when: "It is not right." }
+    - { id: d, text: "He needs too much time for it beside his other work", why: "It may be true, but the objection concerns his independence.", tempting: "Small teams have little time.", when: "It fits the planning of the audit." }
   explanation: "In small companies, two departments can examine each other, or an outsider does it for one day. Independence is more important than the size of the team."
   clues: ["'who set up the firewall'"]
   misconception: self-assessment-independent
@@ -109,9 +109,9 @@
   stem: "Why is this especially unfavorable?"
   choices:
     - { id: a, text: "The bank knew and did nothing", correct: true, why: "Known, unfinished findings show a lack of care." }
-    - { id: b, text: "Old findings are deleted automatically after a year", why: "They remain until they have been corrected.", tempting: "Many periods last a year.", when: "It is not right." }
-    - { id: c, text: "Five findings are more than permitted by law", why: "There is no such permitted number.", tempting: "Fewer would be better.", when: "It is not right." }
-    - { id: d, text: "The authority must not know last year's findings", why: "The authority looks at them on purpose.", tempting: "They come from an earlier examination.", when: "It is not right." }
+    - { id: b, text: "The findings have to be paid for again", why: "Open findings can lead to fines, but nobody pays for the finding itself.", tempting: "Repeated work costs money.", when: "It fits the additional effort for the next examination." }
+    - { id: c, text: "The bank has to publish the findings", why: "It is not generally required. The problem is that nothing was done.", tempting: "Listed companies have to publish a lot.", when: "It fits serious events that a law orders to be published." }
+    - { id: d, text: "The authority has to begin a new examination from the start", why: "It simply continues, and it takes the open points especially seriously.", tempting: "Repeated findings cause more work.", when: "It fits no usual examination." }
   explanation: "Examinations also ask whether an organization is managed sensibly. So follow up findings with a name and date, and report delays with a reason in good time."
   clues: ["'still open'"]
   misconception: due-care-vs-diligence
@@ -141,10 +141,10 @@
   seconds: 75
   stem: "What is the MAIN difference between an audit and an assessment?"
   choices:
-    - { id: a, text: "An audit always takes longer", why: "The duration depends on the scope.", tempting: "Audits can take weeks.", when: "It is not right in general." }
+    - { id: a, text: "An audit is done by outsiders, an assessment by employees", why: "Both exist inside and outside.", tempting: "Certification audits come from outside.", when: "It fits a certification audit and a self-assessment." }
     - { id: b, text: "One checks, the other advises", correct: true, why: "The first asks: fulfilled or not? The second: how good, and what next?" }
-    - { id: c, text: "An assessment is carried out only by authorities", why: "Consultants and one's own staff do it too.", tempting: "Authorities also evaluate.", when: "It is not right." }
-    - { id: d, text: "An audit needs no evidence", why: "Evidence is its most important basis.", tempting: "Conversations take place too.", when: "It is not right." }
+    - { id: c, text: "An audit concerns the past, an assessment the technology", why: "Both can deal with the past and with technology.", tempting: "Audits often look at records.", when: "It fits single examples only." }
+    - { id: d, text: "An audit ends with recommendations, an assessment with a rating", why: "It is rather the other way round: an audit measures against requirements.", tempting: "Both end with a report.", when: "It fits only with the two exchanged." }
   explanation: "The result of an audit is a finding against a standard. The result of an assessment is a level of maturity with recommendations and an order."
   clues: ["'MAIN difference'"]
   misconception: audit-vs-assessment
@@ -159,9 +159,9 @@
   stem: "What is the right reaction?"
   choices:
     - { id: a, text: "Do it now, and name the gap", correct: true, why: "A small honest deviation is better than forged evidence." }
-    - { id: b, text: "Create it with the date in June", why: "This is a falsification with possible legal consequences.", tempting: "The gap would be filled.", when: "It is not right in any case." }
-    - { id: c, text: "Cancel the audit because of illness", why: "The gap would still be there later.", tempting: "It would gain time.", when: "It is not right." }
-    - { id: d, text: "Hope that nobody notices it", why: "Auditors look for exactly such gaps in series.", tempting: "The sample could miss it.", when: "It is not right." }
+    - { id: b, text: "Do it now, and give it the date of the end of June, with a small note", why: "The date would still be wrong.", tempting: "The note seems to make it honest.", when: "It fits only the real date with an explanation of the delay." }
+    - { id: c, text: "Ask the auditor to skip this requirement", why: "An auditor cannot simply leave out a requirement.", tempting: "Some requirements really do not apply.", when: "It fits a requirement that does not apply, with a reason." }
+    - { id: d, text: "Say nothing, and wait whether the auditor asks for Q2", why: "He will see the gap, and the silence costs trust.", tempting: "Not every sample hits Q2.", when: "It fits no honest cooperation." }
   explanation: "Also clarify the cause, for example no replacement during vacation, and correct it. Whoever is caught falsifying is not believed anything any more."
   clues: ["'with a date in June'"]
   misconception: audit-is-blame
@@ -276,8 +276,8 @@
   scenario: "A tester gets into a branch with two pizza boxes, because an employee holds the door open. She connects a device to a free socket and leaves."
   stem: "Which conclusion is the MOST useful?"
   choices:
-    - { id: a, text: "Dismiss the employee who held the door open", why: "Others would report nothing any more.", tempting: "He did break a rule.", when: "It is not right." }
-    - { id: b, text: "Forbid pizza in the building", why: "The next pretext will be a different one.", tempting: "It was the pretext here.", when: "It is not right." }
+    - { id: a, text: "Train the employee who held the door open once more", why: "It is part of the answer, but the free socket gave access as well.", tempting: "The door was the first mistake.", when: "It fits if only the door had been the problem." }
+    - { id: b, text: "Install a camera at the entrance", why: "It records the visit, but it does not stop the device at the socket.", tempting: "A camera helps with the investigation.", when: "It fits as an addition to door and network controls." }
     - { id: c, text: "Announce every test, so that nobody is surprised", why: "The result would then be worthless.", tempting: "It would be more comfortable.", when: "It is right for some exercises." }
     - { id: d, text: "Several layers have failed", correct: true, why: "So improve all of them, and not only one." }
   explanation: "Give employees a friendly sentence ('Let me take you to reception'), switch off sockets in corridors, use 802.1X, and add alerts for new devices."
@@ -293,9 +293,9 @@
   scenario: "The report of a ten-day test of the website says: 'No critical findings.' The managing director wants to cut the security budget."
   stem: "What is the BEST answer?"
   choices:
-    - { id: a, text: "The test was useless, because it found nothing", why: "A good result is also a result.", tempting: "The money was spent without a finding.", when: "It is not right." }
+    - { id: a, text: "The test should have lasted twenty days", why: "A longer test could find more, but it would still cover only the website.", tempting: "More time helps.", when: "It fits an application with many functions." }
     - { id: b, text: "It only covers the website", correct: true, why: "Mail, employees, buildings and service providers were not tested." }
-    - { id: c, text: "Agree, because the company is now secure", why: "New gaps and systems appear every month.", tempting: "The result was good.", when: "It is not right." }
+    - { id: c, text: "It is right, because the website is the most dangerous part", why: "Emails, employees, internal systems and suppliers were not examined.", tempting: "The website is visible to everybody.", when: "It fits a company that has nothing but the website." }
     - { id: d, text: "Repeat the same test until something is found", why: "A different question would bring more.", tempting: "Repeating is useful after changes.", when: "It is right after a large change of the website." }
   explanation: "A penetration test answers exactly one question. Next time, choose a different one, for example whether an attacker inside would be noticed."
   clues: ["'of the website'"]

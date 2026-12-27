@@ -55,10 +55,10 @@
   seconds: 60
   stem: "An email contains no text, only a picture. The picture shows a message from the bank and a square code. The filter found neither suspicious words nor a link. Why did the attacker choose this form?"
   choices:
-    - { id: a, text: "Pictures are transmitted more quickly than text", why: "A picture is larger than a few lines of text.", tempting: "Pictures work quickly on people.", when: "Right in no case." }
+    - { id: a, text: "Pictures pass the size limit of the mail server more easily", why: "Pictures are larger than text, so a limit would rather stop them.", tempting: "It is true that filters have limits for size.", when: "It fits when a filter skips very large files." }
     - { id: b, text: "The filter does not read pictures", correct: true, why: "Text and address are inside the image, where many filters do not look." }
     - { id: c, text: "Pictures always contain executable code", why: "Most pictures contain only pixels, and the danger here lies in the code to be scanned.", tempting: "Some gaps in image programs do exist.", when: "Right for a manipulated file that uses a gap." }
-    - { id: d, text: "Banks always send pictures", why: "Real banks do not send pictures with square codes for logging in.", tempting: "The logo looks genuine.", when: "Right in no case." }
+    - { id: d, text: "A picture hides the address of the sender", why: "The sender stands in the header and not in the content.", tempting: "Attackers do want to hide their origin.", when: "It fits forged display names in the header." }
   explanation: "The code also moves the attack from the protected computer to the private phone. Modern filters recognize text in pictures and decode such codes. People should treat them like an unknown link."
   clues: ["only a picture", "square code"]
   misconception: only-exe-dangerous
@@ -136,9 +136,9 @@
   stem: "A company compares two ways to monitor its servers. Product A installs a program on every server. Product B logs in from a central system. Which risk is typical for product B?"
   choices:
     - { id: a, text: "A program with gaps runs on every server", why: "This is the typical risk of product A.", tempting: "It is a real risk in monitoring.", when: "Right for the version with an agent." }
-    - { id: b, text: "It can examine only switched-off servers", why: "Logging in works only on running servers.", tempting: "Agentless sounds like working from outside.", when: "Right in no case." }
+    - { id: b, text: "It misses servers that belong to another domain", why: "This can happen, but it is a gap in coverage and not the typical risk of a central login.", tempting: "Central logins often work only within one domain.", when: "It fits a company with several separate directories." }
     - { id: c, text: "One login opens every server", correct: true, why: "Whoever takes over the central system has access everywhere." }
-    - { id: d, text: "It has no attack surface", why: "Without an agent, there are still access data and open connections.", tempting: "No installed program sounds like no risk.", when: "Right in no case." }
+    - { id: d, text: "It slows down every server by its own process", why: "This is the typical disadvantage of product A.", tempting: "Monitoring always costs some performance.", when: "It fits a program that runs on every server." }
   explanation: "Both ways have a surface. With B: a separate account with few rights, a protected central system, logins only from its address, and monitoring of its use."
   clues: ["logs in from a central system", "typical for product B"]
   misconception: agentless-no-surface
@@ -332,9 +332,9 @@
   stem: "In social networks, a false report is spreading that a bank's customer data was stolen. Hundreds of worried people are calling. What should the bank do?"
   choices:
     - { id: a, text: "Remain silent, because it is false", why: "Silence is often understood as confirmation.", tempting: "Answering could spread the report.", when: "Right for reports that nobody has noticed." }
-    - { id: b, text: "Delete all of its accounts in social networks", why: "It would lose the way to its customers.", tempting: "The report is spreading there.", when: "Right in no case." }
+    - { id: b, text: "Ask the platforms to delete the report, and wait for the result", why: "This can take days, and the worried people have no answer until then.", tempting: "Removing the source seems to end the problem.", when: "It is a useful second step after the bank has informed its customers." }
     - { id: c, text: "Publish facts quickly on its known channels", correct: true, why: "People then have a trustworthy source, and everybody says the same." }
-    - { id: d, text: "Send each customer an email with a link for logging in", why: "This would look exactly like phishing, and attackers will imitate it.", tempting: "Direct contact seems helpful.", when: "Right in no case with a link." }
+    - { id: d, text: "Send each customer an email with a link for checking the account", why: "It trains customers to follow links, and criminals will copy this message.", tempting: "A personal message reaches everybody quickly.", when: "It fits without a link, with the advice to open the app or to call." }
   explanation: "Attackers use such moments: soon, deceptive calls about \"securing your account\" will come. So warn openly about them, and prepare texts for such cases in advance."
   clues: ["false report", "hundreds of worried people"]
   misconception: misinfo-vs-disinfo
@@ -395,10 +395,10 @@
   seconds: 75
   stem: "A company discovers a website with its logo and the address hazelwick-support.example. It asks customers for their login. The company's domain is hazelwick.example. What should it do FIRST?"
   choices:
-    - { id: a, text: "Attack the server of the page", why: "This would be a crime, even against criminals.", tempting: "The anger is understandable.", when: "Right in no case." }
-    - { id: b, text: "Change its own domain", why: "Customers would be confused, and the forged page would remain.", tempting: "A new name seems to be a fresh start.", when: "Right in no case here." }
+    - { id: a, text: "Order a new certificate for the company's own domain", why: "The forged page has its own address, so the company's certificate changes nothing.", tempting: "Certificates prove the identity of websites.", when: "It fits when the company's own key was stolen." }
+    - { id: b, text: "Buy similar addresses that are still free", why: "It prevents the next forgery, but this page stays online.", tempting: "It is a common measure against forged addresses.", when: "It fits as a preventive step afterwards." }
     - { id: c, text: "Report it to the provider, and warn customers", correct: true, why: "The page disappears more quickly, and people know about it until then." }
-    - { id: d, text: "Wait until the first customers complain about it", why: "Until then, access data is stolen.", tempting: "It may not be noticed much.", when: "Right in no case." }
+    - { id: d, text: "Ask the operators of the page by email to take it down", why: "It warns them, and they will not answer truthfully.", tempting: "An operator is normally the right contact.", when: "It fits a partner who uses the logo by mistake." }
   explanation: "In addition: search the logs for logins of affected customers, register obvious variants of the name yourself, and use a service that reports new similar domains."
   clues: ["with its logo", "asks customers for their login"]
   misconception: typo-vs-brand
@@ -411,8 +411,8 @@
   seconds: 90
   stem: "In spite of an excellent mail filter, the number of successful deceptions has not fallen in a year. An analysis shows: 70% came by telephone, chat and text message. What is the BEST conclusion?"
   choices:
-    - { id: a, text: "The mail filter should be switched off", why: "The email attacks that it stops would return.", tempting: "It evidently no longer helps.", when: "Right in no case." }
-    - { id: b, text: "The employees are becoming less intelligent", why: "The attacks have changed, and not the people.", tempting: "The number of cases remains the same.", when: "Right in no case." }
+    - { id: a, text: "The rules of the mail filter should be made stricter", why: "Only 30% of the deceptions came by mail, and the filter is already excellent.", tempting: "The filter is the measure that the company knows.", when: "It fits when most of the deceptions arrive by mail." }
+    - { id: b, text: "Telephone and chat should no longer be used for work", why: "Business needs these ways, and employees would use private ones.", tempting: "It would close the ways that the attackers use.", when: "It fits a single service that nobody needs." }
     - { id: c, text: "The statistics must be wrong", why: "Nothing points to a mistake in the counting.", tempting: "A good filter should reduce the cases.", when: "Right if the way of counting had changed." }
     - { id: d, text: "Protection must cover all ways of reaching people", correct: true, why: "Attackers move to the channel that is monitored least." }
   explanation: "Extend the reporting button and training to calls and chat, restrict external contacts in the chat, and strengthen the procedures that all channels end in: payments, passwords, access."

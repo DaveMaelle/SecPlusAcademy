@@ -8,8 +8,8 @@
   choices:
     - { id: a, text: "Correct it, and inform the customer as agreed", correct: true, why: "The contract makes the deviation subject to external reporting." }
     - { id: b, text: "Keep it in the internal report only", why: "The duty to report would be violated in addition.", tempting: "Internal reports stay in the company.", when: "Right without such a clause." }
-    - { id: c, text: "Correct it, and say nothing", why: "If the customer learns of it later, trust is gone.", tempting: "The mistake would be corrected.", when: "Right in no case with this contract." }
-    - { id: d, text: "Delete the internal report", why: "This would be destroying evidence.", tempting: "Nobody would then find it.", when: "Right in no case." }
+    - { id: c, text: "Correct it, and inform the customer if he asks", why: "The contract demands a report without being asked.", tempting: "The customer has suffered no damage so far.", when: "It fits a contract without a duty to report." }
+    - { id: d, text: "Correct it, and date the encryption back", why: "It would be a false record, and this makes everything worse.", tempting: "The gap would disappear from the papers.", when: "It fits no case at all in an honest report." }
   explanation: "A good notification contains: what, from when to when, which data, whether anybody accessed it, what has been done, how it is prevented. Have the legal department check it first."
   clues: ["contract demands", "are reported"]
   misconception: internal-vs-external-reporting
@@ -86,10 +86,10 @@
   seconds: 75
   stem: "1,200 employees clicked \"I have read the policy\" within 20 seconds on average. The document has 14 pages. What do the clicks prove?"
   choices:
-    - { id: a, text: "That everybody knows the content", why: "14 pages cannot be read in 20 seconds.", tempting: "The sentence says so.", when: "Right in no case." }
+    - { id: a, text: "That everybody has skimmed the most important points", why: "20 seconds are hardly enough even for this, and a click does not show it.", tempting: "Some people do read quickly.", when: "It fits a policy of half a page." }
     - { id: b, text: "That it was made available to everybody", correct: true, why: "They are important legally, but do not show understanding." }
-    - { id: c, text: "That nobody will violate it", why: "Knowledge and behavior are two different things.", tempting: "Confirmations sound binding.", when: "Right in no case." }
-    - { id: d, text: "That the policy is good", why: "Its quality does not follow from clicks.", tempting: "Many confirmed it.", when: "Right in no case." }
+    - { id: c, text: "That the policy can be enforced in a lawsuit in any case", why: "A court could doubt whether anybody had a fair chance to read it.", tempting: "Records are valuable as evidence.", when: "It fits an acknowledgement after a training, with version and date." }
+    - { id: d, text: "That the training was successful", why: "No training took place, and nobody asked questions.", tempting: "A completed step looks like a success.", when: "It fits a passed test." }
   explanation: "Shorten it to two pages, and add three questions from everyday work. Those who answer wrongly receive an explanation and not a reprimand. Then the figure says something."
   clues: ["20 seconds", "14 pages"]
   misconception: attestation-is-reading
@@ -102,10 +102,10 @@
   seconds: 60
   stem: "A shop protects its customer data excellently, and uses the birthdays for advertising that nobody agreed to. What is the right judgment?"
   choices:
-    - { id: a, text: "Good privacy, bad security", why: "The two descriptions are swapped here.", tempting: "Both concern customer data.", when: "Right in no case." }
+    - { id: a, text: "Good privacy, bad security", why: "It is the wrong way round. The data is protected, but used without agreement.", tempting: "Both terms concern personal data.", when: "It fits a shop that uses data only as agreed, but stores it openly." }
     - { id: b, text: "Both good, because nothing was stolen", why: "Privacy asks about the purpose as well.", tempting: "No outsider has the data.", when: "Right with consent." }
     - { id: c, text: "Good security, bad privacy", correct: true, why: "The data is safe from strangers, but is used for an impermissible purpose." }
-    - { id: d, text: "Both bad, because advertising is forbidden", why: "Advertising is permitted with a legal basis.", tempting: "Customers are annoyed.", when: "Right in no case in general." }
+    - { id: d, text: "Both bad, because the birthdays should not have been collected", why: "A date of birth can be necessary, for example for a check of age. The wrong part is the use.", tempting: "Collecting as little as possible is a principle.", when: "It fits data for which there is no purpose at all." }
   explanation: "Security asks: who can get to it? Privacy asks: may we have it and use it for this at all? You can have security without privacy, but hardly privacy without security."
   clues: ["protects excellently", "nobody agreed"]
   misconception: privacy-equals-security
@@ -119,8 +119,8 @@
   stem: "An online shop in Oregon delivers to California, Virginia and France. A customer from each of the three demands information about his data. According to which law is each case examined?"
   choices:
     - { id: a, text: "Always according to that of Oregon", why: "The seat of the shop does not decide alone.", tempting: "The company is based there.", when: "Right for some questions of company law." }
-    - { id: b, text: "According to the law of the hosting provider", why: "It can play an additional part, but does not replace the others.", tempting: "The data is stored there.", when: "Right in no case alone." }
-    - { id: c, text: "According to none, because it is an online shop", why: "The internet is not free of law.", tempting: "Borders seem to disappear.", when: "Right in no case." }
+    - { id: b, text: "According to the law of the state in which the shop's server is", why: "The place of the server is only one of several points.", tempting: "Data is stored there.", when: "It fits a question about access by authorities." }
+    - { id: c, text: "According to the strictest of the three laws in each case", why: "A shop may choose this voluntarily, but the law does not demand it.", tempting: "It is a practical way for one common process.", when: "It fits the shop's own decision for a uniform procedure." }
     - { id: d, text: "Usually according to the customer's place of residence", correct: true, why: "Several laws can apply next to each other." }
   explanation: "In practice, many companies set up one process that fulfills the strictest requirement and use it for everybody. Whether this is sensible should be examined by a lawyer."
   clues: ["California, Virginia and France"]
@@ -136,8 +136,8 @@
   choices:
     - { id: a, text: "Forward it to the club without delay, and support it", correct: true, why: "The club decides as the controller, and you carry it out." }
     - { id: b, text: "Delete the data immediately", why: "You do not know whether the club still needs it, for example for accounting.", tempting: "The wish is clear.", when: "Right after instruction by the club." }
-    - { id: c, text: "Ignore it, because it is not your customer", why: "You have a duty to support the controller.", tempting: "He has a contract with the club.", when: "Right in no case." }
-    - { id: d, text: "Reply that data can never be deleted", why: "This is wrong technically and legally.", tempting: "Backups make it difficult.", when: "Right in no case." }
+    - { id: c, text: "Tell him that he has to find the right office himself", why: "The processor has to support the controller, and the member would lose time.", tempting: "You are not the right contact.", when: "It fits a request that has nothing to do with your customer." }
+    - { id: d, text: "Ask the member for a reason first", why: "The club has to decide about the request, and a reason is often not needed.", tempting: "Reasons help with a decision.", when: "It fits the club's own check, where the law demands a reason." }
   explanation: "In the contract with the club, set the period: forwarding within two working days. Record the request, because periods are running from its receipt."
   clues: ["service provider", "Delete my data"]
   misconception: processor-has-no-duties
@@ -167,9 +167,9 @@
   stem: "A customer's data was deleted in the shop. After restoring a backup, she receives advertising again. What was missing?"
   choices:
     - { id: a, text: "A stronger encryption of the backup", why: "The data was restored as intended.", tempting: "Backups should be encrypted.", when: "Right against theft of the backup." }
-    - { id: b, text: "A second advertising department", why: "More people do not solve a missing step.", tempting: "Advertising is the visible problem.", when: "Right in no case." }
+    - { id: b, text: "A shorter interval between the backups", why: "The data would come back from a newer backup as well.", tempting: "Newer backups contain fewer old records.", when: "It fits a question about the loss of data." }
     - { id: c, text: "A list of deletions to be repeated after each restoration", correct: true, why: "The backup brought back the old state." }
-    - { id: d, text: "A ban on backups", why: "Without them, a failure would be a catastrophe.", tempting: "The backup was the trigger.", when: "Right in no case." }
+    - { id: d, text: "A separate backup for advertising", why: "The deleted data could be in it, too.", tempting: "Separate data is easier to delete.", when: "It fits a design with different periods for keeping data." }
   explanation: "The list contains only a number, and not the name, or it would itself be a new store of data. Tell the customer honestly how long backups still contain her data."
   clues: ["after restoring a backup"]
   misconception: forgotten-is-absolute

@@ -194,8 +194,8 @@
   stem: "What is the MOST important difference between SQL injection and cross-site scripting?"
   choices:
     - { id: a, text: "SQL injection needs a long input, and XSS a short one", why: "The length plays no part in either of them.", tempting: "Both begin with an input.", when: "It is right for the comparison with a buffer overflow." }
-    - { id: b, text: "SQL injection works only on old servers", why: "Both occur on new systems as well.", tempting: "It has been known for a long time.", when: "It is not right." }
-    - { id: c, text: "XSS can be stopped by encrypting the connection, and SQL injection cannot", why: "Encryption stops neither of them.", tempting: "Encryption protects the transmission.", when: "It is not right." }
+    - { id: b, text: "SQL injection needs a login first, and XSS does not", why: "Both can occur in pages with or without a login.", tempting: "Many examples of SQL injection show a login form.", when: "It fits a gap that only registered users can reach." }
+    - { id: c, text: "SQL injection changes data, and XSS only reads it", why: "Both can read and change, for example with the rights of the visitor.", tempting: "A database can be changed, and a browser seems only to display.", when: "It fits a database account that has only the right to read." }
     - { id: d, text: "SQL injection runs in the database, and XSS in the browser", correct: true, why: "The place where the code runs is different." }
   explanation: "From this follow the victims and the corrections: prepared statements protect the operator's database, and encoded output protects the visitors."
   clues: ["where the code runs"]
@@ -210,8 +210,8 @@
   scenario: "A gap in a VPN product is being used by attackers. The manufacturer has announced a patch for the day after tomorrow."
   stem: "Which measure is BEST until then?"
   choices:
-    - { id: a, text: "Wait, because nothing can be done without a patch", why: "There are other measures that limit the danger.", tempting: "The gap itself cannot be closed yet.", when: "It is not suitable if attacks are already taking place." }
-    - { id: b, text: "Install a patch from an unknown forum", why: "It could itself contain malware.", tempting: "It would be available sooner.", when: "It is not right in any case." }
+    - { id: a, text: "Restart the VPN product every night, so that attackers lose their connection", why: "They come back through the same gap in the morning.", tempting: "A restart does end existing sessions.", when: "It fits malware that lives only in memory, after the gap has been closed." }
+    - { id: b, text: "Change the passwords of all VPN users", why: "The gap may work without any password.", tempting: "Attackers who use a VPN are often linked to stolen passwords.", when: "It fits after the patch, if passwords may have been read." }
     - { id: c, text: "Apply the manufacturer's workaround", correct: true, why: "It reduces the attack surface until the patch is there." }
     - { id: d, text: "Announce the gap on the company's website", why: "It would draw attention to the company.", tempting: "Openness is a value.", when: "It is right only for affected customers after an incident." }
   explanation: "In addition, restrict access, watch closely, and search the logs of the past weeks, because a zero-day was often used before it became known. Plan who will install the patch at once."
@@ -313,8 +313,8 @@
   stem: "What is the BEST answer?"
   choices:
     - { id: a, text: "He is right, because the data was with the provider", why: "The setting was made by the customer.", tempting: "The provider operates the storage.", when: "It is right for a gap in the platform itself." }
-    - { id: b, text: "Nobody is responsible, because the cloud belongs to everybody", why: "Responsibilities are regulated by contract.", tempting: "The storage was public.", when: "It is not right." }
-    - { id: c, text: "The visitors are responsible, because they looked", why: "They used what was open to everybody.", tempting: "Some of them may have acted wrongly.", when: "It is not right for the setting." }
+    - { id: b, text: "Nobody has to pay, because no attacker broke in", why: "Data was open to everybody. It does not take a break-in for a violation.", tempting: "Without an attack, there seems to be no one to blame.", when: "It fits a search engine that shows data which is public on purpose." }
+    - { id: c, text: "Provider and customer pay half each, because responsibility is shared", why: "\"Shared\" means that each side has its own tasks, and access settings belong to the customer.", tempting: "The model is called shared responsibility.", when: "It fits a fault for which both have really neglected a task." }
     - { id: d, text: "The customer decides on the settings of his storage", correct: true, why: "According to the shared responsibility model, data and settings belong to him." }
   explanation: "The provider protects the cloud itself, and the customer protects what he puts into it. Forbid public access centrally, and check the settings automatically every day."
   clues: ["'publicly readable'"]
@@ -414,10 +414,10 @@
   scenario: "An application stores passwords as MD5 hashes without a salt."
   stem: "Which improvement is BEST?"
   choices:
-    - { id: a, text: "Encrypt the passwords, and keep the key in the program", why: "Whoever has the program has the key and thus all passwords.", tempting: "Encryption sounds stronger than hashing.", when: "It is not suitable for passwords." }
+    - { id: a, text: "Encrypt the hashes, and keep the key in the source code", why: "Whoever gets the program has the key and then finds fast hashes without a salt.", tempting: "Another layer seems to be stronger.", when: "A secret key kept separately from the database can be a useful addition to a slow hash." }
     - { id: b, text: "Use a slow password hash with an individual salt", correct: true, why: "It makes guessing expensive, and equal passwords look different." }
     - { id: c, text: "Apply MD5 twice", why: "It remains very fast and thus easy to guess.", tempting: "It doubles the effort.", when: "It is not enough." }
-    - { id: d, text: "Invent a method of the company's own", why: "Methods that nobody has examined almost always have mistakes.", tempting: "Nobody would know it.", when: "It is not right for any cryptography." }
+    - { id: d, text: "Use SHA-256 without a salt", why: "It is not broken, but it is very fast, and equal passwords still look equal.", tempting: "SHA-256 is the modern standard for files.", when: "It fits checking whether a file has been changed." }
   explanation: "Argon2id, scrypt or bcrypt are made for this. Existing hashes can be wrapped in the slow method at once, and renewed at the next login."
   clues: ["'MD5'", "'without a salt'"]
   misconception: hash-vs-encryption
@@ -467,8 +467,8 @@
   choices:
     - { id: a, text: "Another training with the same content", why: "It has not been enough several times.", tempting: "Knowledge is a basis.", when: "It is right as an addition." }
     - { id: b, text: "A central rule that forbids public access", correct: true, why: "The mistake can no longer happen." }
-    - { id: c, text: "A penalty for the next person", why: "It leads to concealment and not to security.", tempting: "It creates pressure.", when: "It is not suitable for mistakes." }
-    - { id: d, text: "An audit every two years in place of every year", why: "Mistakes would remain open for longer.", tempting: "It would cost less.", when: "It is not suitable here." }
+    - { id: c, text: "A list of all storage areas that each team updates by hand", why: "Such lists become outdated, and a list does not prevent a wrong click.", tempting: "An inventory is the beginning of every control.", when: "It fits as preparation, so that nothing is forgotten." }
+    - { id: d, text: "A monthly audit in place of a yearly one", why: "It finds the areas sooner, but they are open until then.", tempting: "More frequent checks shorten the time of exposure.", when: "It fits as a detective control beside the rule." }
   explanation: "Such automatic limits are called guard rails. For the rare case in which public access is needed, there is a documented exception."
   clues: ["'again, although employees were trained'"]
   misconception: misconfig-needs-patch

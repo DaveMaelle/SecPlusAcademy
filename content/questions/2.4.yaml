@@ -280,8 +280,8 @@
   choices:
     - { id: a, text: "The attacker guessed the password and the second factor", why: "A login would then appear in the log.", tempting: "It would be possible in theory.", when: "It is right for a login after many failures." }
     - { id: b, text: "A stolen session cookie was reused", correct: true, why: "It proves a login that has already been checked." }
-    - { id: c, text: "The second factor was too short", why: "A login would still be recorded.", tempting: "Codes should be long enough.", when: "It is not right here." }
-    - { id: d, text: "The account has no password", why: "It has a strong one, according to the scenario.", tempting: "Accounts without a password exist.", when: "It is not right here." }
+    - { id: c, text: "The second factor was sent by text message and intercepted", why: "Then the log would show a login by the attacker.", tempting: "Codes by text message are in fact weaker.", when: "It fits a login from an unknown device with a valid code." }
+    - { id: d, text: "The attacker guessed the answers to the security questions", why: "This would lead to a password reset and a new login in the log.", tempting: "Security questions are a known weakness.", when: "It fits a log with a reset shortly before the takeover." }
   explanation: "Ending all sessions is more important here than changing the password. Short lifetimes and binding to the device make stolen sessions less useful."
   clues: ["'no login by the attacker'"]
   misconception: on-path-vs-replay

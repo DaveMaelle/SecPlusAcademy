@@ -6,10 +6,10 @@
   seconds: 70
   stem: "A city wants to buy software for 1,200 parking meters. Which sentence belongs in the tender?"
   choices:
-    - { id: a, text: "\"The vendor should take security seriously in all his work.\"", why: "Nobody can check or enforce this sentence.", tempting: "It names the subject.", when: "Right in no case." }
+    - { id: a, text: "\"The vendor describes his security measures in a brochure.\"", why: "A brochure is not an obligation.", tempting: "It shows that the topic has been considered.", when: "It fits a first survey of the market." }
     - { id: b, text: "\"The city checks the security of the meters after two years.\"", why: "By then, the money has been spent and the weaknesses are in the street.", tempting: "A check is planned.", when: "Right as an addition to requirements at the beginning." }
     - { id: c, text: "\"The vendor delivers security updates for at least eight years.\"", correct: true, why: "The meters will stand in the street for years, and this can be agreed only before buying." }
-    - { id: d, text: "\"The cheapest offer wins, whatever it contains.\"", why: "Later costs of weak devices do not appear in the price.", tempting: "The city has to save money.", when: "Right in no case." }
+    - { id: d, text: "\"The vendor names three customers who are satisfied.\"", why: "References say little about updates in eight years.", tempting: "References are usual in tenders.", when: "It fits the check of experience." }
   explanation: "Before the purchase, the buyer has all the power. Put into the tender: updates and their duration, own passwords, encryption, a list of components, a contact for reports, and the end of the contract."
   clues: ["tender"]
   misconception: security-after-purchase
@@ -23,8 +23,8 @@
   stem: "New laptops arrive directly from the dealer at the employees' homes. What should happen automatically at the first start?"
   choices:
     - { id: a, text: "The employee sets up everything according to his own taste", why: "300 different laptops would be the result.", tempting: "He knows what he needs.", when: "Right for private devices." }
-    - { id: b, text: "The laptop connects to the neighbor's Wi-Fi to save data", why: "This has nothing to do with a secure start.", tempting: "It needs an internet connection.", when: "Right in no case." }
-    - { id: c, text: "The dealer's trial programs renew their licenses automatically", why: "They are unnecessary and enlarge the attack surface.", tempting: "Protection programs are often among them.", when: "Right in no case." }
+    - { id: b, text: "The laptop starts with the settings of the manufacturer, and IT corrects them later", why: "It would be unprotected until then.", tempting: "It works without preparation.", when: "It fits a device that IT prepares in the office." }
+    - { id: c, text: "The laptop loads all the programs from the employee's old computer", why: "Old problems would move along with them.", tempting: "It is convenient for the employee.", when: "It fits only the user's own documents." }
     - { id: d, text: "The laptop registers and receives the company's settings", correct: true, why: "Without this step, nobody knows the device or manages it." }
   explanation: "Buying, registering, configuring, handing over: with automatic enrollment, no device appears in the network that is not in the inventory. The serial numbers come from the dealer before the delivery."
   clues: ["directly", "first start"]
@@ -41,8 +41,8 @@
   choices:
     - { id: a, text: "Nobody is responsible any more: name an owner first", correct: true, why: "Where nobody feels responsible, nobody updates." }
     - { id: b, text: "Both servers are broken: order new hardware immediately", why: "The table says nothing about defects.", tempting: "They have not been touched for long.", when: "Right with defective hardware." }
-    - { id: c, text: "Both servers are secure, because nobody uses them any more", why: "Forgotten servers are popular targets.", tempting: "Without users, there are no mistakes.", when: "Right in no case." }
-    - { id: d, text: "The dates are wrong, because servers patch themselves", why: "Without a setup and control, they do not.", tempting: "Automatic updates exist.", when: "Right in no case as an assumption." }
+    - { id: c, text: "Both servers are in the cloud: ask the provider to update them", why: "Nothing in the list says that they are in the cloud.", tempting: "A provider does take over updates in some services.", when: "It fits a managed service." }
+    - { id: d, text: "Both servers have the wrong patch date: correct the list", why: "A missing owner explains old dates better than a wrong list.", tempting: "Inventories do contain mistakes.", when: "It fits if a check on the server shows a newer version." }
   explanation: "Ownership belongs to a role and not to a person who can leave. Connect the inventory with offboarding. A report \"assets without an active owner\" finds such cases every week."
   clues: ["left", "-"]
   misconception: owner-vs-user
@@ -57,8 +57,8 @@
   choices:
     - { id: a, text: "It stays \"low\", because it is only a test server", why: "The data is genuine, whatever the server is called.", tempting: "Tests are not important.", when: "Right with invented data." }
     - { id: b, text: "It rises to the level of the customer data", correct: true, why: "A system needs the protection of the most sensitive data that it holds." }
-    - { id: c, text: "It falls, because the data is only a copy", why: "A copy harms the customers just as much when it is stolen.", tempting: "The original is somewhere else.", when: "Right in no case." }
-    - { id: d, text: "It no longer needs a classification for two days", why: "Two days are enough for a theft.", tempting: "The time is short.", when: "Right in no case." }
+    - { id: c, text: "It stays \"low\", if the copy is encrypted", why: "Encryption protects the data, but the server still processes customer data.", tempting: "Encryption lowers the risk.", when: "It fits a server that only stores the encrypted file and has no key." }
+    - { id: d, text: "It rises only after 30 days", why: "The harm of a leak is the same on the first day.", tempting: "Some rules contain deadlines.", when: "It fits a rule for deleting test data." }
   explanation: "Better: masked or invented data for tests. If real data is unavoidable, the same rules apply as in production: access, encryption, logs, and a proven deletion afterwards."
   clues: ["copy of the real customer database"]
   misconception: label-without-rules
@@ -88,9 +88,9 @@
   seconds: 70
   stem: "Why is an inventory listed first in many security frameworks?"
   choices:
-    - { id: a, text: "Because it is the easiest task, which is finished after one day", why: "It is never finished, because devices come and go every day.", tempting: "Lists seem simple.", when: "Right in no case." }
-    - { id: b, text: "Because attackers are not allowed to attack devices on the list", why: "Attackers do not care about lists.", tempting: "Order matters to auditors.", when: "Right in no case." }
-    - { id: c, text: "Because it replaces the monitoring of the network completely", why: "It says what should be there, and not what is happening.", tempting: "Both look at all the devices.", when: "Right in no case." }
+    - { id: a, text: "Because auditors look at it first", why: "Auditors do so because everything else depends on it.", tempting: "It is often the first document in an audit.", when: "It fits the question what to prepare for an audit." }
+    - { id: b, text: "Because it lowers the costs of licenses", why: "It is a pleasant side effect and not the main reason.", tempting: "Unused licenses are found in this way.", when: "It fits the financial benefit of an inventory." }
+    - { id: c, text: "Because it finds the weaknesses of the devices", why: "It is done by a vulnerability scan, which needs the inventory.", tempting: "Both are lists of devices.", when: "It fits vulnerability management." }
     - { id: d, text: "Everything else needs to know what exists", correct: true, why: "An unknown device receives no update and no attention." }
   explanation: "Hardware, software, cloud services, data, accounts: each has its own list, and each list needs an automatic source. The question \"are we affected?\" can then be answered within minutes."
   clues: ["first"]
@@ -120,9 +120,9 @@
   seconds: 70
   stem: "A service provider collects 120 disks for destruction. What does the company do with its own list of serial numbers?"
   choices:
-    - { id: a, text: "It throws the list away, because the provider has a good name", why: "Without the list, nobody would notice a missing disk.", tempting: "Trust saves work.", when: "Right in no case." }
+    - { id: a, text: "It deletes the list after the handover, for data protection", why: "Without it, nobody can check whether everything was destroyed.", tempting: "Unneeded data should be deleted.", when: "It fits after the period for keeping the proof." }
     - { id: b, text: "It compares the list with the certificate of destruction", correct: true, why: "Only then is it clear that all 120 arrived and were destroyed." }
-    - { id: c, text: "It sends the list to a competitor as a reference", why: "Such data concerns nobody outside.", tempting: "References are common.", when: "Right in no case." }
+    - { id: c, text: "It signs the provider's list without comparing", why: "A signature confirms something that nobody has checked.", tempting: "The provider counts the disks as well.", when: "It fits after both lists have been compared at the handover." }
     - { id: d, text: "It keeps the list in the provider's truck", why: "Then both would be in the same hands.", tempting: "It is needed there at the pickup.", when: "Right for a copy that both sign." }
   explanation: "The chain: count, seal, hand over with a signature, transport, destruction, certificate with serial numbers, comparison. Every number without a counterpart is a possible data breach."
   clues: ["serial numbers"]
@@ -136,10 +136,10 @@
   seconds: 80
   stem: "Rule: applicants' data is deleted after six months. In March, a rejected applicant sues the company. What applies to his data?"
   choices:
-    - { id: a, text: "All the applicants' data is kept forever from now on", why: "The others have a right to the deletion.", tempting: "One lawsuit could be followed by others.", when: "Right in no case." }
+    - { id: a, text: "All the applicants' data is kept until the lawsuit has ended", why: "The others' data has nothing to do with the lawsuit.", tempting: "It seems to be the safest way.", when: "It fits if the lawsuit concerned the whole selection." }
     - { id: b, text: "His data is deleted after six months as well, because rules are rules", why: "This would destroy evidence for the case.", tempting: "Exceptions weaken a rule.", when: "Right without a lawsuit." }
     - { id: c, text: "It is kept until the lawsuit has ended, and the rest is deleted as planned", correct: true, why: "The legal hold covers only what the case needs." }
-    - { id: d, text: "His data is deleted at once, so that it cannot do any harm", why: "This would be even worse, because it looks like a cover-up.", tempting: "Without data, there is no dispute.", when: "Right in no case." }
+    - { id: d, text: "His data is moved to a private folder of the HR manager", why: "The proof would be lost there, and nobody could check it.", tempting: "It would be kept.", when: "It fits a protected folder of the legal department." }
   explanation: "Retention has a minimum (law), a maximum (privacy) and exceptions (legal hold). The system must be able to stop the deletion for single persons, and to continue it for everybody else."
   clues: ["six months", "sues"]
   misconception: retention-longer-is-better
@@ -154,8 +154,8 @@
   stem: "Which step was missing?"
   choices:
     - { id: a, text: "Changing the passwords of the closed accounts once more", why: "Closed accounts were not the way in.", tempting: "Passwords are a common weakness.", when: "Right for accounts that remain open." }
-    - { id: b, text: "Buying a new cloud service from the same provider", why: "The old data would still be there.", tempting: "The relationship would go on.", when: "Right in no case." }
-    - { id: c, text: "Informing the provider's other customers in January", why: "They have nothing to do with the end of the contract.", tempting: "Informing people is good.", when: "Right in no case." }
+    - { id: b, text: "Asking for the provider's security certificates", why: "They are checked before the contract and do not delete anything at the end.", tempting: "Certificates are a part of the provider's check.", when: "It fits the choice of a provider." }
+    - { id: c, text: "Ending the payment on the same day", why: "The payment has nothing to do with the stored data.", tempting: "A cancelled contract includes the invoices.", when: "It fits the financial part of the end." }
     - { id: d, text: "Exporting the data, and a confirmed deletion at the provider", correct: true, why: "Closing accounts does not delete the stored data." }
   explanation: "Decommissioning also applies to services: data back, deletion confirmed in writing, interfaces and keys removed, single sign-on cut, DNS entries deleted. Agree on this before signing the contract."
   clues: ["cancelled", "old data"]

@@ -24,9 +24,9 @@
   stem: "Which sign is the MOST reliable one for a phishing message today?"
   choices:
     - { id: a, text: "Spelling mistakes in the text", why: "Language programs write without mistakes in every language.", tempting: "This was a good sign for a long time.", when: "It is right as an additional sign." }
-    - { id: b, text: "It arrived in the morning", why: "Phishing arrives at every time of the day.", tempting: "Some campaigns start on Monday morning.", when: "It is not right." }
+    - { id: b, text: "The sender is not in the address book", why: "Many genuine messages come from new contacts.", tempting: "Unknown senders deserve attention.", when: "It fits as a reason to look more closely." }
     - { id: c, text: "Unexpected pressure to enter data", correct: true, why: "Demand and pressure remain, no matter how good the text is." }
-    - { id: d, text: "The message contains a picture", why: "Real messages contain pictures too.", tempting: "Logos are often copied.", when: "It is not right by itself." }
+    - { id: d, text: "The message contains a link", why: "Most genuine messages contain links, too.", tempting: "Links lead to forged pages.", when: "It fits a check of the target of the link." }
   explanation: "Ask: was I expecting it, what does it want, how does it sound, where does it lead, and who is it really from? In case of doubt, use a route of your own."
   clues: ["'MOST reliable'", "'today'"]
   misconception: phishing-only-stupid
@@ -61,8 +61,8 @@
     - { id: a, text: "End all active sessions", correct: true, why: "An attacker who is already logged in would otherwise stay in." }
     - { id: b, text: "Look for new forwarding rules", correct: true, why: "A hidden rule sends out messages even without a password." }
     - { id: c, text: "Give the colleague a new keyboard", why: "The password was entered on a page, and not read from the keyboard.", tempting: "Keyloggers are a real danger.", when: "It is right for a hardware keylogger." }
-    - { id: d, text: "Delete the mailbox completely", why: "The evidence and all her messages would be lost.", tempting: "The attacker would lose access.", when: "It is not right." }
-    - { id: e, text: "Shorten the minimum password length", why: "This would make every account weaker.", tempting: "It has to do with passwords.", when: "It is not right." }
+    - { id: d, text: "Delete all the messages of the last 20 minutes", why: "They could be evidence, and they do not end the attacker's access.", tempting: "The forged message would be gone.", when: "It fits removing the forged message from all the mailboxes, after it has been saved." }
+    - { id: e, text: "Change the passwords of all her colleagues", why: "Only her password was entered.", tempting: "The attacker could go on.", when: "It fits a stolen password that several people share." }
   explanation: "A new password alone does not throw out anybody who is already inside. Also check the logins of the last 20 minutes, and switch on a second factor."
   clues: ["'has just been changed'", "'TWO'"]
   misconception: delete-one-mailbox
@@ -77,8 +77,8 @@
   stem: "What is the BEST interpretation?"
   choices:
     - { id: a, text: "The training has harmed the company", why: "More people reported, and the message was more difficult.", tempting: "More clicks look like a step backwards.", when: "It is right only with equal difficulty and fewer reports." }
-    - { id: b, text: "In autumn, 60% of the people clicked", why: "It was 60 people out of 400, so 15%.", tempting: "The number 60 is in the table.", when: "It is not right." }
-    - { id: c, text: "Both campaigns had the same result", why: "Clicks and reports both changed clearly.", tempting: "The number of people is the same.", when: "It is not right." }
+    - { id: b, text: "The training was useless, because more people clicked", why: "The messages were twice as difficult, so the clicks cannot be compared directly.", tempting: "60 is more than 40.", when: "It fits two campaigns of the same difficulty." }
+    - { id: c, text: "The campaigns cannot be compared at all", why: "The reports more than doubled, although the messages were harder.", tempting: "The difficulty really differs.", when: "It fits a careful statement about the clicks alone." }
     - { id: d, text: "Reporting has improved", correct: true, why: "Difficulty rose, and reports went from 15% to 35%." }
   explanation: "Always record the difficulty. For a real attack, it matters most how many people report and how fast the first report arrives."
   clues: ["'Difficulty 2, 4'", "60 and 140 of 400"]
@@ -94,9 +94,9 @@
   stem: "What is the MOST likely effect?"
   choices:
     - { id: a, text: "People report less in future", correct: true, why: "Fear of being embarrassed leads to silence." }
-    - { id: b, text: "Nobody will ever click again", why: "Good deceptions work on everybody at some time.", tempting: "Embarrassment is a strong motive.", when: "It is not right." }
+    - { id: b, text: "People read their messages more slowly and make no more mistakes", why: "Fear does not prevent mistakes. People hide them.", tempting: "Pressure does increase attention for a short time.", when: "It fits the first days after the meeting." }
     - { id: c, text: "The mail filter becomes better", why: "Names in a meeting do not change any filter.", tempting: "The filter also belongs to the subject.", when: "It is right for reported messages." }
-    - { id: d, text: "The attackers stop their campaigns", why: "They do not learn anything about the meeting.", tempting: "The company looks strict.", when: "It is not right." }
+    - { id: d, text: "People complain to the manager, but continue to report", why: "Some do complain, but the reports decrease when mistakes lead to exposure.", tempting: "Complaints are likely.", when: "It fits a company in which reports remain anonymous." }
   explanation: "The click then stays secret, and the company finds out about it days later. Evaluate in groups, talk in private, and thank people for fast reports."
   clues: ["'show the names'"]
   misconception: punish-clickers
@@ -128,9 +128,9 @@
   stem: "Which reaction is the BEST one?"
   choices:
     - { id: a, text: "A written warning because of data theft", why: "She wanted to steal nothing, and reported it at once.", tempting: "The damage could be great.", when: "It is right for a deliberate theft." }
-    - { id: b, text: "Do nothing, because it was not on purpose", why: "The data are at the wrong place, and possibly there are duties to report.", tempting: "Mistakes happen.", when: "It is not right." }
+    - { id: b, text: "Tell her that it can happen, and close the case", why: "The kindness is right, but the 300 customers' data is still with the wrong person.", tempting: "It keeps up the willingness to report.", when: "It fits a message without any personal data." }
     - { id: c, text: "Thank her, and limit the damage", correct: true, why: "For example ask for deletion, and introduce a delay before sending." }
-    - { id: d, text: "Forbid her to send emails from now on", why: "She could not do her work any more.", tempting: "It would prevent a repetition.", when: "It is not right." }
+    - { id: d, text: "Switch off the suggestion of names for the whole company", why: "It may be a good step later, but first the damage has to be limited.", tempting: "It addresses the cause.", when: "It fits the improvement after the incident." }
   explanation: "Unintentional mistakes cannot be trained away completely. A delay of 60 seconds or a warning for external recipients helps everybody."
   clues: ["'the mail program suggested the name'", "'after two minutes'"]
   misconception: risky-vs-unintentional
@@ -145,8 +145,8 @@
   stem: "How do you clarify it FIRST?"
   choices:
     - { id: a, text: "Write her an email and wait for the answer", why: "If the account has been taken over, the attacker answers.", tempting: "It is the usual way to reach her.", when: "It is right for questions that are not urgent." }
-    - { id: b, text: "Dismiss her, because the facts are clear", why: "Nothing has been proven against her yet.", tempting: "The quantity looks bad.", when: "It is not right." }
-    - { id: c, text: "Wait until she is back from vacation", why: "The download would continue for two weeks.", tempting: "She could explain it in person.", when: "It is not right." }
+    - { id: b, text: "Delete the account, so that nobody can use it any more", why: "Evidence and her data would be lost.", tempting: "It ends the access for good.", when: "It fits an account that nobody needs any more, after the evidence has been saved." }
+    - { id: c, text: "Watch for another night whether it happens again", why: "Another 9 GB could be gone by the next morning.", tempting: "A single event may be harmless.", when: "It fits a small deviation without data leaving the company." }
     - { id: d, text: "Block the account briefly, and call her", correct: true, why: "This stops possible damage, and uses a different route." }
   explanation: "Unexpected does not mean guilty. But because of the time, place and quantity, a short block is justified. Then follow the incident process."
   clues: ["'on vacation'", "'9 GB'"]
@@ -180,8 +180,8 @@
   choices:
     - { id: a, text: "A signature proves receipt, not understanding", correct: true, why: "The advice has to be short, repeated and practiced." }
     - { id: b, text: "24 people have to sign it a second time", why: "They would again sign something that they do not read.", tempting: "They evidently do not know it.", when: "It is right after a change of the content." }
-    - { id: c, text: "The handbook should be abolished", why: "It is needed for details and for legal reasons.", tempting: "It evidently was not read.", when: "It is not right." }
-    - { id: d, text: "The survey must be wrong", why: "A sample of 30 is small, but the result is clear.", tempting: "Everybody signed.", when: "It is not right without a reason." }
+    - { id: c, text: "The handbook should be sent by mail once more", why: "They have already received and signed it.", tempting: "Repetition helps.", when: "It fits people who have never received it." }
+    - { id: d, text: "30 people are too few for any conclusion", why: "6 of 30 is a clear sign, even though the sample is small.", tempting: "Larger samples are more exact.", when: "It fits a comparison between two almost equal values." }
   explanation: "One page with ten sentences, a named person, and a reminder in the team meeting achieve more. The handbook remains for looking things up."
   clues: ["'have signed'", "'only 6 of 30'"]
   misconception: signed-is-trained
@@ -230,9 +230,9 @@
   stem: "What should the colleague do?"
   choices:
     - { id: a, text: "Report the observation confidentially", correct: true, why: "Those responsible can check the logs and clarify it." }
-    - { id: b, text: "Search his desk when he is at lunch", why: "He would be investigating himself, and could destroy evidence.", tempting: "It could bring clarity quickly.", when: "It is not right for colleagues." }
+    - { id: b, text: "Ask him in front of the team what he is doing", why: "He would be exposed, or warned if he is guilty.", tempting: "An open question is honest.", when: "It fits a harmless misunderstanding between two people." }
     - { id: c, text: "Tell everybody in the team that he is a thief", why: "It has not been proven, and would warn him.", tempting: "Others could pay attention too.", when: "It is not right." }
-    - { id: d, text: "Do nothing, because nothing has been proven", why: "Clarifying it is the task of others, but they have to know about it.", tempting: "An accusation would be unfair.", when: "It is not right for this pattern." }
+    - { id: d, text: "Wait until he has left, and then check", why: "The data would be gone by then.", tempting: "The proof would be clearer afterwards.", when: "It fits the final check of his accounts, in addition to the report." }
   explanation: "Report what you have seen (when, what, how much), and not what you think about it. There may be a harmless reason, for example a handover."
   clues: ["'leaves in two weeks'", "'whole customer folders'"]
   misconception: insider-only-malicious
@@ -299,8 +299,8 @@
   choices:
     - { id: a, text: "A card with the number in every wallet", correct: true, why: "The report then succeeds within minutes." }
     - { id: b, text: "A ban on working outside the office", why: "Hybrid work is part of the job for many people.", tempting: "Fewer devices would be lost.", when: "It is right for especially sensitive data." }
-    - { id: c, text: "An email address for reports on Mondays", why: "The attacker would have a whole weekend.", tempting: "A place to report is needed.", when: "It is not right for a loss." }
-    - { id: d, text: "A larger laptop that is harder to carry away", why: "It would be stolen all the same.", tempting: "Size makes it more noticeable.", when: "It is not right." }
+    - { id: c, text: "An encrypted disk in the laptop", why: "It protects the data and is necessary, but it does not help him to report the theft.", tempting: "Stolen laptops do need encryption.", when: "It fits the question how the data is protected." }
+    - { id: d, text: "A form for thefts on the intranet", why: "He cannot reach the intranet without his laptop.", tempting: "A form makes sure that no detail is missing.", when: "It fits the later report on Monday." }
   explanation: "In addition: encrypted disk, automatic lock, remote deletion, and somebody who answers the phone on Saturday. 'Call first, search afterwards.'"
   clues: ["'stored only on the laptop'"]
   misconception: signed-is-trained
@@ -316,8 +316,8 @@
   choices:
     - { id: a, text: "Add 12 more slides for all 340 employees", why: "Only six people pay invoices, and slides are not practice.", tempting: "The subject would then be included.", when: "It is right for a short mention." }
     - { id: b, text: "Match content to incidents", correct: true, why: "The accounts department needs targeted practice and a procedure for calling back." }
-    - { id: c, text: "Make the course twice as long", why: "Length does not solve the wrong choice of subjects.", tempting: "There would be room for everything.", when: "It is not right." }
-    - { id: d, text: "Abolish the course, because it did not help", why: "Some subjects are still necessary.", tempting: "The money could be saved.", when: "It is not right." }
+    - { id: c, text: "Send the same course again to those who have not completed it", why: "The course does not deal with invoices.", tempting: "A high rate of completion looks good.", when: "It fits a course with the right content." }
+    - { id: d, text: "Buy a course that covers all possible topics", why: "People remember little of a course about everything, and invoices would be one point among many.", tempting: "Nothing would be forgotten.", when: "It fits as a source from which suitable parts are chosen." }
   explanation: "Development begins with the need: own incidents, risk register, laws. Then come observable goals, roles, short content, and a trial with a small group."
   clues: ["'65% of all damage'", "'none about invoices'"]
   misconception: participation-is-success
@@ -328,11 +328,11 @@
   style: comparison
   difficulty: 2
   seconds: 60
-  stem: "Which form of execution leads to lasting behavior MOST likely?"
+  stem: "Which way of carrying out an awareness program is MOST likely to change behavior permanently?"
   choices:
     - { id: a, text: "One 60-minute course every November", why: "Most of it has been forgotten by spring.", tempting: "It is easy to organize and prove.", when: "It is right as a minimum for some rules." }
     - { id: b, text: "A handbook sent once by mail", why: "Few people read it, and nobody practices.", tempting: "It contains everything.", when: "It is right for looking things up." }
-    - { id: c, text: "Short units every month, plus on occasion", correct: true, why: "Repetition at intervals prevents forgetting." }
+    - { id: c, text: "Short units every month, and extra ones after real events", correct: true, why: "Repetition at intervals prevents forgetting, and a real event shows why it matters." }
     - { id: d, text: "A warning mail every day", why: "After a short time, nobody reads them.", tempting: "It is frequent and short.", when: "It is right for an acute wave of attacks." }
   explanation: "Add the first day of work, a change of role, and incidents of your own. Do not forget temporary staff, the night shift, and the management."
   clues: ["'lasting behavior'"]

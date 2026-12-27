@@ -71,9 +71,9 @@
   seconds: 90
   stem: "Case 1: Sales representatives regularly send contracts to their private mail, \"because the VPN is so slow\". Case 2: Now and then, somebody chooses the wrong recipient. Which solutions fit?"
   choices:
-    - { id: a, text: "1: a delay before sending, 2: repair the VPN", why: "A delay does not stop anybody who does it on purpose.", tempting: "Both measures are correct in themselves.", when: "Right in no case." }
+    - { id: a, text: "1: a written warning, 2: a repeat of the training", why: "The slow VPN would go on driving people to private mail, and training does not prevent slips.", tempting: "Rules were broken in case 1.", when: "It fits case 1 only after a good, permitted way exists." }
     - { id: b, text: "Both: a written warning", why: "The VPN remains slow, and mistakes continue to happen.", tempting: "Rules were violated.", when: "Right for repeated violations after the correction." }
-    - { id: c, text: "Both: forbid email", why: "Nobody in the company could work any more.", tempting: "The problem would be solved.", when: "Right in no case." }
+    - { id: c, text: "Both: a filter that blocks all attachments", why: "The contracts would then find another way, and normal work would stop.", tempting: "It prevents both kinds of sending.", when: "It fits a few especially sensitive departments." }
     - { id: d, text: "1: repair the VPN, 2: a delay before sending", correct: true, why: "Each measure works at the cause of its case." }
   explanation: "Risky behavior is a message to the company: something here is too difficult. Listen to it first. If somebody continues after the repair, talk about consequences."
   clues: ["because the VPN is so slow", "wrong recipient"]
@@ -103,10 +103,10 @@
   seconds: 60
   stem: "A friendly man in the lobby asks an employee which floor the server room is on, and whether she has been there long. What is an attentive reaction?"
   choices:
-    - { id: a, text: "To answer him, because he is friendly", why: "Friendliness is the most frequent tool of deceivers.", tempting: "Politeness is expected.", when: "Right in no case for such details." }
+    - { id: a, text: "To answer in general terms, without the floor", why: "He would still learn something, and nobody would check who he is.", tempting: "It is polite and gives little away.", when: "It fits a visitor who is already accompanied." }
     - { id: b, text: "To ask for whom he is waiting, and take him to the reception", correct: true, why: "It is polite, and clarifies the situation." }
     - { id: c, text: "To call the police immediately", why: "A question alone is not a crime.", tempting: "Suspicion has arisen.", when: "Right in case of threats." }
-    - { id: d, text: "To go on, and forget it", why: "The next person might answer him.", tempting: "It is not her task.", when: "Right in no case." }
+    - { id: d, text: "To go on, and tell a colleague about it at lunch", why: "By then, he could be on the right floor.", tempting: "It is a kind of report.", when: "It fits no sign of this kind; it should go to reception or security at once." }
   explanation: "Afterwards, she reports it briefly: \"Man, about 40, blue jacket, asked about the server room at 10:15.\" If three people report the same thing, it becomes a picture."
   clues: ["which floor the server room is on"]
   misconception: phishing-only-stupid
@@ -135,9 +135,9 @@
   seconds: 60
   stem: "A caller from \"IT\" asks an employee to read out the six-digit code that she has just received. She remembers the training. What does she do?"
   choices:
-    - { id: a, text: "She reads it out, because IT may know everything", why: "With the code, the caller logs in with her account at this moment.", tempting: "He sounds official.", when: "Right in no case." }
-    - { id: b, text: "She reads out only half", why: "He would ask for the rest with a good reason.", tempting: "It seems like a compromise.", when: "Right in no case." }
-    - { id: c, text: "She waits until the code has expired, and reads it out", why: "The caller would trigger a new one.", tempting: "Expired codes are worthless.", when: "Right in no case." }
+    - { id: a, text: "She asks for his name, and then reads it out", why: "A caller can give any name, and it proves nothing.", tempting: "A name seems to be a check.", when: "It fits a call that she has made herself to a known number." }
+    - { id: b, text: "She asks why he needs it, and decides by the answer", why: "Good attackers have a good explanation.", tempting: "Asking is attentive.", when: "It fits questions to somebody whose identity is certain." }
+    - { id: c, text: "She lets the code expire, and does not mention the call", why: "The code is safe, but others will be called, too.", tempting: "The danger for her account is over.", when: "It fits only the first half of the right reaction." }
     - { id: d, text: "She hangs up, and reports the call", correct: true, why: "Nobody ever needs this code, not even the real IT department." }
   explanation: "The code came because somebody has already entered her password. So change the password at once, and tell the security team. The call was the second half of an attack."
   clues: ["six-digit code", "just received"]
@@ -155,8 +155,8 @@
     - { id: a, text: "A privacy filter for the screen", correct: true, why: "The person in the next seat can no longer read along." }
     - { id: b, text: "A charger with a cable of their own", correct: true, why: "They do not have to use unknown USB sockets." }
     - { id: c, text: "A sticker with the company's name", why: "It shows thieves whom the device belongs to.", tempting: "It helps the honest finder.", when: "Right with a neutral number in place of the name." }
-    - { id: d, text: "A loud ringtone", why: "It attracts attention, and does not protect anything.", tempting: "Lost devices could be found.", when: "Right in no case." }
-    - { id: e, text: "A list of all passwords", why: "Whoever finds it has everything.", tempting: "It would help in an emergency.", when: "Right in no case." }
+    - { id: d, text: "A second laptop for private use", why: "It keeps things apart, but does not help against looks at the screen and foreign sockets.", tempting: "Separation is a good principle.", when: "It fits employees who otherwise use the company's laptop privately." }
+    - { id: e, text: "A list of all the free Wi-Fi networks on the route", why: "Open networks are part of the problem.", tempting: "Employees need the internet.", when: "It fits a mobile connection with a VPN as the better way." }
   explanation: "In addition: the emergency number on a card, a VPN that starts by itself, and an encrypted disk. Things that people have in their hands work better than rules."
   clues: ["TWO", "trains and hotels"]
   misconception: signed-is-trained
@@ -169,10 +169,10 @@
   seconds: 90
   stem: "A good video about invoices was sent to all 600 employees. Only 6 of them pay invoices. After a month, two of the 6 have not seen it, because it got lost among other mails. What was the mistake?"
   choices:
-    - { id: a, text: "The video was too good", why: "Quality does not harm anybody.", tempting: "It took a lot of effort.", when: "Right in no case." }
+    - { id: a, text: "The video was not translated into other languages", why: "Nothing in the text points to it.", tempting: "Understanding is important.", when: "It fits a team in which many people speak other languages." }
     - { id: b, text: "The target group was not addressed directly", correct: true, why: "Six conversations would have been quicker and better." }
-    - { id: c, text: "600 recipients were too few", why: "594 of the 600 people did not need it.", tempting: "Reach sounds like success.", when: "Right in no case." }
-    - { id: d, text: "Invoices are not a security subject", why: "They are among the most expensive ones.", tempting: "It belongs to accounting.", when: "Right in no case." }
+    - { id: c, text: "The video was sent without a test at the end", why: "A test shows understanding, but the two people have not even seen it.", tempting: "Tests are part of many courses.", when: "It fits people who saw it and did not understand it." }
+    - { id: d, text: "The video was sent too early in the year", why: "The time of the year does not explain why it got lost.", tempting: "Reminders at the right time help.", when: "It fits a topic such as fraud before the holidays." }
   explanation: "Plan by roles: who does what, and what can go wrong there? For the six: 30 minutes together, with real examples and a practice call. For the 594: nothing, and they will be grateful."
   clues: ["Only 6", "all 600"]
   misconception: participation-is-success
@@ -186,9 +186,9 @@
   stem: "Before the program: 9 of 150 people reported a practice message. After a year: 66 of 150, at the same difficulty. Which sentence belongs in the report?"
   choices:
     - { id: a, text: "\"Reports rose by 57%\"", why: "57 is the difference in people, and not a percentage.", tempting: "66 − 9 is indeed 57.", when: "Right as \"57 more people\"." }
-    - { id: b, text: "\"44% clicked\"", why: "The figure is about reports, and not clicks.", tempting: "Both rates appear in such reports.", when: "Right in no case." }
+    - { id: b, text: "\"44% did not click\"", why: "66 of 150 reported. Nothing is said about clicks.", tempting: "44% is the right number.", when: "It fits if 66 people had clicked on nothing." }
     - { id: c, text: "\"Reports rose from 6% to 44%\"", correct: true, why: "9 ÷ 150 = 6%, and 66 ÷ 150 = 44%." }
-    - { id: d, text: "\"The program is finished\"", why: "84 people still do not report anything.", tempting: "The success is great.", when: "Right in no case." }
+    - { id: d, text: "\"Reports rose sevenfold, so the risk has fallen to one seventh\"", why: "The risk does not fall in the same proportion as the reports rise.", tempting: "66 ÷ 9 is a little more than 7.", when: "It fits only the first half of the sentence." }
   explanation: "Name both values and the same difficulty. And then the next goal: which group reports least, and what prevents it from doing so?"
   clues: ["9 of 150", "66 of 150"]
   misconception: no-baseline

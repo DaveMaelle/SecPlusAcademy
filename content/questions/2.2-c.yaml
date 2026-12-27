@@ -8,8 +8,8 @@
   stem: "The company's domain is brightwell.example. Why was this forged message delivered?"
   choices:
     - { id: a, text: "The message is genuine, because the domain in the address is correct", why: "The address in the From line can be written freely, and all the checks failed.", tempting: "The domain is spelled correctly.", when: "Right if SPF or DKIM had passed for this domain." }
-    - { id: b, text: "SPF does not check messages that contain the word \"support\"", why: "SPF checks the sending server and no words.", tempting: "The message was not stopped by SPF.", when: "Right in no case." }
-    - { id: c, text: "The mail server was overloaded by 612 messages at the same time", why: "This number is small for a mail server.", tempting: "Overload can disturb filters.", when: "Right in no case." }
+    - { id: b, text: "SPF was checked too late, after the message had been delivered", why: "The result stands in the header, so the check took place before the delivery.", tempting: "The order of checks matters in many filters.", when: "It fits a filter that examines messages again after delivery." }
+    - { id: c, text: "The sender's name in quotation marks was on an allow list", why: "An allow list is not mentioned, and the policy explains the delivery.", tempting: "Exceptions for names do exist in some filters.", when: "It fits when the header shows a decision by an allow list." }
     - { id: d, text: "Its DMARC policy is \"none\", so failed checks have no effect", correct: true, why: "The receiving server noticed the forgery and only noted it." }
   explanation: "With p=none, DMARC only reports. After an evaluation of the reports, change to quarantine and then to reject. In addition, mark messages from outside, and reject external mail with your own domain as the sender."
   clues: ["dmarc=fail", "p=none"]
@@ -24,8 +24,8 @@
   stem: "A text message says: \"Your bank card is blocked. Unlock: bank-secure-help.example\". The recipient has already entered his card number there. What does he do NEXT?"
   choices:
     - { id: a, text: "Call the number printed on the card, and have it blocked", correct: true, why: "Every minute counts, and this number is certainly genuine." }
-    - { id: b, text: "Answer the text message, and ask for the card data to be deleted", why: "The sender of the message is the thief himself.", tempting: "He has the data.", when: "Right in no case." }
-    - { id: c, text: "Wait for the next statement, to see whether something is missing", why: "By then, the account could be empty.", tempting: "Perhaps nothing happens.", when: "Right in no case." }
+    - { id: b, text: "Change the PIN of the card at the next cash machine", why: "The attacker uses the number online, where no PIN is asked.", tempting: "A PIN is the secret of the card.", when: "It fits when somebody has watched the PIN being typed." }
+    - { id: c, text: "Wait for the next statement, and object to wrong bookings", why: "Until then, the attacker can go on paying with the card.", tempting: "Banks do refund wrong bookings after an objection.", when: "It fits as a later step in addition to blocking the card." }
     - { id: d, text: "Delete the message, so that nobody else can open the link", why: "The card data is already gone, and the bank needs the message as evidence.", tempting: "It removes the danger from the phone.", when: "Right after the report, if nobody needs it any more." }
   explanation: "After entering the data: block the card, change passwords, keep the message as evidence, inform the bank and the police. Shame costs time. Whoever reports quickly limits the damage."
   clues: ["already entered his card number"]
@@ -55,10 +55,10 @@
   seconds: 80
   stem: "A mail filter checks all links in messages. Employees nevertheless reach a forged login page after opening an email with a QR code. Why did the filter find nothing?"
   choices:
-    - { id: a, text: "QR codes are always genuine, so the filter lets them pass", why: "Anybody can create such a code in a second.", tempting: "They look official.", when: "Right in no case." }
+    - { id: a, text: "QR codes are encrypted, so a filter cannot open them", why: "They are not encrypted, and any phone can read them.", tempting: "The pattern looks like a secret code.", when: "It fits an archive that is protected with a password." }
     - { id: b, text: "The employees typed the address by hand from their memory", why: "They scanned the code with their phones.", tempting: "Typing mistakes also lead to forged pages.", when: "Right for typosquatting." }
     - { id: c, text: "The address was in the picture, and the filter reads text", correct: true, why: "The phone reads the code, and the phone is often outside the company's protection." }
-    - { id: d, text: "The login page was located on the company's own server", why: "It was forged and belonged to the attackers.", tempting: "The page looked genuine.", when: "Right in no case." }
+    - { id: d, text: "The filter checks links only when the recipient is outside the company", why: "Incoming mail for employees is exactly what such a filter checks.", tempting: "Some rules do depend on the direction.", when: "It fits rules against data loss for outgoing mail." }
   explanation: "Pictures and QR codes hide addresses from simple filters and move the victim to a private phone. Use filters that read pictures, and teach people to look at the address before entering a password."
   clues: ["QR code", "checks all links"]
   misconception: only-exe-dangerous
@@ -72,8 +72,8 @@
   stem: "Which file can be dangerous when it is opened?"
   choices:
     - { id: a, text: "Only files that end in .exe, because only they are programs", why: "Scripts, macros and shortcuts can run commands as well.", tempting: "Programs are the best known form.", when: "Right in no case." }
-    - { id: b, text: "Only files that come by email, because others are checked before", why: "Files from websites, chats and sticks are just as dangerous.", tempting: "Email is the most frequent way.", when: "Right in no case." }
-    - { id: c, text: "Only files that are larger than the usual documents", why: "Malicious scripts are often tiny.", tempting: "Large files seem unusual.", when: "Right in no case." }
+    - { id: b, text: "Only files without a digital signature", why: "A signed file can also contain harmful content or use a gap.", tempting: "A signature creates trust.", when: "It is a useful rule for programs, but not a complete one." }
+    - { id: c, text: "Only files with macros", why: "Macros are one way. Gaps in viewers and scripts are others.", tempting: "Macros are the best-known danger in documents.", when: "It fits the question which office files are riskiest." }
     - { id: d, text: "Every kind, if the program that opens it has a gap or runs its content", correct: true, why: "Documents, pictures, archives and shortcuts have all been used for attacks." }
   explanation: "It is not the ending that decides, but what the opening program does. Therefore: updates for these programs, no macros from the internet, a protected view, and a sandbox for unexpected attachments."
   clues: ["kind of file"]
@@ -89,7 +89,7 @@
   choices:
     - { id: a, text: "A fixed rule: every transfer is confirmed through a second, known channel", correct: true, why: "The rule works no matter how genuine a voice sounds." }
     - { id: b, text: "Careful listening, because forged voices always sound metallic", why: "Current tools imitate voices very well.", tempting: "Early forgeries could be heard.", when: "Right in no case as the only protection." }
-    - { id: c, text: "A question about the weather at the airport", why: "The caller can look it up in a second.", tempting: "It tests the story.", when: "Right in no case." }
+    - { id: c, text: "A question about something that only the director knows", why: "Stolen mails and social networks contain many answers, and pressure makes people forget to ask.", tempting: "Personal questions are used to check identity in many places.", when: "A secret word agreed on in advance can help as an addition." }
     - { id: d, text: "The displayed number, if it is the director's", why: "Displayed numbers can be forged.", tempting: "It is a familiar number.", when: "Right in no case." }
   explanation: "A voice is no longer proof. What counts is the process: call back on the stored number, two people for large amounts, an agreed code word. A good director thanks the assistant for asking."
   clues: ["sounds exactly like", "today"]
@@ -103,9 +103,9 @@
   seconds: 70
   stem: "In a printing company, customers bring their files on USB sticks. Which solution allows this with the SMALLEST risk?"
   choices:
-    - { id: a, text: "The stick is connected to the server directly, because it has a virus scanner", why: "Sticks can also act as a keyboard or contain unknown malware.", tempting: "The scanner checks files.", when: "Right in no case." }
+    - { id: a, text: "The stick is connected to the print server, which scans it at once", why: "A gap in the server or in the scanner would be enough for an attack.", tempting: "A scan before use sounds sufficient.", when: "It fits a stick that the company has issued and controls." }
     - { id: b, text: "A separate computer without a network, which checks the files", correct: true, why: "The sticks never touch the company's systems, and only clean files go on." }
-    - { id: c, text: "The customers promise in writing that their sticks are clean", why: "Most people do not know that their stick is infected.", tempting: "It clarifies liability.", when: "Right in no case as a protection." }
+    - { id: c, text: "The customers fill in a form that their sticks have been scanned", why: "Most of them do not know whether their computer is infected.", tempting: "A signature shifts the responsibility.", when: "It fits as a reminder in addition to the technical check." }
     - { id: d, text: "Sticks are forbidden, and customers have to go to a competitor", why: "This would cost the business its customers.", tempting: "The danger would be gone.", when: "Right if there is a convenient upload for everybody." }
   explanation: "Offer an upload as the normal way, and an isolated station for the rest. In general: where a risky input is part of the business, put a controlled lock in front of it."
   clues: ["customers bring", "SMALLEST risk"]
@@ -120,9 +120,9 @@
   stem: "A person in a high-visibility vest and with a clipboard walks into a warehouse and says that he has to check the fire extinguishers. What should the employee do?"
   choices:
     - { id: a, text: "Let him work, because fire safety must never be disturbed", why: "The topic is chosen because nobody wants to disturb it.", tempting: "Safety is important.", when: "Right after the confirmation." }
-    - { id: b, text: "Send him to the server room, because extinguishers are there, too", why: "He would get the most valuable room as a present.", tempting: "It seems helpful.", when: "Right in no case." }
+    - { id: b, text: "Ask for his name, and note it together with the time", why: "A name can be invented, and he would move freely afterwards.", tempting: "A record is better than nothing.", when: "It fits a visitor who has already been announced." }
     - { id: c, text: "Ask for the appointment, and accompany him", correct: true, why: "A real inspector is used to this, and a false one loses his chance." }
-    - { id: d, text: "Take a photo of him, and publish it on social media", why: "It does not clarify anything, and he may be genuine.", tempting: "Others would be warned.", when: "Right in no case." }
+    - { id: d, text: "Wait until he has finished, and then check the extinguishers", why: "By then, he may have connected a device or taken something along.", tempting: "A check afterwards avoids a conflict.", when: "It fits a known company whose work has to be accepted." }
   explanation: "Clothing and tools create trust and prove nothing. A list of announced visitors, a badge for guests and an escort solve the problem without a conflict."
   clues: ["high-visibility vest", "clipboard"]
   misconception: pretext-vs-impersonation
@@ -137,8 +137,8 @@
   stem: "Which terms fit?"
   choices:
     - { id: a, text: "1 disinformation, 2 misinformation", why: "The two descriptions are swapped here.", tempting: "Both spread something false.", when: "Right in the opposite order." }
-    - { id: b, text: "1 pretexting, 2 smishing", why: "Nobody invents a story to get data, and no text message is sent.", tempting: "Both belong to social engineering.", when: "Right in no case." }
-    - { id: c, text: "Both are harmless, because no computer was attacked", why: "False reports can ruin companies and cause panic.", tempting: "No malware was used.", when: "Right in no case." }
+    - { id: b, text: "1 pretexting, 2 impersonation", why: "Pretexting is an invented story to get something from a person, and impersonation is pretending to be somebody.", tempting: "Both terms belong to deception.", when: "Pretexting fits a caller who claims to be from the bank." }
+    - { id: c, text: "1 rumor, 2 brand impersonation", why: "The agency does not pretend to be the competitor.", tempting: "A false report about a company sounds like an attack on its brand.", when: "It fits a forged website with the logo of the competitor." }
     - { id: d, text: "1 misinformation, 2 disinformation", correct: true, why: "The uncle is mistaken, and the agency deceives on purpose." }
   explanation: "The intention decides: mistake or deception. For a company, the answer to both is similar: monitor its own name, react quickly with facts, and have an official channel that people know."
   clues: ["believes", "on purpose"]
@@ -155,8 +155,8 @@
   choices:
     - { id: a, text: "A takeover: end the sessions, reset the login, delete the rule", correct: true, why: "The rule hides answers from the real owner while the attacker writes to customers." }
     - { id: b, text: "The owner sorts his mail: ask him in the next meeting whether it helps", why: "Nobody hides invoices in a folder for news at 3 a.m.", tempting: "Rules are useful.", when: "Right for a rule that he knows." }
-    - { id: c, text: "The mail server is broken: restart it, and delete all the rules in the company", why: "The rule was created on purpose, by a login from outside.", tempting: "Messages disappear.", when: "Right in no case." }
-    - { id: d, text: "The folder is full: enlarge the mailbox, and move the messages back", why: "This does not end the attacker's access.", tempting: "Messages are in the wrong folder.", when: "Right in no case." }
+    - { id: c, text: "An assistant made the rule: ask her whether she still needs it", why: "A foreign address at 03:12 and these key words do not fit an assistant.", tempting: "Assistants often manage the mailbox of a manager.", when: "It fits a rule that was created from the office during the day." }
+    - { id: d, text: "The mail filter moved the messages: add the sender to the allow list", why: "The rule was created in the mailbox and not by the filter.", tempting: "Filters also move messages into other folders.", when: "It fits messages in the spam folder." }
   explanation: "After a takeover of a mailbox, attackers create rules and forwarding. Look for them after every suspicious login. Then inform the partners who received messages, and check open payments by phone."
   clues: ["03:12", "mark as read"]
   misconception: pretext-vs-impersonation
@@ -205,8 +205,8 @@
   choices:
     - { id: a, text: "Register the most frequent misspellings of its own name", correct: true, why: "Whoever mistypes then arrives at the genuine page." }
     - { id: b, text: "Watch new domains and certificates that contain its name", correct: true, why: "Forged pages are often discovered before the first message is sent." }
-    - { id: c, text: "Forbid customers to type addresses into their browsers", why: "Nobody can enforce this toward customers.", tempting: "Typing leads to mistakes.", when: "Right in no case." }
-    - { id: d, text: "Change the bank's name and address every six months", why: "Customers would no longer know what is genuine.", tempting: "Attackers would have to begin again.", when: "Right in no case." }
+    - { id: c, text: "Encrypt all emails to customers", why: "It protects the content, but forged websites still look like the bank.", tempting: "Encryption is a frequent answer to questions about trust.", when: "It fits confidential messages." }
+    - { id: d, text: "Use an especially long web address that cannot be imitated", why: "Long addresses are even harder for customers to check.", tempting: "Something complicated seems hard to copy.", when: "It fits passwords, and not addresses that people have to recognize." }
   explanation: "In addition: a short, memorable address, passkeys that do not work on foreign domains, and a quick way to have forged pages taken down. Passkeys help most, because the browser checks the address."
   clues: ["TWO", "similar to its own"]
   misconception: typo-vs-brand
@@ -235,10 +235,10 @@
   seconds: 70
   stem: "An inventory shows 23 computers with an operating system whose support ended last month. What is the BEST plan?"
   choices:
-    - { id: a, text: "Do nothing, because they have worked without problems so far", why: "The danger grows with every gap that becomes known.", tempting: "The end of support does not switch anything off.", when: "Right in no case." }
+    - { id: a, text: "Go on using them as long as the antivirus software still gets updates", why: "Antivirus software does not close the gaps of the operating system.", tempting: "Up-to-date protection seems to be in place.", when: "It fits as a short additional measure until the replacement." }
     - { id: b, text: "Replace them by a fixed date, and limit their access until then", correct: true, why: "From now on, every new gap stays open on them." }
-    - { id: c, text: "Install a second virus scanner on each of the 23 computers", why: "Two scanners disturb each other and close no gap.", tempting: "Double protection sounds good.", when: "Right in no case." }
-    - { id: d, text: "Turn off the automatic updates, because there are none any more", why: "Other programs on them still receive updates.", tempting: "It saves resources.", when: "Right in no case." }
+    - { id: c, text: "Give the 23 computers to employees who handle no confidential data", why: "From there, an attacker can move on to other systems.", tempting: "The value of the data on the device is then lower.", when: "It fits computers without a connection to the network." }
+    - { id: d, text: "Buy the same computers again, so that spare parts are available", why: "The operating system would still get no updates.", tempting: "Spare parts keep old devices running.", when: "It fits hardware faults of supported devices." }
   explanation: "The end of support is announced years before, so plan for it. For special cases, there is sometimes paid support, isolation, or a replacement of only the software. Everything gets a date and an owner."
   clues: ["support ended last month"]
   misconception: eol-still-works
@@ -252,10 +252,10 @@
   scenario: "```\nSSID            Security        Used by\nClinic-Staff    WPA3-Enterprise doctors, nurses\nClinic-Guest    Open + portal   patients\nClinic-Old      WEP             2 label printers\n```\nAll three networks lead into the same internal network."
   stem: "What is the MOST serious problem?"
   choices:
-    - { id: a, text: "Clinic-Staff, because many people use it", why: "It has the strongest protection of the three.", tempting: "Important data is there.", when: "Right in no case." }
+    - { id: a, text: "Clinic-Staff, because a stolen password of a doctor opens it", why: "With WPA3-Enterprise, each account can be blocked, and WEP is far easier to attack.", tempting: "Accounts of doctors are valuable.", when: "It fits if the clinic used one common password for all the staff." }
     - { id: b, text: "Clinic-Guest only, because it is open, and the other two are fine", why: "It leads inside as well, which is bad, but WEP is not fine at all.", tempting: "Open networks are known as dangerous.", when: "Right as the second finding, because it must not lead inside." }
     - { id: c, text: "Clinic-Old, because WEP can be broken in minutes and leads inside", correct: true, why: "Two printers open the whole network to anybody in the parking lot." }
-    - { id: d, text: "The names of the networks, because they contain the word \"Clinic\"", why: "Names do not decide on security.", tempting: "They reveal the owner.", when: "Right in no case." }
+    - { id: d, text: "Clinic-Guest, because its portal asks for an email address", why: "This is a question of data protection. The open way inside is much more serious.", tempting: "Collecting addresses does need a reason.", when: "It fits a check of the privacy rules of the portal." }
   explanation: "The weakest entry decides. Replace the printers or connect them by cable, switch off WEP, and separate the guests from the internal network. Nobody should keep an old network alive for two devices."
   clues: ["WEP", "same internal network"]
   misconception: vector-vs-surface
@@ -271,8 +271,8 @@
   choices:
     - { id: a, text: "Switch off unused ports on the switch", correct: true, why: "A socket without a connection is only a hole in the wall." }
     - { id: b, text: "Demand a login for devices on the ports that are used", correct: true, why: "With 802.1X, a foreign laptop gets no access." }
-    - { id: c, text: "Paint the sockets in the same color as the wall", why: "Whoever looks for a socket will find it.", tempting: "Hidden things are found less often.", when: "Right in no case." }
-    - { id: d, text: "Use shorter cables between the shelves and the switch", why: "Length has nothing to do with access.", tempting: "Attackers need a cable.", when: "Right in no case." }
+    - { id: c, text: "Turn on encryption for the public Wi-Fi", why: "The sockets are wired, so Wi-Fi settings do not concern them.", tempting: "Encryption is often the answer for public places.", when: "It fits visitors who use the wireless network." }
+    - { id: d, text: "Give the public sockets faster ports, so that attacks are noticed", why: "Speed neither limits access nor detects anything.", tempting: "Monitoring needs enough bandwidth.", when: "It fits a mirror port that loses packets." }
   explanation: "Wired networks feel safe, and they often have less protection than wireless ones. Port security, 802.1X, a separate segment for public rooms, and a message when an unknown device appears make the difference."
   clues: ["TWO", "network sockets"]
   misconception: vector-vs-surface
@@ -286,9 +286,9 @@
   stem: "Which habit reduces the risk of Bluetooth on company phones MOST?"
   choices:
     - { id: a, text: "Install updates, and make the phone visible only while pairing", correct: true, why: "Known gaps are closed, and strangers do not find the phone so easily." }
-    - { id: b, text: "Give the phone the name of its owner, so that it can be told apart", why: "The name would even help an attacker.", tempting: "Order is useful.", when: "Right in no case." }
-    - { id: c, text: "Accept every request for pairing, so that no device is forgotten", why: "Every pairing gives rights to a stranger.", tempting: "It is convenient.", when: "Right in no case." }
-    - { id: d, text: "Turn up the volume, so that every attack can be heard", why: "Attacks over Bluetooth make no sound.", tempting: "Attention helps.", when: "Right in no case." }
+    - { id: b, text: "Use a long name for the phone that nobody can guess", why: "Devices are found by their radio signals and not by guessing a name.", tempting: "Long secrets are good for passwords.", when: "A neutral name without the owner's name does protect privacy." }
+    - { id: c, text: "Pair new devices only in places with many people", why: "A crowd makes it easier for an attacker to stay unnoticed nearby.", tempting: "Being among people feels safer.", when: "Pairing in a private place is the better habit." }
+    - { id: d, text: "Turn off the screen lock while a headset is connected", why: "The lock protects the phone when it is lost, and Bluetooth does not need it off.", tempting: "Some phones offer this as a comfort.", when: "It is a question of comfort, and it lowers security." }
   explanation: "Bluetooth reaches only some meters, which limits attackers to people nearby. Reject unexpected requests, remove old pairings, and switch it off in places where it is not needed."
   clues: ["habit"]
   misconception: vector-vs-surface
@@ -302,9 +302,9 @@
   scenario: "```\nNew since last week, scan from outside:\n203.0.113.9   9200/tcp   search service, no login required\n```"
   stem: "What is done FIRST?"
   choices:
-    - { id: a, text: "Write a ticket for the next maintenance window in three weeks", why: "Scanners of attackers find such services within hours.", tempting: "Changes need a plan.", when: "Right in no case for data without a login." }
+    - { id: a, text: "Install the latest version of the search service", why: "The data stays open to everybody during the update and possibly afterwards.", tempting: "Updates close gaps, and this looks like one.", when: "It is the right step after access has been closed." }
     - { id: b, text: "Close the access from outside, then look for the cause", correct: true, why: "The data behind the service is open to everybody right now." }
-    - { id: c, text: "Give the service a different port, so that nobody finds it", why: "Scanners simply test all the ports.", tempting: "The known number attracts attention.", when: "Right in no case." }
+    - { id: c, text: "Move the service to another port, and scan again tomorrow", why: "Scanners check all ports within minutes.", tempting: "The scan of the old port would then be clean.", when: "It reduces noise in the log of a service that is already protected." }
     - { id: d, text: "Wait until the owner of the service returns from vacation", why: "The danger does not wait for his return.", tempting: "He knows the service.", when: "Right for questions about its purpose later." }
   explanation: "Compare the scan from outside every week with the last one: everything new needs an owner and a reason. An open search service without a login has often been the cause of large leaks."
   clues: ["no login required", "New"]
@@ -335,9 +335,9 @@
   seconds: 70
   stem: "A provider manages the systems of 70 companies. Which rule in YOUR network limits the harm if this provider is attacked?"
   choices:
-    - { id: a, text: "Its access is always open, so that it can help you quickly", why: "This is exactly what makes such attacks successful.", tempting: "Quick help is important.", when: "Right in no case." }
-    - { id: b, text: "Its employees use one common account with a very long password", why: "Nobody can tell who did what, and one theft opens everything.", tempting: "One account is easy to manage.", when: "Right in no case." }
-    - { id: c, text: "Its access is not logged, in order to save storage space", why: "Then you would not even notice the attack.", tempting: "Logs need space.", when: "Right in no case." }
+    - { id: a, text: "Its access is allowed at all times, but only with a strong password", why: "A stolen password of the provider would open everything around the clock.", tempting: "A strong password is a well-known rule.", when: "It fits as one part of a rule that also limits time and targets." }
+    - { id: b, text: "Its technicians sign a confidentiality agreement", why: "It has legal value, but does not stop an attacker who uses their access.", tempting: "Contracts are an important part of working with providers.", when: "It fits the protection of what technicians see." }
+    - { id: c, text: "Its access runs through the same VPN as the one of the employees", why: "It would then reach everything that employees reach.", tempting: "A VPN encrypts and checks the login.", when: "It fits if the provider gets its own profile with its own limits." }
     - { id: d, text: "Its access works only after approval, for a limited time, to named systems", correct: true, why: "An attacker at the provider then finds a closed door." }
   explanation: "Trust the provider, and still limit its access: own accounts with a second factor, time windows, a jump host with recording. The attack on one provider then does not become an attack on 70 customers."
   clues: ["YOUR network", "70 companies"]
@@ -367,10 +367,10 @@
   seconds: 90
   stem: "An attacker calls the service desk, knows the name, employee number and birthday of a manager, and asks for a reset of her second factor. Which rule stops him BEST?"
   choices:
-    - { id: a, text: "A reset needs two more questions about her biography", why: "Schools, pets and streets can be found on the internet.", tempting: "More questions are more difficult.", when: "Right in no case as the only check." }
+    - { id: a, text: "A reset needs two more personal questions", why: "Such answers can be found in social networks and in stolen data.", tempting: "More questions seem to make it harder.", when: "It fits as an addition for requests with little risk." }
     - { id: b, text: "A reset needs a video call with badge, or a confirmation by her supervisor", correct: true, why: "Facts that others can know are no proof of identity." }
-    - { id: c, text: "A reset is made only for managers, because their time is valuable", why: "Managers are the preferred targets.", tempting: "They need quick help.", when: "Right in no case." }
-    - { id: d, text: "A reset is made only if the caller sounds friendly and calm", why: "Good attackers are especially friendly.", tempting: "Stress is a warning sign.", when: "Right in no case." }
+    - { id: c, text: "A reset is made only during office hours", why: "The attacker can call at any time of the day.", tempting: "Unusual times are a warning sign.", when: "It fits as an additional alarm for requests at night." }
+    - { id: d, text: "A reset is made only if the displayed number belongs to the company", why: "The displayed number of a call can be forged.", tempting: "The number looks like technical proof.", when: "It fits if the service desk calls back on this number." }
   explanation: "The service desk is a favorite way around the second factor. For resets, the rules must be stronger than for the login itself. Inform the person through all the known channels when a factor has been changed."
   clues: ["knows", "reset of her second factor"]
   misconception: pretext-vs-impersonation

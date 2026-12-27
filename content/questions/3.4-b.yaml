@@ -57,9 +57,9 @@
   choices:
     - { id: a, text: "Can the same storm or the same power failure affect both?", correct: true, why: "Only then does the second location really help." }
     - { id: b, text: "Does the delay still suit the replication?", correct: true, why: "Too great a distance slows down synchronous copying." }
-    - { id: c, text: "Does the city have a good football club?", why: "It has no influence on the operation.", tempting: "Employees should feel well.", when: "Right in no case." }
-    - { id: d, text: "Is the building the same color?", why: "It has nothing to do with availability.", tempting: "Recognizability is pleasant.", when: "Right in no case." }
-    - { id: e, text: "Does the street have the same name?", why: "It would even cause confusion.", tempting: "Addresses are part of plans.", when: "Right in no case." }
+    - { id: c, text: "Is the building owned or rented?", why: "It matters for costs, but not for a common failure.", tempting: "It is a question in every search for a location.", when: "It fits the comparison of offers." }
+    - { id: d, text: "Do the employees live in the same district?", why: "It can matter for travel, but the question asks about the distance between the locations.", tempting: "People have to get to the second location.", when: "It fits a plan for places of work." }
+    - { id: e, text: "Does the city offer lower taxes?", why: "Taxes do not protect against a storm.", tempting: "Costs play a role in every decision.", when: "It fits the business part of the decision." }
   explanation: "Look at maps of floods, earthquakes and the power grid, and not only at miles. And who drives there if the roads are closed? Remote administration belongs in the plan."
   clues: ["coastal", "TWO"]
   misconception: dispersion-too-close
@@ -138,8 +138,8 @@
   choices:
     - { id: a, text: "Change the goal to 40 minutes, without asking", why: "The goal comes from the business, and not from the technology.", tempting: "Goal and reality would match.", when: "Right after a decision by the management." }
     - { id: b, text: "Find out where the 25 minutes were lost, correct it, test again", correct: true, why: "This is exactly what a test is for." }
-    - { id: c, text: "Keep quiet about the result", why: "In an emergency, everybody would rely on 15 minutes.", tempting: "Bad results are unpleasant.", when: "Right in no case." }
-    - { id: d, text: "Never test again", why: "Nobody would know whether it still works.", tempting: "Tests cause effort.", when: "Right in no case." }
+    - { id: c, text: "Repeat the test at a time with fewer users, until 15 minutes are reached", why: "A better number at a quiet time says nothing about an emergency.", tempting: "Fewer users make the switch quicker.", when: "It fits a first test of the technical steps." }
+    - { id: d, text: "Note that the second location works, and plan the next test in two years", why: "It works too slowly, and the goal has been missed.", tempting: "The switch itself was a success.", when: "It fits a test that has reached its goal." }
   explanation: "Often, the time is lost with people: who decides, who has the access, where are the instructions? Write down times during the test, step by step."
   clues: ["40 minutes", "goal is 15"]
   misconception: parallel-vs-failover
@@ -153,9 +153,9 @@
   stem: "Test 1: old and new system calculate the same orders at the same time. Test 2: a team acts out a flood with real telephones, without switching anything off. Test 3: talking at a table. Which order is right?"
   choices:
     - { id: a, text: "Failover, parallel processing, simulation", why: "Nothing is taken over in any of the three.", tempting: "All of them are kinds of tests.", when: "Right for other descriptions." }
-    - { id: b, text: "Simulation, tabletop exercise, parallel processing", why: "The order of the three was mixed up here.", tempting: "The three terms are correct.", when: "Right in no case." }
+    - { id: b, text: "Parallel processing, tabletop exercise, simulation", why: "Real telephones and a played flood are a simulation, and talking at a table is a tabletop exercise.", tempting: "The first one is right.", when: "It fits if tests 2 and 3 were exchanged." }
     - { id: c, text: "Parallel processing, simulation, tabletop exercise", correct: true, why: "Compare results, practice actions, discuss." }
-    - { id: d, text: "Tabletop exercise, failover, simulation", why: "Test 1 is not a conversation, and test 2 does not switch over.", tempting: "The terms belong to the same subject.", when: "Right in no case." }
+    - { id: d, text: "Simulation, failover, tabletop exercise", why: "In test 1, two systems really calculate. In test 2, nothing is switched off, so it is no failover.", tempting: "The third one is right.", when: "A failover fits if the primary system were switched off." }
   explanation: "From cheap to expensive: tabletop, simulation, parallel processing, failover. The closer to reality, the more you learn, and the greater the risk. So go up step by step."
   clues: ["at the same time", "acts out", "talking"]
   misconception: parallel-vs-failover
@@ -185,8 +185,8 @@
   stem: "Backups run every 6 hours. The restoration takes 3 hours. In the worst case, how much work is lost, and how long does the interruption last at least?"
   choices:
     - { id: a, text: "Up to 6 hours of data, 3 hours of interruption", correct: true, why: "The first depends on the frequency, and the second on the restoration." }
-    - { id: b, text: "Up to 3 hours of data, 6 hours of interruption", why: "The two values are swapped here.", tempting: "Both numbers are in the question.", when: "Right in no case." }
-    - { id: c, text: "Up to 9 hours of data, no interruption", why: "Without the system, nobody can work during the restoration.", tempting: "6 + 3 is indeed 9.", when: "Right in no case." }
+    - { id: b, text: "Up to 6 hours of data, 9 hours of interruption", why: "The restoration takes 3 hours. The 6 hours do not have to be added to the interruption.", tempting: "Adding both numbers seems careful.", when: "It fits if the restoration can only begin after the next backup." }
+    - { id: c, text: "Up to 3 hours of data, 3 hours of interruption", why: "The loss depends on the interval of the backups, and this is 6 hours.", tempting: "The interruption is right.", when: "It is the average loss, not the worst case." }
     - { id: d, text: "No data, 3 hours of interruption", why: "Everything since the last backup is missing.", tempting: "Backups sound like no loss.", when: "Right with real-time replication and a journal." }
   explanation: "The first is measured against the RPO, and the second against the RTO. In addition, there is time until somebody notices the failure and decides. This is often forgotten."
   clues: ["every 6 hours", "takes 3 hours"]
@@ -200,10 +200,10 @@
   seconds: 90
   stem: "After a fire, a company fetches its encrypted backup from the bank safe. The key was on the server that burned. What should have been planned?"
   choices:
-    - { id: a, text: "Not encrypting the backup", why: "Then a thief could read everything.", tempting: "The problem would not have arisen.", when: "Right in no case for sensitive data." }
+    - { id: a, text: "Two copies of the backup in the same safe", why: "The second copy would be just as unreadable.", tempting: "A second copy is always a good idea.", when: "It fits a damaged tape." }
     - { id: b, text: "Keeping the key separately, at a second place", correct: true, why: "Without the key, the backup is worthless." }
-    - { id: c, text: "Putting the key on the backup disk", why: "Whoever finds the disk could read it.", tempting: "It would have been at hand.", when: "Right in no case." }
-    - { id: d, text: "A larger safe", why: "The backup did fit into the present one.", tempting: "The safe is part of the plan.", when: "Right in no case." }
+    - { id: c, text: "A label with the key on the backup itself", why: "Whoever takes the backup would have the key as well.", tempting: "The key would then be there in an emergency.", when: "It fits only for data without any need for protection." }
+    - { id: d, text: "A stronger encryption with a longer key", why: "The strength does not help when the key is lost.", tempting: "Encryption was right in principle.", when: "It fits an outdated method." }
   explanation: "For example, half of the key with each of two people, or in a second safe. And practice a restoration in which nothing from the old building may be used."
   clues: ["key was on the server that burned"]
   misconception: untested-backup
@@ -250,8 +250,8 @@
   choices:
     - { id: a, text: "Yes, if shutting down begins after 6 minutes at the latest", correct: true, why: "12 − 6 = 6 minutes can be waited for the generator." }
     - { id: b, text: "Yes, 12 minutes are always enough", why: "Without a plan, nobody would shut down in time if the generator failed completely.", tempting: "12 is greater than 2 and 5.", when: "Right only if the generator always starts." }
-    - { id: c, text: "No, a UPS must support operation for days", why: "This is the task of the generator.", tempting: "Longer is more secure.", when: "Right in no case." }
-    - { id: d, text: "No, because generators need a UPS of 60 minutes", why: "There is no such general rule.", tempting: "Large reserves are pleasant.", when: "Right in no case." }
+    - { id: c, text: "No, because the servers need the UPS until the power company has solved the problem", why: "The generator takes over after a short time.", tempting: "Long failures do happen.", when: "It fits a place without a generator." }
+    - { id: d, text: "No, because the second attempt comes too late", why: "The generator is there after 7 minutes at the latest, and the UPS lasts 12 minutes.", tempting: "Five more minutes sound like a lot.", when: "It fits a UPS that lasts only 5 minutes." }
   explanation: "After 6 minutes without the generator, the shutdown must begin automatically. A second attempt at minute 7 comes too late for waiting. So measure the runtime every year: batteries grow old."
   clues: ["12 minutes", "6 minutes to shut down"]
   misconception: ups-vs-generator

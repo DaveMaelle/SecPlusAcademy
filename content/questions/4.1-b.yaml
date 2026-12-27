@@ -71,9 +71,9 @@
   scenario: "```\nPort 22                 -> 2222\nPermitRootLogin         yes\nPasswordAuthentication  yes\n```"
   stem: "Somebody has changed the port \"for security\". What do you say?"
   choices:
-    - { id: a, text: "The server is secure now", why: "Hiding a service does not close any gap.", tempting: "Fewer attempts appear in the log.", when: "Right in no case." }
+    - { id: a, text: "The server is secure, as long as the new port stays secret", why: "A scan finds port 2222 within seconds.", tempting: "Fewer automatic attempts arrive.", when: "It fits as a small addition to keys and a forbidden root login." }
     - { id: b, text: "Port 2222 is forbidden for SSH", why: "Any free port can be used technically.", tempting: "22 is the standard.", when: "Right for rules of the company." }
-    - { id: c, text: "The change makes attacks impossible", why: "Attackers simply scan all ports.", tempting: "Automatic tools often try only 22.", when: "Right in no case." }
+    - { id: c, text: "The server is secure if the password for root is long enough", why: "Direct login as root remains possible, and passwords can be guessed or stolen.", tempting: "A long password does help.", when: "It fits a short transition until keys are in use." }
     - { id: d, text: "The important settings are still weak", correct: true, why: "Root can log in with a password. A scan finds port 2222 within seconds." }
   explanation: "Right would be: PermitRootLogin no, PasswordAuthentication no (keys only), and access only from the administration network. The other port may remain, but it only reduces the noise in the log."
   clues: ["PermitRootLogin yes", "2222"]
@@ -171,10 +171,10 @@
   seconds: 90
   stem: "An airbag controller uses a real-time operating system. Why can one not simply install a virus scanner on it?"
   choices:
-    - { id: a, text: "Airbags cannot be attacked", why: "Vehicles have connections that can be misused.", tempting: "They seem to be simple parts.", when: "Right in no case." }
+    - { id: a, text: "The scanner would need an internet connection that the car does not have", why: "Many cars are online today. The time is the reason.", tempting: "Scanners load new signatures.", when: "It fits a question about updates for devices without a network." }
     - { id: b, text: "It could delay the guaranteed reaction time", correct: true, why: "The result must be there within milliseconds, every time." }
-    - { id: c, text: "Virus scanners are too expensive for cars", why: "Cost is not the technical reason.", tempting: "Every part costs money in series production.", when: "Right in no case." }
-    - { id: d, text: "Real-time systems have no memory", why: "They have some, but only a little.", tempting: "The resources are indeed scarce.", when: "Right in no case in this form." }
+    - { id: c, text: "The manufacturer has already tested the controller for malware", why: "A test at the factory does not protect during operation, and it is not the reason here.", tempting: "Such devices are tested thoroughly.", when: "It fits the question how malware is kept out of the production." }
+    - { id: d, text: "The memory is too small in every real-time system", why: "Some have little memory. The guaranteed time applies to all of them.", tempting: "Embedded systems often have few resources.", when: "It fits a tiny sensor." }
   explanation: "So protection takes place around it: signed firmware, separation of the vehicle networks, filters between the entertainment system and the controllers, and tests by the manufacturer."
   clues: ["real-time", "airbag"]
   misconception: rtos-speed
@@ -187,8 +187,8 @@
   seconds: 90
   stem: "A hotel wants to connect 220 smart thermostats. The manufacturer promises no updates. The purchase has already been made. Which measure is MOST important?"
   choices:
-    - { id: a, text: "A long name for the Wi-Fi", why: "The name does not protect anything.", tempting: "Long passwords are good, after all.", when: "Right in no case." }
-    - { id: b, text: "Connecting them to the reservation network", why: "A gap would lead directly to guests' data.", tempting: "It would be practical for control.", when: "Right in no case." }
+    - { id: a, text: "A strong password for the hotel's guest Wi-Fi, to which they are connected", why: "The guests are in the same network then.", tempting: "Strong passwords are part of every setup.", when: "It fits as an addition in a separate network." }
+    - { id: b, text: "Connecting them to the management network, because it is monitored", why: "A gap in a thermostat would then lead to the most sensitive network.", tempting: "Monitoring is useful.", when: "It fits monitoring from outside, with a firewall in between." }
     - { id: c, text: "A network of their own without a way to other systems", correct: true, why: "If one of them is taken over, the attacker reaches only thermostats." }
     - { id: d, text: "A sticker with the installation date", why: "It helps with maintenance, and not against attacks.", tempting: "Labels are part of the inventory.", when: "Right as an addition." }
   explanation: "In addition: permit only the connection to their control server, change passwords, and include them in the inventory with a date for replacement. Next time, ask about updates before buying."
@@ -221,8 +221,8 @@
   choices:
     - { id: a, text: "One is the examination, the other its picture", correct: true, why: "The survey measures, and the map shows the result in colors." }
     - { id: b, text: "One is for Wi-Fi, the other for heating", why: "Both concern the wireless signal.", tempting: "Heat sounds like temperature.", when: "Right for plans of a building's heating." }
-    - { id: c, text: "One is digital, the other always on paper", why: "Both can exist in either form.", tempting: "Maps used to be printed.", when: "Right in no case." }
-    - { id: d, text: "There is no difference", why: "One is an activity, and the other a representation.", tempting: "Both terms often appear together.", when: "Right in no case." }
+    - { id: c, text: "One is done before the installation, the other only after a fault", why: "A heat map is drawn at both times.", tempting: "A site survey does take place before the installation.", when: "It fits the difference between planning and troubleshooting." }
+    - { id: d, text: "One measures the speed, the other the encryption", why: "Neither one examines the encryption.", tempting: "Both have to do with the quality of a Wi-Fi.", when: "It fits a speed test and a security scan." }
   explanation: "Read the map in both directions: where is it too weak (work), and where is it unnecessarily strong (parking lot)? Both are findings."
   clues: ["difference"]
   misconception: survey-types
@@ -239,8 +239,8 @@
   choices:
     - { id: a, text: "Forbid unknown app sources", correct: true, why: "Malicious apps mostly arrive in this way." }
     - { id: b, text: "Set a minimum version of the operating system", correct: true, why: "Without it, devices with known gaps have access." }
-    - { id: c, text: "Switch off encryption", why: "It is the best line of this policy.", tempting: "It costs some power.", when: "Right in no case." }
-    - { id: d, text: "Lock the screen after 60 minutes", why: "A lost phone would be open for longer.", tempting: "Users would be pleased.", when: "Right in no case." }
+    - { id: c, text: "Lengthen the PIN to 5 digits", why: "It is a small step, while the other two gaps let malicious programs in.", tempting: "A longer PIN is harder to guess.", when: "It fits after the two larger gaps have been closed." }
+    - { id: d, text: "Lock the screen after 5 minutes in place of 10", why: "It helps a little against a lost phone.", tempting: "Shorter times are more secure.", when: "It fits as a third step." }
     - { id: e, text: "Rename the policy", why: "The name of a policy has no effect on security.", tempting: "A clear name helps with administration.", when: "Right for tidiness." }
   explanation: "Next: 6 digits or more and a shorter time, and block access from devices with a jailbreak in place of only reporting it. Test changes with a small group, and announce them."
   clues: ["unknown app sources allowed", "not set", "TWO"]
@@ -255,9 +255,9 @@
   stem: "The company owns the phone, selects the model, and allows private use. Which model is this, and what is different in the \"choose your own\" model?"
   choices:
     - { id: a, text: "BYOD, and with CYOD the company chooses", why: "With BYOD, the employee owns the phone.", tempting: "Private use is mentioned.", when: "Right for private devices." }
-    - { id: b, text: "CYOD, and with COPE the employee pays", why: "The company selects here, so it is not CYOD.", tempting: "Both belong to company devices.", when: "Right in no case." }
+    - { id: b, text: "CYOD, and with COPE the employee pays", why: "With COPE the company pays, and here it has selected the model itself.", tempting: "Private use is allowed in many CYOD models too.", when: "It fits if the employee had chosen the phone from a list." }
     - { id: c, text: "COPE, and with CYOD the employee chooses from a list", correct: true, why: "Ownership can be the same. The choice is what differs." }
-    - { id: d, text: "COPE, and with CYOD private use is always forbidden", why: "This depends on the policy, and not on the name.", tempting: "Many companies do forbid it.", when: "Right in no case in general." }
+    - { id: d, text: "COPE, and with CYOD the employee owns the phone", why: "With CYOD, the phone usually belongs to the company as well.", tempting: "The first half is right.", when: "The second half fits BYOD." }
   explanation: "Ask three questions: who owns it, who chooses it, and may it be used privately? The answers lead to the right abbreviation."
   clues: ["company owns", "selects", "private use"]
   misconception: deployment-models
@@ -304,8 +304,8 @@
   choices:
     - { id: a, text: "The open Wi-Fi, because it is faster", why: "Everybody nearby can listen in or imitate it.", tempting: "Large files need speed.", when: "Right for watching films." }
     - { id: b, text: "The mobile connection, plus the VPN", correct: true, why: "Nobody nearby can imitate it as easily, and the VPN protects the content." }
-    - { id: c, text: "The open Wi-Fi, if a page with terms appears", why: "Such a page does not encrypt anything.", tempting: "Agreeing to something seems official.", when: "Right in no case." }
-    - { id: d, text: "Bluetooth to a stranger's computer", why: "She would hand over the file directly.", tempting: "It is a connection without the internet.", when: "Right in no case." }
+    - { id: c, text: "The open Wi-Fi, if the login page of the airport uses HTTPS", why: "It protects only the login page, and not the rest of the traffic.", tempting: "The lock symbol is visible.", when: "It fits data that is entered on this page alone." }
+    - { id: d, text: "The open Wi-Fi, with the file in an email to herself", why: "The email may be stored in several places, and the network remains foreign.", tempting: "An own mailbox seems to be private.", when: "It fits a file that is not confidential." }
   explanation: "If only the open Wi-Fi is available: use the VPN, check the name with the staff, ignore certificate warnings in no case, and delete the network from the phone afterwards."
   clues: ["confidential", "open Wi-Fi of the airport"]
   misconception: wifi-crypto-names
@@ -319,9 +319,9 @@
   stem: "Which order from weakest to strongest is correct?"
   choices:
     - { id: a, text: "WPA3, WPA2, WPA, WEP", why: "This is the order from strongest to weakest.", tempting: "The names are correct.", when: "Right for the opposite question." }
-    - { id: b, text: "WPA, WEP, WPA3, WPA2", why: "WEP is the oldest and weakest one.", tempting: "The letters look similar.", when: "Right in no case." }
+    - { id: b, text: "WPA, WEP, WPA2, WPA3", why: "WEP is older and weaker than WPA.", tempting: "The last two are right.", when: "It fits only with WEP and WPA exchanged." }
     - { id: c, text: "WEP, WPA, WPA2, WPA3", correct: true, why: "Each one corrected weaknesses of its predecessor." }
-    - { id: d, text: "WEP, WPA2, WPA, WPA3", why: "WPA came before WPA2 and is weaker.", tempting: "WPA has no number, so it can be placed wrongly.", when: "Right in no case." }
+    - { id: d, text: "WEP, WPA2, WPA, WPA3", why: "WPA was the transition from WEP to WPA2.", tempting: "The first and the last are right.", when: "It fits only with the two in the middle exchanged." }
   explanation: "The methods behind them: WEP with RC4, WPA with TKIP, WPA2 with AES-based CCMP, WPA3 with GCMP or CCMP and the SAE login. Networks with WEP or TKIP should be switched off."
   clues: ["weakest to strongest"]
   misconception: wifi-crypto-names
@@ -334,9 +334,9 @@
   seconds: 90
   stem: "A company wants to switch to WPA3. 15 of 200 devices support only WPA2. What is a sensible path?"
   choices:
-    - { id: a, text: "Permit WPA2 for everybody permanently", why: "The advantages of WPA3 could be avoided by attackers.", tempting: "No device would be excluded.", when: "Right in no case permanently." }
+    - { id: a, text: "WPA2 for everybody, with a longer password", why: "185 devices would do without the better protection, and there would be no end date.", tempting: "A long password does improve WPA2.", when: "It fits the 15 old devices until they are replaced." }
     - { id: b, text: "WPA3 only from tomorrow", why: "15 devices would fail without a replacement.", tempting: "It is the safest state.", when: "Right after replacing the devices." }
-    - { id: c, text: "Switch off encryption for the 15 devices", why: "Everybody could read their traffic.", tempting: "They would certainly be able to connect.", when: "Right in no case." }
+    - { id: c, text: "The 15 devices use the open guest Wi-Fi", why: "Their traffic would then be unprotected.", tempting: "It separates them from the rest.", when: "It fits devices that only need the internet and use a VPN." }
     - { id: d, text: "A transition mode with a date, then WPA3 only", correct: true, why: "Everybody can work, and the weak option ends on a fixed day." }
   explanation: "Even better: a separate network with WPA2 for the 15 old devices, with strict rules, while the main network uses only WPA3. Then nobody can push down modern devices."
   clues: ["15 of 200", "sensible path"]
@@ -416,9 +416,9 @@
   stem: "A downloaded installation program shows: \"Publisher: unknown. The signature is invalid.\" On the website, it says \"Signed by Quillbark Software.\" What do you do?"
   choices:
     - { id: a, text: "Do not run it, and ask the publisher", correct: true, why: "The file has been changed, or does not come from the publisher." }
-    - { id: b, text: "Run it, because the website is genuine", why: "Even genuine websites have delivered manipulated files.", tempting: "The website looks trustworthy.", when: "Right in no case with an invalid signature." }
-    - { id: c, text: "Rename it and try again", why: "The name has nothing to do with the signature.", tempting: "Windows sometimes reacts to names.", when: "Right in no case." }
-    - { id: d, text: "Switch off the warning permanently", why: "You would then not notice the next manipulated file either.", tempting: "The message is annoying.", when: "Right in no case." }
+    - { id: b, text: "Run it in a hurry, but with a normal user account", why: "Even without administrator rights, it could read and send the user's files.", tempting: "Fewer rights reduce the harm.", when: "It fits as a rule for genuine programs." }
+    - { id: c, text: "Download it again, and run it if the same message appears", why: "The same message twice proves nothing.", tempting: "A damaged download can break a signature.", when: "A second download fits as a first check, but not running the program." }
+    - { id: d, text: "Run it, if the virus scanner finds nothing", why: "New malware is often not recognized, and the invalid signature remains a clear warning.", tempting: "A scan is a sensible check.", when: "It fits as an addition to a valid signature." }
   explanation: "It can be harmless (an incomplete download), so load it once more from the original source. If the message remains, report it to the publisher. You may be the first to notice an attack."
   clues: ["signature is invalid"]
   misconception: signature-means-safe
@@ -433,8 +433,8 @@
   choices:
     - { id: a, text: "Especially fast", why: "Speed is pleasant, but it does not protect.", tempting: "30 files take time.", when: "Right as a secondary property." }
     - { id: b, text: "Separated, and reset after each file", correct: true, why: "Nothing gets out, and the next file starts under clean conditions." }
-    - { id: c, text: "Connected to the company's file server", why: "Malware could spread from there.", tempting: "Results could be stored easily.", when: "Right in no case." }
-    - { id: d, text: "Set up as an administrator's workstation", why: "The highest rights would be in danger.", tempting: "Analysts need many rights.", when: "Right in no case." }
+    - { id: c, text: "Connected to the company's network, so that results are saved at once", why: "Malware could spread from there.", tempting: "Results have to get to the colleagues.", when: "It fits the workstation on which the report is written." }
+    - { id: d, text: "Equipped with several virus scanners", why: "They help with known malware. The danger comes from the unknown one.", tempting: "Several scanners recognize more.", when: "It fits a service that compares files with many scanners." }
   explanation: "Some malware notices that it is being observed and does nothing. So good environments look like normal computers, with documents, a history and a user who moves the mouse."
   clues: ["suspicious attachments", "environment"]
   misconception: sandbox-purpose

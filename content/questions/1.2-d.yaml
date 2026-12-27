@@ -40,8 +40,8 @@
   stem: "Why can nobody be held responsible for this action?"
   choices:
     - { id: a, text: "The log contains no time of the action", why: "The log does show the time, 02:14.", tempting: "Times matter as evidence.", when: "Right if the time were missing." }
-    - { id: b, text: "Deleting is never written into a log", why: "The entry proves the opposite.", tempting: "Deleted things disappear.", when: "Right in no case." }
-    - { id: c, text: "The invoices were from the year before", why: "The age of the data does not matter for this question.", tempting: "Old data seems less important.", when: "Right in no case." }
+    - { id: b, text: "Database deletions cannot be traced back to a console", why: "The log names the console. What is missing is the person.", tempting: "It sounds plausible that a console is only a place.", when: "It would fit a log that leaves out the source of the action." }
+    - { id: c, text: "The log is kept on a separate server", why: "A separate log server protects the entries and does not hide the person.", tempting: "Something about the log seems to be wrong.", when: "It would matter if the log server had another time than the console." }
     - { id: d, text: "The account belongs to nobody in particular", correct: true, why: "The log shows the account, and five people could have used it." }
   explanation: "Accounting needs personal accounts. Shared ones destroy the value of every log. For emergencies, use an account in a vault that records who fetched the password, and when."
   clues: ["used by five administrators"]

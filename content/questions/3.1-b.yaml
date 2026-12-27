@@ -38,8 +38,8 @@
   seconds: 90
   stem: "A company wants to install a security tool from a cloud marketplace. It demands the right \"read and change all resources\". What do you do?"
   choices:
-    - { id: a, text: "Agree, because the marketplace checks everything", why: "Marketplaces check little, and mostly formalities.", tempting: "The tool is offered officially.", when: "Right in no case." }
-    - { id: b, text: "Install it in the production account for a test", why: "A test with full rights in production is the worst place.", tempting: "One sees real results.", when: "Right in no case." }
+    - { id: a, text: "Grant it, because the marketplace has checked the vendor", why: "Marketplaces check mostly formalities, and the rights would still be too wide.", tempting: "A listing in an official shop creates trust.", when: "It fits as one argument for choosing the vendor." }
+    - { id: b, text: "Grant it for a trial of 30 days in the production account", why: "One day with full rights is enough for harm.", tempting: "A trial period limits the time.", when: "It fits a separate test account without real data." }
     - { id: c, text: "Do without all tools from third parties", why: "Many are useful, and the question is how they are connected.", tempting: "It would reduce the risk.", when: "Right for tools without a benefit." }
     - { id: d, text: "Clarify what it needs, and grant only this", correct: true, why: "A hacked manufacturer would otherwise control the entire account." }
   explanation: "For monitoring, reading is usually sufficient. Use a role of its own with an expiry date, watch its actions, and find out how to get rid of it again completely."
@@ -123,8 +123,8 @@
   choices:
     - { id: a, text: "privileged: true", correct: true, why: "The container gets almost all rights on the host." }
     - { id: b, text: "user: root", correct: true, why: "An attacker in the container has the highest rights there at once." }
-    - { id: c, text: "The name shop", why: "Names have no influence on security.", tempting: "It is part of the file.", when: "Right in no case." }
-    - { id: d, text: "The missing color", why: "There is no such setting in this file.", tempting: "Files are often incomplete.", when: "Right in no case." }
+    - { id: c, text: "image: shop", why: "The name describes the content and gives no rights.", tempting: "Names can reveal something to attackers.", when: "It would matter if the image came from an unknown source." }
+    - { id: d, text: "No limit for memory is given", why: "A limit prevents one container from taking everything, but this is less dangerous than root rights on the host.", tempting: "Limits do belong to a hardened container.", when: "It fits a question about availability." }
     - { id: e, text: "The use of an image", why: "Every container is started from an image.", tempting: "Images can contain gaps.", when: "Right for images from unknown sources." }
   explanation: "\"latest\" is also unfavorable, because nobody knows exactly what is running. Better: a fixed version, a user without rights, a read-only file system, and a scan of the image before the start."
   clues: ["privileged", "root", "TWO"]
@@ -154,10 +154,10 @@
   seconds: 90
   stem: "Two networks are on the same switch, divided by VLANs. Two others have their own switches and cables. What is the advantage of the second solution?"
   choices:
-    - { id: a, text: "It is cheaper", why: "Double devices and cables cost more.", tempting: "Simple technology seems cheap.", when: "Right in no case." }
+    - { id: a, text: "It needs less power and fewer devices", why: "It needs more devices, because each network has its own.", tempting: "Simple switches seem to be cheap.", when: "It fits the solution with VLANs." }
     - { id: b, text: "It can be changed more quickly", why: "With VLANs, a command is sufficient.", tempting: "Cables seem straightforward.", when: "Right for logical separation." }
     - { id: c, text: "A wrong configuration cannot connect them", correct: true, why: "They are separated physically, and not only by settings." }
-    - { id: d, text: "It works without power", why: "Switches need power with either solution.", tempting: "Fewer settings mean fewer faults.", when: "Right in no case." }
+    - { id: d, text: "It encrypts the traffic between the two networks", why: "Separate cables do not encrypt anything.", tempting: "Separation and encryption both protect confidentiality.", when: "It fits a VPN between two sites." }
   explanation: "For most companies, logical segmentation with good rules is sufficient. Physical isolation is worthwhile where a mistake would be fatal, for example in the control network of a power plant."
   clues: ["own switches and cables"]
   misconception: airgap-absolute
@@ -170,8 +170,8 @@
   seconds: 90
   stem: "An air-gapped control network needs updates once a quarter. Which procedure is BEST?"
   choices:
-    - { id: a, text: "A cable to the office network for one hour", why: "The gap would be closed for exactly this hour.", tempting: "It is the most convenient way.", when: "Right in no case." }
-    - { id: b, text: "The private stick of the technician", why: "Nobody knows where it was before.", tempting: "He always has it with him.", when: "Right in no case." }
+    - { id: a, text: "A cable to the office network for one hour, supervised by two people", why: "For one hour, there is no air gap, and malware needs only seconds.", tempting: "Two people and a short time sound careful.", when: "It fits a network that is only segmented and not air-gapped." }
+    - { id: b, text: "A new stick for each update, filled at the technician's laptop", why: "The laptop may be infected, and then the new stick is as well.", tempting: "A new stick cannot carry old malware.", when: "It fits if the stick is filled and checked at a separate station." }
     - { id: c, text: "No updates, because it is air-gapped", why: "Media and service laptops bring malware in all the same.", tempting: "The gap does protect a lot.", when: "Right for a short time." }
     - { id: d, text: "Checked media, prepared at a separate station", correct: true, why: "Files are verified, and only registered media are permitted." }
   explanation: "Procedure: download, check the signature, scan with several tools, write to a registered medium, scan again at the entrance, record it. For data out of the network, use a one-way device (data diode)."
@@ -188,8 +188,8 @@
   choices:
     - { id: a, text: "Control plane failed, data plane works", correct: true, why: "New decisions are missing, and forwarding goes on." }
     - { id: b, text: "Data plane failed, control plane works", why: "Then no packet would get through.", tempting: "Both terms belong to SDN.", when: "Right for a power failure of the switches." }
-    - { id: c, text: "Both failed", why: "Existing connections continue.", tempting: "The controller is the heart.", when: "Right in no case here." }
-    - { id: d, text: "Neither failed", why: "New devices and changes do not get any rules.", tempting: "Users notice hardly anything.", when: "Right in no case." }
+    - { id: c, text: "Both planes failed, because the switches depend on the controller", why: "They go on forwarding according to the last rules.", tempting: "The controller is the brain of the network.", when: "It fits a network whose switches drop everything without a controller." }
+    - { id: d, text: "The management plane failed, and the control plane works", why: "The controller itself is the control plane, and it cannot be reached.", tempting: "Three planes are often named together.", when: "It fits if only the administrators' login to the switches fails." }
   explanation: "For planning: at least two controllers, and a decision about what applies in the meantime. \"Continue with the old rules\" is usual, and \"forward nothing\" would be stricter."
   clues: ["last rules", "controller"]
   misconception: sdn-planes
@@ -234,9 +234,9 @@
   seconds: 60
   stem: "What do a pacemaker, an engine controller and a washing machine have in common from the point of view of security?"
   choices:
-    - { id: a, text: "They run on ordinary office operating systems", why: "Such devices use specially adapted software.", tempting: "They are computers.", when: "Right in no case usually." }
+    - { id: a, text: "They are updated every month by the user", why: "Many of them are never updated, or only by the manufacturer.", tempting: "Monthly updates are normal for computers.", when: "It fits phones and laptops." }
     - { id: b, text: "They can be replaced at any time without consequences", why: "With a pacemaker, this is an operation.", tempting: "Devices are exchanged.", when: "Right for the washing machine." }
-    - { id: c, text: "They need no security, because they have no screen", why: "The missing screen does not prevent an attack.", tempting: "Nobody logs in there.", when: "Right in no case." }
+    - { id: c, text: "They are protected by the network in which they stand", why: "A pacemaker and an engine controller are not simply behind a company firewall.", tempting: "Isolation is a common protection for such devices.", when: "It fits devices in a separate network in a building." }
     - { id: d, text: "They contain embedded systems with few resources", correct: true, why: "Encryption, logs and updates have to fit into little memory and power." }
   explanation: "Because you can hardly add anything later, security must be planned in: signed updates, a protected start, no fixed passwords, and as few open interfaces as possible."
   clues: ["pacemaker, engine controller, washing machine"]
@@ -266,10 +266,10 @@
   seconds: 75
   stem: "After a failed update, shop A is back in 4 minutes, because it switches back to the previous version. Shop B needs 2 days. Which property does shop A have, and through what?"
   choices:
-    - { id: a, text: "Low costs, through fewer servers", why: "Keeping two versions even costs a little more.", tempting: "Short failures save money.", when: "Right in no case." }
+    - { id: a, text: "High availability, through a second server that takes over", why: "The shop was down for four minutes. It came back by exchanging the version.", tempting: "Both shorten a failure.", when: "It fits a cluster without an interruption." }
     - { id: b, text: "Easy recovery, through versions that can be exchanged", correct: true, why: "The old state is kept and can be activated." }
     - { id: c, text: "Risk transfer, through insurance", why: "Nobody else bears the risk here.", tempting: "Damage was limited.", when: "Right for a contract." }
-    - { id: d, text: "Unlimited computing power, through the cloud", why: "Power did not solve the problem.", tempting: "Many such shops run in the cloud.", when: "Right in no case." }
+    - { id: d, text: "Scalability, through servers that are added automatically", why: "The case is about a wrong update and not about load.", tempting: "Automation plays a role in both.", when: "It fits a shop on a day with many visitors." }
   explanation: "Plan every change with the way back, and test the way back as well. Attention with databases: a new structure of the data often cannot simply be switched back."
   clues: ["4 minutes", "previous version"]
   misconception: resilience-vs-availability

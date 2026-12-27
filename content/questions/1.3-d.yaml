@@ -8,7 +8,7 @@
   choices:
     - { id: a, text: "Changes are prevented, so that everything stays as it is", why: "Without changes, there would be no updates.", tempting: "Stable systems seem safe.", when: "Right in no case." }
     - { id: b, text: "Changes can be charged to the departments more easily", why: "This is a side effect for the accounting.", tempting: "Tickets show the effort.", when: "Right for the billing of services." }
-    - { id: c, text: "Changes no longer need any administrators", why: "People still carry out the changes.", tempting: "The process is written down.", when: "Right in no case." }
+    - { id: c, text: "Changes are carried out by fewer people", why: "The number of people may even rise, because others review and approve.", tempting: "Fewer hands sound like fewer mistakes.", when: "It describes least privilege for administrators." }
     - { id: d, text: "Changes do not open gaps or cause failures unnoticed", correct: true, why: "Somebody has thought about the effect before, and there is a trace afterwards." }
   explanation: "Many incidents begin with a well-meant change: a forgotten test rule, a switched-off protection, an open port. The process asks the uncomfortable questions while there is still time."
   clues: ["SECURITY"]
@@ -41,8 +41,8 @@
   choices:
     - { id: a, text: "He installs it, because updates are always right", why: "An interrupted measurement can destroy weeks of work.", tempting: "Updates are important.", when: "Right in no case without agreement." }
     - { id: b, text: "He asks the named deputy, or waits", correct: true, why: "Only the owner knows whether a measurement is running that must not be interrupted." }
-    - { id: c, text: "He asks a student who happens to be in the laboratory", why: "The student has no authority over the system.", tempting: "Somebody has said yes.", when: "Right in no case." }
-    - { id: d, text: "He installs it at night and tells nobody", why: "Measurements often run at night.", tempting: "Nobody is disturbed at night.", when: "Right in no case." }
+    - { id: c, text: "He asks a colleague from another laboratory to approve it", why: "This person has no responsibility for the system.", tempting: "The colleague knows laboratories and their needs.", when: "It fits if this colleague is named as the deputy." }
+    - { id: d, text: "He installs it at night, and informs the head on the next day", why: "The owner has to decide before the change, because she knows about running experiments.", tempting: "At night, few people are disturbed.", when: "It fits an emergency with a rule for quick approval." }
   explanation: "Every system needs an owner and a deputy. For urgent gaps, there is the emergency process with its own approval. The administrator knows the technology, and the owner knows the consequences."
   clues: ["cannot reach"]
   misconception: owner-vs-stakeholder
@@ -90,8 +90,8 @@
   choices:
     - { id: a, text: "The hash is different: add the new one", correct: true, why: "Every change of the file changes its hash." }
     - { id: b, text: "The program is infected: delete it on all the computers", why: "An update also changes the file.", tempting: "The list has blocked it.", when: "Right if the signature were invalid." }
-    - { id: c, text: "The list is too long: remove half of the entries", why: "The length does not play any role.", tempting: "Long lists are hard to maintain.", when: "Right in no case." }
-    - { id: d, text: "The computer is too slow: buy a new one", why: "The decision does not depend on the speed.", tempting: "Updates need more power.", when: "Right in no case." }
+    - { id: c, text: "The certificate of the program is missing: import the certificate of the manufacturer", why: "The list compares hashes, so a certificate is not looked at.", tempting: "Many allow lists work with certificates of manufacturers.", when: "It fits an allow list that works by publisher." }
+    - { id: d, text: "The path has changed: move the program back into its old folder", why: "The entry contains a hash and no path.", tempting: "Allow lists by path are common and easy to manage.", when: "It fits an allow list that works by folder." }
   explanation: "Hash rules are exact and need care with each update. Rules by the manufacturer's signature survive updates. Put the question \"Is it on an allow list?\" into the change form."
   clues: ["77ab", "e51c"]
   misconception: allow-vs-deny-default

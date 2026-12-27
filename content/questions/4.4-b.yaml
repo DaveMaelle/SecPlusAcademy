@@ -55,8 +55,8 @@
   seconds: 75
   stem: "A weekly scan suddenly finds 11 more devices in the server segment than last week. No change was announced. What is the BEST next step?"
   choices:
-    - { id: a, text: "Delete them from the report, so that the number fits", why: "The devices would still be there.", tempting: "The numbers would look right.", when: "Right in no case." }
-    - { id: b, text: "Wait until next week's scan", why: "A foreign device would have a week.", tempting: "It could be temporary.", when: "Right in no case in the server segment." }
+    - { id: a, text: "Exclude them from the scan until they are announced", why: "Unknown devices are exactly the ones that matter.", tempting: "The report would be comparable with last week's.", when: "It fits devices that have been examined and approved." }
+    - { id: b, text: "Block the whole server segment", why: "It would interrupt all the servers without knowing the reason.", tempting: "It would stop a possible attacker.", when: "It fits a confirmed attack that is spreading." }
     - { id: c, text: "Find out what they are and who put them there", correct: true, why: "Unknown devices can be an attack, or an unannounced project." }
     - { id: d, text: "Install updates on them at once", why: "You do not know what they are and whom they belong to.", tempting: "Unknown devices often lack updates.", when: "Right after the owner has been found." }
   explanation: "Compare address, manufacturer and switch port. Often, it is a test that nobody registered. The process then needs a correction as well: no device in the server segment without a ticket."
@@ -106,9 +106,9 @@
   choices:
     - { id: a, text: "Isolating the affected device", correct: true, why: "It stops the spread and the contact with the attacker." }
     - { id: b, text: "Checking whether the cleaning worked", correct: true, why: "Only the validation shows that the danger is over." }
-    - { id: c, text: "Switching off the rule that raised the alert", why: "The next infection would go unnoticed.", tempting: "The alert would disappear.", when: "Right in no case." }
-    - { id: d, text: "Deleting the log of the device", why: "It is needed for the examination.", tempting: "It would look tidy.", when: "Right in no case." }
-    - { id: e, text: "Changing the background picture", why: "It has nothing to do with the reaction.", tempting: "The user would notice the change.", when: "Right in no case." }
+    - { id: c, text: "Lowering the priority of this rule", why: "The alert was right, so the rule should stay as it is.", tempting: "It would reduce the number of alerts.", when: "It fits a rule with many false alarms." }
+    - { id: d, text: "Reinstalling the virus scanner on all the devices", why: "The scanner did its work here.", tempting: "A new start seems thorough.", when: "It fits devices on which the scanner no longer works." }
+    - { id: e, text: "Informing the police about every case", why: "A single infected device is usually no reason.", tempting: "A crime may lie behind it.", when: "It fits an attack with large damage or a legal duty." }
   explanation: "In between: evaluate how it got in, remove it, and look for the same signs on other devices. Without the last check, \"resolved\" is only a hope."
   clues: ["complete reaction", "TWO"]
   misconception: tuning-is-turning-off
@@ -122,9 +122,9 @@
   stem: "A virus scanner moves a file to quarantine. An hour later, it turns out that it was the company's own payroll program. What is the advantage over deleting?"
   choices:
     - { id: a, text: "It has been repaired", why: "Quarantine does not change the file.", tempting: "Some tools can repair files.", when: "Right for cleaning a file." }
-    - { id: b, text: "It continues to run in the background", why: "It cannot be started any more.", tempting: "The employees need it.", when: "Right in no case." }
+    - { id: b, text: "It could still be used by the payroll team during this hour", why: "In quarantine, a file cannot be started.", tempting: "It still exists.", when: "It fits a scanner that only reports." }
     - { id: c, text: "It can be restored", correct: true, why: "In quarantine, the file is locked away but not destroyed." }
-    - { id: d, text: "It was sent to all employees", why: "It is locked in a protected place.", tempting: "Notifications are sent.", when: "Right in no case." }
+    - { id: d, text: "It was sent to the manufacturer for analysis", why: "Some products do this, but it is not the advantage over deleting.", tempting: "Unknown files are often uploaded.", when: "It fits the function \"send samples\"." }
   explanation: "After restoring it, report the false alarm to the manufacturer and enter an exception for exactly this file (by its hash or signature), and not for the whole folder."
   clues: ["advantage over deleting"]
   misconception: quarantine-is-deletion
@@ -139,8 +139,8 @@
   stem: "Which option is BEST?"
   choices:
     - { id: a, text: "Option A", why: "The 2 real cases would no longer be noticed either.", tempting: "The noise would end at once.", when: "Right if a better rule covers everything." }
-    - { id: b, text: "Option C", why: "Attackers like departments that nobody looks at.", tempting: "Many alerts may come from there.", when: "Right in no case." }
-    - { id: c, text: "No change at all", why: "With 1,900 alerts, nobody notices the 2 real ones.", tempting: "Nothing gets lost in theory.", when: "Right in no case." }
+    - { id: b, text: "Option C", why: "An attacker can use an account of the sales department as well.", tempting: "It could reduce many alerts.", when: "It fits a single known source with an explained reason." }
+    - { id: c, text: "No change, but two more analysts for the alerts", why: "People get tired of 1,900 alerts a day.", tempting: "More eyes see more.", when: "It fits alerts that are mostly genuine." }
     - { id: d, text: "Option B", correct: true, why: "It keeps the purpose and looks at what really points to a break-in." }
   explanation: "\"Many failures and then a success\" is one of the best patterns there is. Test the new rule with last month's logs: does it find both real cases?"
   clues: ["1,900", "2 real", "followed by a success"]
@@ -172,8 +172,8 @@
   choices:
     - { id: a, text: "Switch on every rule on Friday", why: "Untested changes could stop important services.", tempting: "The goal would be reached formally.", when: "Right on new servers without services." }
     - { id: b, text: "Correct the most important rules first, and justify exceptions", correct: true, why: "Some rules do not fit certain servers, and changes need tests." }
-    - { id: c, text: "Delete the rules that were not met", why: "The figure would be 100%, and the danger would be the same.", tempting: "It is quick. The figure looks good.", when: "Right in no case." }
-    - { id: d, text: "Stop measuring", why: "Nobody would know where the servers stand.", tempting: "The bad figure would disappear.", when: "Right in no case." }
+    - { id: c, text: "Lower the number of rules until 100% is reached", why: "The value would rise without making anything more secure.", tempting: "Some rules really do not fit.", when: "It fits rules that were removed with a reason." }
+    - { id: d, text: "Report 100% from Friday, and correct the rest later", why: "It would be a false statement.", tempting: "The deadline would be met.", when: "It fits a report that names the open points." }
   explanation: "A good goal: \"All rules of the highest level by the end of the month, and a documented decision for each deviation.\" 100% without exceptions is seldom sensible."
   clues: ["61%", "100% by Friday"]
   misconception: agent-always-better
@@ -203,8 +203,8 @@
   stem: "A company introduces a SIEM. After a month, 300 sources are connected, but there is not a single useful alert. What is missing MOST likely?"
   choices:
     - { id: a, text: "More sources", why: "300 already deliver more than anybody can read.", tempting: "More data seems more complete.", when: "Right if an important source were missing." }
-    - { id: b, text: "A larger screen", why: "It would show the same thing in a larger size.", tempting: "Many operations centers have one.", when: "Right in no case." }
-    - { id: c, text: "A second SIEM", why: "It would have the same problem.", tempting: "Two pairs of eyes see more.", when: "Right in no case." }
+    - { id: b, text: "A longer storage time for the logs", why: "It helps with investigations, but creates no alerts.", tempting: "Storage time is a part of the planning.", when: "It fits a requirement from a law." }
+    - { id: c, text: "A faster server for the SIEM", why: "Speed does not create any rules.", tempting: "300 sources deliver a lot of data.", when: "It fits searches that take minutes." }
     - { id: d, text: "Rules based on concrete questions", correct: true, why: "Collecting alone does not recognize anything." }
   explanation: "Begin with five questions, for example: does somebody log in at night as an administrator? Is a log source silent? Write one rule for each, test it, and only then the next five."
   clues: ["300 sources", "not a single useful alert"]

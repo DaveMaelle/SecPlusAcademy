@@ -43,8 +43,8 @@
   choices:
     - { id: a, text: "He is right, because knowledge is needed for every attack", why: "The tool already contains the knowledge.", tempting: "Many attempts do fail.", when: "It is right for well-maintained systems." }
     - { id: b, text: "Finished tools are enough against known, open gaps", correct: true, why: "Somebody else has already done the difficult part." }
-    - { id: c, text: "Unskilled attackers attack only private individuals", why: "They attack whatever has a gap.", tempting: "Private devices are often badly protected.", when: "It is not right for mass attacks." }
-    - { id: d, text: "Only nation-states attack servers", why: "Every kind of actor attacks servers.", tempting: "They have the greatest ability.", when: "It is not right for ordinary companies." }
+    - { id: c, text: "They attack only websites, and the servers are in the internal network", why: "Finished tools also search for open services and arrive by mail.", tempting: "Defaced websites are the best-known result.", when: "It would fit systems without any connection to the outside." }
+    - { id: d, text: "They are a danger only if they work together with an insider", why: "Known gaps can be used from outside without any help.", tempting: "Insiders do make attacks easier.", when: "It fits a system that is separated from the internet." }
   explanation: "The number of these attackers and the quality of their tools make them dangerous for everybody who neglects the basics. Install the updates first."
   clues: ["'without updates'"]
   misconception: unskilled-harmless
@@ -129,8 +129,8 @@
   stem: "What is the BEST long-term reaction?"
   choices:
     - { id: a, text: "Block the tool, and warn the department", why: "The need remains, and the next tool will be better hidden.", tempting: "The risk would be reduced at once.", when: "It is right as an immediate step in case of a serious risk." }
-    - { id: b, text: "Do nothing, because no harm has been done so far", why: "Data lies in a place without contract, backup and control.", tempting: "The department works well with it.", when: "It is not suitable for customer data." }
-    - { id: c, text: "Move all data of the company into the free tool", why: "It has not been examined and was not made for this.", tempting: "Everybody would then use the same system.", when: "It is not suitable without an examination." }
+    - { id: b, text: "Tolerate the tool, but forbid entering customer names there", why: "The need remains, nobody checks the rule, and orders or addresses also identify customers.", tempting: "It seems to solve the data protection problem quickly.", when: "It fits as a short transition with a fixed end date." }
+    - { id: c, text: "Shorten the approval, so that every free tool may be used after one day", why: "Speed is good, but unchecked tools would now be official.", tempting: "The three weeks are in fact the cause of the problem.", when: "It fits for tools from a list that has been checked in advance." }
     - { id: d, text: "Offer an approved service that is just as quick", correct: true, why: "It removes the reason why people go around the official way." }
   explanation: "Shadow IT is a sign of an unmet need. Secure the data first, then shorten the official procedure, and look regularly for unknown services."
   clues: ["'because the official system needs three weeks'"]
@@ -315,9 +315,9 @@
   stem: "Which preparation fits BEST?"
   choices:
     - { id: a, text: "Protect the website against overload, and prepare a statement", correct: true, why: "Both the typical methods and the public effect are covered." }
-    - { id: b, text: "Buy cryptocurrency for a possible ransom", why: "Hacktivists usually do not demand money.", tempting: "It would speed up a payment.", when: "It is not suitable against conviction as a motive." }
+    - { id: b, text: "Encrypt the laptops of the board", why: "It protects against theft of a device, and not against public protest online.", tempting: "Confidential decisions are often on laptops.", when: "It fits the risk of a lost laptop." }
     - { id: c, text: "Search the network for spies who have been there for years", why: "This fits a different actor, who wants to remain unnoticed.", tempting: "It can never do any harm.", when: "It is right if a nation-state is suspected." }
-    - { id: d, text: "Delete the website for a month", why: "The attackers would have achieved their goal without any effort.", tempting: "There would be nothing to attack.", when: "It is not suitable as a preparation." }
+    - { id: d, text: "Train the members to recognize forged invoices", why: "Hacktivists want attention and not payments.", tempting: "Training is always useful.", when: "It fits fraud by organized crime." }
   explanation: "The motive indicates the method: altered pages, overload, published documents. Also check who can log in to the website and the social media accounts."
   clues: ["'hacktivists'", "'disputed decision'"]
   misconception: hacktivist-vs-nation
@@ -400,9 +400,9 @@
   stem: "What is the BEST advice?"
   choices:
     - { id: a, text: "Wait: addresses show only the last computer in the chain", correct: true, why: "Rented and taken-over computers can be anywhere." }
-    - { id: b, text: "Agree: addresses are certain proof of the origin", why: "Attackers choose their addresses.", tempting: "Addresses do have a location.", when: "It is not right for any attack over the internet." }
+    - { id: b, text: "Agree, but only after the addresses have been checked with a second database", why: "A second database shows the same computers, and not who controls them.", tempting: "Checking twice sounds careful.", when: "It fits when two databases give different countries for one address." }
     - { id: c, text: "Announce country Y, because the malware contains its language", why: "Languages in the code can be faked as well.", tempting: "It is a further sign.", when: "It is right as one of many signs in an analysis by specialists." }
-    - { id: d, text: "Attack country X in return", why: "This is illegal and could hit uninvolved people.", tempting: "The anger is understandable.", when: "It is not right for any company." }
+    - { id: d, text: "Agree, if the malware was compiled during the working hours of country X", why: "Such traces can be forged and are only a weak hint.", tempting: "Analysts do look at times and languages.", when: "It fits as one of many hints in a long investigation by specialists." }
   explanation: "Attribution is a matter of probability and work for specialists. For your own defense, the behavior of the attacker is more important than his nationality."
   clues: ["'addresses in country X'"]
   misconception: attribution-certain

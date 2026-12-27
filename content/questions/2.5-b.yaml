@@ -105,8 +105,8 @@
   seconds: 75
   stem: "The endpoint protection reports: a laptop in the sales department is encrypting files. The colleague is in the middle of a presentation at a customer's. What is the BEST first measure?"
   choices:
-    - { id: a, text: "Wait until the presentation is over", why: "In 30 minutes, a great deal can be encrypted, also on network drives.", tempting: "The interruption is unpleasant.", when: "Right in no case." }
-    - { id: b, text: "Order the colleague to delete the malware himself", why: "He could destroy evidence and overlook something.", tempting: "He is sitting at the device.", when: "Right in no case." }
+    - { id: a, text: "Call the colleague after the presentation, and ask what she has opened", why: "Until then, the malware goes on encrypting and may reach shared folders.", tempting: "The colleague can give useful information.", when: "It is the next step once the device has been isolated." }
+    - { id: b, text: "Start a full scan of the device by remote control", why: "A scan takes long, and the encryption goes on during this time.", tempting: "A scan is a usual reaction to malware.", when: "It fits a suspicion without signs of active damage." }
     - { id: c, text: "Delete his user account", why: "The malware is already running on the device.", tempting: "It would block further logins.", when: "Right only as blocking, in addition." }
     - { id: d, text: "Isolate the device through the console", correct: true, why: "It works from a distance and within seconds, and leaves the memory intact." }
   explanation: "Isolation through the console cuts all connections except the one to the console. So you can continue to examine it. Then call him and explain it, so that he does not switch it off."
@@ -123,8 +123,8 @@
   choices:
     - { id: a, text: "An account with exactly the rights for backing up", correct: true, why: "If it is stolen, the whole domain does not fall with it." }
     - { id: b, text: "A longer password for the account", why: "It helps, but the damage in case of theft remains the same.", tempting: "Long passwords are easy to arrange.", when: "Right in addition." }
-    - { id: c, text: "Rename the account to something inconspicuous", why: "Attackers read the group membership.", tempting: "Hidden sounds safe.", when: "Right in no case." }
-    - { id: d, text: "Leave it, because backups are important", why: "This is precisely why attackers search for this account.", tempting: "Changes could interrupt backups.", when: "Right in no case permanently." }
+    - { id: c, text: "Move the account to another group of administrators with the same rights", why: "The name of the group changes, but the rights stay too wide.", tempting: "It then no longer belongs to the domain administrators.", when: "It fits only if the new group really has fewer rights." }
+    - { id: d, text: "Leave it, but let the account log in only at night", why: "Backups run at night, and an attacker can also wait for the night.", tempting: "A time limit makes misuse harder.", when: "It fits as an addition to an account with few rights." }
   explanation: "Service accounts are especially attractive: many rights, seldom watched, passwords that never change. Use managed accounts with automatic changes, and permit logins only on the backup server."
   clues: ["domain administrators", "service account"]
   misconception: encryption-stops-all
@@ -154,9 +154,9 @@
   stem: "A server cannot be patched for three weeks because of a certification. The gap allows access over the network. Which combination is the BEST for the meantime?"
   choices:
     - { id: a, text: "Accept it without a measure, since it is only three weeks", why: "Attackers need hours, and not weeks.", tempting: "Three weeks sound short.", when: "Right only for a negligible risk." }
-    - { id: b, text: "Patch it secretly", why: "The certification would be lost, and nobody would know why.", tempting: "The gap would be closed.", when: "Right in no case." }
+    - { id: b, text: "Install the patch, and inform the certification body afterwards", why: "It would endanger the certification, and it breaks an agreement.", tempting: "The patch would really close the gap.", when: "It fits only if the body has agreed to emergency patches in advance." }
     - { id: c, text: "Restrict access, and add a targeted alert", correct: true, why: "The gap can hardly be reached, and attempts are noticed." }
-    - { id: d, text: "Switch off logging, so that nobody sees the gap", why: "Then you do not notice an attack either.", tempting: "Logs contain sensitive things.", when: "Right in no case." }
+    - { id: d, text: "Move the server to another room with better access control", why: "The gap is used over the network and not on site.", tempting: "Physical protection is a part of security.", when: "It fits a gap that needs physical access." }
   explanation: "Such measures are called compensating controls. They need an end date: \"until January 24, then patch\". Without a date, they become permanent."
   clues: ["three weeks", "over the network"]
   misconception: mitigation-means-closed
@@ -268,10 +268,10 @@
   scenario: "```\nprinter-07   open: 21/tcp FTP, 23/tcp Telnet, 80/tcp HTTP, 443/tcp HTTPS, 631/tcp IPP, 9100/tcp\nUsed according to the department: printing by IPP, administration by HTTPS\n```"
   stem: "Which services can be switched off?"
   choices:
-    - { id: a, text: "HTTPS and IPP", why: "These are exactly the ones that are used.", tempting: "Fewer open ports are better.", when: "Right in no case." }
+    - { id: a, text: "HTTPS and port 9100", why: "HTTPS is used for administration.", tempting: "Port 9100 is in fact not needed.", when: "It fits if the printer were administered only at its own display." }
     - { id: b, text: "FTP, Telnet, HTTP and port 9100", correct: true, why: "None of them is used, and three of them transmit without encryption." }
     - { id: c, text: "Only Telnet", why: "The other unused ones are attack surface as well.", tempting: "Telnet is the best-known insecure service.", when: "Right as a part of the answer." }
-    - { id: d, text: "None, because it is only a printer", why: "A printer is a computer in the network with stored documents.", tempting: "Printers seem harmless.", when: "Right in no case." }
+    - { id: d, text: "FTP, Telnet, HTTP and IPP", why: "IPP is the service that the department uses for printing.", tempting: "IPP is less well known than the others.", when: "It fits if the department printed through port 9100." }
   explanation: "Compare \"open\" with \"needed\" and switch off the difference. Then record it in the baseline for printers, so that the next forty are delivered like this."
   clues: ["used: IPP and HTTPS"]
   misconception: mitigation-means-closed
@@ -284,10 +284,10 @@
   seconds: 60
   stem: "A company rolls out 500 wireless access points. It wants to avoid both factory passwords and one password for all. What is BEST?"
   choices:
-    - { id: a, text: "The serial number as the password", why: "It is printed on the device and visible to everybody.", tempting: "It is different for each device.", when: "Right in no case." }
-    - { id: b, text: "The company's name with the year", why: "It can be guessed after a few attempts.", tempting: "It is easy to remember.", when: "Right in no case." }
+    - { id: a, text: "The serial number of each device as its password", why: "It is different for each device, but it is printed on the housing and often follows a pattern.", tempting: "Every device then has a password of its own.", when: "It fits only as a first password until the setup." }
+    - { id: b, text: "The factory passwords, with administration allowed only by cable", why: "Factory passwords are public, and many people can reach a cable.", tempting: "Limiting the ways of administration is sensible.", when: "It fits as an addition to individual passwords." }
     - { id: c, text: "A random password per device from a management system", correct: true, why: "Each device has its own, and nobody has to remember it." }
-    - { id: d, text: "No password, but a hidden address", why: "Addresses are found by a scan within minutes.", tempting: "Nobody knows the address.", when: "Right in no case." }
+    - { id: d, text: "One password for each building", why: "One leak would open all the access points of a building.", tempting: "It is a compromise between effort and risk.", when: "It fits a very small number of devices without a management system." }
   explanation: "Even better is a login with personal accounts through a central server (RADIUS or TACACS+), and a local password only for emergencies, stored in the password safe."
   clues: ["500", "one password for all"]
   misconception: mitigation-means-closed
@@ -300,9 +300,9 @@
   seconds: 90
   stem: "On a server, attackers used a compiler and a network scanner that had been installed there for a test two years before. What do you learn from this?"
   choices:
-    - { id: a, text: "Compilers are malware", why: "They are ordinary tools for developers.", tempting: "They were used in the attack.", when: "Right in no case." }
+    - { id: a, text: "Security tools must not be used in companies", why: "The tools are useful. The mistake was leaving them on a production server.", tempting: "Attackers used exactly these tools.", when: "It fits a server on which nobody has a reason to run them." }
     - { id: b, text: "Tests on servers should be forbidden", why: "Tests are necessary, but they need an end.", tempting: "It would have prevented this.", when: "Right for tests on production systems." }
-    - { id: c, text: "The server needed more memory", why: "It has nothing to do with the attack.", tempting: "Servers are often overloaded.", when: "Right in no case." }
+    - { id: c, text: "The server should have been patched by the attackers' method", why: "Nothing in the case speaks about a missing patch.", tempting: "Missing patches are the most frequent cause.", when: "It fits when the report names a known gap." }
     - { id: d, text: "Tools that are left behind help attackers", correct: true, why: "What is not there cannot be misused, and does not need updates." }
   explanation: "Attackers like to use what is already there, because it is not noticeable. So: a minimal installation, separate test systems, an end date for each test, and a comparison with the baseline."
   clues: ["for a test two years before"]
@@ -317,9 +317,9 @@
   stem: "In an inventory, 30 virtual servers are each configured a little differently, and patches fail at different places. Which approach solves this MOST permanently?"
   choices:
     - { id: a, text: "Build all of them from one tested image", correct: true, why: "Equal systems behave equally, and patches are tested only once." }
-    - { id: b, text: "Give each server its own administrator", why: "The differences would become even greater.", tempting: "Somebody would know each one well.", when: "Right in no case." }
+    - { id: b, text: "Document the differences of each server in detail", why: "It helps with troubleshooting, but the 30 differences remain.", tempting: "Good documentation is part of good operation.", when: "It fits as a first step before the servers are replaced." }
     - { id: c, text: "Patch by hand in the evening", why: "It treats each deviation again and again.", tempting: "Care helps in the short term.", when: "Right for one single exception." }
-    - { id: d, text: "Exclude the 30 servers from patching", why: "The gaps of all 30 servers would stay open.", tempting: "The errors would disappear from the report.", when: "Right in no case." }
+    - { id: d, text: "Install the patches on ten servers each night", why: "The patches would still fail at different places.", tempting: "Small steps limit the harm of a bad patch.", when: "It fits servers that are identical, as a careful rollout." }
   explanation: "In the cloud, one goes a step further: servers are not repaired but replaced by new ones from the improved image. This also removes what an attacker might have left behind."
   clues: ["a little differently", "MOST permanently"]
   misconception: mitigation-means-closed
@@ -332,10 +332,10 @@
   seconds: 90
   stem: "A company has divided its network into 12 segments. An attacker nevertheless got from reception to the payroll server, using the backup server that may connect to all segments. What is the lesson?"
   choices:
-    - { id: a, text: "Segmentation is useless", why: "It forced the attacker to take a detour.", tempting: "It did not stop him here.", when: "Right in no case." }
+    - { id: a, text: "The payroll server should have been in the same segment as the backup server", why: "Then the way would have been even shorter.", tempting: "Both are important servers.", when: "It fits systems that need each other all the time and have the same protection needs." }
     - { id: b, text: "Systems with access everywhere are bridges", correct: true, why: "They need the strongest protection, or have to be divided too." }
     - { id: c, text: "12 segments are too few", why: "The backup server would connect to 24 segments as well.", tempting: "More sounds safer.", when: "Right if unrelated systems share a segment." }
-    - { id: d, text: "Backups should be abolished", why: "Then one would have no way back after an attack.", tempting: "The backup server was the way.", when: "Right in no case." }
+    - { id: d, text: "The backup server should run only at night", why: "The attacker would then have used the night.", tempting: "Fewer hours mean fewer chances.", when: "It fits as a small addition to narrow rules for each segment." }
   explanation: "Look for such bridges: backup, monitoring, software distribution, administration computers, virtualization. Have them start connections themselves, use accounts for each segment, and alert on unusual use."
   clues: ["may connect to all segments"]
   misconception: segmentation-vs-isolation

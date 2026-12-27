@@ -6,10 +6,10 @@
   seconds: 70
   stem: "A tax service needs 200 servers in March and 10 servers during the rest of the year. Which argument for the cloud is the STRONGEST here?"
   choices:
-    - { id: a, text: "Cloud servers are always cheaper than one's own servers", why: "With a steady load, owning is often cheaper.", tempting: "Many offers promise savings.", when: "Right in no case as a general statement." }
+    - { id: a, text: "The provider guarantees that no server fails in March", why: "Providers promise a certain availability and a refund, and no guarantee against failures.", tempting: "High availability is a well-known advantage.", when: "It fits a design with several zones." }
     - { id: b, text: "It pays for the extra servers only while they are running", correct: true, why: "The demand changes strongly, and this is where renting is better than owning." }
-    - { id: c, text: "Nobody has to look after security in the cloud any more", why: "Data, accounts and settings remain the customer's task.", tempting: "The provider protects a lot.", when: "Right in no case." }
-    - { id: d, text: "The tax data becomes public domain in the cloud", why: "Data belongs to its owner wherever it is stored.", tempting: "Others operate the servers.", when: "Right in no case." }
+    - { id: c, text: "The provider is responsible for the tax data", why: "The customer remains responsible for its data.", tempting: "Many tasks do move to the provider.", when: "It fits the physical security of the data center." }
+    - { id: d, text: "The servers in the cloud are faster than any server of one's own", why: "Speed depends on the chosen size, and the case is about changing needs.", tempting: "Large providers use modern hardware.", when: "It fits a short need for very strong machines." }
   explanation: "Elasticity: up in March, down in April. Set an upper limit, use a checked image, and make sure that the additional servers disappear again, with their disks and accounts."
   clues: ["200 servers in March", "10"]
   misconception: cloud-always-cheaper
@@ -24,9 +24,9 @@
   stem: "Which service models are these offers?"
   choices:
     - { id: a, text: "1 SaaS, 2 PaaS, 3 IaaS", why: "With SaaS, the customer does not look after an operating system.", tempting: "The middle one is right.", when: "Right in the opposite order." }
-    - { id: b, text: "1 PaaS, 2 IaaS, 3 SaaS", why: "With PaaS, the operating system belongs to the provider.", tempting: "The last one is right.", when: "Right in no case." }
+    - { id: b, text: "1 PaaS, 2 IaaS, 3 SaaS", why: "In offer 1, the customer looks after the operating system, which is typical of IaaS.", tempting: "All three models are named, and the third one is right.", when: "It fits if columns 1 and 2 were exchanged." }
     - { id: c, text: "1 IaaS, 2 PaaS, 3 SaaS", correct: true, why: "The provider's part grows from left to right." }
-    - { id: d, text: "1 IaaS, 2 SaaS, 3 PaaS", why: "In offer 2, the customer still brings his own application.", tempting: "The first one is right.", when: "Right in no case." }
+    - { id: d, text: "1 IaaS, 2 SaaS, 3 PaaS", why: "In offer 2, the customer still brings the application, which is typical of PaaS.", tempting: "The first one is right.", when: "It fits if columns 2 and 3 were exchanged." }
   explanation: "Find the highest layer that the customer still looks after. System: IaaS. Only the application: PaaS. Nothing but data, users and settings: SaaS."
   clues: ["Operating system", "Application"]
   misconception: service-model-mixup
@@ -41,8 +41,8 @@
   stem: "Which terms fit?"
   choices:
     - { id: a, text: "A serverless, B microservices", why: "Programs that run all the time are not started by an event.", tempting: "Both consist of small parts.", when: "Right in no case." }
-    - { id: b, text: "A air gap, B embedded system", why: "Neither of them is about isolation or a device.", tempting: "Both terms belong to architecture.", when: "Right in no case." }
-    - { id: c, text: "A SCADA, B real-time system", why: "No plant is controlled, and two seconds are no guarantee.", tempting: "Speed is mentioned.", when: "Right in no case." }
+    - { id: b, text: "A monolith, B containers", why: "Twenty separate programs are the opposite of a monolith.", tempting: "Containers are often mentioned together with microservices.", when: "A monolith fits a shop that is one single program." }
+    - { id: c, text: "A virtual machines, B infrastructure as code", why: "Both terms say something about servers and not about the structure of a program.", tempting: "The programs could run on virtual machines.", when: "Infrastructure as code fits servers that are created from files." }
     - { id: d, text: "A microservices, B serverless", correct: true, why: "One describes how an application is divided, and the other one how code is run." }
   explanation: "The two can be combined: single microservices can run as serverless functions. For security: more small parts mean more identities, more rights and more connections to protect."
   clues: ["run all the time", "whenever"]
@@ -58,9 +58,9 @@
   stem: "What does the reviewer answer?"
   choices:
     - { id: a, text: "Rejected: find out which address the test needs, and allow only this one", correct: true, why: "The change would open the network to the whole internet." }
-    - { id: b, text: "Approved: the tests are green now, and this is what counts", why: "A green test says nothing about who else gets in.", tempting: "Tests are important.", when: "Right in no case." }
+    - { id: b, text: "Approved, with a note to correct it after the release", why: "A rule open to the whole internet is found within minutes.", tempting: "Many teams correct things later in order to keep a date.", when: "It fits a harmless matter, such as a missing comment." }
     - { id: c, text: "Approved, if the comment is written in more detail", why: "A better explanation does not close the opening.", tempting: "Comments help later readers.", when: "Right for a harmless change." }
-    - { id: d, text: "Rejected: infrastructure must be changed by hand and not by code", why: "By hand, nobody would have seen the change at all.", tempting: "Hands are more careful.", when: "Right in no case." }
+    - { id: d, text: "Rejected: the tests must be switched off for this file", why: "Tests are useful, and the mistake is in the rule.", tempting: "The tests seem to be the cause of the trouble.", when: "It fits a test that checks something wrong." }
   explanation: "The review is the great strength of infrastructure as code: one line, visible to everybody, before it takes effect. Automatic checks can reject 0.0.0.0/0 on their own."
   clues: ["0.0.0.0/0"]
   misconception: iac-needs-no-review
@@ -75,8 +75,8 @@
   choices:
     - { id: a, text: "A container for each customer, all on one kernel", why: "A gap in the common kernel would open the way to all the others.", tempting: "Containers start faster.", when: "Right for programs of one and the same owner." }
     - { id: b, text: "A virtual machine for each customer", correct: true, why: "Each one has a kernel of its own, and the border lies deeper." }
-    - { id: c, text: "A folder for each customer on one common system", why: "Folders separate files and no running programs.", tempting: "It is the simplest solution.", when: "Right in no case." }
-    - { id: d, text: "A different port number for each customer", why: "Ports tell services apart and protect nothing.", tempting: "Many services share a server this way.", when: "Right in no case." }
+    - { id: c, text: "A user account for each customer on one common system", why: "All the customers would share one operating system, and a gap in it opens everything.", tempting: "Accounts do separate files and rights.", when: "It fits employees of one company." }
+    - { id: d, text: "A separate network name for each customer", why: "A name does not separate the programs from each other.", tempting: "Names help to keep customers apart.", when: "It fits the addresses of websites on a shared server." }
   explanation: "The less you trust the code, the thicker the wall: process, container, virtual machine, own hardware. Containers can be put into small virtual machines, in order to combine speed and separation."
   clues: ["competing customers", "any code"]
   misconception: container-vs-vm
@@ -90,10 +90,10 @@
   scenario: "```\ncontroller: admin login from 10.9.1.7 ok, second factor: none\ncontroller: flow rule added: mirror all traffic of vlan 30 to port 48\n```"
   stem: "Why is this entry especially serious?"
   choices:
-    - { id: a, text: "A flow rule makes the network slower for some seconds", why: "Speed is the smallest problem here.", tempting: "Every rule costs time.", when: "Right in no case as the main point." }
-    - { id: b, text: "Port 48 does not exist on any switch in the world", why: "Many switches have 48 ports and more.", tempting: "The number is high.", when: "Right in no case." }
+    - { id: a, text: "The mirror port will be overloaded by the traffic", why: "It can happen, but the copied traffic is the serious problem.", tempting: "Copying everything does need bandwidth.", when: "It fits a sensor that misses packets." }
+    - { id: b, text: "The login came from an internal address", why: "It is conspicuous that there was no second factor. An internal address alone is normal.", tempting: "The address could belong to a hacked computer.", when: "It fits if 10.9.1.7 is not a management station." }
     - { id: c, text: "The attacker can now redirect all the traffic", correct: true, why: "One login without a second factor was enough here." }
-    - { id: d, text: "VLAN 30 must never contain more than 30 devices", why: "The number of a VLAN is only a name.", tempting: "The two numbers look alike.", when: "Right in no case." }
+    - { id: d, text: "VLAN 30 can no longer be reached by its users", why: "Mirroring copies the traffic and does not interrupt it.", tempting: "A foreign rule often causes a failure.", when: "It fits a rule that drops the traffic." }
   explanation: "The control plane needs the best protection of all: own management network, second factor, few people, alarms for new rules. A mirror to a strange port means that somebody is reading along."
   clues: ["mirror all traffic", "second factor: none"]
   misconception: sdn-planes
@@ -106,8 +106,8 @@
   seconds: 70
   stem: "A smart coffee machine in the office connects to servers in three countries. Nobody has a contract with its manufacturer. What is a sensible decision?"
   choices:
-    - { id: a, text: "Leave it in the office network, because it only makes coffee", why: "It can see and attack its neighbors in the network.", tempting: "It seems harmless.", when: "Right in no case." }
-    - { id: b, text: "Give it access to the file server for its recipes", why: "This would be a present for attackers.", tempting: "Recipes are files.", when: "Right in no case." }
+    - { id: a, text: "Leave it in the office network, but change its password", why: "It would still send to three countries from the office network.", tempting: "Changing the password is always a good step.", when: "It fits as an addition to a separate network." }
+    - { id: b, text: "Block the three countries in the firewall", why: "The machine can use other servers, and it still stands next to office computers.", tempting: "Blocking known targets is quick.", when: "It fits as an addition, if nobody needs these countries." }
     - { id: c, text: "Install the company's virus scanner on the machine", why: "Such devices do not permit this.", tempting: "Every computer needs protection.", when: "Right for ordinary computers." }
     - { id: d, text: "Give it a network of its own, or disconnect it", correct: true, why: "Coffee does not need a connection to the company's data." }
   explanation: "For each device, ask: does it need a network at all? If so, which targets? Many IoT devices work without a cloud connection. What is separated cannot carry anything over."
@@ -124,8 +124,8 @@
   choices:
     - { id: a, text: "Safety and availability first, and confidentiality last", correct: true, why: "A wrong or missing command can injure people." }
     - { id: b, text: "Confidentiality first, and availability last", why: "This order fits an office with secret documents.", tempting: "Security is often equated with secrecy.", when: "Right for a law firm." }
-    - { id: c, text: "Integrity never matters, because machines make no mistakes", why: "A changed value can destroy a machine.", tempting: "Machines work exactly.", when: "Right in no case." }
-    - { id: d, text: "All the goals are always equally important everywhere", why: "Decisions in an emergency need an order.", tempting: "It sounds balanced.", when: "Right in no case." }
+    - { id: c, text: "Integrity first, because wrong sensor values are the greatest danger, and safety last", why: "Wrong values are dangerous because of safety, so safety stands above everything.", tempting: "Integrity really matters a lot in a plant.", when: "It fits a system for bookkeeping." }
+    - { id: d, text: "The same order as in the office, because both use networks and servers", why: "The consequences are different: a failure in a plant can injure people.", tempting: "The technology is becoming more and more similar.", when: "It fits the office computers of the industrial company." }
   explanation: "From this follow different habits: no active scans during operation, updates only in the maintenance window, manual operation as a way back. IT and plant operators have to know each other's order."
   clues: ["industrial plant", "in contrast to an office"]
   misconception: airgap-absolute
@@ -139,10 +139,10 @@
   scenario: "```\nVLAN 10 office   VLAN 40 cameras\nrouter: inter-VLAN routing enabled, no access list\n```"
   stem: "A company says that its cameras are separated. What is wrong?"
   choices:
-    - { id: a, text: "VLAN numbers must follow each other directly", why: "10 and 40 are just as good as 10 and 11.", tempting: "Order looks tidy.", when: "Right in no case." }
+    - { id: a, text: "VLAN 40 has to be a native VLAN for cameras", why: "The native VLAN carries untagged traffic and does not separate anything.", tempting: "It is a term that belongs to VLANs.", when: "It fits a question about trunk ports." }
     - { id: b, text: "The router passes everything between the two VLANs", correct: true, why: "A VLAN alone separates only on the switch. Without rules, the router connects both again." }
-    - { id: c, text: "Cameras cannot be put into a VLAN at all", why: "The switch decides by the port and not by the kind of device.", tempting: "Cameras are simple devices.", when: "Right in no case." }
-    - { id: d, text: "The office must have the higher number of the two", why: "The number has no meaning for the rights.", tempting: "Higher sounds more important.", when: "Right in no case." }
+    - { id: c, text: "The cameras need fixed addresses, so that they stay in their VLAN", why: "The VLAN depends on the port of the switch and not on the kind of address.", tempting: "Fixed addresses are common for cameras.", when: "It fits rules in a firewall that name single cameras." }
+    - { id: d, text: "The switch needs a stronger password for the VLANs", why: "VLANs have no passwords. The way through the router is open.", tempting: "Protecting the switch is important, too.", when: "It fits the question who may change the configuration." }
   explanation: "Segmentation = separation + rules at the crossing. Test it: from a camera's port, try to reach an office computer. What answers is not separated."
   clues: ["no access list"]
   misconception: airgap-absolute
@@ -156,9 +156,9 @@
   stem: "A service was unavailable for 7.3 hours in one year (8,760 hours). How high was its availability?"
   choices:
     - { id: a, text: "About 99.2%", why: "This would be about 70 hours of downtime.", tempting: "The digits look alike.", when: "Right for ten times as much downtime." }
-    - { id: b, text: "About 92.7%", why: "Here 7.3 was simply subtracted from 100.", tempting: "The number 7.3 is in the text.", when: "Right in no case." }
+    - { id: b, text: "About 97.3%", why: "This would be about 236 hours of downtime in a year.", tempting: "Somebody may subtract 7.3 and make a mistake with the decimal point.", when: "It fits a downtime of ten days." }
     - { id: c, text: "About 99.92%", correct: true, why: "7.3 ÷ 8,760 = 0.083%, and 100% minus this is 99.917%." }
-    - { id: d, text: "Exactly 100%, because the service works again", why: "Availability looks at the whole period.", tempting: "The failure is over.", when: "Right in no case." }
+    - { id: d, text: "About 99.999%", why: "This would be only about five minutes in a year.", tempting: "Five nines are often named as a goal.", when: "It fits a downtime of about five minutes." }
   explanation: "Learn some anchors: 99% are 88 hours a year, 99.9% are 8.8 hours, 99.99% are 53 minutes. With them, you can check every result in your head."
   clues: ["7.3 hours", "8,760"]
   misconception: resilience-vs-availability
@@ -172,8 +172,8 @@
   stem: "The payment service of a shop fails for ten minutes now and then. How can the shop be designed so that customers hardly notice it?"
   choices:
     - { id: a, text: "Show an error for every order until the service returns", why: "Customers would go to another shop.", tempting: "It is honest toward customers.", when: "Right if an order without payment is not permitted." }
-    - { id: b, text: "Restart the whole shop whenever the payment service fails", why: "This makes a small failure a large one.", tempting: "Restarting often helps.", when: "Right in no case." }
-    - { id: c, text: "Give the customers the address of the payment service", why: "They cannot do anything with it.", tempting: "They could ask there.", when: "Right in no case." }
+    - { id: b, text: "Restart the payment service automatically every ten minutes", why: "It would add more short interruptions.", tempting: "Automatic restarts do repair hanging services.", when: "It fits a service that hangs and does not come back by itself." }
+    - { id: c, text: "Show the customers a page with the times of the last failures", why: "It is honest, but the customers would notice the failure all the more.", tempting: "Openness creates trust.", when: "It fits a status page for business customers." }
     - { id: d, text: "Accept the order, and carry out the payment later", correct: true, why: "A queue decouples the two parts from each other." }
   explanation: "Resilient designs expect failures: queues, time limits, a reduced function instead of nothing, automatic retries with growing pauses. Ask for each part: what does the rest do without it?"
   clues: ["hardly notice"]
@@ -189,8 +189,8 @@
   choices:
     - { id: a, text: "The guarantee covers hardly anything of a real loss", correct: true, why: "The refund is $40, whatever the failure costs you." }
     - { id: b, text: "The guarantee pays for every hour of your loss", why: "The contract names a percentage of the fee.", tempting: "The word sounds complete.", when: "Right with a contract about real damage." }
-    - { id: c, text: "A failure is impossible, because it is guaranteed", why: "The contract only regulates what happens after one.", tempting: "Guaranteed sounds certain.", when: "Right in no case." }
-    - { id: d, text: "The provider will pay $9,000 per hour voluntarily", why: "Nobody pays more than he has promised.", tempting: "It wants to keep its customers.", when: "Right in no case." }
+    - { id: c, text: "The service will fail for at most one minute a year", why: "99.99% allows about 52 minutes a year.", tempting: "99.99% sounds almost like 100%.", when: "It fits a value of about 99.9998%." }
+    - { id: d, text: "The refund grows with the length of the failure up to your loss", why: "It is limited to 5% of the monthly fee.", tempting: "Some contracts do have several levels.", when: "It fits an insurance against interruption of business." }
   explanation: "Read the consequence and not only the number of nines. If the loss is much larger than the refund, you need a design of your own: a second way, insurance, or a plan for working without the service."
   clues: ["5% of the monthly fee", "$9,000"]
   misconception: transfer-removes-risk
@@ -203,10 +203,10 @@
   seconds: 80
   stem: "A manufacturer of a medical pump publishes a patch. The hospital may install it only after a safety test that takes six weeks. Which architecture decision made in advance helps now?"
   choices:
-    - { id: a, text: "The pumps are connected directly to the internet for quick updates", why: "The gap could then be used by everybody.", tempting: "Updates would arrive sooner.", when: "Right in no case." }
+    - { id: a, text: "The pumps can be reached by the manufacturer's remote service at any time", why: "A constantly open access is one more way in.", tempting: "The manufacturer could help quickly.", when: "It fits an access that is opened only when needed." }
     - { id: b, text: "The pumps stand in a zone with few, controlled connections", correct: true, why: "The gap can hardly be reached during the six weeks." }
-    - { id: c, text: "The pumps share a network with the visitors' Wi-Fi", why: "Strangers would be next to the pumps.", tempting: "It saves equipment.", when: "Right in no case." }
-    - { id: d, text: "The pumps have no names, so that nobody finds them", why: "Scans find addresses and not names.", tempting: "Hidden things seem safe.", when: "Right in no case." }
+    - { id: c, text: "The pumps are of the same model in every ward", why: "One gap would then concern all of them.", tempting: "One model makes training and spare parts easier.", when: "It fits a question about maintenance." }
+    - { id: d, text: "The pumps are listed in an inventory with their version", why: "It shows which ones are affected, but it does not protect them.", tempting: "An inventory is the first step.", when: "It answers the question which pumps need the patch." }
   explanation: "With slow patches, the architecture has to buy time. Plan for it from the beginning: a zone, a filter, monitoring, and a contact at the manufacturer."
   clues: ["made in advance", "six weeks"]
   misconception: iac-needs-no-review
@@ -252,9 +252,9 @@
   stem: "A company keeps its servers in its own building \"in order to have everything under control\". What does it take over with this decision?"
   choices:
     - { id: a, text: "Power, cooling, guards, repairs and spare parts", correct: true, why: "Everything that a cloud provider would do now belongs to its own tasks." }
-    - { id: b, text: "Only the bill for the internet connection", why: "This exists with the cloud as well.", tempting: "It is the most visible cost.", when: "Right in no case." }
-    - { id: c, text: "Nothing, because servers look after themselves", why: "Hardware ages, and rooms become warm.", tempting: "They run quietly for years.", when: "Right in no case." }
-    - { id: d, text: "The responsibility for the cloud provider's servers", why: "These belong to somebody else.", tempting: "Both are data centers.", when: "Right in no case." }
+    - { id: b, text: "Only the patching of the operating systems", why: "This is also the customer's task with IaaS. Building, power and hardware are added on site.", tempting: "Patching is the best-known task.", when: "It fits the comparison with IaaS." }
+    - { id: c, text: "The risk that the provider ends its offer", why: "This risk belongs to the cloud.", tempting: "Dependence is a common topic in this comparison.", when: "It fits a disadvantage of the cloud." }
+    - { id: d, text: "The certification of its hardware manufacturers", why: "Manufacturers certify their own products.", tempting: "Certificates of a cloud provider do cover the hardware.", when: "It fits a part of the supplier management." }
   explanation: "Control and responsibility come together. Own servers fit steady load, special hardware or strict rules about the place. The list of duties belongs in the calculation, including the people for nights and weekends."
   clues: ["own building"]
   misconception: cloud-always-cheaper
@@ -268,10 +268,10 @@
   scenario: "```\nAsset \"control network\"    documented as: air-gapped\nFound: 4G modem in cabinet 3, label \"remote service, vendor\"\n```"
   stem: "What does this finding mean?"
   choices:
-    - { id: a, text: "The air gap remains, because 4G works without a cable", why: "Every connection ends the separation, with or without a cable.", tempting: "No network cable leads outside.", when: "Right in no case." }
+    - { id: a, text: "The air gap remains, because the modem uses a different network from the office", why: "Any connection to the outside ends the air gap.", tempting: "It is in fact not connected to the office.", when: "It fits a separation only between plant and office." }
     - { id: b, text: "The network was never really separated", correct: true, why: "The modem is a direct way in that nobody had in the plans." }
-    - { id: c, text: "The modem protects the network from malware", why: "It connects and does not filter anything.", tempting: "It was installed by the vendor.", when: "Right in no case." }
-    - { id: d, text: "The documentation is right, and the modem must be a mistake in the photo", why: "Reality decides, and not the document.", tempting: "Documents are checked regularly.", when: "Right in no case." }
+    - { id: c, text: "The vendor is responsible for the separation now", why: "The operator of the plant remains responsible for it.", tempting: "The label names the vendor.", when: "It fits the question who has to explain the modem." }
+    - { id: d, text: "The documentation has to be corrected to \"segmented\", and nothing else", why: "A changed word does not check who can use this access.", tempting: "The documentation is really wrong.", when: "It is one of the steps, after the modem has been removed or controlled." }
   explanation: "Look for forgotten ways: modems, wireless adapters, service laptops, printers with two networks. Agree with the vendor on a controlled access that is switched on only when it is needed and approved."
   clues: ["4G modem", "air-gapped"]
   misconception: airgap-absolute
@@ -284,10 +284,10 @@
   seconds: 70
   stem: "A company uses one directory for accounts in its own building and in the cloud. What is the advantage, and which danger grows with it?"
   choices:
-    - { id: a, text: "Accounts no longer need passwords, and nobody can be attacked any more", why: "Logins are still necessary and still attacked.", tempting: "Single sign-on saves logins.", when: "Right in no case." }
-    - { id: b, text: "The cloud becomes free of charge, and the own servers become slower", why: "Neither follows from a common directory.", tempting: "Connections influence cost and speed.", when: "Right in no case." }
+    - { id: a, text: "Fewer passwords for the employees, and weaker encryption in the cloud", why: "The encryption does not depend on the common directory.", tempting: "The first half is right.", when: "It fits only the advantage and not the danger." }
+    - { id: b, text: "Lower costs for licenses, and slower logins", why: "Both may occur, but the question is about security.", tempting: "Hybrid solutions do change costs.", when: "It fits a comparison by the purchasing department." }
     - { id: c, text: "One deactivation works everywhere, and one stolen administrator account does too", correct: true, why: "The directory becomes the most important system of both worlds." }
-    - { id: d, text: "The provider decides about the accounts, and the company loses all its rights", why: "The accounts remain under the company's control.", tempting: "The provider stores a copy.", when: "Right in no case." }
+    - { id: d, text: "The provider looks after the accounts, and the company can no longer block them", why: "The company still manages the accounts in its directory.", tempting: "In the cloud, many tasks go to the provider.", when: "It fits a service with its own separate accounts." }
   explanation: "Protect the connection between the two directories like the crown jewels: separate administrators for each side, phishing-resistant factors, alarms for new trust settings, and an emergency account for each side."
   clues: ["one directory"]
   misconception: data-always-provider

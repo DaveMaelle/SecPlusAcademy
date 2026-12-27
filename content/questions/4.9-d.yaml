@@ -6,10 +6,10 @@
   seconds: 70
   stem: "The daily report says: \"Blocked outgoing connections: 12 yesterday, 8,400 today, nearly all from one laptop.\" All of them were blocked. What does the analyst do?"
   choices:
-    - { id: a, text: "Nothing, because the firewall has blocked everything", why: "The program is still running and may find a different way.", tempting: "The danger seems to be averted.", when: "Right in no case." }
+    - { id: a, text: "Note it, and wait whether it continues tomorrow", why: "A program on the laptop is trying to get out right now, and it may find another way.", tempting: "The firewall has done its work.", when: "It fits a small deviation of a few connections." }
     - { id: b, text: "Permit the connections, so that the number falls", why: "This would open the way for the malware.", tempting: "Blocked connections could be a mistake.", when: "Right only after proof that they are legitimate." }
     - { id: c, text: "Examine the laptop for the program behind it", correct: true, why: "The firewall stopped the connections and not the cause." }
-    - { id: d, text: "Remove the laptop from the report", why: "The problem would only become invisible.", tempting: "The report would be tidy again.", when: "Right in no case." }
+    - { id: d, text: "Block the laptop's address on the firewall", why: "The connections are already blocked, and the program is still running inside.", tempting: "It sounds like a reaction.", when: "It fits isolating the laptop from the internal network as well." }
   explanation: "Blocked outgoing traffic is one of the best early signs of an infection. The sudden change counts more than the number itself. Which program, since when, which target, and who else contacts it?"
   clues: ["12 yesterday, 8,400 today"]
   misconception: blocked-means-harmless

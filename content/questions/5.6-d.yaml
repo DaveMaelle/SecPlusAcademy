@@ -8,8 +8,8 @@
   choices:
     - { id: a, text: "Short talks at the start of the shift", correct: true, why: "The form fits their place and time." }
     - { id: b, text: "An email newsletter with a link to a video", why: "These workers have no company mailbox.", tempting: "It reaches everybody in the office.", when: "Right for office workers." }
-    - { id: c, text: "A leaflet that is sent to the managers in the office", why: "It would never arrive in the hall.", tempting: "Managers pass things on.", when: "Right in no case as the only way." }
-    - { id: d, text: "Nothing, because they do not use any computers", why: "They open doors, meet strangers and find USB sticks.", tempting: "Attacks seem to need a computer.", when: "Right in no case." }
+    - { id: c, text: "A private email to each worker's own address", why: "Private addresses should not be collected for this, and many would not read it.", tempting: "It would reach each person.", when: "It fits employees who have agreed to it." }
+    - { id: d, text: "A course on a computer in the office during the day", why: "The night shift is not there at this time.", tempting: "It is the same course for everybody.", when: "It fits office workers." }
   explanation: "Ask for each group: where are they, when do they have five minutes, what can happen to them? A supervisor whom they trust convinces more than any video."
   clues: ["no computer"]
   misconception: no-baseline
@@ -22,10 +22,10 @@
   seconds: 80
   stem: "In a practice campaign, 500 messages were delivered. 45 people clicked, 15 of them entered a password, and 120 people reported the message. Which statement is correct?"
   choices:
-    - { id: a, text: "24% clicked, 9% reported, and 3% entered a password", why: "The first two are swapped here.", tempting: "The numbers are right.", when: "Right in no case." }
+    - { id: a, text: "24% clicked, 9% reported, and 3% entered a password", why: "The numbers of clicks and reports have been exchanged.", tempting: "All three percentages are right as numbers.", when: "It fits 120 clicks and 45 reports." }
     - { id: b, text: "24% reported, 9% clicked, and 3% entered a password", correct: true, why: "These are 120, 45 and 15 of 500 people." }
     - { id: c, text: "33% of all the recipients entered a password", why: "15 of 45 are a third of those who clicked, not of all.", tempting: "15 ÷ 45 is 33%.", when: "Right as a share of the people who clicked." }
-    - { id: d, text: "120 people clicked, because they opened the message", why: "They reported it, and this is the desired behavior.", tempting: "120 is the largest number.", when: "Right in no case." }
+    - { id: d, text: "36% reacted, because 180 of 500 did something", why: "The groups overlap: the 15 are among the 45, and some who clicked may also have reported.", tempting: "45 + 15 + 120 = 180.", when: "It fits if no person belonged to two groups." }
   explanation: "Always name the basis of a percentage. The most important value here is 24%. Compare it with the last campaign, and look at how fast the first report came."
   clues: ["500", "45", "15", "120"]
   misconception: click-rate-only
@@ -38,10 +38,10 @@
   seconds: 70
   stem: "An employee works in a café and goes to the counter to pay. What should he have learned?"
   choices:
-    - { id: a, text: "To ask the person at the next table to watch the laptop", why: "He would trust a stranger with the company's data.", tempting: "Most people are helpful.", when: "Right in no case." }
-    - { id: b, text: "To turn the screen to the wall and leave it unlocked", why: "Anybody could turn it back and use it.", tempting: "Nobody sees the content at first glance.", when: "Right in no case." }
+    - { id: a, text: "To ask the waiter to watch the laptop", why: "He has other work and does not know who may use it.", tempting: "He belongs to the café.", when: "It fits no device with company data." }
+    - { id: b, text: "To lock the screen and leave the laptop on the table", why: "The data on the screen is protected, but the device can be stolen.", tempting: "Locking is half of the right answer.", when: "It fits a locked office." }
     - { id: c, text: "To take the laptop with him, or to lock screen and device", correct: true, why: "Half a minute is enough for a thief or a curious person." }
-    - { id: d, text: "To close the document and leave the laptop open", why: "All the other documents and mails would be available.", tempting: "The confidential text is gone.", when: "Right in no case." }
+    - { id: d, text: "To close the laptop and put a jacket over it", why: "A thief simply takes both of them.", tempting: "Nobody sees it at first sight.", when: "It fits no public place." }
   explanation: "Mobile work moves the office into a public space. Three habits: never leave it alone, lock it always, choose the seat with care. Plus: report a loss at once, also on weekends."
   clues: ["goes to the counter"]
   misconception: awareness-vs-training

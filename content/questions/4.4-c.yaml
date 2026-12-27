@@ -9,8 +9,8 @@
   choices:
     - { id: a, text: "About 5 seconds", correct: true, why: "14:09:51 minus 9:40 is 14:00:11, and the download was at 14:00:06." }
     - { id: b, text: "About 10 minutes", why: "The wrong clock of the laptop was not considered here.", tempting: "14:00 and 14:09 stand in the log.", when: "Right with a correct clock." }
-    - { id: c, text: "About 5 hours", why: "The local time of the proxy was read as UTC here.", tempting: "09:00 and 14:00 differ by five hours.", when: "Right in no case." }
-    - { id: d, text: "It was started before the download", why: "After the correction, it comes afterwards.", tempting: "The clocks are confusing.", when: "Right in no case." }
+    - { id: c, text: "About 5 hours", why: "It is only the difference between local time and UTC.", tempting: "14:00 and 09:00 stand next to each other.", when: "It fits a calculation without the time zone." }
+    - { id: d, text: "It was started about 4 minutes before the download", why: "14:09:51 minus 9:40 is 14:00:11, so it was after the download.", tempting: "Corrected clocks can reverse an order.", when: "It fits a clock that is 14 minutes fast." }
   explanation: "Convert everything to UTC, and correct known errors before you tell a story. Better: all the devices take their time from the same source, and the collector notes when an entry arrived."
   clues: ["UTC-5", "9 min 40 s fast"]
   misconception: clock-does-not-matter
@@ -40,10 +40,10 @@
   seconds: 80
   stem: "The rule \"program starts from a temporary folder\" gives 300 alerts a day. 290 of them come from one known installation program with a valid signature. What is the BEST adjustment?"
   choices:
-    - { id: a, text: "Switch off the whole rule, because it is wrong too often", why: "Real malware also starts from such folders.", tempting: "It would be quiet at once.", when: "Right in no case." }
-    - { id: b, text: "Exclude the temporary folder for all programs", why: "This is exactly the place that the rule is supposed to watch.", tempting: "All the 300 alerts would disappear.", when: "Right in no case." }
+    - { id: a, text: "Raise the threshold to 300 alerts a day", why: "A single malicious program would then no longer be noticed.", tempting: "It would end the flood.", when: "It fits rules that count repeated events." }
+    - { id: b, text: "Exclude the folder for the administrators' computers", why: "Attackers like to use exactly these computers.", tempting: "Administrators install a lot of programs.", when: "It fits a separate computer for tests." }
     - { id: c, text: "Exclude exactly this program by its signature", correct: true, why: "The other ten alerts a day can then really be examined." }
-    - { id: d, text: "Employ a person who closes the 290 alerts every day", why: "Work without a benefit makes people tired and careless.", tempting: "Every alert gets looked at.", when: "Right in no case." }
+    - { id: d, text: "Close alerts automatically if the program has any signature", why: "Malware can be signed as well.", tempting: "A signature is a good sign.", when: "It fits the signature of this one known publisher." }
   explanation: "Tune as narrowly as possible: program, signature, path, user. Note the reason and a date for checking the exception. Tuning means sharpening and not switching off."
   clues: ["290 of them", "valid signature"]
   misconception: tuning-is-turning-off
@@ -74,8 +74,8 @@
   choices:
     - { id: a, text: "Storage on which files cannot be changed or deleted until a date", correct: true, why: "Not even an administrator can remove traces there." }
     - { id: b, text: "The disk of the server on which the logs are created", why: "Whoever controls the server also controls its logs.", tempting: "They are already there.", when: "Right for the last few days." }
-    - { id: c, text: "A shared folder that all the administrators can write to", why: "Many people could change something unnoticed.", tempting: "Everybody finds the logs there.", when: "Right in no case." }
-    - { id: d, text: "A printed copy in a folder in the basement", why: "Nobody can search millions of lines on paper.", tempting: "Paper cannot be hacked.", when: "Right in no case." }
+    - { id: c, text: "A shared folder with a daily checksum", why: "A checksum shows changes, but does not prevent them.", tempting: "It helps to prove that nothing was changed.", when: "It fits as an addition." }
+    - { id: d, text: "A backup on tape that is overwritten each month", why: "After a month, the older logs would be gone.", tempting: "Tapes are suitable for archives.", when: "It fits tapes that are kept for three years and write-protected." }
   explanation: "The key word is immutable storage, also called WORM. In addition: a hash for each file, a separate account, an automatic deletion after three years, and a yearly test whether the logs can still be read."
   clues: ["must not be changed"]
   misconception: archive-vs-backup
@@ -141,8 +141,8 @@
   choices:
     - { id: a, text: "The first, because of its regular pattern day and night", correct: true, why: "Small connections every 300 seconds are typical of malware that asks for orders." }
     - { id: b, text: "The second, because 412 MB is the larger amount", why: "A single download during working hours is usually harmless.", tempting: "Large numbers stand out.", when: "Right with 412 MB going out at night." }
-    - { id: c, text: "Neither, because both use the secure port 443", why: "The port says nothing about the intention.", tempting: "HTTPS is encrypted.", when: "Right in no case." }
-    - { id: d, text: "Both equally, because NetFlow shows the content of the files", why: "NetFlow shows who, when and how much, and no content.", tempting: "The table is detailed.", when: "Right in no case." }
+    - { id: c, text: "Neither, because both connections were started from inside", why: "Malware starts its connections from inside, too.", tempting: "Firewalls usually allow outgoing connections.", when: "It fits the question what a firewall blocks by default." }
+    - { id: d, text: "Both equally, because both destinations are unknown", why: "The patterns differ clearly: one is regular, day and night.", tempting: "Both addresses are outside.", when: "It fits a list in which only the addresses are known." }
   explanation: "People are irregular, and programs are punctual. Look for steady intervals, unusual targets and direction. Then ask the computer itself: which process makes the connection?"
   clues: ["every 300 s, 24 h a day"]
   misconception: netflow-shows-content
@@ -157,8 +157,8 @@
   choices:
     - { id: a, text: "Report him to the police for theft of data", why: "He had no bad intention, and nothing left the company.", tempting: "1,200 card numbers are serious.", when: "Right with proven intention." }
     - { id: b, text: "Explain the rule, and offer a permitted way to work from home", correct: true, why: "Otherwise he will look for a way that the system does not see." }
-    - { id: c, text: "Permit the email, because he meant well", why: "The card data would be in a private mailbox.", tempting: "He wanted to work.", when: "Right in no case." }
-    - { id: d, text: "Do nothing, because the system has worked", why: "The need for a way to work from home remains.", tempting: "The email was stopped.", when: "Right in no case." }
+    - { id: c, text: "Release the email, after he has deleted half of the numbers", why: "600 card numbers still do not belong in a private mailbox.", tempting: "It reduces the possible harm.", when: "It fits only if no card numbers remain." }
+    - { id: d, text: "Tighten the rule, so that no attachments can be sent any more", why: "It would stop everybody's normal work.", tempting: "It would prevent the next case.", when: "It fits a small group that never sends files." }
   explanation: "Each blocked message tells you something about the work: a missing tool, an unclear rule, or a real thief. DLP mainly stops mistakes and shortcuts. Determined people photograph the screen."
   clues: ["finish his work at home"]
   misconception: dlp-stops-hackers
@@ -172,9 +172,9 @@
   stem: "Which tool answers which question? (1) \"Which of our servers have the gap?\" (2) \"Has somebody used it?\""
   choices:
     - { id: a, text: "1 SIEM, 2 vulnerability scanner", why: "The two are swapped here. A scan sees no attacks of the past.", tempting: "Both know the gap.", when: "Right in the opposite order." }
-    - { id: b, text: "1 DLP, 2 antivirus program", why: "DLP looks for data that is leaving, and antivirus looks for malicious files.", tempting: "All of them are security tools.", when: "Right in no case." }
+    - { id: b, text: "1 DLP, 2 vulnerability scanner", why: "DLP watches data that leaves the company, and a scanner knows nothing about attacks.", tempting: "All of them are security tools.", when: "The scanner fits question 1." }
     - { id: c, text: "1 vulnerability scanner, 2 SIEM", correct: true, why: "The one finds weaknesses, and the other one evaluates events." }
-    - { id: d, text: "1 NetFlow, 2 benchmark", why: "NetFlow shows connections, and a benchmark shows settings.", tempting: "Both deliver facts about servers.", when: "Right in no case." }
+    - { id: d, text: "1 benchmark check, 2 NetFlow", why: "A benchmark checks settings, and NetFlow shows connections without their content.", tempting: "Both can give hints.", when: "It fits \"Is the configuration right?\" and \"Who talked to whom?\"" }
   explanation: "Together, they are stronger: the SIEM reports an attack on a gap, and the scanner's data shows whether the target has it at all. This decides whether the night's sleep has to be interrupted."
   clues: ["have the gap", "used it"]
   misconception: siem-prevents

@@ -38,10 +38,10 @@
   seconds: 90
   stem: "In a workshop, one manager rates \"failure of the shop\" as medium, another as very high. What makes the results comparable?"
   choices:
-    - { id: a, text: "The average of both", why: "It hides that they mean different things.", tempting: "It seems fair to all.", when: "Right in no case." }
-    - { id: b, text: "The vote of the oldest", why: "Experience does not replace a common yardstick.", tempting: "It ends the discussion.", when: "Right in no case." }
+    - { id: a, text: "A longer discussion, until both agree", why: "They would agree once, but the next risk would lead to the same dispute.", tempting: "Talking does reduce misunderstandings.", when: "It fits a single risk that is rated only once." }
+    - { id: b, text: "The value of the manager who runs the shop", why: "He knows the shop, but others would still use other scales.", tempting: "He is the most competent person.", when: "It fits as the most important opinion after the levels have been defined." }
     - { id: c, text: "A definition for each level, with examples", correct: true, why: "\"High: more than $100,000 or more than one day\"." }
-    - { id: d, text: "A larger table with 20 levels", why: "More levels make agreement even harder.", tempting: "Finer sounds more exact.", when: "Right in no case." }
+    - { id: d, text: "A finer table with 20 levels", why: "More levels make the differences larger.", tempting: "A finer scale seems more exact.", when: "It fits measured numbers in dollars." }
   explanation: "The difference is often a treasure: perhaps one of them knows about a contract penalty. So ask first why, and then agree on the level. Write down the reason."
   clues: ["medium, very high", "comparable"]
   misconception: qualitative-is-unserious
@@ -123,8 +123,8 @@
   stem: "In the risk register, \"IT department\" stands as the owner of 34 of 40 risks. What do you change?"
   choices:
     - { id: a, text: "Nothing, because risks have to do with technology", why: "Many of them concern processes, money and people.", tempting: "Computers are involved everywhere.", when: "Right for purely technical risks." }
-    - { id: b, text: "Enter the entire management everywhere", why: "If everybody is responsible, nobody is.", tempting: "It sounds like importance.", when: "Right in no case." }
-    - { id: c, text: "Delete the column", why: "Then nobody would be responsible any more.", tempting: "The table would be clearer.", when: "Right in no case." }
+    - { id: b, text: "Enter \"Management\" for all 40", why: "A group is as anonymous as a department.", tempting: "The management does carry the responsibility in the end.", when: "It fits the question who sets the risk appetite." }
+    - { id: c, text: "Enter the security team as the owner", why: "The team advises, but it cannot decide about the business.", tempting: "It keeps the register.", when: "It fits the question who maintains the register." }
     - { id: d, text: "Name one person per risk who can decide about it", correct: true, why: "A department cannot be asked, and business risks belong to the business." }
   explanation: "Owner is whoever suffers from the consequences and has the budget. IT carries out measures and advises. In the report to the management, the owners present their risks themselves."
   clues: ["34 of 40", "owner"]
@@ -203,9 +203,9 @@
   stem: "Which risk cannot be transferred completely to a service provider or insurer?"
   choices:
     - { id: a, text: "The loss of customers' trust", correct: true, why: "People connect an incident with the name that they know." }
-    - { id: b, text: "The cost of repairing a fire", why: "Insurance pays exactly for this.", tempting: "Fires cause great damage.", when: "Right in no case here." }
-    - { id: c, text: "The operation of a mail server", why: "A provider can take it over completely.", tempting: "It is an important service.", when: "Right in no case here." }
-    - { id: d, text: "The replacement of stolen laptops", why: "This damage can be insured easily.", tempting: "Theft is annoying.", when: "Right in no case here." }
+    - { id: b, text: "The cost of repairing a fire", why: "A building insurance covers it.", tempting: "A fire is a large damage.", when: "It fits a company that has no insurance." }
+    - { id: c, text: "The daily operation of a mail server", why: "A provider can take it over completely.", tempting: "Mail is important for every company.", when: "It fits the responsibility for the content of the mails." }
+    - { id: d, text: "The replacement of stolen laptops", why: "The price of new devices can be insured.", tempting: "Laptops do contain data.", when: "It fits the stolen data, but not the devices." }
   explanation: "Money and work can be transferred. Responsibility toward customers, authorities and one's own employees remains. So choose the partner carefully, and practice communication."
   clues: ["completely"]
   misconception: accept-means-ignore
@@ -219,10 +219,10 @@
   scenario: "```\nProcess          Loss per hour   Restored after   Backup every\nOrders           $40,000         8 h              24 h\nStaff canteen    $50             1 h              1 h\n```"
   stem: "What is wrong with this planning?"
   choices:
-    - { id: a, text: "The canteen should be restored even faster", why: "50 dollars an hour do not justify more effort.", tempting: "People are hungry.", when: "Right in no case." }
+    - { id: a, text: "The canteen needs a second system", why: "A failure there costs $50 an hour.", tempting: "One hour seems to be an important goal.", when: "It fits a process with a high loss per hour." }
     - { id: b, text: "Effort and importance do not match", correct: true, why: "The canteen is protected better than the orders." }
     - { id: c, text: "Both should have the same values", why: "Equal treatment ignores the difference in damage.", tempting: "Equality seems fair.", when: "Right for equally important processes." }
-    - { id: d, text: "Backups are superfluous for orders", why: "24 hours of lost orders would be a catastrophe.", tempting: "Orders are also in emails.", when: "Right in no case." }
+    - { id: d, text: "The backups of the orders are too frequent", why: "Every 24 hours is too rare: up to a day of orders could be lost.", tempting: "Backups do cost effort.", when: "It fits data that hardly ever changes." }
   explanation: "This is why the business impact analysis comes before technology: first ask the departments about loss per hour and dependencies, and then distribute money. RTO and RPO are the result."
   clues: ["$40,000", "$50"]
   misconception: it-decides-rto

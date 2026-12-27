@@ -71,10 +71,10 @@
   seconds: 75
   stem: "An online shop sells most from 6 p.m. to 11 p.m. An update takes 90 minutes and causes an interruption. When and how is it carried out BEST?"
   choices:
-    - { id: a, text: "At 7 p.m., because everybody is awake then", why: "The loss would be the greatest at this time.", tempting: "Help is available quickly.", when: "Right in no case." }
+    - { id: a, text: "At 6 p.m., because the whole team is still in the office", why: "The interruption would fall into the hours with the most sales.", tempting: "A complete team is a real advantage in case of problems.", when: "It fits a system that nobody uses in the evening." }
     - { id: b, text: "At 4 a.m., announced, with a way back", correct: true, why: "Few customers are affected, and there is time in reserve." }
-    - { id: c, text: "At any time, without an announcement", why: "Customers and service desk would be surprised.", tempting: "It saves work and time.", when: "Right in no case for an interruption." }
-    - { id: d, text: "Never, so that nothing fails", why: "Known gaps would remain open forever.", tempting: "Every change is a risk.", when: "Right in no case." }
+    - { id: c, text: "At 2 p.m., without an announcement, because the shop is not busy", why: "Customers in the afternoon would be surprised, and nobody could plan for it.", tempting: "The shop sells less in the afternoon than in the evening.", when: "It fits an update that causes no interruption at all." }
+    - { id: d, text: "After the season, in three months, so that no sales are lost", why: "The gaps that the update closes would stay open for three months.", tempting: "It avoids every loss of sales in the short term.", when: "It fits a new function without any importance for security." }
   explanation: "Look at real figures: when are the fewest orders placed? And think of other time zones, night jobs and backups that run at 4 a.m. Several servers allow updating without an interruption."
   clues: ["90 minutes", "interruption"]
   misconception: emergency-skips-process
@@ -90,7 +90,7 @@
     - { id: a, text: "It makes approval of large changes unnecessary", why: "It applies to this routine task only.", tempting: "Standard changes are approved in advance.", when: "Right for the routine task itself." }
     - { id: b, text: "It prevents every mistake", why: "It reduces them, but the procedure itself can contain one.", tempting: "Clear steps help.", when: "Right in no case." }
     - { id: c, text: "It is done the same way by everybody", correct: true, why: "Results can be compared, and a replacement can take over." }
-    - { id: d, text: "It replaces training", why: "Somebody must be able to understand and apply it.", tempting: "It explains a lot.", when: "Right in no case." }
+    - { id: d, text: "It makes backups before a change unnecessary", why: "A procedure can contain a backup as a step, but it does not replace one.", tempting: "A well-described task seems to have no risks left.", when: "It would fit only a task that changes nothing." }
   explanation: "Have somebody follow it who does not know the task. Wherever he asks, a sentence is missing. Then note date and owner, and correct it whenever something changes."
   clues: ["every week"]
   misconception: docs-after-the-fact
@@ -187,8 +187,8 @@
   choices:
     - { id: a, text: "Seeing exactly what v43 changed, and going back to v42", correct: true, why: "Every state is stored with person, time and reason." }
     - { id: b, text: "Preventing mistakes in rules", why: "It records them, and does not judge them.", tempting: "Order reduces mistakes.", when: "Right for reviews before applying." }
-    - { id: c, text: "Restoring lost emails of the partner", why: "It contains configurations only.", tempting: "It is a kind of history.", when: "Right in no case." }
-    - { id: d, text: "Making the firewall faster", why: "The number of versions has no influence on this.", tempting: "Fewer rules can help.", when: "Right in no case." }
+    - { id: c, text: "Proving that r.silva acted on purpose", why: "The history shows what was changed and by whom, but not the intention.", tempting: "The name stands next to the change that caused the failure.", when: "It is a question for a conversation, and the history is the starting point." }
+    - { id: d, text: "Testing whether the partner's own firewall is configured correctly", why: "The repository contains only the company's own configuration.", tempting: "The fault could in fact lie on the side of the partner.", when: "It would fit a repository that both companies share." }
   explanation: "Talk to r.silva: why was rule 12 removed? Perhaps it was right, and the partner needs a narrower rule. A good message explains the reason, and not only what was done."
   clues: ["v43", "Since March 10"]
   misconception: version-control-vs-backup

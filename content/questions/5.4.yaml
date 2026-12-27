@@ -41,11 +41,11 @@
   scenario: "All 40 requirements in the internal report have been green for a year. In a sample, you find two violations within an hour."
   stem: "What is the MOST likely cause?"
   choices:
-    - { id: a, text: "The sample was carried out on a bad day", why: "Two violations in one hour are not a coincidence of the day.", tempting: "Samples can be misleading.", when: "It is right for a single, new deviation." }
-    - { id: b, text: "Red fields are unpleasant", correct: true, why: "Then the report is worthless for steering." }
-    - { id: c, text: "The requirements do not apply to the company", why: "Then they would not be in the report.", tempting: "It would explain the violations.", when: "It is right if the check was never made." }
-    - { id: d, text: "Green means that something is not fulfilled", why: "Green usually means fulfilled.", tempting: "Colors have to be explained.", when: "It is right only with an unusual scheme." }
-  explanation: "Make red with a name and a date acceptable, and check green fields by samples, best automatically. A good report also shows unpleasant things."
+    - { id: a, text: "The sample was carried out on an unusual day", why: "Two violations within an hour do not depend on the day.", tempting: "A sample can be misleading.", when: "It fits a single, new deviation." }
+    - { id: b, text: "Problems are not entered, because nobody likes to report red", correct: true, why: "If only good news is welcome, the report always looks good and is useless for steering." }
+    - { id: c, text: "The two requirements were added to the report only this week", why: "The question says that all 40 have been in it for a year.", tempting: "New requirements often begin with violations.", when: "It fits if the list had been extended recently." }
+    - { id: d, text: "The violations are too small for a report", why: "Two within an hour point to many more, and the report should name them.", tempting: "Reports do leave out details.", when: "It fits a limit that was agreed in advance, such as \"from 1% on\"." }
+  explanation: "Reports turn green when red is punished. Make red acceptable, with a name and a date, and check green fields by samples, best automatically. A good report also shows unpleasant things."
   clues: ["'all 40'", "'for a year'"]
   misconception: compliant-means-secure
   refs: [comptia-sy0-701]
@@ -92,9 +92,9 @@
   stem: "What does this example show?"
   choices:
     - { id: a, text: "Fines are always the greatest harm", why: "The loss of revenue is fifteen times as high.", tempting: "Fines are the most visible consequence.", when: "It is right in some cases." }
-    - { id: b, text: "Data breaches increase the revenue", why: "The revenue dropped considerably here.", tempting: "The name of the shop became better known.", when: "It is not right." }
+    - { id: b, text: "Fines are calculated from the revenue of the following year", why: "The fine was fixed before the revenue dropped.", tempting: "Some laws do use a percentage of the revenue.", when: "It fits laws that set a maximum in percent of the yearly revenue." }
     - { id: c, text: "The loss of trust can cost more than the fine", correct: true, why: "A fine is paid once, and lost customers are missing every month." }
-    - { id: d, text: "The shop should have concealed the breach", why: "Concealment increases fines and destroys trust completely.", tempting: "Nobody would have known at first.", when: "It is not right in any case." }
+    - { id: d, text: "The fine was too low to have any effect", why: "The example shows other costs and not whether the fine was fair.", tempting: "$40,000 is less than $600,000.", when: "It fits a discussion about the amount of fines." }
   explanation: "Informing early, honestly and clearly limits this harm: what happened, what does it mean for customers, what are we doing, and what can they do?"
   clues: ["'revenue drops by 20%'"]
   misconception: fines-only
@@ -143,9 +143,9 @@
   stem: "Why is this especially unfavorable for the company in a lawsuit?"
   choices:
     - { id: a, text: "It knew of the gap and did not act", correct: true, why: "Knowledge without a reasonable reaction is a lack of due care." }
-    - { id: b, text: "Employees may not report gaps by mail", why: "The way of reporting is not the problem.", tempting: "A form might be better.", when: "It is not right." }
-    - { id: c, text: "Attacks in September are punished more severely", why: "The month has no influence on this.", tempting: "The period between May and September is long.", when: "It is not right." }
-    - { id: d, text: "The company should have forbidden such reports", why: "Then it would not hear about gaps at all.", tempting: "The mail would not exist.", when: "It is not right in any case." }
+    - { id: b, text: "The mail was not encrypted", why: "Encryption plays no role for the knowledge of the gap.", tempting: "The mail contained sensitive information.", when: "It fits a mail that somebody else has read." }
+    - { id: c, text: "The employee should have closed the gap himself", why: "He reported it, as he should. The company had to act.", tempting: "He knew it best.", when: "It fits an administrator who is responsible for the system." }
+    - { id: d, text: "The mail was older than 90 days", why: "There is no such limit. The longer it was known, the worse it is.", tempting: "Some periods are limited to 90 days.", when: "It fits a rule about keeping mails." }
   explanation: "Nobody demands perfection. Reasonable and in good time are demanded, and that it is written down: report, decision, measure, date."
   clues: ["'Nobody reacted'"]
   misconception: due-care-vs-diligence
@@ -210,9 +210,9 @@
   stem: "What is the BEST answer?"
   choices:
     - { id: a, text: "Compliance is a minimum at a certain time", correct: true, why: "Attackers look for what is not covered by the rules, or has changed since then." }
-    - { id: b, text: "That is right, certified companies are never attacked", why: "Many companies with certificates have been attacked.", tempting: "Certificates do lower some risks.", when: "It is not right." }
-    - { id: c, text: "Compliance is useless and can be stopped", why: "It delivers a useful basis and avoids penalties.", tempting: "It does not solve everything.", when: "It is not right." }
-    - { id: d, text: "Only small companies are attacked", why: "Companies of every size are attacked.", tempting: "Small ones often have less protection.", when: "It is not right." }
+    - { id: b, text: "That is right, as long as the certificate is valid", why: "A certificate does not stop attacks, and things change after the audit.", tempting: "A valid certificate shows a tested state.", when: "It fits the statement that a contract demands it." }
+    - { id: c, text: "That is right for fines, but not for attacks", why: "Compliance also lowers only the risk of fines. An attack can still have legal consequences.", tempting: "Compliance does help against fines.", when: "It fits as a part of the answer, if \"can lower\" is added." }
+    - { id: d, text: "That is wrong, because compliance concerns only the management", why: "It concerns everybody who has to follow the rules.", tempting: "The management is responsible in the end.", when: "It fits the question who signs the declaration." }
   explanation: "It is like a driving license: it proves the basics on one day. Aim for security every day, and derive the proof from it."
   clues: ["'nothing can happen'"]
   misconception: compliant-means-secure
@@ -261,8 +261,8 @@
   choices:
     - { id: a, text: "Inform its customer, the controller", correct: true, why: "The controller decides on reports to the authority and the members." }
     - { id: b, text: "Inform all the members itself", why: "This is the task of the controller.", tempting: "They are affected.", when: "It is right on the controller's instruction." }
-    - { id: c, text: "Wait until it is asked", why: "The controller's deadline would pass unnoticed.", tempting: "It acts only on instruction.", when: "It is not right." }
-    - { id: d, text: "Delete all the traces and the addresses", why: "Evidence of the break-in would be lost.", tempting: "The addresses would be gone from the system.", when: "It is not right in any case." }
+    - { id: c, text: "Report it to the authority in its own name", why: "Usually, the controller decides about this report. The processor informs him without delay.", tempting: "Authorities do have to be informed quickly.", when: "It fits data for which the service itself is the controller." }
+    - { id: d, text: "Finish the investigation, and then inform the customer", why: "The customer's deadlines are already running.", tempting: "Complete information seems better.", when: "It fits details that are delivered later." }
   explanation: "The contract should name a deadline, for example 24 hours. The controller needs time to fulfill its own deadline towards the authority."
   clues: ["'as the processor'"]
   misconception: processor-has-no-duties
@@ -311,8 +311,8 @@
   stem: "What is the right reaction?"
   choices:
     - { id: a, text: "Delete everything, including the invoices", why: "A legal duty of retention would be violated.", tempting: "This is what he demands.", when: "It is right if no duty exists." }
-    - { id: b, text: "Delete nothing, because invoices exist", why: "The other data has no legal reason any more.", tempting: "There is a reason for keeping something.", when: "It is not right." }
-    - { id: c, text: "Ignore the request", why: "There are deadlines for the answer.", tempting: "It saves work at first.", when: "It is not right in any case." }
+    - { id: b, text: "Delete nothing for seven years, and then delete everything", why: "Data that is not needed for taxes has to be deleted now.", tempting: "One common date is simple.", when: "It fits only the invoices." }
+    - { id: c, text: "Hand over the invoices to him, and delete everything", why: "The company itself has to keep them.", tempting: "He would then have his documents.", when: "It fits after the seven years." }
     - { id: d, text: "Delete the rest, and explain", correct: true, why: "He learns what remains, why, and until when." }
   explanation: "First check the identity, then use the inventory, also at processors. Document that backups will be overwritten after a fixed time."
   clues: ["'for tax reasons'"]
@@ -361,9 +361,9 @@
   stem: "What has to be clarified above all?"
   choices:
     - { id: a, text: "Whether Dublin has faster internet", why: "It is a technical question without legal significance.", tempting: "The connection matters for operation.", when: "It is right for the choice of the line." }
-    - { id: b, text: "Whether the members prefer a different color scheme", why: "It has nothing to do with data protection.", tempting: "It concerns the users.", when: "It is not right." }
+    - { id: b, text: "Whether the members in Dublin speak the same language", why: "It matters for texts and support, but not for the permission.", tempting: "The app has to be understandable.", when: "It fits the translation of the privacy notice." }
     - { id: c, text: "Which rules apply to the members there", correct: true, why: "EU law applies, and data crosses borders." }
-    - { id: d, text: "Nothing, because the head office is in the USA", why: "What counts is also where the people live.", tempting: "The company is American.", when: "It is not right." }
+    - { id: d, text: "Whether the database is large enough for more members", why: "It is a technical question that can be solved easily.", tempting: "More members need more space.", when: "It fits capacity planning." }
   explanation: "IT delivers the facts: which data, where it is stored, including backups and support access, and to whom it is passed on. Lawyers assess it."
   clues: ["'Dublin'", "'same member database'"]
   misconception: only-home-law

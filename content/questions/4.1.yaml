@@ -294,8 +294,8 @@
   stem: "What is the BEST answer?"
   choices:
     - { id: a, text: "A scan at the wrong moment could delay a reaction that must happen within a fixed time", correct: true, why: "The system guarantees its timing. Additional programs with unpredictable demands endanger this guarantee." }
-    - { id: b, text: "Real-time systems are so fast that attackers have no time for a successful attack", why: "Real-time means predictable and not fast, and such systems can be attacked.", tempting: "'Real-time' sounds like very high speed.", when: "It is never right." }
-    - { id: c, text: "Malware exists only for office computers, so the software would have nothing to do", why: "There has been malware that was built for control systems.", tempting: "Most malware does target office computers.", when: "It is never right as a reason for having no protection." }
+    - { id: b, text: "Real-time systems are read-only, so malware cannot be stored on them", why: "Many have writable memory, and malware can work without being stored.", tempting: "Some devices really do start from read-only memory.", when: "It fits a device with a protected firmware." }
+    - { id: c, text: "The robot is in a network of its own, so protection is superfluous", why: "Separation helps, but the reason why the scanner is missing is the guaranteed time.", tempting: "Segmentation is the most important measure here.", when: "It fits as a compensating control." }
     - { id: d, text: "The software would have to be paid for, and robots do not contain confidential data", why: "The harm would be to people and production, not to confidentiality.", tempting: "Cost is a common argument in companies.", when: "Costs matter when two equally suitable measures are compared." }
   explanation: "Protection has to be placed around the device: a separate network segment, a gateway that limits traffic, signed firmware and controlled access. A measure on the device itself has to be tested for its effect on timing."
   clues: ["'real-time operating system' points to deadlines"]

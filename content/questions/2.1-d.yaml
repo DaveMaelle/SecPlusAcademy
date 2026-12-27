@@ -41,9 +41,9 @@
   stem: "What do the two examples show about capability?"
   choices:
     - { id: a, text: "Attack 2 needs higher capability, because it costs money", why: "Money buys the skill of others here.", tempting: "Paid things seem professional.", when: "Right in no case." }
-    - { id: b, text: "Both need the same capability, because both are attacks", why: "The one develops, and the other one orders.", tempting: "Both cause harm.", when: "Right in no case." }
+    - { id: b, text: "Both need the same capability, because both cause a failure", why: "The result can be the same, although the knowledge behind it differs widely.", tempting: "People tend to judge an attacker by the harm.", when: "It is right for the impact, but not for the capability." }
     - { id: c, text: "Attack 1 needs high capability, and attack 2 does not", correct: true, why: "Services make difficult attacks available to beginners." }
-    - { id: d, text: "Attack 2 is harmless, because the attacker knows nothing", why: "The rented service works whether he understands it or not.", tempting: "Beginners make mistakes.", when: "Right in no case." }
+    - { id: d, text: "Attack 2 cannot be traced, so its attacker is more capable", why: "Anonymity is part of the rented service.", tempting: "Hiding one's traces is a sign of experience.", when: "It fits an attacker who has built the hiding himself." }
   explanation: "\"As a service\" has separated skill from harm. For the defense, this means: even an unimportant quarrel with a customer can lead to a professional overload attack."
   clues: ["writes his own", "rents"]
   misconception: unskilled-harmless
@@ -56,9 +56,9 @@
   seconds: 70
   stem: "The security team finds a small server under a desk in the design department. It has stored all the project files for two years, without a backup. What is the BEST first conversation?"
   choices:
-    - { id: a, text: "\"Who is guilty? Everybody will receive a warning letter.\"", why: "The next server will be hidden better.", tempting: "A rule was broken.", when: "Right in no case." }
-    - { id: b, text: "\"We are taking it with us now, and the files will be deleted.\"", why: "Two years of work would be lost.", tempting: "The danger would be gone.", when: "Right in no case." }
-    - { id: c, text: "\"It has worked for two years, so please go on like this.\"", why: "A broken disk or a theft would be the end of the projects.", tempting: "Nothing has happened so far.", when: "Right in no case." }
+    - { id: a, text: "\"Please write down who has worked with it, for the personnel file.\"", why: "Whoever expects a punishment hides the next server better.", tempting: "Responsibility has to be clarified at some time.", when: "It fits deliberate harm to the company." }
+    - { id: b, text: "\"We will switch it off this evening, and you can order a new one.\"", why: "The projects of two years would be interrupted, without a backup.", tempting: "The server really is a risk that should disappear.", when: "It fits a device that is attacking others at the moment." }
+    - { id: c, text: "\"We will add it to the inventory, and then you can go on.\"", why: "The server would still have no backup, no updates and no owner in IT.", tempting: "An entry in the inventory is a necessary step.", when: "It fits a device that already fulfills the rules and was only forgotten." }
     - { id: d, text: "\"What do you need it for, and how can we give you this officially?\"", correct: true, why: "The need is real, and with this question, people speak openly." }
   explanation: "Shadow IT shows where official IT does not fulfill a need. Secure the data first, then find a solution together, then switch the server off. Ask why nobody asked: too slow, too complicated, too expensive?"
   clues: ["under a desk", "without a backup"]

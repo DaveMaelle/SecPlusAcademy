@@ -169,10 +169,10 @@
   seconds: 70
   stem: "Why does Zero Trust avoid large zones of implicit trust?"
   choices:
-    - { id: a, text: "Large zones need more electricity than several small zones", why: "Power has nothing to do with trust.", tempting: "Large networks cost more.", when: "Right in no case." }
-    - { id: b, text: "Users in large zones forget their passwords more frequently", why: "There is no connection between the two.", tempting: "People do forget passwords.", when: "Right in no case." }
+    - { id: a, text: "Large zones cannot be monitored with an intrusion detection system", why: "They can be monitored, but traffic inside a zone often passes no sensor.", tempting: "It is true that traffic inside a zone is seen less often.", when: "It would describe a zone without any sensor or mirror port inside." }
+    - { id: b, text: "In large zones, encryption between the systems is not possible", why: "Encryption depends on the systems and not on the size of the zone.", tempting: "Many large internal zones are in fact not encrypted.", when: "It would fit very old devices that support no encryption at all." }
     - { id: c, text: "An attacker who gets into such a zone can reach everything in it", correct: true, why: "Without further checks, the first stolen computer opens all the others." }
-    - { id: d, text: "Large zones are forbidden by law in most countries", why: "There is no such law in general.", tempting: "Rules demand separation in some sectors.", when: "Right in no case." }
+    - { id: d, text: "Large zones make it impossible to give each user an account", why: "Accounts are independent of zones. The problem is what an account or a device can reach.", tempting: "Both topics belong to access control.", when: "It would fit a system without a central directory of users." }
   explanation: "\"Inside\" is not a proof. Smaller zones and a check at each access reduce what a single mistake can do. This is what is meant by reducing the threat scope."
   clues: ["implicit trust"]
   misconception: zt-location-trust
@@ -218,10 +218,10 @@
   seconds: 70
   stem: "An employee reports at 9 a.m. that she lost her badge yesterday evening. What does security do FIRST?"
   choices:
-    - { id: a, text: "Print a second badge with the same number, so that she can work", why: "The lost one would stay valid.", tempting: "She needs to get in.", when: "Right in no case." }
+    - { id: a, text: "Print a new badge for her, and block the old one at the end of the day", why: "The lost badge opens doors until the evening.", tempting: "She has to work, so a new badge seems urgent.", when: "A new badge comes after the old one has been blocked." }
     - { id: b, text: "Block the badge, and then check the door log since yesterday evening", correct: true, why: "Whoever finds it can no longer use it, and the log shows whether somebody already has." }
-    - { id: c, text: "Wait until the evening, because badges are often found again", why: "Until then, a stranger could walk through the building.", tempting: "It is often in a jacket.", when: "Right in no case." }
-    - { id: d, text: "Give her the master badge of the guard for this day", why: "It opens far more than she may enter.", tempting: "It works at once.", when: "Right in no case." }
+    - { id: c, text: "Ask her to look for it at home first, and wait for her answer until noon", why: "A finder could use the badge during all these hours.", tempting: "Lost things often turn up again, and a new badge costs money.", when: "It fits for a key ring without any access rights." }
+    - { id: d, text: "Search the camera pictures of the last day for the place where she lost it", why: "It takes hours, and the badge stays valid during this time.", tempting: "The pictures could show who picked it up.", when: "It fits later, if the door log shows a strange use of the badge." }
   explanation: "A badge is something you have, so losing it has to be reported quickly. A PIN in addition makes a found badge worthless. Praise the report, otherwise the next one comes too late."
   clues: ["lost", "yesterday evening"]
   misconception: accounting-vs-authorization
@@ -268,8 +268,8 @@
   choices:
     - { id: a, text: "An attacker cannot get from there into the real network", correct: true, why: "Otherwise the bait becomes a bridge." }
     - { id: b, text: "The honeypot contains real customer data, so that it looks genuine", why: "Then a success of the attacker would be a real leak.", tempting: "Genuine data is more convincing.", when: "Right in no case." }
-    - { id: c, text: "All the employees know its name and its address", why: "Then it creates false alarms, and insiders are warned.", tempting: "Openness is good.", when: "Right in no case." }
-    - { id: d, text: "The honeypot blocks every attack against the company", why: "It observes and does not protect other systems.", tempting: "It belongs to security.", when: "Right in no case." }
+    - { id: c, text: "All the administrators can log in to it with their usual accounts", why: "An attacker on the honeypot could then record these logins.", tempting: "Administrators have to look after the system somehow.", when: "It fits production servers, and a honeypot needs separate accounts." }
+    - { id: d, text: "The honeypot runs the same patches as the production servers", why: "A honeypot may be weaker on purpose. What counts is that it is isolated.", tempting: "Keeping systems up to date is almost always right.", when: "It fits every production system and the host on which the honeypot runs." }
   explanation: "Honeypots deliver knowledge and early warnings, no protection. Use an isolated zone, invented data, limited outgoing connections and close monitoring. Every contact is suspicious, because nobody has any business there."
   clues: ["must be guaranteed"]
   misconception: honeypot-prevents

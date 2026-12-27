@@ -7,10 +7,10 @@
   scenario: "```\nplaybook \"malware on client\"\n1 restore client from image\n2 isolate client\n3 collect evidence\n4 identify the malware\n```"
   stem: "What is wrong with this order?"
   choices:
-    - { id: a, text: "The malware must be identified before anything else is done", why: "Meanwhile, it could spread. Isolation is quick and does no harm.", tempting: "Knowledge helps with every step.", when: "Right in no case as the very first step." }
-    - { id: b, text: "The evidence must be collected last, after the restore", why: "After the restore, there is none left.", tempting: "Users want to work again.", when: "Right in no case." }
+    - { id: a, text: "The malware has to be identified before the client is isolated", why: "Isolation should come quickly. The name can follow later.", tempting: "Whoever knows the malware can react better.", when: "It fits a message that is still doubtful." }
+    - { id: b, text: "The evidence has to be collected before the client is isolated", why: "It would continue to spread in the meantime.", tempting: "Evidence does disappear quickly.", when: "It fits a case in which the connection itself is the evidence and is being observed on purpose." }
     - { id: c, text: "The restore comes first and destroys the evidence", correct: true, why: "Isolate, collect, identify, and only then clean and restore." }
-    - { id: d, text: "Nothing, as long as all four steps are carried out", why: "The order decides what is lost.", tempting: "All the necessary steps are there.", when: "Right in no case." }
+    - { id: d, text: "The restore has to be done on a new device", why: "A new device is not necessary, if the old one is reinstalled.", tempting: "Some malware does survive a reinstallation.", when: "It fits malware in the firmware." }
   explanation: "Memory aid: contain, analyze, eradicate, recover. Playbooks are often written by people who want to get the user back to work quickly. Test them with a case and with the forensics team."
   clues: ["order", "1 restore"]
   misconception: contain-before-eradicate

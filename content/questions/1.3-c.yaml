@@ -8,8 +8,8 @@
   choices:
     - { id: a, text: "A second administrator who types the line", why: "Two people would have made the same mistake.", tempting: "Four eyes see more.", when: "Right against typing errors." }
     - { id: b, text: "A change request in which others examine the effects", correct: true, why: "Somebody from the telephone team would have recognized the port." }
-    - { id: c, text: "A faster firewall that processes rules more quickly", why: "The rule itself was wrong, and not the speed.", tempting: "Firewalls influence phones.", when: "Right in no case." }
-    - { id: d, text: "A longer lunch break, so that nobody makes phone calls", why: "The phones would have failed afterwards.", tempting: "Fewer people would have noticed.", when: "Right in no case." }
+    - { id: c, text: "A backup of the firewall configuration made before the change", why: "It makes going back quicker, but it does not show the connection with the phones.", tempting: "A backup is part of every good change.", when: "It is the right step for restoring the old state quickly." }
+    - { id: d, text: "A review of the firewall log on the next morning", why: "The log would explain the failure only after it had happened.", tempting: "The log really contains the blocked connections of the phones.", when: "It is the right step for finding the cause afterwards." }
   explanation: "The length of a change says nothing about its effect. A short request with purpose, effect, test, way back and time takes ten minutes. Without it, a branch without phones takes hours."
   clues: ["only one line"]
   misconception: approval-vs-testing
@@ -38,8 +38,8 @@
   seconds: 80
   stem: "Which question belongs to the impact analysis of a change?"
   choices:
-    - { id: a, text: "Who gets the praise if the change is successful?", why: "It has nothing to do with the consequences.", tempting: "Projects have winners.", when: "Right in no case." }
-    - { id: b, text: "What color will the new user interface have?", why: "This is only a question of design.", tempting: "Users notice it first.", when: "Right in no case." }
+    - { id: a, text: "Which department pays for the working hours of the change?", why: "It is a matter of the budget and says nothing about effects.", tempting: "Costs are part of many change requests.", when: "It fits the approval of a budget for a project." }
+    - { id: b, text: "Which engineer wrote the last version of the script?", why: "The author does not show what else depends on the system.", tempting: "It could be useful to ask this person for details.", when: "It fits when the script has to be explained or repaired." }
     - { id: c, text: "How many changes did the team make last year?", why: "It is only a figure for a report.", tempting: "Experience is useful.", when: "Right for the evaluation of the process." }
     - { id: d, text: "Which systems and people will be affected if it goes wrong?", correct: true, why: "The analysis looks at the consequences before anything is changed." }
   explanation: "Ask: who uses it, what depends on it, what happens in the worst case, how long would that last? The answers decide on the test, the time and the approval."
@@ -56,7 +56,7 @@
   stem: "After the update, production fails. What was wrong with the test?"
   choices:
     - { id: a, text: "The test environment did not resemble production", correct: true, why: "Different version, different load: \"OK\" was true only for the laboratory." }
-    - { id: b, text: "The test should have been left out, because it brought nothing", why: "Without it, even fewer mistakes would be found.", tempting: "It did not prevent the failure.", when: "Right in no case." }
+    - { id: b, text: "The test should have been carried out by another person", why: "Another person would have received the same result in the same environment.", tempting: "A second person often notices more.", when: "It fits if the tester had overlooked an error message." }
     - { id: c, text: "The test took place before the change and not after it", why: "Before is exactly the right moment.", tempting: "The failure came afterwards.", when: "Right in no case." }
     - { id: d, text: "The result should have been written in more words", why: "The length of the text does not find a mistake.", tempting: "\"OK\" says very little.", when: "Right as a hint that details were missing." }
   explanation: "A test result needs its conditions: versions, amount of data, number of users, who tested. Where production cannot be copied, roll out in small groups, and watch each one."
@@ -89,9 +89,9 @@
   stem: "Which maintenance window is BEST for a risky update?"
   choices:
     - { id: a, text: "Sunday, 02:00 to 04:00", why: "The visitors are fewest, but help is available only by phone.", tempting: "35 is the smallest number.", when: "Right for a harmless change." }
-    - { id: b, text: "Saturday, 20:00 to 22:00", why: "This is the busiest time of the week.", tempting: "Many visitors would test the update.", when: "Right in no case." }
+    - { id: b, text: "Saturday, 02:00 to 04:00", why: "At the weekend, staff is available only by phone, which is not enough for a risky update.", tempting: "Few visitors are expected at this hour.", when: "It fits a small change that can be undone by phone." }
     - { id: c, text: "Tuesday, 02:00 to 04:00", correct: true, why: "Few visitors, and the whole team is available for help." }
-    - { id: d, text: "Friday, 16:00 to 18:00", why: "Mistakes would be noticed on the weekend, without the team.", tempting: "The working week ends then.", when: "Right in no case for a risky update." }
+    - { id: d, text: "Friday, 16:00 to 18:00", why: "Visitors are active in the afternoon, and a late problem would run into the weekend.", tempting: "Staff is still present on Friday afternoon.", when: "It fits a harmless change without an interruption." }
   explanation: "Two conditions: few users and enough helpers. The night before a normal working day is often better than the weekend, because a mistake can still be repaired with everybody at work."
   clues: ["risky", "Staff available"]
   misconception: emergency-skips-process
@@ -140,7 +140,7 @@
     - { id: a, text: "He restarts it, because nobody can be disturbed at night", why: "The limit applies at night as well.", tempting: "He wants to finish.", when: "Right in no case." }
     - { id: b, text: "He calls the responsible person and waits for a decision", correct: true, why: "Somebody has written down the limit for a reason that he may not know." }
     - { id: c, text: "He restarts it, and writes it into the report the next day", why: "The damage could already be done.", tempting: "Honesty is good.", when: "Right in no case." }
-    - { id: d, text: "He goes home, and leaves the system in its present state", why: "Then the shop could stay closed in the morning.", tempting: "He breaks no rule.", when: "Right in no case." }
+    - { id: d, text: "He asks the night guard to confirm the restart in the visitors' book", why: "A witness has no authority to change the approved plan.", tempting: "Two people seem to decide more safely than one.", when: "It would fit if the plan named this person as responsible." }
   explanation: "Restricted activities mark a border. If the plan no longer fits, there are two ways: the backout plan, or a new decision by the person in charge. Both need a phone number in the plan."
   clues: ["Do not restart"]
   misconception: emergency-skips-process
@@ -171,8 +171,8 @@
   stem: "What was forgotten, and what is a good solution?"
   choices:
     - { id: a, text: "The web shop depended on the printer: switch TLS 1.0 on again for everybody", why: "This would weaken all the connections because of one printer.", tempting: "Everything worked before.", when: "Right for a few hours, as a backout." }
-    - { id: b, text: "The printer is broken: open a ticket with the manufacturer of the web shop", why: "It works, and only cannot speak the newer version.", tempting: "The printer is offline.", when: "Right in no case." }
-    - { id: c, text: "Nothing was forgotten: somebody else will notice the missing labels", why: "Somebody will notice, when no parcel can be sent.", tempting: "Printers fail often.", when: "Right in no case." }
+    - { id: b, text: "The printer has no current certificate: install a new certificate on LP-3", why: "The handshake fails at the version of TLS, before a certificate could help.", tempting: "Certificates are a frequent reason for failed TLS connections.", when: "It fits when the log reports an expired certificate." }
+    - { id: c, text: "Nothing was forgotten: the printer has to be restarted after such a change", why: "A restart does not add support for a newer version to firmware from 2011.", tempting: "A restart solves many problems with printers.", when: "It fits a device that supports the new version and only keeps an old connection." }
     - { id: d, text: "An old device depended on the old version: connect it through a separate, protected way", correct: true, why: "The gateway stays secure, and the printer gets a special solution with an end date." }
   explanation: "Before switching something off, measure who still uses it: the gateway's log shows the versions of all the clients. Legacy devices are the most frequent surprise in changes."
   clues: ["supports TLS 1.0 only"]
@@ -189,7 +189,7 @@
     - { id: a, text: "As a part of the change, before it is closed", correct: true, why: "During the next incident, people will rely on this diagram." }
     - { id: b, text: "At the end of the year, together with all the other changes", why: "Until then, everybody works with a wrong map.", tempting: "It saves a lot of time.", when: "Right in no case." }
     - { id: c, text: "As soon as somebody notices that it is wrong", why: "This is usually in the middle of an incident.", tempting: "Then it is certainly necessary.", when: "Right in no case." }
-    - { id: d, text: "Never, because the administrators know the network", why: "People forget, go on vacation and leave the company.", tempting: "They do know it today.", when: "Right in no case." }
+    - { id: d, text: "Before the change starts, so that the plan and the diagram agree", why: "If the change fails, the diagram would show a state that does not exist.", tempting: "The new state is known from the plan.", when: "A draft of the new diagram can be attached to the plan at this time." }
   explanation: "Make documentation a condition for closing the ticket. Diagram, address list, monitoring, backup, firewall rules, emergency plan: a short checklist is enough."
   clues: ["successful", "When"]
   misconception: docs-after-the-fact
@@ -205,7 +205,7 @@
     - { id: a, text: "What did the configuration look like last night?", why: "A nightly backup also shows this.", tempting: "Both keep old states.", when: "Right in no case as a difference." }
     - { id: b, text: "Who changed line 88, when, and for what reason?", correct: true, why: "Every change is stored with a name, a time and a comment." }
     - { id: c, text: "Does the firewall have enough memory at the moment?", why: "This is a question for monitoring.", tempting: "It concerns the same device.", when: "Right for a monitoring system." }
-    - { id: d, text: "Will the next change work without a mistake?", why: "Nobody can guarantee this in advance.", tempting: "Reviews reduce mistakes.", when: "Right in no case." }
+    - { id: d, text: "Which connections did the firewall block last night?", why: "This is written in the log of the firewall, not in its configuration.", tempting: "Both questions concern the same device.", when: "It is a question for the firewall log or the SIEM." }
   explanation: "Backup: a copy of a moment. Version control: a story with reasons. It allows reviews before the change and a precise way back to one line. You still need a backup of the version control system."
   clues: ["NOT", "nightly backup"]
   misconception: version-control-vs-backup
@@ -221,7 +221,7 @@
     - { id: a, text: "No approval, no test, no record, because there is no time for them", why: "Then nobody knows tomorrow what was changed, and mistakes hit everybody.", tempting: "Speed is important.", when: "Right in no case." }
     - { id: b, text: "The normal process with a meeting of the change board in nine days", why: "The attackers would have nine days.", tempting: "It is the correct process for normal changes.", when: "Right for changes without time pressure." }
     - { id: c, text: "Quick approval by a named person, a short test, a way back, and the full record afterwards", correct: true, why: "The steps are shortened and not skipped." }
-    - { id: d, text: "The patch is installed by each user on his own as he likes", why: "Many would forget it, and nobody would know who.", tempting: "Many hands work fast.", when: "Right in no case." }
+    - { id: d, text: "Each administrator patches the systems he knows, and reports it at the next meeting", why: "Nobody coordinates the work, and forgotten systems remain open.", tempting: "It is fast, and the people know their systems.", when: "It fits standard changes that have been approved in advance." }
   explanation: "Plan the emergency before it happens: who may approve at night, what is the minimum test, where is it recorded? In the days afterwards, the board looks at it and learns from it."
   clues: ["tonight", "emergency change"]
   misconception: emergency-skips-process

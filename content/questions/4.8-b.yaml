@@ -7,9 +7,9 @@
   stem: "09:10 The SIEM reports a login from two countries. 09:25 An analyst confirms that the second one was not the employee. Which steps are these?"
   choices:
     - { id: a, text: "Detection, then analysis", correct: true, why: "First something is noticed, and then it is clarified what it is." }
-    - { id: b, text: "Analysis, then detection", why: "Something must be noticed before it can be examined.", tempting: "Both belong to the beginning.", when: "Right in no case." }
+    - { id: b, text: "Analysis, then containment", why: "The report by the SIEM is the detection, and nothing has been stopped yet.", tempting: "An analyst appears in the second step.", when: "It fits 09:25, followed by locking the account." }
     - { id: c, text: "Containment, then recovery", why: "Nothing has been stopped or restored yet.", tempting: "These steps follow later.", when: "Right after blocking the account." }
-    - { id: d, text: "Preparation, then lessons learned", why: "These are the beginning and the end of the whole process.", tempting: "Both belong to the list.", when: "Right in no case here." }
+    - { id: d, text: "Preparation, then detection", why: "The rule in the SIEM was preparation, but its message is already the detection.", tempting: "Somebody had to set up the SIEM before.", when: "It fits writing the rule and then its first message." }
   explanation: "The next step is containment: end sessions, block the account. In reality, analysis continues all the time, because each finding shows where else something has to be contained."
   clues: ["reports", "confirms"]
   misconception: contain-before-eradicate
@@ -22,10 +22,10 @@
   seconds: 90
   stem: "In an incident, the team cannot open the emergency plan, because it is on the encrypted file server. What belongs in the preparation?"
   choices:
-    - { id: a, text: "A second copy on the same server", why: "It would be encrypted in the same way.", tempting: "Two copies sound safe.", when: "Right in no case." }
+    - { id: a, text: "A second copy on another encrypted server in the same network", why: "An attack on the network can hit both servers.", tempting: "Two copies seem to be a reserve.", when: "It fits the failure of a single server." }
     - { id: b, text: "A copy outside the network, also on paper", correct: true, why: "It must be readable when nothing else works." }
     - { id: c, text: "A more beautiful layout", why: "It does not change where the plan is.", tempting: "Clear plans are read more.", when: "Right as a small addition." }
-    - { id: d, text: "A longer plan", why: "It would be just as unreadable on this day.", tempting: "Details help beginners.", when: "Right in no case here." }
+    - { id: d, text: "The password of the file server in the wallets of all the team members", why: "The server itself was encrypted by the attack, and a password on paper gets lost.", tempting: "Access is what is missing.", when: "It fits a sealed emergency password in a safe." }
   explanation: "The same applies to telephone numbers, access data for emergencies, and network plans. Test it: pull the plug of the file server in an exercise, and ask for the plan."
   clues: ["on the encrypted file server"]
   misconception: recovery-is-end
@@ -71,9 +71,9 @@
   stem: "After an attack, 30 systems must be brought back. Which procedure is BEST?"
   choices:
     - { id: a, text: "By importance, closely monitored", correct: true, why: "The most important services run first, and a return of the attacker is noticed." }
-    - { id: b, text: "All at the same moment", why: "Problems could not be assigned, and an attacker would find everything at once.", tempting: "It seems fastest.", when: "Right in no case." }
-    - { id: c, text: "In alphabetical order", why: "The canteen's system would come before the order system.", tempting: "It is easy to follow.", when: "Right in no case." }
-    - { id: d, text: "Only after every report has been written", why: "The company cannot wait for weeks.", tempting: "Documentation is important.", when: "Right in no case." }
+    - { id: b, text: "All at once, so that the interruption is short", why: "Nobody could observe 30 systems at the same time, and dependencies would be ignored.", tempting: "Every hour costs money.", when: "It fits a few independent systems of the same importance." }
+    - { id: c, text: "The easiest ones first, so that quick successes are visible", why: "The important systems would have to wait for the easy ones.", tempting: "Early successes motivate the team.", when: "It fits systems of the same importance." }
+    - { id: d, text: "In the order in which they were attacked", why: "The time of the attack says nothing about the importance.", tempting: "The report shows this order.", when: "It fits the investigation of the course of events." }
   explanation: "The order comes from the business impact analysis, and dependencies count: without login and name service, no application works. For each system: checked, patched, passwords changed, approved."
   clues: ["30 systems", "brought back"]
   misconception: recovery-is-end
@@ -86,9 +86,9 @@
   seconds: 75
   stem: "In the meeting after an incident, the director asks, \"Who is to blame?\" How do you lead the conversation back BEST?"
   choices:
-    - { id: a, text: "\"It was Kevin from the night shift.\"", why: "Next time, nobody would admit anything.", tempting: "It answers the question.", when: "Right in no case." }
+    - { id: a, text: "\"Whoever it was should explain it himself in this meeting.\"", why: "People then hide mistakes in place of reporting them.", tempting: "Those involved know the most details.", when: "It fits a private talk about facts, without blame." }
     - { id: b, text: "\"What made this mistake possible?\"", correct: true, why: "The question leads to measures that work with other people too." }
-    - { id: c, text: "\"Nobody, so we can close the subject.\"", why: "The cause would remain, and it would happen again.", tempting: "It avoids a conflict.", when: "Right in no case." }
+    - { id: c, text: "\"That will be in the report, so we do not have to talk about it.\"", why: "The meeting is meant for exactly this: learning from the event.", tempting: "A report does describe the course of events.", when: "It fits questions about details that somebody can read later." }
     - { id: d, text: "\"The manufacturer, so we do not have to do anything.\"", why: "Your own preparation is part of it too.", tempting: "Manufacturers do make mistakes.", when: "Right in part, but not as an end." }
   explanation: "Good results have a name and a date: \"Second factor for the old access, Priya, until June 15.\" After three months, somebody checks whether it was done."
   clues: ["Who is to blame"]
@@ -135,8 +135,8 @@
   stem: "Who needs which training for incidents?"
   choices:
     - { id: a, text: "Each role what it needs", correct: true, why: "Each role practices what it has to do in an emergency." }
-    - { id: b, text: "Everybody the same technical course", why: "Accountants do not need to examine memory.", tempting: "It seems fair to all.", when: "Right in no case." }
-    - { id: c, text: "Only the security team", why: "Then nobody reports, and nobody decides.", tempting: "They do most of the work.", when: "Right in no case." }
+    - { id: b, text: "Everybody the same exercise once a year", why: "A receptionist and a forensic analyst have different tasks.", tempting: "The same training for all is easy to organize.", when: "It fits the common part: recognizing and reporting." }
+    - { id: c, text: "Only the security team, because it handles incidents", why: "Management, law, press office and all those who report have a role as well.", tempting: "The team does have most of the work.", when: "It fits technical courses, such as securing evidence." }
     - { id: d, text: "Only new employees", why: "Knowledge fades, and attacks change.", tempting: "They have the greatest gaps.", when: "Right as a part." }
   explanation: "The management practices questions such as: do we switch off the shop? Do we pay? When do we inform customers? These decisions are the hardest ones at 4 a.m. if they were never discussed."
   clues: ["who", "which"]
@@ -166,10 +166,10 @@
   seconds: 90
   stem: "A threat hunt lasted three days and found no attacker. But it noticed that 40 servers do not send any logs. How do you assess the hunt?"
   choices:
-    - { id: a, text: "As a failure, because nobody was caught", why: "The aim is knowledge, and not a certain number of attackers.", tempting: "Hunting sounds like prey.", when: "Right in no case." }
-    - { id: b, text: "As proof that nobody is in the network", why: "40 servers could not be examined at all.", tempting: "Nothing was found, after all.", when: "Right in no case." }
+    - { id: a, text: "As a failure, because the assumption was not confirmed", why: "An assumption that is not confirmed is a result, too, and a gap was found.", tempting: "The goal was to find an attacker.", when: "It fits a hunt without any documentation or result." }
+    - { id: b, text: "As a reassurance, because the network is clean", why: "40 servers were not visible at all.", tempting: "Three days without a finding sound good.", when: "It fits only the statement about the systems whose logs were examined." }
     - { id: c, text: "As a success", correct: true, why: "An attacker on these servers would have remained invisible." }
-    - { id: d, text: "As a reason never to hunt again", why: "The result shows the use of such a hunt.", tempting: "It took three days.", when: "Right in no case." }
+    - { id: d, text: "As a reason to hunt only on these 40 servers next time", why: "Without logs, there is hardly anything to search for there.", tempting: "The gap is there.", when: "It fits after the logs have been connected." }
   explanation: "Typical results of hunts: new alert rules, missing data sources, wrong settings, and now and then an attacker. Write down the assumption, the data and the result, so that others can continue."
   clues: ["no attacker", "do not send any logs"]
   misconception: hunting-waits-for-alert
@@ -215,10 +215,10 @@
   scenario: "```\nItem 7 (laptop)\nMay 02 10:15  received by  A. Ruiz     from user, sealed, seal 4471\nMay 02 11:00  stored in    safe 2      by A. Ruiz\nMay 04 09:30  taken by     (blank)\nMay 04 16:10  returned by  M. Osei     seal 4502\n```"
   stem: "What is the problem with this record?"
   choices:
-    - { id: a, text: "It was stored in a safe", why: "This is exactly the right thing.", tempting: "Every step is examined.", when: "Right in no case." }
+    - { id: a, text: "The user handed it over himself", why: "A handover by the user is normal, if it is recorded.", tempting: "The user could have changed something before.", when: "It fits the question what happened before May 2." }
     - { id: b, text: "A gap on May 4", correct: true, why: "Somebody could have changed the laptop unnoticed." }
-    - { id: c, text: "It was sealed too early", why: "The seal protects from the beginning.", tempting: "The seal is mentioned twice.", when: "Right in no case." }
-    - { id: d, text: "The laptop is too old", why: "Its age is not mentioned and not important.", tempting: "Old evidence loses value.", when: "Right in no case." }
+    - { id: c, text: "The seal was put on by A. Ruiz and not by the police", why: "Every authorized person may seal it. Recording it is what matters.", tempting: "Evidence and police seem to belong together.", when: "It fits evidence that the police have taken over." }
+    - { id: d, text: "Two different people had it", why: "Several people are permitted, if each handover is recorded.", tempting: "Fewer hands mean less risk.", when: "It fits only as a hint to keep the chain short." }
   explanation: "In court, this gap can be enough to have the evidence rejected. Every handover needs: who, when, why, from whom, seal number, signature. A comparison of the hash can help to repair it."
   clues: ["(blank)", "4471, 4502"]
   misconception: legal-hold-vs-custody
@@ -231,8 +231,8 @@
   seconds: 90
   stem: "Why does an investigator calculate a hash of the disk before AND after copying, and also of the copy?"
   choices:
-    - { id: a, text: "To encrypt the disk", why: "A hash does not hide anything.", tempting: "Both are cryptography.", when: "Right in no case." }
-    - { id: b, text: "To make copying faster", why: "Calculating even takes extra time.", tempting: "It is done during copying.", when: "Right in no case." }
+    - { id: a, text: "To protect the copy against being read by strangers", why: "A hash does not hide anything.", tempting: "Evidence is confidential.", when: "It fits an encryption of the copy." }
+    - { id: b, text: "To notice bad sectors on the disk", why: "The hash would differ, but this is not the main reason.", tempting: "Damaged disks do cause differences.", when: "It fits the check of the disk's condition." }
     - { id: c, text: "To prove that nothing was changed", correct: true, why: "Three equal values show that original and copy are identical." }
     - { id: d, text: "To find malware", why: "A hash of the entire disk does not show single files.", tempting: "Hashes of files are compared with lists.", when: "Right for hashes of single files." }
   explanation: "Then the original goes into the safe, and all work is done on the copy. At the end, the hash of the copy is calculated again: it proves that the examination did not change anything either."
@@ -264,9 +264,9 @@
   stem: "Which sentence belongs in a forensic report?"
   choices:
     - { id: a, text: "\"At 14:02 UTC, the file x.zip was copied to a USB device with serial number 77A1.\"", correct: true, why: "It is precise, provable and without judgment." }
-    - { id: b, text: "\"The employee evidently wanted to harm the company.\"", why: "Intention cannot be read from a disk.", tempting: "It explains the events.", when: "Right in no case." }
-    - { id: c, text: "\"The computer was used in a strange way.\"", why: "Nobody can check what \"strange\" means.", tempting: "It describes an impression.", when: "Right in no case." }
-    - { id: d, text: "\"I am sure that it was him.\"", why: "A person must not be concluded from an account.", tempting: "Clear statements are demanded.", when: "Right in no case." }
+    - { id: b, text: "\"The employee copied the file in order to harm the company.\"", why: "The intention cannot be read from a computer.", tempting: "It sounds like a clear result.", when: "It fits an assessment by a court." }
+    - { id: c, text: "\"In the afternoon, a file was copied to a USB device.\"", why: "Time, file and device are not named exactly.", tempting: "The sentence is probably true.", when: "It fits a short summary for the management." }
+    - { id: d, text: "\"The user account r.voss copied the file, so Mr. Voss did it.\"", why: "An account is not a person. Somebody else could have used it.", tempting: "The account does belong to him.", when: "It fits if other evidence proves who was sitting at the computer." }
   explanation: "Separate facts, method and interpretation. Name tools with versions, times with the time zone, and also what you did not find. Another expert must be able to reach the same result."
   clues: ["forensic report"]
   misconception: work-on-original

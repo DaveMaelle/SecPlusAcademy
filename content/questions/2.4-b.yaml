@@ -348,9 +348,9 @@
   stem: "Which statement about these two versions is correct?"
   choices:
     - { id: a, text: "Only B keeps input and command separate", correct: true, why: "The database treats the value as data, whatever it contains." }
-    - { id: b, text: "Only A is safe, because it is shorter", why: "The input becomes a part of the command there.", tempting: "Short code often has fewer mistakes.", when: "Right in no case for this comparison." }
+    - { id: b, text: "Only B is slower, because it sends two parameters", why: "The speed hardly differs, and the question is about safety.", tempting: "Two steps seem to cost more time.", when: "It fits a discussion about performance." }
     - { id: c, text: "Both are safe if the server uses HTTPS", why: "Encryption protects the way, and not the database from the input.", tempting: "HTTPS is a must for shops.", when: "Right against listening in." }
-    - { id: d, text: "Both are unsafe, because orders is a table", why: "Reading a table is the purpose of the query.", tempting: "Tables contain sensitive data.", when: "Right in no case." }
+    - { id: d, text: "Both are unsafe as long as request.id is not encrypted", why: "Encryption on the way does not change what the database executes.", tempting: "Input from outside should not be trusted.", when: "It fits data that has to stay secret on its way." }
   explanation: "Version B is called a parameterized query. It is the most reliable protection against SQL injection. Checking input and giving the database account few rights are good second and third layers."
   clues: ["+ request.id", "?", "run(query, request.id)"]
   misconception: csrf-vs-xss
@@ -496,10 +496,10 @@
   scenario: "```\nssl_protocols   TLSv1 TLSv1.1 TLSv1.2 TLSv1.3;\n```\nAn attacker sits between client and server."
   stem: "What can he try with this configuration?"
   choices:
-    - { id: a, text: "Calculate the private key from the list", why: "The list contains only versions.", tempting: "It is about encryption.", when: "Right in no case." }
+    - { id: a, text: "Exchange the certificate for his own without a warning", why: "The browser would warn, because his certificate does not come from a trusted authority.", tempting: "A person in the middle would like to do exactly this.", when: "It fits a device on which his root certificate has been installed." }
     - { id: b, text: "Make both sides agree on an old version", correct: true, why: "The server still accepts TLS 1.0, so a manipulated negotiation can lead there." }
     - { id: c, text: "Find two messages with the same hash", why: "This would be a collision attack on a hash function.", tempting: "It also belongs to cryptographic attacks.", when: "Right for outdated hash functions in signatures." }
-    - { id: d, text: "Read TLS 1.3 connections without effort", why: "TLS 1.3 also protects the negotiation.", tempting: "He is sitting in between.", when: "Right in no case." }
+    - { id: d, text: "Read the keys from the handshake of TLS 1.3", why: "The key is agreed with ephemeral values and does not travel over the line.", tempting: "Everything passes through his hands.", when: "It fits very old methods without protection of the key exchange." }
   explanation: "What is not offered cannot be negotiated. So switch off TLS 1.0 and 1.1. TLS 1.3 also recognizes attempts to push a connection down to an older version."
   clues: ["TLSv1 TLSv1.1", "between client and server"]
   misconception: collision-vs-birthday
@@ -512,10 +512,10 @@
   seconds: 90
   stem: "Why does a hash with 128 bits offer only about 64 bits of security against somebody who searches for ANY two inputs with the same hash?"
   choices:
-    - { id: a, text: "Half of the bits are used for the length", why: "No bits are reserved for the length in the output.", tempting: "64 is half of 128.", when: "Right in no case." }
+    - { id: a, text: "Each hash value is calculated twice", why: "One calculation for each input is enough. The point is the comparison of all of them with each other.", tempting: "\"Half\" suggests that something is done twice.", when: "It fits methods that apply a hash two times on purpose." }
     - { id: b, text: "Computers can calculate only with 64 bits", why: "The word length of a processor does not limit the security.", tempting: "Processors do have 64 bits.", when: "Right for data types in programs." }
     - { id: c, text: "The number of pairs grows quickly", correct: true, why: "The number of possible pairs grows with the square of the number of attempts." }
-    - { id: d, text: "The second half of a hash is always the same", why: "Good hash functions distribute all bits evenly.", tempting: "It would explain the halving.", when: "Right in no case." }
+    - { id: d, text: "Attackers may assume that half of the bits are zero", why: "Such a weakness is not known for a good hash, and it is not needed for this argument.", tempting: "Weak hashes do show patterns.", when: "It fits a broken method with visible patterns." }
   explanation: "This is the birthday paradox: with 23 people, the chance is already over 50% that two have the same birthday. So use hashes with at least 256 bits where collisions matter, for example in signatures."
   clues: ["ANY two inputs", "128 bits, about 64"]
   misconception: collision-vs-birthday
@@ -532,8 +532,8 @@
     - { id: a, text: "Reject common passwords when they are set", correct: true, why: "If nobody uses Winter2026!, the attempt finds nothing." }
     - { id: b, text: "An alert for many accounts with one failure from few sources", correct: true, why: "It looks at all accounts together, and not at each one on its own." }
     - { id: c, text: "Lock accounts after 3 wrong attempts", why: "One attempt an hour never reaches the limit.", tempting: "A stricter limit sounds better.", when: "Right against brute force on one account." }
-    - { id: d, text: "Force everybody to add a number and a character", why: "Winter2026! contains both already.", tempting: "Complexity is a common rule.", when: "Right in no case against this pattern." }
-    - { id: e, text: "Switch off logging for failed logins", why: "The attack would then be invisible.", tempting: "It saves storage.", when: "Right in no case." }
+    - { id: d, text: "Force everybody to change the password every 30 days", why: "People then choose patterns such as Winter2026! and Spring2027!.", tempting: "Regular changes were a common rule for many years.", when: "It fits after a password is known to have been stolen." }
+    - { id: e, text: "Demand at least 8 characters with a number and a character", why: "\"Winter2026!\" fulfills this rule already.", tempting: "It makes trying all combinations harder.", when: "It fits as a minimum against very short passwords." }
   explanation: "Spraying deliberately stays below the lockout limit. The strongest protection is a second factor that is resistant to phishing, because a guessed password is then not enough."
   clues: ["one attempt for each account per hour", "3,000 accounts", "TWO"]
   misconception: brute-vs-spray
@@ -562,10 +562,10 @@
   seconds: 75
   stem: "An engineer has been logged in from the office in Denver since 8:00. At 10:15, the same account starts a second session from a residential connection in Miami. What is the BEST next step?"
   choices:
-    - { id: a, text: "Ignore it, because both cities are in the same country", why: "A stolen account can be used from anywhere.", tempting: "Travel within the country is normal.", when: "Right in no case without checking." }
+    - { id: a, text: "Ignore it, because the second factor was used for both sessions", why: "A factor can be passed on or stolen, for example by a deceptive page.", tempting: "A second factor is strong evidence.", when: "It fits if the engineer has announced that he works remotely." }
     - { id: b, text: "Call the engineer and ask, and end the unknown session if he denies it", correct: true, why: "He can clarify within a minute whether the second session is his." }
-    - { id: c, text: "Delete the account immediately", why: "Evidence and work would be lost, and the reason is still open.", tempting: "It would certainly end both sessions.", when: "Right in no case. Blocking is enough." }
-    - { id: d, text: "Wait for a third session", why: "The attacker would only gain more time.", tempting: "More evidence would make it clearer.", when: "Right in no case with such an indicator." }
+    - { id: c, text: "Block the whole network of the Miami provider", why: "Many customers use it, and the attacker can choose another one.", tempting: "Blocking the source is a common reaction.", when: "It fits an attack that comes from one single address." }
+    - { id: d, text: "Reset the engineer's password during the night, when nobody works", why: "The unknown session would remain open for hours.", tempting: "A reset outside working hours disturbs nobody.", when: "It fits a planned change without a suspicion." }
   explanation: "There are harmless explanations, for example a remote session on a computer at home. But the same account at two places at the same time is one of the best signs of stolen access data."
   clues: ["same account", "second session from Miami"]
   misconception: one-indicator-proof

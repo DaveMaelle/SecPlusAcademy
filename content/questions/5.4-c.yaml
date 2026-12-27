@@ -8,8 +8,8 @@
   choices:
     - { id: a, text: "One page with open requirements, risk, owner and date", correct: true, why: "The management can see what it has to decide, and the details stay available." }
     - { id: b, text: "A 90-page report with additional tables for every department", why: "More pages make reading even less likely.", tempting: "Complete information seems better.", when: "Right for the auditors' files." }
-    - { id: c, text: "A report once every three years instead of every month", why: "Problems would stay unknown for years.", tempting: "Rare reports get more attention.", when: "Right in no case." }
-    - { id: d, text: "A mail saying that everything is fine if nothing serious happened", why: "The management would not learn about growing gaps.", tempting: "It takes no time to read.", when: "Right in no case." }
+    - { id: c, text: "The same report, but only every three months", why: "Nobody would read 60 pages then, either.", tempting: "It reduces the effort.", when: "It fits a report that is read, but changes little." }
+    - { id: d, text: "A short mail: \"93% of the requirements are fulfilled.\"", why: "The number does not say what is open and how dangerous it is.", tempting: "It is short and has a figure.", when: "It fits as the first line of the page." }
   explanation: "Internal reports serve decisions. For each open point: what is missing, what can happen, who takes care of it, until when. Trends over several months say more than a single number."
   clues: ["reads none of it", "management"]
   misconception: internal-vs-external-reporting
@@ -24,8 +24,8 @@
   choices:
     - { id: a, text: "Which newspaper should be the first to receive the story", why: "The press has no right to the first information.", tempting: "The public will learn about it.", when: "Right later, when a public statement is planned." }
     - { id: b, text: "Which laws and contracts set a deadline for whom", correct: true, why: "Some periods are only hours or days, and they are already running." }
-    - { id: c, text: "Which employee caused the breach and how to punish him", why: "This does not influence any deadline.", tempting: "Somebody has made a mistake.", when: "Right in no case." }
-    - { id: d, text: "Which figures can be left out of the report to look better", why: "Misleading an authority makes everything worse.", tempting: "The reputation is in danger.", when: "Right in no case." }
+    - { id: c, text: "Which system was the starting point of the breach", why: "It is important for the technical work, but the deadline for reports is already running.", tempting: "The cause belongs in the report.", when: "It fits the investigation that runs at the same time." }
+    - { id: d, text: "Which wording sounds least dangerous", why: "The content has to be correct. The deadline comes first.", tempting: "Statements do need care.", when: "It fits the later work on a press release, as long as it stays truthful." }
   explanation: "Keep a table ready before anything happens: authority, customers, insurer, card brands, affected persons, with deadline and contact for each. On a Friday evening, nobody wants to look for contracts."
   clues: ["FIRST", "external reports"]
   misconception: internal-vs-external-reporting
@@ -71,9 +71,9 @@
   stem: "A service provider reports an incident to its customer after nine days. The contract says 24 hours. No law was broken. What can follow?"
   choices:
     - { id: a, text: "Penalty, termination and claims by the customer", correct: true, why: "The contract itself was broken, and it contains the consequences." }
-    - { id: b, text: "Nothing, because no law was broken", why: "A contract binds without any special law.", tempting: "Laws are the best known duties.", when: "Right in no case." }
-    - { id: c, text: "A prison sentence for the provider's service desk", why: "A late report under a contract is not a crime of the service desk.", tempting: "The incident was serious.", when: "Right in no case." }
-    - { id: d, text: "The loss of the provider's domain name", why: "There is no connection between the contract and the domain.", tempting: "It would hurt the provider.", when: "Right in no case." }
+    - { id: b, text: "A fine by the data protection authority", why: "It needs a breach of a law, and here no law was broken.", tempting: "Late reports often lead to fines.", when: "It fits if a law had demanded the report." }
+    - { id: c, text: "A criminal case against the management", why: "Breaking a contract is usually not a crime.", tempting: "A serious breach sounds like a crime.", when: "It fits hiding a crime on purpose." }
+    - { id: d, text: "The loss of the right to accept credit cards", why: "It would follow from a contract with a bank or a card brand.", tempting: "It is also a consequence of a contract.", when: "It fits a violation of PCI DSS." }
   explanation: "Non-compliance also concerns contracts. Consequences can be a reduced price, a penalty, claims for damage, or the end of the contract. Many providers lose more through this than through fines."
   clues: ["The contract says 24 hours", "No law was broken"]
   misconception: fines-only
@@ -86,10 +86,10 @@
   seconds: 70
   stem: "What distinguishes a sanction from a fine?"
   choices:
-    - { id: a, text: "A sanction is always smaller and less serious than a fine", why: "Restrictions can cost much more than the fine.", tempting: "The fine shows an amount.", when: "Right in no case." }
+    - { id: a, text: "A sanction is a warning, and a fine is a punishment", why: "A sanction can have a much stronger effect than a fine.", tempting: "A warning is often the first step.", when: "It fits the difference between a warning and a fine." }
     - { id: b, text: "A sanction restricts what the company may do, and a fine takes money", correct: true, why: "Examples are a ban on new customers or years of supervision." }
-    - { id: c, text: "A sanction applies only to countries, and a fine only to companies", why: "Authorities also impose sanctions on companies.", tempting: "Sanctions against countries are in the news.", when: "Right in no case." }
-    - { id: d, text: "A sanction is imposed by customers, and a fine by employees", why: "Neither group can impose them. Authorities do.", tempting: "Somebody has to impose them.", when: "Right in no case." }
+    - { id: c, text: "A sanction is imposed by a court, and a fine by a customer", why: "Fines are imposed by authorities or courts.", tempting: "Contracts do contain penalties for customers.", when: "It fits a contractual penalty." }
+    - { id: d, text: "A sanction applies to people, and a fine applies to companies", why: "Both can affect people as well as companies.", tempting: "Large fines for companies are in the news.", when: "It fits single examples." }
   explanation: "In questions, look at the effect. An amount is a fine. A ban, a condition or an order is a sanction. If the right to work in the profession is taken away, it is the loss of a license."
   clues: ["distinguishes"]
   misconception: fines-only
@@ -138,8 +138,8 @@
   choices:
     - { id: a, text: "Missing due care, because the known gap was left open", correct: true, why: "A reasonable company acts on what it knows within a suitable time." }
     - { id: b, text: "Missing due diligence, because no scan was carried out", why: "The scan did take place. This is why the company knew about the gap.", tempting: "The gap was not handled.", when: "Right if nobody had ever looked." }
-    - { id: c, text: "Missing training of the employees who work with the server", why: "The training was exemplary according to the case.", tempting: "People cause many incidents.", when: "Right in no case." }
-    - { id: d, text: "No accusation, because the other areas were exemplary", why: "One known and ignored gap is enough.", tempting: "Good work elsewhere counts as well.", when: "Right in no case." }
+    - { id: c, text: "Missing segregation of duties, because one team was responsible for everything", why: "Nothing in the question speaks of it.", tempting: "It is a frequent finding.", when: "It fits a person who orders and approves payments." }
+    - { id: d, text: "Missing risk transfer, because there was no insurance", why: "Insurance is not a duty here, and it would not have closed the gap.", tempting: "Insurance pays for some damages.", when: "It fits a question about the treatment of risks." }
   explanation: "Knowing and not acting is worse than not knowing. Every finding needs a decision: correct it, protect it differently, or accept the risk in writing with a reason. An open finding without a decision is evidence against you."
   clues: ["knew", "January", "June"]
   misconception: due-care-vs-diligence
@@ -152,10 +152,10 @@
   seconds: 70
   stem: "You want to be able to prove that an employee knew the rule about private cloud storage. What is BEST?"
   choices:
-    - { id: a, text: "A sentence about it in the minutes of a management meeting", why: "The employee never sees these minutes.", tempting: "It is in writing.", when: "Right in no case." }
+    - { id: a, text: "An email to all the employees with the policy attached", why: "It proves that it was sent, but not that somebody read it.", tempting: "It has a date and names everybody.", when: "It fits as the announcement of a new version." }
     - { id: b, text: "A signed acknowledgement with version and date, after a short training", correct: true, why: "It shows which text he received, when, and that it was explained." }
     - { id: c, text: "A poster next to the coffee machine in every building", why: "Nobody can prove who has read it.", tempting: "Everybody passes by.", when: "Right as a reminder in addition." }
-    - { id: d, text: "The assumption that everybody knows such a rule anyway", why: "Assumptions do not help in a dispute.", tempting: "The rule seems obvious.", when: "Right in no case." }
+    - { id: d, text: "The fact that the policy is on the intranet", why: "It shows that it was available.", tempting: "Employees have to know the rules.", when: "It fits a general notice without special importance." }
   explanation: "Acknowledgement answers \"did he know?\", and it needs a version and a date, because rules change. It does not prove that he understood. For this, add a few questions or an example from his work."
   clues: ["prove", "knew"]
   misconception: attestation-is-reading
@@ -185,9 +185,9 @@
   seconds: 70
   stem: "Why does a company monitor its compliance itself, although an external auditor comes every year?"
   choices:
-    - { id: a, text: "The external auditor is allowed to examine only the internal reports", why: "He examines systems, records and people as well.", tempting: "He asks for the reports first.", when: "Right in no case." }
+    - { id: a, text: "The external auditor needs somebody who prepares his report", why: "He collects his own evidence and writes his report himself.", tempting: "Preparation does make his work easier.", when: "It fits a side effect." }
     - { id: b, text: "Internal monitoring makes the external audit unnecessary", why: "Customers and authorities want an independent view.", tempting: "The company knows its systems better.", when: "Right where no external audit is prescribed." }
-    - { id: c, text: "Internal monitoring is cheaper, because it needs no staff", why: "Somebody has to do it, with time or with tools.", tempting: "The people are already employed.", when: "Right in no case." }
+    - { id: c, text: "Internal monitoring replaces the training of the employees", why: "Training is a separate measure.", tempting: "Both serve compliance.", when: "It fits no program; both are needed." }
     - { id: d, text: "It finds deviations between the audits and can correct them at once", correct: true, why: "Eleven months without looking are enough for many gaps." }
   explanation: "External audits are a picture, and internal monitoring is a film. Both belong together: one gives independence, the other gives speed. Whoever looks only once a year cleans up only once a year."
   clues: ["every year", "itself"]
@@ -203,8 +203,8 @@
   stem: "What is wrong with the 100%?"
   choices:
     - { id: a, text: "43 laptops are not included in the check", correct: true, why: "They are in the inventory, and nobody knows whether they are encrypted." }
-    - { id: b, text: "Disk encryption cannot be checked automatically", why: "This is one of the easiest checks to automate.", tempting: "It concerns a setting deep in the system.", when: "Right in no case." }
-    - { id: c, text: "100% is impossible for any security check", why: "It is possible for a clear setting on the examined devices.", tempting: "Perfect numbers arouse suspicion.", when: "Right in no case." }
+    - { id: b, text: "The check looks only at whether the encryption is active, and not at the method", why: "It is a reasonable question, but it does not explain the difference between 612 and 655.", tempting: "The method does matter.", when: "It fits a standard that demands a certain method." }
+    - { id: c, text: "The value should be rounded down to 99%", why: "Rounding does not make it more honest. The 43 devices are missing.", tempting: "100% looks suspicious.", when: "It fits no correct report." }
     - { id: d, text: "The inventory contains 43 devices too many for certain", why: "Perhaps, but nobody has checked it yet.", tempting: "Old devices often remain on lists.", when: "Right if the 43 have demonstrably been disposed of." }
   explanation: "Automation answers only for what it sees. Always compare the number of examined devices with the inventory. The missing ones are often exactly those that have been unattended for months."
   clues: ["612", "655"]
@@ -219,9 +219,9 @@
   scenario: "In a hotel, guest Mara Lindqvist gives her passport to the receptionist. The hotel stores a copy with a cloud provider."
   stem: "Who is who?"
   choices:
-    - { id: a, text: "The receptionist is the data subject, the hotel the processor, the provider the controller", why: "The passport is not about the receptionist, and the hotel makes the decisions.", tempting: "All three terms are used.", when: "Right in no case." }
+    - { id: a, text: "The guest is the data subject, the provider the controller, the hotel the processor", why: "The hotel decides why the copy is stored.", tempting: "The first one is right.", when: "It fits if the hotel worked on behalf of the provider." }
     - { id: b, text: "The guest is the data subject, the hotel the controller, the provider the processor", correct: true, why: "The data is about her, the hotel decides on the purpose, and the provider stores it on its behalf." }
-    - { id: c, text: "The hotel is the data subject, the guest the controller, the provider the owner of the data", why: "A company is not a data subject, and the guest does not decide on the hotel's storage.", tempting: "The guest hands over the data.", when: "Right in no case." }
+    - { id: c, text: "The receptionist is the data subject, the hotel the controller, the provider the processor", why: "The data on the passport is about the guest.", tempting: "The last two are right.", when: "It fits the receptionist's own personnel file." }
     - { id: d, text: "The provider is the controller, because the copy is stored on its servers and disks", why: "Storage does not decide. The purpose does.", tempting: "It has the data physically.", when: "Right if the provider used the data for its own purposes." }
   explanation: "Three questions help: Who is it about? Who decides why it is stored? Who works on the order of the other? The place of the server does not matter for these roles."
   clues: ["passport", "stores a copy"]
@@ -235,10 +235,10 @@
   seconds: 70
   stem: "A customer writes: \"Which data do you have about me? Please send me a copy.\" The request looks genuine. What is the right order?"
   choices:
-    - { id: a, text: "Send everything at once and check the identity afterwards", why: "The data would be with a stranger before anybody noticed.", tempting: "Quick service is friendly.", when: "Right in no case." }
+    - { id: a, text: "Collect the data, send it, and then check the identity", why: "The data could have gone to a stranger.", tempting: "Speed is appreciated by customers.", when: "It fits no request for personal data." }
     - { id: b, text: "Delete all the data and confirm the deletion to the customer", why: "She asked for a copy, and not for a deletion.", tempting: "Without data, there is no problem.", when: "Right after a justified request for deletion." }
     - { id: c, text: "Check the identity, collect the data, answer within the legal period", correct: true, why: "Without a check, a stranger could receive the data by means of such a request." }
-    - { id: d, text: "Wait until she asks a second time, since many requests are jokes", why: "The period begins with the first request.", tempting: "It saves work and time.", when: "Right in no case." }
+    - { id: d, text: "Ask for the reason, check it, and answer afterwards", why: "A reason is usually not required for access to one's own data.", tempting: "A reason would explain the request.", when: "It fits a request that has to be justified by law." }
   explanation: "Rights of data subjects include access, correction and deletion. Each request needs a check of identity that fits the risk, a date, and an answer. A data inventory turns this into minutes instead of weeks."
   clues: ["Which data", "right order"]
   misconception: forgotten-is-absolute
@@ -252,8 +252,8 @@
   stem: "A customer demands the deletion of her data. The shop deletes the account, but must keep invoices for several years by tax law. What is the correct answer to her?"
   choices:
     - { id: a, text: "Everything is deleted, because her right stands above every other law", why: "Legal duties to keep records limit the right.", tempting: "Her request is justified.", when: "Right if no duty to keep records existed." }
-    - { id: b, text: "Nothing is deleted, because the invoices must be kept anyway", why: "The duty covers only the invoices, and not the account or the advertising profile.", tempting: "One part must stay.", when: "Right in no case." }
-    - { id: c, text: "The invoices are kept, and she is not told about it", why: "Hiding it breaks the duty to inform her.", tempting: "She might complain.", when: "Right in no case." }
+    - { id: b, text: "The account stays blocked until the invoices may be deleted, too", why: "The account data is no longer needed, so it has to be deleted now.", tempting: "Deleting everything together would be simple.", when: "It fits data that is necessary for the invoices." }
+    - { id: c, text: "The invoices are deleted, and only their amounts are kept", why: "Tax law often demands the whole invoice.", tempting: "It reduces the personal data.", when: "It fits statistics about sales." }
     - { id: d, text: "The account is deleted, and invoices are kept for the legal period only", correct: true, why: "The right has limits, and she is told about the limit and the reason." }
   explanation: "Deletion is decided for each kind of data: which purpose, which duty, which period. Kept records get blocked for every other use and are deleted at the end of the period. Tell the person openly."
   clues: ["invoices", "tax law"]
@@ -268,8 +268,8 @@
   stem: "A person was deleted from the customer database a year ago. Today, she receives an advertising letter from the company. What is the MOST likely cause?"
   choices:
     - { id: a, text: "A copy of her data in another system was not deleted", correct: true, why: "Marketing lists, exports and providers often keep their own copies." }
-    - { id: b, text: "The deletion in the database expires automatically after one year", why: "Deleted records do not come back by themselves.", tempting: "A year has passed.", when: "Right in no case." }
-    - { id: c, text: "The post office stored her address and wrote to her", why: "The letter comes from the company.", tempting: "It delivers the letters.", when: "Right in no case." }
+    - { id: b, text: "The deletion was not confirmed by the customer", why: "A deletion works without a confirmation.", tempting: "Confirmations are usual in many processes.", when: "It fits a request that was never carried out." }
+    - { id: c, text: "The letter was sent before the deletion", why: "A letter does not take a year.", tempting: "Delays do happen in the mail.", when: "It fits a letter that arrives a few days after the deletion." }
     - { id: d, text: "She has registered again without noticing it", why: "This is possible, but much less likely than a forgotten copy.", tempting: "It would explain the letter.", when: "Right if a new account with a recent date exists." }
   explanation: "Deletion must reach all the copies: other systems, exports, providers, and backups when they are restored. An inventory of data flows shows where they are. A small list of deleted ids helps after a restore."
   clues: ["deleted", "advertising letter"]
@@ -316,9 +316,9 @@
   seconds: 80
   stem: "A payroll provider wants to use its customers' salary data for a study about wages, which it will sell. What does this change?"
   choices:
-    - { id: a, text: "Nothing, because the data is already stored on its own servers", why: "Storage gives no right to use it for other purposes.", tempting: "It has the data in the building.", when: "Right in no case." }
-    - { id: b, text: "The customers become processors of the payroll provider", why: "They still decide about their own payroll.", tempting: "The roles do change somehow.", when: "Right in no case." }
-    - { id: c, text: "The employees lose their rights, because the study is scientific", why: "Their rights remain, whatever the purpose is called.", tempting: "Science enjoys certain freedoms.", when: "Right in no case." }
+    - { id: a, text: "Nothing, if the names are removed before the sale", why: "Even then, the processing for the study has a purpose of its own, and salaries can often be assigned to a person.", tempting: "Removing names lowers the risk.", when: "It fits data that can really no longer be assigned to anybody, if the customers permit it." }
+    - { id: b, text: "It becomes a joint owner of the customers' data", why: "Processing data for others does not give any ownership.", tempting: "It has the data on its servers.", when: "It fits no payroll contract without a special agreement." }
+    - { id: c, text: "It remains the processor, because the data came from the customers", why: "The purpose decides. Here, it has chosen the purpose itself.", tempting: "The origin of the data stays the same.", when: "It fits calculating the salaries." }
     - { id: d, text: "It would become a controller for this use and needs its own legal basis", correct: true, why: "Whoever decides on a new purpose is no longer only following orders." }
   explanation: "A processor acts only on instructions. A new purpose of its own turns it into a controller, with all the duties. Usually, the contract forbids this, and only really anonymous data could change the answer."
   clues: ["study", "sell"]
@@ -333,9 +333,9 @@
   stem: "Which clause belongs in a contract between a controller and a processor?"
   choices:
     - { id: a, text: "\"The provider processes data only on documented instructions.\"", correct: true, why: "This is the core of the relationship between the two." }
-    - { id: b, text: "\"The provider decides freely what the data is used for.\"", why: "Then it would be a controller itself.", tempting: "It gives flexibility.", when: "Right in no case." }
-    - { id: c, text: "\"The customer gives up all the rights of the persons affected.\"", why: "Nobody can give up other people's rights.", tempting: "It would simplify the work.", when: "Right in no case." }
-    - { id: d, text: "\"The provider does not have to report any incidents.\"", why: "The controller needs the report to keep its own deadlines.", tempting: "Reports cause effort.", when: "Right in no case." }
+    - { id: b, text: "\"The provider may use the data to improve its other products.\"", why: "It would be a purpose of its own.", tempting: "Many providers ask for this.", when: "It fits data without any relation to people." }
+    - { id: c, text: "\"The provider informs the customer about incidents once a year.\"", why: "The controller often has to report within days.", tempting: "Regular information sounds orderly.", when: "It fits a yearly summary, in addition to immediate reports." }
+    - { id: d, text: "\"The provider may use any subcontractor without notice.\"", why: "The controller has to know who has the data, and must be able to object.", tempting: "It gives the provider flexibility.", when: "It fits subcontractors without any access to the data." }
   explanation: "Such contracts contain: instructions, purpose, kinds of data, security, subcontractors, help with requests, reports of incidents, and deletion or return at the end. Without them, both sides are exposed."
   clues: ["clause", "processor"]
   misconception: processor-has-no-duties
@@ -350,8 +350,8 @@
   choices:
     - { id: a, text: "The administrator who creates the nightly backups", why: "He carries out rules and does not make them.", tempting: "He works with the database every day.", when: "Right for the technical implementation." }
     - { id: b, text: "The data owner in the business", correct: true, why: "He is responsible for the meaning, the quality and the use of the data." }
-    - { id: c, text: "The cloud provider on whose servers the database runs", why: "It stores the data and does not know its meaning.", tempting: "It has the technical control.", when: "Right in no case." }
-    - { id: d, text: "Whichever department changes the database first", why: "Then three different rules would exist.", tempting: "Everybody uses it.", when: "Right in no case." }
+    - { id: c, text: "The data protection officer", why: "He advises and monitors, but does not decide about the business.", tempting: "He is responsible for personal data.", when: "It fits a question about whether the use is lawful." }
+    - { id: d, text: "The three departments, each for its own entries", why: "The same record would then follow three different rules.", tempting: "All three use it.", when: "It fits three separate databases." }
   explanation: "Without an owner, everybody uses the data and nobody cares for it. The owner comes from the business side. He decides on classification, access and period, and IT implements this as the custodian."
   clues: ["Who has to decide"]
   misconception: processor-has-no-duties
@@ -364,10 +364,10 @@
   seconds: 90
   stem: "A US company with a US server lets a team in a third country view records of customers from the EU. The files never leave the server. What applies?"
   choices:
-    - { id: a, text: "Nothing applies, because the files remain on the server in the USA", why: "The place of storage is only one part of the question.", tempting: "No file is copied.", when: "Right in no case." }
-    - { id: b, text: "Only the law of the third country applies to the records", why: "The customers keep the protection of their own law.", tempting: "The team sits there.", when: "Right in no case." }
+    - { id: a, text: "Nothing applies, because looking is not copying", why: "The view alone gives access to personal data from another country.", tempting: "No copy is made.", when: "It fits data without any relation to people." }
+    - { id: b, text: "Only US law applies, because the server is in the USA", why: "The people from the EU remain protected by the GDPR.", tempting: "The place of the server matters for access by authorities.", when: "It fits records of US customers." }
     - { id: c, text: "Viewing from abroad can count as a transfer and needs a legal basis", correct: true, why: "For the law, access from a country matters, and not only the place of the disk." }
-    - { id: d, text: "The encryption of the connection replaces every legal question", why: "Encryption is a security measure and not a permission.", tempting: "The data is protected on its way.", when: "Right in no case." }
+    - { id: d, text: "It is enough that the connection is encrypted", why: "Encryption protects the way, but the team still sees the data.", tempting: "It is one of the necessary measures.", when: "It fits as an additional protection." }
   explanation: "International access raises legal questions: where the persons live, where the company sits, from where the data is seen. Technicians should name such access, and lawyers should clarify it before the first login."
   clues: ["view", "third country", "customers from the EU"]
   misconception: privacy-equals-security
@@ -397,9 +397,9 @@
   stem: "What is the difference between privacy and security?"
   choices:
     - { id: a, text: "Privacy asks whether data may be used, and security protects it from unauthorized access", correct: true, why: "Perfectly protected data can still be used in a way that is not allowed." }
-    - { id: b, text: "Privacy concerns companies, and security concerns only private persons and their homes", why: "Both concern companies and persons.", tempting: "Privacy contains the word private.", when: "Right in no case." }
-    - { id: c, text: "There is none, since encrypted data automatically fulfills every privacy law that exists", why: "Encryption does not give a purpose or a consent.", tempting: "Encryption is important for both.", when: "Right in no case." }
-    - { id: d, text: "Security is prescribed by law, and privacy is only a recommendation by experts", why: "Privacy laws are binding and can be expensive.", tempting: "Security has many standards.", when: "Right in no case." }
+    - { id: b, text: "Privacy is about paper, and security is about computers", why: "Both concern paper and computers.", tempting: "Security is often connected with technology.", when: "It fits no definition, only single examples." }
+    - { id: c, text: "Privacy is a part of security that deals with encryption", why: "Encryption is a tool of security. Privacy asks about purpose and permission.", tempting: "Encryption helps to keep data private.", when: "It fits the term confidentiality better." }
+    - { id: d, text: "Privacy is the task of the law department, and security is the task of IT", why: "Both need several departments.", tempting: "Both departments are important for them.", when: "It fits the organization of a single company." }
   explanation: "You need security for privacy, but it is not enough. Example: a shop protects its customers' data perfectly and sells it to advertisers without asking. Secure, and still a violation of privacy."
   clues: ["difference"]
   misconception: privacy-equals-security

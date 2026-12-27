@@ -8,8 +8,8 @@
   choices:
     - { id: a, text: "A fourth unannounced attack with the same methods", why: "The result would be the same again.", tempting: "Repetition trains.", when: "Right after the detection has been improved." }
     - { id: b, text: "A joint exercise that repeats each step with the defenders", correct: true, why: "The defenders learn from the attackers what to look for." }
-    - { id: c, text: "A prize for the red team, and an end of the exercises", why: "The gap in the detection would remain.", tempting: "The team was successful.", when: "Right in no case." }
-    - { id: d, text: "A dismissal of the blue team, because it has noticed nothing", why: "New people would lack the same knowledge and tools.", tempting: "It missed three attacks.", when: "Right in no case." }
+    - { id: c, text: "A new target for the red team", why: "It would show a further gap, but the old ones would still not be noticed.", tempting: "Variety keeps exercises interesting.", when: "It fits after the defenders recognize the steps so far." }
+    - { id: d, text: "A report to the board with a comparison to other companies", why: "A comparison does not teach anybody to recognize the steps.", tempting: "The board has to know the result.", when: "It fits as information, in addition to the exercise." }
   explanation: "The aim of a red team is not to win, but to make the defense better. The purple exercise produces new rules, closed gaps and a common language. After that, the unannounced attack is worthwhile again."
   clues: ["unnoticed for the third time"]
   misconception: red-vs-blue
@@ -22,10 +22,10 @@
   seconds: 60
   stem: "Which sentence describes internal and external audits correctly?"
   choices:
-    - { id: a, text: "Internal audits are always wrong, and external ones are always right", why: "Both kinds can overlook something.", tempting: "Outsiders seem more reliable.", when: "Right in no case." }
-    - { id: b, text: "Internal audits examine only money, and external ones examine only computers", why: "Both can examine every subject.", tempting: "Audits began with finances.", when: "Right in no case." }
+    - { id: a, text: "Internal audits are voluntary, and external ones are required by law", why: "Internal audits can be required as well, and many external ones are ordered voluntarily.", tempting: "Laws often demand external auditors.", when: "It fits single laws only." }
+    - { id: b, text: "Internal audits examine processes, and external ones examine technology", why: "Both kinds can examine processes as well as technology.", tempting: "Pentests are often done by outside companies.", when: "It fits two particular orders." }
     - { id: c, text: "Internal audits know the company better, and external ones are more independent", correct: true, why: "Both strengths are needed, so companies use both." }
-    - { id: d, text: "Internal audits are carried out by customers, and external ones by employees", why: "Neither half of this sentence is right.", tempting: "Customers do ask for audits.", when: "Right in no case." }
+    - { id: d, text: "Internal audits have no value for customers, and external ones replace them", why: "Customers trust external ones more, but internal ones find problems early.", tempting: "Customers usually ask for external reports.", when: "It fits only the question what is shown to customers." }
   explanation: "Internal: often, cheap, with knowledge, less independent. External: rare, expensive, with an outside view, accepted by third parties. Regulatory: prescribed by law, by or for an authority."
   clues: ["internal and external"]
   misconception: self-assessment-independent
@@ -38,9 +38,9 @@
   seconds: 70
   stem: "A supplier writes: \"We hereby confirm, signed by our managing director, that all the data of your project was deleted on May 4.\" What is this, and what gives it more weight?"
   choices:
-    - { id: a, text: "A penetration test; a second tester makes it stronger", why: "Nobody has attacked a system here.", tempting: "A statement about security is made.", when: "Right in no case." }
-    - { id: b, text: "A risk register; more entries make it stronger", why: "No list of risks is mentioned.", tempting: "Dates and responsible people are named.", when: "Right in no case." }
-    - { id: c, text: "A service level agreement; a higher percentage makes it stronger", why: "No service value was promised.", tempting: "It comes from a supplier.", when: "Right in no case." }
+    - { id: a, text: "A certificate of destruction; a photo of the server makes it stronger", why: "A certificate of destruction concerns data carriers. Here, a managing director confirms a deletion.", tempting: "Both confirm that data is gone.", when: "It fits 40 shredded disks with serial numbers." }
+    - { id: b, text: "A third-party audit report; a longer period makes it stronger", why: "The supplier speaks about himself, and no neutral auditor is involved.", tempting: "It is signed and formal.", when: "It fits a report by an audit firm." }
+    - { id: c, text: "A service level agreement; a higher value makes it stronger", why: "It would promise a service in the future.", tempting: "Both are signed by the supplier.", when: "It fits a promise such as \"99.9% a month\"." }
     - { id: d, text: "An attestation; evidence such as a deletion log makes it stronger", correct: true, why: "The signature takes responsibility, and the evidence makes it checkable." }
   explanation: "For the deletion of data, ask for: what, where, how, when, copies and backups included. A false attestation has legal consequences, and this is exactly its value."
   clues: ["hereby confirm", "signed"]

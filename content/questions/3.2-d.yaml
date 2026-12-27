@@ -8,8 +8,8 @@
   choices:
     - { id: a, text: "Directly in front of the web servers", correct: true, why: "It has to see the requests to the application before the application does." }
     - { id: b, text: "Between the office computers and the internet", why: "There, it would see the employees' surfing and not the attacks on the shop.", tempting: "A firewall often stands there.", when: "Right for a next-generation firewall or proxy." }
-    - { id: c, text: "Behind the database, at the end of the line", why: "Requests would reach the application first.", tempting: "The data is worth protecting.", when: "Right in no case." }
-    - { id: d, text: "On the laptop of the web designer", why: "No visitor's request passes there.", tempting: "He knows the application.", when: "Right in no case." }
+    - { id: c, text: "Between the web servers and the database", why: "There, it would see database commands and no web requests.", tempting: "The database holds the valuable data.", when: "It fits a database firewall." }
+    - { id: d, text: "Between the load balancer and the internet line of the office", why: "The office line is used by employees who surf.", tempting: "A firewall often stands there.", when: "It fits a next-generation firewall for the office." }
   explanation: "The encryption has to end at the WAF or before it, because otherwise it sees nothing. Plan at the same time: who reads its log, and who adapts the rules when the application changes?"
   clues: ["Where does it belong"]
   misconception: waf-vs-ngfw
@@ -41,9 +41,9 @@
   stem: "What was the consequence of the setting between 09:14 and 11:40?"
   choices:
     - { id: a, text: "All the connections were cut for more than two hours", why: "The second line says that the traffic continued.", tempting: "The device was in the middle.", when: "Right with fail-closed." }
-    - { id: b, text: "The IPS examined the traffic more slowly than usual", why: "Its process had crashed at 09:14.", tempting: "It is still in the way.", when: "Right in no case." }
+    - { id: b, text: "The traffic was stored and examined after the restart", why: "Such a device does not store the traffic of two hours.", tempting: "A copy for later would be useful.", when: "It fits a system for packet capture." }
     - { id: c, text: "The connections worked, but nobody examined them", correct: true, why: "Fail-open keeps the way open when the device cannot do its work." }
-    - { id: d, text: "The traffic went around the building over mobile phones", why: "Nothing in the log speaks of this.", tempting: "There are backup lines.", when: "Right in no case." }
+    - { id: d, text: "The second IPS took over the examination", why: "The log names no second device, and the traffic simply continued.", tempting: "High availability is usual for important devices.", when: "It fits a pair of devices with failover." }
   explanation: "Fail-open is a decision for availability, and it needs an alarm: two and a half hours without protection should not go unnoticed. Afterwards, examine the traffic of this period with other logs."
   clues: ["fail-open", "traffic continues"]
   misconception: fail-open-vs-closed
@@ -56,9 +56,9 @@
   seconds: 70
   stem: "A reverse proxy and a load balancer both stand in front of web servers. What is the MAIN task of each?"
   choices:
-    - { id: a, text: "The proxy stores backups, and the load balancer encrypts the disks of the servers", why: "Neither of them has anything to do with disks.", tempting: "Both protect servers.", when: "Right in no case." }
-    - { id: b, text: "The proxy filters the employees' surfing, and the load balancer checks passwords", why: "The first one describes a forward proxy.", tempting: "Proxies filter.", when: "Right in no case for these two devices." }
-    - { id: c, text: "The proxy is only for email, and the load balancer is only for telephone calls", why: "Both work with web traffic here.", tempting: "Such special devices exist.", when: "Right in no case." }
+    - { id: a, text: "The proxy encrypts the traffic, and the load balancer decrypts it", why: "Either of them can end TLS. It is not what distinguishes them.", tempting: "Both often handle certificates.", when: "It fits a description of TLS offloading." }
+    - { id: b, text: "The proxy filters the employees' surfing, and the load balancer limits their bandwidth", why: "This would be a forward proxy and traffic shaping.", tempting: "The word \"proxy\" is used for both directions.", when: "It fits devices for the traffic from the office." }
+    - { id: c, text: "The proxy checks passwords, and the load balancer checks certificates", why: "Logins can be checked in front of the servers, but it is not their main task.", tempting: "Both stand at the entrance.", when: "It fits a gateway with a login page." }
     - { id: d, text: "The proxy answers on behalf of the servers, and the load balancer distributes requests", correct: true, why: "Many products can do both, but the tasks are different." }
   explanation: "Reverse proxy: hides servers, ends encryption, stores answers, filters. Load balancer: health checks, distribution, failover. For exam questions, look for the verb: \"distributes\" or \"stands in for\"."
   clues: ["MAIN task"]
@@ -73,9 +73,9 @@
   stem: "A visitor unplugs a printer and connects his laptop to the socket. Port security knows the printer's hardware address, and the laptop pretends to have the same one. What would have stopped him?"
   choices:
     - { id: a, text: "802.1X with a certificate in the printer", correct: true, why: "A hardware address can be copied, but not the private key." }
-    - { id: b, text: "A second port security rule for the same address", why: "The address is right, because he has copied it.", tempting: "Two rules seem stronger.", when: "Right in no case." }
-    - { id: c, text: "A longer network cable for the printer", why: "He would have unplugged it as well.", tempting: "The printer would stand somewhere else.", when: "Right in no case." }
-    - { id: d, text: "A different color for the printer's socket", why: "Colors do not check anybody's identity.", tempting: "Employees would notice it.", when: "Right in no case." }
+    - { id: b, text: "A limit of one address for each port", why: "The laptop shows only one address, and it is the right one.", tempting: "Limits do help against switches that somebody has brought along.", when: "It fits several devices behind one socket." }
+    - { id: c, text: "A fixed IP address for the printer", why: "The laptop can use the same IP address.", tempting: "Fixed addresses are usual for printers.", when: "It fits finding the printer reliably." }
+    - { id: d, text: "A longer waiting time before the port is enabled", why: "The laptop would only have to wait.", tempting: "Time limits make some attacks harder.", when: "It fits the protection against repeated attempts." }
   explanation: "Addresses are names and no proof. For devices without 802.1X: own segment, only the necessary connections, and an alarm when a \"printer\" suddenly behaves like a laptop."
   clues: ["pretends to have the same one"]
   misconception: active-vs-passive-device
@@ -91,8 +91,8 @@
   choices:
     - { id: a, text: "The port number and the protocol", why: "Both lines are the same in this respect.", tempting: "The port is written in both lines.", when: "Right for a layer 4 firewall." }
     - { id: b, text: "The application and the user", correct: true, why: "Both lines have the same port and different results." }
-    - { id: c, text: "The length of the network cable", why: "No firewall measures this for its rules.", tempting: "It concerns the network.", when: "Right in no case." }
-    - { id: d, text: "The price of the application", why: "The price is unknown to the network.", tempting: "Some applications cost money.", when: "Right in no case." }
+    - { id: c, text: "The country and the internet provider", why: "The lines show no such information.", tempting: "Some devices do filter by country.", when: "It fits entries with a field for the location." }
+    - { id: d, text: "The time and the amount of data", why: "Neither one appears as a reason in these lines.", tempting: "Unusual amounts are a sign of data theft.", when: "It fits an alert by behavior analysis." }
   explanation: "Next-generation firewalls connect with the directory and recognize applications by their behavior. Rules can then be written the way people speak: \"Sales may use X, nobody may use Y.\""
   clues: ["same port", "deny", "allow"]
   misconception: waf-vs-ngfw
@@ -108,8 +108,8 @@
   choices:
     - { id: a, text: "A second factor at the login", correct: true, why: "A stolen password alone is then no longer enough." }
     - { id: b, text: "A check whether the laptop is managed and up to date", correct: true, why: "Infected or unknown devices stay outside." }
-    - { id: c, text: "A longer name for the VPN server", why: "The name does not protect anything.", tempting: "Long passwords help.", when: "Right in no case." }
-    - { id: d, text: "Printing the login data on the back of the laptop", why: "A thief would have everything in one hand.", tempting: "Nobody forgets it this way.", when: "Right in no case." }
+    - { id: c, text: "A higher speed for managed laptops", why: "It is pleasant for the users and does not change security.", tempting: "Preferring certain devices sounds like a check.", when: "It fits a question about quality of service." }
+    - { id: d, text: "A pool of addresses that changes every week", why: "An attacker with a valid login gets an address as well.", tempting: "Changing addresses seem hard to attack.", when: "It fits privacy in public networks." }
   explanation: "Add a third one: limits on the targets. VPN devices themselves are popular targets, too, because they stand on the internet. So install their updates first of all."
   clues: ["TWO"]
   misconception: vpn-makes-trusted
@@ -123,8 +123,8 @@
   scenario: "```\nIPSec policy    mode: transport    protocol: ESP\nSite A gateway <-> Site B gateway, traffic of hosts behind the gateways\n```"
   stem: "Two networks are to be connected through their gateways. What is wrong with this policy?"
   choices:
-    - { id: a, text: "It needs AH in place of ESP", why: "AH does not encrypt anything at all.", tempting: "AH belongs to IPSec as well.", when: "Right in no case for secret data." }
-    - { id: b, text: "It needs a wireless connection between the sites", why: "IPSec works over every IP connection.", tempting: "Sites can be connected by radio.", when: "Right in no case." }
+    - { id: a, text: "It needs AH in addition, because ESP does not check integrity", why: "ESP can check integrity as well.", tempting: "AH stands for authentication.", when: "It fits an old setup of ESP without integrity protection." }
+    - { id: b, text: "It needs a certificate from a public authority", why: "Two own gateways can use an own authority or a strong shared key.", tempting: "Certificates are the better choice in large networks.", when: "It fits a public website." }
     - { id: c, text: "Nothing, because both modes do exactly the same", why: "In transport mode, the original header stays outside.", tempting: "Both encrypt the content.", when: "Right for a connection directly between two hosts." }
     - { id: d, text: "It needs tunnel mode", correct: true, why: "The packets of the hosts must be packed completely, with new outer addresses." }
   explanation: "Transport: host to host, the original addresses stay visible. Tunnel: gateway to gateway, everything is packed. \"Site-to-site\" nearly always means tunnel mode."
@@ -142,8 +142,8 @@
   choices:
     - { id: a, text: "Close it, and use a VPN with a second factor", correct: true, why: "Attackers then no longer find a login page." }
     - { id: b, text: "Unlock the 14 accounts, and wait for the next day", why: "The attack goes on in the meantime.", tempting: "The colleagues want to work.", when: "Right after the access has been closed." }
-    - { id: c, text: "Use port 3390 in place of 3389 from tomorrow on", why: "Scanners find the new port within hours.", tempting: "The attempts would stop for a moment.", when: "Right in no case." }
-    - { id: d, text: "Double the number of permitted attempts for each account", why: "The attackers would have more guesses.", tempting: "Fewer accounts would be locked.", when: "Right in no case." }
+    - { id: c, text: "Use port 3390, and block addresses with more than ten attempts", why: "The service stays on the internet, and attackers change their addresses.", tempting: "Both reduce the number of attempts.", when: "It fits as a short transition until the VPN is ready." }
+    - { id: d, text: "Lock accounts for a day after three attempts", why: "Attackers would lock the administrators out on purpose.", tempting: "A lockout does stop guessing.", when: "It fits with a short time and only as an addition." }
   explanation: "Remote desktop on the internet is one of the most frequent ways in for ransomware. Until the change: limit the source addresses. Then check whether one of the 61,000 attempts was successful."
   clues: ["open to the internet", "61,000"]
   misconception: jump-vs-proxy
@@ -156,10 +156,10 @@
   seconds: 70
   stem: "A chain of clinics replaces its rented lines with SD-WAN over ordinary internet lines. What must be guaranteed for security?"
   choices:
-    - { id: a, text: "All the locations use the same internet provider", why: "Different providers even increase the availability.", tempting: "One contract is simple.", when: "Right in no case as a condition for security." }
+    - { id: a, text: "All the locations use devices of the same series", why: "It makes maintenance easier, but it does not protect the data on the way.", tempting: "One manufacturer makes planning simple.", when: "It fits a question about operating costs." }
     - { id: b, text: "The traffic is encrypted on every line", correct: true, why: "Ordinary internet lines are open to strangers on the way." }
-    - { id: c, text: "The locations send their data only at night", why: "Encryption and not the time protects the data.", tempting: "At night, there is less traffic.", when: "Right in no case." }
-    - { id: d, text: "The central controller is reachable for everybody", why: "It steers all the locations and needs the best protection.", tempting: "All the locations need it.", when: "Right in no case." }
+    - { id: c, text: "The locations have a fixed public address", why: "It can make the setup easier and has nothing to do with confidentiality.", tempting: "Fixed addresses are usual for rented lines.", when: "It fits rules in a partner's firewall." }
+    - { id: d, text: "The central controller can be reached from every location without a login", why: "Whoever controls the controller controls all the lines.", tempting: "The locations do need contact with it.", when: "It fits with the opposite: only after a strong login." }
   explanation: "SD-WAN decides which line carries what. Check three things: encryption, protection of the controller, and what happens when a location goes to the internet directly, because the central filter is then missing."
   clues: ["ordinary internet lines"]
   misconception: sdwan-vs-sase
@@ -173,9 +173,9 @@
   stem: "A manager wants to buy a new detection system for $90,000. The company's existing system has been sending alerts to a mailbox that nobody has read for a year. What is the BEST advice?"
   choices:
     - { id: a, text: "Buy the new system, because newer systems find more", why: "More unread alerts do not stop anybody.", tempting: "New products are better.", when: "Right as soon as somebody evaluates them." }
-    - { id: b, text: "Switch off the old system, since nobody needs it", why: "Then not even the evidence would be left.", tempting: "It causes only costs.", when: "Right in no case." }
+    - { id: b, text: "Forward the alerts of the old system to all the employees", why: "Nobody would feel responsible, and nobody would know what to do.", tempting: "More readers seem to notice more.", when: "It fits an alert that everybody has to know, such as a fire." }
     - { id: c, text: "First organize who reacts to the alerts", correct: true, why: "A second system would only fill a second mailbox." }
-    - { id: d, text: "Buy two systems, so that one checks the other", why: "The gap is in the reaction and not in the technology.", tempting: "Two see more than one.", when: "Right in no case." }
+    - { id: d, text: "Let the old system block, so that nobody has to read alerts", why: "Wrong alarms would then stop legitimate traffic without anybody knowing it.", tempting: "Blocking replaces manual work.", when: "It fits after the rules have been adjusted and observed." }
   explanation: "Controls consist of technology, people and process. Before you buy something, ask what the present ones are doing. Often the cheapest improvement is to use what already exists."
   clues: ["nobody has read"]
   misconception: vpn-makes-trusted
@@ -189,8 +189,8 @@
   stem: "Why is a passive sensor often the first choice in a power plant?"
   choices:
     - { id: a, text: "It stops every attack before it reaches a machine", why: "A passive sensor reports and stops nothing.", tempting: "Protection is important there.", when: "Right for an inline IPS, with its own risks." }
-    - { id: b, text: "It needs no electricity and no maintenance", why: "Every sensor needs both of these.", tempting: "Passive sounds like doing nothing.", when: "Right in no case." }
-    - { id: c, text: "It is prescribed by law for each power plant in the world", why: "There is no worldwide law of this kind.", tempting: "Power plants are regulated strictly.", when: "Right in no case." }
+    - { id: b, text: "It recognizes more attacks than an inline device", why: "Both can use the same rules. The difference is in the effect on the traffic.", tempting: "More time for analysis suggests better results.", when: "It fits a comparison between two manufacturers." }
+    - { id: c, text: "It encrypts the commands of the control system", why: "A sensor changes nothing in the traffic.", tempting: "Old control protocols do lack encryption.", when: "It fits a gateway with a VPN." }
     - { id: d, text: "It cannot disturb the control of the plant, even if it fails", correct: true, why: "It only listens to a copy of the traffic." }
   explanation: "In plants, nothing may stand in the way of the control commands. The price: somebody has to react to the alarm. Passive sensors also learn which devices exist, without asking a single one."
   clues: ["passive", "power plant"]
@@ -206,9 +206,9 @@
   stem: "What is the MOST important message of this comparison?"
   choices:
     - { id: a, text: "The attack surface grows faster than the company controls it", correct: true, why: "Eleven services have no known owner, and seven have gaps." }
-    - { id: b, text: "The company has become more successful, so nothing has to be done", why: "Growth explains the number and does not make it safe.", tempting: "More services mean more business.", when: "Right in no case." }
+    - { id: b, text: "The company should reduce the number of scans", why: "The scan only shows the development.", tempting: "Fewer scans lead to fewer findings.", when: "It fits scans that disturb the operation." }
     - { id: c, text: "The scanner has become better, so the figures are worthless", why: "Even then, the seven gaps really exist.", tempting: "Newer scanners find more.", when: "Right as a small reservation." }
-    - { id: d, text: "The number of gaps is lower than the number of services, so all is well", why: "One single gap can be enough for an attacker.", tempting: "7 is smaller than 29.", when: "Right in no case." }
+    - { id: d, text: "The number of services with a known owner has risen, so control has improved", why: "The share has fallen from all 12 of 12 to 18 of 29.", tempting: "18 is more than 12.", when: "It fits if the number of services had stayed the same." }
   explanation: "Three figures make a good report: how many doors, how many weak ones, how many without an owner. The first step is an owner for each of the eleven, and then switch off or correct."
   clues: ["12", "29", "owner known"]
   misconception: vpn-makes-trusted
@@ -221,10 +221,10 @@
   seconds: 80
   stem: "A new IPS is to stand in front of the order system. In which mode does it start?"
   choices:
-    - { id: a, text: "In blocking mode with all the rules that the manufacturer offers", why: "Many rules do not fit this system.", tempting: "The protection would be complete.", when: "Right in no case at the beginning." }
+    - { id: a, text: "In blocking mode, but only for the most dangerous rules", why: "Even one of these rules can stop orders by mistake if it has never been observed.", tempting: "Few rules mean few wrong alarms.", when: "It is the usual second step after a time in detection mode." }
     - { id: b, text: "In detection mode, until its false alarms are known", correct: true, why: "Otherwise, it could block genuine orders on the first day." }
-    - { id: c, text: "Switched off, until the first attack has been noticed", why: "Without it, nobody would notice the attack.", tempting: "It cannot disturb anything.", when: "Right in no case." }
-    - { id: d, text: "In blocking mode, but only at night", why: "Attackers come during the day as well, and orders at night, too.", tempting: "Fewer customers would be affected.", when: "Right in no case." }
+    - { id: c, text: "In detection mode for one single day", why: "One day does not show the orders at the end of the month or in the season.", tempting: "The first part is right.", when: "It fits a system whose traffic is the same every day." }
+    - { id: d, text: "In blocking mode, but only at night", why: "Automatic orders arrive at night as well, and the risk of wrong alarms remains.", tempting: "At night, fewer customers are affected.", when: "It fits a maintenance window for tests." }
   explanation: "Learn, tune, switch on in groups: first the rules that are certain, later the others. Agree on a date for the change, because otherwise the device stays in detection mode forever."
   clues: ["order system"]
   misconception: inline-vs-tap
@@ -238,10 +238,10 @@
   scenario: "```\nclient: verify_server_certificate = false     # \"certificate errors annoyed users\"\n```"
   stem: "What does this setting of a VPN client mean?"
   choices:
-    - { id: a, text: "The connection is no longer encrypted", why: "It is encrypted, but perhaps for the wrong person.", tempting: "Certificates belong to TLS.", when: "Right in no case." }
-    - { id: b, text: "The users no longer need a password", why: "The setting concerns the server and not the users.", tempting: "Fewer questions appear.", when: "Right in no case." }
+    - { id: a, text: "The connection uses a weaker encryption", why: "It is still encrypted, but nobody knows with whom.", tempting: "A switched-off check suggests weaker protection.", when: "It fits a setting that permits old ciphers." }
+    - { id: b, text: "The server no longer checks the certificate of the user", why: "The setting concerns the certificate of the server.", tempting: "Certificates can be used on both sides.", when: "It fits a setting on the server for client certificates." }
     - { id: c, text: "It also connects to a forged server", correct: true, why: "Without the check, nobody knows who is at the other end of the tunnel." }
-    - { id: d, text: "The server no longer accepts any client", why: "The server does not notice the setting.", tempting: "Something is switched off.", when: "Right in no case." }
+    - { id: d, text: "Error messages are only hidden, and the check goes on", why: "The value \"false\" switches off the check itself.", tempting: "The comment speaks of annoying messages.", when: "It fits a setting that only limits notifications." }
   explanation: "Encryption without a check of the identity protects against listeners and not against a person in the middle. Correct the cause of the errors: a valid certificate with the right name, distributed centrally."
   clues: ["verify_server_certificate = false"]
   misconception: transport-vs-tunnel
@@ -254,9 +254,9 @@
   seconds: 70
   stem: "For which company does SASE bring the MOST?"
   choices:
-    - { id: a, text: "One with a single office, and all its servers in the basement", why: "The way to the cloud and back would be a detour.", tempting: "It needs protection as well.", when: "Right in no case as the best example." }
-    - { id: b, text: "One without any internet connection", why: "SASE is a service that is reached over the internet.", tempting: "It would not be attacked.", when: "Right in no case." }
-    - { id: c, text: "One that forbids every kind of encryption", why: "Protection without encryption is not possible here.", tempting: "Nobody could hide anything.", when: "Right in no case." }
+    - { id: a, text: "One with a single office and its own data center in the same building", why: "Its traffic hardly leaves the building, so checks in the cloud would be a detour.", tempting: "It also needs a firewall and a filter.", when: "It fits a UTM device or a next-generation firewall." }
+    - { id: b, text: "One whose plant network must have no connection to the outside", why: "SASE is a cloud service, so it needs the internet.", tempting: "High security needs seem to demand a modern solution.", when: "It fits an air gap." }
+    - { id: c, text: "One that wants to operate every device itself", why: "SASE is a service of a provider.", tempting: "Control over the devices is a valid requirement.", when: "It fits devices of its own in each location." }
     - { id: d, text: "One with people on the road and applications in the cloud", correct: true, why: "Protection from the cloud follows the people and saves the detour through the office." }
   explanation: "In the past, all the traffic went to the data center, because the firewall stood there. If people and applications are both outside, the check belongs in between. The company then depends strongly on one provider."
   clues: ["on the road", "in the cloud"]

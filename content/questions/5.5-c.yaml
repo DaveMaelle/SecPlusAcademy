@@ -42,8 +42,8 @@
   choices:
     - { id: a, text: "The request to intranet-test at 10:15", correct: true, why: "The browser contacted a server of the client, which writes the access into its log." }
     - { id: b, text: "Reading the job offers at 09:10", why: "They are on a job portal, and the client's systems do not notice the reader.", tempting: "It concerns the client.", when: "Right if the page is hosted by the client itself." }
-    - { id: c, text: "The search in the certificate logs at 09:40", why: "These logs belong to third parties and are open to everyone.", tempting: "The client's domain is in the search.", when: "Right in no case." }
-    - { id: d, text: "Looking at the photos at 10:30", why: "They were uploaded by visitors to a different company's site.", tempting: "They show the client's building.", when: "Right in no case." }
+    - { id: c, text: "Searching the certificate logs at 09:40", why: "The logs belong to third parties and are public.", tempting: "The client's domain was searched for.", when: "It fits a certificate check on the client's own web server." }
+    - { id: d, text: "The photos at 10:30", why: "They are on the server of the review site.", tempting: "They show the client's office.", when: "It fits photos on the client's own website." }
   explanation: "The question is always who receives the packets. Sources of third parties are passive. As soon as a server of the target answers, reconnaissance is active and visible in the logs."
   clues: ["traces", "client's systems"]
   misconception: passive-vs-active-recon
@@ -188,8 +188,8 @@
   choices:
     - { id: a, text: "The external examiners used the wrong systems", why: "Failed restores are facts, no matter which systems were chosen.", tempting: "The scores contradict the examination.", when: "Right if the systems did not belong to the company." }
     - { id: b, text: "The department rated whether backups run, and never tried a restore", correct: true, why: "The scale was filled in from habit and belief, and not from evidence." }
-    - { id: c, text: "Backups cannot be assessed by oneself", why: "They can, if every score needs a piece of evidence.", tempting: "The result was wrong.", when: "Right in no case." }
-    - { id: d, text: "The scale from 1 to 5 is too short", why: "Ten levels would have been filled in just as optimistically.", tempting: "More levels look more exact.", when: "Right in no case." }
+    - { id: c, text: "The three systems were added only after the last self-assessment", why: "It would be possible, but nothing in the text says so, and the scores were already the same for years.", tempting: "New systems are often forgotten.", when: "It fits if the inventory shows new systems." }
+    - { id: d, text: "The employees wanted to deceive the examiners on purpose", why: "It cannot be concluded from this. Most people simply rate what they see.", tempting: "The difference is large.", when: "It fits only with evidence of deliberately false statements." }
   explanation: "Every score in a self-assessment should name its evidence, such as the date of the last successful restore. Without evidence, the same number is copied year after year."
   clues: ["5 5 5", "restore test failed"]
   misconception: self-assessment-independent
@@ -282,8 +282,8 @@
   seconds: 70
   stem: "During an examination, the examiner asks for the firewall change log of March. The administrator notices that two entries have no approval. What should he do?"
   choices:
-    - { id: a, text: "Add the missing approvals with a date in March", why: "This is forgery, and much worse than the missing approval.", tempting: "The log would look complete.", when: "Right in no case." }
-    - { id: b, text: "Hand over only the correct entries", why: "Leaving something out on purpose misleads the examiner.", tempting: "He gets most of what he wanted.", when: "Right in no case." }
+    - { id: a, text: "Obtain the two approvals now, and hand over the log with today's date on them", why: "It is honest, but the examiner has to learn that they were missing in March.", tempting: "Correcting is right in principle.", when: "It fits as a second step, after pointing out the gap." }
+    - { id: b, text: "Hand over the log and wait whether the examiner notices it", why: "It is not a lie, but it costs trust when he finds it.", tempting: "Nobody has to accuse himself without being asked.", when: "It fits no cooperation with an examiner whom one wants to see again." }
     - { id: c, text: "Say that logs are confidential", why: "An examiner is entitled to see the records within the scope.", tempting: "Logs contain sensitive facts.", when: "Right toward people who have no such right." }
     - { id: d, text: "Hand over the complete log and point out the two entries", correct: true, why: "Honesty keeps the trust, and the finding would be discovered anyway." }
   explanation: "Two missing approvals are a small finding. A forged date is a scandal. Point out mistakes yourself, and add what has already been done to avoid them in the future."
@@ -332,9 +332,9 @@
   stem: "What are they, in this order?"
   choices:
     - { id: a, text: "Attestation, third-party audit report, regulatory examination", why: "The signature belongs to request 3, and the authority to request 2.", tempting: "All three terms occur in the week.", when: "Right in a different order." }
-    - { id: b, text: "Self-assessment, regulatory examination, penetration test", why: "Request 1 demands a neutral auditor, and request 3 demands no attack.", tempting: "Request 3 is about technology.", when: "Right in no case." }
+    - { id: b, text: "Third-party audit report, attestation, regulatory examination", why: "The authority examines, and the signature of the chief executive is an attestation.", tempting: "The first one is right.", when: "It fits if requests 2 and 3 were exchanged." }
     - { id: c, text: "Third-party audit report, regulatory examination, attestation", correct: true, why: "A neutral auditor, an authority, and a signed statement are the three signs." }
-    - { id: d, text: "Regulatory examination, attestation, self-assessment", why: "A customer is not an authority, and an insurer does not ask the company to rate itself with points.", tempting: "Everybody wants proof.", when: "Right in no case." }
+    - { id: d, text: "Regulatory examination, third-party audit report, attestation", why: "A customer is not an authority.", tempting: "The third one is right.", when: "It fits if requests 1 and 2 were exchanged." }
   explanation: "Look at who asks and what they get. Customers usually get reports by neutral auditors. Authorities examine by law. Insurers and partners often want a signature, and a false one can cost the payment."
   clues: ["neutral auditor", "health authority", "sign"]
   misconception: audit-vs-assessment
@@ -364,9 +364,9 @@
   stem: "What is the difference between an audit report and an attestation?"
   choices:
     - { id: a, text: "The report describes findings, and the attestation is a signed confirmation", correct: true, why: "One shows the way and the findings, the other one takes responsibility for a statement." }
-    - { id: b, text: "The report is secret, and the attestation is always public", why: "Who may read them is decided in each case.", tempting: "Attestations are often shown to others.", when: "Right in no case." }
-    - { id: c, text: "The report always comes from the company, and the attestation comes from an authority", why: "Both can come from the management, from auditors or from others.", tempting: "Authorities confirm many things.", when: "Right in no case." }
-    - { id: d, text: "There is none, because both words mean the same", why: "An audit can take place without anybody attesting anything.", tempting: "They often appear together.", when: "Right in no case." }
+    - { id: b, text: "The report contains only good results, and the attestation contains the bad ones", why: "A report contains everything that was found.", tempting: "An attestation is often about one single point.", when: "It fits no serious report." }
+    - { id: c, text: "The report is written by the company, and the attestation by an authority", why: "Reports are written by auditors, and an attestation can be signed by the company itself.", tempting: "Authorities do confirm things as well.", when: "It fits a self-assessment and an official approval." }
+    - { id: d, text: "The report is about the past, and the attestation is about the future", why: "Both concern a period or a day that has passed.", tempting: "A promise is about the future.", when: "It fits a report and a contract." }
   explanation: "In practice, they are connected: auditors examine, and at the end they attest that the description of the company is correct. The signature gives the reader somebody who answers for it."
   clues: ["difference", "signed"]
   misconception: audit-vs-assessment

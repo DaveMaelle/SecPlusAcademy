@@ -74,10 +74,10 @@
   scenario: "An employee wants to start a prepared server image by an unknown vendor from the cloud marketplace, because it 'already contains everything'."
   stem: "What should be done FIRST?"
   choices:
-    - { id: a, text: "Start it and see what happens", why: "A back door would be active immediately.", tempting: "It would be the quickest way.", when: "It is not right in the production environment." }
+    - { id: a, text: "Start it in a separate test account, and look for conspicuous traffic", why: "It is a good second step. An unknown image can also wait before it does something.", tempting: "Tests in a separate environment are a sensible rule.", when: "It fits after the vendor and the image have been checked." }
     - { id: b, text: "Check the vendor and the image", correct: true, why: "It could contain outdated packages or a back door." }
     - { id: c, text: "Install it on all servers at the same time", why: "A mistake would be everywhere at once.", tempting: "It would be uniform.", when: "It is right only after a check and a test." }
-    - { id: d, text: "Send the vendor the administrator password", why: "No vendor needs this password for his image.", tempting: "He could help with the setup.", when: "It is not right in any case." }
+    - { id: d, text: "Ask the vendor for a discount for several servers", why: "The price is decided after the security has been clarified.", tempting: "Buying often begins with the price.", when: "It fits the negotiation at the end." }
   explanation: "Better still is an image of your own, built from a checked source and hardened. Marketplaces belong to the supply chain, just like purchased hardware and software."
   clues: ["'unknown vendor'", "FIRST"]
   misconception: supplier-trust
@@ -159,9 +159,9 @@
   scenario: "A monolithic shop is divided into 30 microservices. They talk to each other over the network without a login, 'because it is internal'."
   stem: "What is the GREATEST risk?"
   choices:
-    - { id: a, text: "The services are too small", why: "The size of a service is not a risk by itself.", tempting: "They are called microservices.", when: "It is not right." }
+    - { id: a, text: "The 30 services need too much computing time", why: "Costs may rise, but it is not the greatest risk.", tempting: "Many small programs do have an overhead.", when: "It fits a question about performance." }
     - { id: b, text: "The shop can no longer be updated in small parts", why: "Parts can be updated separately, which is an advantage.", tempting: "30 parts are more work.", when: "It is right for a monolith with many dependencies." }
-    - { id: c, text: "Customers see 30 different websites", why: "Customers see one common surface.", tempting: "There are 30 services.", when: "It is not right." }
+    - { id: c, text: "Nobody knows any more which service a customer has used", why: "Monitoring becomes harder, but the missing login is the greater risk.", tempting: "Following a request through 30 services is difficult.", when: "It fits a question about logging and tracing." }
     - { id: d, text: "One hacked service reaches all others", correct: true, why: "Without a login, each service trusts every request from inside." }
   explanation: "Each service should prove its identity, for example with mutual certificates, and be able to reach only the services that it needs. Internal is not a proof, and this is the idea of Zero Trust."
   clues: ["'without a login'", "'because it is internal'"]
@@ -175,9 +175,9 @@
   seconds: 60
   stem: "What is the MAIN difference between containers and virtual machines?"
   choices:
-    - { id: a, text: "Containers are always encrypted", why: "Neither of the two is encrypted by itself.", tempting: "Both are seen as modern.", when: "It is not right." }
+    - { id: a, text: "Containers are kept forever, and virtual machines are deleted after use", why: "It is rather the other way round: containers are often short-lived.", tempting: "Lifetime is in fact a typical difference.", when: "It fits with the two words exchanged." }
     - { id: b, text: "Containers share the host's kernel", correct: true, why: "Virtual machines have an operating system each and are separated by the hypervisor." }
-    - { id: c, text: "Virtual machines work only in the cloud", why: "They work in one's own data center as well.", tempting: "Clouds use many of them.", when: "It is not right." }
+    - { id: c, text: "Virtual machines need no operating system of their own", why: "They have a complete one. Containers share the kernel of the host.", tempting: "One of the two really does without a kernel of its own.", when: "It fits containers." }
     - { id: d, text: "Containers need hardware of their own", why: "Many containers run on one host.", tempting: "Physical separation exists too.", when: "It is right for physical isolation." }
   explanation: "The shared kernel makes containers small and quick, and the separation weaker. For strangers who must not see each other, virtual machines or separate hosts are the safer choice."
   clues: ["'MAIN difference'"]
@@ -310,10 +310,10 @@
   scenario: "40 new cameras with an app are to be installed. The manufacturer guarantees updates for only two years."
   stem: "Which measure is the MOST important for the architecture?"
   choices:
-    - { id: a, text: "Put them in the office network, so that everybody can see them", why: "An attacker would then have a way to the office computers.", tempting: "It would be convenient.", when: "It is not suitable." }
+    - { id: a, text: "Put them into the office network with fixed addresses", why: "From a hacked camera, all the office computers could be reached.", tempting: "Fixed addresses make them easy to manage.", when: "It fits devices that get updates for a long time and are trusted." }
     - { id: b, text: "Give them their own, restricted network", correct: true, why: "A hacked camera then remains a hacked camera." }
     - { id: c, text: "Switch off the recording", why: "The cameras would lose their purpose.", tempting: "Less data arises.", when: "It is right if recording is not permitted." }
-    - { id: d, text: "Print the factory password on the housing", why: "Every passer-by could then log in to the camera.", tempting: "Nobody would forget it.", when: "It is not right in any case." }
+    - { id: d, text: "Use only the manufacturer's app for all the recordings", why: "The app sends pictures through foreign servers and does not protect the network.", tempting: "The app is comfortable and well known.", when: "It fits a private home." }
   explanation: "IoT devices are cheap, rarely updated and live longer than the support. So do not trust them. Before buying, also ask about the length of support and about the connection to the manufacturer."
   clues: ["'only two years'"]
   misconception: isolate-unpatchable
@@ -361,8 +361,8 @@
   stem: "What is the BEST objection?"
   choices:
     - { id: a, text: "Virus scanners do not exist for trains", why: "It is not a question of the vehicle.", tempting: "It sounds plausible.", when: "It is not the reason." }
-    - { id: b, text: "A train has no internet, so nothing can happen", why: "Maintenance devices and other connections exist.", tempting: "The danger is smaller without the internet.", when: "It is not right in this general form." }
-    - { id: c, text: "Brakes do not need any security", why: "A manipulated brake would endanger people.", tempting: "They are mechanical in part.", when: "It is not right in any case." }
+    - { id: b, text: "The train network has a firewall already", why: "A firewall protects the network, but it is no argument against additional protection on the device.", tempting: "An existing measure seems to be enough.", when: "It fits a question about the ways into the train." }
+    - { id: c, text: "The scanner would need updates that an RTOS cannot display", why: "The display is not the point. The reaction time is.", tempting: "Embedded systems do lack a screen.", when: "It fits a question about operation by people." }
     - { id: d, text: "It could delay the guaranteed reaction time", correct: true, why: "Protection should be placed around the system instead." }
   explanation: "An RTOS has to react on time in every case. So separate it, control its connections, check input beforehand, and choose carefully before the installation."
   clues: ["'RTOS'", "'brake control'"]
@@ -496,9 +496,9 @@
   stem: "Which measure fits BEST?"
   choices:
     - { id: a, text: "Make owner, purpose, end date mandatory", correct: true, why: "Creating remains simple, but nothing arises without responsibility." }
-    - { id: b, text: "Only the managing director may create servers", why: "This would be slow and would lead to ways around it.", tempting: "Control would be restored.", when: "It is not suitable for daily work." }
-    - { id: c, text: "Every server is paid for by the employee", why: "This does not solve the lack of overview.", tempting: "There would be fewer servers.", when: "It is not right." }
-    - { id: d, text: "The names of the 55 servers are deleted", why: "The servers would still run, and even less would be known.", tempting: "The list would be shorter.", when: "It is not right." }
+    - { id: b, text: "Every new server needs the signature of the managing director", why: "It would slow down everybody, and he does not know the purpose either.", tempting: "One responsible person seems to create order.", when: "It fits very expensive machines." }
+    - { id: c, text: "A monthly report lists all the servers by size", why: "It shows many servers, but still no owner and no purpose.", tempting: "A report creates an overview.", when: "It fits a question about costs." }
+    - { id: d, text: "Servers without a login for a week are deleted automatically", why: "Important servers may work for months without anybody logging in.", tempting: "It is quick and saves money.", when: "It fits a test account in which everybody knows this rule." }
   explanation: "Ease of deployment is an advantage, because updates are then really installed. Without rules, it leads to systems that nobody looks after."
   clues: ["'Nobody knows the purpose'"]
   misconception: guard-rail-vs-gate
@@ -512,9 +512,9 @@
   scenario: "A company has taken out cyber insurance. The managing director says: 'Now the risk is no longer ours.'"
   stem: "What is the BEST answer?"
   choices:
-    - { id: a, text: "That is right, we can save on security", why: "Insurers usually even demand protective measures.", tempting: "The insurance does pay for some things.", when: "It is not right." }
+    - { id: a, text: "That is right, as long as the premium is paid", why: "The premium pays for certain costs. Duties, reputation and customers stay with the company.", tempting: "A paid contract does create a claim.", when: "It fits the question whether the insurer has to pay at all." }
     - { id: b, text: "It bears costs, but our duties remain", correct: true, why: "Transferred is the financial consequence, and not the responsibility." }
-    - { id: c, text: "Insurance is forbidden for IT", why: "It is permitted and widespread.", tempting: "Not everything can be insured.", when: "It is not right." }
+    - { id: c, text: "It pays only if no security measures existed", why: "It is the other way round: insurers demand certain measures.", tempting: "Insurance seems to be made for people without protection.", when: "It fits with the opposite condition." }
     - { id: d, text: "The insurance prevents attacks", why: "It pays only after an incident has happened.", tempting: "Some insurers offer advice.", when: "It is right for technical measures." }
   explanation: "Risk transference is sensible for rare, expensive events. The company still has to protect data, inform those affected, and be able to continue working."
   clues: ["'no longer ours'"]
@@ -564,8 +564,8 @@
   stem: "What is the BEST architecture decision?"
   choices:
     - { id: a, text: "Isolate it, and allow only the image archive", correct: true, why: "The protection comes from the environment, because the device cannot be changed." }
-    - { id: b, text: "Install the patches secretly at night", why: "The approval would become void, and patients could be endangered.", tempting: "The gaps would be closed.", when: "It is not right in any case." }
-    - { id: c, text: "Ignore it, since it has worked until now", why: "Known gaps can be used at any time.", tempting: "Nothing has happened so far.", when: "It is not right." }
+    - { id: b, text: "Install the patches, and test the device with a few pictures", why: "It would lose its approval, no matter how the test ends.", tempting: "A test after a change is right in general.", when: "It fits devices without such an approval." }
+    - { id: c, text: "Give it a new password every week", why: "The gaps of the outdated system remain open over the network.", tempting: "Regular changes look like active protection.", when: "It fits an account that is used by several people." }
     - { id: d, text: "Connect it to the internet for remote updates by the vendor", why: "This would increase the attack surface.", tempting: "Updates usually come over the internet.", when: "It is right for ordinary clients." }
   explanation: "Inability to patch leads to compensating controls: segmentation, restricted access and close monitoring. The remaining risk is documented with an end date."
   clues: ["'forbids every change'"]

@@ -103,9 +103,9 @@
   stem: "A document called \"Password standard\" says: \"Passwords should be reasonably long and be changed from time to time.\" What is the MAIN mistake?"
   choices:
     - { id: a, text: "It cannot be measured", correct: true, why: "Nobody can check \"reasonably\" and \"from time to time\"." }
-    - { id: b, text: "It is too short", why: "Good standards may be short and clear.", tempting: "Long documents look thorough.", when: "Right in no case." }
-    - { id: c, text: "Passwords do not belong in standards", why: "They are the classic example of one.", tempting: "They also appear in policies.", when: "Right in no case." }
-    - { id: d, text: "It should be in verse", why: "The form does not play a role.", tempting: "Nobody remembers dry texts.", when: "Right in no case." }
+    - { id: b, text: "It leaves out who approved it", why: "Every document should name this, but the rule would still be impossible to check.", tempting: "A document needs an owner.", when: "It fits a document without an owner and a date." }
+    - { id: c, text: "It should be called a procedure", why: "A procedure describes steps, and this text describes none.", tempting: "The names are often mixed up.", when: "It fits a text with numbered steps." }
+    - { id: d, text: "It asks for a change of passwords", why: "A regular change is no longer recommended, but the main mistake is that nothing can be checked.", tempting: "It contradicts the current recommendations.", when: "It fits a standard with exact values and \"change every 60 days\"." }
   explanation: "Better: \"At least 15 characters. Compared with a list of known passwords. Changed only on suspicion.\" Each sentence can be checked with a query. \"Should\" makes it a guideline."
   clues: ["reasonably", "from time to time"]
   misconception: standard-vs-guideline
@@ -135,8 +135,8 @@
   scenario: "```\nOffboarding checklist   L. Faro   last day Jun 30\n[x] laptop returned     [x] badge returned     [x] directory account disabled\n[ ] shared mailbox password changed            [ ] API key \"faro-report\" revoked\n```"
   stem: "What is still open, and how urgent is it?"
   choices:
-    - { id: a, text: "Nothing important, because the account is disabled", why: "Key and shared password still work.", tempting: "The account is the most visible part.", when: "Right in no case." }
-    - { id: b, text: "Only the laptop, so next month", why: "The laptop has been returned already.", tempting: "Devices cost money.", when: "Right in no case." }
+    - { id: a, text: "The mailbox and the key, at the next regular change of passwords", why: "L. Faro could use both of them until then.", tempting: "Regular changes would close them at some time.", when: "It fits an account that nobody knows." }
+    - { id: b, text: "Only the key, because the mailbox needs the directory account", why: "Whoever knows the password of the shared mailbox can often still log in.", tempting: "Many mailboxes do depend on the directory.", when: "It fits a mailbox that is opened only with personal accounts." }
     - { id: c, text: "Two ways in that work without his account, so today", correct: true, why: "The shared password and the key are independent of the directory." }
     - { id: d, text: "The badge, so he must be called", why: "The badge has a check mark in the list.", tempting: "Access to the building matters.", when: "Right without the check mark." }
   explanation: "For the future: abolish shared passwords, and have keys belong to services and not to people. Then the checklist becomes shorter, and nobody can forget these lines."
@@ -151,9 +151,9 @@
   seconds: 90
   stem: "Which source of requirements is a LAW, and which one a CONTRACT?"
   choices:
-    - { id: a, text: "Law: card industry standard. Contract: data protection act", why: "The two descriptions are swapped here.", tempting: "Both can cost a lot of money.", when: "Right in no case." }
-    - { id: b, text: "Both are laws", why: "The card standard comes from private companies.", tempting: "Both are compulsory in practice.", when: "Right in no case." }
-    - { id: c, text: "Both are voluntary", why: "Violations have consequences in both cases.", tempting: "Nobody has to accept cards.", when: "Right in no case." }
+    - { id: a, text: "Law: card industry standard. Contract: data protection act", why: "It is the other way round: a data protection act is passed by a parliament, and PCI DSS applies through contracts.", tempting: "Both contain duties.", when: "It fits only with the two exchanged." }
+    - { id: b, text: "Both are laws, because both threaten penalties", why: "A contract can also contain penalties.", tempting: "Card brands do charge high fees.", when: "It fits two acts of a parliament." }
+    - { id: c, text: "Both are contracts, because the company has agreed to both", why: "A law applies without any agreement.", tempting: "Customers agree to privacy terms.", when: "It fits a service-level agreement and PCI DSS." }
     - { id: d, text: "Law: data protection act. Contract: card industry standard", correct: true, why: "The first comes from the state, and the second from the agreement with the payment provider." }
   explanation: "For the company, both are binding, but different people check, and different things happen: a fine from the authority, or higher fees and the loss of card payments."
   clues: ["LAW", "CONTRACT"]
@@ -168,9 +168,9 @@
   stem: "A drone manufacturer in Texas sells to Canada and the EU and supplies a power company. Which considerations must be examined?"
   choices:
     - { id: a, text: "State, national, industry and global requirements", correct: true, why: "Place, customers and industry each bring their own rules." }
-    - { id: b, text: "Only those of Texas", why: "Rules often depend on the customers, and not on the headquarters.", tempting: "The company is based there.", when: "Right in no case." }
-    - { id: c, text: "Only those of the largest customer", why: "The laws of the others apply all the same.", tempting: "He pays the most.", when: "Right in no case." }
-    - { id: d, text: "None, because drones are new", why: "New products fall under existing laws too.", tempting: "Rules come later than technology.", when: "Right in no case." }
+    - { id: b, text: "Those of Texas and of the USA", why: "Customers in Canada and the EU bring further rules with them.", tempting: "The company's seat is there.", when: "It fits a company with customers only in Texas." }
+    - { id: c, text: "Those of the countries with the most customers", why: "Even a few customers can be enough for a law.", tempting: "The effort should fit the sales.", when: "It fits an order for the examination and not a selection." }
+    - { id: d, text: "Those of the power industry, because they are the strictest", why: "They do not replace data protection laws.", tempting: "Critical infrastructure does have strict rules.", when: "It fits the contract with the power company." }
   explanation: "Make a table: requirement, why it concerns us, who is responsible, proof. Have a lawyer check it, and look at it again with every new market."
   clues: ["Canada and the EU", "power company"]
   misconception: only-home-law
@@ -185,8 +185,8 @@
   choices:
     - { id: a, text: "Wait until January, because the date is fixed", why: "Employees would work without rules for nine months.", tempting: "Order is important.", when: "Right for small corrections." }
     - { id: b, text: "Review it now, because the situation has changed", correct: true, why: "Fixed dates are a minimum, and events come in addition." }
-    - { id: c, text: "Forbid all new technology in the policy", why: "It would be ignored, as experience shows.", tempting: "It would be clear.", when: "Right in no case." }
-    - { id: d, text: "Leave it to each employee", why: "Confidential data would soon be in foreign services.", tempting: "It is flexible.", when: "Right in no case." }
+    - { id: c, text: "Forbid the assistants until January", why: "It would perhaps be a transition, but the rule would still be missing, and people would find ways around it.", tempting: "It gives time for a careful review.", when: "It fits an especially risky tool for a short time." }
+    - { id: d, text: "Send an email with some hints, and change the policy in January", why: "An email is quickly forgotten and is not binding.", tempting: "It is quick and reaches everybody.", when: "It fits as information about the new version." }
   explanation: "Reasons for a review: new technology, new laws, incidents, mergers, findings from audits. As a first step, an interim rule on one page is often enough."
   clues: ["April", "says nothing"]
   misconception: policy-is-paperwork
@@ -247,10 +247,10 @@
   seconds: 90
   stem: "A payroll office calculates the salaries of company X. It uses the addresses in order to advertise its own insurance to the employees. How is this to be judged?"
   choices:
-    - { id: a, text: "It is permitted, because it has the data anyway", why: "Having does not mean being allowed to use.", tempting: "The data was handed over voluntarily.", when: "Right in no case." }
+    - { id: a, text: "It is permitted, if the employees can object", why: "The office may use the data only for company X's purpose.", tempting: "A right to object exists in advertising.", when: "It fits a controller's own advertising under certain laws." }
     - { id: b, text: "It exceeds its role as a processor", correct: true, why: "It decides on a purpose of its own, and this is not permitted here." }
-    - { id: c, text: "Company X has become the processor", why: "It still determines why salaries are calculated.", tempting: "The roles seem to change.", when: "Right in no case." }
-    - { id: d, text: "It is permitted if the advertising is good", why: "The quality does not change the missing permission.", tempting: "Employees could benefit.", when: "Right in no case." }
+    - { id: c, text: "It is permitted, because the insurance fits the topic of salaries", why: "A related topic does not change the purpose of the order.", tempting: "Payroll and insurance often belong together.", when: "It fits insurance that company X itself has ordered." }
+    - { id: d, text: "It is a mistake of company X, because it chose the office", why: "Company X does have duties, but the office acted outside its order.", tempting: "The controller remains responsible for choosing.", when: "It fits a processor who was chosen without any check." }
   explanation: "A processor acts only on instructions. In the contract: purpose, deletion, subcontractors, notification of incidents, right to audit. Company X must react, because it is responsible to its employees."
   clues: ["in order to advertise its own"]
   misconception: controller-vs-processor

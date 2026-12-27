@@ -195,9 +195,9 @@
   stem: "Which answer fits BEST?"
   choices:
     - { id: a, text: "The one login gets strong protection and replaces many weak ones", correct: true, why: "The risk is real, and it is answered with a strong login. In return, there is one place for blocking." }
-    - { id: b, text: "The critic is wrong, because a single login cannot be stolen", why: "Every login can be stolen in principle.", tempting: "Single sign-on is considered secure.", when: "It is not right for any method." }
+    - { id: b, text: "The critic is wrong, because the login service is not reachable from the internet", why: "It often is, and stolen logins are used from inside as well.", tempting: "A protected place helps.", when: "It fits as an additional measure in an internal network." }
     - { id: c, text: "The critic is right, so each application should keep its own password", why: "People reuse passwords, and on departure, accounts are forgotten.", tempting: "Separate keys sound safer.", when: "It is right for a few especially critical systems." }
-    - { id: d, text: "The password should be known only to the IT department", why: "Then nobody could say who logged in.", tempting: "Fewer people would know it.", when: "It is not suitable for personal accounts." }
+    - { id: d, text: "The critic is right, so single sign-on should be used only for unimportant applications", why: "The important ones would then keep their many weak logins.", tempting: "It limits the harm of a theft.", when: "It fits a careful order for the introduction." }
   explanation: "Single sign-on concentrates risk and protection at one place. This makes it worthwhile to protect this place very well: second factor, short validity, monitoring, redundancy."
   clues: ["'if this one login is stolen'"]
   misconception: sso-weakens
@@ -466,8 +466,8 @@
   stem: "What is the most important objection?"
   choices:
     - { id: a, text: "Fingerprints change every few months", why: "They remain practically the same for life.", tempting: "Injuries can change them for a time.", when: "It is right for voices during an illness." }
-    - { id: b, text: "Fingerprints are something you have", why: "They are a feature of the body.", tempting: "You always carry them with you.", when: "It is not right for biometrics." }
-    - { id: c, text: "Fingerprints cannot be compared by computers", why: "This has been possible for decades.", tempting: "The comparison is never perfect.", when: "It is not right." }
+    - { id: b, text: "Fingerprints are recognized too slowly for many applications", why: "A comparison takes less than a second.", tempting: "A central service creates a delay.", when: "It fits a very large search without a user name." }
+    - { id: c, text: "Fingerprints of twins are identical", why: "They differ even between identical twins.", tempting: "Twins do share their genes.", when: "It fits a DNA profile, or a face recognition with twins." }
     - { id: d, text: "Stolen fingerprints cannot be replaced", correct: true, why: "A central database is a valuable target, and the harm is permanent." }
   explanation: "It is better if the template stays in the device and only unlocks a key there. Then no central place has it, and the application receives only a cryptographic answer."
   clues: ["'central database'"]
@@ -586,8 +586,8 @@
   choices:
     - { id: a, text: "The country is a strong second factor, because nobody can change it", why: "With a VPN, anybody can appear to be in the country.", tempting: "The place is one of the four factors.", when: "It is right for a connection that can be proven physically." }
     - { id: b, text: "The country is only a supporting signal", correct: true, why: "It can be deceived. It is useful as a reason for an additional check." }
-    - { id: c, text: "The country is something you know", why: "Knowledge is a password or PIN.", tempting: "Everybody knows where she is.", when: "It is not right for this factor." }
-    - { id: d, text: "The country is useless and should never be evaluated", why: "Unusual countries are a valuable warning sign.", tempting: "It can be deceived.", when: "It is not right, because signals add up." }
+    - { id: c, text: "The country is something you have", why: "You do not possess a country. It is a property of the connection.", tempting: "It is an additional characteristic.", when: "It fits a phone or a key card." }
+    - { id: d, text: "The country replaces the password on known devices", why: "A known device is a signal of its own, and neither one proves who is sitting there.", tempting: "Some services do ask less often on known devices.", when: "It fits a risk-based login that asks for a second factor only when something is unusual." }
   explanation: "The place helps with decisions: known place, normal login. New place, additional check. As the only addition to the password, it is too weak."
   clues: ["'only a password'", "'its own country'"]
   misconception: two-of-same-factor
@@ -653,9 +653,9 @@
   stem: "What do the current recommendations of NIST say?"
   choices:
     - { id: a, text: "Change every 30 days, because this is the safest interval", why: "No interval is recommended any more.", tempting: "It was common in many companies for a long time.", when: "It is right if a contract demands it." }
-    - { id: b, text: "Never change a password, not even after a theft", why: "After a theft, it has to be changed at once.", tempting: "A regular change is rejected.", when: "It is not right." }
+    - { id: b, text: "Change once a year for administrators only", why: "NIST recommends no fixed interval for any group.", tempting: "Administrators have the widest rights.", when: "It fits the internal rule of a single company." }
     - { id: c, text: "Change only if there is a sign that the password was stolen", correct: true, why: "Forced regular changes lead to weak and predictable passwords." }
-    - { id: d, text: "Change only the special characters every 30 days", why: "This is exactly the kind of pattern that attackers expect.", tempting: "It would be easy to remember.", when: "It is not suitable." }
+    - { id: d, text: "Change every 90 days, if there is no second factor", why: "The recommendation does not depend on this.", tempting: "90 days used to be a common value.", when: "It fits older company policies." }
   explanation: "People turn Summer into Autumn. A stolen password is used at once, so a change after weeks comes too late. If a regulation demands regular changes, it has to be followed nevertheless."
   clues: ["'current recommendations'", "'no sign of a theft'"]
   misconception: regular-change
@@ -669,8 +669,8 @@
   scenario: "A colleague refuses to use a password manager: 'If it is hacked, all my passwords are gone.' He uses the same password for 30 services."
   stem: "Which answer is BEST?"
   choices:
-    - { id: a, text: "He is right, and he should keep using his method", why: "One theft from any of the 30 services opens all others.", tempting: "A central store does have a risk.", when: "It is not suitable, because his method is the greater risk." }
-    - { id: b, text: "A password manager can never be attacked", why: "There have been thefts from providers.", tempting: "The data is encrypted.", when: "It is not right for any product." }
+    - { id: a, text: "He is right, but he should add a number to the password for each service", why: "Attackers try such variants automatically.", tempting: "The passwords would then differ.", when: "It fits no recommendation; a different random password for each service is what helps." }
+    - { id: b, text: "A cloud vault cannot be read, because the provider guarantees it", why: "Providers have been attacked as well. What protects is the encryption with a strong master password.", tempting: "Good providers cannot read the content themselves.", when: "It fits a statement about encryption on the user's own device." }
     - { id: c, text: "One well-protected vault is safer than one password in 30 places", correct: true, why: "With a long main password and a second factor, even stolen data is hardly usable." }
     - { id: d, text: "He should write the 30 passwords into an unprotected document", why: "Whoever reads the document has everything.", tempting: "They would then at least be different.", when: "A list on paper in a safe can be suitable for a few emergencies." }
   explanation: "Take the objection seriously and compare honestly. A manager also enters passwords only at the stored address, which gives a warning on deceptive pages."
@@ -773,8 +773,8 @@
   choices:
     - { id: a, text: "An independent emergency access", correct: true, why: "A break glass account in the safe, monitored and tested, leads in when all else fails." }
     - { id: b, text: "A second vault on the same server cluster", why: "It would have failed together with the first one.", tempting: "Redundancy is right in principle.", when: "It is right on a separate system at another place." }
-    - { id: c, text: "Permanent administrator rights for all employees", why: "It would be a constant danger to solve a rare problem.", tempting: "Somebody would certainly have been able to log in.", when: "It is not suitable." }
-    - { id: d, text: "A longer validity of the sessions of all users", why: "Existing sessions would perhaps last longer, but nobody could rely on this.", tempting: "Logged-in users could continue to work.", when: "It is not suitable as an emergency plan." }
+    - { id: c, text: "A longer support contract for the cluster", why: "It helps with the repair, but no administrator can log in until then.", tempting: "Support at night is useful.", when: "It fits a failure for which spare parts are missing." }
+    - { id: d, text: "A longer validity of the administrators' sessions", why: "At night, nobody is logged in.", tempting: "Open sessions would still work.", when: "It fits a short interruption during the day." }
   explanation: "Every protection of access needs a planned way for its own failure. Each use of the emergency account triggers an alarm, and afterwards its password is changed. Test it twice a year."
   clues: ["'on the same server cluster'"]
   misconception: vault-vs-manager

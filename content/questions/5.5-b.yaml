@@ -9,8 +9,8 @@
   choices:
     - { id: a, text: "Sales could be confirming without looking", correct: true, why: "Always on time and never a correction deserves a closer look." }
     - { id: b, text: "Sales is perfect, and production has failed", why: "One missing review is a finding, but the others were evidently real.", tempting: "Four times yes looks better.", when: "Right only for the formal view." }
-    - { id: c, text: "Both are equally good", why: "One review is missing, and the quality differs.", tempting: "Seven of eight took place.", when: "Right in no case." }
-    - { id: d, text: "Production should be dissolved", why: "An audit evaluates processes, and does not dissolve departments.", tempting: "It has a deviation.", when: "Right in no case." }
+    - { id: c, text: "Sales and production have the same problem", why: "Production corrected something each time and was late once. Sales has never found anything.", tempting: "Both have to do the same reviews.", when: "It fits if the reviews in production contained no corrections, either." }
+    - { id: d, text: "Production should adopt the way of working of sales", why: "Reviews on the last day without any correction are no example.", tempting: "Sales has a complete list of \"yes\".", when: "It fits only the punctuality." }
   explanation: "Next step: ask sales for a sample. Which rights were examined, and by whom? Were there really no changes in a year with new and departing employees?"
   clues: ["last day", "corrections each time"]
   misconception: audit-is-blame
@@ -23,10 +23,10 @@
   seconds: 75
   stem: "A company wants to know, before an expensive certification, where it stands approximately. What is the BEST sequence?"
   choices:
-    - { id: a, text: "Audit, then self-assessment, then nothing", why: "The findings would come at the most expensive moment.", tempting: "The audit is the goal.", when: "Right in no case." }
+    - { id: a, text: "Outside assessment, then self-assessment, then audit", why: "The expensive outside experts would find what the company could have seen itself.", tempting: "All three steps are there.", when: "It fits a company that has no knowledge of its own." }
     - { id: b, text: "Self-assessment, then outside assessment, then audit", correct: true, why: "From cheap to expensive, with time for corrections in between." }
     - { id: c, text: "Only the audit, without preparation", why: "Avoidable findings would cost time and money.", tempting: "It saves two steps.", when: "Right for experienced companies with constant monitoring." }
-    - { id: d, text: "Outside assessment every month", why: "Nobody could correct anything in between.", tempting: "More advice seems better.", when: "Right in no case." }
+    - { id: d, text: "A penetration test, then the audit", why: "A test shows technical gaps, but no missing documents and processes.", tempting: "A test also shows where one stands.", when: "It fits as one part of the preparation." }
   explanation: "Give yourself three to six months between assessment and audit. The auditor also wants to see that processes have been running for a while, and not only since yesterday."
   clues: ["before an expensive certification"]
   misconception: self-assessment-independent
@@ -39,10 +39,10 @@
   seconds: 60
   stem: "Who should NOT sit on the audit committee of a company?"
   choices:
-    - { id: a, text: "An independent member of the board", why: "This is precisely the ideal member.", tempting: "He is not involved in daily business.", when: "Right in no case." }
-    - { id: b, text: "A member with knowledge of accounting", why: "Such knowledge is desirable and often demanded.", tempting: "He could be too close to the subject.", when: "Right in no case." }
+    - { id: a, text: "A member who also sits on the board of another company", why: "It can be permitted, as long as there is no conflict of interest.", tempting: "He might have too little time.", when: "It fits if the other company were a competitor or an important supplier." }
+    - { id: b, text: "A member who has never worked in IT", why: "A committee needs a mixture. Others can bring in the technical knowledge.", tempting: "IT is being examined, too.", when: "It fits if nobody on the committee had this knowledge." }
     - { id: c, text: "The finance director who is being examined", correct: true, why: "He would supervise the examination of his own work." }
-    - { id: d, text: "A member with knowledge of security", why: "It helps with understanding findings.", tempting: "Technology seems out of place.", when: "Right in no case." }
+    - { id: d, text: "A member who once worked for an audit firm", why: "The experience is useful, if some time has passed since then.", tempting: "He could be too close to the auditors.", when: "It fits if he worked for the current auditor until recently." }
   explanation: "The committee needs distance and knowledge. The directors are invited, give reports and answer questions, but they do not decide about the examination and leave the room at times."
   clues: ["NOT"]
   misconception: self-assessment-independent
@@ -72,9 +72,9 @@
   stem: "Statement 1: \"We are secure\", says a provider on his website. Statement 2: A recognized auditor confirms controls over twelve months. What makes statement 2 stronger?"
   choices:
     - { id: a, text: "Independence, evidence and a period", correct: true, why: "Somebody neutral has examined samples over a year, and stands by it." }
-    - { id: b, text: "The longer text", why: "Length proves nothing. Read it all the same.", tempting: "Long documents look thorough.", when: "Right in no case." }
-    - { id: c, text: "The nicer paper", why: "It does not say anything about the examination.", tempting: "It looks valuable.", when: "Right in no case." }
-    - { id: d, text: "The higher price", why: "Expensive reports can have a narrow scope.", tempting: "The provider paid for it.", when: "Right in no case." }
+    - { id: b, text: "It names more technical details", why: "Details help, but without independent evidence they are only claims.", tempting: "Details create trust.", when: "It fits a comparison of two reports by auditors." }
+    - { id: c, text: "It can be downloaded only after signing an agreement", why: "Confidentiality does not prove anything.", tempting: "Reports are often given out only in this way.", when: "It fits the question why a report is not on the website." }
+    - { id: d, text: "It was written after a paid order", why: "Payment is normal and does not make it stronger.", tempting: "Expensive work seems better.", when: "It fits an objection against independence." }
   explanation: "Even with statement 2, look at the scope, the exceptions and your own duties. A report about the data center in Ohio says nothing about the one in Oregon."
   clues: ["twelve months", "recognized auditor"]
   misconception: certificate-is-enough
@@ -105,9 +105,9 @@
   stem: "Which steps are ACTIVE?"
   choices:
     - { id: a, text: "1 and 3", why: "These use public sources without contact with the company.", tempting: "Registration data seems technical.", when: "Right for passive." }
-    - { id: b, text: "Only 2", why: "A telephone call is contact too.", tempting: "Only technology counts, one thinks.", when: "Right in no case." }
+    - { id: b, text: "1 and 2", why: "Public registration data comes from others, so the company does not notice anything.", tempting: "A query is sent in step 1.", when: "It fits if step 1 were a query to the company's own server." }
     - { id: c, text: "2 and 4", correct: true, why: "They reach a system and a person of the company." }
-    - { id: d, text: "All four", why: "Two of them leave no traces at the company.", tempting: "All of them collect information.", when: "Right in no case." }
+    - { id: d, text: "2 and 3", why: "Profiles on other websites are read without contact with the company.", tempting: "People are involved in step 3.", when: "It fits if the tester wrote messages to the employees." }
   explanation: "In a test, passive steps usually come first and need no permission from the target, but active ones do. Also agree on whether calls to employees are permitted."
   clues: ["ACTIVE"]
   misconception: passive-vs-active-recon
@@ -120,9 +120,9 @@
   seconds: 90
   stem: "A company's red team wins every exercise. The blue team learns about it four weeks later in a 90-page report. Nothing improves. What is the BEST change?"
   choices:
-    - { id: a, text: "A better red team", why: "It would win even more clearly.", tempting: "Strong opponents teach more.", when: "Right in no case here." }
-    - { id: b, text: "A longer report", why: "90 pages already help nobody in the team.", tempting: "Details could be missing.", when: "Right in no case." }
-    - { id: c, text: "Dissolving the blue team", why: "Nobody would then recognize real attacks.", tempting: "It loses every time.", when: "Right in no case." }
+    - { id: a, text: "A red team from another company", why: "The new team would perhaps win as well, and the defenders would still learn it four weeks later.", tempting: "New people find new ways.", when: "It fits after the cooperation works." }
+    - { id: b, text: "A summary of two pages in place of 90", why: "It is easier to read, but it still comes four weeks late.", tempting: "Nobody reads 90 pages.", when: "It fits the report to the management." }
+    - { id: c, text: "More tools for the blue team", why: "Without knowing which steps were missed, nobody knows which tools are needed.", tempting: "The blue team seems to lack something.", when: "It fits after a joint exercise has shown a gap." }
     - { id: d, text: "Both teams work through each step together", correct: true, why: "The blue team sees immediately what it missed, and corrects it." }
   explanation: "This is an integrated (purple) exercise. Measure: how many of 20 techniques do we recognize today, and how many after the week? That is a number the management understands."
   clues: ["four weeks later", "Nothing improves"]
@@ -137,9 +137,9 @@
   stem: "During a physical test, a guard stops the tester and calls the police. What should have been prepared?"
   choices:
     - { id: a, text: "A signed letter, and a contact who answers the phone", correct: true, why: "The guard has done well, and the situation is cleared up in minutes." }
-    - { id: b, text: "A fast car", why: "Fleeing would make everything worse.", tempting: "One wants to avoid trouble.", when: "Right in no case." }
-    - { id: c, text: "A false identity card", why: "Forged official documents are a crime, even in a test.", tempting: "Disguise is part of the test.", when: "Right in no case." }
-    - { id: d, text: "A ban on guards during the test", why: "Then the most important part would not be tested.", tempting: "It would avoid the conflict.", when: "Right in no case." }
+    - { id: b, text: "A test at night, when no guard is there", why: "The guards are often a part of what is being tested.", tempting: "Nobody would be frightened.", when: "It fits a test of locks and alarm systems only." }
+    - { id: c, text: "An employee badge made for the tester", why: "A badge would hide the test, but it would not explain anything to the police.", tempting: "It would look official.", when: "It fits as a method of the test, if the rules permit it." }
+    - { id: d, text: "A message to all the guards on the day before", why: "Then nobody would know how they normally react.", tempting: "It would avoid the call.", when: "It fits a test in which the guards are not examined." }
   explanation: "In the report, the guard is praised by name if he agrees. If it is worthwhile to stop somebody, others do it as well. And agree with the police beforehand if weapons could be involved."
   clues: ["guard", "police"]
   misconception: pentest-finds-all
@@ -152,10 +152,10 @@
   seconds: 90
   stem: "A manager signs every quarter that all accounts of his team are correct. An audit finds five accounts of people who left long ago. What was wrong, and what helps?"
   choices:
-    - { id: a, text: "He should sign every week", why: "He would sign without looking four times as often, and more.", tempting: "More often seems stricter.", when: "Right in no case." }
+    - { id: a, text: "He should have two weeks more time for the review", why: "He did not look at all, so more time would not help.", tempting: "A lack of time is often the reason.", when: "It fits a manager with hundreds of accounts." }
     - { id: b, text: "He signed without looking, so show him departures and last logins", correct: true, why: "An attestation is worth as much as the examination behind it." }
-    - { id: c, text: "He should sign in blue ink", why: "The color does not change anything about the content.", tempting: "Forms have rules.", when: "Right in no case." }
-    - { id: d, text: "The accounts should be hidden from the list", why: "The problem would only become invisible.", tempting: "The list would be correct.", when: "Right in no case." }
+    - { id: c, text: "Someone from IT should sign in his place", why: "IT does not know who still works in the team and what they need.", tempting: "IT knows the accounts.", when: "It fits as support: IT delivers the data." }
+    - { id: d, text: "The review should take place only once a year", why: "The five accounts would have been open even longer.", tempting: "Fewer reviews might be done more carefully.", when: "It fits accounts with a low risk." }
   explanation: "In addition, connect the accounts to the personnel system, so that departures are blocked automatically. Then the attestation checks what machines cannot: is this right still needed for his work?"
   clues: ["signs every quarter", "left long ago"]
   misconception: attestation-is-reading

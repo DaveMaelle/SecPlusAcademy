@@ -279,9 +279,9 @@
   scenario: "A report says: 'The scan found a critical gap on WEB-04. So WEB-04 was attacked.'"
   stem: "What is wrong with this statement?"
   choices:
-    - { id: a, text: "A scan can only find gaps on office computers", why: "Scanners check servers as well.", tempting: "Office computers are often scanned.", when: "It is not right for common scanners." }
+    - { id: a, text: "A scan proves an attack only if it was made afterwards", why: "A later scan also shows gaps, and not their use.", tempting: "The time does play a role.", when: "It fits the comparison of a scan before with a scan after." }
     - { id: b, text: "Critical gaps are always false alarms", why: "Many of them are real and are used by attackers.", tempting: "False alarms do occur.", when: "It is right only for findings that were checked and refuted." }
-    - { id: c, text: "Nothing, because a gap is proof of an attack", why: "An open window is not proof of a burglar.", tempting: "Both occur together often.", when: "It is not right for any scan." }
+    - { id: c, text: "It has to name the CVE number, and then it is right", why: "A number does not prove that somebody used the gap.", tempting: "An exact report names the number.", when: "It fits an improvement of the first sentence." }
     - { id: d, text: "A gap shows only what was possible", correct: true, why: "Only logs or traces on the system can prove an attack." }
   explanation: "The scan is a good reason to look closely at WEB-04. Search its logs for the whole time since the gap has existed, and look for unusual files and accounts."
   clues: ["'So WEB-04 was attacked'"]

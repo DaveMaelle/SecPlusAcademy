@@ -8,9 +8,9 @@
   stem: "Which terms fit?"
   choices:
     - { id: a, text: "1 clustering, 2 load balancing", why: "The two descriptions are swapped here.", tempting: "Several servers work together in both.", when: "Right in the opposite order." }
-    - { id: b, text: "1 replication, 2 journaling", why: "These are ways of copying data and changes.", tempting: "Databases use both.", when: "Right in no case." }
+    - { id: b, text: "1 failover, 2 load balancing", why: "In system 1, all eight work all the time. Failover describes system 2.", tempting: "Both terms belong to availability.", when: "It fits with the two terms exchanged." }
     - { id: c, text: "1 load balancing, 2 clustering", correct: true, why: "One spreads work over many equal servers, and the other keeps one service alive." }
-    - { id: d, text: "1 cold site, 2 hot site", why: "These are alternative locations.", tempting: "A second server takes over.", when: "Right in no case." }
+    - { id: d, text: "1 replication, 2 parallel processing", why: "Replication copies data, and parallel processing compares two systems in a test.", tempting: "Eight equal servers look like copies.", when: "Replication fits a database that is copied to a second place." }
   explanation: "Load balancing: \"Who does the next request?\" Clustering: \"Who is responsible when one is missing?\" Both can be combined: a load balancer is often a cluster of two devices itself."
   clues: ["share the visitors", "takes over"]
   misconception: balancing-vs-clustering
@@ -41,9 +41,9 @@
   stem: "Which kinds of sites are these?"
   choices:
     - { id: a, text: "X cold, Y hot, Z warm", correct: true, why: "Only rooms, everything with live data, and hardware with older data." }
-    - { id: b, text: "X warm, Y cold, Z hot", why: "X has no hardware, and Y is ready within minutes.", tempting: "Three terms, three sites.", when: "Right in no case." }
-    - { id: c, text: "X hot, Y warm, Z cold", why: "The order of the readiness is turned round here.", tempting: "Hot sounds urgent.", when: "Right in no case." }
-    - { id: d, text: "X cold, Y warm, Z hot", why: "Y has live data and is ready faster than Z.", tempting: "Both Y and Z have hardware.", when: "Right in no case." }
+    - { id: b, text: "X cold, Y warm, Z hot", why: "Y has a live copy and is ready in five minutes, so it is the hot one.", tempting: "The first one is right.", when: "It fits if Y and Z were exchanged." }
+    - { id: c, text: "X warm, Y hot, Z cold", why: "X has neither hardware nor data.", tempting: "The second one is right.", when: "It fits if X had hardware and older data." }
+    - { id: d, text: "X hot, Y cold, Z warm", why: "X needs ten days, which is typical of a cold site.", tempting: "The third one is right.", when: "It fits if X and Y were exchanged." }
   explanation: "Look at the data and the time. Hot: minutes, expensive. Warm: hours to a day. Cold: days to weeks, cheap. The right one follows from the RTO and the RPO, and not from the wish."
   clues: ["none", "live copy", "last night"]
   misconception: site-mixup
@@ -88,9 +88,9 @@
   seconds: 70
   stem: "What is the price of platform diversity?"
   choices:
-    - { id: a, text: "Less availability, because different systems always disturb each other", why: "Independent systems protect each other from common mistakes.", tempting: "Differences cause friction.", when: "Right in no case as a general rule." }
-    - { id: b, text: "No price, because diversity only has advantages", why: "Every additional platform costs time and attention.", tempting: "More variety sounds only good.", when: "Right in no case." }
-    - { id: c, text: "The loss of all the warranties of the manufacturers", why: "Warranties do not depend on what stands next to a device.", tempting: "Manufacturers prefer their own products.", when: "Right in no case." }
+    - { id: a, text: "A higher risk that one gap hits everything at once", why: "Diversity lowers exactly this risk.", tempting: "More systems seem to have more gaps.", when: "It fits a company that uses only one platform." }
+    - { id: b, text: "A longer distance between the sites", why: "Diversity concerns technology and not places.", tempting: "Both are kinds of independence.", when: "It fits geographic dispersion." }
+    - { id: c, text: "A slower restore, because backups can no longer be used", why: "Backups work for each platform, even though the methods differ.", tempting: "Different systems need different tools.", when: "It fits only when nobody has planned the tools." }
     - { id: d, text: "More knowledge and work, because every platform needs its own care", correct: true, why: "Two systems mean two kinds of updates, settings and experts." }
   explanation: "Diversity protects against one mistake that hits everything. Use it where this would be fatal, for example with the outer and the inner firewall. Everywhere else, uniformity is usually safer."
   clues: ["price", "diversity"]
@@ -105,9 +105,9 @@
   stem: "A company runs its shop at provider A and has an account at provider B \"for emergencies\". When A fails, nothing works. What was missing?"
   choices:
     - { id: a, text: "A working copy at B, and a tested switch-over", correct: true, why: "An empty account is not a second leg." }
-    - { id: b, text: "A contract with a third provider, C", why: "That account would be just as empty.", tempting: "Three are safer than two.", when: "Right in no case." }
-    - { id: c, text: "A faster connection to provider A", why: "Provider A was not reachable at all.", tempting: "Connections matter in the cloud.", when: "Right in no case." }
-    - { id: d, text: "A higher bill at B, so that B reacts faster", why: "Money alone does not move an application.", tempting: "Better contracts have better service.", when: "Right in no case." }
+    - { id: b, text: "A higher service level in the contract with A", why: "A better promise does not start the shop when A fails.", tempting: "A was the one that failed.", when: "It fits a claim for a refund." }
+    - { id: c, text: "A faster login to the account at B", why: "Even a quick login leads to an empty account.", tempting: "Every minute counts in an emergency.", when: "It fits a plan in which everything else is ready." }
+    - { id: d, text: "A backup of the shop at A", why: "It cannot be reached when A has failed.", tempting: "A backup is a necessary part.", when: "It fits if the backup is stored outside A." }
   explanation: "Multi-cloud helps only if the application really runs or can start at both. This needs the same functions, copied data, DNS with short times, and exercises. Without this, it only doubles the work."
   clues: ["\"for emergencies\"", "nothing works"]
   misconception: multicloud-automatic
@@ -137,10 +137,10 @@
   scenario: "Finding 1: Only one person can operate the recovery system.\nFinding 2: The licenses allow 200 VPN users, and 500 are needed.\nFinding 3: The server room's cooling is at its limit."
   stem: "Which areas of capacity planning are these?"
   choices:
-    - { id: a, text: "1 technology, 2 infrastructure, 3 people", why: "None of the three fits its area here.", tempting: "All three terms are used.", when: "Right in no case." }
-    - { id: b, text: "1 infrastructure, 2 people, 3 technology", why: "Cooling belongs to the building, and licenses are not people.", tempting: "500 people need the VPN.", when: "Right in no case." }
+    - { id: a, text: "1 people, 2 infrastructure, 3 technology", why: "Licenses belong to technology, and cooling belongs to infrastructure.", tempting: "The first one is right.", when: "It fits if findings 2 and 3 were exchanged." }
+    - { id: b, text: "1 technology, 2 people, 3 infrastructure", why: "A person who is the only one with this knowledge is a question of people.", tempting: "The recovery system is technology, and users are people.", when: "It fits other findings, such as too few servers." }
     - { id: c, text: "1 people, 2 technology, 3 infrastructure", correct: true, why: "Knowledge, software and hardware, and the building with power and cooling." }
-    - { id: d, text: "All three technology", why: "People and buildings can be the bottleneck as well.", tempting: "IT is involved everywhere.", when: "Right in no case." }
+    - { id: d, text: "1 people, 2 people, 3 infrastructure", why: "The number of licenses is a limit of the technology.", tempting: "The 500 users are people.", when: "It fits if 300 more employees had to be trained." }
   explanation: "The weakest area decides. Enough servers do not help without cooling, and enough cooling does not help without somebody who knows the system. Check all three for each plan."
   clues: ["one person", "licenses", "cooling"]
   misconception: capacity-only-hardware
@@ -217,9 +217,9 @@
   seconds: 70
   stem: "A company encrypts its backup tapes and sends them to a vault. Which question must the emergency plan answer?"
   choices:
-    - { id: a, text: "Which color the tapes have in the vault", why: "This helps with sorting and nothing else.", tempting: "Tapes have to be found.", when: "Right in no case." }
-    - { id: b, text: "Whether the tapes could be sold after some years", why: "Data carriers with company data are not sold.", tempting: "Used tapes have a value.", when: "Right in no case." }
-    - { id: c, text: "How the vault encrypts the tapes a second time", why: "The vault only stores the tapes.", tempting: "Twice sounds safer.", when: "Right in no case." }
+    - { id: a, text: "How many tapes the vault holds at most", why: "It is a matter of planning and does not decide about the restoration.", tempting: "Space for tapes has to be planned.", when: "It fits the contract with the vault." }
+    - { id: b, text: "Whether the tapes may be used again after a year", why: "It concerns the operation and not the emergency.", tempting: "The number of uses is limited.", when: "It fits the plan for rotating the tapes." }
+    - { id: c, text: "Which method was used for the encryption", why: "It is written in the documentation, and without the key it does not help.", tempting: "The method does have to be known.", when: "It fits a check of the encryption by an auditor." }
     - { id: d, text: "Where the key is when the building has been destroyed", correct: true, why: "Without the key, the tapes are worthless, even for their owner." }
   explanation: "Store the key separately from the data and from the building: with two people, in a safe at another place, or in a key service. Then practice a restore with exactly this key."
   clues: ["encrypts", "emergency plan"]
@@ -235,9 +235,9 @@
   stem: "Why does the snapshot not help?"
   choices:
     - { id: a, text: "It was on the same storage system as the machine", correct: true, why: "With the volume, both the machine and its snapshot are gone." }
-    - { id: b, text: "It was more than two hours old and had expired", why: "Snapshots do not expire after two hours.", tempting: "Old copies lose value.", when: "Right in no case." }
+    - { id: b, text: "It was made more than two hours before the failure", why: "Two hours would cost some data, but the snapshot itself is missing.", tempting: "Older copies are worth less.", when: "It fits the question how much data is lost." }
     - { id: c, text: "It was made while the machine was running", why: "Snapshots of running machines are normal.", tempting: "Running systems change.", when: "Right for questions about consistent data." }
-    - { id: d, text: "It has to be paid for before it can be used", why: "Nothing in the log points to a payment.", tempting: "Cloud functions cost money.", when: "Right in no case." }
+    - { id: d, text: "It was not encrypted", why: "Encryption has nothing to do with the loss of the storage.", tempting: "Missing encryption is a common finding.", when: "It fits the question who could read a stolen copy." }
   explanation: "A snapshot is a quick way back after a failed update. It is no backup, because it shares the fate of its storage. Copy important snapshots to a different system regularly."
   clues: ["same storage system"]
   misconception: snapshot-is-backup
@@ -251,9 +251,9 @@
   scenario: "```\nBackup log, 12 months:   365 x \"success\"\nRestore test today:      \"archive incomplete, table ORDERS missing\"\nBackup selection:        changed in February (new database added)\n```"
   stem: "What is the MOST likely cause?"
   choices:
-    - { id: a, text: "The backup program lied for 365 days on purpose", why: "It reported correctly on its task.", tempting: "The message was misleading.", when: "Right in no case." }
+    - { id: a, text: "The backup ran while the table was locked", why: "Then a warning would appear in the log, and the other nights would have worked.", tempting: "Locked files are a frequent problem.", when: "It fits a log with single errors." }
     - { id: b, text: "The new table was never included in the selection", correct: true, why: "The program reported success for what it was told to save." }
-    - { id: c, text: "The restore test destroyed the table", why: "The test reads the archive and does not change it.", tempting: "It was found during the test.", when: "Right in no case." }
+    - { id: c, text: "The archive was damaged during the transfer to the vault", why: "Then larger parts would be unreadable, and not exactly the new table.", tempting: "Damaged archives do occur.", when: "It fits an error in the checksum." }
     - { id: d, text: "The tapes became too old after twelve months", why: "Then more than one table would be damaged.", tempting: "Media become old.", when: "Right with read errors in several places." }
   explanation: "\"Success\" means: the job ran. Only a restore shows whether the right things are inside. After each change of a system, check the selection, and restore something different every month."
   clues: ["365 x \"success\"", "missing"]
@@ -268,9 +268,9 @@
   stem: "What can journaling do that a nightly backup can NOT?"
   choices:
     - { id: a, text: "Protect against the theft of the server", why: "This needs a copy at a different place.", tempting: "Both serve the recovery.", when: "Right for an offsite backup." }
-    - { id: b, text: "Make the server faster during the day", why: "Writing a journal costs a little time.", tempting: "Journals are fast to write.", when: "Right in no case." }
+    - { id: b, text: "Reduce the storage space for backups", why: "A journal needs additional space.", tempting: "It stores only changes.", when: "It fits incremental backups." }
     - { id: c, text: "Restore a database to a chosen minute", correct: true, why: "The backup is the start, and the journal repeats each change up to that point." }
-    - { id: d, text: "Replace the nightly backup completely", why: "Without a starting point, the journal is of no use.", tempting: "It contains every change.", when: "Right in no case." }
+    - { id: d, text: "Restore the database without any backup", why: "The journal needs a starting point, so a full backup is still necessary.", tempting: "It contains all the changes.", when: "It fits only a journal that goes back to the very beginning." }
   explanation: "Backup plus journal: restore the last backup, then replay the journal up to 10:41, one minute before the mistake. Keep the journal on a different system than the database."
   clues: ["NOT", "journaling"]
   misconception: replication-is-backup
@@ -285,8 +285,8 @@
   stem: "What will probably happen at the next power failure?"
   choices:
     - { id: a, text: "Nothing, because the generator was tested successfully", why: "It needs 45 seconds, and nobody bridges them.", tempting: "Its test was good.", when: "Right with a healthy battery." }
-    - { id: b, text: "The generator will charge the old battery within seconds", why: "Batteries do not charge that fast, and an old one hardly at all.", tempting: "The generator delivers power.", when: "Right in no case." }
-    - { id: c, text: "The UPS will run for several hours at a load of 80%", why: "Even a new one lasts for minutes at this load.", tempting: "80% leaves some reserve.", when: "Right in no case." }
+    - { id: b, text: "The UPS will switch to the generator without a gap, because the generator is OK", why: "The generator needs 45 seconds, and the old battery has to bridge them.", tempting: "The test of the generator was successful.", when: "It fits a UPS with a good battery." }
+    - { id: c, text: "The generator will not start because of the old battery in the UPS", why: "The generator has a starter battery of its own.", tempting: "Both have to do with batteries.", when: "It fits an old starter battery in the generator." }
     - { id: d, text: "The servers go off before the generator delivers power", correct: true, why: "The old battery cannot bridge the 45 seconds." }
   explanation: "A chain is as strong as its weakest part. UPS and generator depend on each other. Batteries last for a few years, so their replacement belongs in the calendar, and the warning belongs on a screen that somebody watches."
   clues: ["replace battery", "45 s"]
