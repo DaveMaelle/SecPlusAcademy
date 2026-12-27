@@ -2,7 +2,7 @@
 import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { MarkdownView } from './markdown-view'
-import { useOnline } from './offline-sync'
+import { useOnline, useRetry } from './offline-sync'
 import { Choices, Confidence, Stem } from './question'
 import { gradeQuestion } from '@/lib/engine/grade'
 import { pickCards, pickQuestions, splitSections } from '@/lib/engine/offline'
@@ -22,6 +22,7 @@ export function OfflineApp({ domains }: { domains: Domain[] }) {
   const online = useOnline(); const hash = useSyncExternalStore(onHash, () => location.hash, () => ''); const [data, setData] = useState<Data | null>(null); const [at, setAt] = useState<string | null>(null); const [note, setNote] = useState('')
   const reload = useCallback(async () => setData(await load().catch(() => EMPTY)), []); const stored = useCallback(() => setData((d) => d && { ...d, waiting: d.waiting + 1 }), [])
   const send = useCallback(async () => { const r = await sync().catch(() => null); setNote(r ? r.message : 'This browser refused access to its storage.'); await reload() }, [reload])
+  useRetry(useCallback((r) => { setNote(r.message); void reload() }, [reload]))
   useEffect(() => { if (online && used()) void waiting().then((w) => (w.length ? send() : undefined)).catch(() => {}) }, [online, send])
   // Every change of view reads the storage again, so that a card reviewed a moment ago is not offered twice.
   useEffect(() => { let on = true; scrollTo({ top: 0 }); void load().catch(() => EMPTY).then((d) => { if (on) { setData(d); setAt(hash) } }); return () => { on = false } }, [hash])
