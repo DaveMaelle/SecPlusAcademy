@@ -4,8 +4,8 @@
 
 ## Next task
 
-1. **Apply the migration `20261227160000_editor_and_tutor.sql` to the hosted database.** It needs the owner's approval. Until then the content editor and the AI tutor stay closed there.
-2. **Check the main journey on the hosted app**: read a section and mark it, answer questions, take a short exam, do a lab, and review cards. Only the owner can sign in there. The first visit after a deployment publishes the new content.
+1. **Check the main journey on the hosted app**: read a section and mark it, answer questions, take a short exam, do a lab, and review cards. Only the owner can sign in there.
+2. **Open the content editor on the hosted app** and publish one small correction. For the AI tutor, add `ANTHROPIC_API_KEY` in Vercel, redeploy, and ask a few questions.
 3. **An outside technical review.** See phase 9 in DEVELOPMENT_ROADMAP.md.
 
 ## Done
@@ -43,7 +43,7 @@
 | Database tests, real PostgreSQL, Supabase Auth and PostgREST | 25 of 25, with the same update guard and time limits as the hosted platform |
 | Browser tests, production build, in the engines of Chrome, Firefox and Safari | 34 of 34 |
 | Types, lint, GitHub checks, Vercel build | Pass |
-| Hosted app | Sign-up and sign-in work. Publishing failed at first. It was repaired and confirmed on 2026-12-26: 797 topics, 18 lessons and 96 questions in the hosted database, and no errors in the logs. The full journey is not tested there yet |
+| Hosted app | Sign-up and sign-in work. Checked on 2026-12-27: all six migrations applied, and 92 lessons, 2,000 questions and 150 practical exercises in the hosted database, with no errors in the logs since. The full journey is not tested there yet |
 
 ## Content coverage
 

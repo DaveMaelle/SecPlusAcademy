@@ -9,7 +9,7 @@ export const metadata = { title: 'Tutor' }
 const OFF: Record<Off, React.ReactNode> = {
   key: <>The AI tutor is optional and switched off, because no API key is set. Everything else works without it, including both explanation buttons in lessons and question reviews. To use it, set <code>ANTHROPIC_API_KEY</code> as an environment variable of the server and deploy again. DEPLOYMENT.md in the project explains this, the cost and the spending limit.</>,
   price: <>The AI tutor is off, because the price of the chosen model is not known, so the spending limit could not be kept. Set <code>TUTOR_PRICE_INPUT</code> and <code>TUTOR_PRICE_OUTPUT</code> in US dollars per million tokens, or choose another <code>TUTOR_MODEL</code>.</>,
-  database: <>The AI tutor needs one database update first: the migration <code>20261227160000_editor_and_tutor.sql</code>.</>,
+  database: <>The AI tutor needs one database update first: the migration <code>20261227193407_editor_and_tutor.sql</code>.</>,
   owner: <>Only the owner of this app can use the AI tutor, because every answer costs money. Everything else works without it.</>,
 }
 type Good = Exclude<Reply, { error: string }>

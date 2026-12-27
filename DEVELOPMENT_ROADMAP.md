@@ -21,9 +21,8 @@
 
 1. A qualified reviewer reads the technical content. The result goes into `content/reviews.yaml` (see CONTENT_STANDARDS.md).
 2. The owner goes through the main journey on the hosted app.
-3. The migration `20261227160000_editor_and_tutor.sql` is applied to the hosted database.
-4. A few questions to the AI tutor with a real key.
-5. Offline study on a real phone.
+3. A few questions to the AI tutor with a real key.
+4. Offline study on a real phone.
 
 ## Tools that come with their content
 

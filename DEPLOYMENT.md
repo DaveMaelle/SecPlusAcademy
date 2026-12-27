@@ -38,7 +38,7 @@ An answer with the default model costs roughly 1 to 4 cents. The highest possibl
 
 ## Updates
 
-Push to `main`. Your progress is not touched. New content is published the next time the owner opens the app. Apply new migrations before pushing code that needs them. The app works without `20261227160000_editor_and_tutor.sql`, but the content editor and the AI tutor stay closed until it is applied.
+Push to `main`. Your progress is not touched. New content is published the next time the owner opens the app. Apply new migrations before pushing code that needs them. The app works without `20261227193407_editor_and_tutor.sql`, but the content editor and the AI tutor stay closed until it is applied.
 
 ## Backups
 
