@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Question bank: 91 more questions for domain 4.
 - Question bank: 64 more questions for domain 1.
 - Question bank: 87 more questions for domain 3.
 - Question bank: 124 more questions for domain 2.

@@ -1,0 +1,132 @@
+- id: q-4.1-071
+  topics: [4.1/secure-baselines/maintain, 4.1/secure-baselines/deploy]
+  lesson: 4.1-secure-baselines#maintain
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nCompliance with baseline v4      Jan 98%   Apr 91%   Jul 83%   Oct 74%\nChanges to the baseline itself   none\n```"
+  stem: "What do these figures show, and what helps MOST?"
+  choices:
+    - { id: a, text: "The baseline has become stricter: go back to version 3", why: "The second line says that it has not been changed.", tempting: "The figures look as if the demands had risen.", when: "Right after a new, stricter version." }
+    - { id: b, text: "The check is broken: switch it off until next year", why: "A steady decline over months points to real changes.", tempting: "Tools can be wrong.", when: "Right after proof of a mistake in the check." }
+    - { id: c, text: "The result is good: 74% is well above half", why: "One computer in four no longer fulfills the minimum.", tempting: "Nobody reaches 100%.", when: "Right in no case." }
+    - { id: d, text: "The systems are drifting away: enforce the baseline automatically", correct: true, why: "The baseline has stayed the same, and the computers have changed bit by bit." }
+  explanation: "Establish, deploy, maintain: the third step never ends. Regular correction by a tool, exceptions with a reason, and a look at the causes: who changes what, and why?"
+  clues: ["98%", "74%", "none"]
+  misconception: baseline-finished
+  refs: [comptia-sy0-701]
+- id: q-4.1-072
+  topics: [4.1/hardening-targets/switches]
+  lesson: 4.1-hardening-common-targets#switches
+  style: config-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\ninterface Gi0/12\n switchport mode access\n switchport access vlan 20\n spanning-tree bpduguard enable\n```"
+  stem: "Somebody connects a small switch of his own to this port, and it sends spanning tree messages. What happens?"
+  choices:
+    - { id: a, text: "The port is switched off", correct: true, why: "BPDU guard does not accept such messages on a port for end devices." }
+    - { id: b, text: "The small switch takes over the control of the whole network", why: "This is exactly what the last line prevents.", tempting: "Without protection, it would be possible.", when: "Right without BPDU guard, in the worst case." }
+    - { id: c, text: "The port changes to a trunk and carries all the VLANs", why: "The mode of the port is fixed to access.", tempting: "Switches often negotiate trunks.", when: "Right with the mode \"dynamic\"." }
+    - { id: d, text: "Nothing, because spanning tree messages are always ignored", why: "They are evaluated by default.", tempting: "The network goes on working.", when: "Right in no case." }
+  explanation: "Three small features for ports with end devices: fixed access mode, BPDU guard, and port security. DHCP snooping protects against false DHCP servers. Assign each one to its attack."
+  clues: ["bpduguard", "spanning tree"]
+  misconception: switch-feature-mixup
+  refs: [comptia-sy0-701]
+- id: q-4.1-073
+  topics: [4.1/hardening-targets/servers, 4.1/hardening-targets/workstations]
+  lesson: 4.1-hardening-common-targets#servers
+  style: first-action
+  difficulty: 3
+  seconds: 70
+  stem: "A new server runs 14 services, and its task needs three of them. What does the administrator do FIRST when hardening it?"
+  choices:
+    - { id: a, text: "Move all of the 14 services to unusual port numbers", why: "A scan finds them anyway, and the gaps remain.", tempting: "Standard ports are tried first.", when: "Right in no case as a protection." }
+    - { id: b, text: "Remove or disable the eleven services that are not needed", correct: true, why: "What does not run needs no patch and offers no way in." }
+    - { id: c, text: "Install a second firewall in front of the server", why: "The unnecessary services would still run.", tempting: "It blocks access from outside.", when: "Right as a further layer." }
+    - { id: d, text: "Write a warning into the login message of the server", why: "Such a warning deters hardly anybody.", tempting: "It is quickly done.", when: "Right as a legal notice." }
+  explanation: "Remove first, then patch, then configure, then limit access, then monitor. The first step saves work in all the later ones."
+  clues: ["needs three of them"]
+  misconception: hide-vs-close
+  refs: [comptia-sy0-701]
+- id: q-4.1-074
+  topics: [4.1/mobile-solutions/deployment-models/bring-your-own-device, 4.1/mobile-solutions/deployment-models/corporate-owned-personally-enabled]
+  lesson: 4.1-mobile-solutions#bring-your-own-device
+  style: comparison
+  difficulty: 3
+  seconds: 70
+  scenario: "Company A: \"Employees use their own phones, with a protected area for work.\"\nCompany B: \"We buy the phones, and private use is allowed.\""
+  stem: "Which models are these, and which one gives the company more control?"
+  choices:
+    - { id: a, text: "A COPE, B BYOD; A gives more control", why: "The two are swapped here. In A, the phones belong to the employees.", tempting: "Both permit private and company use.", when: "Right in no case." }
+    - { id: b, text: "A CYOD, B BYOD; both give the same control", why: "In CYOD, employees choose from a list of the company.", tempting: "Employees have a say in A.", when: "Right in no case." }
+    - { id: c, text: "A BYOD, B COPE; B gives more control", correct: true, why: "Whoever owns the device may set the rules for the whole device." }
+    - { id: d, text: "A BYOD, B COPE; A gives more control", why: "The terms are right, but the company controls only its area on private phones.", tempting: "The protected area is strictly managed.", when: "Right in no case." }
+  explanation: "BYOD: own device. CYOD: choice from a list. COPE: the company's device, private use allowed. The more private the device, the more important are containers, agreements, and wiping only the company's part."
+  clues: ["their own", "We buy"]
+  misconception: deployment-models
+  refs: [comptia-sy0-701]
+- id: q-4.1-075
+  topics: [4.1/wireless-security-settings/wi-fi-protected-access-3, 4.1/wireless-security-settings/cryptographic-protocols]
+  lesson: 4.1-wireless-security#wi-fi-protected-access-3
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "A café wants to encrypt the connection of every guest without giving out a password. Which technology is made for this?"
+  choices:
+    - { id: a, text: "WPA3-Enterprise", why: "It needs an account or a certificate for every guest.", tempting: "It is the strongest form.", when: "Right for employees of a company." }
+    - { id: b, text: "WPA2-Personal with the password on the menu", why: "Everybody who knows the password can calculate other guests' keys from the recorded start.", tempting: "Many cafés do this.", when: "Right in no case for this aim." }
+    - { id: c, text: "WEP with a hidden network name", why: "WEP is broken, and hiding a name protects nothing.", tempting: "It is very old and simple.", when: "Right in no case." }
+    - { id: d, text: "Enhanced Open (OWE)", correct: true, why: "It encrypts each connection, but it does not check who operates the network." }
+  explanation: "Open networks no longer have to be unencrypted. Against a false access point, OWE does not help, so guests still need HTTPS or a VPN. Older devices connect without encryption in a transition mode."
+  clues: ["without giving out a password"]
+  misconception: personal-vs-enterprise
+  refs: [comptia-sy0-701]
+- id: q-4.1-076
+  topics: [4.1/application-security/input-validation, 4.1/application-security/secure-cookies]
+  lesson: 4.1-application-security#input-validation
+  style: scenario
+  difficulty: 4
+  seconds: 90
+  stem: "A shop checks in the browser whether a voucher is valid, and stores the result in a cookie: voucher=valid. What is wrong?"
+  choices:
+    - { id: a, text: "The customer controls both the browser and the cookie", correct: true, why: "He can change the value and pay less, so the server has to check." }
+    - { id: b, text: "The cookie should be called differently, so that nobody understands it", why: "Whoever tries a little will find out.", tempting: "Clear names help attackers.", when: "Right in no case." }
+    - { id: c, text: "The voucher should be checked twice in the browser", why: "Both checks run on the customer's side.", tempting: "Twice is safer than once.", when: "Right in no case." }
+    - { id: d, text: "The cookie needs the attribute Secure, and then the value is genuine", why: "Secure protects the way and not the content against the customer.", tempting: "It is an important attribute.", when: "Right for session cookies in addition." }
+  explanation: "Checks in the browser are a service for honest users: quick hints. Decisions are made on the server, with data that the server itself has stored. A cookie should contain only a random session number."
+  clues: ["in the browser", "voucher=valid"]
+  misconception: client-side-check
+  refs: [comptia-sy0-701]
+- id: q-4.1-077
+  topics: [4.1/sandboxing, 4.1/application-security/code-signing]
+  lesson: 4.1-application-security#sandboxing
+  style: comparison
+  difficulty: 3
+  seconds: 70
+  stem: "What does a signature say about a program, and what does a sandbox say?"
+  choices:
+    - { id: a, text: "The signature shows the behavior, and the sandbox shows the origin", why: "The two descriptions are swapped here.", tempting: "Both help with unknown programs.", when: "Right in no case." }
+    - { id: b, text: "The signature shows the origin, and the sandbox shows the behavior", correct: true, why: "One answers \"from whom?\", and the other one \"what does it do?\"." }
+    - { id: c, text: "Both prove that the program has no mistakes at all", why: "A genuine program can have gaps, and a sandbox sees only a short time.", tempting: "Both are signs of quality.", when: "Right in no case." }
+    - { id: d, text: "Both encrypt the program, so that nobody can read it", why: "Neither of them hides the content.", tempting: "Signatures use cryptography.", when: "Right in no case." }
+  explanation: "Together, they are stronger: known origin and harmless behavior. Some malware waits or notices the sandbox. Therefore, monitoring on the real computer remains necessary."
+  clues: ["signature", "sandbox"]
+  misconception: sandbox-purpose
+  refs: [comptia-sy0-701]
+- id: q-4.1-078
+  topics: [4.1/hardening-targets/cloud-infrastructure]
+  lesson: 4.1-hardening-common-targets#cloud-infrastructure
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nFinding: security group \"db-sg\"  inbound 3306 from 0.0.0.0/0\nCreated: \"temporary, for migration\", 14 months ago\n```"
+  stem: "What has to be done, and by whom?"
+  choices:
+    - { id: a, text: "The provider closes the port, because it operates the network", why: "It offers the function, and the customer sets it.", tempting: "The provider owns the cables.", when: "Right for faults of the platform." }
+    - { id: b, text: "Nobody, because the rule was only temporary", why: "It has been open to the whole internet for 14 months.", tempting: "The word sounds harmless.", when: "Right in no case." }
+    - { id: c, text: "The customer limits the source to the servers that need the database", correct: true, why: "Rules for access belong to the customer's part of the responsibility." }
+    - { id: d, text: "The customer moves the database to port 3307", why: "A scan finds this port just as quickly.", tempting: "The standard port attracts attention.", when: "Right in no case." }
+  explanation: "\"Temporary\" needs a date that a machine checks. Automatic rules can refuse 0.0.0.0/0 for databases, or remove it after some hours. Also check who has connected in these 14 months."
+  clues: ["0.0.0.0/0", "14 months"]
+  misconception: cloud-shared
+  refs: [comptia-sy0-701]

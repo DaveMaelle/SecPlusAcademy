@@ -1,0 +1,115 @@
+- id: q-4.6-076
+  topics: [4.6/provisioning-de-provisioning-user-accounts]
+  lesson: 4.6-account-lifecycle#provisioning-and-de-provisioning
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nHR:        k.lund   last day 2026-09-30\nDirectory: k.lund   disabled 2026-09-30 17:05\nVPN:       k.lund   login ok 2026-10-02 22:14 (local account on the VPN device)\n```"
+  stem: "How was this login possible?"
+  choices:
+    - { id: a, text: "The VPN had an account of its own that nobody had disabled", correct: true, why: "The directory cannot switch off what it does not manage." }
+    - { id: b, text: "The directory switched the account on again on October 2", why: "The VPN did not ask the directory.", tempting: "The account worked again.", when: "Right with an entry \"enabled\" in the directory." }
+    - { id: c, text: "VPN logins are valid for 48 hours after the last day", why: "There is no such general rule.", tempting: "Sessions last for some time.", when: "Right for an old session, but this is a new login." }
+    - { id: d, text: "HR entered the wrong last day", why: "Even then, the VPN account would have been forgotten.", tempting: "Dates are often wrong.", when: "Right in no case as an explanation." }
+  explanation: "Connect every system with the central directory, and look for local accounts regularly. The offboarding list needs an entry for each system that has accounts of its own."
+  clues: ["local account"]
+  misconception: deprovision-later
+  refs: [comptia-sy0-701]
+- id: q-4.6-077
+  topics: [4.6/single-sign-on/open-authorization, 4.6/single-sign-on/security-assertions-markup-language]
+  lesson: 4.6-federation-and-sso#open-authorization-oauth
+  style: comparison
+  difficulty: 3
+  seconds: 80
+  scenario: "Need 1: Employees sign in to a supplier's website with their company account.\nNeed 2: A calendar app may read a user's appointments without knowing his password."
+  stem: "Which technologies are made for these needs?"
+  choices:
+    - { id: a, text: "1 OAuth, 2 SAML", why: "The two are swapped here. OAuth alone is about permission and not about login.", tempting: "Both work with tokens.", when: "Right in the opposite order." }
+    - { id: b, text: "1 SAML, 2 OAuth", correct: true, why: "One confirms who somebody is, and the other one passes on a limited permission." }
+    - { id: c, text: "1 LDAP, 2 RADIUS", why: "LDAP asks a directory, and RADIUS serves network access.", tempting: "All of them belong to identity.", when: "Right for access inside a company network." }
+    - { id: d, text: "1 password vault, 2 biometrics", why: "Neither of them connects two companies or two services.", tempting: "Both belong to logins.", when: "Right in no case." }
+  explanation: "SAML: a signed statement \"this is Lena from Fernhill\". OAuth: a token \"may read the calendar\". OpenID Connect adds a login on top of OAuth, and many modern applications use it."
+  clues: ["sign in", "may read"]
+  misconception: oauth-is-login
+  refs: [comptia-sy0-701]
+- id: q-4.6-078
+  topics: [4.6/multifactor-authentication/implementations/security-keys, 4.6/password-concepts/passwordless]
+  lesson: 4.6-multifactor-authentication#security-keys
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "Attackers build a forged login page that passes on everything a user enters, including the six-digit code. Why does a security key (FIDO2) resist this?"
+  choices:
+    - { id: a, text: "Its code has eight digits and not only six", why: "A security key shows no code at all.", tempting: "Longer codes are harder to guess.", when: "Right in no case." }
+    - { id: b, text: "It warns the user with a red light on forged pages", why: "It does not judge pages. The binding works without any attention.", tempting: "It has a light.", when: "Right in no case." }
+    - { id: c, text: "Its answer is tied to the address of the genuine page", correct: true, why: "On the forged page, the browser asks for a different address, and no usable answer exists." }
+    - { id: d, text: "It works only when the computer has no internet connection", why: "The login takes place over the internet.", tempting: "Devices without a network are safe.", when: "Right in no case." }
+  explanation: "Codes, SMS and push messages can be passed on by a page in between. Passkeys and security keys cannot, because the address is part of the calculation. This is called phishing-resistant."
+  clues: ["passes on", "address"]
+  misconception: all-mfa-equal
+  refs: [comptia-sy0-701]
+- id: q-4.6-079
+  topics: [4.6/password-concepts/password-best-practices/length, 4.6/password-concepts/password-best-practices/complexity]
+  lesson: 4.6-passwords-and-passwordless#length
+  style: calculation
+  difficulty: 4
+  seconds: 90
+  stem: "Password A: 8 random characters out of 95. Password B: 16 random lower-case letters (26). About how many combinations are there?"
+  choices:
+    - { id: a, text: "A about 4.4 × 10^22, B about 6.6 × 10^15", why: "The two descriptions are swapped here.", tempting: "More kinds of characters seem stronger.", when: "Right in no case." }
+    - { id: b, text: "Both about the same, because 8 × 95 and 16 × 26 are similar", why: "Powers are needed and not products.", tempting: "760 and 416 are close.", when: "Right in no case." }
+    - { id: c, text: "A about 760, B about 416", why: "Here, multiplication took the place of powers.", tempting: "Both numbers are in the text.", when: "Right in no case." }
+    - { id: d, text: "A about 6.6 × 10^15, B about 4.4 × 10^22", correct: true, why: "95^8 and 26^16: the length beats the larger set of characters." }
+  explanation: "Every additional character multiplies the work. This applies to random choices. \"passwordpassword\" also has 16 letters and is among the first guesses. So: long, random or a phrase of random words, and a check against known passwords."
+  clues: ["8", "16"]
+  misconception: complexity-over-length
+  refs: [comptia-sy0-701]
+- id: q-4.6-080
+  topics: [4.6/privileged-access-management-tools/just-in-time-permissions, 4.6/privileged-access-management-tools/ephemeral-credentials]
+  lesson: 4.6-privileged-access#just-in-time-permissions
+  style: scenario
+  difficulty: 3
+  seconds: 70
+  stem: "An administrator requests rights at 10:00, receives them for one hour, and works with a password that nobody else knows and that expires at 11:00. Which two ideas are combined here?"
+  choices:
+    - { id: a, text: "Just-in-time permissions and ephemeral credentials", correct: true, why: "The rights come only when needed, and the login data lives only briefly." }
+    - { id: b, text: "Discretionary access and password reuse", why: "Nobody shares his own file, and nothing is used twice.", tempting: "A password is involved.", when: "Right in no case." }
+    - { id: c, text: "Single sign-on and federation", why: "Nobody signs in to a partner's system.", tempting: "Both make work easier.", when: "Right for access across companies." }
+    - { id: d, text: "Attestation and identity proofing", why: "No list is confirmed, and no identity card is checked.", tempting: "Somebody approves the request.", when: "Right in no case." }
+  explanation: "What does not exist cannot be stolen. At 11:01, a thief finds neither rights nor a valid password. In addition, each request leaves a trace with a reason."
+  clues: ["for one hour", "expires"]
+  misconception: admin-all-day
+  refs: [comptia-sy0-701]
+- id: q-4.6-081
+  topics: [4.6/access-controls/time-of-day-restrictions, 4.6/access-controls/rule-based]
+  lesson: 4.6-access-control-models#time-of-day-restrictions
+  style: config-interpretation
+  difficulty: 3
+  seconds: 80
+  scenario: "```\nrule 5: group=cashiers  resource=pos  days=Mon-Sat  time=07:00-21:00  allow\nrule 9: any             resource=pos  deny\n```"
+  stem: "A cashier logs in on Sunday at 10:00. What happens?"
+  choices:
+    - { id: a, text: "The login is permitted by rule 5", why: "The time fits, and the day does not.", tempting: "10:00 lies between 07:00 and 21:00.", when: "Right on Saturday." }
+    - { id: b, text: "The login is refused by rule 9", correct: true, why: "Sunday does not fit rule 5, so the next matching rule applies." }
+    - { id: c, text: "The login is permitted, because cashiers always need access", why: "The rules decide and not the need.", tempting: "It is their work.", when: "Right in no case." }
+    - { id: d, text: "The system asks the cashier whether he is allowed", why: "The rules know only allow and deny.", tempting: "Unclear cases are often asked.", when: "Right in no case." }
+  explanation: "Conditions are connected with \"and\": group, resource, day and time must all fit. If the shop opens on a special Sunday, somebody has to change the rule in time, and change it back."
+  clues: ["Sunday", "Mon-Sat"]
+  misconception: rbac-rubac
+  refs: [comptia-sy0-701]
+- id: q-4.6-082
+  topics: [4.6/federation, 4.6/identity-proofing]
+  lesson: 4.6-federation-and-sso#federation
+  style: scenario
+  difficulty: 4
+  seconds: 90
+  stem: "A company accepts logins of a partner through federation. The partner gives accounts to people without checking who they are. What is the danger?"
+  choices:
+    - { id: a, text: "The partner can read all the passwords of the company", why: "Passwords are not exchanged in a federation.", tempting: "Both systems are connected.", when: "Right in no case." }
+    - { id: b, text: "The company's own employees can no longer log in", why: "Their login does not depend on the partner.", tempting: "Changes to logins cause failures.", when: "Right in no case." }
+    - { id: c, text: "The company trusts identities that nobody has checked", correct: true, why: "Federation passes on trust, including its weaknesses." }
+    - { id: d, text: "The logins of the partner's employees become slower", why: "Speed is not the danger in this case.", tempting: "An additional step is needed.", when: "Right in no case as the main danger." }
+  explanation: "Before trusting, ask: how are people checked, which factors are required, how quickly do accounts end? Write the answers into the contract, and give partner accounts only narrow rights."
+  clues: ["without checking who they are"]
+  misconception: proofing-vs-authentication
+  refs: [comptia-sy0-701]

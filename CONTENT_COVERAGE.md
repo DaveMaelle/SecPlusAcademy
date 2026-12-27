@@ -9,7 +9,7 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 | Topics taught | 797 / 797 (100%) |
 | Objectives with every topic taught | 28 / 28 (100%) |
 | Lessons | 92 (190,626 words) |
-| Practice questions | 1768 / 2000 (88%) |
+| Practice questions | 1854 / 2000 (93%) |
 | Flashcards | 1032 / 800 (129%) |
 | Performance-based questions | 61 / 100 (61%) |
 | Laboratories | 38 / 50 (76%) |
@@ -31,15 +31,15 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 | 3.2 Given a scenario, apply security principles to secure enterprise infrastructure. | 8 | validated | 34/34 | 79 | 46 | 2 | 2 |
 | 3.3 Compare and contrast concepts and strategies to protect data. | 9 | validated | 30/30 | 64 | 40 | 2 | 1 |
 | 3.4 Explain the importance of resilience and recovery in security architecture. | 9 | validated | 30/30 | 69 | 44 | 2 | 1 |
-| 4.1 Given a scenario, apply common security techniques to computing resources. | 10 | validated | 41/41 | 70 | 50 | 3 | 2 |
-| 4.2 Explain the security implications of proper hardware, software, and data asset management. | 10 | validated | 12/12 | 25 | 24 | 1 | 1 |
-| 4.3 Explain various activities associated with vulnerability management. | 11 | validated | 38/38 | 65 | 48 | 3 | 2 |
-| 4.4 Explain security alerting and monitoring concepts and tools. | 11 | validated | 23/23 | 47 | 33 | 3 | 2 |
-| 4.5 Given a scenario, modify enterprise capabilities to enhance security. | 12 | validated | 33/33 | 70 | 57 | 4 | 2 |
-| 4.6 Given a scenario, implement and maintain identity and access management. | 12 | validated | 41/41 | 75 | 50 | 4 | 2 |
-| 4.7 Explain the importance of automation and orchestration related to secure operations. | 13 | validated | 24/24 | 40 | 28 | 1 | 1 |
-| 4.8 Explain appropriate incident response activities. | 13 | validated | 21/21 | 44 | 29 | 3 | 2 |
-| 4.9 Given a scenario, use data sources to support an investigation. | 13 | validated | 13/13 | 34 | 23 | 2 | 1 |
+| 4.1 Given a scenario, apply common security techniques to computing resources. | 10 | validated | 41/41 | 78 | 50 | 3 | 2 |
+| 4.2 Explain the security implications of proper hardware, software, and data asset management. | 10 | validated | 12/12 | 36 | 24 | 1 | 1 |
+| 4.3 Explain various activities associated with vulnerability management. | 11 | validated | 38/38 | 72 | 48 | 3 | 2 |
+| 4.4 Explain security alerting and monitoring concepts and tools. | 11 | validated | 23/23 | 59 | 33 | 3 | 2 |
+| 4.5 Given a scenario, modify enterprise capabilities to enhance security. | 12 | validated | 33/33 | 78 | 57 | 4 | 2 |
+| 4.6 Given a scenario, implement and maintain identity and access management. | 12 | validated | 41/41 | 82 | 50 | 4 | 2 |
+| 4.7 Explain the importance of automation and orchestration related to secure operations. | 13 | validated | 24/24 | 49 | 28 | 1 | 1 |
+| 4.8 Explain appropriate incident response activities. | 13 | validated | 21/21 | 57 | 29 | 3 | 2 |
+| 4.9 Given a scenario, use data sources to support an investigation. | 13 | validated | 13/13 | 45 | 23 | 2 | 1 |
 | 5.1 Summarize elements of effective security governance. | 14 | validated | 36/36 | 73 | 41 | 2 | 1 |
 | 5.2 Explain elements of the risk management process. | 14 | validated | 38/38 | 77 | 49 | 2 | 2 |
 | 5.3 Explain the processes associated with third-party risk assessment and management. | 15 | validated | 20/20 | 59 | 31 | 2 | 1 |

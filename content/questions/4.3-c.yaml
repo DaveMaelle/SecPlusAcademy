@@ -1,0 +1,115 @@
+- id: q-4.3-066
+  topics: [4.3/identification-methods/vulnerability-scan]
+  lesson: 4.3-finding-vulnerabilities#vulnerability-scan
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nScan of 10.2.0.0/24   Monday:  210 hosts, 1,870 findings\nScan of 10.2.0.0/24   Friday:    9 hosts,    14 findings\nChange on Wednesday:  new firewall between scanner and network\n```"
+  stem: "What is the right conclusion on Friday?"
+  choices:
+    - { id: a, text: "The team has corrected 1,856 findings within four days", why: "Then the hosts would still answer.", tempting: "The number has become much smaller.", when: "Right with 210 hosts in both scans." }
+    - { id: b, text: "The firewall has repaired the hosts behind it", why: "A firewall filters and does not install any updates.", tempting: "It came on Wednesday.", when: "Right in no case." }
+    - { id: c, text: "The scanner can no longer reach most of the hosts", correct: true, why: "The number of hosts has collapsed together with the number of findings." }
+    - { id: d, text: "201 hosts have been stolen since Monday", why: "Nobody would overlook such a theft.", tempting: "They no longer appear.", when: "Right in no case." }
+  explanation: "Always look at the denominator: how many systems were examined? A falling number of findings is good news only if the number of hosts stays the same. Give the scanner its own permitted way through the firewall."
+  clues: ["210 hosts", "9 hosts"]
+  misconception: credentialed-scan-riskier
+  refs: [comptia-sy0-701]
+- id: q-4.3-067
+  topics: [4.3/analysis/common-vulnerability-scoring-system, 4.3/analysis/environmental-variables]
+  lesson: 4.3-confirm-and-score#common-vulnerability-scoring-system-cvss
+  style: comparison
+  difficulty: 3
+  seconds: 80
+  scenario: "Gap X: CVSS 9.8 on a laboratory computer without a network.\nGap Y: CVSS 7.5 on the login page of the customer portal, exploited in the wild."
+  stem: "Why is Y corrected first?"
+  choices:
+    - { id: a, text: "Because 7.5 is a higher risk class than 9.8", why: "9.8 is critical, and 7.5 is high.", tempting: "The classes are easily confused.", when: "Right in no case." }
+    - { id: b, text: "Because laboratory computers never have to be patched", why: "They do as well, only later in this case.", tempting: "It has no network.", when: "Right in no case as a rule." }
+    - { id: c, text: "Because customer portals have older programs in general", why: "The age does not matter for this decision.", tempting: "Portals are often old.", when: "Right in no case." }
+    - { id: d, text: "Everybody can reach Y, and attackers are already using it", correct: true, why: "The score describes the gap, and the environment decides on the risk." }
+  explanation: "Base score plus three questions: reachable? exploited? important? The list of known exploited gaps and the EPSS value help with the second question, and only you can answer the third one."
+  clues: ["without a network", "exploited in the wild"]
+  misconception: cvss-equals-risk
+  refs: [comptia-sy0-701]
+- id: q-4.3-068
+  topics: [4.3/identification-methods/application-security/static-analysis, 4.3/identification-methods/application-security/dynamic-analysis]
+  lesson: 4.3-finding-vulnerabilities#static-analysis
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "A team wants to know whether the finished shop leaks data when it is attacked from outside with strange inputs. Which test shows this?"
+  choices:
+    - { id: a, text: "Dynamic analysis of the running application", correct: true, why: "It behaves like a visitor and observes the answers." }
+    - { id: b, text: "Static analysis of the source code", why: "It reads the code without running it, and does not see the server's settings.", tempting: "It finds many mistakes.", when: "Right for passwords and unsafe functions in the code." }
+    - { id: c, text: "Monitoring of the packages in use", why: "It compares libraries with known gaps.", tempting: "Libraries belong to the application.", when: "Right for a known gap in a library." }
+    - { id: d, text: "An interview with the developers", why: "They describe what they intended.", tempting: "They know the application best.", when: "Right for understanding the design." }
+  explanation: "Static: sees every line and not the operation. Dynamic: sees the operation and not every line. Both belong into the pipeline, and a penetration test adds a person's imagination."
+  clues: ["finished shop", "from outside"]
+  misconception: scan-vs-pentest
+  refs: [comptia-sy0-701]
+- id: q-4.3-069
+  topics: [4.3/analysis/confirmation/false-positive, 4.3/analysis/confirmation/false-negative]
+  lesson: 4.3-confirm-and-score#false-positive
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nScanner:   srv-08  CVE-2026-1140  VULNERABLE (version 3.1 in banner)\nBy hand:   srv-08  package 3.1-7 (vendor backport includes fix)\nScanner:   srv-09  no findings\nBy hand:   srv-09  same gap, service on port 8443, not scanned\n```"
+  stem: "What are the two results of the scanner?"
+  choices:
+    - { id: a, text: "srv-08 is a false negative, and srv-09 is a false positive", why: "The two are swapped here. A negative result reports nothing.", tempting: "Both are mistakes.", when: "Right in the opposite order." }
+    - { id: b, text: "srv-08 is a false positive, and srv-09 is a false negative", correct: true, why: "One was reported wrongly, and the other one was overlooked." }
+    - { id: c, text: "Both are true positives, because the version number is the same", why: "The package of srv-08 contains the correction, and srv-09 was not reported.", tempting: "3.1 appears in the banner.", when: "Right in no case." }
+    - { id: d, text: "Both are true negatives, because the scanner has found no attack", why: "Scanners look for gaps and not for attacks.", tempting: "Nobody was attacked.", when: "Right in no case." }
+  explanation: "The false negative is more dangerous, because nobody looks for it. A login for the scanner and all the ports reduce both kinds. Note false positives with a reason, so that they do not return every week."
+  clues: ["backport includes fix", "not scanned"]
+  misconception: fp-vs-fn
+  refs: [comptia-sy0-701]
+- id: q-4.3-070
+  topics: [4.3/identification-methods/threat-feed, 4.3/identification-methods/threat-feed/dark-web]
+  lesson: 4.3-threat-intelligence#threat-feeds
+  style: next-action
+  difficulty: 3
+  seconds: 70
+  stem: "A feed reports that 40 login names of your company are offered in a forum. The passwords are said to be from this week. What do you do NEXT?"
+  choices:
+    - { id: a, text: "Buy the list from the seller, to be the only owner", why: "He can sell it as often as he likes, and buying can be illegal.", tempting: "Then nobody else would have it.", when: "Right in no case." }
+    - { id: b, text: "Wait until one of the accounts is really misused", why: "Then the damage would be done.", tempting: "Such offers are sometimes false.", when: "Right in no case." }
+    - { id: c, text: "Reset the 40 passwords, end the sessions, and look for the source", correct: true, why: "Fresh passwords mean that something is stealing them now." }
+    - { id: d, text: "Forbid the 40 employees to visit forums", why: "They have most likely nothing to do with it.", tempting: "The list is in a forum.", when: "Right in no case." }
+  explanation: "A feed is worth as much as the reaction to it. The source could be malware on private computers, a forged login page, or a hacked service. Look for a common sign among the 40."
+  clues: ["from this week"]
+  misconception: feed-equals-protection
+  refs: [comptia-sy0-701]
+- id: q-4.3-071
+  topics: [4.3/vulnerability-response-and-remediation/patching, 4.3/validation-of-remediation/rescanning]
+  lesson: 4.3-remediation#patching
+  style: scenario
+  difficulty: 3
+  seconds: 70
+  stem: "A patch was installed on 90 servers. The scan still finds the gap on 11 of them. What is the MOST frequent reason?"
+  choices:
+    - { id: a, text: "The patch works only on 79 servers for legal reasons", why: "Patches do not know any such limit.", tempting: "Licenses limit programs.", when: "Right in no case." }
+    - { id: b, text: "The scanner shows old results to motivate the team", why: "It shows what it sees at the moment.", tempting: "Tools can be wrong.", when: "Right if the scan was older than the patch." }
+    - { id: c, text: "The 11 servers have developed a new gap overnight", why: "It is exactly the same gap as before.", tempting: "Gaps appear all the time.", when: "Right with a different CVE number." }
+    - { id: d, text: "The servers or services have not been restarted", correct: true, why: "The old program is still running in memory." }
+  explanation: "Installed is not active. Plan the restart with the patch. A second scan is the proof, and the ticket stays open until then."
+  clues: ["11 of them", "still finds"]
+  misconception: ticket-closed-is-fixed
+  refs: [comptia-sy0-701]
+- id: q-4.3-072
+  topics: [4.3/reporting, 4.3/analysis/prioritize]
+  lesson: 4.3-remediation#reporting
+  style: best-answer
+  difficulty: 3
+  seconds: 70
+  stem: "Which figure tells the management MOST about the quality of vulnerability management?"
+  choices:
+    - { id: a, text: "How long critical gaps on reachable systems stay open on average", correct: true, why: "It shows speed where it matters." }
+    - { id: b, text: "How many findings the scanner has listed in total", why: "The number rises with every new system and every better scan.", tempting: "Large numbers impress.", when: "Right for planning the work." }
+    - { id: c, text: "How many scans were carried out in the last month", why: "Scans alone do not close any gap.", tempting: "It shows activity.", when: "Right for checking the plan of scans." }
+    - { id: d, text: "How many pages the monthly report contains", why: "The length of a report is no quality.", tempting: "It shows effort.", when: "Right in no case." }
+  explanation: "Good figures show an effect and a trend: time to correct, share within the agreed period, coverage of the inventory, exceptions with an expired date. Each one should lead to a decision."
+  clues: ["quality"]
+  misconception: cvss-equals-risk
+  refs: [comptia-sy0-701]

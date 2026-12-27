@@ -1,0 +1,182 @@
+- id: q-4.9-035
+  topics: [4.9/log-data/firewall-logs]
+  lesson: 4.9-log-data#firewall-logs
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\n01:12:09 allow tcp 10.4.0.31:50122 -> 192.0.2.55:22   bytes_out=1.8 GB  duration=2h10m\nHost 10.4.0.31 = reception PC\n```"
+  stem: "Why does this ALLOWED connection deserve attention?"
+  choices:
+    - { id: a, text: "It does not, because the firewall has examined and approved it", why: "The firewall compares address and port, and it does not judge the purpose.", tempting: "\"Allow\" sounds like an approval.", when: "Right in no case." }
+    - { id: b, text: "Because SSH is unencrypted, and everybody could read along", why: "SSH is encrypted. This is why the content remains unknown.", tempting: "The port number is low.", when: "Right for Telnet." }
+    - { id: c, text: "Because port 50122 is reserved for the reception", why: "This is a random source port of the client.", tempting: "The number is unusual.", when: "Right in no case." }
+    - { id: d, text: "A reception PC does not normally send 1.8 GB over SSH at night", correct: true, why: "The rule permits it, but time, amount, protocol and computer do not fit together." }
+  explanation: "\"Allow\" means that a rule exists. Ask four questions: who, where to, when, how much? Then look at the computer: which process, which user, and which files were read before?"
+  clues: ["allow", "1.8 GB", "reception PC"]
+  misconception: allowed-means-legitimate
+  refs: [comptia-sy0-701]
+- id: q-4.9-036
+  topics: [4.9/log-data/endpoint-logs, 4.9/log-data/os-specific-security-logs]
+  lesson: 4.9-log-data#endpoint-logs
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\n10:31:02 explorer.exe  -> outlook.exe\n10:33:40 outlook.exe   -> winword.exe  \"Invoice_8841.docm\"\n10:33:52 winword.exe   -> powershell.exe -enc SQBFAFgA...\n10:33:55 powershell.exe -> connection to 203.0.113.99:443\n```"
+  stem: "Where did the attack begin MOST likely?"
+  choices:
+    - { id: a, text: "With a document from an email that started a macro", correct: true, why: "The chain leads from the mail program to Word and from there to a hidden command." }
+    - { id: b, text: "With a gap in PowerShell that was used from outside", why: "PowerShell was started by Word on this computer.", tempting: "PowerShell makes the connection.", when: "Right in no case according to these lines." }
+    - { id: c, text: "With a stolen password for this computer", why: "No login appears in these lines.", tempting: "Many attacks begin that way.", when: "Right with an unusual login before." }
+    - { id: d, text: "With the visit of an infected website in the browser", why: "No browser is involved in this chain.", tempting: "Downloads are a frequent way.", when: "Right if a browser had started the file." }
+  explanation: "Read parent and child processes like a family tree. Word starting a command line is nearly always suspicious. From the root of the tree follow the next questions: who else received this email?"
+  clues: ["outlook.exe", "winword.exe", "powershell.exe"]
+  misconception: one-log-is-enough
+  refs: [comptia-sy0-701]
+- id: q-4.9-037
+  topics: [4.9/log-data/application-logs]
+  lesson: 4.9-log-data#application-logs
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\ncoupon-api  18:00:01 user=8831 code=WELCOME10 applied\ncoupon-api  18:00:01 user=8832 code=WELCOME10 applied\n... 4,100 more within 3 minutes, all from 198.51.100.140\n```"
+  stem: "What does the application log show that a firewall log would hardly show?"
+  choices:
+    - { id: a, text: "The server has too little memory for so many coupons", why: "Nothing in the log speaks of memory.", tempting: "There are many requests.", when: "Right for a monitoring system." }
+    - { id: b, text: "One source uses the same coupon under thousands of accounts", correct: true, why: "The firewall sees only web requests on port 443." }
+    - { id: c, text: "The attacker has broken the encryption of the website", why: "He uses the application normally, only thousands of times.", tempting: "He is successful.", when: "Right in no case." }
+    - { id: d, text: "The users 8831 and 8832 are neighbors", why: "The numbers follow each other because the accounts were created by a program.", tempting: "The numbers are close together.", when: "Right in no case." }
+  explanation: "Fraud in the logic of an application looks technically correct. Only the application knows users, orders and coupons. Limit the number per source, and check accounts that are created in rows."
+  clues: ["4,100 more", "same source"]
+  misconception: one-log-is-enough
+  refs: [comptia-sy0-701]
+- id: q-4.9-038
+  topics: [4.9/log-data/ips-ids-logs]
+  lesson: 4.9-log-data#ids-and-ips-logs
+  style: next-action
+  difficulty: 3
+  seconds: 80
+  stem: "The IPS reports: \"Exploit for WebShop 4.2, action: blocked, target 10.5.0.20\". The server runs WebShop 5.1, which does not have this gap. How is this handled?"
+  choices:
+    - { id: a, text: "Highest priority: switch the server off immediately", why: "Nothing happened to it, and customers would suffer.", tempting: "An exploit is a serious word.", when: "Right after a successful attack." }
+    - { id: b, text: "No priority: delete the alert, and never mention it again", why: "The source could have been successful somewhere else.", tempting: "Nothing happened.", when: "Right in no case." }
+    - { id: c, text: "Low priority: note it, and look at what else this source has tried", correct: true, why: "Blocked and not vulnerable, but the attacker may have other methods." }
+    - { id: d, text: "Highest priority: install the old version 4.2, to understand the attack", why: "The gap would then really exist.", tempting: "Analysis creates knowledge.", when: "Right in an isolated laboratory only." }
+  explanation: "Three questions about each alert: blocked or only reported, vulnerable or not, one attempt or many? Then search for the source address in all the other logs."
+  clues: ["blocked", "does not have this gap"]
+  misconception: alert-means-success
+  refs: [comptia-sy0-701]
+- id: q-4.9-039
+  topics: [4.9/log-data/network-logs, 4.9/log-data/metadata]
+  lesson: 4.9-log-data#network-logs
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "A journalist wants to protect her source and sends only encrypted emails. What can somebody who sees the traffic still learn?"
+  choices:
+    - { id: a, text: "The complete text of all the emails", why: "This is what the encryption protects.", tempting: "The emails can be recorded.", when: "Right for unencrypted emails." }
+    - { id: b, text: "Nothing at all, because everything is encrypted", why: "The addresses have to be readable for the transport.", tempting: "Encryption sounds complete.", when: "Right in no case for ordinary email." }
+    - { id: c, text: "The password of her mailbox", why: "It is not contained in the emails.", tempting: "Passwords are used for the login.", when: "Right in no case." }
+    - { id: d, text: "Who writes to whom, when and how often", correct: true, why: "Sender, receiver, time and size are not covered by the encryption of the text." }
+  explanation: "Metadata is data about data: times, places, addresses, devices, sizes. It is often enough to recognize relationships. In investigations, this helps the defense. In privacy, it is a danger."
+  clues: ["still learn"]
+  misconception: metadata-is-harmless
+  refs: [comptia-sy0-701]
+- id: q-4.9-040
+  topics: [4.9/log-data/metadata]
+  lesson: 4.9-log-data#metadata
+  style: log-interpretation
+  difficulty: 3
+  seconds: 80
+  scenario: "```\nFile: statement_signed_2024-03-01.pdf\nCreated: 2026-09-18   Modified: 2026-09-18   Producer: PDF Studio 2026\n```"
+  stem: "The document is said to be from March 2024. What do the properties suggest?"
+  choices:
+    - { id: a, text: "The file was created much later than claimed", correct: true, why: "A program from 2026 cannot have made a file in 2024." }
+    - { id: b, text: "The file is genuine, because the name contains the right date", why: "Everybody can choose a file name.", tempting: "The name is the first thing one sees.", when: "Right in no case as evidence." }
+    - { id: c, text: "The file was signed in 2024 and has not been changed since then", why: "The date of the last change is from 2026.", tempting: "The name says \"signed\".", when: "Right with fitting dates." }
+    - { id: d, text: "Nothing, because properties are always wrong", why: "They can be changed, but they are often forgotten.", tempting: "Properties can be forged.", when: "Right as a warning, not as a conclusion." }
+  explanation: "Metadata is a hint and not yet proof. Perhaps the paper was scanned again in 2026. Ask for the original, and compare with other sources: email, archive, log of the document system."
+  clues: ["Producer 2026", "March 2024"]
+  misconception: metadata-is-harmless
+  refs: [comptia-sy0-701]
+- id: q-4.9-041
+  topics: [4.9/data-sources/vulnerability-scans, 4.9/data-sources]
+  lesson: 4.9-data-sources#vulnerability-scans
+  style: scenario
+  difficulty: 3
+  seconds: 70
+  stem: "A server was attacked on Tuesday. The team has scans from the Sunday before and the Wednesday after. How do they help?"
+  choices:
+    - { id: a, text: "Wednesday's scan names the attacker", why: "Scans show states and no people.", tempting: "It was made after the attack.", when: "Right in no case." }
+    - { id: b, text: "Sunday shows possible ways in, and the comparison shows what is new", correct: true, why: "A new open port on Wednesday could be a back door." }
+    - { id: c, text: "Sunday's scan proves that nothing happened on Tuesday", why: "It was made two days before the attack.", tempting: "It is the more recent one before the attack.", when: "Right in no case." }
+    - { id: d, text: "They do not help, because scans contain no times", why: "Every scan has a date, and this makes the comparison possible.", tempting: "Scans are no logs.", when: "Right in no case." }
+  explanation: "A scan is a photo and not a film. Two photos show the difference. Combine them with logs, which show the movement in between."
+  clues: ["Sunday before", "Wednesday after"]
+  misconception: scan-shows-attack
+  refs: [comptia-sy0-701]
+- id: q-4.9-042
+  topics: [4.9/data-sources/packet-captures]
+  lesson: 4.9-data-sources#packet-captures
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "An analyst wants to know whether passwords were transmitted in plain text between two old systems. Which source gives certainty?"
+  choices:
+    - { id: a, text: "NetFlow data of this connection", why: "It shows amount and duration, and no content.", tempting: "It concerns the same connection.", when: "Right for the question of how much was sent." }
+    - { id: b, text: "The firewall log of this connection", why: "It shows that the connection was permitted.", tempting: "The port gives a hint.", when: "Right for the question whether there was a connection." }
+    - { id: c, text: "A packet capture of this connection", correct: true, why: "It contains the transmitted bytes, and plain text can be read in them." }
+    - { id: d, text: "The dashboard of the operations center", why: "It summarizes, and it contains no single bytes.", tempting: "It shows many facts.", when: "Right for an overview." }
+  explanation: "Content needs a capture. Because captures are large and sensitive, record briefly, filter by addresses, store them protected, and delete them afterwards. For encrypted connections, only the endpoint helps."
+  clues: ["in plain text", "certainty"]
+  misconception: one-log-is-enough
+  refs: [comptia-sy0-701]
+- id: q-4.9-043
+  topics: [4.9/data-sources/dashboards, 4.9/data-sources/automated-reports]
+  lesson: 4.9-data-sources#dashboards
+  style: comparison
+  difficulty: 2
+  seconds: 60
+  stem: "The operations team needs the present state at a glance, and the management needs a summary on the first of each month. What fits?"
+  choices:
+    - { id: a, text: "An automated report for the team, and a dashboard for the management", why: "A monthly report does not show the present state.", tempting: "Both show figures.", when: "Right in no case." }
+    - { id: b, text: "A packet capture for the team, and a dashboard for the management", why: "Raw packets give nobody an overview.", tempting: "A capture is up to date.", when: "Right for a detailed question." }
+    - { id: c, text: "A vulnerability scan for both", why: "It shows gaps and not the present state of the operation.", tempting: "Everybody is interested in gaps.", when: "Right for a report on gaps." }
+    - { id: d, text: "A dashboard for the team, and an automated report for the management", correct: true, why: "One lives from the moment, and the other one from the comparison over time." }
+  explanation: "Choose the form by the question and the reader. Every figure needs a source and a time. A dashboard without fresh data is dangerous, because it looks calm."
+  clues: ["at a glance", "first of each month"]
+  misconception: one-log-is-enough
+  refs: [comptia-sy0-701]
+- id: q-4.9-044
+  topics: [4.9/log-data, 4.9/data-sources]
+  lesson: 4.9-log-data#log-data
+  style: scenario
+  difficulty: 4
+  seconds: 90
+  scenario: "Question 1: Which device had the address 10.8.4.77 yesterday at 3 p.m.?\nQuestion 2: Which website did it visit?\nQuestion 3: Which user was logged in to it?"
+  stem: "Which logs answer them, in this order?"
+  choices:
+    - { id: a, text: "DHCP, proxy or DNS, login log of the system", correct: true, why: "Address to device, device to website, device to person." }
+    - { id: b, text: "Proxy, DHCP, firewall", why: "DHCP knows no websites, and a firewall usually knows no users.", tempting: "All three belong to the network.", when: "Right in no case." }
+    - { id: c, text: "Login log, IDS, DHCP", why: "The IDS reports attacks, and DHCP knows no users.", tempting: "All three can contain the address.", when: "Right in no case." }
+    - { id: d, text: "DNS, NetFlow, antivirus log", why: "DNS assigns no internal devices to people.", tempting: "All three contain addresses.", when: "Right in no case." }
+  explanation: "Investigations connect logs like a chain. The common links are address, device name, user and time. This is why correct clocks and a long enough retention matter in all of them."
+  clues: ["Which device", "Which website", "Which user"]
+  misconception: one-log-is-enough
+  refs: [comptia-sy0-701]
+- id: q-4.9-045
+  topics: [4.9/log-data/os-specific-security-logs]
+  lesson: 4.9-log-data#operating-system-security-logs
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\n4625 failed login   user=svc_scan   source=WS-044   x 38\n4624 login ok       user=svc_scan   source=WS-044   type=10 (remote desktop)\n4732 user svc_scan added to group \"Administrators\"\n```"
+  stem: "What happened MOST likely?"
+  choices:
+    - { id: a, text: "A service account did its nightly work as usual", why: "Services do not log in by remote desktop.", tempting: "The name says \"scan\".", when: "Right for a login of type service without failures." }
+    - { id: b, text: "Somebody guessed the password of a service account and gave himself more rights", correct: true, why: "Failures, success, a login by remote desktop, and a new group membership form a chain." }
+    - { id: c, text: "An administrator has forgotten his own password", why: "He would not give rights to a service account afterwards.", tempting: "There are many failures.", when: "Right for a few failures of a person." }
+    - { id: d, text: "The computer WS-044 has been switched off by the system", why: "Nothing in these lines says so.", tempting: "The entries end abruptly.", when: "Right in no case." }
+  explanation: "Event numbers tell the story: 4625 failed, 4624 success, 4732 added to a group. Isolate WS-044, block the account, and look for logins of the new administrator on other systems."
+  clues: ["x 38", "type=10", "Administrators"]
+  misconception: blocked-means-harmless
+  refs: [comptia-sy0-701]

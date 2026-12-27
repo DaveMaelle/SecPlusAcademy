@@ -1,0 +1,132 @@
+- id: q-4.5-071
+  topics: [4.5/email-security/sender-policy-framework, 4.5/email-security/domainkeys-identified-mail, 4.5/email-security/domain-based-message-authentication-reporting-and-conformance]
+  lesson: 4.5-email-security#sender-policy-framework-spf
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nFrom: billing@lakeview.example\nspf=pass   smtp.mailfrom=news.mailer.example\ndkim=pass  header.d=lakeview.example\ndmarc=pass\n```"
+  stem: "SPF passed for a foreign domain. Why did DMARC pass?"
+  choices:
+    - { id: a, text: "SPF alone is enough, whatever domain it belongs to", why: "The domain of SPF must fit the one in From, and here it does not.", tempting: "SPF shows \"pass\".", when: "Right with mailfrom in lakeview.example." }
+    - { id: b, text: "DMARC checks only whether a message contains links", why: "It looks at the sender's domain and not at the content.", tempting: "It protects against phishing.", when: "Right in no case." }
+    - { id: c, text: "DMARC always passes if the message comes from a newsletter service", why: "The kind of service does not matter.", tempting: "Newsletters are often sent this way.", when: "Right in no case." }
+    - { id: d, text: "DKIM passed for the same domain that stands in From", correct: true, why: "DMARC needs only one of the two checks to fit the visible sender." }
+  explanation: "The key word is alignment: at least one successful check must belong to the domain that the reader sees. For external services, set up DKIM with your own domain. Then forwarding also survives."
+  clues: ["header.d=lakeview.example", "From"]
+  misconception: spf-dkim-dmarc
+  refs: [comptia-sy0-701]
+- id: q-4.5-072
+  topics: [4.5/firewall/rules, 4.5/firewall/ports-protocols]
+  lesson: 4.5-firewalls#rules
+  style: config-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\n1  allow  tcp  10.1.0.0/16   ->  any            443\n2  allow  tcp  10.1.5.20     ->  198.51.100.30  22\n3  deny   ip   any           ->  any            log\n```"
+  stem: "An infected office computer, 10.1.8.8, wants to send data to 203.0.113.5 on port 443. What happens?"
+  choices:
+    - { id: a, text: "Rule 1 permits it", correct: true, why: "Any target on port 443 is allowed for the whole office network." }
+    - { id: b, text: "Rule 2 denies it, because it permits only one target", why: "Rule 2 concerns a different computer and port. An allow rule does not deny.", tempting: "It is narrower than rule 1.", when: "Right in no case." }
+    - { id: c, text: "Rule 3 denies it, because it covers everything", why: "Rule 1 has already matched before.", tempting: "It stands at the end as a safety net.", when: "Right for a different port, such as 4444." }
+    - { id: d, text: "Rule 3 permits it and writes it into the log", why: "The word deny forbids, and log only adds a record.", tempting: "Only rule 3 has a log.", when: "Right in no case." }
+  explanation: "Outgoing \"any 443\" is the favorite way of malware. Better: send web traffic through a proxy or filter, log allowed connections as well, and give servers only named targets."
+  clues: ["any 443", "10.1.8.8"]
+  misconception: allow-any-convenience
+  refs: [comptia-sy0-701]
+- id: q-4.5-073
+  topics: [4.5/ids-ips/signatures, 4.5/ids-ips/trends]
+  lesson: 4.5-ids-ips-and-nac#signatures
+  style: comparison
+  difficulty: 3
+  seconds: 70
+  stem: "What can detection by signature do well, and what can detection by trends do better?"
+  choices:
+    - { id: a, text: "Signatures recognize unknown attacks, and trends recognize only known ones", why: "The two descriptions are swapped here.", tempting: "Both find attacks.", when: "Right in no case." }
+    - { id: b, text: "Signatures recognize known attacks exactly, and trends show unusual changes", correct: true, why: "One compares with a pattern, and the other one with the normal state." }
+    - { id: c, text: "Signatures work only at night, and trends work only during the day", why: "Both of them work all the time.", tempting: "The normal state changes during the day.", when: "Right in no case." }
+    - { id: d, text: "Signatures never produce false alarms, and trends never miss an attack", why: "Both make mistakes of both kinds.", tempting: "Each of them has strengths.", when: "Right in no case." }
+  explanation: "Signature: precise, needs updates, blind for the new. Trend: sees the new, needs a learning phase, produces more questions. An attacker who is slow enough can become a part of the \"normal state\"."
+  clues: ["do well", "do better"]
+  misconception: signature-vs-trend
+  refs: [comptia-sy0-701]
+- id: q-4.5-074
+  topics: [4.5/network-access-control]
+  lesson: 4.5-ids-ips-and-nac#network-access-control-nac
+  style: next-action
+  difficulty: 3
+  seconds: 70
+  stem: "NAC moves laptops without current updates to a repair network. An employee has been stuck there for two hours before an important meeting. What should have been planned?"
+  choices:
+    - { id: a, text: "The check is switched off for everybody before meetings", why: "Attackers also know this time.", tempting: "The meeting is important.", when: "Right in no case." }
+    - { id: b, text: "The employee gets the administrator's password for the switch", why: "This creates a much larger problem.", tempting: "He could free himself.", when: "Right in no case." }
+    - { id: c, text: "The repair network offers the updates, and a page explains what to do", correct: true, why: "Without a way out, people look for a way around." }
+    - { id: d, text: "The laptop is wiped automatically after two hours", why: "The missing update does not justify this.", tempting: "A clean laptop would be up to date.", when: "Right in no case." }
+  explanation: "NAC checks before access: identity, updates, protection. A good design repairs automatically and informs the user. Measure how many people end up there and for how long."
+  clues: ["stuck there"]
+  misconception: nac-vs-firewall
+  refs: [comptia-sy0-701]
+- id: q-4.5-075
+  topics: [4.5/operating-system-security/selinux, 4.5/operating-system-security/group-policy]
+  lesson: 4.5-operating-system-and-endpoint-security#selinux
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "Which tool fits these tasks: (1) forbid the storage of passwords in the browser on 2,000 Windows computers, (2) limit what a web server process may read on Linux, even as root?"
+  choices:
+    - { id: a, text: "1 SELinux, 2 Group Policy", why: "SELinux belongs to Linux, and Group Policy to Windows domains.", tempting: "Both enforce rules.", when: "Right in no case." }
+    - { id: b, text: "1 DNS filter, 2 web filter", why: "Both filter addresses and no settings or processes.", tempting: "A browser and a web server are involved.", when: "Right in no case." }
+    - { id: c, text: "1 antivirus program, 2 DLP", why: "They look for malicious files and for data that is leaving.", tempting: "Both run on computers.", when: "Right in no case." }
+    - { id: d, text: "1 Group Policy, 2 SELinux", correct: true, why: "One distributes settings centrally, and the other one enforces rules for processes." }
+  explanation: "Group Policy: from the domain to many computers. SELinux: from the policy to each process, mandatory even for root. If SELinux blocks something, adapt the label or the rule, and do not switch it off."
+  clues: ["2,000 Windows computers", "even as root"]
+  misconception: selinux-turn-off
+  refs: [comptia-sy0-701]
+- id: q-4.5-076
+  topics: [4.5/file-integrity-monitoring]
+  lesson: 4.5-operating-system-and-endpoint-security#file-integrity-monitoring
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nFIM alert 02:44: /usr/bin/sshd  hash changed\nChange calendar: no maintenance planned     Package manager: no update of sshd\n```"
+  stem: "What should be assumed?"
+  choices:
+    - { id: a, text: "The program was replaced by somebody without permission", correct: true, why: "No planned change and no update explain the new hash." }
+    - { id: b, text: "FIM has prevented the change, so nothing has to be done", why: "FIM reports and does not stop anything.", tempting: "An alert was raised.", when: "Right in no case." }
+    - { id: c, text: "The hash changes by itself after a certain time", why: "An unchanged file always has the same hash.", tempting: "The file has been in use for long.", when: "Right in no case." }
+    - { id: d, text: "The administrator has only read the file", why: "Reading does not change a hash.", tempting: "Somebody has accessed the file.", when: "Right for an entry in the access log." }
+  explanation: "A replaced sshd can record passwords and let the attacker in. Isolate the server, secure the evidence, and rebuild it. Keep the reference values of FIM on a different system."
+  clues: ["hash changed", "no maintenance", "no update"]
+  misconception: fim-prevents
+  refs: [comptia-sy0-701]
+- id: q-4.5-077
+  topics: [4.5/endpoint-detection-and-response-extended-detection-and-response, 4.5/user-behavior-analytics]
+  lesson: 4.5-operating-system-and-endpoint-security#endpoint-detection-and-response-and-xdr
+  style: comparison
+  difficulty: 3
+  seconds: 70
+  scenario: "Alert 1: \"Word started a command line that deletes the shadow copies.\"\nAlert 2: \"This user normally opens 40 files a day, and today 3,000.\""
+  stem: "Which tools produce such alerts?"
+  choices:
+    - { id: a, text: "1 user behavior analytics, 2 EDR", why: "The two descriptions are swapped here.", tempting: "Both recognize the unusual.", when: "Right in no case." }
+    - { id: b, text: "1 EDR, 2 user behavior analytics", correct: true, why: "One watches processes on the device, and the other one compares a person with his normal behavior." }
+    - { id: c, text: "1 classic antivirus, 2 DNS filter", why: "No known malicious file is named, and no name is resolved.", tempting: "Both protect users.", when: "Right in no case." }
+    - { id: d, text: "1 file integrity monitoring, 2 SPF", why: "No system file was changed, and SPF concerns email.", tempting: "Files are mentioned.", when: "Right in no case." }
+  explanation: "EDR: what does a process do? UBA: does this fit this person? XDR connects endpoints, mail, network and cloud. In both cases, the alert is the beginning: isolate, ask, examine."
+  clues: ["command line", "normally"]
+  misconception: edr-vs-antivirus
+  refs: [comptia-sy0-701]
+- id: q-4.5-078
+  topics: [4.5/web-filter/universal-resource-locator-scanning, 4.5/dns-filtering]
+  lesson: 4.5-web-and-dns-filtering#url-scanning
+  style: scenario
+  difficulty: 3
+  seconds: 70
+  stem: "A DNS filter permits cloudfiles.example, because the service is used for work. A link leads to cloudfiles.example/s/x91/invoice.js, which is malicious. Which filter can block only this file?"
+  choices:
+    - { id: a, text: "A DNS filter with more memory", why: "It would still see only the name.", tempting: "More data helps some filters.", when: "Right in no case." }
+    - { id: b, text: "A firewall that filters by IP address and port", why: "All the files come from the same address and port.", tempting: "It blocks connections.", when: "Right for the whole service." }
+    - { id: c, text: "A web filter that sees the complete address", correct: true, why: "The DNS filter knows only the name of the server." }
+    - { id: d, text: "SPF for the domain cloudfiles.example", why: "SPF names permitted mail servers.", tempting: "It protects against forgeries.", when: "Right for forged senders." }
+  explanation: "DNS filter: quick, for all the devices, only by name. Web filter: sees path and content if it can look into the encrypted connection. Both together cover more than each one alone."
+  clues: ["only this file"]
+  misconception: dns-filter-sees-url
+  refs: [comptia-sy0-701]

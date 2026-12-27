@@ -1,0 +1,179 @@
+- id: q-4.2-026
+  topics: [4.2/acquisition-procurement-process]
+  lesson: 4.2-acquire-and-track#acquisition-and-procurement
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "A city wants to buy software for 1,200 parking meters. Which sentence belongs in the tender?"
+  choices:
+    - { id: a, text: "\"The vendor should take security seriously in all his work.\"", why: "Nobody can check or enforce this sentence.", tempting: "It names the subject.", when: "Right in no case." }
+    - { id: b, text: "\"The city checks the security of the meters after two years.\"", why: "By then, the money has been spent and the weaknesses are in the street.", tempting: "A check is planned.", when: "Right as an addition to requirements at the beginning." }
+    - { id: c, text: "\"The vendor delivers security updates for at least eight years.\"", correct: true, why: "The meters will stand in the street for years, and this can be agreed only before buying." }
+    - { id: d, text: "\"The cheapest offer wins, whatever it contains.\"", why: "Later costs of weak devices do not appear in the price.", tempting: "The city has to save money.", when: "Right in no case." }
+  explanation: "Before the purchase, the buyer has all the power. Put into the tender: updates and their duration, own passwords, encryption, a list of components, a contact for reports, and the end of the contract."
+  clues: ["tender"]
+  misconception: security-after-purchase
+  refs: [comptia-sy0-701]
+- id: q-4.2-027
+  topics: [4.2/acquisition-procurement-process]
+  lesson: 4.2-acquire-and-track#acquisition-and-procurement
+  style: next-action
+  difficulty: 3
+  seconds: 70
+  stem: "New laptops arrive directly from the dealer at the employees' homes. What should happen automatically at the first start?"
+  choices:
+    - { id: a, text: "The employee sets up everything according to his own taste", why: "300 different laptops would be the result.", tempting: "He knows what he needs.", when: "Right for private devices." }
+    - { id: b, text: "The laptop connects to the neighbor's Wi-Fi to save data", why: "This has nothing to do with a secure start.", tempting: "It needs an internet connection.", when: "Right in no case." }
+    - { id: c, text: "The dealer's trial programs renew their licenses automatically", why: "They are unnecessary and enlarge the attack surface.", tempting: "Protection programs are often among them.", when: "Right in no case." }
+    - { id: d, text: "The laptop registers and receives the company's settings", correct: true, why: "Without this step, nobody knows the device or manages it." }
+  explanation: "Buying, registering, configuring, handing over: with automatic enrollment, no device appears in the network that is not in the inventory. The serial numbers come from the dealer before the delivery."
+  clues: ["directly", "first start"]
+  misconception: security-after-purchase
+  refs: [comptia-sy0-701]
+- id: q-4.2-028
+  topics: [4.2/assignment-accounting/ownership]
+  lesson: 4.2-acquire-and-track#ownership
+  style: troubleshooting
+  difficulty: 3
+  seconds: 80
+  scenario: "```\nAsset     Owner            Last patch\nsrv-31    IT               2026-10\nsrv-32    m.stone (left)   2024-02\nsrv-33    -                2023-07\n```"
+  stem: "What do the last two rows have in common, and what helps?"
+  choices:
+    - { id: a, text: "Nobody is responsible any more: name an owner first", correct: true, why: "Where nobody feels responsible, nobody updates." }
+    - { id: b, text: "Both servers are broken: order new hardware immediately", why: "The table says nothing about defects.", tempting: "They have not been touched for long.", when: "Right with defective hardware." }
+    - { id: c, text: "Both servers are secure, because nobody uses them any more", why: "Forgotten servers are popular targets.", tempting: "Without users, there are no mistakes.", when: "Right in no case." }
+    - { id: d, text: "The dates are wrong, because servers patch themselves", why: "Without a setup and control, they do not.", tempting: "Automatic updates exist.", when: "Right in no case as an assumption." }
+  explanation: "Ownership belongs to a role and not to a person who can leave. Connect the inventory with offboarding. A report \"assets without an active owner\" finds such cases every week."
+  clues: ["left", "-"]
+  misconception: owner-vs-user
+  refs: [comptia-sy0-701]
+- id: q-4.2-029
+  topics: [4.2/assignment-accounting/classification]
+  lesson: 4.2-acquire-and-track#classification
+  style: scenario
+  difficulty: 3
+  seconds: 70
+  stem: "A test server receives a copy of the real customer database \"only for two days\". What does this mean for the classification of the server?"
+  choices:
+    - { id: a, text: "It stays \"low\", because it is only a test server", why: "The data is genuine, whatever the server is called.", tempting: "Tests are not important.", when: "Right with invented data." }
+    - { id: b, text: "It rises to the level of the customer data", correct: true, why: "A system needs the protection of the most sensitive data that it holds." }
+    - { id: c, text: "It falls, because the data is only a copy", why: "A copy harms the customers just as much when it is stolen.", tempting: "The original is somewhere else.", when: "Right in no case." }
+    - { id: d, text: "It no longer needs a classification for two days", why: "Two days are enough for a theft.", tempting: "The time is short.", when: "Right in no case." }
+  explanation: "Better: masked or invented data for tests. If real data is unavoidable, the same rules apply as in production: access, encryption, logs, and a proven deletion afterwards."
+  clues: ["copy of the real customer database"]
+  misconception: label-without-rules
+  refs: [comptia-sy0-701]
+- id: q-4.2-030
+  topics: [4.2/monitoring-asset-tracking/inventory, 4.2/monitoring-asset-tracking/enumeration]
+  lesson: 4.2-acquire-and-track#inventory
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nInventory:  218 devices\nScan:       231 devices answered\nBoth lists: 205 devices\n```"
+  stem: "How many devices are missing from the inventory, and how many have not been seen?"
+  choices:
+    - { id: a, text: "13 unknown devices, and none missing", why: "Only the two totals were compared here.", tempting: "231 − 218 = 13.", when: "Right if all the 218 had answered." }
+    - { id: b, text: "13 unknown devices, and 26 not seen", why: "The two results are swapped here.", tempting: "Both numbers are correct.", when: "Right in the opposite order." }
+    - { id: c, text: "26 unknown devices, and 13 not seen", correct: true, why: "231 − 205 = 26, and 218 − 205 = 13." }
+    - { id: d, text: "26 unknown devices, and 205 not seen", why: "The 205 are exactly the ones that appear in both lists.", tempting: "The number 26 is correct.", when: "Right in no case." }
+  explanation: "Totals hide differences. Compare device by device. Unknown devices are examined first, because they could belong to an attacker. The missing ones are switched off, lost, or stolen."
+  clues: ["Both lists: 205"]
+  misconception: enumeration-vs-inventory
+  refs: [comptia-sy0-701]
+- id: q-4.2-031
+  topics: [4.2/monitoring-asset-tracking]
+  lesson: 4.2-acquire-and-track#monitoring-and-asset-tracking
+  style: best-answer
+  difficulty: 3
+  seconds: 70
+  stem: "Why is an inventory listed first in many security frameworks?"
+  choices:
+    - { id: a, text: "Because it is the easiest task, which is finished after one day", why: "It is never finished, because devices come and go every day.", tempting: "Lists seem simple.", when: "Right in no case." }
+    - { id: b, text: "Because attackers are not allowed to attack devices on the list", why: "Attackers do not care about lists.", tempting: "Order matters to auditors.", when: "Right in no case." }
+    - { id: c, text: "Because it replaces the monitoring of the network completely", why: "It says what should be there, and not what is happening.", tempting: "Both look at all the devices.", when: "Right in no case." }
+    - { id: d, text: "Everything else needs to know what exists", correct: true, why: "An unknown device receives no update and no attention." }
+  explanation: "Hardware, software, cloud services, data, accounts: each has its own list, and each list needs an automatic source. The question \"are we affected?\" can then be answered within minutes."
+  clues: ["first"]
+  misconception: inventory-is-paperwork
+  refs: [comptia-sy0-701]
+- id: q-4.2-032
+  topics: [4.2/disposal-decommissioning/sanitization]
+  lesson: 4.2-disposal#sanitization
+  style: control-selection
+  difficulty: 3
+  seconds: 80
+  stem: "Which method suits an encrypted SSD that is to be used again within the company?"
+  choices:
+    - { id: a, text: "Erasing the encryption key with the manufacturer's command", correct: true, why: "Without the key, all the cells contain only unreadable data, including hidden ones." }
+    - { id: b, text: "Overwriting the visible area with zeros several times", why: "Reserve cells of an SSD would not be reached.", tempting: "It has worked with magnetic disks for decades.", when: "Right for magnetic disks." }
+    - { id: c, text: "Holding a strong magnet next to the drive for an hour", why: "SSDs do not store data magnetically.", tempting: "Magnets erase old tapes and disks.", when: "Right for magnetic tapes." }
+    - { id: d, text: "Drilling two holes into the housing of the drive", why: "It could then not be used again, and chips could survive.", tempting: "Holes look final.", when: "Right in no case for further use." }
+  explanation: "Match method and medium: magnetic disk = overwrite or magnet, SSD = secure erase or destroying the key, defective or highly secret = shredding into small pieces. Check a sample afterwards."
+  clues: ["SSD", "used again"]
+  misconception: wrong-method-for-ssd
+  refs: [comptia-sy0-701]
+- id: q-4.2-033
+  topics: [4.2/disposal-decommissioning/destruction, 4.2/disposal-decommissioning/certification]
+  lesson: 4.2-disposal#destruction
+  style: next-action
+  difficulty: 3
+  seconds: 70
+  stem: "A service provider collects 120 disks for destruction. What does the company do with its own list of serial numbers?"
+  choices:
+    - { id: a, text: "It throws the list away, because the provider has a good name", why: "Without the list, nobody would notice a missing disk.", tempting: "Trust saves work.", when: "Right in no case." }
+    - { id: b, text: "It compares the list with the certificate of destruction", correct: true, why: "Only then is it clear that all 120 arrived and were destroyed." }
+    - { id: c, text: "It sends the list to a competitor as a reference", why: "Such data concerns nobody outside.", tempting: "References are common.", when: "Right in no case." }
+    - { id: d, text: "It keeps the list in the provider's truck", why: "Then both would be in the same hands.", tempting: "It is needed there at the pickup.", when: "Right for a copy that both sign." }
+  explanation: "The chain: count, seal, hand over with a signature, transport, destruction, certificate with serial numbers, comparison. Every number without a counterpart is a possible data breach."
+  clues: ["serial numbers"]
+  misconception: certificate-as-formality
+  refs: [comptia-sy0-701]
+- id: q-4.2-034
+  topics: [4.2/disposal-decommissioning/data-retention]
+  lesson: 4.2-disposal#data-retention
+  style: scenario
+  difficulty: 3
+  seconds: 80
+  stem: "Rule: applicants' data is deleted after six months. In March, a rejected applicant sues the company. What applies to his data?"
+  choices:
+    - { id: a, text: "All the applicants' data is kept forever from now on", why: "The others have a right to the deletion.", tempting: "One lawsuit could be followed by others.", when: "Right in no case." }
+    - { id: b, text: "His data is deleted after six months as well, because rules are rules", why: "This would destroy evidence for the case.", tempting: "Exceptions weaken a rule.", when: "Right without a lawsuit." }
+    - { id: c, text: "It is kept until the lawsuit has ended, and the rest is deleted as planned", correct: true, why: "The legal hold covers only what the case needs." }
+    - { id: d, text: "His data is deleted at once, so that it cannot do any harm", why: "This would be even worse, because it looks like a cover-up.", tempting: "Without data, there is no dispute.", when: "Right in no case." }
+  explanation: "Retention has a minimum (law), a maximum (privacy) and exceptions (legal hold). The system must be able to stop the deletion for single persons, and to continue it for everybody else."
+  clues: ["six months", "sues"]
+  misconception: retention-longer-is-better
+  refs: [comptia-sy0-701]
+- id: q-4.2-035
+  topics: [4.2/disposal-decommissioning]
+  lesson: 4.2-disposal#decommissioning
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  scenario: "A company cancelled a cloud service in January and closed the accounts. In May, the provider is hacked, and the company's old data is published."
+  stem: "Which step was missing?"
+  choices:
+    - { id: a, text: "Changing the passwords of the closed accounts once more", why: "Closed accounts were not the way in.", tempting: "Passwords are a common weakness.", when: "Right for accounts that remain open." }
+    - { id: b, text: "Buying a new cloud service from the same provider", why: "The old data would still be there.", tempting: "The relationship would go on.", when: "Right in no case." }
+    - { id: c, text: "Informing the provider's other customers in January", why: "They have nothing to do with the end of the contract.", tempting: "Informing people is good.", when: "Right in no case." }
+    - { id: d, text: "Exporting the data, and a confirmed deletion at the provider", correct: true, why: "Closing accounts does not delete the stored data." }
+  explanation: "Decommissioning also applies to services: data back, deletion confirmed in writing, interfaces and keys removed, single sign-on cut, DNS entries deleted. Agree on this before signing the contract."
+  clues: ["cancelled", "old data"]
+  misconception: decommission-only-hardware
+  refs: [comptia-sy0-701]
+- id: q-4.2-036
+  topics: [4.2/assignment-accounting, 4.2/monitoring-asset-tracking/inventory]
+  lesson: 4.2-acquire-and-track#assignment-and-accounting
+  style: first-action
+  difficulty: 3
+  seconds: 70
+  stem: "A laptop is stolen on a train. Which entry in the asset database helps the security team FIRST?"
+  choices:
+    - { id: a, text: "User, encryption state and type of data", correct: true, why: "From these, the team knows how serious the loss is, and what has to be blocked." }
+    - { id: b, text: "Purchase price and name of the dealer", why: "They matter for the insurance and not for the first hour.", tempting: "The loss costs money.", when: "Right for the insurance." }
+    - { id: c, text: "Color and weight of the laptop", why: "They help the lost property office.", tempting: "Somebody could find it.", when: "Right for the police report." }
+    - { id: d, text: "Date of the last cleaning of the keyboard", why: "This has no meaning for the loss.", tempting: "It belongs to maintenance.", when: "Right in no case." }
+  explanation: "From the entry follow the actions: lock and wipe remotely, revoke certificates, change passwords, assess whether it must be reported. If the disk was encrypted and the laptop off, the matter is usually small."
+  clues: ["stolen", "FIRST"]
+  misconception: inventory-is-paperwork
+  refs: [comptia-sy0-701]

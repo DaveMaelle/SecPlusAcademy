@@ -1,0 +1,212 @@
+- id: q-4.8-045
+  topics: [4.8/process/preparation]
+  lesson: 4.8-incident-process#preparation
+  style: best-answer
+  difficulty: 2
+  seconds: 60
+  stem: "Which activity belongs to the preparation phase of incident response?"
+  choices:
+    - { id: a, text: "Isolating the infected computers from the network", why: "This happens during an incident.", tempting: "It protects other computers.", when: "Right for the containment phase." }
+    - { id: b, text: "Agreeing on an emergency phone list and keeping it offline", correct: true, why: "It has to exist before the first incident happens." }
+    - { id: c, text: "Removing the attacker's accounts from the directory", why: "This happens after the spread has been stopped.", tempting: "It is important work.", when: "Right for the eradication phase." }
+    - { id: d, text: "Discussing what could be improved after the incident", why: "This comes at the end of the process.", tempting: "It prepares the company for the next one.", when: "Right for the lessons learned phase." }
+  explanation: "Preparation: plan, roles, contacts, tools, logs, training, exercises. Everything that is missing here costs hours later. The lessons learned at the end flow back into the preparation."
+  clues: ["preparation"]
+  misconception: contain-before-eradicate
+  refs: [comptia-sy0-701]
+- id: q-4.8-046
+  topics: [4.8/process/detection, 4.8/process/analysis]
+  lesson: 4.8-incident-process#detection
+  style: scenario
+  difficulty: 3
+  seconds: 70
+  stem: "An alert reports malware on a laptop. The analyst finds out that the same file was opened on three other laptops, and that it arrived by email at 9:12. Which phase is this?"
+  choices:
+    - { id: a, text: "Detection", why: "This was the alert itself. The question \"what is behind it?\" comes afterwards.", tempting: "Something new was found.", when: "Right for the first alert." }
+    - { id: b, text: "Containment", why: "Nothing has been isolated yet.", tempting: "The number of laptops is known now.", when: "Right for the next step." }
+    - { id: c, text: "Analysis", correct: true, why: "She finds out what happened, how far it goes, and how it began." }
+    - { id: d, text: "Recovery", why: "No system has been put back into operation.", tempting: "She works on the laptops.", when: "Right for the return to normal work." }
+  explanation: "Detection: something is wrong. Analysis: what, where, since when, how bad? Only with the extent can all the affected computers be contained at the same time. A half containment warns the attacker."
+  clues: ["three other laptops", "how it began"]
+  misconception: contain-before-eradicate
+  refs: [comptia-sy0-701]
+- id: q-4.8-047
+  topics: [4.8/process/containment]
+  lesson: 4.8-incident-process#containment
+  style: control-selection
+  difficulty: 4
+  seconds: 90
+  stem: "An attacker is in the network and does not know that he has been discovered. The team has found two of his accounts, and suspects more. What is the BEST way?"
+  choices:
+    - { id: a, text: "Block the first account at once, and look for the others next week", why: "He would notice it and change his methods.", tempting: "Quick action is usually right.", when: "Right if he is destroying data at this moment." }
+    - { id: b, text: "Send him a message that he has been discovered", why: "He would destroy traces and perhaps systems.", tempting: "He might give up.", when: "Right in no case." }
+    - { id: c, text: "Watch him for some months, in order to learn as much as possible", why: "The damage would grow every day.", tempting: "Knowledge is valuable.", when: "Right in no case for so long." }
+    - { id: d, text: "Collect evidence quickly, and then close all the ways at one agreed time", correct: true, why: "If only two are closed, he will use the others and hide better." }
+  explanation: "The decision depends on the danger: destruction or theft that is happening now calls for immediate action. A quiet attacker with several ways in calls for a short, complete preparation."
+  clues: ["suspects more", "does not know"]
+  misconception: contain-before-eradicate
+  refs: [comptia-sy0-701]
+- id: q-4.8-048
+  topics: [4.8/process/eradication, 4.8/process/recovery]
+  lesson: 4.8-incident-process#eradication
+  style: comparison
+  difficulty: 3
+  seconds: 70
+  stem: "Which pair assigns the activities correctly?"
+  choices:
+    - { id: a, text: "Closing the gap: eradication. Putting the server back with close monitoring: recovery", correct: true, why: "First the cause disappears, and then the work returns." }
+    - { id: b, text: "Closing the gap: recovery. Putting the server back with close monitoring: detection", why: "Detection was at the beginning.", tempting: "Monitoring sounds like detection.", when: "Right in no case." }
+    - { id: c, text: "Closing the gap: preparation. Putting the server back with close monitoring: containment", why: "Containment limits the spread and does not bring back systems.", tempting: "A closed gap prevents the next attack.", when: "Right in no case." }
+    - { id: d, text: "Closing the gap: containment. Putting the server back with close monitoring: eradication", why: "Both are one step too early here.", tempting: "The order is right.", when: "Right in no case." }
+  explanation: "Eradication: malware, accounts, back doors and gaps disappear. Recovery: restore, test, put into operation step by step, and watch closely, because attackers like to come back."
+  clues: ["Closing the gap", "back"]
+  misconception: recovery-is-end
+  refs: [comptia-sy0-701]
+- id: q-4.8-049
+  topics: [4.8/process/lessons-learned]
+  lesson: 4.8-incident-process#lessons-learned
+  style: next-action
+  difficulty: 3
+  seconds: 70
+  stem: "The meeting after an incident has produced a list of nine improvements. What has to happen so that it is not forgotten?"
+  choices:
+    - { id: a, text: "The list is read aloud at the next summer party", why: "Entertainment does not implement any measure.", tempting: "Many people would hear it.", when: "Right in no case." }
+    - { id: b, text: "Each point gets an owner and a date, and somebody checks it", correct: true, why: "Without this, the same list will be written after the next incident." }
+    - { id: c, text: "The list is kept secret, because it shows weaknesses", why: "The people who have to correct them must know them.", tempting: "Weaknesses are sensitive.", when: "Right toward outsiders." }
+    - { id: d, text: "The person who made the mistake has to do all nine points", why: "Most of the points concern processes and not one person.", tempting: "He knows the case best.", when: "Right in no case." }
+  explanation: "Lessons learned within two weeks, without blame, with facts: what happened when, what went well, what delayed us? Then update the plan, the playbooks and the training, and test the changes."
+  clues: ["not forgotten"]
+  misconception: lessons-learned-blame
+  refs: [comptia-sy0-701]
+- id: q-4.8-050
+  topics: [4.8/testing/tabletop-exercise, 4.8/testing/simulation]
+  lesson: 4.8-testing-and-hunting#tabletop-exercise
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "Management wants to practice decisions such as \"Do we inform customers tonight?\" without touching any system. Which exercise fits?"
+  choices:
+    - { id: a, text: "A simulation in the test network", why: "It practices the hands of the technical team.", tempting: "It is more realistic.", when: "Right for alarms, tools and technical steps." }
+    - { id: b, text: "A penetration test", why: "It looks for weaknesses and does not practice any decisions.", tempting: "It is about attacks.", when: "Right for testing the protection." }
+    - { id: c, text: "A tabletop exercise", correct: true, why: "The case is talked through, and decisions are the subject." }
+    - { id: d, text: "A failover test", why: "It checks the second location.", tempting: "It belongs to emergencies.", when: "Right for the technology of the recovery." }
+  explanation: "Different people need different exercises: management decides, the team acts, everybody reports. In a tabletop, surprises help: \"The journalist calls now.\" \"The lawyer is on a plane.\""
+  clues: ["decisions", "without touching"]
+  misconception: tabletop-vs-simulation
+  refs: [comptia-sy0-701]
+- id: q-4.8-051
+  topics: [4.8/root-cause-analysis]
+  lesson: 4.8-testing-and-hunting#root-cause-analysis
+  style: scenario
+  difficulty: 4
+  seconds: 90
+  scenario: "Why was data stolen? A server had a gap. Why? The update was missing. Why? The server was not in the inventory. Why? The project team had set it up without telling anybody. Why? ..."
+  stem: "Which measure addresses the root cause MOST likely?"
+  choices:
+    - { id: a, text: "Installing the missing update on this server", why: "It corrects this one case, and the next unknown server is waiting.", tempting: "The update was missing.", when: "Right as an immediate measure." }
+    - { id: b, text: "Reprimanding the project team in public", why: "The next team would also find the easy way.", tempting: "It acted without telling anybody.", when: "Right in no case." }
+    - { id: c, text: "Buying a faster scanner for known servers", why: "The server was not known to anybody.", tempting: "Scanners find missing updates.", when: "Right as an addition, if it also finds unknown devices." }
+    - { id: d, text: "Servers can be created only through a process that registers them", correct: true, why: "This way, a forgotten server cannot come into being again." }
+  explanation: "Keep asking \"why?\" until the answer is a process and not a person or a single device. Test: would the measure also have prevented the last three similar incidents?"
+  clues: ["not in the inventory"]
+  misconception: symptom-as-root-cause
+  refs: [comptia-sy0-701]
+- id: q-4.8-052
+  topics: [4.8/threat-hunting]
+  lesson: 4.8-testing-and-hunting#threat-hunting
+  style: first-action
+  difficulty: 3
+  seconds: 70
+  stem: "Two analysts want to begin with threat hunting. What do they need FIRST?"
+  choices:
+    - { id: a, text: "A testable assumption, and the data to check it", correct: true, why: "For example: \"Attackers use remote access tools that we do not use ourselves.\"" }
+    - { id: b, text: "An alarm from the SIEM that they can follow", why: "This would be an ordinary investigation.", tempting: "Alarms show where something happens.", when: "Right for the analysis of an incident." }
+    - { id: c, text: "A list of employees who seem suspicious to them", why: "This would be spying on colleagues without a reason.", tempting: "Insiders exist.", when: "Right in no case." }
+    - { id: d, text: "A tool that finds all the attackers automatically", why: "There is no such tool, and hunting is made for what tools overlook.", tempting: "Tools save time.", when: "Right in no case." }
+  explanation: "Hunting: assumption, data, search, result, new rule. Even without a hit, it is worthwhile: missing logs and forgotten systems come to light, and a good search becomes a permanent rule."
+  clues: ["begin with threat hunting"]
+  misconception: hunting-waits-for-alert
+  refs: [comptia-sy0-701]
+- id: q-4.8-053
+  topics: [4.8/digital-forensics/legal-hold, 4.8/digital-forensics/e-discovery, 4.8/digital-forensics/chain-of-custody]
+  lesson: 4.8-digital-forensics#legal-hold
+  style: comparison
+  difficulty: 3
+  seconds: 80
+  scenario: "Paper 1: \"Do not delete any mails about project Lumen until further notice.\"\nPaper 2: \"Please deliver all mails about project Lumen from 2024 as searchable files.\"\nPaper 3: \"Mar 3, 10:20: disk 7 handed over from Baker to Osei, seal intact.\""
+  stem: "What are the three papers?"
+  choices:
+    - { id: a, text: "E-discovery, legal hold, chain of custody", why: "The first one forbids deletion, and the second one asks for delivery.", tempting: "The third one is right.", when: "Right in no case." }
+    - { id: b, text: "Legal hold, e-discovery, chain of custody", correct: true, why: "Keep, find and deliver, prove who had it." }
+    - { id: c, text: "Chain of custody, e-discovery, legal hold", why: "The first one mentions no handover.", tempting: "The second one is right.", when: "Right in no case." }
+    - { id: d, text: "Legal hold, chain of custody, e-discovery", why: "The second one asks for mails, and the third one records a handover.", tempting: "The first one is right.", when: "Right in no case." }
+  explanation: "Hold = nothing disappears. E-discovery = search, sort and hand over electronic documents. Chain of custody = a gapless list of who had a piece of evidence, when, and what for."
+  clues: ["Do not delete", "deliver", "handed over"]
+  misconception: legal-hold-vs-custody
+  refs: [comptia-sy0-701]
+- id: q-4.8-054
+  topics: [4.8/digital-forensics/acquisition, 4.8/digital-forensics/preservation]
+  lesson: 4.8-digital-forensics#acquisition
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nDisk image:     SHA-256 9b1e...44 (May 2, at acquisition)\nWork copy:      SHA-256 9b1e...44 (May 3)\nImage in safe:  SHA-256 07fa...c1 (June 20, before the trial)\n```"
+  stem: "What does this record mean?"
+  choices:
+    - { id: a, text: "Everything is in order, because the work copy is correct", why: "The court wants to see that the preserved image is unchanged.", tempting: "Two of three are the same.", when: "Right for the examination on May 3." }
+    - { id: b, text: "The hash method grows old, so its values change over time", why: "The same data always gives the same hash.", tempting: "Months have passed.", when: "Right in no case." }
+    - { id: c, text: "The image in the safe has changed since May 2", correct: true, why: "The hash is different, so its evidential value is in doubt." }
+    - { id: d, text: "The image was encrypted in the safe automatically", why: "A safe does not change any data.", tempting: "Encryption changes the hash.", when: "Right if somebody had encrypted the file." }
+  explanation: "Find out what happened: wrong file, defective medium, or a change. The original disk and the work copy with the right hash can save the evidence. This is why several copies are made and checked regularly."
+  clues: ["07fa"]
+  misconception: work-on-original
+  refs: [comptia-sy0-701]
+- id: q-4.8-055
+  topics: [4.8/digital-forensics/reporting]
+  lesson: 4.8-digital-forensics#reporting
+  style: best-answer
+  difficulty: 3
+  seconds: 70
+  stem: "For whom should a forensic report be understandable?"
+  choices:
+    - { id: a, text: "Only for the investigator who wrote it", why: "He will have to explain it to others.", tempting: "He knows the details.", when: "Right for his private notes." }
+    - { id: b, text: "Only for the manufacturer of the forensic tool", why: "The manufacturer does not decide on the case.", tempting: "The tool is mentioned in it.", when: "Right in no case." }
+    - { id: c, text: "For nobody, because the evidence speaks for itself", why: "Hash values and log lines do not speak to a layperson.", tempting: "Evidence is objective.", when: "Right in no case." }
+    - { id: d, text: "For a judge who does not know any technology", correct: true, why: "He decides on the basis of it, so facts, methods and terms must be explained." }
+  explanation: "Structure: question, material, method, facts, conclusions, limits. Separate what was seen from what is concluded. Somebody else must be able to reach the same facts with the same method."
+  clues: ["understandable"]
+  misconception: legal-hold-vs-custody
+  refs: [comptia-sy0-701]
+- id: q-4.8-056
+  topics: [4.8/digital-forensics]
+  lesson: 4.8-digital-forensics#digital-forensics
+  style: first-action
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nLaptop: switched on, disk encrypted and unlocked, chat window open,\n        remote connection to an unknown address active\n```"
+  stem: "What is done FIRST?"
+  choices:
+    - { id: a, text: "Cut the network connection, and keep the laptop switched on", correct: true, why: "The remote person can no longer delete anything, and memory and the open disk are kept." }
+    - { id: b, text: "Switch the laptop off, and put it into an evidence bag", why: "The disk would be locked, and the memory would be lost.", tempting: "Bags belong to evidence.", when: "Right for a laptop that is already off." }
+    - { id: c, text: "Read the chat, and answer in the name of the user", why: "This changes evidence and can be forbidden.", tempting: "The chat could explain a lot.", when: "Right in no case." }
+    - { id: d, text: "Start a virus scan on the laptop", why: "It changes thousands of files and times.", tempting: "Malware could be there.", when: "Right in no case on the original." }
+  explanation: "Order of volatility: memory, connections, running programs, disk, backups. Photograph the screen, note the time, capture the memory. The laptop must not fall asleep, so connect it to power."
+  clues: ["unlocked", "remote connection"]
+  misconception: pull-the-plug-first
+  refs: [comptia-sy0-701]
+- id: q-4.8-057
+  topics: [4.8/training]
+  lesson: 4.8-testing-and-hunting#training
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "After an incident, it turns out that the receptionist noticed the attacker first, and did not know whom to call. Which training would have helped?"
+  choices:
+    - { id: a, text: "A forensics course of several weeks for the reception", why: "She does not need to examine any disks.", tempting: "More knowledge is better.", when: "Right for investigators." }
+    - { id: b, text: "A short one for all the employees: what is suspicious, and which number to call", correct: true, why: "Everybody can be the first to notice something." }
+    - { id: c, text: "A programming course for the management", why: "It has nothing to do with reporting.", tempting: "Management should understand technology.", when: "Right in no case." }
+    - { id: d, text: "No training, because the reception does not belong to IT", why: "Attackers often come through the front door.", tempting: "Incidents seem to be an IT subject.", when: "Right in no case." }
+  explanation: "Training by role: everybody reports, the service desk sorts, the team examines, management decides. The number belongs on the back of the badge, because nobody looks for it in an emergency."
+  clues: ["did not know whom to call"]
+  misconception: tabletop-vs-simulation
+  refs: [comptia-sy0-701]
