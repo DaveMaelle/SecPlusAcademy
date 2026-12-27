@@ -1,0 +1,31 @@
+id: evidence-path
+title: The path of a piece of evidence
+alt: A legal hold stops deletion. Then the evidence is acquired in the order of volatility, first memory, then disk, then logs and backups. Hashes prove that the copy is identical. The original is preserved under seal, the examination takes place on a copy, and a report presents the findings. The chain of custody accompanies all steps from collection to the court.
+width: 760
+height: 400
+zones:
+  - { id: z, label: "", x: 8, y: 116, w: 744, h: 196 }
+nodes:
+  - { id: h, label: "Legal hold", sub: "nothing may be deleted", x: 24, y: 10, w: 200, h: 58, tone: four }
+  - { id: a, label: "Acquisition", sub: "most volatile first", x: 24, y: 150, w: 200, h: 58, tone: one }
+  - { id: v, label: "Memory, disk, backup", sub: "in this order", x: 24, y: 236, w: 200, h: 58, tone: plain }
+  - { id: p, label: "Preservation", sub: "original under seal", x: 282, y: 150, w: 200, h: 58, tone: two }
+  - { id: x, label: "Examination", sub: "only on the copy", x: 282, y: 236, w: 200, h: 58, tone: three }
+  - { id: cc, label: "Chain of custody", sub: "who, when, where, why: for every step below", x: 282, y: 60, w: 454, h: 46, tone: accent }
+  - { id: r, label: "Reporting", sub: "facts, then interpretation", x: 536, y: 236, w: 200, h: 58, tone: one }
+  - { id: k, label: "Hash check", sub: "original = copy", x: 536, y: 150, w: 200, h: 58, tone: plain }
+  - { id: c, label: "Court, insurance, management", sub: "can check every step", x: 516, y: 336, w: 236, h: 54, tone: plain }
+edges:
+  - { id: e1, from: h, to: a }
+  - { id: e2, from: a, to: v }
+  - { id: e3, from: a, to: p }
+  - { id: e4, from: p, to: k, both: true }
+  - { id: e5, from: p, to: x }
+  - { id: e6, from: x, to: r }
+  - { id: e7, from: r, to: c }
+steps:
+  - { title: "1. Stop deletion", text: "As soon as a legal dispute is expected, the legal department orders that nothing is deleted.", show: [h] }
+  - { title: "2. Collect", text: "First what disappears first: memory before disk before backup.", show: [h, e1, a, e2, v] }
+  - { title: "3. Preserve and prove", text: "The original stays under seal. Equal hashes show that the copy is identical.", show: [a, e3, p, e4, k] }
+  - { title: "4. Examine and report", text: "The examination takes place on the copy. The report separates facts from interpretation.", show: [p, e5, x, e6, r, e7, c] }
+  - { title: "5. Without gaps", text: "The chain of custody accompanies every step. One gap is enough to cast doubt on everything.", show: [z, cc, a, p, x, r, k] }

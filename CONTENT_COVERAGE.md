@@ -6,15 +6,15 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 
 | Measure | Now |
 |---|---|
-| Topics taught | 323 / 797 (41%) |
-| Objectives with every topic taught | 11 / 28 (39%) |
-| Lessons | 49 (100,530 words) |
-| Practice questions | 342 / 2000 (17%) |
-| Flashcards | 426 / 800 (53%) |
-| Performance-based questions | 17 / 100 (17%) |
-| Laboratories | 17 / 50 (34%) |
+| Topics taught | 344 / 797 (43%) |
+| Objectives with every topic taught | 12 / 28 (43%) |
+| Lessons | 52 (106,507 words) |
+| Practice questions | 369 / 2000 (18%) |
+| Flashcards | 455 / 800 (57%) |
+| Performance-based questions | 19 / 100 (19%) |
+| Laboratories | 18 / 50 (36%) |
 | Acronyms listed with official expansion | 327 / 327 (100%) |
-| Acronyms with a full encyclopedia entry | 172 / 327 (53%) |
+| Acronyms with a full encyclopedia entry | 177 / 327 (54%) |
 
 | Objective | PDF page | Status | Topics taught | Questions | Cards | PBQs | Labs |
 |---|---|---|---|---|---|---|---|
@@ -38,7 +38,7 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 | 4.5 Given a scenario, modify enterprise capabilities to enhance security. | 12 | validated | 33/33 | 45 | 57 | 2 | 2 |
 | 4.6 Given a scenario, implement and maintain identity and access management. | 12 | validated | 41/41 | 46 | 50 | 2 | 2 |
 | 4.7 Explain the importance of automation and orchestration related to secure operations. | 13 | validated | 24/24 | 24 | 28 | 1 | 1 |
-| 4.8 Explain appropriate incident response activities. | 13 | not started | 0/21 | 0 | 0 | 0 | 0 |
+| 4.8 Explain appropriate incident response activities. | 13 | validated | 21/21 | 27 | 29 | 2 | 1 |
 | 4.9 Given a scenario, use data sources to support an investigation. | 13 | not started | 0/13 | 0 | 0 | 0 | 0 |
 | 5.1 Summarize elements of effective security governance. | 14 | not started | 0/36 | 0 | 0 | 0 | 0 |
 | 5.2 Explain elements of the risk management process. | 14 | not started | 0/38 | 0 | 0 | 0 | 0 |
@@ -66,8 +66,6 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 **3.3** (30): all topics
 
 **3.4** (30): all topics
-
-**4.8** (21): all topics
 
 **4.9** (13): all topics
 

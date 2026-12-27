@@ -7,7 +7,7 @@
 | 2 | Domain 1 (111 topics) | Written. More questions follow in phase 7 |
 | 3 | Domain 2 (150 topics) | Not started |
 | 4 | Domain 3 (129 topics) | Not started |
-| 5 | Domain 4 (246 topics) | 4.1 to 4.7 done. **Next: 4.8** |
+| 5 | Domain 4 (246 topics) | 4.1 to 4.8 done. **Next: 4.9** |
 | 6 | Domain 5 (161 topics), with the risk calculator | Not started |
 | 7 | Larger bank, certification simulation, offline use, content editor | Exam, lab and PBQ engines done early |
 | 8 | Study planner, readiness, AI tutor | Mastery, FSRS and mistake notebook done early |
@@ -15,7 +15,7 @@
 
 ## Next: Domain 4, then Domain 2
 
-Together they are half of the exam, so they come before Domains 3 and 5. 4.1 to 4.7 are written. Continue in order with 4.8. The ports trainer came with 4.5.
+Together they are half of the exam, so they come before Domains 3 and 5. 4.1 to 4.8 are written. Continue in order with 4.9. The ports trainer came with 4.5.
 
 ## Tools that come with their content
 

@@ -1,0 +1,21 @@
+id: exercise-ladder
+title: From knowing to being able
+alt: Three steps from left to right with rising effort and realism. Training teaches each role its part. A tabletop exercise is a conversation about a scenario without touching systems. A simulation carries out the steps in a realistic environment. From each exercise, gaps flow back into the plan.
+width: 760
+height: 320
+nodes:
+  - { id: t, label: "Training", sub: "teaches each role its part", x: 14, y: 130, w: 210, h: 66, tone: one }
+  - { id: b, label: "Tabletop exercise", sub: "a conversation, nothing is touched", x: 262, y: 80, w: 236, h: 66, tone: two }
+  - { id: s, label: "Simulation", sub: "steps are carried out", x: 536, y: 30, w: 210, h: 66, tone: three }
+  - { id: p, label: "Incident response plan", sub: "gaps with a name and a date", x: 262, y: 238, w: 236, h: 66, tone: accent }
+edges:
+  - { id: e1, from: t, to: b }
+  - { id: e2, from: b, to: s }
+  - { id: g1, from: b, to: p, dashed: true, label: "who decides?", labelAt: [326, 196] }
+  - { id: g2, from: s, to: p, dashed: true, label: "does it work, how long?", labelAt: [662, 176] }
+  - { id: g3, from: p, to: t, dashed: true, label: "teach the change", labelAt: [138, 244] }
+steps:
+  - { title: "1. Training", text: "Everybody learns the own part. Without it, an exercise only shows that nobody was prepared.", show: [t] }
+  - { title: "2. Tabletop exercise", text: "A conversation about a scenario. Cheap and without danger. It finds unclear responsibilities.", show: [t, e1, b] }
+  - { title: "3. Simulation", text: "The team really carries out the steps. It finds missing rights, broken tools and real times.", show: [b, e2, s] }
+  - { title: "4. Correct the plan", text: "Each gap gets a name and a date. The change is taught, and the next exercise checks it.", show: [b, g1, p, s, g2, g3, t] }

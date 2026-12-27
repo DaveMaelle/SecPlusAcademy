@@ -1,0 +1,104 @@
+id: pbq-4.8-evidence
+kind: pbq
+objective: "4.8"
+title: "Secure evidence from a running workstation"
+topics:
+  - 4.8/digital-forensics/acquisition
+  - 4.8/digital-forensics/chain-of-custody
+  - 4.8/digital-forensics/preservation
+  - 4.8/digital-forensics/reporting
+difficulty: 4
+minutes: 14
+goals:
+  - Collect evidence in the order of volatility
+  - Recognize gaps in a chain of custody
+  - Separate facts from interpretation
+scenario: |
+  At Kestrel Instruments, an employee is suspected of having copied plans. The legal department has approved the examination. The workstation is running, the user is logged in, and the disk is encrypted and unlocked. You also receive the chain of custody of a USB medium from the same case, which a colleague kept.
+evidence:
+  - type: table
+    title: "Chain of custody, item 2: USB medium, serial 4C53-00A1"
+    columns: ["No.", "Date and time", "From", "To", "Reason", "Seal"]
+    rows:
+      - ["1", "Mar 14, 10:20", "Desk of R. Keller", "S. Lindqvist", "Collected, photo taken", "77120"]
+      - ["2", "Mar 14, 11:05", "S. Lindqvist", "Evidence locker 3", "Storage", "77120 intact"]
+      - ["3", "Mar 15, 09:10", "Evidence locker 3", "T. Brandt", "Making an image", "77120 opened"]
+      - ["4", "Mar 17, 16:40", "T. Brandt", "Evidence locker 3", "Storage", "77121 new"]
+      - ["5", "Mar 20, 08:30", "Evidence locker 3", "Legal department", "Examination by the other side", "77121 intact"]
+  - type: log
+    title: "Notes of T. Brandt"
+    body: |
+      Mar 15 09:32  original  sha256 9f2c71...e41a   (write blocker WB-2)
+      Mar 15 10:58  image     sha256 9f2c71...e41a
+      Mar 15 11:05  finished
+      Mar 17 16:30  original  sha256 9f2c71...e41a
+tasks:
+  - kind: order
+    id: volatility
+    title: "The workstation: what in which order?"
+    instructions: "Put the steps in the right order."
+    guided: "First what can be done without changing anything. Then the most volatile data. Switch off only at the end."
+    hint: "The disk is unlocked only as long as the computer is running."
+    points: 5
+    items:
+      - { id: s1, text: "Photograph the screen, and note the time and the people present", why: "It changes nothing and records the initial state." }
+      - { id: s2, text: "Isolate the computer from the wired and wireless network", why: "Nobody can delete anything remotely any more." }
+      - { id: s3, text: "Secure the main memory", why: "It is the most volatile, and it may contain the key to the disk." }
+      - { id: s4, text: "Create an image of the unlocked disk", why: "After switching off, it would be unreadable without the key." }
+      - { id: s5, text: "Switch off, seal the device, and begin its chain of custody", why: "Now everything volatile has been secured." }
+  - kind: select
+    id: gap
+    title: "Examine the chain of custody"
+    instructions: "Select the ONE entry that the other side will question MOST."
+    guided: "Compare the times in the table with those in the notes."
+    hint: "The image was finished on March 15 at 11:05."
+    points: 3
+    choose: 1
+    options:
+      - { id: g1, text: "Entry 1: the collection with a photo", correct: false, why: "Place, person, reason and seal are recorded." }
+      - { id: g2, text: "Entry 2: 45 minutes until the storage", correct: false, why: "The time is explained by the transfer, the seal was intact, and S. Lindqvist was responsible." }
+      - { id: g3, text: "Between entries 3 and 4: two days without a seal, after the work was finished", correct: true, why: "The image was finished on March 15 at 11:05. The medium returned only on March 17 at 16:40, and nobody recorded where it was." }
+      - { id: g4, text: "Entry 5: the handover to the legal department", correct: false, why: "Reason and intact seal are recorded." }
+  - kind: match
+    id: proof
+    title: "What proves what?"
+    instructions: "Assign the evidence that answers each question BEST."
+    guided: "A hash speaks about contents, a record about people, and a write blocker about possibilities."
+    hint: "The hash of March 17 helps with the gap, but it does not answer every question."
+    points: 4
+    options:
+      - { id: p1, label: "Equal hashes of original and image" }
+      - { id: p2, label: "Hash of the original on March 17" }
+      - { id: p3, label: "Chain of custody" }
+      - { id: p4, label: "Use of the write blocker" }
+    items:
+      - { id: q1, text: "Is the image a complete copy?", accept: [p1], why: "Equal hashes mean equal contents." }
+      - { id: q2, text: "Was the medium changed during the two days?", accept: [p2], why: "The value is the same as on March 15, so the contents were not changed. This softens the gap considerably." }
+      - { id: q3, text: "Who was responsible for the medium on March 14 at 10:45?", accept: [p3], why: "Entry 1 shows S. Lindqvist." }
+      - { id: q4, text: "Could the copying itself have changed anything?", accept: [p4], why: "It stops every write access during the reading." }
+  - kind: select
+    id: report
+    title: "Sentences for the report"
+    instructions: "Select the TWO sentences that belong in the section on facts."
+    guided: "Would another expert find exactly this if he repeated the examination?"
+    hint: "An account is not a person."
+    points: 3
+    choose: 2
+    options:
+      - { id: r1, text: "On March 9 at 21:14, 312 files were copied to the medium under the account r.keller.", correct: true, why: "It names time, account and quantity, as the log shows them." }
+      - { id: r2, text: "R. Keller stole the plans in order to sell them.", correct: false, why: "Person, intention and purpose are conclusions, and the last two are not proven by any log." }
+      - { id: r3, text: "The hashes of the original on March 15 and March 17 are identical.", correct: true, why: "Anybody can check this." }
+      - { id: r4, text: "The two days in the custody of T. Brandt are of no importance.", correct: false, why: "This is an evaluation, and it conceals a weakness. Name the gap openly, together with the equal hash." }
+solution: |
+  **Workstation:** record, isolate, memory, disk, switch off. The disk comes *before* switching off, because it is encrypted and currently unlocked. With an unencrypted disk, you would switch off first and then read it through a write blocker.
+
+  **The gap:** Brandt finished on March 15 at 11:05, but returned the medium only on March 17 at 16:40. For more than two days, there is no storage place and no seal.
+
+  **Is the evidence worthless now?** No. The hash of March 17 is the same as that of March 15, so the *contents* did not change. It does not answer *who* had access. So name the gap in the report, explain it, and add the hash as support.
+
+  **Report:** time, account, quantity and hashes are facts. Person, motive and importance are interpretations or questions for the court.
+mistakes:
+  - "Switching off first. The memory is lost, and without the key, the disk is unreadable."
+  - "Regarding a hash as a replacement for the chain of custody. It proves the contents, and not who had the medium."
+  - "Concealing the gap in the report. If the other side finds it, it casts doubt on everything else as well."
+lessons: [4.8-digital-forensics]

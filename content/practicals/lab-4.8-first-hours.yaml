@@ -1,0 +1,132 @@
+id: lab-4.8-first-hours
+kind: lab
+objective: "4.8"
+title: "The first hours of an incident"
+topics:
+  - 4.8/process
+  - 4.8/process/analysis
+  - 4.8/process/containment
+  - 4.8/process/recovery
+difficulty: 4
+minutes: 22
+goals:
+  - Determine the first access and the scope from a timeline
+  - Choose containment, backup and order of recovery
+scenario: |
+  You lead the response team at Tidewater Shipping. It is Friday, June 19, 5:10 p.m. At 4:42 p.m., a clerk reported files with strange names. An analyst has brought together these log entries. All times are in the same time zone.
+evidence:
+  - type: log
+    title: "Combined log entries"
+    body: |
+      Jun 07 02:14:09 VPN-OLD   login ok      user=svc-print  src=203.0.113.88   mfa=none
+      Jun 07 02:31:40 FS-02     login ok      user=svc-print  src=10.20.8.15
+      Jun 09 01:05:12 APP-01    login ok      user=svc-print  src=10.20.8.15
+      Jun 09 01:22:47 APP-01    new account   user=helpdesk7  by=svc-print
+      Jun 12 03:40:02 DB-03     login ok      user=helpdesk7  src=APP-01
+      Jun 12 03:58:30 DB-03     task created  name=SysCheck   run=C:\Temp\sc.exe  daily 03:00
+      Jun 18 23:10:55 BKP-01    login failed  user=helpdesk7  src=DB-03   (6 times)
+      Jun 19 16:39:58 WS-0231   process start user=svc-print  file=enc.exe
+      Jun 19 16:42:00 HELPDESK  call          "my files have strange names" (WS-0231)
+      Jun 19 17:02:11 FS-02     file rename   user=svc-print  412 files in 60 s
+  - type: table
+    title: "Systems"
+    columns: ["System", "Task", "If it fails"]
+    rows:
+      - ["VPN-OLD", "Old remote access without a second factor", "Three external partners cannot log in"]
+      - ["FS-02", "File server", "The office works on paper"]
+      - ["APP-01", "Freight portal", "Customers cannot place orders"]
+      - ["DB-03", "Database of the freight portal", "The portal stands still"]
+      - ["BKP-01", "Backup server, daily backups for 30 days", "No immediate effect"]
+      - ["WS-0231", "Computer of the clerk", "One person cannot work"]
+tasks:
+  - kind: match
+    id: facts
+    title: "Read the timeline"
+    instructions: "Assign the right answer to each question."
+    guided: "Look for the first entry from outside, and then follow the accounts from system to system."
+    hint: "The first alert and the first access are 12 days apart."
+    points: 4
+    options:
+      - { id: o1, label: "June 7, 2:14 a.m." }
+      - { id: o2, label: "June 19, 4:42 p.m." }
+      - { id: o3, label: "Remote access without a second factor" }
+      - { id: o4, label: "helpdesk7" }
+      - { id: o5, label: "SysCheck on DB-03" }
+      - { id: o6, label: "The call from WS-0231" }
+    items:
+      - { id: i1, text: "When did the attacker first get in?", accept: [o1], why: "The first entry from an external address is the login on VPN-OLD on June 7." }
+      - { id: i2, text: "Which way in did he use?", accept: [o3], why: "The entry shows mfa=none. A password alone was enough." }
+      - { id: i3, text: "Which additional account did he create?", accept: [o4], why: "On June 9, svc-print created the account helpdesk7 on APP-01." }
+      - { id: i4, text: "How does he return after a restart?", accept: [o5], why: "The daily task starts a program from a temporary folder." }
+  - kind: select
+    id: scope
+    title: "Determine the scope"
+    instructions: "Select ALL FIVE systems on which the attacker was demonstrably successful."
+    guided: "A successful login or an action counts. A failed login does not."
+    hint: "Look closely at the entry for BKP-01."
+    points: 5
+    choose: 5
+    options:
+      - { id: v, text: "VPN-OLD", correct: true, why: "Here, he logged in from outside for the first time." }
+      - { id: f, text: "FS-02", correct: true, why: "Login on June 7, and renamed files on June 19." }
+      - { id: a, text: "APP-01", correct: true, why: "Login, and creation of an account on June 9." }
+      - { id: d, text: "DB-03", correct: true, why: "Login and a scheduled task on June 12." }
+      - { id: w, text: "WS-0231", correct: true, why: "The encryption program was started here." }
+      - { id: b, text: "BKP-01", correct: false, why: "Six failed logins. He tried, but no success is shown. It is his next target and has to be protected at once." }
+  - kind: select
+    id: contain
+    title: "Containment at 5:10 p.m."
+    instructions: "Select the THREE measures that belong to containment NOW."
+    guided: "What stops the spread, without destroying evidence or skipping steps?"
+    hint: "The encryption on FS-02 is still running."
+    points: 3
+    choose: 3
+    options:
+      - { id: c1, text: "Block svc-print and helpdesk7, and end their sessions", correct: true, why: "Both accounts are the attacker's tools." }
+      - { id: c2, text: "Isolate the affected systems from the network and leave them running", correct: true, why: "The spread ends, and the memory is kept." }
+      - { id: c3, text: "Separate BKP-01 from the network", correct: true, why: "The attacker already tried it yesterday. Without backups, there is no recovery." }
+      - { id: c4, text: "Restore FS-02 from last night's backup", correct: false, why: "This is recovery, it comes too early, and the backup was made after the first access." }
+      - { id: c5, text: "Delete enc.exe from WS-0231 and restart the computer", correct: false, why: "It destroys evidence and does not stop the spread on FS-02." }
+      - { id: c6, text: "Inform all customers by mail about the details", correct: false, why: "Legal and communications decide on reports. The details are not certain yet, and the attacker might read the mail." }
+  - kind: select
+    id: backup
+    title: "Which backup?"
+    instructions: "Select the ONE backup that is suitable for the operating systems of the servers."
+    guided: "It has to be older than the first access."
+    hint: "Daily backups are kept for 30 days."
+    points: 2
+    choose: 1
+    options:
+      - { id: b1, text: "June 6", correct: true, why: "It is the last one from before the first access on June 7, and it is still available, because backups are kept for 30 days." }
+      - { id: b2, text: "June 11", correct: false, why: "By then, the attacker had already been on FS-02 and APP-01." }
+      - { id: b3, text: "June 18", correct: false, why: "It contains the account helpdesk7 and the task on DB-03." }
+      - { id: b4, text: "June 19", correct: false, why: "It may even contain encrypted files." }
+  - kind: order
+    id: rest
+    title: "The weekend"
+    instructions: "Put the remaining steps in the right order."
+    guided: "Evidence, then the cause everywhere at the same time, then restoring, then watching and learning."
+    hint: "Closing the way in has to come before restoring."
+    points: 5
+    items:
+      - { id: s1, text: "Secure the memory and disks of the affected systems", why: "After the rebuild, the evidence is gone." }
+      - { id: s2, text: "Turn off VPN-OLD, remove the accounts and tasks, and change all service passwords", why: "This is eradication: remove the way in and the remains, on all systems at the same time." }
+      - { id: s3, text: "Rebuild the systems, and restore the portal first, and then the file server", why: "This is recovery, in the order of importance for the business." }
+      - { id: s4, text: "Watch the restored systems closely for several weeks", why: "If something was overlooked, it shows now." }
+      - { id: s5, text: "Hold the lessons-learned meeting, and assign tasks with dates", why: "It is the last step, and it flows back into preparation." }
+solution: |
+  **Timeline:** the attacker came in on **June 7** through the old remote access, with the account `svc-print` and without a second factor. On June 9, he created `helpdesk7`, and on June 12, the task `SysCheck`. On June 18, he tried the backup server. On June 19, encryption began.
+
+  **Scope:** five systems. BKP-01 shows only failed attempts. "Not demonstrated" does not mean "certainly clean", so examine it as well before you rely on it.
+
+  **Containment:** block both accounts, isolate the five systems, separate the backup server. All three stop something that is *running* or *next*.
+
+  **Backup:** June 6, one night before the first access. Transfer newer data only after a check, for example orders from the database.
+
+  **Eradication before recovery:** if VPN-OLD stays open, the attacker is back on Monday.
+mistakes:
+  - "Counting from the alert. Whoever takes the backup of June 18 restores the attacker's account and task as well."
+  - "Seeing only WS-0231. The clerk's computer is where it became visible, and not where it began."
+  - "Forgetting BKP-01 because nothing happened there. The failed logins show where he wants to go next."
+  - "Blocking svc-print but not helpdesk7. The second account was created exactly for this case."
+lessons: [4.8-incident-process]

@@ -1,0 +1,82 @@
+id: pbq-4.8-steps-and-exercises
+kind: pbq
+objective: "4.8"
+title: "Sort activities into the incident response process"
+topics:
+  - 4.8/process
+  - 4.8/testing/tabletop-exercise
+  - 4.8/testing/simulation
+  - 4.8/root-cause-analysis
+  - 4.8/threat-hunting
+difficulty: 3
+minutes: 10
+goals:
+  - Assign activities to the seven steps
+  - Choose the right kind of exercise or examination for a question
+scenario: |
+  The new team leader at Alderbrook Clinics is putting the response plan in order. You help her sort a pile of notes from the last incident and plan the next activities.
+evidence:
+  - type: text
+    title: "Notes from the last incident"
+    body: |
+      - We changed all passwords that the attacker could have seen.
+      - The nurse on ward 4 called because of a strange window.
+      - We put the ward computer into the quarantine network.
+      - We checked which other computers had received the same file.
+      - The patient portal went back online on Sunday and was watched for three weeks.
+      - Since then, the emergency numbers hang on the wall in the server room.
+      - Two weeks later, we discussed why the backup took 11 hours.
+tasks:
+  - kind: match
+    id: steps
+    title: "Which step was it?"
+    instructions: "Assign each note to a step of the process."
+    guided: "Ask: did it recognize, understand, stop, remove, restore, learn or prepare?"
+    hint: "Changing stolen passwords takes away the attacker's way back in."
+    points: 7
+    options:
+      - { id: prep, label: "Preparation" }
+      - { id: det, label: "Detection" }
+      - { id: ana, label: "Analysis" }
+      - { id: con, label: "Containment" }
+      - { id: era, label: "Eradication" }
+      - { id: rec, label: "Recovery" }
+      - { id: les, label: "Lessons learned" }
+    items:
+      - { id: n1, text: "Changed all passwords that the attacker could have seen", accept: [era], why: "It removes the attacker's remaining access." }
+      - { id: n2, text: "The nurse called because of a strange window", accept: [det], why: "A person noticed something and reported it." }
+      - { id: n3, text: "Put the ward computer into the quarantine network", accept: [con], why: "It stops the spread and keeps the evidence." }
+      - { id: n4, text: "Checked which other computers had received the same file", accept: [ana], why: "It determines the scope." }
+      - { id: n5, text: "The patient portal went back online and was watched", accept: [rec], why: "Return to normal operation, with closer monitoring." }
+      - { id: n6, text: "Emergency numbers hang on the wall", accept: [prep], why: "They are ready before the next incident." }
+      - { id: n7, text: "Discussed why the backup took 11 hours", accept: [les], why: "The meeting after the incident looks for improvements." }
+  - kind: match
+    id: activity
+    title: "Which activity answers the question?"
+    instructions: "Assign the most suitable activity to each question."
+    guided: "Conversation, action, search for causes, or search for attackers?"
+    hint: "\"Really\" and \"how long\" ask for action. \"Who may decide\" asks for a conversation."
+    points: 5
+    options:
+      - { id: tab, label: "Tabletop exercise" }
+      - { id: sim, label: "Simulation" }
+      - { id: rca, label: "Root cause analysis" }
+      - { id: hun, label: "Threat hunting" }
+      - { id: tra, label: "Training" }
+    items:
+      - { id: a1, text: "Does everybody know who may decide on turning off the patient portal?", accept: [tab], why: "A conversation shows unclear responsibilities at once." }
+      - { id: a2, text: "How long does the restoration really take?", accept: [sim], why: "Only carrying it out gives a real time." }
+      - { id: a3, text: "Why was one opened attachment enough to reach the server?", accept: [rca], why: "The question looks for the underlying condition and not for a guilty person." }
+      - { id: a4, text: "Could an attacker have been in the network for weeks without an alert?", accept: [hun], why: "It is a hypothesis about something that nobody has reported." }
+      - { id: a5, text: "New nurses do not know how to report something", accept: [tra], why: "They need to learn something new before you test it." }
+solution: |
+  **Steps:** passwords belong to *eradication*, because they take away the attacker's way back. The call is *detection*, the quarantine network *containment*, the search for the same file *analysis*. The portal is *recovery*, including the three weeks of watching. The numbers on the wall are *preparation*, and the discussion *lessons learned*.
+
+  **Often mixed up:** blocking an account *during* the attack is containment. Changing all passwords in order to throw the attacker out for good is eradication.
+
+  **Activities:** responsibility is shown by a conversation, and duration only by doing it. "Why was it enough?" is root cause analysis. "Is somebody there whom we do not see?" is threat hunting.
+mistakes:
+  - "Assigning the change of passwords to recovery. It removes access and therefore belongs to eradication."
+  - "Seeing the end of recovery at the moment when the portal is online. Watching belongs to it."
+  - "Measuring the duration of a restoration in a tabletop exercise. There, everybody only repeats the number in the plan."
+lessons: [4.8-incident-process, 4.8-testing-and-hunting]

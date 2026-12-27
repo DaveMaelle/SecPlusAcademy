@@ -1,0 +1,28 @@
+id: incident-steps
+title: Seven steps, and two ways back
+alt: Preparation, detection, analysis, containment, eradication, recovery and lessons learned follow one another. A dashed arrow leads from eradication back to analysis when more affected systems are found. Another arrow leads from lessons learned back to preparation.
+width: 760
+height: 330
+nodes:
+  - { id: p, label: "1. Preparation", sub: "plan, team, tools", x: 10, y: 24, w: 160, h: 62, tone: accent }
+  - { id: d, label: "2. Detection", sub: "alert or report", x: 204, y: 24, w: 160, h: 62, tone: one }
+  - { id: a, label: "3. Analysis", sub: "real? how far?", x: 398, y: 24, w: 160, h: 62, tone: one }
+  - { id: c, label: "4. Containment", sub: "stop the spread", x: 590, y: 24, w: 160, h: 62, tone: four }
+  - { id: e, label: "5. Eradication", sub: "remove the cause", x: 590, y: 224, w: 160, h: 62, tone: four }
+  - { id: r, label: "6. Recovery", sub: "restore and watch", x: 398, y: 224, w: 160, h: 62, tone: two }
+  - { id: l, label: "7. Lessons learned", sub: "tasks, not blame", x: 204, y: 224, w: 160, h: 62, tone: three }
+edges:
+  - { id: e1, from: p, to: d }
+  - { id: e2, from: d, to: a }
+  - { id: e3, from: a, to: c }
+  - { id: e4, from: c, to: e }
+  - { id: e5, from: e, to: r }
+  - { id: e6, from: r, to: l }
+  - { id: b1, from: e, to: a, dashed: true, label: "more systems found", labelAt: [492, 164] }
+  - { id: b2, from: l, to: p, dashed: true, label: "improve the plan", labelAt: [122, 164] }
+steps:
+  - { title: "1. Before the incident", text: "Preparation decides everything else. What is missing on a quiet day is missing in an emergency.", show: [p] }
+  - { title: "2. Understand", text: "A signal arrives. Then you check: is it real, how far does it go, since when?", show: [d, e2, a] }
+  - { title: "3. Stop, then remove", text: "First stop the spread. Only then remove malware, accounts and the gap through which it came in.", show: [a, e3, c, e4, e] }
+  - { title: "4. One step back is normal", text: "If you find another affected system, return to analysis. Whoever skips this overlooks half of it.", show: [e, b1, a] }
+  - { title: "5. Return and learn", text: "Restore, watch and learn. The results improve the preparation for next time.", show: [e, e5, r, e6, l, b2, p] }
