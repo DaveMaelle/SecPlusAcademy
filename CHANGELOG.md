@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Objective 4.7: automation and orchestration (2 lessons, 24 questions, 28 cards, a lab and a PBQ). Long text evidence in labs now wraps.
 - Objective 4.6, identity and access management: 6 lessons, 46 questions, 50 flashcards, 2 labs, 2 PBQs, 17 full acronym entries. Password advice follows NIST SP 800-63B-4
 - Ports trainer: 34 protocols with ports, protection and firewall advice, a quiz, and 12 exercises with rules and packet flows
 - Objective 4.5, enterprise security controls: 6 lessons, 45 questions, 57 flashcards, 2 labs, 2 PBQs, 32 full acronym entries. Teaches the 2026 edition of DMARC and the 2026 NIST guide to DNS

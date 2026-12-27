@@ -1,0 +1,29 @@
+id: automation-balance
+title: What automation gives and what it costs
+alt: On the left stand seven benefits, time saving, enforced baselines, standard configurations, secure scaling, employee retention, reaction time and workforce multiplier. On the right stand five considerations, complexity, cost, single point of failure, technical debt and ongoing supportability. In the middle stands the automation with four safeguards, a limit, an owner, tests and a manual way.
+width: 760
+height: 400
+zones:
+  - { id: zb, label: "BENEFITS", x: 8, y: 8, w: 236, h: 384 }
+  - { id: zc, label: "CONSIDERATIONS", x: 516, y: 8, w: 236, h: 384 }
+nodes:
+  - { id: b1, label: "Time saving", sub: "", x: 24, y: 42, w: 204, h: 40, tone: two }
+  - { id: b2, label: "Enforced baselines", sub: "", x: 24, y: 91, w: 204, h: 40, tone: two }
+  - { id: b3, label: "Standard configurations", sub: "", x: 24, y: 140, w: 204, h: 40, tone: two }
+  - { id: b4, label: "Secure scaling", sub: "", x: 24, y: 189, w: 204, h: 40, tone: two }
+  - { id: b5, label: "Employee retention", sub: "", x: 24, y: 238, w: 204, h: 40, tone: two }
+  - { id: b6, label: "Reaction time", sub: "", x: 24, y: 287, w: 204, h: 40, tone: two }
+  - { id: b7, label: "Workforce multiplier", sub: "", x: 24, y: 336, w: 204, h: 40, tone: two }
+  - { id: a, label: "Automation", sub: "multiplies good work and mistakes", x: 264, y: 60, w: 232, h: 72, tone: accent }
+  - { id: s, label: "Safeguards", sub: "limit, owner, tests, manual way", x: 264, y: 258, w: 232, h: 72, tone: one }
+  - { id: c1, label: "Complexity", sub: "", x: 532, y: 48, w: 204, h: 48, tone: four }
+  - { id: c2, label: "Cost", sub: "", x: 532, y: 114, w: 204, h: 48, tone: four }
+  - { id: c3, label: "Single point of failure", sub: "", x: 532, y: 180, w: 204, h: 48, tone: four }
+  - { id: c4, label: "Technical debt", sub: "", x: 532, y: 246, w: 204, h: 48, tone: four }
+  - { id: c5, label: "Ongoing supportability", sub: "", x: 532, y: 312, w: 204, h: 48, tone: four }
+edges:
+  - { id: e, from: s, to: a }
+steps:
+  - { title: "1. Benefits", text: "Seven points that the exam names. Two are easily forgotten: people stay longer, and a small team achieves more.", show: [zb, b1, b2, b3, b4, b5, b6, b7, a] }
+  - { title: "2. Considerations", text: "Five points against it. They do not speak against automation, but they have to be planned.", show: [zc, c1, c2, c3, c4, c5, a] }
+  - { title: "3. Safeguards", text: "A limit stops a mistake, an owner maintains it, tests find problems, and the manual way remains practiced.", show: [a, e, s] }

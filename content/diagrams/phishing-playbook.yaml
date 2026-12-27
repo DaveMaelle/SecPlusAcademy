@@ -1,0 +1,29 @@
+id: phishing-playbook
+title: One playbook, five systems
+alt: A user reports a deceptive email. The orchestration checks it automatically with several sources. If it is confirmed, it deletes the message from all mailboxes, blocks the address, finds out who clicked and opens a ticket. For blocking the accounts of important people, it asks an analyst. If nobody reacts within 15 minutes, it escalates.
+width: 760
+height: 370
+nodes:
+  - { id: rep, label: "User reports a mail", sub: "one click", x: 10, y: 20, w: 170, h: 58, tone: plain }
+  - { id: chk, label: "Check", sub: "sender, link, reputation", x: 228, y: 20, w: 184, h: 58, tone: one }
+  - { id: orc, label: "Orchestration", sub: "the conductor", x: 460, y: 20, w: 170, h: 58, tone: accent }
+  - { id: m, label: "Mail system", sub: "delete 1,400 copies", x: 10, y: 160, w: 170, h: 58, tone: two }
+  - { id: f, label: "Firewall, DNS", sub: "block the address", x: 204, y: 160, w: 160, h: 58, tone: two }
+  - { id: l, label: "Logs", sub: "who clicked?", x: 388, y: 160, w: 150, h: 58, tone: two }
+  - { id: t, label: "Ticket", sub: "with all details", x: 562, y: 160, w: 160, h: 58, tone: two }
+  - { id: h, label: "Analyst decides", sub: "lock important accounts?", x: 204, y: 290, w: 220, h: 58, tone: three }
+  - { id: e, label: "Escalation", sub: "after 15 minutes", x: 500, y: 290, w: 170, h: 58, tone: four }
+edges:
+  - { id: e1, from: rep, to: chk }
+  - { id: e2, from: chk, to: orc, label: "bad", labelAt: [436, 36] }
+  - { id: a1, from: orc, to: m }
+  - { id: a2, from: orc, to: f }
+  - { id: a3, from: orc, to: l }
+  - { id: a4, from: orc, to: t }
+  - { id: b1, from: l, to: h }
+  - { id: b2, from: h, to: e, dashed: true, label: "no answer", labelAt: [462, 306] }
+steps:
+  - { title: "1. Trigger", text: "A user reports a suspicious message. The machine checks sender, link and reputation.", show: [rep, e1, chk] }
+  - { title: "2. Act at the same time", text: "If it is confirmed, the orchestration works in several systems at once. By hand, this would take hours.", show: [chk, e2, orc, a1, m, a2, f, a3, l, a4, t] }
+  - { title: "3. A person decides", text: "Locking an ordinary account is automatic. For important accounts, the machine prepares the step and asks.", show: [l, b1, h] }
+  - { title: "4. Escalate", text: "If nobody answers, the case goes to the next person. Nothing depends on a single telephone.", show: [h, b2, e] }

@@ -1,0 +1,115 @@
+id: lab-4.7-decide-what-to-automate
+kind: lab
+objective: "4.7"
+title: "Decide what to automate, and how far"
+topics:
+  - 4.7/benefits/efficiency-time-saving
+  - 4.7/other-considerations/cost
+  - 4.7/use-cases-of-automation-and-scripting/enabling-disabling-services-and-access
+  - 4.7/other-considerations/complexity
+difficulty: 3
+minutes: 18
+goals:
+  - Calculate the savings of an automation including its maintenance
+  - Decide which steps run alone and which need a person
+scenario: |
+  Greywater Logistics has a security team of four. The team leader has 150 hours for automation this year and four candidates. You prepare the decision: first the numbers, then the degree of automation.
+
+  Calculate with 50 working weeks a year.
+evidence:
+  - type: table
+    title: "Candidates"
+    columns:
+      - "Task"
+      - "By hand"
+      - "Frequency"
+      - "Development"
+      - "Maintenance a year"
+    rows:
+      - ["A: check reported emails", "15 minutes", "20 a week", "60 hours", "25 hours"]
+      - ["B: create accounts for new employees", "45 minutes", "4 a week", "50 hours", "20 hours"]
+      - ["C: test the restoration of the main database", "6 hours", "2 a year", "90 hours", "15 hours"]
+      - ["D: write the monthly report", "3 hours", "12 a year", "20 hours", "6 hours"]
+  - type: text
+    title: "Notes from the talks"
+    body: |
+      Personnel: "For B, the form still has 11 fields that nobody uses any more. And three departments want to approve, although two of them always just click yes."
+
+      Operations: "In C, somebody made a mistake last time and restored over the production data."
+
+      Team leader: "If a server controls the conveyor belts and it stands still, we lose $9,000 an hour."
+tasks:
+  - kind: match
+    id: calc
+    title: "Hours by hand each year"
+    instructions: "Assign the yearly effort by hand to each task."
+    guided: "Duration times frequency times 50 weeks. For C and D, the yearly number is given."
+    hint: "15 minutes are a quarter of an hour. 45 minutes are three quarters."
+    points: 4
+    options:
+      - { id: h250, label: "250 hours" }
+      - { id: h150, label: "150 hours" }
+      - { id: h12, label: "12 hours" }
+      - { id: h36, label: "36 hours" }
+      - { id: h300, label: "300 hours" }
+    items:
+      - { id: a, text: "A: check reported emails", accept: [h250], why: "0.25 hours × 20 × 50 = 250 hours." }
+      - { id: b, text: "B: create accounts", accept: [h150], why: "0.75 hours × 4 × 50 = 150 hours." }
+      - { id: c, text: "C: test the restoration", accept: [h12], why: "6 hours × 2 = 12 hours." }
+      - { id: d, text: "D: monthly report", accept: [h36], why: "3 hours × 12 = 36 hours." }
+  - kind: select
+    id: first
+    title: "Two projects for this year"
+    instructions: "The team leader has 150 hours. Select the TWO projects that save the most time in the first year."
+    guided: "First year: hours by hand, minus development, minus maintenance."
+    hint: "A: 250 − 60 − 25. B: 150 − 50 − 20. Calculate C and D in the same way."
+    points: 3
+    choose: 2
+    options:
+      - { id: a, text: "A: check reported emails", correct: true, why: "250 − 60 − 25 = 165 hours saved in the first year." }
+      - { id: b, text: "B: create accounts for new employees", correct: true, why: "150 − 50 − 20 = 80 hours saved in the first year." }
+      - { id: c, text: "C: test the restoration", correct: false, why: "12 − 90 − 15 = −93 hours. In time, it never pays off, because even the maintenance is higher than the 12 hours." }
+      - { id: d, text: "D: monthly report", correct: false, why: "36 − 20 − 6 = 10 hours. That is positive, but far less than A and B." }
+  - kind: select
+    id: before
+    title: "Before you automate task B"
+    instructions: "Select the TWO steps that should come BEFORE the programming."
+    guided: "Read the note of the personnel department again."
+    hint: "A superfluous step that does not exist does not have to be programmed, tested or maintained."
+    points: 3
+    choose: 2
+    options:
+      - { id: f, text: "Remove the 11 fields that nobody uses", correct: true, why: "Each field would otherwise have to be transferred and checked forever." }
+      - { id: g, text: "Reduce the approvals to the one that really decides something", correct: true, why: "Two approvals only click yes. They cost time without increasing security." }
+      - { id: h, text: "Buy a second automation platform", correct: false, why: "It adds complexity without need." }
+      - { id: i, text: "Add a fourth approval to be on the safe side", correct: false, why: "More people who always click yes do not create any security." }
+  - kind: match
+    id: degree
+    title: "How far without a person?"
+    instructions: "Assign the degree of automation to each reaction."
+    guided: "What does a mistake cost, and can it be undone quickly?"
+    hint: "Think of the $9,000 an hour, and of the restoration over the production data."
+    points: 4
+    options:
+      - { id: full, label: "Runs completely by itself" }
+      - { id: limit, label: "Runs by itself, with a limit on the number" }
+      - { id: human, label: "Machine prepares, a person confirms" }
+    items:
+      - { id: q, text: "Move a reported, confirmed malicious email into quarantine", accept: [full], why: "The harm of a mistake is small, and the message can be released again." }
+      - { id: r, text: "Isolate an office computer on which malware was found", accept: [limit], why: "One person is affected. A faulty signature must not isolate all computers, so a limit is needed." }
+      - { id: s, text: "Disconnect the server that controls the conveyor belts", accept: [human], why: "A false alarm costs $9,000 an hour. The person on duty decides, with everything prepared." }
+      - { id: t, text: "Restore a backup over a production database", accept: [human], why: "This cannot be undone. The last mistake happened exactly here." }
+solution: |
+  **The numbers:** A needs 250 hours by hand, B 150, C 12 and D 36. In the first year, A saves 165 hours, B 80 and D 10. C costs 93 hours more than it brings. A and B together need 60 + 50 = 110 hours of development and 45 hours of maintenance, so 155 hours in total. This is slightly above the 150 hours available. Say so openly: either the team begins B a few weeks later, or simplifying the form makes B smaller.
+
+  **C is not settled by this.** Time is only one argument. The last manual attempt overwrote production data. A small aid helps here without complete automation: a script that *refuses* to restore to the production server, and a checklist. That is a guard rail, and it takes few hours.
+
+  **Simplify first:** the 11 unused fields and the two unnecessary approvals disappear before anything is programmed.
+
+  **Degree:** quarantine by itself, isolation with a limit, conveyor belts and restoration with a confirmation.
+mistakes:
+  - "Forgetting the maintenance. With C, the maintenance alone (15 hours) is higher than the effort by hand (12 hours)."
+  - "Automating the bad form as it is. You would maintain 11 useless fields for years."
+  - "Isolating without a limit. One faulty signature then isolates every computer in the company."
+  - "Rejecting C completely. It does not save time, but a small safeguard prevents an expensive mistake."
+lessons: [4.7-benefits-and-limits, 4.7-use-cases]

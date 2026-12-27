@@ -1,0 +1,104 @@
+id: pbq-4.7-repair-a-playbook
+kind: pbq
+objective: "4.7"
+title: "Repair a playbook that went out of control"
+topics:
+  - 4.7/use-cases-of-automation-and-scripting/integrations-and-application-programming-interfaces
+  - 4.7/use-cases-of-automation-and-scripting/escalation
+  - 4.7/other-considerations/ongoing-supportability
+  - 4.7/other-considerations/single-point-of-failure
+difficulty: 4
+minutes: 12
+goals:
+  - Find the causes of an automation failure in a log
+  - Assign the right safeguard to each weakness
+scenario: |
+  At Pinecrest Health, a playbook isolates computers on which malware is reported. On Sunday night, it isolated 214 computers, among them those of the emergency room. You receive the log and the description of the playbook.
+evidence:
+  - type: log
+    title: "Playbook log, Sunday"
+    body: |
+      02:10:04 signature update 8841 installed on all clients
+      02:11:17 alert malware host=WS-0112 file=C:\Program Files\PatientView\pv.exe
+      02:11:19 isolate WS-0112 ok
+      02:11:19 alert malware host=WS-0117 file=C:\Program Files\PatientView\pv.exe
+      02:11:21 isolate WS-0117 ok
+      ... 211 more isolations, same file ...
+      02:17:40 alert malware host=ER-0003 file=C:\Program Files\PatientView\pv.exe
+      02:17:42 isolate ER-0003 ok
+      02:18:05 escalate to on-call +00 555 0142 (M. Farrow) - number not in service
+      02:18:06 escalation finished
+      06:52:30 ticket opened by phone: "nothing works in the emergency room"
+  - type: table
+    title: "Description of the playbook"
+    columns:
+      - "Property"
+      - "Value"
+    rows:
+      - ["Author", "M. Farrow (left the company in August)"]
+      - ["API key", "One key, administrator rights on endpoint protection, stored in the script"]
+      - ["Last test", "Never recorded"]
+      - ["Signature updates", "To all computers at the same time"]
+      - ["Manual way to end the isolation", "Not described"]
+tasks:
+  - kind: select
+    id: cause
+    title: "What happened?"
+    instructions: "Select the TWO statements that the evidence supports."
+    guided: "Compare the file in all alerts and the time of the update."
+    hint: "The same known program is reported on 214 computers, one minute after a change."
+    points: 3
+    choose: 2
+    options:
+      - { id: a, text: "A faulty signature update reported a normal program as malware", correct: true, why: "All alerts name the patient program, and they began about a minute after update 8841." }
+      - { id: b, text: "An attacker guessed the password of M. Farrow", correct: false, why: "Nothing in the log shows a login. The account was not used here." }
+      - { id: c, text: "The escalation reached nobody, so the failure went unnoticed for hours", correct: true, why: "The number belongs to somebody who has left. Only the call at 06:52 opened a ticket." }
+      - { id: d, text: "The playbook had a technical error and did not carry out its commands", correct: false, why: "It carried out every command exactly as it was written. That was the problem." }
+      - { id: e, text: "The emergency room computers were missing the patient program", correct: false, why: "ER-0003 reports exactly this program, so it is installed there." }
+  - kind: match
+    id: fix
+    title: "The right safeguard"
+    instructions: "Assign the safeguard that addresses each weakness MOST directly."
+    guided: "Ask at which point the chain of events would have ended."
+    hint: "A limit counts cases, a ring limits a change to a few devices, and a roster names people."
+    points: 5
+    options:
+      - { id: limit, label: "Stop after 10 isolations in 5 minutes and ask" }
+      - { id: ring, label: "Install signatures on a test group first" }
+      - { id: roster, label: "Take contacts from the duty roster, and continue to the next person" }
+      - { id: vault, label: "Own identity with only the right to isolate, from a vault" }
+      - { id: human, label: "Confirmation by a person for this group of devices" }
+    items:
+      - { id: w1, text: "Update 8841 reached all computers at once", accept: [ring], why: "The mistake would have been noticed on a few computers." }
+      - { id: w2, text: "214 computers were isolated without a question", accept: [limit], why: "An unusual number is a reason to stop and call somebody." }
+      - { id: w3, text: "The call went to a number that no longer exists", accept: [roster], why: "Fixed names in scripts become outdated. A roster is maintained, and an unanswered call continues." }
+      - { id: w4, text: "The script contains a key with administrator rights", accept: [vault], why: "It needs only one ability, and secrets do not belong in the code." }
+      - { id: w5, text: "Computers in the emergency room were isolated automatically", accept: [human], why: "Here, a mistake can endanger people. The machine prepares, and a person decides." }
+  - kind: order
+    id: now
+    title: "Sunday, 06:55: what first?"
+    instructions: "Put the steps in the right order."
+    guided: "First stop what is still doing harm. Then the most urgent area, and then the rest. Improvements come last."
+    hint: "If you release computers before you stop the playbook, it isolates them again."
+    points: 4
+    items:
+      - { id: s1, text: "Stop the playbook with its scheduled runs", why: "Otherwise it isolates every released computer again." }
+      - { id: s2, text: "Withdraw signature update 8841 or add an exception for the verified program", why: "This removes the cause of the false alerts." }
+      - { id: s3, text: "Release the computers of the emergency room, and then the others in small groups", why: "Patients come first. Small groups show whether the correction works." }
+      - { id: s4, text: "Check whether a real alert is hidden among the 214", why: "A false alarm on this scale is a good hiding place." }
+      - { id: s5, text: "Add the safeguards, test them, and only then turn the playbook on again", why: "Without a change, the same thing happens with the next faulty update." }
+solution: |
+  **What happened:** update 8841 reported the program `pv.exe` as malware. The playbook did what it was told, 214 times in six minutes. The escalation called somebody who left in August. Nobody noticed anything until 06:52.
+
+  **Nobody attacked, and nothing was "broken".** Every single part worked as described. What was missing were the *limits* between the parts.
+
+  **Five safeguards:** signatures to a test group first, a stop after 10 isolations, contacts from the roster, an identity with one right from a vault, and a confirmation for the emergency room.
+
+  **Before releasing, check the program:** "all alerts name the same file" suggests a false alarm, but it does not prove it. Compare the hash of `pv.exe` with the manufacturer's value. A manipulated update of a normal program would look the same.
+
+  **Order on Sunday:** stop the playbook, remove the cause, release the emergency room and then the rest in groups, look for a real alert among them, and only then add the safeguards and turn it on again.
+mistakes:
+  - "Releasing the computers first. The playbook isolates them again within seconds."
+  - "Deleting the playbook. In a real attack, seconds count. It needs limits and an owner."
+  - "Blaming M. Farrow. The company did not ask who takes over his automation. That belongs on the checklist for departures."
+lessons: [4.7-benefits-and-limits, 4.7-use-cases]
