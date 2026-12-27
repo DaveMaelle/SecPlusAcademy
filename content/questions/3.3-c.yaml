@@ -1,0 +1,310 @@
+- id: q-3.3-046
+  topics: [3.3/data-types/regulated]
+  lesson: 3.3-data-types-and-classifications#regulated
+  style: scenario
+  difficulty: 2
+  seconds: 60
+  stem: "Which data is regulated data in the narrow sense?"
+  choices:
+    - { id: a, text: "The lunch menu of the cafeteria for next week", why: "Nobody prescribes how a menu is protected.", tempting: "It contains prices.", when: "Right as an example of public data." }
+    - { id: b, text: "The secret recipe of a sauce manufacturer", why: "The company protects it by its own choice.", tempting: "It is very valuable.", when: "Right as an example of a trade secret." }
+    - { id: c, text: "Card numbers of customers and health records", correct: true, why: "Laws or contracts prescribe how they must be protected." }
+    - { id: d, text: "The source code of a company's own program", why: "Copyright protects it, and no rule says how it must be stored.", tempting: "It is confidential.", when: "Right as an example of intellectual property." }
+  explanation: "Regulated means that somebody outside sets the rules: PCI DSS for cards, HIPAA for health data, GDPR for personal data. One file can belong to several types at the same time."
+  clues: ["regulated"]
+  misconception: type-vs-classification
+  refs: [comptia-sy0-701]
+- id: q-3.3-047
+  topics: [3.3/data-types/trade-secret, 3.3/data-types/intellectual-property]
+  lesson: 3.3-data-types-and-classifications#trade-secret
+  style: control-selection
+  difficulty: 3
+  seconds: 80
+  stem: "A company has invented a coating that competitors could find out by examining the product. Which protection fits BEST?"
+  choices:
+    - { id: a, text: "A trade secret", why: "It protects only as long as nobody finds out, and here everybody can.", tempting: "No publication is needed.", when: "Right for a process that the product does not reveal." }
+    - { id: b, text: "A copyright on the product's name", why: "Copyright protects works such as texts, and not a coating.", tempting: "Names are protected as well.", when: "Right for manuals and software." }
+    - { id: c, text: "The classification \"public\"", why: "It describes the need for protection, and gives no right against competitors.", tempting: "The coating can be seen by everybody.", when: "Right for the published patent text." }
+    - { id: d, text: "A patent", correct: true, why: "The secret would be lost with the first sale, and a patent forbids copying anyway." }
+  explanation: "Patent: published, limited in time, protects even against somebody who finds it out alone. Trade secret: unlimited, as long as it is really kept secret, with measures that prove this."
+  clues: ["find out by examining the product"]
+  misconception: trade-secret-vs-patent
+  refs: [comptia-sy0-701]
+- id: q-3.3-048
+  topics: [3.3/data-types/legal-information]
+  lesson: 3.3-data-types-and-classifications#legal-information
+  style: next-action
+  difficulty: 3
+  seconds: 70
+  stem: "A company is being sued. The legal department asks IT for all the emails about project \"Harbor\". Automatic deletion removes emails after 90 days. What does IT do FIRST?"
+  choices:
+    - { id: a, text: "Stop the automatic deletion for the persons concerned", correct: true, why: "Every day without a stop can destroy evidence." }
+    - { id: b, text: "Send the emails to the opposing party at once", why: "Lawyers decide what is handed over, and when.", tempting: "The court will ask for them.", when: "Right in no case for IT alone." }
+    - { id: c, text: "Wait until the court writes an official letter", why: "The duty to preserve often begins as soon as a lawsuit is expected.", tempting: "Official letters give certainty.", when: "Right in no case." }
+    - { id: d, text: "Delete the emails, because they could do harm", why: "This would be destruction of evidence.", tempting: "Harmful mails seem dangerous.", when: "Right in no case." }
+  explanation: "This is a legal hold. It stands above the normal retention periods. Record who is affected, since when, and which systems: mailboxes, chats, backups, phones."
+  clues: ["sued", "after 90 days"]
+  misconception: type-vs-classification
+  refs: [comptia-sy0-701]
+- id: q-3.3-049
+  topics: [3.3/data-types/financial-information]
+  lesson: 3.3-data-types-and-classifications#financial-information
+  style: best-answer
+  difficulty: 3
+  seconds: 70
+  stem: "Two weeks before publication, the figures of a listed company become known to a few traders. Why is this serious, although the figures become public anyway?"
+  choices:
+    - { id: a, text: "Because the figures would be wrong after the publication", why: "The figures stay the same afterwards.", tempting: "Early figures are sometimes provisional.", when: "Right in no case." }
+    - { id: b, text: "Until then, they allow unfair trading, which the law forbids", correct: true, why: "The need for protection depends on the time." }
+    - { id: c, text: "Because public data always has to stay secret", why: "Public data is meant for everybody.", tempting: "It was confidential before.", when: "Right in no case." }
+    - { id: d, text: "It is not serious, because everybody will learn them", why: "For two weeks, a few know more than the others.", tempting: "The secret ends soon.", when: "Right after the publication." }
+  explanation: "Classification has a time: confidential until the date, then public. Plan the change: who releases it, when, and where. Until then, few people, watermarks and logs."
+  clues: ["Two weeks before"]
+  misconception: critical-vs-confidential
+  refs: [comptia-sy0-701]
+- id: q-3.3-050
+  topics: [3.3/data-types/human-and-non-human-readable]
+  lesson: 3.3-data-types-and-classifications#human-and-non-human-readable
+  style: scenario
+  difficulty: 3
+  seconds: 70
+  stem: "A company prints customer data as a QR code on delivery notes, \"because nobody can read it\". What is the BEST judgment?"
+  choices:
+    - { id: a, text: "It is safe, because QR codes are encrypted automatically", why: "They are only a different way of writing.", tempting: "The pattern looks like a cipher.", when: "Right in no case." }
+    - { id: b, text: "It is safe, because a delivery note is thrown away soon", why: "Waste paper is a popular source of data.", tempting: "Its life is short.", when: "Right in no case." }
+    - { id: c, text: "Every phone reads it, so it needs the same protection as text", correct: true, why: "Non-human-readable means only that a device is necessary." }
+    - { id: d, text: "It is forbidden, because QR codes may contain only addresses", why: "There is no such rule for QR codes.", tempting: "Codes are used for links.", when: "Right in no case." }
+  explanation: "Human-readable: text, pictures. Non-human-readable: bar codes, binary files, magnetic strips. Both need classification. If the code must be public, put only a random number into it."
+  clues: ["nobody can read it"]
+  misconception: unreadable-means-secret
+  refs: [comptia-sy0-701]
+- id: q-3.3-051
+  topics: [3.3/data-classifications/sensitive, 3.3/data-classifications/private, 3.3/data-classifications/public]
+  lesson: 3.3-data-types-and-classifications#sensitive
+  style: comparison
+  difficulty: 3
+  seconds: 70
+  scenario: "Data 1: home addresses of the employees. Data 2: published opening hours. Data 3: plan of the alarm system."
+  stem: "Which classification fits BEST, in this order?"
+  choices:
+    - { id: a, text: "Public, private, confidential", why: "Home addresses are not for everybody, and opening hours are.", tempting: "Addresses can be found in some directories.", when: "Right in no case." }
+    - { id: b, text: "Confidential, public, public", why: "The plan of an alarm system helps burglars.", tempting: "Buildings can be seen by everybody.", when: "Right in no case." }
+    - { id: c, text: "Critical, confidential, private", why: "Opening hours are no secret, and the plan is not about a person.", tempting: "All three terms are in the list.", when: "Right in no case." }
+    - { id: d, text: "Private, public, confidential", correct: true, why: "Personal data, information for everybody, and an internal secret whose loss would do harm." }
+  explanation: "Names of levels differ between companies. Ask about the harm: to a person (private), to the company (confidential, restricted), through failure or change (critical), or none (public)."
+  clues: ["home addresses", "opening hours", "alarm system"]
+  misconception: critical-vs-confidential
+  refs: [comptia-sy0-701]
+- id: q-3.3-052
+  topics: [3.3/data-classifications/restricted]
+  lesson: 3.3-data-types-and-classifications#restricted
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "Restricted data may be seen only by named persons. Which control implements this BEST?"
+  choices:
+    - { id: a, text: "Rights for single named people, with a log and a regular review", correct: true, why: "The list is checked, and every access can be traced." }
+    - { id: b, text: "A stamp \"Restricted\" on the first page of each document", why: "A stamp informs people and stops nobody.", tempting: "It is visible to all.", when: "Right as an addition." }
+    - { id: c, text: "A folder that the whole company can read, with a warning", why: "This would be the opposite of named persons.", tempting: "Warnings are read.", when: "Right in no case." }
+    - { id: d, text: "A long name for the folder, so that nobody finds it", why: "Hidden is not protected. Search finds it.", tempting: "Few people know the name.", when: "Right in no case." }
+  explanation: "A classification has an effect only through rules: who may see it, where may it be stored, how is it sent, how is it destroyed? Prepare a table with these four questions for each level."
+  clues: ["only by named persons"]
+  misconception: type-vs-classification
+  refs: [comptia-sy0-701]
+- id: q-3.3-053
+  topics: [3.3/data-classifications/critical, 3.3/data-classifications/confidential]
+  lesson: 3.3-data-types-and-classifications#critical
+  style: scenario
+  difficulty: 3
+  seconds: 70
+  stem: "The list of blood donors' groups must be available in the emergency room at any time. The recipe of a drink must never become known. Which terms describe the main need?"
+  choices:
+    - { id: a, text: "The list is confidential only, and the recipe is critical only", why: "The two are swapped here. A drink can wait, an emergency cannot.", tempting: "Both are important.", when: "Right in no case." }
+    - { id: b, text: "The list is critical, and the recipe is confidential", correct: true, why: "One must not fail or be wrong, and the other must not be seen." }
+    - { id: c, text: "Both are public, because blood and drinks are nothing secret", why: "Both would do harm in the wrong hands.", tempting: "The subjects are ordinary.", when: "Right in no case." }
+    - { id: d, text: "Both are only critical, because both are valuable", why: "Critical means that failure or change does serious harm.", tempting: "Value and criticality sound alike.", when: "Right in no case." }
+  explanation: "Critical looks at availability and integrity, confidential at secrecy. Health data is often both. Then backups and redundancy are needed as well as access rights."
+  clues: ["at any time", "never become known"]
+  misconception: critical-vs-confidential
+  refs: [comptia-sy0-701]
+- id: q-3.3-054
+  topics: [3.3/general-data-considerations/data-states, 3.3/general-data-considerations/data-states/data-in-use]
+  lesson: 3.3-protecting-data#data-states
+  style: comparison
+  difficulty: 3
+  seconds: 70
+  stem: "In which state is data when a program is calculating with it, and what makes protection hard there?"
+  choices:
+    - { id: a, text: "At rest: the disk is too slow for encryption", why: "Disks encrypt without a noticeable delay.", tempting: "The program loads it from a disk.", when: "Right for files that nobody is using." }
+    - { id: b, text: "In transit: the network changes the data on the way", why: "Nothing is being transferred here.", tempting: "Data moves from disk to memory.", when: "Right for a transfer between computers." }
+    - { id: c, text: "In use: the processor needs it unencrypted", correct: true, why: "Whoever reads the memory at this moment sees the data." }
+    - { id: d, text: "In archive: nobody knows any more where it is", why: "This is not one of the three states.", tempting: "Old data is hard to find.", when: "Right in no case." }
+  explanation: "Three states: at rest, in transit, in use. For the third one, few people with access, screen locks, enclaves in the processor and short storage in memory help. Card numbers are often stolen exactly there."
+  clues: ["calculating with it"]
+  misconception: states-mixup
+  refs: [comptia-sy0-701]
+- id: q-3.3-055
+  topics: [3.3/general-data-considerations/data-states/data-at-rest, 3.3/general-data-considerations/data-states/data-in-transit]
+  lesson: 3.3-protecting-data#data-at-rest
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nBackup job \"crm\"\nsource: encrypted volume    transport: ftp://backup.example    target: tape, unencrypted\n```"
+  stem: "In which states is the data unprotected?"
+  choices:
+    - { id: a, text: "Only at rest in the source", why: "The source is the only encrypted place.", tempting: "Volumes are mentioned first.", when: "Right in no case." }
+    - { id: b, text: "Only in use", why: "The excerpt says nothing about use.", tempting: "The data was used before.", when: "Right in no case." }
+    - { id: c, text: "In no state, because the source is encrypted", why: "The protection ends when the volume is read.", tempting: "Encryption is mentioned.", when: "Right in no case." }
+    - { id: d, text: "In transit and at rest on the tape", correct: true, why: "FTP sends in plain text, and the tape can be read by everybody who finds it." }
+  explanation: "Follow the data along its whole way, and ask at each station: is it encrypted, and who has the key? Better here: encrypt in the backup program, then transport and tape are both protected."
+  clues: ["ftp", "unencrypted"]
+  misconception: states-mixup
+  refs: [comptia-sy0-701]
+- id: q-3.3-056
+  topics: [3.3/general-data-considerations/data-sovereignty, 3.3/general-data-considerations/geolocation]
+  lesson: 3.3-protecting-data#data-sovereignty
+  style: scenario
+  difficulty: 3
+  seconds: 70
+  stem: "A cloud contract says: \"All data is stored in Canada.\" The provider's company is based in the USA. What should the lawyers still examine?"
+  choices:
+    - { id: a, text: "Whether laws of the USA also apply to the provider", correct: true, why: "A company can be obliged by the law of its home country, wherever the disks are." }
+    - { id: b, text: "Whether Canada has enough disks for the data", why: "This is a technical question for the provider.", tempting: "Storage needs space.", when: "Right in no case for lawyers." }
+    - { id: c, text: "Whether the data speaks the right language", why: "The language does not change the law.", tempting: "Canada has two official languages.", when: "Right in no case." }
+    - { id: d, text: "Nothing, because the place of storage answers every question", why: "Place, company, customers and access all count.", tempting: "The contract is clear.", when: "Right in no case." }
+  explanation: "Data sovereignty: which law applies? Geolocation: where is something or somebody? Choosing a region is a good step, and not the end. Backups and support access from other countries count as well."
+  clues: ["stored in Canada", "based in the USA"]
+  misconception: sovereignty-vs-geolocation
+  refs: [comptia-sy0-701]
+- id: q-3.3-057
+  topics: [3.3/methods-to-secure-data/geographic-restrictions]
+  lesson: 3.3-protecting-data#geographic-restrictions
+  style: best-answer
+  difficulty: 3
+  seconds: 70
+  stem: "What does blocking logins from foreign countries really achieve?"
+  choices:
+    - { id: a, text: "It proves that every login from the own country is genuine and harmless in any case", why: "An address says nothing about the person.", tempting: "Colleagues work in the own country.", when: "Right in no case." }
+    - { id: b, text: "It stops simple attacks, but a determined attacker uses an address in your country", correct: true, why: "VPNs and hijacked computers exist everywhere." }
+    - { id: c, text: "It replaces the second factor, because attackers are always sitting abroad", why: "Many attacks come from the own country.", tempting: "The news often names foreign groups.", when: "Right in no case." }
+    - { id: d, text: "It achieves nothing at all, and so it should never be used by any company", why: "It lowers the number of attempts noticeably.", tempting: "It can be bypassed.", when: "Right in no case." }
+  explanation: "Geographic rules reduce noise and are cheap. They are one layer among others. Plan for business trips, and evaluate the blocked attempts: a correct password from abroad is an alarm."
+  clues: ["really achieve"]
+  misconception: region-choice-is-enough
+  refs: [comptia-sy0-701]
+- id: q-3.3-058
+  topics: [3.3/methods-to-secure-data/encryption, 3.3/methods-to-secure-data/hashing]
+  lesson: 3.3-protecting-data#encryption
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "Which method fits these two tasks: (1) store contracts so that only the legal team can read them, (2) notice whether a published program file was changed?"
+  choices:
+    - { id: a, text: "1 hashing, 2 encryption", why: "A hash cannot be turned back into a contract.", tempting: "Both belong to cryptography.", when: "Right in the opposite order." }
+    - { id: b, text: "1 masking, 2 tokenization", why: "Masked contracts are no longer complete, and tokens show no changes.", tempting: "Both protect data.", when: "Right in no case." }
+    - { id: c, text: "1 encryption, 2 hashing", correct: true, why: "Contracts must become readable again, and for the file, a comparison is enough." }
+    - { id: d, text: "1 obfuscation, 2 masking", why: "Obfuscation only makes reading harder, and masking hides parts.", tempting: "Both change the appearance.", when: "Right in no case." }
+  explanation: "Is there a way back? Encryption: yes, with the key. Hashing: no. Does somebody have to read it later? Then encrypt. Does somebody have to compare it? Then hash."
+  clues: ["only the legal team", "was changed"]
+  misconception: hashing-hides
+  refs: [comptia-sy0-701]
+- id: q-3.3-059
+  topics: [3.3/methods-to-secure-data/hashing]
+  lesson: 3.3-protecting-data#hashing
+  style: calculation
+  difficulty: 4
+  seconds: 90
+  stem: "A company stores employee numbers (000000 to 999999) as SHA-256 hashes and calls them anonymous. A computer calculates 50 million hashes per second. How long does it take to find out all the numbers?"
+  choices:
+    - { id: a, text: "About two years", why: "This would need a much larger number of possibilities.", tempting: "SHA-256 is a strong method.", when: "Right for a long random value, and even that is too short." }
+    - { id: b, text: "About 50 seconds", why: "Here the division was the wrong way round.", tempting: "50 is in the text.", when: "Right in no case." }
+    - { id: c, text: "It is impossible, because hashes cannot be turned back", why: "Nobody turns them back. All the inputs are simply tried.", tempting: "A hash has no way back.", when: "Right for inputs with very many possibilities." }
+    - { id: d, text: "Far less than a second", correct: true, why: "One million possibilities ÷ 50 million per second = 0.02 seconds." }
+  explanation: "A hash hides only what cannot be guessed. Numbers, birthdays and phone numbers have few possibilities. For real protection, use random tokens, or a keyed hash with a secret key."
+  clues: ["000000 to 999999", "50 million"]
+  misconception: hashing-hides
+  refs: [comptia-sy0-701]
+- id: q-3.3-060
+  topics: [3.3/methods-to-secure-data/masking, 3.3/methods-to-secure-data/tokenization]
+  lesson: 3.3-protecting-data#masking
+  style: comparison
+  difficulty: 3
+  seconds: 70
+  scenario: "Screen 1 shows: **** **** **** 4821\nDatabase 2 contains: tok_9fe2a71c instead of the card number, and a separate vault knows the real one."
+  stem: "Which methods are these?"
+  choices:
+    - { id: a, text: "1 masking, 2 tokenization", correct: true, why: "One hides a part in the display, and the other replaces the value." }
+    - { id: b, text: "1 tokenization, 2 masking", why: "The two descriptions are swapped here.", tempting: "Both hide the card number.", when: "Right in the opposite order." }
+    - { id: c, text: "1 hashing, 2 encryption", why: "Nothing was calculated from the number here.", tempting: "Both change the value.", when: "Right in no case." }
+    - { id: d, text: "1 encryption, 2 obfuscation", why: "Stars are no cipher, and the token is a random value.", tempting: "All of them protect data.", when: "Right in no case." }
+  explanation: "Masking: for the eye. Tokenization: for the storage. Whoever steals database 2 has worthless values, as long as the vault is separate and well protected."
+  clues: ["only 4821 is visible", "tok_"]
+  misconception: masking-vs-tokenization
+  refs: [comptia-sy0-701]
+- id: q-3.3-061
+  topics: [3.3/methods-to-secure-data/obfuscation]
+  lesson: 3.3-protecting-data#obfuscation
+  style: scenario
+  difficulty: 3
+  seconds: 70
+  stem: "A developer wants to protect the password in his app by scrambling the code. What is the BEST advice?"
+  choices:
+    - { id: a, text: "Scramble the code twice, and the password is safe", why: "It takes the attacker a little longer.", tempting: "Twice sounds better than once.", when: "Right in no case." }
+    - { id: b, text: "Remove the password from the app, and let the server decide", correct: true, why: "Scrambled code can be unscrambled with time and tools." }
+    - { id: c, text: "Write the password backwards in addition", why: "Every tool finds this within seconds.", tempting: "It is no longer readable directly.", when: "Right in no case." }
+    - { id: d, text: "Forbid users to open the app with other tools", why: "Attackers do not follow such rules.", tempting: "The license can contain this.", when: "Right as a legal addition only." }
+  explanation: "Obfuscation slows down reading and hides nothing for good. What is delivered to the user belongs to the user. Secrets stay on the server, and each user gets his own short-lived access."
+  clues: ["scrambling the code"]
+  misconception: hashing-hides
+  refs: [comptia-sy0-701]
+- id: q-3.3-062
+  topics: [3.3/methods-to-secure-data/segmentation, 3.3/methods-to-secure-data/permission-restrictions]
+  lesson: 3.3-protecting-data#segmentation
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nShare \"Finance\"   members: 214      active in the last 90 days: 19\nContains: payroll, tax, bank access\n```"
+  stem: "Which TWO steps reduce the risk MOST?"
+  select: 2
+  choices:
+    - { id: a, text: "Remove the rights of people who do not need them", correct: true, why: "195 of 214 have not used the share for three months." }
+    - { id: b, text: "Separate payroll, tax and bank access into own areas", correct: true, why: "Then one stolen account no longer opens everything." }
+    - { id: c, text: "Give the share a new name without the word \"Finance\"", why: "The rights remain exactly the same.", tempting: "The name attracts attackers.", when: "Right in no case." }
+    - { id: d, text: "Copy the share to a second server for everybody", why: "Now there are two places with the same problem.", tempting: "A copy protects against loss.", when: "Right in no case." }
+  explanation: "Fewer people and smaller areas: both limit the harm. The owner of the data confirms who needs access. Then repeat the review every quarter, because rights grow back."
+  clues: ["214", "19", "TWO"]
+  misconception: critical-vs-confidential
+  refs: [comptia-sy0-701]
+- id: q-3.3-063
+  topics: [3.3/methods-to-secure-data]
+  lesson: 3.3-protecting-data#methods-to-secure-data
+  style: scenario
+  difficulty: 4
+  seconds: 90
+  scenario: "A tax adviser sends clients their files by email. Once, an email went to the wrong client."
+  stem: "Which change helps MOST against a repetition with serious consequences?"
+  choices:
+    - { id: a, text: "The emails get a longer notice at the end about confidentiality", why: "The wrong recipient has already received everything.", tempting: "Many companies do this.", when: "Right in no case as a protection." }
+    - { id: b, text: "The files are packed, and the password is in the same email", why: "Whoever receives the email has both.", tempting: "A password sounds safe.", when: "Right if the password goes through a different channel." }
+    - { id: c, text: "The emails are sent only in the evening, when there is more time", why: "Mistakes happen in the evening, too.", tempting: "Less stress means fewer mistakes.", when: "Right in no case." }
+    - { id: d, text: "Files are fetched from a portal where the client logs in", correct: true, why: "An email to the wrong person then contains no files." }
+  explanation: "Think of the mistake that will happen again: the wrong address. Then the design must forgive it. A portal, or encryption with a key that only the right person has, does this."
+  clues: ["wrong client", "repetition"]
+  misconception: states-mixup
+  refs: [comptia-sy0-701]
+- id: q-3.3-064
+  topics: [3.3/general-data-considerations, 3.3/data-types]
+  lesson: 3.3-protecting-data#general-data-considerations
+  style: next-action
+  difficulty: 3
+  seconds: 70
+  stem: "A company wants to protect its data better and does not know where to begin. What is the FIRST step?"
+  choices:
+    - { id: a, text: "Find out which data exists, where it is and who owns it", correct: true, why: "Nobody can classify or protect what he does not know." }
+    - { id: b, text: "Encrypt everything with the strongest method today", why: "Keys, owners and exceptions would be unclear.", tempting: "Encryption is always good.", when: "Right later, for the levels that need it." }
+    - { id: c, text: "Give all the data the highest classification", why: "Then nothing is special any more, and people get around the rules.", tempting: "Too much seems better than too little.", when: "Right in no case." }
+    - { id: d, text: "Forbid all the storage of data until the end of the year", why: "The company could no longer work.", tempting: "No data, no risk.", when: "Right in no case." }
+  explanation: "Discover, classify, protect, monitor. Tools can search for card numbers and health data in shares and mailboxes. Usually, surprising copies appear, and many of them can simply be deleted."
+  clues: ["FIRST", "where to begin"]
+  misconception: type-vs-classification
+  refs: [comptia-sy0-701]

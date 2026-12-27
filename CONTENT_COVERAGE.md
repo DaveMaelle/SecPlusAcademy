@@ -9,7 +9,7 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 | Topics taught | 797 / 797 (100%) |
 | Objectives with every topic taught | 28 / 28 (100%) |
 | Lessons | 92 (190,626 words) |
-| Practice questions | 1617 / 2000 (81%) |
+| Practice questions | 1704 / 2000 (85%) |
 | Flashcards | 1032 / 800 (129%) |
 | Performance-based questions | 61 / 100 (61%) |
 | Laboratories | 38 / 50 (76%) |
@@ -27,10 +27,10 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 | 2.3 Explain various types of vulnerabilities. | 7 | validated | 29/29 | 77 | 33 | 2 | 1 |
 | 2.4 Given a scenario, analyze indicators of malicious activity. | 7 | validated | 47/47 | 112 | 51 | 3 | 2 |
 | 2.5 Explain the purpose of mitigation techniques used to secure the enterprise. | 7 | validated | 20/20 | 69 | 27 | 2 | 1 |
-| 3.1 Compare and contrast security implications of different architecture models. | 8 | validated | 35/35 | 57 | 44 | 2 | 1 |
-| 3.2 Given a scenario, apply security principles to secure enterprise infrastructure. | 8 | validated | 34/34 | 58 | 46 | 2 | 2 |
-| 3.3 Compare and contrast concepts and strategies to protect data. | 9 | validated | 30/30 | 45 | 40 | 2 | 1 |
-| 3.4 Explain the importance of resilience and recovery in security architecture. | 9 | validated | 30/30 | 49 | 44 | 2 | 1 |
+| 3.1 Compare and contrast security implications of different architecture models. | 8 | validated | 35/35 | 84 | 44 | 2 | 1 |
+| 3.2 Given a scenario, apply security principles to secure enterprise infrastructure. | 8 | validated | 34/34 | 79 | 46 | 2 | 2 |
+| 3.3 Compare and contrast concepts and strategies to protect data. | 9 | validated | 30/30 | 64 | 40 | 2 | 1 |
+| 3.4 Explain the importance of resilience and recovery in security architecture. | 9 | validated | 30/30 | 69 | 44 | 2 | 1 |
 | 4.1 Given a scenario, apply common security techniques to computing resources. | 10 | validated | 41/41 | 70 | 50 | 3 | 2 |
 | 4.2 Explain the security implications of proper hardware, software, and data asset management. | 10 | validated | 12/12 | 25 | 24 | 1 | 1 |
 | 4.3 Explain various activities associated with vulnerability management. | 11 | validated | 38/38 | 65 | 48 | 3 | 2 |

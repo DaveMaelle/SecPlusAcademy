@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Question bank: 87 more questions for domain 3.
 - Question bank: 124 more questions for domain 2.
 - Question bank: 151 more questions for domain 5.
 - Offline study: installable app, downloads by domain, and a sync that never replaces newer progress. New icon.
