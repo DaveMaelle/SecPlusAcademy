@@ -1,0 +1,194 @@
+id: pbq-5.2-worth-the-money
+kind: pbq
+objective: '5.2'
+title: Which controls are worth the money?
+topics:
+- 5.2/risk-analysis/single-loss-expectancy
+- 5.2/risk-analysis/annualized-loss-expectancy
+- 5.2/risk-analysis/annualized-rate-of-occurrence
+- 5.2/risk-analysis/exposure-factor
+- 5.2/risk-analysis/quantitative
+- 5.2/risk-management-strategies
+- 5.2/risk-management-strategies/mitigate
+- 5.2/risk-management-strategies/transfer
+- 5.2/risk-management-strategies/accept
+- 5.2/risk-management-strategies/avoid
+difficulty: 4
+minutes: 12
+goals:
+- Calculate the yearly loss before and after a measure
+- Choose a strategy from the result
+scenario: |
+  The management of **Wrenfield Furniture Rental** has three proposals on the table and asks which ones pay off.
+evidence:
+- type: table
+  title: Risks and proposals
+  columns:
+  - No.
+  - Risk
+  - Value and share lost
+  - Frequency
+  - Proposal
+  rows:
+  - - R1
+    - Water in the warehouse
+    - $600,000, 20%
+    - Once in 4 years
+    - Pump for $6,000 a year, share lost falls to 5%
+  - - R2
+    - Stolen delivery laptops
+    - $2,000, 100%
+    - 5 a year
+    - Tracking for $9,000 a year, 3 stolen a year
+  - - R3
+    - Shop is attacked
+    - $80,000 per case
+    - Once in 2 years
+    - Protection for $15,000 a year, once in 10 years
+tasks:
+- kind: table
+  id: calc
+  title: Calculate
+  instructions: Choose the right values.
+  guided: SLE = value × share. ALE = SLE × frequency per year.
+  hint: Once in 4 years is 0.25.
+  points: 6
+  rowHeader: Risk
+  columns:
+  - id: before
+    label: Yearly loss before
+    options:
+    - id: a30
+      label: $30,000
+    - id: a120
+      label: $120,000
+    - id: a10
+      label: $10,000
+    - id: a40
+      label: $40,000
+    - id: a2
+      label: $2,000
+  - id: after
+    label: Yearly loss after
+    options:
+    - id: b75
+      label: $7,500
+    - id: b30
+      label: $30,000
+    - id: b6
+      label: $6,000
+    - id: b8
+      label: $8,000
+    - id: b16
+      label: $16,000
+  rows:
+  - id: r1
+    label: R1
+    accept:
+      before:
+      - a30
+      after:
+      - b75
+    why: '600,000 × 0.2 = 120,000, × 0.25 = 30,000. After: 600,000 × 0.05 × 0.25 = 7,500.'
+  - id: r2
+    label: R2
+    accept:
+      before:
+      - a10
+      after:
+      - b6
+    why: '2,000 × 5 = 10,000. After: 2,000 × 3 = 6,000.'
+  - id: r3
+    label: R3
+    accept:
+      before:
+      - a40
+      after:
+      - b8
+    why: '80,000 × 0.5 = 40,000. After: 80,000 × 0.1 = 8,000.'
+- kind: match
+  id: value
+  title: What is the benefit after the cost?
+  instructions: Assign the result for each proposal.
+  guided: Before minus after minus cost.
+  hint: One of them is negative.
+  points: 3
+  options:
+  - id: p165
+    label: $16,500
+  - id: m5
+    label: Minus $5,000
+  - id: p17
+    label: $17,000
+  - id: p22
+    label: $22,500
+  - id: p4
+    label: $4,000
+  items:
+  - id: i1
+    text: R1
+    accept:
+    - p165
+    why: 30,000 − 7,500 − 6,000 = 16,500.
+  - id: i2
+    text: R2
+    accept:
+    - m5
+    why: 10,000 − 6,000 − 9,000 = −5,000.
+  - id: i3
+    text: R3
+    accept:
+    - p17
+    why: 40,000 − 8,000 − 15,000 = 17,000.
+- kind: match
+  id: strategy
+  title: Which strategy is it?
+  instructions: Assign the strategy to each decision.
+  guided: Reduce, pass on, bear consciously, or do without?
+  hint: Each one fits once.
+  points: 4
+  options:
+  - id: mit
+    label: Mitigate
+  - id: tra
+    label: Transfer
+  - id: acc
+    label: Accept
+  - id: avo
+    label: Avoid
+  items:
+  - id: i1
+    text: The pump is bought
+    accept:
+    - mit
+    why: The damage becomes smaller.
+  - id: i2
+    text: Theft of laptops is borne, and noted in the register with an owner
+    accept:
+    - acc
+    why: Tracking would cost more than it saves.
+  - id: i3
+    text: Insurance pays for damage by attacks above $50,000
+    accept:
+    - tra
+    why: Somebody else bears a part.
+  - id: i4
+    text: The shop no longer stores card data
+    accept:
+    - avo
+    why: What does not exist cannot be stolen.
+solution: |
+  | Risk | Before | After | Cost | Benefit |
+  |---|---|---|---|---|
+  | R1 | $30,000 | $7,500 | $6,000 | **$16,500** |
+  | R2 | $10,000 | $6,000 | $9,000 | **−$5,000** |
+  | R3 | $40,000 | $8,000 | $15,000 | **$17,000** |
+
+  **R2 needs a second look:** the calculation contains only the price of the devices. If customer addresses are on them, encryption is worthwhile all the same. It costs little and protects against something that is not in the table.
+mistakes:
+- Forgetting the cost of the measure
+- Reading "once in 4 years" as 4
+- Accepting without writing it down
+lessons:
+- 5.2-identify-and-analyze-risks
+- 5.2-decide-on-risks

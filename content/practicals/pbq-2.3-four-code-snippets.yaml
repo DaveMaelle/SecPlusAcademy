@@ -1,0 +1,153 @@
+id: pbq-2.3-four-code-snippets
+kind: pbq
+objective: '2.3'
+title: Four snippets, four vulnerabilities
+topics:
+- 2.3/application
+- 2.3/application/buffer-overflow
+- 2.3/application/race-conditions
+- 2.3/application/race-conditions/time-of-check
+- 2.3/application/race-conditions/time-of-use
+- 2.3/web-based/structured-query-language-injection
+- 2.3/web-based/cross-site-scripting
+- 2.3/cryptographic
+difficulty: 4
+minutes: 11
+goals:
+- Recognize vulnerabilities in short snippets
+- Tell a real correction from a makeshift
+scenario: |
+  Before the release of an app by **Pebblecreek Games**, you look at four places in the source code. You do not have to be able to program. Read what happens to the *input*.
+evidence:
+- type: log
+  title: Snippets
+  body: |
+    A   query = "SELECT * FROM players WHERE name = '" + input + "'"
+
+    B   page = "<p>Welcome, " + input + "</p>"
+
+    C   if balance >= price:        # check
+            wait_for_payment()
+            balance = balance - price    # use
+
+    D   password_hash = md5(password)
+tasks:
+- kind: match
+  id: vuln
+  title: Which vulnerability?
+  instructions: Assign the vulnerability.
+  guided: 'Where does the input end up: in a database, in a page, in memory?'
+  hint: In C, time passes between two steps.
+  points: 4
+  options:
+  - id: sqli
+    label: SQL injection
+  - id: xss
+    label: Cross-site scripting
+  - id: race
+    label: Race condition
+  - id: weak
+    label: Outdated cryptography
+  - id: bof
+    label: Buffer overflow
+  items:
+  - id: i1
+    text: A
+    accept:
+    - sqli
+    why: The input becomes part of the database command.
+  - id: i2
+    text: B
+    accept:
+    - xss
+    why: The input becomes part of the page that a browser executes.
+  - id: i3
+    text: C
+    accept:
+    - race
+    why: Two purchases at the same time see the same balance.
+  - id: i4
+    text: D
+    accept:
+    - weak
+    why: MD5 is fast and broken, and no salt is used.
+- kind: match
+  id: repair
+  title: Which correction really helps?
+  instructions: Assign the correction.
+  guided: Separate data and commands. Make two steps into one.
+  hint: The browser must display the input as text.
+  points: 4
+  options:
+  - id: param
+    label: Pass the input as a parameter
+  - id: enc
+    label: Encode the input for display
+  - id: atom
+    label: Check and deduct in one locked step
+  - id: slow
+    label: Use a slow, salted method such as Argon2
+  - id: len
+    label: Shorten the variable names
+  items:
+  - id: i1
+    text: A
+    accept:
+    - param
+    why: The database never interprets it as a command.
+  - id: i2
+    text: B
+    accept:
+    - enc
+    why: Characters such as < are displayed and not executed.
+  - id: i3
+    text: C
+    accept:
+    - atom
+    why: Nobody can get in between any more.
+  - id: i4
+    text: D
+    accept:
+    - slow
+    why: Trying out becomes expensive, and equal passwords get different hashes.
+- kind: select
+  id: makeshift
+  title: Which proposals are only makeshifts?
+  instructions: Select the TWO proposals that do NOT remove the cause.
+  guided: Would the attacker find a way around it?
+  hint: Block lists and speed.
+  points: 2
+  choose: 2
+  options:
+  - id: o1
+    text: 'A: remove the word SELECT from the input'
+    correct: true
+    why: There are countless other ways of writing.
+  - id: o2
+    text: 'C: buy a faster server'
+    correct: true
+    why: The gap becomes smaller, and remains.
+  - id: o3
+    text: 'A: parameterized query'
+    correct: false
+    why: This removes the cause.
+  - id: o4
+    text: 'D: change to Argon2 with a salt'
+    correct: false
+    why: This removes the cause for new hashes. Old ones are renewed at the next login.
+solution: |
+  | Snippet | Vulnerability | Correction |
+  |---|---|---|
+  | A | SQL injection | Parameter |
+  | B | Cross-site scripting | Encode the output |
+  | C | Race condition (time of check, time of use) | One indivisible step |
+  | D | Weak hashing | Argon2, salted |
+
+  **In C, the check is not wrong.** It is only no longer true at the moment of use. This is the difference between TOC and TOU.
+mistakes:
+- 'Mixing up A and B: database or browser?'
+- Regarding C as correct because there is a check
+- Replacing MD5 by SHA-256 without a salt and slowness
+lessons:
+- 2.3-application-vulnerabilities
+- 2.3-supply-chain-and-configuration

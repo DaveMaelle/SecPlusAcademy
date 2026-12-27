@@ -1,0 +1,164 @@
+id: pbq-4.9-one-question-one-source
+kind: pbq
+objective: '4.9'
+title: One question, one source
+topics:
+- 4.9/log-data
+- 4.9/log-data/firewall-logs
+- 4.9/log-data/application-logs
+- 4.9/log-data/endpoint-logs
+- 4.9/log-data/os-specific-security-logs
+- 4.9/log-data/ips-ids-logs
+- 4.9/log-data/network-logs
+- 4.9/log-data/metadata
+- 4.9/data-sources
+- 4.9/data-sources/packet-captures
+- 4.9/data-sources/dashboards
+- 4.9/data-sources/vulnerability-scans
+difficulty: 4
+minutes: 11
+goals:
+- Choose the source that answers a question
+- Draw no more from an entry than it contains
+scenario: |
+  At **Winterbourne Auctions**, somebody saw confidential bids. The management has seven questions. You have limited time and look into the right source at once.
+evidence:
+- type: log
+  title: Three entries
+  body: |
+    FW    allow  10.3.1.44:50122 -> 203.0.113.90:443   412 MB   01:20-01:31
+    EDR   PC-44  rclone.exe  started by  svc_backup    01:19
+    IDS   alert  "possible data transfer tool"  PC-44  01:19   action: alert
+tasks:
+- kind: match
+  id: source
+  title: Which source answers the question?
+  instructions: Assign the best source.
+  guided: Where is exactly this recorded?
+  hint: Encrypted content can only be seen before it is encrypted.
+  points: 7
+  options:
+  - id: app
+    label: Application log of the auction system
+  - id: edr
+    label: Endpoint log
+  - id: fw
+    label: Firewall log
+  - id: sec
+    label: Security log of the operating system
+  - id: meta
+    label: Metadata of the file
+  - id: scan
+    label: Vulnerability scan
+  - id: dash
+    label: Dashboard
+  items:
+  - id: i1
+    text: Who opened the bids in the system?
+    accept:
+    - app
+    why: Only the application knows bids.
+  - id: i2
+    text: Which program ran on PC-44?
+    accept:
+    - edr
+    why: Processes are recorded there.
+  - id: i3
+    text: How much data went outside, and where to?
+    accept:
+    - fw
+    why: 412 MB to 203.0.113.90.
+  - id: i4
+    text: Did somebody log in to PC-44 as svc_backup?
+    accept:
+    - sec
+    why: Logins are in the security log.
+  - id: i5
+    text: Who created the document "bids_final", and when?
+    accept:
+    - meta
+    why: Author and time are in the properties.
+  - id: i6
+    text: Did PC-44 have a known gap?
+    accept:
+    - scan
+    why: It lists missing updates.
+  - id: i7
+    text: Is there an unusual amount of traffic at this moment?
+    accept:
+    - dash
+    why: An overview at a glance.
+- kind: select
+  id: proven
+  title: What is proven?
+  instructions: Select the THREE statements that follow from the entries.
+  guided: Read only what is there.
+  hint: alert is not drop.
+  points: 3
+  choose: 3
+  options:
+  - id: o1
+    text: rclone.exe ran on PC-44 under svc_backup
+    correct: true
+    why: This is in the endpoint log.
+  - id: o2
+    text: 412 MB were transferred from PC-44 to an address outside
+    correct: true
+    why: 10.3.1.44 must be PC-44. Confirm this with the DHCP log.
+  - id: o3
+    text: The IDS reported it, but did not stop it
+    correct: true
+    why: 'action: alert.'
+  - id: o4
+    text: The bids were in the 412 MB
+    correct: false
+    why: The content was encrypted. This remains to be shown.
+  - id: o5
+    text: The employee at PC-44 did it
+    correct: false
+    why: An account and a computer are not a person.
+- kind: match
+  id: gap
+  title: What closes the remaining gaps?
+  instructions: Assign the additional source.
+  guided: Link address, person and content.
+  hint: Buildings have logs too.
+  points: 3
+  options:
+  - id: dhcp
+    label: DHCP log
+  - id: door
+    label: Log of the door system
+  - id: pcap
+    label: Packet capture
+  - id: file
+    label: Log of file access on the server
+  items:
+  - id: i1
+    text: Did 10.3.1.44 really belong to PC-44 that night?
+    accept:
+    - dhcp
+    why: It assigns addresses to devices at a certain time.
+  - id: i2
+    text: Was anybody in the building at 01:19?
+    accept:
+    - door
+    why: Badge entries.
+  - id: i3
+    text: Which files did svc_backup read before 01:19?
+    accept:
+    - file
+    why: It shows whether the bids were among them.
+solution: |
+  **What you may write:** "On PC-44, rclone.exe ran under the account svc_backup from 01:19. Between 01:20 and 01:31, 412 MB were transferred to 203.0.113.90."
+
+  **What you may not write yet:** "The employee stole the bids." For this, the file access log, the door log and a conversation are missing.
+
+  A packet capture would hardly help here: the connection was encrypted.
+mistakes:
+- Looking for bids in the firewall log
+- Concluding a person from an account
+- Reading "alert" as "blocked"
+lessons:
+- 4.9-log-data
+- 4.9-data-sources

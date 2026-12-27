@@ -1,0 +1,149 @@
+id: pbq-1.3-plan-the-change
+kind: pbq
+objective: '1.3'
+title: Plan a change that cannot surprise you
+topics:
+- 1.3/business-processes-impacting-security-operation
+- 1.3/business-processes-impacting-security-operation/approval-process
+- 1.3/business-processes-impacting-security-operation/ownership
+- 1.3/business-processes-impacting-security-operation/stakeholders
+- 1.3/business-processes-impacting-security-operation/impact-analysis
+- 1.3/business-processes-impacting-security-operation/backout-plan
+- 1.3/business-processes-impacting-security-operation/maintenance-window
+- 1.3/technical-implications/dependencies
+- 1.3/technical-implications/downtime
+- 1.3/technical-implications/service-restart
+- 1.3/documentation/updating-diagrams
+- 1.3/version-control
+difficulty: 4
+minutes: 11
+goals:
+- Put the steps of a change in order
+- Find gaps in a plan
+scenario: |
+  **Harvest Moon Radio** wants to replace the certificate and the software of its streaming server. The plan of a colleague fits on a napkin.
+evidence:
+- type: log
+  title: The napkin
+  body: |
+    What:     update streaming server 5.1 -> 6.0, new certificate
+    When:     Friday 17:00 (most listeners are online 16:00-20:00)
+    Test:     "worked at home"
+    If it goes wrong:  "we'll see"
+    Who knows:  me
+tasks:
+- kind: select
+  id: gaps
+  title: What is missing?
+  instructions: Select the FOUR gaps.
+  guided: When, tested where, way back, who?
+  hint: The certificate itself is a good idea.
+  points: 4
+  choose: 4
+  options:
+  - id: o1
+    text: The time is in the middle of the most important hours
+    correct: true
+    why: A failure would hit the most listeners.
+  - id: o2
+    text: The test did not take place in a comparable environment
+    correct: true
+    why: At home, the dependencies are missing.
+  - id: o3
+    text: There is no way back
+    correct: true
+    why: '"We''ll see" is not a plan.'
+  - id: o4
+    text: Affected people were not asked
+    correct: true
+    why: Advertising customers, moderators and the app depend on it.
+  - id: o5
+    text: The certificate is being replaced before it expires
+    correct: false
+    why: This is right.
+  - id: o6
+    text: The version number is named
+    correct: false
+    why: This is right.
+- kind: order
+  id: steps
+  title: Put the steps in order
+  instructions: Begin with the request.
+  guided: First think, then approve, then do, then write down.
+  hint: Testing takes place before approval.
+  points: 6
+  items:
+  - id: s1
+    text: Request with purpose and risk
+    why: What and why?
+  - id: s2
+    text: 'Impact analysis: who and what depends on it?'
+    why: The app, the advertising system, the archive.
+  - id: s3
+    text: Test in a copy of the system, including the way back
+    why: With measured times.
+  - id: s4
+    text: Approval by the owner
+    why: On the basis of the test.
+  - id: s5
+    text: Carry it out in the maintenance window
+    why: On Tuesday at 03:00.
+  - id: s6
+    text: Check it, and update diagram and instructions
+    why: Only then is it finished.
+- kind: match
+  id: time
+  title: Calculate and decide
+  instructions: The window is from 03:00 to 05:00. The update takes 50 minutes, and the way back 40 minutes.
+  guided: Count backwards from the end.
+  hint: Keep 10 minutes in reserve.
+  points: 4
+  options:
+  - id: t410
+    label: 04:10
+  - id: t350
+    label: 03:50
+  - id: t500
+    label: 05:00
+  - id: svc
+    label: Only the streaming service
+  - id: all
+    label: The entire server and all others
+  - id: vcs
+    label: Version control
+  - id: bak
+    label: Only the backup of the audio files
+  items:
+  - id: i1
+    text: When does the update end if everything goes well?
+    accept:
+    - t350
+    why: 03:00 plus 50 minutes.
+  - id: i2
+    text: Latest time for the decision to go back, with 10 minutes in reserve
+    accept:
+    - t410
+    why: 05:00 minus 40 minus 10.
+  - id: i3
+    text: What has to be restarted so that the new certificate takes effect?
+    accept:
+    - svc
+    why: The rest can continue to run.
+  - id: i4
+    text: Where do you see exactly which line of the configuration was changed?
+    accept:
+    - vcs
+    why: With person, time and reason.
+solution: |
+  **The four gaps:** time, test, way back, people.
+
+  **Decision time:** 05:00 − 40 min − 10 min = **04:10**. After 04:10, nobody searches for the mistake any more, but goes back.
+
+  An experienced colleague asks one more question: "Why both at once?" If you replace the certificate on Tuesday and the software a week later, you know in case of a problem which of the two it was.
+mistakes:
+- Choosing Friday afternoon
+- Searching for the mistake until the window is over
+- Regarding the change as finished when the server is running
+lessons:
+- 1.3-change-process
+- 1.3-technical-implications

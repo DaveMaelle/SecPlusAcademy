@@ -1,0 +1,179 @@
+id: pbq-3.2-connect-by-ipsec
+kind: pbq
+objective: '3.2'
+title: Set up an encrypted connection between two locations
+topics:
+- 3.2/secure-communication-access
+- 3.2/secure-communication-access/virtual-private-network
+- 3.2/secure-communication-access/tunneling
+- 3.2/secure-communication-access/tunneling/internet-protocol-security
+- 3.2/secure-communication-access/tunneling/transport-layer-security
+- 3.2/secure-communication-access/remote-access
+- 3.2/secure-communication-access/secure-access-service-edge
+- 3.2/secure-communication-access/software-defined-wide-area-network
+difficulty: 4
+minutes: 11
+goals:
+- Choose settings for an IPSec tunnel
+- Assign remote access solutions to a need
+scenario: |
+  **Tern and Tide Shipping** connects its office with its warehouse through the internet. The first attempt of a colleague lies on your desk.
+evidence:
+- type: log
+  title: Proposal of the colleague
+  body: |
+    mode            transport
+    protocol        AH
+    key exchange    IKEv1 aggressive, pre-shared key "warehouse1"
+    encryption      3DES
+    integrity       SHA-1
+    PFS             off
+tasks:
+- kind: table
+  id: fix
+  title: Correct the settings
+  instructions: Choose the right setting for each line.
+  guided: The internal addresses are to be hidden, and the content encrypted.
+  hint: AH does not encrypt.
+  points: 5
+  rowHeader: Setting
+  columns:
+  - id: val
+    label: Correct value
+    options:
+    - id: tun
+      label: Tunnel
+    - id: tra
+      label: Transport
+    - id: esp
+      label: ESP
+    - id: ah
+      label: AH
+    - id: ike2
+      label: IKEv2 with certificates
+    - id: ike1
+      label: IKEv1 aggressive
+    - id: aes
+      label: AES-GCM with 256 bits
+    - id: des
+      label: 3DES
+    - id: 'on'
+      label: 'On'
+    - id: 'off'
+      label: 'Off'
+  rows:
+  - id: r1
+    label: Mode
+    accept:
+      val:
+      - tun
+    why: The entire packet is wrapped, including the internal addresses.
+  - id: r2
+    label: Protocol
+    accept:
+      val:
+      - esp
+    why: Only ESP encrypts.
+  - id: r3
+    label: Key exchange
+    accept:
+      val:
+      - ike2
+    why: Aggressive mode reveals material for guessing the common key.
+  - id: r4
+    label: Encryption
+    accept:
+      val:
+      - aes
+    why: Fast, safe, and it notices changes as well.
+  - id: r5
+    label: PFS
+    accept:
+      val:
+      - 'on'
+    why: Each session gets its own key. Recorded traffic remains protected.
+- kind: match
+  id: need
+  title: Which solution for which need?
+  instructions: Assign the best solution.
+  guided: Location, person, single application, or many branches?
+  hint: Two of the needs concern branches.
+  points: 5
+  options:
+  - id: ipsec
+    label: IPSec tunnel between two gateways
+  - id: tls
+    label: TLS VPN for single users
+  - id: app
+    label: Access to one application only
+  - id: sdwan
+    label: SD-WAN
+  - id: sase
+    label: SASE
+  items:
+  - id: i1
+    text: Office and warehouse, permanently connected
+    accept:
+    - ipsec
+    why: Location to location.
+  - id: i2
+    text: Employees in hotels where only port 443 works
+    accept:
+    - tls
+    why: It looks like ordinary web traffic and gets through.
+  - id: i3
+    text: An external bookkeeper needs one program
+    accept:
+    - app
+    why: He never gets into the network.
+  - id: i4
+    text: 40 branches should use two cheap lines each, controlled centrally
+    accept:
+    - sdwan
+    why: It chooses the way for each application.
+  - id: i5
+    text: Branches and people at home should get the same web filter from the cloud
+    accept:
+    - sase
+    why: Network and security from one place.
+- kind: select
+  id: test
+  title: How do you check the tunnel?
+  instructions: Select the TWO useful tests.
+  guided: Does it work? And is it really encrypted?
+  hint: A green light says little.
+  points: 2
+  choose: 2
+  options:
+  - id: o1
+    text: Record the traffic between the gateways, and look for readable content
+    correct: true
+    why: Only ESP packets may be visible.
+  - id: o2
+    text: Compare the settings of both sides
+    correct: true
+    why: Different values prevent the connection, or lead to the weaker one.
+  - id: o3
+    text: Ask the provider whether the internet is encrypted
+    correct: false
+    why: It is not, and this is why you need the tunnel.
+  - id: o4
+    text: Publish the key, so that others can test it
+    correct: false
+    why: The tunnel would then be worthless.
+solution: |
+  | Setting | Before | After |
+  |---|---|---|
+  | Mode | Transport | Tunnel |
+  | Protocol | AH | ESP |
+  | Key exchange | IKEv1 aggressive, short key | IKEv2, certificates |
+  | Encryption | 3DES | AES-GCM, 256 bits |
+  | PFS | Off | On |
+
+  **The worst line was "AH":** the tunnel would have worked, and everybody would have been satisfied. But the content would have traveled through the internet in readable form.
+mistakes:
+- Choosing AH, because "authentication" sounds secure
+- Changing only the encryption and leaving the weak key exchange
+- Giving the external bookkeeper a VPN into the whole network
+lessons:
+- 3.2-secure-communication

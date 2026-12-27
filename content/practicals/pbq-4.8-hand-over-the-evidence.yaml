@@ -1,0 +1,130 @@
+id: pbq-4.8-hand-over-the-evidence
+kind: pbq
+objective: '4.8'
+title: Preserve evidence and keep the record
+topics:
+- 4.8/digital-forensics
+- 4.8/digital-forensics/legal-hold
+- 4.8/digital-forensics/chain-of-custody
+- 4.8/digital-forensics/acquisition
+- 4.8/digital-forensics/preservation
+- 4.8/digital-forensics/reporting
+- 4.8/digital-forensics/e-discovery
+difficulty: 4
+minutes: 11
+goals:
+- Put volatile sources in the right order
+- Find gaps in a record of handovers
+scenario: |
+  A laptop at **Penrose Architects** is suspected of having been used for data theft. A lawsuit is expected. The laptop is running and unlocked.
+evidence:
+- type: log
+  title: Record of handovers, item 12
+  body: |
+    Mar 03 09:20  taken over by R. Imai    from reception    seal 1180
+    Mar 03 09:45  copied, SHA-256 a41c...9e   original = copy
+    Mar 03 11:00  safe 4, R. Imai           seal 1181
+    Mar 06 08:30  out of safe 4             (no name)
+    Mar 06 17:05  safe 4, T. Vogel          seal 1190
+tasks:
+- kind: order
+  id: volatile
+  title: What is secured first?
+  instructions: Put the sources in order, beginning with the most volatile.
+  guided: What disappears first when the power goes off?
+  hint: The archive tape will still be there next year.
+  points: 5
+  items:
+  - id: s1
+    text: Contents of the memory
+    why: Lost within seconds without power.
+  - id: s2
+    text: Network connections and running processes
+    why: They change constantly.
+  - id: s3
+    text: Hard disk
+    why: It keeps its data, but every use changes it.
+  - id: s4
+    text: Logs on the central server
+    why: They are safe for the moment, but are deleted after the retention period.
+  - id: s5
+    text: Archive tapes
+    why: They hardly change at all.
+- kind: select
+  id: gaps
+  title: What is wrong with the record?
+  instructions: Select the TWO problems.
+  guided: 'Go through it line by line: who, when, why, seal?'
+  hint: Compare the seal numbers.
+  points: 2
+  choose: 2
+  options:
+  - id: o1
+    text: On March 6, nobody is named
+    correct: true
+    why: For more than eight hours, it is unknown who had the laptop.
+  - id: o2
+    text: The reason for taking it out is missing
+    correct: true
+    why: Every access needs a purpose.
+  - id: o3
+    text: The hash was calculated
+    correct: false
+    why: This is exactly right.
+  - id: o4
+    text: It was kept in a safe
+    correct: false
+    why: This is right.
+  - id: o5
+    text: The seal changed on March 3
+    correct: false
+    why: It was opened for copying and sealed again with a new number.
+- kind: match
+  id: terms
+  title: Which term fits?
+  instructions: Assign the term to each sentence.
+  guided: Who demands what from whom?
+  hint: One term is not needed.
+  points: 4
+  options:
+  - id: hold
+    label: Legal hold
+  - id: disc
+    label: E-discovery
+  - id: cust
+    label: Chain of custody
+  - id: rep
+    label: Reporting
+  - id: rca
+    label: Root cause analysis
+  items:
+  - id: i1
+    text: '"From today on, nobody deletes emails about project Atrium."'
+    accept:
+    - hold
+    why: Preserving comes first.
+  - id: i2
+    text: '"Please hand over all emails about project Atrium from 2025."'
+    accept:
+    - disc
+    why: Searching and handing over.
+  - id: i3
+    text: The list with seals, names and times
+    accept:
+    - cust
+    why: It proves that nothing was exchanged.
+  - id: i4
+    text: '"At 14:02, 312 files were copied to device 77A1."'
+    accept:
+    - rep
+    why: A fact in the expert's report.
+solution: |
+  **Order:** memory, connections and processes, disk, central logs, archive tapes.
+
+  **The gap on March 6** can endanger the whole piece of evidence. What helps now: calculate the hash of the disk again and compare it with a41c...9e. If it is equal, the content was not changed. The missing name has to be explained all the same, honestly and in writing.
+mistakes:
+- Switching off the laptop first
+- Filling in the missing name afterwards with an old date
+- Working with the original
+lessons:
+- 4.8-digital-forensics

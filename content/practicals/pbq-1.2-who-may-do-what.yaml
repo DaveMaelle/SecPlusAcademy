@@ -1,0 +1,179 @@
+id: pbq-1.2-who-may-do-what
+kind: pbq
+objective: '1.2'
+title: Identity, permission, record
+topics:
+- 1.2/authentication-authorization-and-accounting
+- 1.2/authentication-authorization-and-accounting/authenticating-people
+- 1.2/authentication-authorization-and-accounting/authenticating-systems
+- 1.2/authentication-authorization-and-accounting/authorization-models
+- 1.2/non-repudiation
+- 1.2/confidentiality-integrity-and-availability
+- 1.2/gap-analysis
+- 1.2/zero-trust
+- 1.2/zero-trust/control-plane/policy-engine
+- 1.2/zero-trust/data-plane/policy-enforcement-point
+difficulty: 3
+minutes: 10
+goals:
+- Keep authentication, authorization and accounting apart
+- Read a gap analysis
+scenario: |
+  A new employee at **Lindenhurst Library** asks you to explain what happens in the background when she borrows a laptop.
+evidence:
+- type: log
+  title: One minute in the system
+  body: |
+    09:00:01  badge 4471 read, PIN correct           -> Ana Duarte
+    09:00:02  device certificate of kiosk 3 valid
+    09:00:03  rule "staff may borrow up to 2 devices" -> permit
+    09:00:04  cabinet 7 opens
+    09:00:05  entry: Ana Duarte, laptop 12, 09:00:05
+tasks:
+- kind: match
+  id: aaa
+  title: Which step is it?
+  instructions: Assign the term to each line.
+  guided: Who is it? May she? What happened?
+  hint: One line is about a device.
+  points: 5
+  options:
+  - id: authn
+    label: Authentication of a person
+  - id: authd
+    label: Authentication of a system
+  - id: authz
+    label: Authorization
+  - id: acc
+    label: Accounting
+  - id: pep
+    label: Enforcement
+  items:
+  - id: i1
+    text: 09:00:01
+    accept:
+    - authn
+    why: Possession and knowledge prove who she is.
+  - id: i2
+    text: 09:00:02
+    accept:
+    - authd
+    why: The kiosk proves its identity with a certificate.
+  - id: i3
+    text: 09:00:03
+    accept:
+    - authz
+    why: A rule decides what she may do.
+  - id: i4
+    text: 09:00:04
+    accept:
+    - pep
+    why: The decision is carried out.
+  - id: i5
+    text: 09:00:05
+    accept:
+    - acc
+    why: It is recorded for later.
+- kind: match
+  id: goal
+  title: Which goal is violated?
+  instructions: Assign the goal.
+  guided: Seen, changed, not available, or denied?
+  hint: One of them is not one of the famous three.
+  points: 4
+  options:
+  - id: c
+    label: Confidentiality
+  - id: i
+    label: Integrity
+  - id: a
+    label: Availability
+  - id: n
+    label: Non-repudiation
+  items:
+  - id: i1
+    text: Somebody reads the list of borrowed books of a politician
+    accept:
+    - c
+    why: It concerns nobody else.
+  - id: i2
+    text: A student changes the return date of his book
+    accept:
+    - i
+    why: Data was changed without permission.
+  - id: i3
+    text: The kiosk is down on the day before the exams
+    accept:
+    - a
+    why: The service is missing.
+  - id: i4
+    text: 'Ana says: "I never took laptop 12", and there is only a shared account'
+    accept:
+    - n
+    why: Without a personal record, nothing can be proven.
+- kind: table
+  id: gap
+  title: Complete the gap analysis
+  instructions: Choose what follows from the comparison.
+  guided: Target minus present state.
+  hint: '"Partly" is a gap as well.'
+  points: 6
+  rowHeader: Requirement
+  columns:
+  - id: gap
+    label: Gap?
+    options:
+    - id: 'no'
+      label: None
+    - id: part
+      label: Partly
+    - id: full
+      label: Completely open
+  - id: next
+    label: Next step
+    options:
+    - id: keep
+      label: Keep it, and check it again next year
+    - id: rest
+      label: Equip the remaining ones
+    - id: start
+      label: Plan and introduce it
+  rows:
+  - id: r1
+    label: 'Second factor for all staff. Present: 40 of 40'
+    accept:
+      gap:
+      - 'no'
+      next:
+      - keep
+    why: Fulfilled.
+  - id: r2
+    label: 'Encryption of all laptops. Present: 18 of 25'
+    accept:
+      gap:
+      - part
+      next:
+      - rest
+    why: Seven are missing.
+  - id: r3
+    label: 'Test of the backups. Present: never'
+    accept:
+      gap:
+      - full
+      next:
+      - start
+    why: It does not exist yet.
+solution: |
+  **Three questions, always in this order:** Who are you? (authentication) What may you do? (authorization) What did you do? (accounting)
+
+  A **shared account** destroys the third one: the system then only knows that *somebody* took laptop 12.
+
+  A **gap analysis** says how far it is to the goal. It does not say how dangerous each gap is. For this, a risk assessment follows.
+mistakes:
+- Mixing up authentication and authorization
+- Overlooking that devices need an identity too
+- Regarding a gap analysis as a risk assessment
+lessons:
+- 1.2-aaa
+- 1.2-cia-and-non-repudiation
+- 1.2-gap-analysis

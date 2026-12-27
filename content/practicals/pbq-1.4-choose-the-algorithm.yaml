@@ -1,0 +1,173 @@
+id: pbq-1.4-choose-the-algorithm
+kind: pbq
+objective: '1.4'
+title: Choose algorithm, key and place
+topics:
+- 1.4/encryption
+- 1.4/encryption/symmetric
+- 1.4/encryption/asymmetric
+- 1.4/encryption/key-exchange
+- 1.4/encryption/algorithms
+- 1.4/encryption/key-length
+- 1.4/hashing
+- 1.4/salting
+- 1.4/key-stretching
+- 1.4/digital-signatures
+- 1.4/tools/hardware-security-module
+- 1.4/tools/trusted-platform-module
+- 1.4/tools/key-management-system
+difficulty: 4
+minutes: 11
+goals:
+- Assign cryptographic methods to a purpose
+- Choose the right place for keys
+scenario: |
+  For the new customer portal of **Bluestem Energy**, six decisions about cryptography are open.
+evidence:
+- type: table
+  title: Purposes
+  columns:
+  - No.
+  - Purpose
+  rows:
+  - - Z1
+    - Encrypt 4 TB of meter data every night
+  - - Z2
+    - Agree on a session key that protects past sessions as well
+  - - Z3
+    - Store customers' passwords
+  - - Z4
+    - Prove that an invoice comes from Bluestem and was not changed
+  - - Z5
+    - Check whether a copied file is identical
+tasks:
+- kind: match
+  id: algo
+  title: Which method?
+  instructions: Assign the best method.
+  guided: 'Large amounts: symmetric. Proof of origin: private key. Passwords: slow.'
+  hint: '"Past sessions" is a hint of ephemeral keys.'
+  points: 5
+  options:
+  - id: aes
+    label: AES-GCM
+  - id: ecdhe
+    label: ECDHE
+  - id: argon
+    label: Argon2 with a salt
+  - id: sign
+    label: Digital signature
+  - id: sha
+    label: SHA-256
+  - id: des
+    label: 3DES
+  - id: md5
+    label: MD5
+  items:
+  - id: i1
+    text: Z1
+    accept:
+    - aes
+    why: Fast for large amounts, and it notices changes.
+  - id: i2
+    text: Z2
+    accept:
+    - ecdhe
+    why: New secret numbers for each session.
+  - id: i3
+    text: Z3
+    accept:
+    - argon
+    why: Slow and salted.
+  - id: i4
+    text: Z4
+    accept:
+    - sign
+    why: Origin and integrity.
+  - id: i5
+    text: Z5
+    accept:
+    - sha
+    why: A comparison of two values is sufficient.
+- kind: match
+  id: key
+  title: Where does the key belong?
+  instructions: Assign the best place.
+  guided: One device, a central service, or the highest protection for one key?
+  hint: An HSM serves many systems.
+  points: 3
+  options:
+  - id: tpm
+    label: TPM of the laptop
+  - id: hsm
+    label: HSM
+  - id: kms
+    label: Key management system
+  - id: code
+    label: Source code
+  - id: user
+    label: With the customer
+  items:
+  - id: i1
+    text: Disk key of a single laptop
+    accept:
+    - tpm
+    why: It is bound to this device.
+  - id: i2
+    text: Signing key for all invoices
+    accept:
+    - hsm
+    why: The most valuable key never leaves the device.
+  - id: i3
+    text: 300 keys of different applications, with renewal and a log
+    accept:
+    - kms
+    why: The entire life cycle in one place.
+- kind: select
+  id: wrong
+  title: Which statements are wrong?
+  instructions: Select the THREE wrong statements.
+  guided: Compare lengths only within one method.
+  hint: What does a hash not have?
+  points: 3
+  choose: 3
+  options:
+  - id: o1
+    text: '"RSA with 1024 bits is stronger than AES with 128 bits."'
+    correct: true
+    why: The numbers cannot be compared, and RSA with 1024 bits is too short today.
+  - id: o2
+    text: '"Hashes can be decrypted with the right key."'
+    correct: true
+    why: A hash has no key.
+  - id: o3
+    text: '"A salt must be secret."'
+    correct: true
+    why: It must be unique for each password. It may be known.
+  - id: o4
+    text: '"ECB shows patterns of the original."'
+    correct: false
+    why: This is correct.
+  - id: o5
+    text: '"For secrecy, you use the recipient''s public key."'
+    correct: false
+    why: This is correct.
+solution: |
+  | Purpose | Method |
+  |---|---|
+  | Z1 | AES-GCM |
+  | Z2 | ECDHE |
+  | Z3 | Argon2, salted |
+  | Z4 | Digital signature |
+  | Z5 | SHA-256 |
+
+  **Z3 and Z5 look alike, and need opposites:** for files, a hash should be fast. For passwords, it should be slow, so that trying out becomes expensive.
+mistakes:
+- Using SHA-256 for passwords
+- Comparing key lengths of different methods
+- Keeping keys in the source code
+lessons:
+- 1.4-symmetric-encryption
+- 1.4-hashing-and-signatures
+- 1.4-key-protection
+- 1.4-asymmetric-and-key-exchange

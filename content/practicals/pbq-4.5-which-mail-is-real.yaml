@@ -1,0 +1,160 @@
+id: pbq-4.5-which-mail-is-real
+kind: pbq
+objective: '4.5'
+title: Decide which messages are accepted
+topics:
+- 4.5/email-security
+- 4.5/email-security/sender-policy-framework
+- 4.5/email-security/domainkeys-identified-mail
+- 4.5/email-security/domain-based-message-authentication-reporting-and-conformance
+- 4.5/email-security/gateway
+difficulty: 4
+minutes: 11
+goals:
+- Read authentication results of real-looking messages
+- Apply a DMARC policy
+scenario: |
+  You look after the mail gateway of a customer of **Larkspur Bank**. The bank's domain is `larkspur.example`. Four messages arrive. All of them show a sender at `larkspur.example`.
+evidence:
+- type: log
+  title: DNS records of the bank
+  body: |
+    larkspur.example         TXT  "v=spf1 ip4:203.0.113.40 -all"
+    _dmarc.larkspur.example  TXT  "v=DMARC1; p=reject; adkim=r; aspf=r"
+- type: table
+  title: Results of the gateway
+  columns:
+  - No.
+  - Sending server
+  - SPF (domain)
+  - DKIM (signing domain)
+  rows:
+  - - A
+    - 203.0.113.40
+    - pass (larkspur.example)
+    - pass (larkspur.example)
+  - - B
+    - 198.51.100.77
+    - pass (bulkmailer.example)
+    - none
+  - - C
+    - 192.0.2.15 (mailing list)
+    - fail
+    - pass (larkspur.example)
+  - - D
+    - 198.51.100.9
+    - fail
+    - fail (larkspur.example)
+tasks:
+- kind: match
+  id: dmarc
+  title: Does DMARC pass?
+  instructions: Assign the DMARC result to each message.
+  guided: DMARC passes if SPF or DKIM passes AND the domain fits the visible sender.
+  hint: In message B, SPF passes, but for a different domain.
+  points: 4
+  options:
+  - id: both
+    label: Pass, through SPF and DKIM
+  - id: spf
+    label: Pass, through SPF only
+  - id: dkim
+    label: Pass, through DKIM only
+  - id: fail
+    label: Fail
+  items:
+  - id: i1
+    text: Message A
+    accept:
+    - both
+    why: Both pass for larkspur.example.
+  - id: i2
+    text: Message B
+    accept:
+    - fail
+    why: SPF passed for bulkmailer.example. This does not fit the visible sender.
+  - id: i3
+    text: Message C
+    accept:
+    - dkim
+    why: The signature survived the forwarding.
+  - id: i4
+    text: Message D
+    accept:
+    - fail
+    why: Neither of the two passes.
+- kind: match
+  id: action
+  title: What happens to the messages?
+  instructions: Choose what the bank asks for in its policy.
+  guided: Look at p= in the record.
+  hint: reject is stricter than quarantine.
+  points: 4
+  options:
+  - id: deliver
+    label: Deliver normally
+  - id: reject
+    label: Reject
+  - id: spam
+    label: Move to the spam folder
+  items:
+  - id: i1
+    text: Message A
+    accept:
+    - deliver
+    why: It is genuine.
+  - id: i2
+    text: Message B
+    accept:
+    - reject
+    why: p=reject asks for this in case of failure.
+  - id: i3
+    text: Message C
+    accept:
+    - deliver
+    why: DMARC passed, although SPF failed.
+  - id: i4
+    text: Message D
+    accept:
+    - reject
+    why: p=reject asks for this in case of failure.
+- kind: select
+  id: limits
+  title: What does this not protect against?
+  instructions: Select the TWO deceptions that this policy cannot stop.
+  guided: DMARC protects exactly one domain.
+  hint: Who controls the domain larkspur-support.example?
+  points: 2
+  choose: 2
+  options:
+  - id: o1
+    text: Messages from larkspur-support.example
+    correct: true
+    why: A look-alike domain has its own, valid records.
+  - id: o2
+    text: Messages from a hacked real mailbox of the bank
+    correct: true
+    why: They pass all checks.
+  - id: o3
+    text: Messages with a forged sender at larkspur.example from a foreign server
+    correct: false
+    why: These are rejected.
+  - id: o4
+    text: Messages with a changed, formerly signed content from a foreign server
+    correct: false
+    why: The signature breaks, and SPF fails too.
+solution: |
+  | Message | DMARC | Action |
+  |---|---|---|
+  | A | Pass (both) | Deliver |
+  | B | Fail (no match with the visible domain) | Reject |
+  | C | Pass (DKIM) | Deliver |
+  | D | Fail | Reject |
+
+  **B is the lesson:** "spf=pass" sounds good, but answers only the question "May this server send for bulkmailer.example?" DMARC adds the missing question: "Is this the domain that the reader sees?"
+mistakes:
+- Regarding spf=pass as proof of a genuine sender
+- Rejecting message C because SPF failed
+- Believing that look-alike domains are covered
+lessons:
+- 4.5-email-security

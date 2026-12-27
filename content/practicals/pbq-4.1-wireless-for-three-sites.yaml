@@ -1,0 +1,174 @@
+id: pbq-4.1-wireless-for-three-sites
+kind: pbq
+objective: '4.1'
+title: Set up wireless networks for three sites
+topics:
+- 4.1/wireless-devices
+- 4.1/wireless-devices/installation-considerations
+- 4.1/wireless-devices/installation-considerations/site-surveys
+- 4.1/wireless-devices/installation-considerations/heat-maps
+- 4.1/wireless-security-settings
+- 4.1/wireless-security-settings/wi-fi-protected-access-3
+- 4.1/wireless-security-settings/aaa-remote-authentication-dial-in-user-service
+- 4.1/wireless-security-settings/cryptographic-protocols
+- 4.1/wireless-security-settings/authentication-protocols
+difficulty: 4
+minutes: 12
+goals:
+- Choose security settings for a purpose
+- Draw conclusions from a survey
+scenario: |
+  **Foxglove Learning** equips a head office, a small tutoring room and a café with wireless networks.
+evidence:
+- type: table
+  title: Requirements
+  columns:
+  - Site
+  - Requirement
+  rows:
+  - - Head office
+    - 220 employees, each with a company laptop and a certificate. Access must end individually
+  - - Tutoring room
+    - 3 teachers, no server, modern devices
+  - - Café
+    - Guests without registration, no access to anything internal
+- type: log
+  title: Heat map, head office (signal in dBm)
+  body: |
+    Desk area      -52  -55  -58
+    Meeting room   -81  -84          (12 people, video calls)
+    Parking lot    -60  -63
+tasks:
+- kind: table
+  id: config
+  title: Choose the settings
+  instructions: Choose security and login for each site.
+  guided: 'Many people with certificates: a central server. Few people without a server: a common password.'
+  hint: WPA3-Personal uses SAE.
+  points: 6
+  rowHeader: Site
+  columns:
+  - id: sec
+    label: Security
+    options:
+    - id: w3e
+      label: WPA3-Enterprise
+    - id: w3p
+      label: WPA3-Personal
+    - id: open
+      label: Open with encryption (Enhanced Open)
+    - id: wep
+      label: WEP
+  - id: auth
+    label: Login
+    options:
+    - id: tls
+      label: EAP-TLS with RADIUS
+    - id: sae
+      label: Common password (SAE)
+    - id: none
+      label: No login, separate guest network
+    - id: mac
+      label: List of hardware addresses
+  rows:
+  - id: r1
+    label: Head office
+    accept:
+      sec:
+      - w3e
+      auth:
+      - tls
+    why: Certificates can be revoked one by one.
+  - id: r2
+    label: Tutoring room
+    accept:
+      sec:
+      - w3p
+      auth:
+      - sae
+    why: Three people, no server. SAE protects against guessing offline.
+  - id: r3
+    label: Café
+    accept:
+      sec:
+      - open
+      auth:
+      - none
+    why: Guests get on without a password, but separated and encrypted.
+- kind: select
+  id: map
+  title: What does the heat map tell you?
+  instructions: Select the TWO right conclusions.
+  guided: A value closer to zero is stronger.
+  hint: Where is it too weak, and where unnecessarily strong?
+  points: 2
+  choose: 2
+  options:
+  - id: o1
+    text: The meeting room needs an access point of its own
+    correct: true
+    why: -81 to -84 is too weak for video calls.
+  - id: o2
+    text: Outside, the signal is unnecessarily strong
+    correct: true
+    why: -60 in the parking lot invites strangers.
+  - id: o3
+    text: The desk area is too weak
+    correct: false
+    why: -52 to -58 is good.
+  - id: o4
+    text: All transmitters should be turned up to the maximum
+    correct: false
+    why: The parking lot would receive even more, and access points would disturb each other.
+- kind: match
+  id: problem
+  title: What is the cause?
+  instructions: Assign the most likely cause.
+  guided: Which part of the login is affected?
+  hint: An expired certificate affects everybody at the same time.
+  points: 4
+  options:
+  - id: cert
+    label: Certificate of the RADIUS server has expired
+  - id: rev
+    label: Certificate of the laptop was revoked
+  - id: chan
+    label: Neighboring access points use the same channel
+  - id: psk
+    label: The common password was changed
+  items:
+  - id: i1
+    text: 'Head office: since midnight, nobody can log in'
+    accept:
+    - cert
+    why: One common cause for all.
+  - id: i2
+    text: 'Head office: only Dana''s laptop is rejected'
+    accept:
+    - rev
+    why: The others work.
+  - id: i3
+    text: 'Tutoring room: all three teachers have to enter it again'
+    accept:
+    - psk
+    why: It is the only common secret.
+  - id: i4
+    text: 'Head office: connection is slow and breaks off, login works'
+    accept:
+    - chan
+    why: The radio is disturbed, and not the login.
+solution: |
+  | Site | Security | Login |
+  |---|---|---|
+  | Head office | WPA3-Enterprise | EAP-TLS |
+  | Tutoring room | WPA3-Personal | SAE |
+  | Café | Enhanced Open | None, separate network |
+
+  **Heat map:** a transmitter in the meeting room, and less power or directed antennas toward the parking lot. Then measure again, with people in the room.
+mistakes:
+- One common password for 220 people
+- Turning up the power in place of adding an access point
+- Letting the café use the internal network with a hidden name
+lessons:
+- 4.1-wireless-security
+- 4.1-wireless-installation

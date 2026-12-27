@@ -1,0 +1,172 @@
+id: pbq-4.6-join-move-leave
+kind: pbq
+objective: '4.6'
+title: Joining, changing, leaving
+topics:
+- 4.6/provisioning-de-provisioning-user-accounts
+- 4.6/permission-assignments-and-implications
+- 4.6/identity-proofing
+- 4.6/attestation
+- 4.6/access-controls/least-privilege
+- 4.6/access-controls/role-based
+- 4.6/privileged-access-management-tools
+- 4.6/privileged-access-management-tools/just-in-time-permissions
+- 4.6/privileged-access-management-tools/password-vaulting
+difficulty: 3
+minutes: 10
+goals:
+- Decide which rights are given, kept and withdrawn
+- Recognize accumulated rights
+scenario: |
+  At **Silverbirch Publishing**, three things happen on June 1: Noor starts as an editor, Pablo moves from accounting to purchasing, and Greta leaves the company.
+evidence:
+- type: table
+  title: Rights on May 31
+  columns:
+  - Person
+  - Groups
+  rows:
+  - - Pablo
+    - Accounting-Change, Purchasing-Read, All-Staff
+  - - Greta
+    - Admin-Web, All-Staff, shared account "social-media"
+- type: table
+  title: Roles
+  columns:
+  - Role
+  - Groups
+  rows:
+  - - Editor
+    - Texts-Change, All-Staff
+  - - Purchasing
+    - Purchasing-Change, All-Staff
+tasks:
+- kind: match
+  id: steps
+  title: What happens to each right?
+  instructions: Assign the right action.
+  guided: What does the new role need? What does the old one no longer need?
+  hint: A shared account has no person that can be disabled.
+  points: 7
+  options:
+  - id: give
+    label: Give
+  - id: take
+    label: Withdraw
+  - id: keep
+    label: Keep
+  - id: dis
+    label: Disable the account
+  - id: pw
+    label: Change the password
+  - id: 'no'
+    label: Do not give
+  items:
+  - id: i1
+    text: 'Noor: Texts-Change'
+    accept:
+    - give
+    why: It belongs to her role.
+  - id: i2
+    text: 'Noor: administrator rights "for the first week"'
+    accept:
+    - 'no'
+    why: Nothing in her role needs them.
+  - id: i3
+    text: 'Pablo: Accounting-Change'
+    accept:
+    - take
+    why: Otherwise he could order and pay.
+  - id: i4
+    text: 'Pablo: Purchasing-Change'
+    accept:
+    - give
+    why: It belongs to the new role.
+  - id: i5
+    text: 'Pablo: All-Staff'
+    accept:
+    - keep
+    why: Everybody has it.
+  - id: i6
+    text: 'Greta: personal account'
+    accept:
+    - dis
+    why: Disable it on the last day, and delete it later according to the rule.
+  - id: i7
+    text: 'Greta: "social-media"'
+    accept:
+    - pw
+    why: She knows the password.
+- kind: select
+  id: before
+  title: What has to be done before Noor receives her account?
+  instructions: Select the ONE right step.
+  guided: The account is being created for a person. Who is this person?
+  hint: It is not a question of technology.
+  points: 1
+  choose: 1
+  options:
+  - id: o1
+    text: Check her identity with an official document
+    correct: true
+    why: Identity proofing comes before the first access.
+  - id: o2
+    text: Have her sign that she is secure
+    correct: false
+    why: This does not prove who she is.
+  - id: o3
+    text: Set her password to "Welcome1" and email it to the team
+    correct: false
+    why: Everybody would know it.
+  - id: o4
+    text: Attest her rights
+    correct: false
+    why: There are none yet.
+- kind: match
+  id: admin
+  title: Greta was the only web administrator
+  instructions: Assign the best tool to each need.
+  guided: Permanent rights are a risk, even with trustworthy people.
+  hint: One of them limits time, and one keeps passwords.
+  points: 4
+  options:
+  - id: jit
+    label: Just-in-time permissions
+  - id: vault
+    label: Password vault
+  - id: eph
+    label: Ephemeral credentials
+  - id: att
+    label: Attestation
+  items:
+  - id: i1
+    text: The successor needs administrator rights on two afternoons a month
+    accept:
+    - jit
+    why: Rights exist only when needed.
+  - id: i2
+    text: An old device knows only one fixed administrator password
+    accept:
+    - vault
+    why: Checked out by name, and changed after use.
+  - id: i3
+    text: A script needs access to the cloud for five minutes each night
+    accept:
+    - eph
+    why: Created for one run, and then worthless.
+  - id: i4
+    text: Every quarter, somebody confirms who still needs the rights
+    accept:
+    - att
+    why: The responsible person looks and confirms.
+solution: |
+  **The most dangerous line is Pablo's:** with Accounting-Change *and* Purchasing-Change, one person could create a supplier, order, and pay. Such combinations arise by moving, and not by hiring. So each move is a departure *and* a new beginning.
+
+  **Greta's shared account** is overlooked most often, because nobody's name is on it. Abolish shared accounts, or put them in the vault.
+mistakes:
+- Copying the rights of a colleague for a new employee
+- Forgetting to withdraw when somebody moves
+- Disabling the account, but not changing shared passwords
+lessons:
+- 4.6-account-lifecycle
+- 4.6-privileged-access

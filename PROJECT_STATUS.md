@@ -25,7 +25,7 @@
 
 ## Not done
 
-- 658 of 2,000 questions, 16 of 50 labs and 63 of 100 PBQs are still missing
+- 658 of 2,000 questions, 12 of 50 labs and 39 of 100 PBQs are still missing
 - AI tutor, offline use, content editor
 - Technical review by a qualified person
 
@@ -34,7 +34,7 @@
 | Check | Result |
 |---|---|
 | Content gates | Pass |
-| Unit, content and migration tests | 1497 of 1497 |
+| Unit, content and migration tests | 1525 of 1525 |
 | Database tests, real PostgreSQL, Supabase Auth and PostgREST | 21 of 21, with the same update guard and time limits as the hosted platform |
 | Browser tests, production build | 25 of 25 |
 | Types, lint, GitHub checks, Vercel build | Pass |
@@ -42,6 +42,6 @@
 
 ## Content coverage
 
-See CONTENT_COVERAGE.md, generated at every build. In short: 797 of 797 topics, 1,342 of 2,000 questions, 1,032 of 800 flashcards, 34 of 50 labs, 37 of 100 PBQs, 327 of 327 full acronym entries.
+See CONTENT_COVERAGE.md, generated at every build. In short: 797 of 797 topics, 1,342 of 2,000 questions, 1,032 of 800 flashcards, 38 of 50 labs, 61 of 100 PBQs, 327 of 327 full acronym entries.
 
 Problems: KNOWN_ISSUES.md.

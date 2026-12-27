@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Practical exercises: 24 more performance-based questions and 4 more labs, now 61 and 38.
 - Question bank: 518 more questions, at least 7 for every objective, now 1,342. An objective can have several question files. Explanations no longer show an empty hint for choices that are never right.
 - Study planner: a plan from the exam date, weekdays, daily minutes, free days, pace and priorities, calculated again from real progress on every visit, with a calendar file. Readiness assessment: eleven indicators and four categories with open rules, and no predicted score. Forms keep what was typed after an error.
 - Objective 5.6: security awareness. Three lessons, 22 questions, 31 flashcards, one lab, one performance-based question, the last 12 acronym entries. All 797 topics of the official list are now taught, and the certification simulation is available.

@@ -1,0 +1,216 @@
+id: lab-4.8-from-image-to-cause
+kind: lab
+objective: '4.8'
+title: From the disk image to the root cause
+topics:
+- 4.8/digital-forensics
+- 4.8/digital-forensics/acquisition
+- 4.8/digital-forensics/preservation
+- 4.8/digital-forensics/reporting
+- 4.8/root-cause-analysis
+- 4.8/threat-hunting
+- 4.8/process
+- 4.8/process/eradication
+- 4.8/process/recovery
+- 4.8/process/lessons-learned
+difficulty: 4
+minutes: 26
+goals:
+- Read a timeline from a disk image
+- Find the root cause with "why"
+- Turn findings into a hunt and measures
+scenario: |
+  At **Calloway Print Works**, invoices with forged account numbers were sent. The computer PC-09 of the accounts department was copied. You evaluate the copy.
+evidence:
+- type: log
+  title: Copy of the disk
+  body: |
+    source   SHA-256  77e0 1c9b ... 4a
+    image    SHA-256  77e0 1c9b ... 4a
+    write blocker used, copied by L. Berg, Apr 08 10:12
+- type: log
+  title: Timeline from the image (local time)
+  body: |
+    Mar 19 09:02  mail opened            "Updated price list" (attachment prices.html)
+    Mar 19 09:03  browser                login page  calloway-login.example  (form sent)
+    Mar 19 09:31  mailbox rule created   "RSS"  moves "invoice" mails to RSS Feeds
+    Apr 02 11:15  mail sent              invoice 5520, changed account number
+    Apr 07 08:40  mail deleted           question of a customer about the account number
+- type: text
+  title: Statements
+  body: |
+    - The accountant remembers the login page, and that "nothing happened" afterwards.
+    - She did not know whom to tell. There is no reporting button.
+    - The mail system has no second factor. "It is planned", says IT.
+    - The mailbox rule was noticed by nobody. Such changes are not monitored.
+tasks:
+- kind: select
+  id: sound
+  title: Is the copy usable as evidence?
+  instructions: Select the THREE facts that speak for it.
+  guided: Same content, original protected, person and time recorded.
+  hint: The size of the disk does not play a role.
+  points: 3
+  choose: 3
+  options:
+  - id: o1
+    text: Both hashes are the same
+    correct: true
+    why: Copy and original are identical.
+  - id: o2
+    text: A write blocker was used
+    correct: true
+    why: The original could not be changed.
+  - id: o3
+    text: Person and time are recorded
+    correct: true
+    why: The beginning of the chain of custody.
+  - id: o4
+    text: The copy was made quickly
+    correct: false
+    why: Speed proves nothing.
+  - id: o5
+    text: The disk is large
+    correct: false
+    why: This is unimportant.
+- kind: order
+  id: story
+  title: Reconstruct the attack
+  instructions: Put the steps in order.
+  guided: Follow the timeline.
+  hint: Between the theft and its use lie two weeks.
+  points: 6
+  items:
+  - id: s1
+    text: A deceptive message leads to a forged login page
+    why: March 19, 09:02.
+  - id: s2
+    text: The password is entered there
+    why: '09:03.'
+  - id: s3
+    text: The attacker logs in, and hides answers with a mailbox rule
+    why: '09:31.'
+  - id: s4
+    text: He reads along until a suitable invoice comes
+    why: Two weeks of patience.
+  - id: s5
+    text: He sends the invoice with his own account number
+    why: April 2.
+  - id: s6
+    text: He deletes a customer's question
+    why: April 7.
+- kind: match
+  id: root
+  title: Ask why
+  instructions: Assign the answer to each question.
+  guided: Each answer is the beginning of the next question.
+  hint: The last one can be changed by the management.
+  points: 4
+  options:
+  - id: a1
+    label: The attacker was in the mailbox
+  - id: a2
+    label: The password alone was sufficient
+  - id: a3
+    label: The second factor was postponed again and again
+  - id: a4
+    label: Nobody had been given responsibility and a date for it
+  items:
+  - id: i1
+    text: Why could a forged invoice be sent?
+    accept:
+    - a1
+    why: It really came from the mailbox.
+  - id: i2
+    text: Why could he log in?
+    accept:
+    - a2
+    why: There was no second factor.
+  - id: i3
+    text: Why was there none?
+    accept:
+    - a3
+    why: '"It is planned."'
+  - id: i4
+    text: Why was it postponed?
+    accept:
+    - a4
+    why: This is the root cause that can be worked on.
+- kind: match
+  id: hunt
+  title: Where else could he be?
+  instructions: Assign the right search.
+  guided: Look for the same traces with other people.
+  hint: One of them looks into the past of the web filter.
+  points: 4
+  options:
+  - id: rule
+    label: 'All mailboxes: rules that hide or forward mails'
+  - id: web
+    label: 'Web filter: who called up calloway-login.example?'
+  - id: log
+    label: Logins from addresses that are unusual for the person
+  - id: inv
+    label: Sent invoices with a changed account number
+  items:
+  - id: i1
+    text: Further people who entered their password
+    accept:
+    - web
+    why: They visited the same page.
+  - id: i2
+    text: Further mailboxes that have been manipulated
+    accept:
+    - rule
+    why: The same trick leaves the same trace.
+  - id: i3
+    text: Further use of stolen passwords
+    accept:
+    - log
+    why: The attacker comes from somewhere else.
+  - id: i4
+    text: Further damaged customers
+    accept:
+    - inv
+    why: They must be warned.
+- kind: select
+  id: fact
+  title: Which sentences belong in the facts of the report?
+  instructions: Select the TWO sentences.
+  guided: Provable, exact, without judgment.
+  hint: '"Careless" is a judgment.'
+  points: 2
+  choose: 2
+  options:
+  - id: o1
+    text: '"On March 19 at 09:31, a mailbox rule named RSS was created."'
+    correct: true
+    why: It is in the timeline.
+  - id: o2
+    text: '"On April 2 at 11:15, invoice 5520 was sent with a changed account number."'
+    correct: true
+    why: It is in the timeline.
+  - id: o3
+    text: '"The accountant acted carelessly."'
+    correct: false
+    why: This is a judgment and helps nobody.
+  - id: o4
+    text: '"The attacker comes from abroad."'
+    correct: false
+    why: Nothing in the image shows this.
+solution: |
+  **Root cause:** the second factor had neither a person responsible nor a date.
+
+  **Measures with names and dates:** second factor for everybody (this week), alert for new mailbox rules, reporting button and a number, call back for changed account numbers.
+
+  **Eradication for this case:** new password, end sessions, delete the rule, check other mailboxes. If the rule stays, the attacker continues to receive... nothing visible, and you don't notice it.
+
+  **The accountant** is the most valuable witness. She had remembered it. If somebody had told her on March 19 whom to call, the case would have been over after half an hour.
+mistakes:
+- Naming the accountant as the cause
+- Examining only PC-09, although the attack took place in the mailbox
+- Stopping at the first "why"
+lessons:
+- 4.8-digital-forensics
+- 4.8-testing-and-hunting
+- 4.8-incident-process

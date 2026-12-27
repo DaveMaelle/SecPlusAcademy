@@ -1,0 +1,174 @@
+id: pbq-4.5-three-zones
+kind: pbq
+objective: '4.5'
+title: Write the rules for three zones
+topics:
+- 4.5/firewall
+- 4.5/firewall/rules
+- 4.5/firewall/access-lists
+- 4.5/firewall/ports-protocols
+- 4.5/firewall/screened-subnets
+difficulty: 4
+minutes: 12
+goals:
+- Turn requirements into firewall rules
+- Put rules into an order that works
+scenario: |
+  **Marigold Outfitters** separates its network into three zones. You receive the requirements and build the rule list. The firewall checks from top to bottom, and the first match applies.
+evidence:
+- type: table
+  title: Addresses
+  columns:
+  - Name
+  - Address
+  rows:
+  - - Web server (screened subnet)
+    - 192.0.2.10
+  - - Database (inside)
+    - 10.1.5.20
+  - - Clients (inside)
+    - 10.1.0.0/20
+  - - Administration network (inside)
+    - 10.1.0.0/28
+- type: text
+  title: Requirements
+  body: |
+    1. Everybody may open the website, encrypted only.
+    2. The web server queries the database (PostgreSQL).
+    3. Only the administration network reaches the web server by SSH. Clients do not.
+    4. Everything else is denied and logged.
+tasks:
+- kind: table
+  id: rules
+  title: Complete the rules
+  instructions: Choose source and port for each rule.
+  guided: Who starts the connection? The answer needs no rule of its own.
+  hint: The database never starts a connection to the web server.
+  points: 8
+  rowHeader: Rule
+  columns:
+  - id: src
+    label: Source
+    options:
+    - id: any
+      label: Any
+    - id: web
+      label: 192.0.2.10
+    - id: cli
+      label: 10.1.0.0/20
+    - id: adm
+      label: 10.1.0.0/28
+    - id: db
+      label: 10.1.5.20
+  - id: port
+    label: Destination port
+    options:
+    - id: p80
+      label: '80'
+    - id: p443
+      label: '443'
+    - id: p5432
+      label: '5432'
+    - id: p3306
+      label: '3306'
+    - id: p22
+      label: '22'
+  rows:
+  - id: r1
+    label: Allow to 192.0.2.10 (website)
+    accept:
+      src:
+      - any
+      port:
+      - p443
+    why: Encrypted only, so 443 and not 80.
+  - id: r2
+    label: Allow to 10.1.5.20 (database)
+    accept:
+      src:
+      - web
+      port:
+      - p5432
+    why: PostgreSQL uses 5432, and only the web server asks.
+  - id: r3
+    label: Allow to 192.0.2.10 (administration)
+    accept:
+      src:
+      - adm
+      port:
+      - p22
+    why: SSH only from the small administration network.
+  - id: r4
+    label: Deny to 192.0.2.10 with a log (clients)
+    accept:
+      src:
+      - cli
+      port:
+      - p22
+    why: It must stand below the permission for the administration network.
+- kind: order
+  id: place
+  title: Put the rules in order
+  instructions: Put the four rules in order. Your team keeps the two SSH rules together at the top.
+  guided: The administration network is part of the client network. So the narrower rule comes first.
+  hint: What happens to 10.1.0.5 if the denial for clients stands first?
+  points: 4
+  items:
+  - id: s1
+    text: Allow 10.1.0.0/28 to 192.0.2.10, port 22
+    why: The narrow exception must be reached first.
+  - id: s2
+    text: Deny 10.1.0.0/20 to 192.0.2.10, port 22, log
+    why: All other clients end here.
+  - id: s3
+    text: Allow any to 192.0.2.10, port 443
+    why: It does not overlap with the SSH rules.
+  - id: s4
+    text: Deny any to any, log
+    why: The last rule catches everything that was not permitted.
+- kind: select
+  id: check
+  title: Check the result
+  instructions: Select the TWO statements that are true with these rules.
+  guided: Follow each connection from top to bottom.
+  hint: A returning answer belongs to a permitted connection.
+  points: 2
+  choose: 2
+  options:
+  - id: o1
+    text: A stranger who tries port 22 is denied and logged
+    correct: true
+    why: He matches no permission, and ends at the last rule.
+  - id: o2
+    text: 10.1.0.5 can administer the web server
+    correct: true
+    why: It belongs to 10.1.0.0/28.
+  - id: o3
+    text: The database can open connections to the internet
+    correct: false
+    why: No rule permits this.
+  - id: o4
+    text: http://192.0.2.10 works
+    correct: false
+    why: Port 80 is not permitted.
+  - id: o5
+    text: A client can query the database directly
+    correct: false
+    why: Only the web server may do this.
+solution: |
+  | Rule | Source | Destination | Port |
+  |---|---|---|---|
+  | Allow | 10.1.0.0/28 | 192.0.2.10 | 22 |
+  | Deny, log | 10.1.0.0/20 | 192.0.2.10 | 22 |
+  | Allow | any | 192.0.2.10 | 443 |
+  | Deny, log | any | any | any |
+
+  The rule for the database (192.0.2.10 to 10.1.5.20, port 5432) can stand anywhere above the last one, because it does not overlap with the others.
+
+  **Overlap is the key word:** only rules that can match the same packet have to be in a certain order.
+mistakes:
+- Permitting port 80 because websites use it
+- Placing the denial for clients above the administration network
+- Adding a rule for the answer of the database
+lessons:
+- 4.5-firewalls

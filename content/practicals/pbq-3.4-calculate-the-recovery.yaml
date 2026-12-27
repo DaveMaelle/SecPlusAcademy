@@ -1,0 +1,177 @@
+id: pbq-3.4-calculate-the-recovery
+kind: pbq
+objective: '3.4'
+title: Calculate backups and recovery
+topics:
+- 3.4/backups
+- 3.4/backups/frequency
+- 3.4/backups/recovery
+- 3.4/backups/onsite-offsite
+- 3.4/backups/journaling
+- 3.4/backups/replication
+- 3.4/backups/snapshots
+- 3.4/power/generators
+- 3.4/power/uninterruptible-power-supply
+- 3.4/capacity-planning
+difficulty: 4
+minutes: 12
+goals:
+- Compare RPO and RTO with reality
+- Choose the technique that closes a gap
+scenario: |
+  **Honeycomb Bakery Supplies** has set targets. You check whether the present technology meets them.
+evidence:
+- type: table
+  title: Targets and reality
+  columns:
+  - System
+  - RPO
+  - Backup
+  - RTO
+  - Restoring takes
+  rows:
+  - - Orders
+    - 15 min
+    - every 24 h
+    - 4 h
+    - 3 h
+  - - Recipes
+    - 24 h
+    - every 24 h
+    - 8 h
+    - 1 h
+  - - Oven control
+    - 7 days
+    - every 7 days
+    - 1 h
+    - 6 h
+- type: text
+  title: Power
+  body: |
+    The UPS holds the servers for 15 minutes. Shutting them down takes 9 minutes. The generator starts after 1 minute, but failed to start in the last two tests.
+tasks:
+- kind: table
+  id: check
+  title: Are the targets met?
+  instructions: Decide for each system.
+  guided: RPO against the interval of the backup. RTO against the duration of the restoration.
+  hint: Equal is still sufficient.
+  points: 6
+  rowHeader: System
+  columns:
+  - id: rpo
+    label: RPO met?
+    options:
+    - id: 'yes'
+      label: 'Yes'
+    - id: 'no'
+      label: 'No'
+  - id: rto
+    label: RTO met?
+    options:
+    - id: 'yes'
+      label: 'Yes'
+    - id: 'no'
+      label: 'No'
+  rows:
+  - id: r1
+    label: Orders
+    accept:
+      rpo:
+      - 'no'
+      rto:
+      - 'yes'
+    why: Up to 24 hours could be lost, and 15 minutes are permitted. 3 h is less than 4 h.
+  - id: r2
+    label: Recipes
+    accept:
+      rpo:
+      - 'yes'
+      rto:
+      - 'yes'
+    why: Both targets are met.
+  - id: r3
+    label: Oven control
+    accept:
+      rpo:
+      - 'yes'
+      rto:
+      - 'no'
+    why: 6 hours in place of 1.
+- kind: match
+  id: close
+  title: How do you close the gaps?
+  instructions: Assign the best measure.
+  guided: Less data loss, or faster restoration?
+  hint: A replica also copies mistakes.
+  points: 4
+  options:
+  - id: jour
+    label: Journal of all changes, stored every few minutes
+  - id: spare
+    label: Prepared replacement device with the settings
+  - id: 'off'
+    label: One copy at a different place, not reachable
+  - id: snap
+    label: Snapshot
+  items:
+  - id: i1
+    text: 'Orders: at most 15 minutes of loss'
+    accept:
+    - jour
+    why: Together with the nightly backup, every change can be repeated.
+  - id: i2
+    text: 'Oven control: running again within an hour'
+    accept:
+    - spare
+    why: Exchanging is faster than restoring.
+  - id: i3
+    text: 'All systems: a fire in the building'
+    accept:
+    - 'off'
+    why: Everything on the spot would be lost.
+  - id: i4
+    text: 'Recipes: return quickly after a failed update'
+    accept:
+    - snap
+    why: Back in minutes, as an addition to the backup.
+- kind: select
+  id: power
+  title: What follows for the power supply?
+  instructions: Select the TWO right conclusions.
+  guided: 15 minutes minus 9 minutes.
+  hint: Can you rely on the generator?
+  points: 2
+  choose: 2
+  options:
+  - id: o1
+    text: After 6 minutes at the latest, shutting down must begin
+    correct: true
+    why: 15 − 9 = 6. After that, it would be too late.
+  - id: o2
+    text: The generator is to be repaired and tested every month under load
+    correct: true
+    why: Two failed tests mean that it does not exist at the moment.
+  - id: o3
+    text: The UPS is sufficient for a failure of two hours
+    correct: false
+    why: It holds for 15 minutes.
+  - id: o4
+    text: Without a generator, no UPS is needed
+    correct: false
+    why: The UPS makes a proper shutdown possible in the first place.
+solution: |
+  | System | RPO | RTO | Measure |
+  |---|---|---|---|
+  | Orders | Not met | Met | Journal |
+  | Recipes | Met | Met | Snapshot before updates |
+  | Oven control | Met | Not met | Replacement device |
+
+  **Two different questions:** the RPO looks back (how much is missing?), and the RTO looks forward (how long until it runs?). A journal helps with the first, and a replacement device with the second.
+mistakes:
+- Mixing up RPO and RTO
+- Choosing a replica against mistakes
+- Relying on a generator that did not start
+lessons:
+- 3.4-backups-testing-and-power
+- 3.4-availability-sites-and-capacity

@@ -1,0 +1,328 @@
+id: lab-5.2-risk-workshop
+kind: lab
+objective: '5.2'
+title: Lead a risk workshop
+topics:
+- 5.2/risk-identification
+- 5.2/risk-assessment
+- 5.2/risk-assessment/recurring
+- 5.2/risk-assessment/ad-hoc
+- 5.2/risk-analysis
+- 5.2/risk-analysis/qualitative
+- 5.2/risk-analysis/quantitative
+- 5.2/risk-analysis/probability
+- 5.2/risk-analysis/likelihood
+- 5.2/risk-analysis/impact
+- 5.2/risk-register
+- 5.2/risk-register/key-risk-indicators
+- 5.2/risk-register/risk-owners
+- 5.2/risk-register/risk-threshold
+- 5.2/risk-appetite
+- 5.2/risk-tolerance
+- 5.2/risk-reporting
+- 5.2/risk-management-strategies/accept/exception
+difficulty: 4
+minutes: 25
+goals:
+- Formulate risks completely
+- Rate them qualitatively and quantitatively
+- Fill a register, and report
+scenario: |
+  **Sugar Maple Creamery** (180 employees) invites you to lead its first risk workshop. Around the table: production, sales, finance, IT.
+evidence:
+- type: table
+  title: Contributions
+  columns:
+  - No.
+  - Contribution
+  rows:
+  - - C1
+    - '"Hackers!"'
+  - - C2
+    - '"If the cooling control fails at night because nobody sees the alarm, 40,000 gallons of milk spoil."'
+  - - C3
+    - '"Somehow the internet."'
+  - - C4
+    - '"Because one person alone can change account numbers, a deceiver could redirect payments of up to $90,000."'
+- type: table
+  title: Scale of the company
+  columns:
+  - Level
+  - Likelihood
+  - Impact
+  rows:
+  - - Low
+    - Less than once in 5 years
+    - Below $10,000
+  - - Medium
+    - Once in 1 to 5 years
+    - $10,000 to $100,000
+  - - High
+    - More than once a year
+    - Above $100,000
+- type: table
+  title: Experience
+  columns:
+  - Risk
+  - Frequency
+  - Damage
+  rows:
+  - - Cooling fails unnoticed
+    - Once in 4 years
+    - $120,000
+  - - Redirected payment
+    - Once in 2 years
+    - $90,000
+  - - Printer jam
+    - Every week
+    - $20
+tasks:
+- kind: match
+  id: complete
+  title: Is it a risk description?
+  instructions: Assess the contributions.
+  guided: Cause, event, consequence.
+  hint: C1 and C3 name only a feeling.
+  points: 4
+  options:
+  - id: full
+    label: Complete
+  - id: half
+    label: Ask further
+  items:
+  - id: i1
+    text: C1
+    accept:
+    - half
+    why: Who does what, and what follows from it?
+  - id: i2
+    text: C2
+    accept:
+    - full
+    why: Cause (nobody sees the alarm), event (failure), consequence (milk spoils).
+  - id: i3
+    text: C3
+    accept:
+    - half
+    why: What should happen to what?
+  - id: i4
+    text: C4
+    accept:
+    - full
+    why: Cause, event and amount are named.
+- kind: table
+  id: qual
+  title: Rate with the company's scale
+  instructions: Choose the level.
+  guided: Look up the frequency and the damage in the scale.
+  hint: $120,000 is above $100,000.
+  points: 6
+  rowHeader: Risk
+  columns:
+  - id: lik
+    label: Likelihood
+    options:
+    - id: low
+      label: Low
+    - id: med
+      label: Medium
+    - id: high
+      label: High
+  - id: imp
+    label: Impact
+    options:
+    - id: low
+      label: Low
+    - id: med
+      label: Medium
+    - id: high
+      label: High
+  rows:
+  - id: r1
+    label: Cooling fails unnoticed
+    accept:
+      lik:
+      - med
+      imp:
+      - high
+    why: Once in 4 years, $120,000.
+  - id: r2
+    label: Redirected payment
+    accept:
+      lik:
+      - med
+      imp:
+      - med
+    why: Once in 2 years, $90,000.
+  - id: r3
+    label: Printer jam
+    accept:
+      lik:
+      - high
+      imp:
+      - low
+    why: Often, but cheap.
+- kind: match
+  id: quant
+  title: Rate in money
+  instructions: Assign the yearly loss.
+  guided: Damage × frequency per year.
+  hint: 'Printer: 52 weeks.'
+  points: 3
+  options:
+  - id: a30
+    label: $30,000
+  - id: a45
+    label: $45,000
+  - id: a1
+    label: $1,040
+  - id: a120
+    label: $120,000
+  items:
+  - id: i1
+    text: Cooling
+    accept:
+    - a30
+    why: 120,000 × 0.25.
+  - id: i2
+    text: Payment
+    accept:
+    - a45
+    why: 90,000 × 0.5.
+  - id: i3
+    text: Printer
+    accept:
+    - a1
+    why: 20 × 52.
+- kind: match
+  id: register
+  title: Fill the register
+  instructions: Assign owner, indicator and threshold.
+  guided: 'Owner: who suffers from the consequences and can decide?'
+  hint: An indicator warns beforehand.
+  points: 5
+  options:
+  - id: prod
+    label: Head of production
+  - id: fin
+    label: Head of finance
+  - id: it
+    label: IT department
+  - id: kri1
+    label: Share of night alarms answered within 10 minutes
+  - id: kri2
+    label: Number of changed account numbers without a call back
+  - id: thr
+    label: Zero per month
+  items:
+  - id: i1
+    text: Owner of the cooling risk
+    accept:
+    - prod
+    why: The milk is his responsibility.
+  - id: i2
+    text: Owner of the payment risk
+    accept:
+    - fin
+    why: The payments are hers.
+  - id: i3
+    text: Indicator for cooling
+    accept:
+    - kri1
+    why: It falls before milk spoils.
+  - id: i4
+    text: Indicator for payments
+    accept:
+    - kri2
+    why: Each one is a near miss.
+  - id: i5
+    text: Threshold for account numbers without a call back
+    accept:
+    - thr
+    why: Here, the company does not tolerate any.
+- kind: match
+  id: words
+  title: Which term fits?
+  instructions: Assign the term to each statement of the management.
+  guided: Attitude, limit, exception, or kind of assessment?
+  hint: One describes a fixed rhythm.
+  points: 5
+  options:
+  - id: app
+    label: Risk appetite
+  - id: tol
+    label: Risk tolerance
+  - id: exc
+    label: Exception
+  - id: rec
+    label: Recurring assessment
+  - id: adhoc
+    label: Ad hoc assessment
+  items:
+  - id: i1
+    text: '"With food, we take no risks. With advertising, we like to try things."'
+    accept:
+    - app
+    why: A basic attitude, different by field.
+  - id: i2
+    text: '"At most 2% of the night alarms may remain unanswered."'
+    accept:
+    - tol
+    why: A measurable limit.
+  - id: i3
+    text: '"The old scale may run until October without the new software."'
+    accept:
+    - exc
+    why: Limited in time.
+  - id: i4
+    text: '"We repeat this workshop every spring."'
+    accept:
+    - rec
+    why: A fixed rhythm.
+  - id: i5
+    text: '"After the attack on the dairy next door, we meet tomorrow."'
+    accept:
+    - adhoc
+    why: A certain occasion.
+- kind: select
+  id: report
+  title: What does the management hear?
+  instructions: Select the ONE best sentence.
+  guided: Risk, money, decision.
+  hint: A list is not a message.
+  points: 1
+  choose: 1
+  options:
+  - id: o1
+    text: '"Redirected payments and unnoticed cooling failures cost us an average of $75,000 a year. For $8,000, we can halve both. Do we decide today?"'
+    correct: true
+    why: Size, solution and a decision.
+  - id: o2
+    text: '"We have identified 47 risks, 12 of them orange."'
+    correct: false
+    why: Nobody knows what to do.
+  - id: o3
+    text: '"The internet is dangerous."'
+    correct: false
+    why: This is not a statement about the company.
+  - id: o4
+    text: '"Everything is under control."'
+    correct: false
+    why: The workshop has just shown the opposite.
+solution: |
+  | Risk | Likelihood | Impact | Yearly loss | Owner |
+  |---|---|---|---|---|
+  | Cooling | Medium | High | $30,000 | Production |
+  | Payment | Medium | Medium | $45,000 | Finance |
+  | Printer | High | Low | $1,040 | (not a subject for the management) |
+
+  **Interesting:** in money, the payment risk is greater, and by impact, the cooling. Both views are correct. 40,000 gallons of spoiled milk also mean empty shelves and lost customers, and this is not in the $120,000.
+
+  **The most important sentence of the workshop** was the question "And what happens then?" It turns "Hackers!" into a risk that somebody can work on.
+mistakes:
+- Entering IT as the owner of all risks
+- Rating by gut feeling, although there is a scale
+- Presenting 47 risks to the management
+lessons:
+- 5.2-identify-and-analyze-risks
+- 5.2-decide-on-risks

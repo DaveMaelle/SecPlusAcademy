@@ -1,0 +1,185 @@
+id: pbq-5.1-find-the-right-document
+kind: pbq
+objective: '5.1'
+title: Find the right document
+topics:
+- 5.1/policies
+- 5.1/policies/acceptable-use-policy
+- 5.1/policies/business-continuity
+- 5.1/policies/disaster-recovery
+- 5.1/policies/incident-response
+- 5.1/standards
+- 5.1/standards/password
+- 5.1/standards/encryption
+- 5.1/guidelines
+- 5.1/procedures
+- 5.1/procedures/playbooks
+- 5.1/procedures/onboarding-offboarding
+- 5.1/monitoring-and-revision
+difficulty: 3
+minutes: 10
+goals:
+- Distinguish policy, standard, guideline and procedure
+- Notice what is missing in a document
+scenario: |
+  **Kingfisher Tours** has thrown its sentences about security into one box. You sort them.
+evidence:
+- type: table
+  title: Sentences
+  columns:
+  - No.
+  - Sentence
+  rows:
+  - - S1
+    - '"Customer data is protected against unauthorized access."'
+  - - S2
+    - '"Laptops are encrypted with AES, key length 256 bits."'
+  - - S3
+    - '"Where possible, choose a seat with your back to the wall."'
+  - - S4
+    - '"1. Open the form. 2. Enter the name. 3. Choose the role. 4. Send it to the owner."'
+  - - S5
+    - '"If ransomware is suspected: isolate the device. If more than 3 devices are affected: call the on-call manager."'
+  - - S6
+    - '"During a failure of the booking system, we sell with paper lists."'
+  - - S7
+    - '"The booking server is restored from the backup within 4 hours."'
+tasks:
+- kind: match
+  id: kind
+  title: Which kind of document?
+  instructions: Assign the kind to each sentence.
+  guided: What applies? What exactly? What is recommended? How is it done?
+  hint: 'A playbook has branches: if, then.'
+  points: 7
+  options:
+  - id: pol
+    label: Policy
+  - id: std
+    label: Standard
+  - id: gui
+    label: Guideline
+  - id: pro
+    label: Procedure
+  - id: play
+    label: Playbook
+  - id: bcp
+    label: Business continuity plan
+  - id: drp
+    label: Disaster recovery plan
+  items:
+  - id: i1
+    text: S1
+    accept:
+    - pol
+    why: General and lasting.
+  - id: i2
+    text: S2
+    accept:
+    - std
+    why: Measurable.
+  - id: i3
+    text: S3
+    accept:
+    - gui
+    why: A recommendation.
+  - id: i4
+    text: S4
+    accept:
+    - pro
+    why: Steps in a fixed order.
+  - id: i5
+    text: S5
+    accept:
+    - play
+    why: Steps for a certain event, with decisions.
+  - id: i6
+    text: S6
+    accept:
+    - bcp
+    why: Business goes on without technology.
+  - id: i7
+    text: S7
+    accept:
+    - drp
+    why: Technology comes back.
+- kind: select
+  id: revise
+  title: The policy is from 2019
+  instructions: Select the TWO reasons for revising it now.
+  guided: What has changed since then?
+  hint: Age alone is a weak reason.
+  points: 2
+  choose: 2
+  options:
+  - id: o1
+    text: Since then, employees have been working from home
+    correct: true
+    why: The rules do not fit the work any more.
+  - id: o2
+    text: A new law about customer data applies
+    correct: true
+    why: Requirements from outside have changed.
+  - id: o3
+    text: The font looks old
+    correct: false
+    why: It does not change any content.
+  - id: o4
+    text: Somebody would like to have more pages
+    correct: false
+    why: Longer is not better.
+- kind: match
+  id: missing
+  title: What is missing?
+  instructions: Assign what is missing in each case.
+  guided: Who, when, how checked?
+  hint: Every document needs these.
+  points: 4
+  options:
+  - id: own
+    label: Owner
+  - id: date
+    label: Date of the next review
+  - id: exc
+    label: Rule for exceptions
+  - id: conf
+    label: Confirmation by employees
+  items:
+  - id: i1
+    text: Nobody knows who may change the document
+    accept:
+    - own
+    why: Somebody must be responsible.
+  - id: i2
+    text: It has applied unread for seven years
+    accept:
+    - date
+    why: A fixed rhythm prevents this.
+  - id: i3
+    text: An old machine cannot encrypt, and nobody knows what to do
+    accept:
+    - exc
+    why: Who approves, and until when?
+  - id: i4
+    text: 'After an incident, somebody says: "I didn''t know about that rule."'
+    accept:
+    - conf
+    why: Acknowledgement proves that it was made known.
+solution: |
+  | Sentence | Kind |
+  |---|---|
+  | S1 | Policy |
+  | S2 | Standard |
+  | S3 | Guideline |
+  | S4 | Procedure |
+  | S5 | Playbook |
+  | S6 | Business continuity |
+  | S7 | Disaster recovery |
+
+  **S6 and S7 describe the same failure.** The first keeps the business alive, and the second brings back the server. If S7 takes 4 hours, S6 must be able to last at least 4 hours.
+mistakes:
+- Treating a guideline as binding
+- Mixing up procedure and playbook
+- Mixing up business continuity and disaster recovery
+lessons:
+- 5.1-policies-standards-procedures

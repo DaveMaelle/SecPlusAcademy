@@ -1,0 +1,164 @@
+id: pbq-4.3-order-the-findings
+kind: pbq
+objective: '4.3'
+title: Bring five findings into order
+topics:
+- 4.3/analysis/prioritize
+- 4.3/analysis/common-vulnerability-scoring-system
+- 4.3/analysis/exposure-factor
+- 4.3/analysis/environmental-variables
+- 4.3/analysis/risk-tolerance
+- 4.3/vulnerability-response-and-remediation
+- 4.3/vulnerability-response-and-remediation/patching
+- 4.3/vulnerability-response-and-remediation/segmentation
+difficulty: 4
+minutes: 11
+goals:
+- Set priorities by more than the score
+- Choose a suitable response
+scenario: |
+  **Copperline Dental Labs** has corrected nothing for a while. Now you may work on five findings. The rule of the management: "Whatever is being attacked and can be reached from the internet is corrected within 24 hours."
+evidence:
+- type: table
+  title: Findings
+  columns:
+  - No.
+  - System
+  - Score
+  - Reachable from
+  - Attacks known?
+  - Patch
+  rows:
+  - - F1
+    - Test server, no real data
+    - '9.8'
+    - Isolated network
+    - 'No'
+    - 'Yes'
+  - - F2
+    - VPN gateway
+    - '8.6'
+    - Internet
+    - 'Yes'
+    - 'Yes'
+  - - F3
+    - Milling machine (Windows 7)
+    - '9.1'
+    - Office network
+    - 'Yes'
+    - No, never
+  - - F4
+    - Mail server
+    - '7.5'
+    - Internet
+    - 'No'
+    - 'Yes'
+  - - F5
+    - Meeting room display
+    - '5.3'
+    - Office network
+    - 'No'
+    - 'Yes'
+tasks:
+- kind: order
+  id: prio
+  title: Put them in order
+  instructions: Put the findings in order, beginning with the most urgent one.
+  guided: Attacked and reachable first. Then valuable and reachable.
+  hint: The highest score is on the least important system.
+  points: 5
+  items:
+  - id: s1
+    text: F2, the VPN gateway
+    why: Attacked, reachable, and the door to everything.
+  - id: s2
+    text: F3, the milling machine
+    why: Attacked, reachable from inside, and never a patch.
+  - id: s3
+    text: F4, the mail server
+    why: On the internet, but no attacks known so far.
+  - id: s4
+    text: F5, the meeting room display
+    why: Small effect, reachable only from inside.
+  - id: s5
+    text: F1, the test server
+    why: High score, but isolated and without data.
+- kind: match
+  id: response
+  title: Which response fits?
+  instructions: Assign the best response.
+  guided: Is there a patch? If not, what else reduces the danger?
+  hint: Two of them get the same answer.
+  points: 5
+  options:
+  - id: now
+    label: Patch within 24 hours
+  - id: seg
+    label: Segmentation with one permitted connection
+  - id: win
+    label: Patch in the next maintenance window
+  - id: 'off'
+    label: Switch it off if nobody needs it
+  items:
+  - id: i1
+    text: F2
+    accept:
+    - now
+    why: This is the rule of the management.
+  - id: i2
+    text: F3
+    accept:
+    - seg
+    why: There will never be a patch.
+  - id: i3
+    text: F4
+    accept:
+    - win
+    why: Soon, but orderly and tested.
+  - id: i4
+    text: F5
+    accept:
+    - win
+    why: It can wait for the regular date.
+  - id: i5
+    text: F1
+    accept:
+    - 'off'
+    - win
+    why: Test systems without a user are best removed. A patch is defensible too.
+- kind: select
+  id: check
+  title: How is the correction confirmed?
+  instructions: Select the TWO suitable proofs.
+  guided: An action is not yet an effect.
+  hint: Think of the milling machine as well.
+  points: 2
+  choose: 2
+  options:
+  - id: o1
+    text: A new scan of the patched systems
+    correct: true
+    why: It shows whether the gap is gone.
+  - id: o2
+    text: An attempt to reach the milling machine from the office network
+    correct: true
+    why: The segmentation is tested in this way.
+  - id: o3
+    text: A closed ticket
+    correct: false
+    why: It shows only that somebody worked on it.
+  - id: o4
+    text: The invoice for the new switch
+    correct: false
+    why: It shows nothing about the rules on it.
+solution: |
+  The order is F2, F3, F4, F5, F1. **The highest score stands in last place.** The score describes how bad a gap can be in general. Reachability, attacks and value describe how bad it is *here*.
+
+  F3 shows a second point: without a patch, the answer is not "nothing", but a compensating measure with a date for replacement.
+mistakes:
+- Sorting by the score only
+- Waiting for a patch for F3
+- Regarding a closed ticket as proof
+lessons:
+- 4.3-prioritize
+- 4.3-remediation

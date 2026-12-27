@@ -1,0 +1,179 @@
+id: pbq-4.6-factors-in-the-log
+kind: pbq
+objective: '4.6'
+title: Recognize factors and judge logins
+topics:
+- 4.6/multifactor-authentication
+- 4.6/multifactor-authentication/factors
+- 4.6/multifactor-authentication/factors/something-you-know
+- 4.6/multifactor-authentication/factors/something-you-have
+- 4.6/multifactor-authentication/factors/something-you-are
+- 4.6/multifactor-authentication/factors/somewhere-you-are
+- 4.6/multifactor-authentication/implementations/security-keys
+- 4.6/multifactor-authentication/implementations/hard-soft-authentication-tokens
+difficulty: 3
+minutes: 10
+goals:
+- Assign login methods to the kinds of factors
+- Recognize weak and strong combinations
+scenario: |
+  **Bramble Hill Clinic** checks which of its logins really use several factors.
+evidence:
+- type: table
+  title: Logins
+  columns:
+  - System
+  - Steps
+  rows:
+  - - Portal
+    - Password, then security question
+  - - Records
+    - Smart card, then PIN
+  - - Pharmacy
+    - Fingerprint, then security key
+  - - Archive
+    - Password, permitted only inside the building
+tasks:
+- kind: match
+  id: kinds
+  title: Which kind of factor?
+  instructions: Assign the kind to each method.
+  guided: Know, have, are, or somewhere?
+  hint: A PIN is remembered, even if it is typed at a card reader.
+  points: 6
+  options:
+  - id: know
+    label: Something you know
+  - id: have
+    label: Something you have
+  - id: are
+    label: Something you are
+  - id: where
+    label: Somewhere you are
+  items:
+  - id: i1
+    text: Answer to a security question
+    accept:
+    - know
+    why: It is knowledge, and often easy to find out.
+  - id: i2
+    text: Smart card
+    accept:
+    - have
+    why: It is an object.
+  - id: i3
+    text: PIN of the smart card
+    accept:
+    - know
+    why: It is remembered.
+  - id: i4
+    text: Fingerprint
+    accept:
+    - are
+    why: It is a characteristic of the body.
+  - id: i5
+    text: Security key
+    accept:
+    - have
+    why: It is an object.
+  - id: i6
+    text: Only inside the building
+    accept:
+    - where
+    why: It is the place.
+- kind: table
+  id: judge
+  title: Judge the logins
+  instructions: Decide for each system.
+  guided: Count different kinds, and not steps.
+  hint: Two pieces of knowledge are one kind.
+  points: 8
+  rowHeader: System
+  columns:
+  - id: mfa
+    label: Multifactor?
+    options:
+    - id: 'yes'
+      label: 'Yes'
+    - id: 'no'
+      label: 'No'
+  - id: phish
+    label: Resistant to a forged login page?
+    options:
+    - id: 'yes'
+      label: 'Yes'
+    - id: 'no'
+      label: 'No'
+  rows:
+  - id: r1
+    label: Portal
+    accept:
+      mfa:
+      - 'no'
+      phish:
+      - 'no'
+    why: Twice knowledge, and both can be typed into a forged page.
+  - id: r2
+    label: Records
+    accept:
+      mfa:
+      - 'yes'
+      phish:
+      - 'yes'
+    why: Possession and knowledge. The card signs only for the real system.
+  - id: r3
+    label: Pharmacy
+    accept:
+      mfa:
+      - 'yes'
+      phish:
+      - 'yes'
+    why: Characteristic and possession. The key is bound to the address.
+  - id: r4
+    label: Archive
+    accept:
+      mfa:
+      - 'yes'
+      - 'no'
+      phish:
+      - 'no'
+    why: Place is listed as a factor, but it is weak. The password can be stolen.
+- kind: select
+  id: next
+  title: What does the clinic improve first?
+  instructions: Select the ONE best step.
+  guided: Which login has only one kind of factor?
+  hint: It is not about longer passwords.
+  points: 1
+  choose: 1
+  options:
+  - id: o1
+    text: Give the portal a security key or passkey
+    correct: true
+    why: The weakest login gets a second kind that resists phishing.
+  - id: o2
+    text: Add a second security question to the portal
+    correct: false
+    why: It would again be knowledge.
+  - id: o3
+    text: Replace the fingerprint in the pharmacy by a password
+    correct: false
+    why: This would be a step backwards.
+  - id: o4
+    text: Let the archive be used from everywhere
+    correct: false
+    why: The only additional hurdle would disappear.
+solution: |
+  | System | Kinds | Judgment |
+  |---|---|---|
+  | Portal | know + know | Not multifactor |
+  | Records | have + know | Good |
+  | Pharmacy | are + have | Good |
+  | Archive | know + place | Formally two, but weak |
+
+  The archive is deliberately open to discussion: CompTIA lists location as a factor. In practice, it serves better as an additional condition.
+mistakes:
+- Counting steps in place of kinds
+- Regarding a PIN as something you have because of the card
+lessons:
+- 4.6-multifactor-authentication

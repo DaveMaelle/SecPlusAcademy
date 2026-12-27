@@ -1,0 +1,249 @@
+id: lab-2.4-trouble-on-the-network
+kind: lab
+objective: '2.4'
+title: Trouble on the network
+topics:
+- 2.4/network-attacks
+- 2.4/network-attacks/on-path
+- 2.4/network-attacks/domain-name-system-attacks
+- 2.4/network-attacks/wireless
+- 2.4/network-attacks/distributed-denial-of-service
+- 2.4/network-attacks/distributed-denial-of-service/amplified
+- 2.4/network-attacks/distributed-denial-of-service/reflected
+- 2.4/indicators
+- 2.4/indicators/resource-inaccessibility
+difficulty: 4
+minutes: 25
+goals:
+- Recognize network attacks from tables and logs
+- Choose an immediate and a permanent measure
+- Calculate an amplification
+scenario: |
+  One Thursday at **Applegate Conference Center**. 600 guests, 80 employees, four tickets. You are on duty in the network team.
+evidence:
+- type: table
+  title: 'Ticket 1: ARP table of three guest laptops'
+  columns:
+  - Address
+  - Hardware address
+  - Remark
+  rows:
+  - - 10.20.0.1 (gateway)
+    - 3c:52:82:aa:10:01
+    - in the morning
+  - - 10.20.0.1 (gateway)
+    - 08:00:27:5e:9b:77
+    - since 10:05
+  - - 10.20.0.63
+    - 08:00:27:5e:9b:77
+    - a guest's laptop
+- type: log
+  title: 'Ticket 2: name query, checked against two servers'
+  body: |
+    $ query intranet.applegate.example @internal-dns      ->  203.0.113.200
+    $ query intranet.applegate.example @backup-dns        ->  10.1.1.8
+    (the entry in the zone file: 10.1.1.8)
+- type: log
+  title: 'Ticket 3: Wi-Fi monitoring'
+  body: |
+    11:40  deauthentication frames for all clients of AP-7     220 per second
+    11:41  new AP  "Applegate-Guest"  channel 11  signal -38   not in inventory
+- type: log
+  title: 'Ticket 4: internet connection (1 Gbit/s)'
+  body: |
+    13:02  inbound 9.4 Gbit/s   udp source port 123   3,100 sources
+    13:02  sizes: 440 bytes each   destination: www.applegate.example
+    13:03  website and telephones cannot be reached
+tasks:
+- kind: match
+  id: attack
+  title: Name the attack
+  instructions: Assign the attack to each ticket.
+  guided: Same hardware address twice? Different answer? Same network name? Many answers that nobody asked for?
+  hint: In ticket 4, nobody asked for the time.
+  points: 4
+  options:
+  - id: arp
+    label: On-path attack through ARP spoofing
+  - id: dns
+    label: DNS poisoning
+  - id: twin
+    label: Evil twin with deauthentication
+  - id: refl
+    label: Reflected, amplified DDoS
+  - id: cred
+    label: Credential replay
+  items:
+  - id: i1
+    text: Ticket 1
+    accept:
+    - arp
+    why: Two addresses suddenly have the same hardware address. The guest's laptop pretends to be the gateway.
+  - id: i2
+    text: Ticket 2
+    accept:
+    - dns
+    why: One server gives a foreign address, although the zone is correct.
+  - id: i3
+    text: Ticket 3
+    accept:
+    - twin
+    why: Throw them out, and then lure them.
+  - id: i4
+    text: Ticket 4
+    accept:
+    - refl
+    why: Answers of time servers (port 123) that nobody asked for.
+- kind: match
+  id: now
+  title: What do you do immediately?
+  instructions: Assign the best immediate measure.
+  guided: It must work within minutes.
+  hint: For ticket 4, your own firewall stands behind the bottleneck.
+  points: 4
+  options:
+  - id: port
+    label: Block the port of 10.20.0.63
+  - id: flush
+    label: Empty the cache of the DNS server, and check its settings
+  - id: find
+    label: Locate the unknown access point, and warn the guests
+  - id: isp
+    label: Call the provider and have it filtered
+  - id: reboot
+    label: Restart all laptops
+  items:
+  - id: i1
+    text: Ticket 1
+    accept:
+    - port
+    why: The attacker is out, and the ARP tables correct themselves.
+  - id: i2
+    text: Ticket 2
+    accept:
+    - flush
+    why: The false entry disappears.
+  - id: i3
+    text: Ticket 3
+    accept:
+    - find
+    why: Signal -38 means very close.
+  - id: i4
+    text: Ticket 4
+    accept:
+    - isp
+    why: The line is full before your firewall sees anything.
+- kind: match
+  id: later
+  title: What prevents it permanently?
+  instructions: Assign the permanent measure.
+  guided: Which function checks whether an answer is genuine?
+  hint: One of them is a function of switches.
+  points: 4
+  options:
+  - id: dai
+    label: Dynamic ARP inspection on the switches
+  - id: sec
+    label: DNSSEC validation, and queries only from the company's own networks
+  - id: wpa
+    label: WPA3 with protected management frames
+  - id: scrub
+    label: Contract with a filter service, separate line for telephones
+  items:
+  - id: i1
+    text: Ticket 1
+    accept:
+    - dai
+    why: The switch discards false ARP answers.
+  - id: i2
+    text: Ticket 2
+    accept:
+    - sec
+    why: Forged answers are recognized.
+  - id: i3
+    text: Ticket 3
+    accept:
+    - wpa
+    why: Forged deauthentication frames are ignored.
+  - id: i4
+    text: Ticket 4
+    accept:
+    - scrub
+    why: Filtering takes place where there is enough bandwidth.
+- kind: match
+  id: calc
+  title: Calculate ticket 4
+  instructions: Assign the right values.
+  guided: The answers have 440 bytes, and the question has 8 bytes.
+  hint: 440 ÷ 8, and then 9.4 Gbit/s divided by it.
+  points: 3
+  options:
+  - id: f55
+    label: 55 times
+  - id: f8
+    label: 8 times
+  - id: m171
+    label: About 171 Mbit/s
+  - id: g94
+    label: 9.4 Gbit/s
+  - id: x94
+    label: 9.4 times
+  items:
+  - id: i1
+    text: Amplification factor
+    accept:
+    - f55
+    why: 440 ÷ 8 = 55.
+  - id: i2
+    text: Bandwidth that the attacker needs himself
+    accept:
+    - m171
+    why: 9,400 Mbit/s ÷ 55 is about 171.
+  - id: i3
+    text: Overload of the connection
+    accept:
+    - x94
+    why: 9.4 Gbit/s on a line of 1 Gbit/s.
+- kind: select
+  id: who
+  title: What do the guests have to know?
+  instructions: Select the TWO right pieces of information about ticket 3.
+  guided: Who could have been affected, and by what?
+  hint: A guest network never needs the mail password.
+  points: 2
+  choose: 2
+  options:
+  - id: o1
+    text: Whoever entered a password on a page after 11:41 should change it
+    correct: true
+    why: The page could have been forged.
+  - id: o2
+    text: The right name and the way to recognize the genuine network
+    correct: true
+    why: Guests cannot distinguish the two by the name alone.
+  - id: o3
+    text: The home addresses of the technicians
+    correct: false
+    why: Nobody needs them.
+  - id: o4
+    text: That the Wi-Fi is completely safe
+    correct: false
+    why: This would be wrong at this moment.
+solution: |
+  | Ticket | Attack | Immediately | Permanently |
+  |---|---|---|---|
+  | 1 | ARP spoofing | Block the port | ARP inspection |
+  | 2 | DNS poisoning | Empty the cache | DNSSEC validation |
+  | 3 | Evil twin | Locate it, warn | WPA3, protected frames |
+  | 4 | Reflected DDoS | Provider | Filter service |
+
+  **Calculation:** 440 ÷ 8 = 55. About 171 Mbit/s are enough for the attacker to send 9.4 Gbit/s to you.
+
+  **The telephones** went down because they use the same line as the website. This is the finding that costs the least and helps the most: a second line for what must work in an emergency.
+mistakes:
+- Blocking the 3,100 sources one by one in ticket 4
+- Regarding ticket 1 as a duplicate address by accident
+- Restarting devices, so that traces disappear
+lessons:
+- 2.4-network-attacks
+- 2.4-indicators

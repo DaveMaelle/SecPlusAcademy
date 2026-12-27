@@ -1,0 +1,170 @@
+id: pbq-3.3-states-and-methods
+kind: pbq
+objective: '3.3'
+title: Protect data in every state
+topics:
+- 3.3/general-data-considerations
+- 3.3/general-data-considerations/data-states
+- 3.3/general-data-considerations/data-states/data-at-rest
+- 3.3/general-data-considerations/data-states/data-in-transit
+- 3.3/general-data-considerations/data-states/data-in-use
+- 3.3/methods-to-secure-data
+- 3.3/methods-to-secure-data/hashing
+- 3.3/methods-to-secure-data/masking
+- 3.3/methods-to-secure-data/tokenization
+- 3.3/methods-to-secure-data/geographic-restrictions
+- 3.3/general-data-considerations/data-sovereignty
+difficulty: 3
+minutes: 10
+goals:
+- Recognize the state of data
+- Choose the method for the state and purpose
+scenario: |
+  **Cloverfield Eye Clinic** follows one patient record through its day.
+evidence:
+- type: table
+  title: The day of a record
+  columns:
+  - Time
+  - Event
+  rows:
+  - - 08:10
+    - It lies in the database
+  - - 08:15
+    - It is sent to the doctor's tablet
+  - - 08:16
+    - The doctor reads and changes it
+  - - '12:00'
+    - A trainee gets practice data
+  - - '17:00'
+    - The bill goes to the payment service
+  - - '23:00'
+    - The nightly copy is stored in the archive
+tasks:
+- kind: match
+  id: state
+  title: In which state is the data?
+  instructions: Assign the state.
+  guided: Does it lie, travel, or is it being worked with?
+  hint: At 23:00, look at the result, and not at the way.
+  points: 4
+  options:
+  - id: rest
+    label: At rest
+  - id: transit
+    label: In transit
+  - id: use
+    label: In use
+  items:
+  - id: i1
+    text: 08:10, in the database
+    accept:
+    - rest
+    why: It is stored.
+  - id: i2
+    text: 08:15, on the way to the tablet
+    accept:
+    - transit
+    why: It is moving through the network.
+  - id: i3
+    text: 08:16, being read and changed
+    accept:
+    - use
+    why: It is readable in the memory.
+  - id: i4
+    text: 23:00, stored in the archive
+    accept:
+    - rest
+    why: It is stored again.
+- kind: match
+  id: method
+  title: Which method fits the purpose?
+  instructions: Assign the best method.
+  guided: Does somebody have to be able to get the original back?
+  hint: A trainee never needs real names.
+  points: 6
+  options:
+  - id: tls
+    label: TLS
+  - id: field
+    label: Encryption with a separate key
+  - id: mask
+    label: Masking
+  - id: tok
+    label: Tokenization
+  - id: hash
+    label: Hashing
+  - id: lock
+    label: Screen lock and few rights
+  items:
+  - id: i1
+    text: '08:15: nobody may read along on the Wi-Fi'
+    accept:
+    - tls
+    why: It protects the way.
+  - id: i2
+    text: '08:16: a visitor looks at the unattended tablet'
+    accept:
+    - lock
+    why: Encryption does not help while it is open.
+  - id: i3
+    text: '12:00: realistic but false names'
+    accept:
+    - mask
+    why: No way back is needed.
+  - id: i4
+    text: '17:00: the clinic wants to charge again later without storing the card number'
+    accept:
+    - tok
+    why: The token replaces the number, and the service keeps the real one.
+  - id: i5
+    text: '23:00: the archive is at a service provider who may not read it'
+    accept:
+    - field
+    why: He has the data, but not the key.
+  - id: i6
+    text: Prove in five years that the file was not changed
+    accept:
+    - hash
+    why: A separately kept value shows every change.
+- kind: select
+  id: law
+  title: The archive is to be moved to a provider abroad
+  instructions: Select the TWO questions that have to be answered first.
+  guided: The place of storage is one thing, and the law another.
+  hint: Who could demand access?
+  points: 2
+  choose: 2
+  options:
+  - id: o1
+    text: Which law applies to the data and to the provider?
+    correct: true
+    why: Data sovereignty depends on both.
+  - id: o2
+    text: May health data leave the country at all?
+    correct: true
+    why: Laws and contracts can forbid it.
+  - id: o3
+    text: What is the weather like there?
+    correct: false
+    why: It is unimportant for this decision.
+  - id: o4
+    text: How many languages does the support speak?
+    correct: false
+    why: Pleasant, but not decisive.
+solution: |
+  | Time | State | Protection |
+  |---|---|---|
+  | 08:10 | At rest | Encryption |
+  | 08:15 | In transit | TLS |
+  | 08:16 | In use | Lock, few rights |
+  | 23:00 | At rest | Encryption with the clinic's own key |
+
+  **In use is the weak moment:** no encryption helps if the tablet lies open on the table. So technology and habit belong together.
+mistakes:
+- Relying on disk encryption while the system is running
+- Using real data for trainees
+- Confusing masking with tokenization
+lessons:
+- 3.3-protecting-data
+- 3.3-data-types-and-classifications

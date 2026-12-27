@@ -1,0 +1,132 @@
+id: pbq-4.4-read-the-console
+kind: pbq
+objective: '4.4'
+title: Read the console of a night shift
+topics:
+- 4.4/activities/alerting
+- 4.4/activities/log-aggregation
+- 4.4/activities/alert-response-and-remediation-validation
+- 4.4/activities/alert-response-and-remediation-validation/quarantine
+- 4.4/tools/security-information-and-event-management
+- 4.4/tools/netflow
+- 4.4/tools/antivirus
+difficulty: 4
+minutes: 12
+goals:
+- Connect alerts into one story
+- Choose the first reaction
+scenario: |
+  It is 03:20 at **Tidewater Freight**. The central console shows six alerts of the last 40 minutes. Not all of them belong together.
+evidence:
+- type: log
+  title: Alerts
+  body: |
+    02:41  VPN       user=p.lang   login ok   from 203.0.113.50 (never seen before)
+    02:44  AD        user=p.lang   added to group "Backup Operators" by p.lang
+    02:52  UPS       battery test  ok
+    02:58  NetFlow   10.4.0.23 -> 10.4.0.0/16   port 445   3,900 destinations
+    03:05  AV        FS-02   service stopped by user p.lang
+    03:11  Printer   3rd floor   paper empty
+tasks:
+- kind: match
+  id: belong
+  title: Which alerts belong to the attack?
+  instructions: Assign each alert.
+  guided: Look for the same user, and for an order that makes sense.
+  hint: A battery test at night is planned.
+  points: 6
+  options:
+  - id: 'yes'
+    label: Part of the attack
+  - id: 'no'
+    label: Unrelated
+  items:
+  - id: i1
+    text: VPN login from an unknown address
+    accept:
+    - 'yes'
+    why: The beginning.
+  - id: i2
+    text: Added to "Backup Operators"
+    accept:
+    - 'yes'
+    why: Extending his own rights.
+  - id: i3
+    text: Battery test
+    accept:
+    - 'no'
+    why: Routine.
+  - id: i4
+    text: 3,900 destinations on port 445
+    accept:
+    - 'yes'
+    why: Looking for file shares.
+  - id: i5
+    text: Antivirus stopped on FS-02
+    accept:
+    - 'yes'
+    why: Preparation for the next step.
+  - id: i6
+    text: Paper empty
+    accept:
+    - 'no'
+    why: Annoying, but harmless.
+- kind: order
+  id: react
+  title: What do you do now?
+  instructions: Put the reactions in the best order.
+  guided: First throw him out, then protect the target, then find out the extent.
+  hint: He is using one account.
+  points: 5
+  items:
+  - id: s1
+    text: Block the account p.lang and end its VPN session
+    why: The way in is closed.
+  - id: s2
+    text: Isolate FS-02 and 10.4.0.23 from the network
+    why: The next step was probably encryption.
+  - id: s3
+    text: Search for further actions of p.lang and the address 203.0.113.50
+    why: What else did he touch?
+  - id: s4
+    text: Call p.lang by telephone
+    why: Clarify how the password was lost.
+  - id: s5
+    text: Check whether backups are intact and out of reach
+    why: Members of this group can reach backups.
+- kind: select
+  id: rule
+  title: Which rule would have alerted earliest?
+  instructions: Select the ONE best rule.
+  guided: Which event came first and is rare in normal operation?
+  hint: Port 445 came 17 minutes later.
+  points: 1
+  choose: 1
+  options:
+  - id: o1
+    text: VPN login at night from a new address, followed by a change of rights
+    correct: true
+    why: It would have alerted at 02:44.
+  - id: o2
+    text: More than 10,000 destinations on port 445
+    correct: false
+    why: 3,900 would not have reached this limit.
+  - id: o3
+    text: Paper empty on the third floor
+    correct: false
+    why: It has nothing to do with it.
+  - id: o4
+    text: Any successful login
+    correct: false
+    why: It would alert thousands of times a day.
+solution: |
+  **The story:** a stolen account logs in from outside (02:41), gives itself more rights (02:44), looks for file servers (02:58) and switches off the protection on one of them (03:05). What usually comes next is encryption.
+
+  **The number of minutes counts:** from the first sign to the present, 39 minutes have passed. With a rule that connects "new address" and "change of rights", it would have been 3.
+mistakes:
+- Handling each alert on its own
+- Calling the user before the account is blocked
+- Restarting the antivirus and regarding the case as closed
+lessons:
+- 4.4-alerts-and-siem
+- 4.4-monitoring-tools

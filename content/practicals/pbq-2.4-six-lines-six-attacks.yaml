@@ -1,0 +1,182 @@
+id: pbq-2.4-six-lines-six-attacks
+kind: pbq
+objective: '2.4'
+title: Six log lines, six attacks
+topics:
+- 2.4/application-attacks
+- 2.4/application-attacks/injection
+- 2.4/application-attacks/directory-traversal
+- 2.4/application-attacks/forgery
+- 2.4/application-attacks/buffer-overflow
+- 2.4/password-attacks/spraying
+- 2.4/password-attacks/brute-force
+- 2.4/network-attacks/credential-replay
+difficulty: 4
+minutes: 12
+goals:
+- Recognize attacks by their traces
+- Assign the correction that acts at the cause
+scenario: |
+  The team of **Goldfinch Tickets** has collected six conspicuous places from different logs. For each one, you name the attack and the best correction.
+evidence:
+- type: log
+  title: Collected lines
+  body: |
+    1  GET /find?q=x' UNION SELECT card,exp FROM pay--        200  88 KB
+    2  GET /img?f=../../../../etc/shadow                      200   1 KB
+    3  POST /name  "AAAAAAAA..." (9,000 characters)           service crashed
+    4  21:00-21:59  1 failed login each for 2,900 accounts    password "Tickets2027"
+    5  21:14-21:16  4,100 failed logins for account "admin"
+    6  POST /email/change  referer: free-prizes.example       200  user was logged in
+tasks:
+- kind: match
+  id: attack
+  title: Name the attack
+  instructions: Assign the attack to each line.
+  guided: 'What is unusual: the input, the path, the length, the distribution, the origin?'
+  hint: Lines 4 and 5 differ in how attempts are distributed.
+  points: 6
+  options:
+  - id: sqli
+    label: SQL injection
+  - id: trav
+    label: Directory traversal
+  - id: bof
+    label: Buffer overflow
+  - id: spray
+    label: Password spraying
+  - id: brute
+    label: Brute force
+  - id: csrf
+    label: Request forgery (CSRF)
+  - id: xss
+    label: Cross-site scripting
+  items:
+  - id: i1
+    text: Line 1
+    accept:
+    - sqli
+    why: UNION SELECT belongs to a database.
+  - id: i2
+    text: Line 2
+    accept:
+    - trav
+    why: Climbing up through folders with ../
+  - id: i3
+    text: Line 3
+    accept:
+    - bof
+    why: Input that is far too long leads to a crash.
+  - id: i4
+    text: Line 4
+    accept:
+    - spray
+    why: One password, many accounts.
+  - id: i5
+    text: Line 5
+    accept:
+    - brute
+    why: One account, many passwords.
+  - id: i6
+    text: Line 6
+    accept:
+    - csrf
+    why: A foreign page triggers an action of a logged-in user.
+- kind: match
+  id: fix
+  title: Choose the correction at the cause
+  instructions: Assign the best correction.
+  guided: Treat the cause in the program or in the login, and not only the address of the attacker.
+  hint: Two of them concern logins.
+  points: 6
+  options:
+  - id: param
+    label: Parameterized queries
+  - id: list
+    label: Accept only names from a fixed list
+  - id: len
+    label: Check the length, and use memory protection
+  - id: common
+    label: Reject common passwords, and demand a second factor
+  - id: lock
+    label: Limit attempts per account
+  - id: token
+    label: One-time token in each form
+  items:
+  - id: i1
+    text: Line 1
+    accept:
+    - param
+    why: Input then remains data.
+  - id: i2
+    text: Line 2
+    accept:
+    - list
+    why: The input no longer becomes a path.
+  - id: i3
+    text: Line 3
+    accept:
+    - len
+    why: The excess never reaches the memory behind it.
+  - id: i4
+    text: Line 4
+    accept:
+    - common
+    why: The guessed password does not exist, or is not enough.
+  - id: i5
+    text: Line 5
+    accept:
+    - lock
+    - common
+    why: Attempts per account are what stands out here. A second factor helps as well.
+  - id: i6
+    text: Line 6
+    accept:
+    - token
+    why: The foreign page does not know it.
+- kind: select
+  id: success
+  title: Which lines were probably successful?
+  instructions: Select the THREE lines that have to be examined first.
+  guided: Look at the status and the size of the answer.
+  hint: A failed login is not a success.
+  points: 3
+  choose: 3
+  options:
+  - id: o1
+    text: Line 1
+    correct: true
+    why: 88 KB is much for a search. Card data may have left.
+  - id: o2
+    text: Line 2
+    correct: true
+    why: The file with password hashes was delivered with 200.
+  - id: o3
+    text: Line 6
+    correct: true
+    why: The change was accepted, and the user probably knows nothing about it.
+  - id: o4
+    text: Line 4
+    correct: false
+    why: Only failed attempts were recorded.
+  - id: o5
+    text: Line 5
+    correct: false
+    why: Only failed attempts were recorded.
+solution: |
+  | Line | Attack | Correction |
+  |---|---|---|
+  | 1 | SQL injection | Parameterized queries |
+  | 2 | Directory traversal | List of permitted names |
+  | 3 | Buffer overflow | Length, memory protection |
+  | 4 | Spraying | Common passwords rejected, second factor |
+  | 5 | Brute force | Limit per account |
+  | 6 | CSRF | One-time token |
+
+  **Status 200 is the word that hurts.** Begin with 1 and 2: both have probably delivered data. After line 2, all system passwords have to be changed.
+mistakes:
+- Regarding line 4 as harmless, because each account has only one failure
+- Blocking only the addresses
+- Overlooking the status 200
+lessons:
+- 2.4-application-crypto-and-password-attacks

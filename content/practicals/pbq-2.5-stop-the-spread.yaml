@@ -1,0 +1,166 @@
+id: pbq-2.5-stop-the-spread
+kind: pbq
+objective: '2.5'
+title: Stop the spread in a network
+topics:
+- 2.5/segmentation
+- 2.5/isolation
+- 2.5/access-control
+- 2.5/access-control/access-control-list
+- 2.5/application-allow-list
+- 2.5/least-privilege
+- 2.5/patching
+- 2.5/monitoring
+- 2.5/decommissioning
+- 2.5/configuration-enforcement
+- 2.5/hardening-techniques/host-based-firewall
+difficulty: 4
+minutes: 11
+goals:
+- Assign mitigation techniques to a way of attack
+- Choose between segmentation and isolation
+scenario: |
+  At **Ravenwood Ceramics**, malware spread in four steps. For each step, you look for the technique that would have stopped it.
+evidence:
+- type: log
+  title: The way of the attack
+  body: |
+    Step 1  A user starts "invoice.exe" from the Downloads folder
+    Step 2  The malware uses the user's administrator rights to read passwords
+    Step 3  It reaches 40 other clients through port 445
+    Step 4  It reaches the kiln controller, because "everything may talk to everything"
+tasks:
+- kind: match
+  id: stop
+  title: What would have stopped it?
+  instructions: Assign the technique that acts most directly.
+  guided: 'At which place is the step taken: on the computer, at the rights, between clients, between networks?'
+  hint: Clients do not have to talk to each other.
+  points: 4
+  options:
+  - id: allow
+    label: Application allow list
+  - id: priv
+    label: Least privilege
+  - id: hostfw
+    label: Host-based firewall on the clients
+  - id: seg
+    label: Segmentation
+  - id: dec
+    label: Decommissioning
+  items:
+  - id: i1
+    text: Step 1
+    accept:
+    - allow
+    why: An unknown program from this folder does not start.
+  - id: i2
+    text: Step 2
+    accept:
+    - priv
+    why: Without administrator rights, it does not get to the passwords.
+  - id: i3
+    text: Step 3
+    accept:
+    - hostfw
+    why: Clients reject connections from other clients.
+  - id: i4
+    text: Step 4
+    accept:
+    - seg
+    why: The kiln controller is reachable only from one computer.
+- kind: match
+  id: which
+  title: Segmentation or isolation?
+  instructions: Decide for each system.
+  guided: Does it need any connection at all?
+  hint: One system is needed for an examination only.
+  points: 4
+  options:
+  - id: seg
+    label: Segmentation, with narrow rules
+  - id: iso
+    label: Isolation, no connection
+  - id: 'off'
+    label: Decommissioning
+  items:
+  - id: i1
+    text: Kiln controller that receives orders from one computer
+    accept:
+    - seg
+    why: It needs exactly one connection.
+  - id: i2
+    text: Infected laptop that is to be examined
+    accept:
+    - iso
+    why: No connection, but it stays switched on.
+  - id: i3
+    text: Old order server that nobody has used since 2021
+    accept:
+    - 'off'
+    why: What is not there cannot be attacked.
+  - id: i4
+    text: Cash registers that send to the payment service
+    accept:
+    - seg
+    why: One destination, one port.
+- kind: table
+  id: acl
+  title: Write the rule for the kiln controller
+  instructions: Complete the two rules.
+  guided: First the permission, and then the denial.
+  hint: The computer for the orders has the address 10.7.1.5.
+  points: 4
+  rowHeader: Rule
+  columns:
+  - id: src
+    label: Source
+    options:
+    - id: one
+      label: 10.7.1.5
+    - id: cli
+      label: 10.7.0.0/16
+    - id: any
+      label: any
+  - id: act
+    label: Action
+    options:
+    - id: allow
+      label: Allow
+    - id: deny
+      label: Deny and log
+  rows:
+  - id: r1
+    label: First rule to the controller
+    accept:
+      src:
+      - one
+      act:
+      - allow
+    why: Exactly one computer is permitted.
+  - id: r2
+    label: Last rule to the controller
+    accept:
+      src:
+      - any
+      act:
+      - deny
+    why: Everything else ends here, and is recorded.
+solution: |
+  | Step | Technique |
+  |---|---|
+  | 1 | Allow list |
+  | 2 | Least privilege |
+  | 3 | Host-based firewall |
+  | 4 | Segmentation |
+
+  **Each of the four would have stopped the attack at a different place.** This is what defense in depth means: one of them may fail.
+
+  The log in the last rule shows in future who is trying to reach the controller. This is monitoring for free.
+mistakes:
+- Isolating the kiln controller, so that production stops
+- Relying on a single technique
+- Forgetting the denial at the end
+lessons:
+- 2.5-limit-and-separate
+- 2.5-maintain-and-harden

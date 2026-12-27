@@ -1,0 +1,174 @@
+id: pbq-3.1-which-model-fits
+kind: pbq
+objective: '3.1'
+title: Choose the model, and name its risk
+topics:
+- 3.1/architecture-and-infrastructure-concepts/cloud
+- 3.1/architecture-and-infrastructure-concepts/cloud/hybrid-considerations
+- 3.1/architecture-and-infrastructure-concepts/serverless
+- 3.1/architecture-and-infrastructure-concepts/containerization
+- 3.1/architecture-and-infrastructure-concepts/virtualization
+- 3.1/architecture-and-infrastructure-concepts/on-premises
+- 3.1/architecture-and-infrastructure-concepts/infrastructure-as-code
+- 3.1/architecture-and-infrastructure-concepts/industrial-control-systems-supervisory-control-and-data-acquisition
+- 3.1/considerations
+- 3.1/considerations/scalability
+- 3.1/considerations/inability-to-patch
+difficulty: 3
+minutes: 10
+goals:
+- Assign architecture models to needs
+- Name the typical risk of each model
+scenario: |
+  Five projects at **Alder Falls Utilities**. For each one, you choose the model and name what has to be watched.
+evidence:
+- type: table
+  title: Projects
+  columns:
+  - No.
+  - Need
+  rows:
+  - - P1
+    - A small function that converts a file twice a day. Nobody wants to look after a server
+  - - P2
+    - The same application has to run identically on 30 computers, and start in seconds
+  - - P3
+    - Pumps are controlled and monitored over 200 miles
+  - - P4
+    - Meter data must remain in the building by law, but the evaluation needs a lot of computing power now and then
+  - - P5
+    - 25 old servers, each used at 5%, are to become 2 machines
+tasks:
+- kind: match
+  id: model
+  title: Which model fits?
+  instructions: Assign the model.
+  guided: Look for the decisive word in each need.
+  hint: P4 needs two things at once.
+  points: 5
+  options:
+  - id: less
+    label: Serverless
+  - id: cont
+    label: Containers
+  - id: scada
+    label: SCADA
+  - id: hyb
+    label: Hybrid cloud
+  - id: virt
+    label: Virtualization
+  - id: micro
+    label: Microservices
+  items:
+  - id: i1
+    text: P1
+    accept:
+    - less
+    why: No server to look after, and payment per call.
+  - id: i2
+    text: P2
+    accept:
+    - cont
+    why: Same image, quick start.
+  - id: i3
+    text: P3
+    accept:
+    - scada
+    why: Central monitoring and control over a wide area.
+  - id: i4
+    text: P4
+    accept:
+    - hyb
+    why: Data stays, and computing power comes from the cloud.
+  - id: i5
+    text: P5
+    accept:
+    - virt
+    why: Several systems share one machine.
+- kind: match
+  id: risk
+  title: What has to be watched?
+  instructions: Assign the typical risk.
+  guided: What connects or carries everything?
+  hint: An old image contains old gaps.
+  points: 5
+  options:
+  - id: role
+    label: Too many rights for the function
+  - id: image
+    label: Outdated or foreign images
+  - id: cmd
+    label: Unauthorized control commands, updates only rarely possible
+  - id: link
+    label: The connection between building and cloud
+  - id: host
+    label: Whoever controls the host controls everything
+  items:
+  - id: i1
+    text: P1
+    accept:
+    - role
+    why: The function needs only its two files.
+  - id: i2
+    text: P2
+    accept:
+    - image
+    why: A gap in the image exists 30 times.
+  - id: i3
+    text: P3
+    accept:
+    - cmd
+    why: People and plants can be harmed.
+  - id: i4
+    text: P4
+    accept:
+    - link
+    why: Malware and data pass exactly there.
+  - id: i5
+    text: P5
+    accept:
+    - host
+    why: One hypervisor carries 12 or 13 servers.
+- kind: select
+  id: iac
+  title: The infrastructure is to be described as code
+  instructions: Select the TWO rules that must apply.
+  guided: One mistake is repeated many times.
+  hint: What does not belong in a file that many people read?
+  points: 2
+  choose: 2
+  options:
+  - id: o1
+    text: A second person checks every change
+    correct: true
+    why: A wrong line is carried out 30 times.
+  - id: o2
+    text: Passwords and keys do not stand in the files
+    correct: true
+    why: Everybody who can read the repository would have them.
+  - id: o3
+    text: Changes are made by hand on the servers afterwards
+    correct: false
+    why: Then the description and reality differ.
+  - id: o4
+    text: Only one person may know where the files are
+    correct: false
+    why: This would be a single point of failure.
+solution: |
+  | Project | Model | Risk |
+  |---|---|---|
+  | P1 | Serverless | Rights |
+  | P2 | Containers | Images |
+  | P3 | SCADA | Commands, patches |
+  | P4 | Hybrid | Connection |
+  | P5 | Virtualization | Host |
+
+  **There is no model without a risk.** The risk only moves to a different place: from the server to the rights, from the machine to the host. Whoever knows the place can protect it.
+mistakes:
+- Choosing serverless in the belief that security is then the provider's task alone
+- Treating a SCADA network like an office network
+- Forgetting the connection in a hybrid solution
+lessons:
+- 3.1-choosing-an-architecture
+- 3.1-cloud-and-deployment-models
+- 3.1-networks-and-special-systems

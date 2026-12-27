@@ -1,0 +1,165 @@
+id: pbq-2.2-map-the-vectors
+kind: pbq
+objective: '2.2'
+title: Map the ways into a company
+topics:
+- 2.2/vulnerable-software
+- 2.2/vulnerable-software/client-based-vs-agentless
+- 2.2/unsupported-systems-and-applications
+- 2.2/unsecure-networks
+- 2.2/unsecure-networks/wireless
+- 2.2/unsecure-networks/wired
+- 2.2/open-service-ports
+- 2.2/default-credentials
+- 2.2/supply-chain
+- 2.2/supply-chain/managed-service-providers
+- 2.2/removable-device
+difficulty: 3
+minutes: 10
+goals:
+- Assign observations to threat vectors
+- Choose the measure with the greatest effect
+scenario: |
+  A tour of **Otter Creek Marina**. You write down what you see, and assign it.
+evidence:
+- type: table
+  title: Observations
+  columns:
+  - No.
+  - Observation
+  rows:
+  - - '1'
+    - The registration computer runs Windows 7
+  - - '2'
+    - A socket on the jetty leads into the office network
+  - - '3'
+    - The camera recorder accepts admin / admin
+  - - '4'
+    - Port 3389 of the accounting computer is reachable from the internet
+  - - '5'
+    - An IT service provider has constant access with one shared account
+  - - '6'
+    - Guests hand in photos on their own USB sticks at the registration
+  - - '7'
+    - The guest Wi-Fi uses WEP and shares the network with the cash register
+tasks:
+- kind: match
+  id: vector
+  title: Which vector?
+  instructions: Assign the vector to each observation.
+  guided: How could somebody get in here?
+  hint: Number 2 is about a cable, and number 7 about radio.
+  points: 7
+  options:
+  - id: eol
+    label: Unsupported system
+  - id: wired
+    label: Unsecure wired network
+  - id: def
+    label: Default credentials
+  - id: port
+    label: Open service port
+  - id: msp
+    label: Managed service provider
+  - id: usb
+    label: Removable device
+  - id: wifi
+    label: Unsecure wireless network
+  items:
+  - id: i1
+    text: '1'
+    accept:
+    - eol
+    why: There are no more updates.
+  - id: i2
+    text: '2'
+    accept:
+    - wired
+    why: Anybody can plug in a device.
+  - id: i3
+    text: '3'
+    accept:
+    - def
+    why: The password is in every manual.
+  - id: i4
+    text: '4'
+    accept:
+    - port
+    why: The whole world can try to log in.
+  - id: i5
+    text: '5'
+    accept:
+    - msp
+    why: Whoever takes over the provider is inside.
+  - id: i6
+    text: '6'
+    accept:
+    - usb
+    why: Foreign devices reach the computer every day.
+  - id: i7
+    text: '7'
+    accept:
+    - wifi
+    why: WEP is broken within minutes.
+- kind: order
+  id: first
+  title: What do you do first?
+  instructions: 'Put four measures in order: great effect and little effort first.'
+  guided: What takes five minutes and closes a door to the entire internet?
+  hint: Buying a new computer takes longest.
+  points: 4
+  items:
+  - id: s1
+    text: Close port 3389 from outside
+    why: Five minutes, and nobody from the internet reaches it any more.
+  - id: s2
+    text: Change the password of the recorder
+    why: Two minutes, but reachable only from inside.
+  - id: s3
+    text: Separate the guest Wi-Fi from the cash register, with WPA3
+    why: Half a day.
+  - id: s4
+    text: Replace the registration computer
+    why: Ordering and setting up takes weeks. Until then, separate it.
+- kind: select
+  id: msp
+  title: What is demanded of the service provider?
+  instructions: Select the THREE sensible requirements.
+  guided: Who was it, when, and how do we stop it?
+  hint: One proposal would make things worse.
+  points: 3
+  choose: 3
+  options:
+  - id: o1
+    text: A personal account for each technician
+    correct: true
+    why: Then it is clear who did what.
+  - id: o2
+    text: A second factor
+    correct: true
+    why: A stolen password is not enough.
+  - id: o3
+    text: Access only after approval, limited in time
+    correct: true
+    why: Constant access is not necessary.
+  - id: o4
+    text: One longer password for all technicians
+    correct: false
+    why: It would still be shared.
+  - id: o5
+    text: Administrator rights on all computers as a precaution
+    correct: false
+    why: More rights enlarge the damage.
+solution: |
+  **Order:** port 3389, recorder password, guest Wi-Fi, registration computer.
+
+  What is reachable from the whole internet comes before what somebody on the spot has to try. And a measure that takes five minutes should never wait for one that takes three weeks.
+
+  For the USB sticks at the registration, a small separate computer without a network connection is sufficient.
+mistakes:
+- Beginning with the most expensive measure
+- Regarding the service provider as harmless because he is friendly
+- Confusing default credentials with weak passwords
+lessons:
+- 2.2-technical-vectors
+- 2.2-message-and-file-vectors

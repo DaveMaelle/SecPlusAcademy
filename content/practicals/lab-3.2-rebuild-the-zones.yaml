@@ -1,0 +1,251 @@
+id: lab-3.2-rebuild-the-zones
+kind: lab
+objective: '3.2'
+title: Rebuild the zones of a company network
+topics:
+- 3.2/infrastructure-considerations
+- 3.2/infrastructure-considerations/device-placement
+- 3.2/infrastructure-considerations/security-zones
+- 3.2/infrastructure-considerations/attack-surface
+- 3.2/infrastructure-considerations/failure-modes
+- 3.2/infrastructure-considerations/device-attribute/inline-vs-tap-monitor
+- 3.2/infrastructure-considerations/network-appliances/jump-server
+- 3.2/infrastructure-considerations/network-appliances/sensors
+- 3.2/infrastructure-considerations/port-security/802-1x
+- 3.2/infrastructure-considerations/firewall-types/web-application-firewall
+difficulty: 4
+minutes: 26
+goals:
+- Assign systems to security zones
+- Choose permitted connections and devices
+- Decide failure modes
+scenario: |
+  **Dovetail Instruments** builds violins and sells them online. So far, everything is in one flat network 10.0.0.0/16. After an incident, you design four zones.
+evidence:
+- type: table
+  title: Systems
+  columns:
+  - System
+  - Description
+  rows:
+  - - Web shop
+    - Customers from the whole world
+  - - Order database
+    - Contains addresses and orders
+  - - Clients
+    - 35 employees
+  - - CNC mill
+    - Controlled by a computer from 2011
+  - - Guest Wi-Fi
+    - Music students in the showroom
+  - - Printer
+    - Used by clients only
+tasks:
+- kind: match
+  id: zone
+  title: Assign the zones
+  instructions: Assign each system to a zone.
+  guided: Who has to reach it, and how much do you trust it?
+  hint: The mill gets a zone of its own.
+  points: 6
+  options:
+  - id: dmz
+    label: Screened subnet
+  - id: srv
+    label: Internal servers
+  - id: cli
+    label: Clients
+  - id: ot
+    label: Production
+  - id: gst
+    label: Guests
+  items:
+  - id: i1
+    text: Web shop
+    accept:
+    - dmz
+    why: Reachable from the internet, and separated from the inside.
+  - id: i2
+    text: Order database
+    accept:
+    - srv
+    why: Never reachable directly from outside.
+  - id: i3
+    text: Clients
+    accept:
+    - cli
+    why: The employees' computers.
+  - id: i4
+    text: CNC mill
+    accept:
+    - ot
+    why: Old, not protectable itself, and important.
+  - id: i5
+    text: Guest Wi-Fi
+    accept:
+    - gst
+    why: Only to the internet.
+  - id: i6
+    text: Printer
+    accept:
+    - cli
+    - srv
+    why: Both are defensible. What matters is that guests do not reach it.
+- kind: table
+  id: flow
+  title: Permit or deny?
+  instructions: Decide about each connection.
+  guided: Is there a business reason? And who starts it?
+  hint: 'Permitting always means: only the necessary port.'
+  points: 6
+  rowHeader: Connection
+  columns:
+  - id: act
+    label: Decision
+    options:
+    - id: allow
+      label: Permit, one port
+    - id: deny
+      label: Deny
+  rows:
+  - id: r1
+    label: Internet to web shop
+    accept:
+      act:
+      - allow
+    why: '443.'
+  - id: r2
+    label: Web shop to order database
+    accept:
+      act:
+      - allow
+    why: Only the port of the database.
+  - id: r3
+    label: Order database to internet
+    accept:
+      act:
+      - deny
+    why: Updates come from an internal server.
+  - id: r4
+    label: Clients to CNC mill
+    accept:
+      act:
+      - deny
+    why: Drawings go through one single computer.
+  - id: r5
+    label: Drawing computer to CNC mill
+    accept:
+      act:
+      - allow
+    why: The one exception.
+  - id: r6
+    label: Guests to clients
+    accept:
+      act:
+      - deny
+    why: There is no reason.
+- kind: match
+  id: device
+  title: Place the devices
+  instructions: Choose the best place.
+  guided: What should this device see or stop?
+  hint: A sensor that must not disturb anything receives a copy.
+  points: 4
+  options:
+  - id: front
+    label: In front of the web shop
+  - id: tapot
+    label: At a tap of the production zone
+  - id: adm
+    label: Between administrators and servers
+  - id: edge
+    label: At the ports of the clients
+  - id: roof
+    label: On the roof
+  items:
+  - id: i1
+    text: Web application firewall
+    accept:
+    - front
+    why: It examines visitors' requests.
+  - id: i2
+    text: Sensor for the mill, which must not cause a failure
+    accept:
+    - tapot
+    why: It listens only.
+  - id: i3
+    text: Jump server
+    accept:
+    - adm
+    why: The only way for administration.
+  - id: i4
+    text: 802.1X
+    accept:
+    - edge
+    why: Checks devices before they get in.
+- kind: match
+  id: fail
+  title: What happens in case of a failure?
+  instructions: Choose the behavior.
+  guided: 'What is worse: a standstill or a gap?'
+  hint: People come first.
+  points: 3
+  options:
+  - id: open
+    label: Fail open
+  - id: closed
+    label: Fail closed
+  items:
+  - id: i1
+    text: Firewall in front of the order database
+    accept:
+    - closed
+    why: Better no orders for an hour than open customer data.
+  - id: i2
+    text: Electric lock of the emergency exit
+    accept:
+    - open
+    why: People have to get out.
+  - id: i3
+    text: Filter in front of the telephone system with the emergency number
+    accept:
+    - open
+    why: Emergency calls must be possible.
+- kind: select
+  id: first
+  title: Which step comes first?
+  instructions: Select the ONE best first step for the change from the flat network.
+  guided: What do you have to know before you deny something?
+  hint: Blocking blindly stops production.
+  points: 1
+  choose: 1
+  options:
+  - id: o1
+    text: Record for two weeks who really talks to whom
+    correct: true
+    why: Only then do you know the necessary connections.
+  - id: o2
+    text: Deny everything on Monday morning
+    correct: false
+    why: Nobody would be able to work, and nobody would know why.
+  - id: o3
+    text: First buy new cables
+    correct: false
+    why: Zones are separated logically here.
+  - id: o4
+    text: Begin with the guests' favorite music
+    correct: false
+    why: It does not help.
+solution: |
+  **Zones:** screened subnet (shop), internal servers (database), clients, production (mill), guests.
+
+  **Permitted:** internet → shop (443), shop → database, drawing computer → mill. Everything else is denied and logged.
+
+  **The way there:** record, make rules, first only *log* what would be denied, look at the list with the departments, and then switch on zone by zone, beginning with the guests. They are the easiest, and have the least connection to the rest.
+mistakes:
+- Letting the web shop into the internal network "because of the database"
+- Placing the sensor in line with the mill
+- Denying first and asking afterwards
+lessons:
+- 3.2-placement-and-failure
+- 3.2-appliances-and-firewalls

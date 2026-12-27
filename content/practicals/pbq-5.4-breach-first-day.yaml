@@ -1,0 +1,154 @@
+id: pbq-5.4-breach-first-day
+kind: pbq
+objective: '5.4'
+title: The first day after a data breach
+topics:
+- 5.4/compliance-reporting
+- 5.4/compliance-reporting/external
+- 5.4/compliance-reporting/internal
+- 5.4/privacy
+- 5.4/privacy/controller-vs-processor
+- 5.4/privacy/data-subject
+- 5.4/privacy/legal-implications
+- 5.4/privacy/data-inventory-and-retention
+- 5.4/consequences-of-non-compliance
+- 5.4/consequences-of-non-compliance/fines
+- 5.4/consequences-of-non-compliance/reputational-damage
+- 5.4/consequences-of-non-compliance/contractual-impacts
+difficulty: 4
+minutes: 11
+goals:
+- Assign roles after a breach
+- Decide what is reported to whom
+scenario: |
+  **Sandpiper Fitness** stores its members' data with the service provider **Mossgate Cloud**. On Tuesday at 10:00, Mossgate notices that a database copy was publicly accessible. Among the members are 300 people from Ireland.
+evidence:
+- type: log
+  title: Course of events
+  body: |
+    Tue 10:00  Mossgate notices the open copy, closes it
+    Tue 10:20  log: 2 downloads from unknown addresses, last Friday
+    Tue 11:00  "Should we tell Sandpiper, or first examine it for a week?"
+- type: table
+  title: Content of the copy
+  columns:
+  - Field
+  - Still needed?
+  rows:
+  - - Name, email
+    - 'Yes'
+  - - Health notes
+    - Yes, for the trainer
+  - - Bank details of members who left in 2017
+    - 'No'
+tasks:
+- kind: match
+  id: role
+  title: Who is who?
+  instructions: Assign the role.
+  guided: Who decides why the data is stored? Whom is it about?
+  hint: A service provider acts on instructions.
+  points: 4
+  options:
+  - id: con
+    label: Controller
+  - id: pro
+    label: Processor
+  - id: sub
+    label: Data subject
+  - id: reg
+    label: Supervisory authority
+  items:
+  - id: i1
+    text: Sandpiper Fitness
+    accept:
+    - con
+    why: It decides on purpose and means.
+  - id: i2
+    text: Mossgate Cloud
+    accept:
+    - pro
+    why: It stores on behalf of Sandpiper.
+  - id: i3
+    text: Aoife, a member from Galway
+    accept:
+    - sub
+    why: The data is about her.
+  - id: i4
+    text: The Irish data protection authority
+    accept:
+    - reg
+    why: It supervises.
+- kind: order
+  id: first
+  title: What happens in which order?
+  instructions: Put the steps in order.
+  guided: First the processor to the controller, then the controller to the authority.
+  hint: Under the GDPR, the controller has 72 hours after becoming aware of it.
+  points: 5
+  items:
+  - id: s1
+    text: Mossgate informs Sandpiper without delay
+    why: Examining for a week first would be wrong.
+  - id: s2
+    text: Sandpiper clarifies which data and people are affected
+    why: Without this, no report can be written.
+  - id: s3
+    text: Sandpiper reports to the authority within 72 hours, if necessary with details to follow later
+    why: The period does not wait for the final report.
+  - id: s4
+    text: Sandpiper informs the affected members in clear words
+    why: Because of health data, the risk for them is high.
+  - id: s5
+    text: Both remove the cause, and check other copies
+    why: So that it does not happen again.
+- kind: match
+  id: follow
+  title: Which consequence is it?
+  instructions: Assign the consequence.
+  guided: Money to the state, money from a contract, or trust?
+  hint: One of them could have been avoided by deleting.
+  points: 4
+  options:
+  - id: fine
+    label: Fine
+  - id: con
+    label: Contractual impact
+  - id: rep
+    label: Reputational damage
+  - id: inv
+    label: Missing data inventory and retention
+  items:
+  - id: i1
+    text: A company cancels its framework agreement for 200 employees
+    accept:
+    - con
+    why: The contract contained a clause about it.
+  - id: i2
+    text: The authority demands an amount of money
+    accept:
+    - fine
+    why: State penalty.
+  - id: i3
+    text: 400 members resign after a newspaper report
+    accept:
+    - rep
+    why: Lost trust.
+  - id: i4
+    text: Bank details from 2017 were still there
+    accept:
+    - inv
+    why: Nobody knew about them, and nobody deleted them.
+solution: |
+  **Roles:** Sandpiper is the controller, Mossgate the processor.
+
+  **The sentence at 11:00 is the most dangerous one.** The processor has to inform the controller *without undue delay*. Whoever examines first takes away the controller's time.
+
+  **The bank details from 2017** make the case bigger than necessary. What had been deleted according to plan would not have been stolen. This is a sketch for learning and no legal advice: in a real case, the legal department decides.
+mistakes:
+- Regarding the service provider as responsible for reporting to the authority
+- Waiting for the final report
+- Forgetting the people affected
+lessons:
+- 5.4-compliance
+- 5.4-privacy

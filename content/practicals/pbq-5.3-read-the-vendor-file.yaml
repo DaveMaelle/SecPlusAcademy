@@ -1,0 +1,177 @@
+id: pbq-5.3-read-the-vendor-file
+kind: pbq
+objective: '5.3'
+title: Read a vendor's file
+topics:
+- 5.3/vendor-assessment
+- 5.3/vendor-assessment/independent-assessments
+- 5.3/vendor-assessment/evidence-of-internal-audits
+- 5.3/vendor-assessment/penetration-testing
+- 5.3/vendor-assessment/right-to-audit-clause
+- 5.3/vendor-assessment/supply-chain-analysis
+- 5.3/vendor-selection
+- 5.3/vendor-selection/due-diligence
+- 5.3/vendor-selection/conflict-of-interest
+- 5.3/questionnaires
+- 5.3/vendor-monitoring
+- 5.3/agreement-types/service-level-agreement
+difficulty: 4
+minutes: 11
+goals:
+- Assess the strength of evidence
+- Formulate open demands before signing
+scenario: |
+  **Hollyhock Pharmacies** wants to have its order platform operated by **Pinemarten Hosting**. The vendor's file is complete, says the salesperson.
+evidence:
+- type: table
+  title: File
+  columns:
+  - No.
+  - Document
+  - Detail
+  rows:
+  - - D1
+    - Certificate of a neutral auditor
+    - 'Scope: data center in Boise. Your data would be in Tulsa'
+  - - D2
+    - Internal audit report
+    - 2 months old, 3 minor findings
+  - - D3
+    - Penetration test
+    - Order platform, by an outside company, 5 months old, findings corrected and retested
+  - - D4
+    - Questionnaire
+    - '"Backups are tested": yes. Date of the last test: blank'
+  - - D5
+    - List of subcontractors
+    - 6 names, one with access to data, without a contract about data protection
+  - - D6
+    - Draft contract
+    - Availability 99.9%, no right to audit
+tasks:
+- kind: match
+  id: strength
+  title: How strong is the evidence?
+  instructions: Assign the assessment to each document.
+  guided: Who examined, what exactly, when?
+  hint: Only one of them is really convincing.
+  points: 5
+  options:
+  - id: strong
+    label: Convincing
+  - id: scope
+    label: Good, but for a different place
+  - id: self
+    label: Useful, but not independent
+  - id: hole
+    label: Contains an open question
+  items:
+  - id: i1
+    text: D1
+    accept:
+    - scope
+    why: The auditor was never in Tulsa.
+  - id: i2
+    text: D2
+    accept:
+    - self
+    why: Their own people examined it.
+  - id: i3
+    text: D3
+    accept:
+    - strong
+    why: Independent, current, for the right product, with a retest.
+  - id: i4
+    text: D4
+    accept:
+    - hole
+    why: Yes without a date is a hope.
+  - id: i5
+    text: D5
+    accept:
+    - hole
+    why: The contract with the subcontractor is missing.
+- kind: select
+  id: demand
+  title: What do you demand before signing?
+  instructions: Select the THREE most important demands.
+  guided: 'Fill the holes: place, tests, chain, contract.'
+  hint: A lower price does not close any of them.
+  points: 3
+  choose: 3
+  options:
+  - id: o1
+    text: Evidence for the data center in Tulsa
+    correct: true
+    why: The certificate does not cover it.
+  - id: o2
+    text: The record of the last restoration test
+    correct: true
+    why: Date, duration and result.
+  - id: o3
+    text: A right to audit, and data protection obligations for the subcontractor
+    correct: true
+    why: Afterwards, you have no lever any more.
+  - id: o4
+    text: A discount of 10%
+    correct: false
+    why: It is good for the budget, and not for security.
+  - id: o5
+    text: A more beautiful certificate
+    correct: false
+    why: The scope would remain the same.
+- kind: match
+  id: event
+  title: After signing
+  instructions: Assign the right reaction to each event.
+  guided: Monitoring means reacting to changes.
+  hint: One of them concerns fairness.
+  points: 4
+  options:
+  - id: rev
+    label: New assessment
+  - id: sla
+    label: Claim under the SLA
+  - id: coi
+    label: Disclose, and withdraw from the decision
+  - id: none
+    label: No action, only note it
+  items:
+  - id: i1
+    text: After a year, the vendor is sold to a corporation
+    accept:
+    - rev
+    why: New owner, new rules.
+  - id: i2
+    text: In March, the platform was down for 3 hours
+    accept:
+    - sla
+    why: 99.9% permits about 43 minutes a month.
+  - id: i3
+    text: Your purchasing manager's sister becomes sales manager at Pinemarten
+    accept:
+    - coi
+    why: A conflict of interest is not guilt, but has to be disclosed.
+  - id: i4
+    text: The vendor changes its logo
+    accept:
+    - none
+    why: It has no influence on the service.
+solution: |
+  | Document | Judgment |
+  |---|---|
+  | D1 | Wrong place |
+  | D2 | Not independent |
+  | D3 | Convincing |
+  | D4 | Date missing |
+  | D5 | Contract missing |
+  | D6 | Right to audit missing |
+
+  **"Complete" only means that the folder is full.** Two questions are enough to see it: does it apply to *our* case, and who confirms it?
+mistakes:
+- Reading a certificate without its scope
+- Accepting "yes" without a date
+- Forgetting that the check begins again after changes
+lessons:
+- 5.3-assessing-and-selecting-vendors
+- 5.3-agreements-and-monitoring
