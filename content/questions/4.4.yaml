@@ -1,0 +1,509 @@
+- id: q-4.4-001
+  topics: [4.4/monitoring-computing-resources/systems, 4.4/monitoring-computing-resources]
+  lesson: 4.4-monitoring-and-logs#systems
+  style: best-answer
+  difficulty: 2
+  seconds: 60
+  scenario: "A web server normally uses 15 percent of its processor. Since last night, it has been at 97 percent. The number of visitors has not changed."
+  stem: "What should the administrator do FIRST?"
+  choices:
+    - { id: a, text: "Order a server with a faster processor", why: "The cause is unknown. A faster server would hide it.", tempting: "High load often means too little capacity.", when: "It is right if the number of visitors has grown permanently." }
+    - { id: b, text: "Compare the running processes with the baseline", correct: true, why: "The deviation from normal is known. Now the process that causes it has to be found, for example a program for mining currency." }
+    - { id: c, text: "Restart the server every night", why: "It interrupts the symptom for a short time and destroys traces.", tempting: "Restarts do help with some program errors.", when: "It is a temporary measure for a known mistake." }
+    - { id: d, text: "Turn off the monitoring, so that it uses less power", why: "Monitoring uses little and has just shown the problem.", tempting: "Every program uses some of the processor.", when: "It is right only for a monitoring agent that is itself defective." }
+  explanation: "Without a baseline, 97 percent would only be a number. A sudden change without a business reason is a security event until it is explained."
+  clues: ["'normally uses 15 percent'", "visitors unchanged"]
+  misconception: logging-equals-monitoring
+  refs: [comptia-sy0-701]
+- id: q-4.4-002
+  topics: [4.4/monitoring-computing-resources/applications]
+  lesson: 4.4-monitoring-and-logs#applications
+  style: scenario
+  difficulty: 3
+  seconds: 75
+  scenario: "A clerk with regular rights exports 4,000 customer records at 11:40 p.m. The operating system reports nothing unusual."
+  stem: "Which source would show this event BEST?"
+  choices:
+    - { id: a, text: "The log of the customer application", correct: true, why: "It knows users, records and functions, so it can record who exported what." }
+    - { id: b, text: "The temperature sensor in the server room", why: "It shows the state of the cooling and nothing about data.", tempting: "It belongs to monitoring of the infrastructure.", when: "It is right for a failure of the air conditioning." }
+    - { id: c, text: "The list of installed programs on the server", why: "No new program was needed for the export.", tempting: "Attackers often install tools.", when: "It is right for the search for unknown software." }
+    - { id: d, text: "The routing table of the internet router", why: "It shows ways through the network and no user actions.", tempting: "The data may have left through this router.", when: "It is right for a problem with reachability." }
+  explanation: "Only the application understands business events. It must be decided beforehand what it records. Unusual amounts and times deserve an alert."
+  clues: ["'regular rights'", "'the operating system reports nothing'"]
+  misconception: logging-equals-monitoring
+  refs: [comptia-sy0-701]
+- id: q-4.4-003
+  topics: [4.4/monitoring-computing-resources/infrastructure, 4.4/monitoring-computing-resources]
+  lesson: 4.4-monitoring-and-logs#infrastructure
+  style: scenario
+  difficulty: 3
+  seconds: 75
+  scenario: "In a cloud account, a storage area with contracts was made public at 3:12 a.m. The company learns of it two weeks later from a journalist."
+  stem: "Which monitoring was missing?"
+  choices:
+    - { id: a, text: "Monitoring of the paper supply in the office printers", why: "It has no connection to a cloud setting.", tempting: "Printers are part of the infrastructure.", when: "It is right for the supply of an office." }
+    - { id: b, text: "Monitoring of the processor load on the laptops", why: "The change was made in the cloud account and causes no load on laptops.", tempting: "Load is a common value to watch.", when: "It is right for performance problems on a computer." }
+    - { id: c, text: "Monitoring of changes in the cloud account", correct: true, why: "Each change is recorded there. An alert for 'made public' would have arrived within minutes." }
+    - { id: d, text: "Monitoring of the time that employees spend at work", why: "It is not a source of security information here and raises privacy questions.", tempting: "The time of 3:12 a.m. is conspicuous.", when: "It is a matter for the personnel department." }
+  explanation: "Infrastructure includes the cloud. Changes of permissions, new accounts and resources that become public belong to the most important alerts there."
+  clues: ["'was made public'", "'two weeks later'"]
+  misconception: logging-equals-monitoring
+  refs: [comptia-sy0-701]
+- id: q-4.4-004
+  topics: [4.4/activities/log-aggregation, 4.4/activities]
+  lesson: 4.4-monitoring-and-logs#log-aggregation
+  style: best-answer
+  difficulty: 2
+  seconds: 60
+  scenario: "After an attack on a server, its log file is empty. The attacker had administrator rights."
+  stem: "Which measure would have preserved the evidence?"
+  choices:
+    - { id: a, text: "A larger hard disk for the server", why: "The attacker would have deleted a larger file as well.", tempting: "More space keeps logs for longer.", when: "It is right if old entries are overwritten too early." }
+    - { id: b, text: "A more detailed level of logging on the server", why: "More entries would have been deleted.", tempting: "Details help in investigations.", when: "It is right if important events are missing in the log." }
+    - { id: c, text: "A stronger password for reading the log file", why: "An administrator can delete the file without this password.", tempting: "Access to logs should be limited.", when: "It is right against curious users without high rights." }
+    - { id: d, text: "Sending each entry at once to a separate log server", correct: true, why: "The copy lies on a system for which the attacker has no rights." }
+  explanation: "Logs that stay on the system belong to whoever controls the system. A central server with separate administrators preserves the traces and shows connections with other systems."
+  clues: ["'log file is empty'", "'administrator rights'"]
+  misconception: logs-stay-local
+  refs: [comptia-sy0-701, nist-sp-800-92]
+- id: q-4.4-005
+  topics: [4.4/activities/log-aggregation]
+  lesson: 4.4-monitoring-and-logs#log-aggregation
+  style: log-interpretation
+  difficulty: 3
+  seconds: 90
+  scenario: "Door system  08:59:30  card 4471 enters the server room  \nServer       08:12:05  login at the console, user k.rao (card 4471)  \nThe camera shows that k.rao entered the room only once."
+  stem: "What is the MOST likely explanation?"
+  choices:
+    - { id: a, text: "Somebody else logged in before k.rao arrived", why: "This is possible, but the camera and the constant difference should be checked against the clocks first.", tempting: "The login appears before the entry.", when: "It is right if both clocks have been proven to be correct." }
+    - { id: b, text: "The clocks of the two systems are not synchronized", correct: true, why: "The login after the entry appears earlier because one clock is wrong. NTP would prevent this." }
+    - { id: c, text: "The card reader has recorded a false card number", why: "The card and the user fit together.", tempting: "Readers do make mistakes.", when: "It is right if the number belonged to a different person." }
+    - { id: d, text: "The server records only failed logins", why: "The log shows a login that took place.", tempting: "The settings of a log can be incomplete.", when: "It is right if successful logins are missing completely." }
+  explanation: "Without a common time, events from different systems cannot be put in order. Check the time source of both systems before suspecting anybody, and note the difference for the investigation."
+  clues: ["login 47 minutes before the entry", "entered only once"]
+  misconception: clock-does-not-matter
+  refs: [comptia-sy0-701, nist-sp-800-92]
+- id: q-4.4-006
+  topics: [4.4/activities/scanning]
+  lesson: 4.4-monitoring-and-logs#scanning
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  scenario: "A device was connected to the network three weeks ago. It has no login, writes no logs and sends almost nothing."
+  stem: "Which activity is MOST likely to find it?"
+  choices:
+    - { id: a, text: "Archiving the logs of all servers", why: "It keeps old entries, and the device writes none.", tempting: "Old logs help in many investigations.", when: "It is right for events that were recorded." }
+    - { id: b, text: "Writing the monthly report for management", why: "It summarizes what is already known.", tempting: "Reports show gaps in the monitoring.", when: "It is right for trends and decisions." }
+    - { id: c, text: "Regular scanning of the address ranges", correct: true, why: "It examines actively and also finds devices that report nothing by themselves." }
+    - { id: d, text: "Raising the level of detail in the application logs", why: "The device has nothing to do with the application.", tempting: "More detail often finds more.", when: "It is right for a mistake within an application." }
+  explanation: "Logs come from systems that report by themselves. A scan asks actively. The comparison with the inventory and with the last scan shows what is new."
+  clues: ["'writes no logs'"]
+  misconception: logging-equals-monitoring
+  refs: [comptia-sy0-701]
+- id: q-4.4-007
+  topics: [4.4/activities/reporting]
+  lesson: 4.4-monitoring-and-logs#reporting
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "A security team wants to show management whether the monitoring has improved in the last year."
+  stem: "Which content fits BEST?"
+  choices:
+    - { id: a, text: "The complete log of the firewall for the year", why: "Nobody can recognize a trend in millions of lines.", tempting: "It is complete and contains all the facts.", when: "It is right as evidence in an investigation." }
+    - { id: b, text: "Trends in detection time and log coverage", correct: true, why: "They show development and gaps, so that management can decide." }
+    - { id: c, text: "A list of the brands of all monitoring tools", why: "It says nothing about results.", tempting: "Management paid for the tools.", when: "It is right for a discussion about licenses." }
+    - { id: d, text: "The passwords of the central log server", why: "They must never appear in a report.", tempting: "Management is responsible for the system.", when: "It is not suitable for any reader." }
+  explanation: "A report shows development over time in a few figures. The share of systems without logs is especially honest, because it names the blind spots."
+  clues: ["'management'", "'improved in the last year'"]
+  misconception: logging-equals-monitoring
+  refs: [comptia-sy0-701]
+- id: q-4.4-008
+  topics: [4.4/activities/archiving]
+  lesson: 4.4-monitoring-and-logs#archiving
+  style: best-answer
+  difficulty: 2
+  seconds: 60
+  scenario: "A law requires a clinic to keep access logs for six years. They must be protected against later changes. The search system can hold only 90 days."
+  stem: "Which solution fits BEST?"
+  choices:
+    - { id: a, text: "Delete all logs after 90 days", why: "It violates the law that is mentioned in the question.", tempting: "It keeps the search system fast.", when: "It is right if there is no duty to keep them." }
+    - { id: b, text: "Buy more memory for the search system every month", why: "It is expensive and does not protect against changes.", tempting: "All logs would remain quickly searchable.", when: "It is right if old logs are searched daily." }
+    - { id: c, text: "Print the logs, and store them in the basement", why: "Nobody could search millions of lines on paper.", tempting: "Paper cannot be changed remotely.", when: "It is not suitable for this amount of data." }
+    - { id: d, text: "Move older logs to an archive with write-once storage", correct: true, why: "It is cheap, unchangeable and findable for the required time." }
+  explanation: "Archiving separates daily work from long-term proof. Test regularly that old logs can be read, restrict access, and delete them after the period, unless there is a legal hold."
+  clues: ["'six years'", "'protected against later changes'"]
+  misconception: archive-vs-backup
+  refs: [comptia-sy0-701, nist-sp-800-92]
+- id: q-4.4-009
+  topics: [4.4/activities/archiving]
+  lesson: 4.4-monitoring-and-logs#archiving
+  style: comparison
+  difficulty: 3
+  seconds: 60
+  stem: "What is the main difference between a log archive and a system backup?"
+  choices:
+    - { id: a, text: "The archive preserves evidence of the past, and the backup restores operation", correct: true, why: "One answers what happened, and the other brings a system back after a failure." }
+    - { id: b, text: "The archive contains only encrypted data, and the backup contains only data without any encryption", why: "Both can and should be encrypted.", tempting: "Encryption is important for both.", when: "It is not a distinguishing feature." }
+    - { id: c, text: "The archive is always kept on tape, and the backup is always kept in the cloud of a provider", why: "Both can be stored on any medium.", tempting: "Tapes are often used for archives.", when: "It describes one possible technology." }
+    - { id: d, text: "The archive is replaced daily, and the backup is never replaced by a newer version", why: "It is the other way round: archives remain unchanged.", tempting: "Both have fixed rules for their duration.", when: "It is not right for either of them." }
+  explanation: "Archives must be unchangeable and findable for a long time. Backups must be current and quick to restore. One does not replace the other."
+  clues: ["'archive' and 'backup' have different purposes"]
+  misconception: archive-vs-backup
+  refs: [comptia-sy0-701]
+- id: q-4.4-010
+  topics: [4.4/activities/alerting]
+  lesson: 4.4-alerts-and-siem#alerting
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "A company sends all security messages as text messages to the phones of the team, about 600 a day. A critical one was overlooked last night."
+  stem: "What should be improved?"
+  choices:
+    - { id: a, text: "The phones should be replaced by newer ones", why: "The device is not the problem. The quantity is.", tempting: "A louder signal could have helped.", when: "It is right if messages do not arrive." }
+    - { id: b, text: "The messages should be sent to more people", why: "More people would get used to ignoring them.", tempting: "Somebody might notice it.", when: "It is right for a duty roster with clear responsibility." }
+    - { id: c, text: "The urgency should decide the channel", correct: true, why: "The critical message then stands out, and the rest goes into a queue or a daily report." }
+    - { id: d, text: "The messages should be sent without any text", why: "Then nobody would know what to do.", tempting: "Shorter messages can be read faster.", when: "It is not suitable for an alert." }
+  explanation: "If everything is urgent, nothing is. Define levels, channels and reaction times. A good alert also says why it matters and what the first step is."
+  clues: ["'600 a day'", "'critical one was overlooked'"]
+  misconception: more-alerts-better
+  refs: [comptia-sy0-701]
+- id: q-4.4-011
+  topics: [4.4/activities/alerting]
+  lesson: 4.4-alerts-and-siem#alerting
+  style: comparison
+  difficulty: 3
+  seconds: 75
+  scenario: "A system raises an alert if a user logs in from a country in which she has never been before, although no known attack pattern matches."
+  stem: "On which principle is this alert based?"
+  choices:
+    - { id: a, text: "Deviation from normal behavior", correct: true, why: "It compares with what is usual for this user and can also find unknown attacks." }
+    - { id: b, text: "Comparison with a known signature", why: "The question says that no known pattern matches.", tempting: "Signatures are the classic method.", when: "It is right for a file with a known hash." }
+    - { id: c, text: "A fixed threshold for the number of events", why: "A single login is enough here.", tempting: "Thresholds are common for logins.", when: "It is right for ten failed logins in five minutes." }
+    - { id: d, text: "A yearly audit of the user accounts", why: "An audit does not raise an alert at the moment of the login.", tempting: "It also examines accounts.", when: "It is right for finding accounts that are no longer needed." }
+  explanation: "Signatures find the known, thresholds find quantities, and behavior finds the unusual. The last one needs time to learn and causes more false alarms, for example on a business trip."
+  clues: ["'never been before'", "'no known attack pattern'"]
+  misconception: more-alerts-better
+  refs: [comptia-sy0-701]
+- id: q-4.4-012
+  topics: [4.4/tools/security-information-and-event-management]
+  lesson: 4.4-alerts-and-siem#security-information-and-event-management-siem
+  style: control-selection
+  difficulty: 2
+  seconds: 60
+  scenario: "A company has logs from the firewall, the directory, the mail service and 80 servers. It wants to recognize attacks that leave only small traces in each of them."
+  stem: "Which system fits BEST?"
+  choices:
+    - { id: a, text: "A vulnerability scanner", why: "It finds known weaknesses and does not evaluate logs.", tempting: "It also covers all systems.", when: "It is right for the search for missing updates." }
+    - { id: b, text: "A second firewall", why: "It would produce another log and connect nothing.", tempting: "More filtering sounds safer.", when: "It is right for separating networks." }
+    - { id: c, text: "A backup server", why: "It keeps copies of data and recognizes no attacks.", tempting: "It is important after ransomware.", when: "It is right for restoring data." }
+    - { id: d, text: "A SIEM", correct: true, why: "It collects the logs, brings them into one format and correlates events across sources." }
+  explanation: "Correlation is the key word: single harmless events become one alert. A SIEM needs complete sources, maintained rules and people who react."
+  clues: ["'small traces in each of them'"]
+  misconception: siem-prevents
+  refs: [comptia-sy0-701]
+- id: q-4.4-013
+  topics: [4.4/tools/security-information-and-event-management, 4.4/activities/log-aggregation]
+  lesson: 4.4-alerts-and-siem#security-information-and-event-management-siem
+  style: log-interpretation
+  difficulty: 4
+  seconds: 110
+  scenario: "01:10  VPN        user d.kowal: 25 failed logins, then success  \n01:13  Directory  d.kowal creates account 'svc-update2'  \n01:15  Directory  'svc-update2' added to Domain Admins  \n01:31  Servers    'svc-update2' stops the backup service on 14 servers"
+  stem: "What do these events describe MOST likely?"
+  choices:
+    - { id: a, text: "A planned maintenance by the backup team", why: "Maintenance is announced and does not begin with 25 failed logins.", tempting: "Backup services are stopped during maintenance.", when: "It would be right with a change request and a known account." }
+    - { id: b, text: "A stolen account and the preparation of ransomware", correct: true, why: "Guessed password, new hidden administrator, and backups turned off: this is a typical sequence before encryption." }
+    - { id: c, text: "A user who has forgotten her password and calls the help desk", why: "This explains the first line and none of the others.", tempting: "Failed logins are often harmless.", when: "It would be right for the first line alone." }
+    - { id: d, text: "A faulty clock on the VPN gateway", why: "The times fit together without contradiction.", tempting: "Wrong clocks do cause confusion in logs.", when: "It would be right if events appeared in an impossible order." }
+  explanation: "Correlation connects four sources in 21 minutes. Act at once: disable both accounts, isolate the source, protect the backups, and call the incident team."
+  clues: ["25 failures, then success", "new administrator", "'stops the backup service'"]
+  misconception: siem-prevents
+  refs: [comptia-sy0-701]
+- id: q-4.4-014
+  topics: [4.4/activities/alert-response-and-remediation-validation, 4.4/activities/alert-response-and-remediation-validation/quarantine]
+  lesson: 4.4-alerts-and-siem#quarantine
+  style: next-action
+  difficulty: 2
+  seconds: 60
+  scenario: "An analyst has confirmed that a laptop in the sales department is infected and contacts a known attacker's server."
+  stem: "What should the analyst do NEXT?"
+  choices:
+    - { id: a, text: "Reinstall the laptop at once", why: "It destroys evidence before anybody knows how the malware arrived.", tempting: "It removes the malware reliably.", when: "It is right later, after evidence has been secured." }
+    - { id: b, text: "Wait to see whether the malware does harm", why: "The connection already exists, and data may be leaving.", tempting: "More observation brings more knowledge.", when: "It can be decided by experts in rare cases with close supervision." }
+    - { id: c, text: "Isolate the laptop from the network, and keep it switched on", correct: true, why: "The spread stops, and memory and files remain as evidence." }
+    - { id: d, text: "Send an email about it to all employees", why: "It does not stop the connection and can warn the attacker.", tempting: "People should be informed about threats.", when: "It is right as a general warning later." }
+  explanation: "Containment comes after confirmation. Quarantine works quickly, preserves traces and can be undone. After that, the cause is removed and the success is validated."
+  clues: ["'has confirmed'", "'contacts a known attacker's server'"]
+  misconception: quarantine-is-deletion
+  refs: [comptia-sy0-701]
+- id: q-4.4-015
+  topics: [4.4/activities/alert-response-and-remediation-validation/quarantine]
+  lesson: 4.4-alerts-and-siem#quarantine
+  style: best-answer
+  difficulty: 4
+  seconds: 90
+  scenario: "The monitoring reports a suspicious connection from a computer that controls the ventilation of an operating room. An operation is in progress."
+  stem: "What should the security team do FIRST?"
+  choices:
+    - { id: a, text: "Disconnect the computer from the entire network immediately, as in any other case", why: "The ventilation could fail during the operation.", tempting: "Isolation is the usual reaction.", when: "It is right for an ordinary office computer." }
+    - { id: b, text: "Call the clinical staff, and block only the external address", correct: true, why: "The dangerous connection ends, the ventilation keeps running, and the next step is agreed on." }
+    - { id: c, text: "Ignore the alert until the next maintenance window", why: "The attacker could cause harm at any time.", tempting: "The operation must not be disturbed.", when: "It is right for a confirmed false alarm." }
+    - { id: d, text: "Restart the computer to end the connection", why: "A restart also interrupts the control and destroys traces.", tempting: "It would end the connection for a short time.", when: "It is not suitable during an operation." }
+  explanation: "Safety of people comes first. Choose the smallest measure that stops the harm, and involve those responsible. It should be defined beforehand who may isolate such systems."
+  clues: ["'operation is in progress'"]
+  misconception: quarantine-is-deletion
+  refs: [comptia-sy0-701]
+- id: q-4.4-016
+  topics: [4.4/activities/alert-response-and-remediation-validation/alert-tuning]
+  lesson: 4.4-alerts-and-siem#alert-tuning
+  style: best-answer
+  difficulty: 3
+  seconds: 90
+  scenario: "The rule 'service account reads more than 500 files' triggers every night at 02:00 for the account svc-backup from server BK-1. This is the approved backup. Analysts have begun to ignore the rule."
+  stem: "Which change is BEST?"
+  choices:
+    - { id: a, text: "Turn off the rule, because it only produces false alarms", why: "A real misuse of a service account would go unnoticed.", tempting: "The noise would end at once.", when: "It is right for a rule that nobody needs any more." }
+    - { id: b, text: "Exclude the account svc-backup completely", why: "An attacker with this account could read everything at any time.", tempting: "The false alarms do come from this account.", when: "It is not suitable for an account with wide rights." }
+    - { id: c, text: "Raise the limit from 500 to 500,000 files", why: "Most real attacks would remain below this limit.", tempting: "The backup reads very many files.", when: "A small adjustment of a limit is right if it was badly chosen." }
+    - { id: d, text: "Exclude svc-backup from BK-1 at 02:00 only", correct: true, why: "Everything else about the account, source and time still triggers the rule." }
+  explanation: "Good tuning describes the harmless case as exactly as possible. Note the reason and a date for a new check, and test that the rule still reports the account from another computer."
+  clues: ["'approved backup'", "'begun to ignore the rule'"]
+  misconception: tuning-is-turning-off
+  refs: [comptia-sy0-701]
+- id: q-4.4-017
+  topics: [4.4/activities/alert-response-and-remediation-validation/alert-tuning]
+  lesson: 4.4-alerts-and-siem#alert-tuning
+  style: definition
+  difficulty: 2
+  seconds: 45
+  scenario: "Analysts receive so many harmless alerts that they close real ones without reading them."
+  stem: "What is this effect called?"
+  choices:
+    - { id: a, text: "Alert fatigue", correct: true, why: "People get used to noise. Tuning reduces the harmless alerts and lets the real ones stand out." }
+    - { id: b, text: "Configuration drift", why: "Settings move away from the baseline over time.", tempting: "It is also a slow, unnoticed process.", when: "It is right for systems that no longer match the baseline." }
+    - { id: c, text: "Log aggregation", why: "It is the collection of logs in one place.", tempting: "It can lead to many messages.", when: "It is right for the technical basis of alerts." }
+    - { id: d, text: "False negative", why: "It is a real event that was not reported. Here, it was reported and ignored.", tempting: "A real attack is overlooked in both cases.", when: "It is right if no alert arrives at all." }
+  explanation: "The technology recognized the attack, and people overlooked it. This is why the number of alerts per analyst is an important figure."
+  clues: ["'so many harmless alerts'"]
+  misconception: more-alerts-better
+  refs: [comptia-sy0-701]
+- id: q-4.4-018
+  topics: [4.4/activities/alert-response-and-remediation-validation, 4.4/activities/alerting]
+  lesson: 4.4-alerts-and-siem#alert-response-and-remediation
+  style: next-action
+  difficulty: 3
+  seconds: 75
+  scenario: "Malware was removed from a computer yesterday. The technician wants to return it to the user and close the alert."
+  stem: "What should happen BEFORE this?"
+  choices:
+    - { id: a, text: "The user should sign that this will not happen again", why: "It proves nothing about the state of the computer.", tempting: "Users share responsibility.", when: "Training is a useful addition." }
+    - { id: b, text: "The alert rule should be deleted, because the case is over", why: "The rule has just proven to be useful.", tempting: "It has fulfilled its purpose for this case.", when: "It is right for rules that never help." }
+    - { id: c, text: "The success of the removal should be validated", correct: true, why: "Check connections, scheduled tasks, current updates and whether other computers show the same signs." }
+    - { id: d, text: "The computer should get a new name in the directory", why: "A name does not remove malware.", tempting: "A fresh start seems sensible.", when: "It is right after a complete reinstallation, if desired." }
+  explanation: "Remediation without validation is only hope. Malware often leaves a task that downloads it again. After the return, watch the computer more closely for some days."
+  clues: ["'removed yesterday'", "'close the alert'"]
+  misconception: quarantine-is-deletion
+  refs: [comptia-sy0-701]
+- id: q-4.4-019
+  topics: [4.4/tools/security-content-automation-protocol, 4.4/tools/benchmarks]
+  lesson: 4.4-monitoring-tools#security-content-automation-protocol-scap
+  style: definition
+  difficulty: 2
+  seconds: 60
+  scenario: "A company wants to check 1,200 computers automatically against a published checklist. The checklist should also work with a tool from a different manufacturer."
+  stem: "Which standard makes this possible?"
+  choices:
+    - { id: a, text: "SNMP", why: "It transports states and events of devices.", tempting: "It is also a standard for management.", when: "It is right for monitoring network devices." }
+    - { id: b, text: "SCAP", correct: true, why: "It defines uniform, machine-readable formats for checklists, tests and names." }
+    - { id: c, text: "NTP", why: "It synchronizes the clocks of systems.", tempting: "It is important for all logs.", when: "It is right for a common time." }
+    - { id: d, text: "SMTP", why: "It transports email between servers.", tempting: "The name sounds similar to other protocols in this area.", when: "It is right for sending mail between servers." }
+  explanation: "SCAP includes XCCDF for the checklist, OVAL for the tests, and names such as CVE and CPE. It is a language for tools and not a tool itself."
+  clues: ["'automatically against a published checklist'", "'a tool from a different manufacturer'"]
+  misconception: agent-always-better
+  refs: [comptia-sy0-701, nist-scap-1-4]
+- id: q-4.4-020
+  topics: [4.4/tools/benchmarks]
+  lesson: 4.4-monitoring-tools#benchmarks
+  style: log-interpretation
+  difficulty: 3
+  seconds: 75
+  scenario: "Configuration check of server APP-3:  \nMonday: 221 of 230 rules met  \nTuesday: 219 of 230  \nWednesday: 138 of 230  \nNo change was approved."
+  stem: "What should be examined first?"
+  choices:
+    - { id: a, text: "Why the benchmark contains 230 rules", why: "The number of rules has not changed.", tempting: "A shorter list would be easier to meet.", when: "It is right when a benchmark is adapted to a new purpose." }
+    - { id: b, text: "Whether 219 is a sufficient result", why: "The value of Tuesday is not the problem.", tempting: "A few points are open.", when: "It is right when exceptions are discussed." }
+    - { id: c, text: "Whether the server should be bought again", why: "A purchase does not explain the change.", tempting: "A fresh server would match the benchmark.", when: "It is right at the end of the support period." }
+    - { id: d, text: "What changed on the server between Tuesday and Wednesday", correct: true, why: "The sudden loss of 81 met rules points to a massive change without approval, possibly an attack." }
+  explanation: "The change is more important than the value. Compare the results rule by rule, look for logins in this period, and isolate the server if there are signs of an intruder."
+  clues: ["'138 of 230'", "'no change was approved'"]
+  misconception: logging-equals-monitoring
+  refs: [comptia-sy0-701, cis-benchmarks]
+- id: q-4.4-021
+  topics: [4.4/tools/agents-agentless, 4.4/tools]
+  lesson: 4.4-monitoring-tools#agents-and-agentless-monitoring
+  style: control-selection
+  difficulty: 3
+  seconds: 75
+  scenario: "A company has 500 laptops that are rarely in the office. It wants to record continuously what happens on them and to isolate a laptop from a distance."
+  stem: "Which kind of monitoring fits BEST?"
+  choices:
+    - { id: a, text: "Agentless monitoring with a login from the central system", why: "The laptops are usually not reachable, and it sees only the moment of the query.", tempting: "Nothing has to be installed.", when: "It is right for switches, printers and old systems." }
+    - { id: b, text: "Agents that are installed on the laptops", correct: true, why: "They record offline too, report later and can isolate the laptop." }
+    - { id: c, text: "SNMP polling of the laptops every five minutes", why: "It delivers a few values and only in the company network.", tempting: "It is widespread for network devices.", when: "It is right for routers and switches." }
+    - { id: d, text: "A weekly inspection by a technician", why: "It is not continuous and not possible for 500 traveling laptops.", tempting: "A person sees details that tools overlook.", when: "It is right for samples." }
+  explanation: "Agents see deeply and at all times. They need installation, updates and protection. An alert on laptops whose agent is silent closes the gap."
+  clues: ["'rarely in the office'", "'isolate from a distance'"]
+  misconception: agent-always-better
+  refs: [comptia-sy0-701]
+- id: q-4.4-022
+  topics: [4.4/tools/agents-agentless]
+  lesson: 4.4-monitoring-tools#agents-and-agentless-monitoring
+  style: best-answer
+  difficulty: 2
+  seconds: 60
+  scenario: "Forty network printers and a controller from 2009 have to be included in the monitoring. No software can be installed on them."
+  stem: "Which approach is possible?"
+  choices:
+    - { id: a, text: "Agentless monitoring through the network", correct: true, why: "It uses protocols such as SNMP and observes the traffic, without installing anything." }
+    - { id: b, text: "Agents with full rights on each device", why: "Installation is not possible here.", tempting: "Agents deliver the most details.", when: "It is right for computers that you administer." }
+    - { id: c, text: "Leaving the devices out of the monitoring, because they are only printers", why: "Printers and old controllers are popular ways in.", tempting: "They seem unimportant.", when: "It is not suitable for devices in the network." }
+    - { id: d, text: "An antivirus program on each printer", why: "It cannot be installed there either.", tempting: "Printers do contain an operating system.", when: "It is right for computers with a common system." }
+  explanation: "Agentless reaches devices that do not permit software. Watch their connections: a printer should talk to the print server and to nobody else."
+  clues: ["'no software can be installed'"]
+  misconception: agent-always-better
+  refs: [comptia-sy0-701]
+- id: q-4.4-023
+  topics: [4.4/tools/antivirus]
+  lesson: 4.4-monitoring-tools#antivirus
+  style: log-interpretation
+  difficulty: 3
+  seconds: 75
+  scenario: "Central console of the antivirus, computer FIN-08:  \n22:41 real-time protection stopped by user 'admin-local'  \n22:43 exclusion added: C:\\Temp  \n22:44 no malware found"
+  stem: "Which conclusion is right?"
+  choices:
+    - { id: a, text: "Everything is fine, because no malware was found", why: "The protection was stopped, so it could not find anything.", tempting: "The last line sounds reassuring.", when: "It would be right with active protection and without the exclusion." }
+    - { id: b, text: "The antivirus should be uninstalled, because it can be stopped", why: "Without it, there would be no message at all.", tempting: "A protection that can be stopped seems useless.", when: "It is right when it is replaced by a better product." }
+    - { id: c, text: "The protection was weakened, so examine the computer", correct: true, why: "Stopping protection and excluding a folder are typical preparations by an attacker." }
+    - { id: d, text: "The folder C:\\Temp is damaged and should be deleted", why: "It may contain evidence for the investigation.", tempting: "The folder is mentioned in the message.", when: "It is right after the investigation." }
+  explanation: "Messages about the protection itself are often more important than malware found. Isolate the computer, find out who used the local administrator account, and look for the same lines on other computers."
+  clues: ["'stopped by user'", "'exclusion added'"]
+  misconception: logging-equals-monitoring
+  refs: [comptia-sy0-701]
+- id: q-4.4-024
+  topics: [4.4/tools/data-loss-prevention]
+  lesson: 4.4-monitoring-tools#data-loss-prevention
+  style: control-selection
+  difficulty: 2
+  seconds: 60
+  scenario: "Employees sometimes send spreadsheets with customers' payment card numbers to private email addresses by mistake."
+  stem: "Which tool prevents this BEST?"
+  choices:
+    - { id: a, text: "Antivirus on the mail server", why: "The spreadsheets contain no malware.", tempting: "It also examines attachments.", when: "It is right against infected attachments." }
+    - { id: b, text: "NetFlow at the internet router", why: "It shows amounts and addresses, and no content.", tempting: "It would show that emails are being sent.", when: "It is right for finding unusual amounts of data." }
+    - { id: c, text: "A vulnerability scanner", why: "It searches for weaknesses in systems.", tempting: "Sending data by mistake is a weakness in a wider sense.", when: "It is right for missing updates." }
+    - { id: d, text: "Data loss prevention", correct: true, why: "It recognizes card numbers in outgoing messages and can warn, hold back or block." }
+  explanation: "DLP answers the question of what is leaving. Most cases are mistakes, so a question before sending is often enough. Begin with reporting before you block."
+  clues: ["'card numbers'", "'by mistake'"]
+  misconception: dlp-stops-hackers
+  refs: [comptia-sy0-701]
+- id: q-4.4-025
+  topics: [4.4/tools/data-loss-prevention]
+  lesson: 4.4-monitoring-tools#data-loss-prevention
+  style: comparison
+  difficulty: 4
+  seconds: 90
+  scenario: "A DLP system examines emails and uploads. An employee photographs the screen with a private phone, and another one packs files into an archive with a password."
+  stem: "Which statement is right?"
+  choices:
+    - { id: a, text: "DLP recognizes both cases by the classification label", why: "The label is not visible in a photo by a private phone or in an encrypted archive.", tempting: "Labels are a strong feature in readable files.", when: "It is right for a labeled document without encryption." }
+    - { id: b, text: "DLP has limits, so further rules and measures are needed", correct: true, why: "It cannot see the photo, and it cannot look into the archive. It can hold back the archive as such." }
+    - { id: c, text: "DLP blocks the camera of the private phone", why: "It has no access to private devices.", tempting: "Some companies manage phones centrally.", when: "It is right for company devices with suitable management." }
+    - { id: d, text: "DLP decrypts the archive with the password of the administrator", why: "The password is known only to the person who created the archive.", tempting: "Administrators have wide rights.", when: "It is not possible with a good password." }
+  explanation: "Every tool has limits. Combine it with access rights, training, a rule for encrypted attachments, and the monitoring of unusual amounts."
+  clues: ["'photographs the screen'", "'archive with a password'"]
+  misconception: dlp-stops-hackers
+  refs: [comptia-sy0-701]
+- id: q-4.4-026
+  topics: [4.4/tools/simple-network-management-protocol-traps]
+  lesson: 4.4-monitoring-tools#simple-network-management-protocol-traps
+  style: comparison
+  difficulty: 2
+  seconds: 60
+  scenario: "A power supply in a switch fails. The management system knows this two seconds later, although its next regular query would have been in four minutes."
+  stem: "How did the message arrive?"
+  choices:
+    - { id: a, text: "By an SNMP trap from the switch", correct: true, why: "The device reported the event by itself, without being asked." }
+    - { id: b, text: "By polling from the management system", why: "The next query was due only in four minutes.", tempting: "It is the usual way of asking for values.", when: "It is right for the regular query of the load." }
+    - { id: c, text: "By a vulnerability scan of the switch", why: "A scan searches for weaknesses and takes place at fixed times.", tempting: "It also examines network devices.", when: "It is right for an outdated version." }
+    - { id: d, text: "By a NetFlow record of the switch", why: "It describes connections and no hardware failures.", tempting: "It is sent by the switch as well.", when: "It is right for questions about traffic." }
+  explanation: "The direction decides: with polling, the manager asks, and with a trap, the device reports. A trap is not confirmed. An inform is repeated until the manager confirms it."
+  clues: ["'although its next regular query would have been in four minutes'"]
+  misconception: trap-vs-poll
+  refs: [comptia-sy0-701]
+- id: q-4.4-027
+  topics: [4.4/tools/netflow]
+  lesson: 4.4-monitoring-tools#netflow
+  style: log-interpretation
+  difficulty: 4
+  seconds: 100
+  scenario: "NetFlow, 03:00 to 03:06:  \n10.8.2.44 -> 6,200 internal addresses, port 445/TCP, about 60 bytes each  \n10.8.2.44 -> 198.51.100.23, port 443/TCP, 2 MB"
+  stem: "What is the BEST interpretation?"
+  choices:
+    - { id: a, text: "A user is copying a single large file from a server during the night", why: "This would be one connection with many bytes.", tempting: "Port 445 is used for file sharing.", when: "It is right for one target with a large amount." }
+    - { id: b, text: "A backup is running on all computers", why: "A backup transfers large amounts and usually starts from the backup server.", tempting: "Backups often run at night.", when: "It is right with large amounts and a known source." }
+    - { id: c, text: "A computer is searching the network for file shares", correct: true, why: "Thousands of targets with few bytes point to a scan by malware that is spreading." }
+    - { id: d, text: "The clock of the router is wrong", why: "The record gives no sign of this.", tempting: "Times at night are often suspicious.", when: "It is right if events contradict each other in time." }
+  explanation: "Read flows by pattern: many targets with little data is a search, one target with much data is a transfer. Isolate 10.8.2.44, and look for others with contact to 198.51.100.23."
+  clues: ["6,200 targets in six minutes", "60 bytes each"]
+  misconception: netflow-shows-content
+  refs: [comptia-sy0-701]
+- id: q-4.4-028
+  topics: [4.4/tools/netflow, 4.4/tools]
+  lesson: 4.4-monitoring-tools#netflow
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "NetFlow shows that a workstation sent 90 GB to an unknown address. Management asks which files were sent."
+  stem: "Which answer is correct?"
+  choices:
+    - { id: a, text: "NetFlow contains the file names in an additional field", why: "It records addresses, ports, times and amounts.", tempting: "It does have many fields.", when: "It is right for a question about ports or amounts." }
+    - { id: b, text: "The files can be restored from the flow records", why: "The records contain no content.", tempting: "The amount is known exactly.", when: "It is right for a complete packet capture without encryption." }
+    - { id: c, text: "Without knowing the files, there was no incident", why: "90 GB to an unknown address is a serious event.", tempting: "Without proof, one should be careful.", when: "It is not suitable as a conclusion." }
+    - { id: d, text: "NetFlow cannot say this, so consult other sources", correct: true, why: "Other sources show the content, and NetFlow shows partner, time and amount." }
+  explanation: "NetFlow is like a telephone bill. For the content, you need a recording, a log of the file server, or DLP. Together, they answer the question."
+  clues: ["'which files'"]
+  misconception: netflow-shows-content
+  refs: [comptia-sy0-701]
+- id: q-4.4-029
+  topics: [4.4/tools/vulnerability-scanners]
+  lesson: 4.4-monitoring-tools#vulnerability-scanners
+  style: best-answer
+  difficulty: 3
+  seconds: 75
+  scenario: "The SIEM reports an attack on a weakness in a web server product. The attacked server uses a different product, according to the last scan."
+  stem: "How does the data of the vulnerability scanner help?"
+  choices:
+    - { id: a, text: "It shows that the attack cannot succeed here", correct: true, why: "The context allows the analyst to turn to more important alerts. The source should still be watched." }
+    - { id: b, text: "It blocks the attacker automatically at the firewall", why: "A scanner reports weaknesses and does not block.", tempting: "Some systems are connected with each other.", when: "It is right for a firewall with a suitable rule." }
+    - { id: c, text: "It proves that the alert was invented by the SIEM", why: "The attack took place. It only had the wrong target.", tempting: "The alert is not dangerous here.", when: "It is right for an alert without any event." }
+    - { id: d, text: "It repairs the web server during the attack", why: "A scanner does not repair anything.", tempting: "Some tools combine scanning and updating.", when: "It is right for patch management." }
+  explanation: "Vulnerability data gives alerts their context: is the target vulnerable at all? Attackers often try blindly. The same source may find a vulnerable target next."
+  clues: ["'uses a different product'"]
+  misconception: siem-prevents
+  refs: [comptia-sy0-701]
+- id: q-4.4-030
+  topics: [4.4/tools]
+  lesson: 4.4-monitoring-tools#tools
+  style: control-selection
+  difficulty: 3
+  seconds: 75
+  scenario: "Match the need with the tool: A company wants to know continuously which internal devices communicate with addresses abroad and in what amounts. The traffic is encrypted."
+  stem: "Which tool fits BEST?"
+  choices:
+    - { id: a, text: "Antivirus with current signatures", why: "It examines files and programs on single computers.", tempting: "It might find the cause on a computer.", when: "It is right for known malware." }
+    - { id: b, text: "NetFlow", correct: true, why: "It records partners, times and amounts, for which encryption does not matter." }
+    - { id: c, text: "A configuration benchmark", why: "It describes recommended settings.", tempting: "It can demand that traffic be recorded.", when: "It is right for a comparison of settings." }
+    - { id: d, text: "Data loss prevention without decryption", why: "It needs readable content to recognize sensitive data.", tempting: "It watches data on its way out.", when: "It is right for readable emails and uploads." }
+  explanation: "Encryption hides the content and not the connection data. NetFlow needs little storage space and covers the entire network."
+  clues: ["'which devices'", "'in what amounts'", "'encrypted'"]
+  misconception: netflow-shows-content
+  refs: [comptia-sy0-701]

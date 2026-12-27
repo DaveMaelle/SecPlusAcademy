@@ -1,0 +1,119 @@
+id: lab-4.4-tune-the-rules
+kind: lab
+objective: "4.4"
+title: "Tune a noisy monitoring system"
+topics: [4.4/activities/alerting, 4.4/activities/alert-response-and-remediation-validation/alert-tuning, 4.4/activities/reporting, 4.4/activities/archiving, 4.4/activities/scanning, 4.4/tools/data-loss-prevention, 4.4/tools/simple-network-management-protocol-traps, 4.4/tools/agents-agentless, 4.4/tools/antivirus]
+difficulty: 4
+minutes: 35
+goals:
+  - Judge rules by their benefit and not by their number of alerts
+  - Write narrow exceptions and reject dangerous ones
+  - Decide on channels, reports and retention
+scenario: |
+  The fictional insurance company Oakhurst Mutual receives 1,430 alerts a day. Two analysts manage about 120. Management asks you to correct this within a month, without becoming blind. All data is synthetic.
+evidence:
+  - type: table
+    title: "Alerts in the last 30 days"
+    columns: ["Rule", "Source", "Alerts", "Real", "Remark"]
+    rows:
+      - ["R1", "Unusual reading by a service account", "12,000", "0", "All: svc-backup, from BK-01, 01:00-01:40"]
+      - ["R2", "DLP: card number in an email", "9,300", "6", "9,100 are 16-digit policy numbers"]
+      - ["R3", "SNMP trap: port down", "20,400", "3", "20,100 are workstation ports after 5 p.m."]
+      - ["R4", "Antivirus: protection stopped", "4", "2", "Arrives in the daily report"]
+      - ["R5", "Login from a new country", "150", "9", "Business trips"]
+      - ["R6", "Agent silent for 24 hours", "1,050", "?", "Nobody has looked at it"]
+  - type: text
+    title: "Facts about the systems"
+    body: |
+      Payment card numbers contain a check digit (Luhn method).
+      Policy numbers of Oakhurst begin with 77 and have no check digit.
+      Uplink ports are Gi1/0/47 and Gi1/0/48 on every switch.
+      40 laptops are registered as "in storage".
+  - type: table
+    title: "Requirements for logs"
+    columns: ["Requirement", "Duration"]
+    rows:
+      - ["Analysts search daily", "90 days"]
+      - ["Supervisory authority", "5 years, protected against changes"]
+      - ["Privacy", "Delete afterwards"]
+tasks:
+  - id: exceptions
+    kind: match
+    title: "Choose the right adjustment"
+    instructions: "Match each rule with the best adjustment. Three adjustments are not needed."
+    guided: "**R1**: describe the harmless case as exactly as possible: account, source and time. **R3**: which ports matter, and which go down every evening?"
+    hint: "Every adjustment that turns something off completely is wrong here."
+    points: 12
+    options:
+      - { id: b1, label: "Exclude svc-backup from BK-01 between 01:00 and 01:40" }
+      - { id: b2, label: "Verify the check digit, and exclude numbers of 16 digits that begin with 77" }
+      - { id: b3, label: "Alert only for uplink ports, and keep workstation ports in the log" }
+      - { id: b4, label: "Raise to critical, with a call at any time" }
+      - { id: b5, label: "Remove devices in storage from the list, then examine the rest" }
+      - { id: b6, label: "Compare with registered business trips" }
+      - { id: x1, label: "Exclude all service accounts" }
+      - { id: x2, label: "Turn off the rule" }
+      - { id: x3, label: "Exclude all emails of the policy department" }
+    items:
+      - { id: r1, text: "R1  Reading by a service account", accept: [b1], why: "Exactly the known case disappears. The same account from another computer still triggers." }
+      - { id: r2, text: "R2  Card numbers", accept: [b2], why: "The check digit separates card numbers from most other numbers. Policy numbers are recognized by their beginning." }
+      - { id: r3, text: "R3  Port down", accept: [b3], why: "An uplink that goes down is an event. A workstation in the evening is not." }
+      - { id: r4, text: "R4  Protection stopped", accept: [b4], why: "Half of the alerts were real, and attackers do this first. A daily report is too late." }
+      - { id: r5, text: "R5  New country", accept: [b6], why: "The calendar of business trips explains most of them. The rest deserves attention." }
+      - { id: r6, text: "R6  Agent silent", accept: [b5], why: "A device in storage reports nothing. Afterwards, each silent agent is a blind spot." }
+  - id: bad
+    kind: select
+    title: "Recognize dangerous proposals"
+    instructions: "Colleagues make proposals. Select the THREE that would make you blind."
+    guided: "Ask of each proposal: which real attack would no longer be reported?"
+    hint: "Two proposals are harmless or useful."
+    points: 6
+    choose: 3
+    options:
+      - { id: p1, text: "Exclude the account svc-backup in all rules", correct: true, why: "Whoever steals this account can read everything unnoticed." }
+      - { id: p2, text: "Close alerts automatically if nobody reacts within an hour", correct: true, why: "Real alerts would disappear exactly when the team is overloaded." }
+      - { id: p3, text: "Turn off R5, because managers complain about calls during trips", correct: true, why: "Nine real cases in 30 days would have been overlooked." }
+      - { id: p4, text: "Give each exception an owner and a date for a new check", why: "This is good practice." }
+      - { id: p5, text: "Test after each change whether the rule still reports a simulated attack", why: "It proves that the rule is still sharp." }
+  - id: channel
+    kind: table
+    title: "Choose channel and storage"
+    instructions: "Choose the channel for each event."
+    guided: "Ask, 'What happens if somebody sees this only tomorrow?'"
+    hint: "Exactly two events justify a call at night."
+    points: 5
+    rowHeader: "Event"
+    columns:
+      - { id: ch, label: "Channel", options: [{ id: call, label: "Call at any time" }, { id: queue, label: "Queue, during working hours" }, { id: rep, label: "Monthly report" }, { id: arc, label: "Archive only" }] }
+    rows:
+      - { id: c1, label: "Protection stopped on a server at 2 a.m.", accept: { ch: [call] }, why: "It is often the last step before ransomware." }
+      - { id: c2, label: "Both uplinks of the data center are down", accept: { ch: [call] }, why: "The business stands still." }
+      - { id: c3, label: "Agent on one laptop silent for 24 hours", accept: { ch: [queue] }, why: "It has to be clarified, and not at night." }
+      - { id: c4, label: "Share of systems that deliver logs", accept: { ch: [rep] }, why: "It is a trend for management." }
+      - { id: c5, label: "Successful logins from four years ago", accept: { ch: [arc] }, why: "They are needed only for the authority or an investigation." }
+  - id: storage
+    kind: select
+    title: "Plan the storage"
+    instructions: "Select the ONE plan that meets all requirements."
+    guided: "Check each plan against three points: 90 days quickly searchable, five years unchangeable, deleted afterwards."
+    hint: "Two plans forget privacy or protection against changes."
+    points: 4
+    choose: 1
+    options:
+      - { id: s1, text: "90 days in the search system, then write-once archive up to five years, then deletion", correct: true, why: "It meets all three requirements at reasonable cost." }
+      - { id: s2, text: "Five years in the search system, with the right to correct entries", why: "The logs would be changeable, and the storage expensive." }
+      - { id: s3, text: "90 days in the search system, then deletion", why: "The authority requires five years." }
+      - { id: s4, text: "90 days in the search system, then an unlimited archive", why: "Privacy requires deletion after the period." }
+solution: |
+  **Adjustments.** Describe the harmless case exactly, use additional features such as the check digit, and pay attention to the place, such as uplink or workstation. R4 is the opposite case: few alerts, a high share of real ones, and the wrong channel.
+
+  **Dangerous proposals.** Global exceptions, automatic closing, and turning off because of complaints.
+
+  **Effect.** R1 falls to about 0, R2 to about 200 and R3 to about 300 in 30 days. Two analysts can manage the rest.
+
+  **Storage.** Search for 90 days, archive unchangeably up to five years, then delete.
+mistakes:
+  - "Judging a rule by its number of alerts. R4 has the fewest and is the most valuable."
+  - "Ignoring silent agents. Attackers like to turn them off."
+  - "Adjusting without a test. Afterwards, nobody knows whether the rule still works."
+lessons: [4.4-alerts-and-siem, 4.4-monitoring-tools, 4.4-monitoring-and-logs]

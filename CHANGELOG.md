@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Objective 4.4, alerting and monitoring: 3 lessons, 30 questions, 33 flashcards, 2 labs, 2 PBQs, 9 full acronym entries
 - Objective 4.3, vulnerability management: 5 lessons, 41 questions, 48 flashcards, 2 labs, 2 PBQs, 9 full acronym entries. Includes the 2026 change of the National Vulnerability Database. The build now also checks every link inside lesson text
 - Objective 4.2, asset management: 2 lessons, 18 questions, 24 flashcards, a reconciliation lab, a disposal PBQ, 7 full acronym entries. Based on NIST SP 800-88 Revision 2
 - Objective 4.1, security techniques for computing resources: 7 lessons, 42 questions, 50 flashcards, 2 labs, 2 PBQs, 38 full acronym entries

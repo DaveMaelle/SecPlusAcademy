@@ -1,0 +1,25 @@
+id: siem-correlation
+title: Four harmless lines become one alarm
+alt: Four systems report events with the same account between 02:01 and 02:20. The VPN reports 30 failed logins and a success. The directory reports a new administrator. The file server reports 9,000 files read. The firewall reports 40 gigabytes sent out. The SIEM connects them and raises one critical alert. An analyst reacts by blocking the account and isolating the computer.
+width: 760
+height: 350
+nodes:
+  - { id: a, label: "VPN 02:01", sub: "30 failures, then success", x: 12, y: 14, w: 214, h: 58, tone: one }
+  - { id: b, label: "Directory 02:04", sub: "new administrator", x: 12, y: 102, w: 214, h: 58, tone: one }
+  - { id: c, label: "File server 02:06", sub: "9,000 files read", x: 12, y: 190, w: 214, h: 58, tone: one }
+  - { id: d, label: "Firewall 02:20", sub: "40 GB to unknown address", x: 12, y: 278, w: 214, h: 58, tone: one }
+  - { id: s, label: "SIEM", sub: "same account, 19 minutes", x: 306, y: 122, w: 192, h: 104, tone: accent }
+  - { id: al, label: "Critical alert", sub: "one message, not four", x: 574, y: 60, w: 174, h: 64, tone: four }
+  - { id: an, label: "Analyst reacts", sub: "block account, isolate", x: 574, y: 220, w: 174, h: 64, tone: two }
+edges:
+  - { id: e1, from: a, to: s }
+  - { id: e2, from: b, to: s }
+  - { id: e3, from: c, to: s }
+  - { id: e4, from: d, to: s }
+  - { id: e5, from: s, to: al }
+  - { id: e6, from: al, to: an }
+steps:
+  - { title: "1. Single events", text: "Each system sees only its own part. For each line, there is a harmless explanation.", show: [a, b, c, d] }
+  - { title: "2. Correlation", text: "The SIEM recognizes that all four lines belong to the same account and lie within 19 minutes.", show: [a, b, c, d, e1, e2, e3, e4, s] }
+  - { title: "3. Alert", text: "One message with the entire story arrives, not four separate ones.", show: [s, e5, al] }
+  - { title: "4. Reaction", text: "The SIEM does not block anything by itself. A person or a connected system has to act.", show: [al, e6, an] }

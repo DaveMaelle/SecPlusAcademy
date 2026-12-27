@@ -6,15 +6,15 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 
 | Measure | Now |
 |---|---|
-| Topics taught | 202 / 797 (25%) |
-| Objectives with every topic taught | 7 / 28 (25%) |
-| Lessons | 32 (68,429 words) |
-| Practice questions | 197 / 2000 (10%) |
-| Flashcards | 258 / 800 (32%) |
-| Performance-based questions | 10 / 100 (10%) |
-| Laboratories | 10 / 50 (20%) |
+| Topics taught | 225 / 797 (28%) |
+| Objectives with every topic taught | 8 / 28 (29%) |
+| Lessons | 35 (74,247 words) |
+| Practice questions | 227 / 2000 (11%) |
+| Flashcards | 291 / 800 (36%) |
+| Performance-based questions | 12 / 100 (12%) |
+| Laboratories | 12 / 50 (24%) |
 | Acronyms listed with official expansion | 327 / 327 (100%) |
-| Acronyms with a full encyclopedia entry | 108 / 327 (33%) |
+| Acronyms with a full encyclopedia entry | 117 / 327 (36%) |
 
 | Objective | PDF page | Status | Topics taught | Questions | Cards | PBQs | Labs |
 |---|---|---|---|---|---|---|---|
@@ -34,7 +34,7 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 | 4.1 Given a scenario, apply common security techniques to computing resources. | 10 | validated | 41/41 | 42 | 50 | 2 | 2 |
 | 4.2 Explain the security implications of proper hardware, software, and data asset management. | 10 | validated | 12/12 | 18 | 24 | 1 | 1 |
 | 4.3 Explain various activities associated with vulnerability management. | 11 | validated | 38/38 | 41 | 48 | 2 | 2 |
-| 4.4 Explain security alerting and monitoring concepts and tools. | 11 | not started | 0/23 | 0 | 0 | 0 | 0 |
+| 4.4 Explain security alerting and monitoring concepts and tools. | 11 | validated | 23/23 | 30 | 33 | 2 | 2 |
 | 4.5 Given a scenario, modify enterprise capabilities to enhance security. | 12 | not started | 0/33 | 0 | 0 | 0 | 0 |
 | 4.6 Given a scenario, implement and maintain identity and access management. | 12 | not started | 0/41 | 0 | 0 | 0 | 0 |
 | 4.7 Explain the importance of automation and orchestration related to secure operations. | 13 | not started | 0/24 | 0 | 0 | 0 | 0 |
@@ -66,8 +66,6 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 **3.3** (30): all topics
 
 **3.4** (30): all topics
-
-**4.4** (23): all topics
 
 **4.5** (33): all topics
 

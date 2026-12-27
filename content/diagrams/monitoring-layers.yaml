@@ -1,0 +1,30 @@
+id: monitoring-layers
+title: Three areas, one central place
+alt: Systems, applications and infrastructure each send their logs with a common time to a central log server that is separated from them. From there, alerts, reports and an archive are fed. A scanner actively examines all three areas.
+width: 760
+height: 390
+nodes:
+  - { id: ntp, label: "Common time (NTP)", sub: "", x: 14, y: 12, w: 214, h: 40, tone: plain }
+  - { id: sys, label: "Systems", sub: "logins, rights, processes, load", x: 14, y: 80, w: 236, h: 62, tone: one }
+  - { id: app, label: "Applications", sub: "errors, exports, interfaces", x: 14, y: 172, w: 236, h: 62, tone: one }
+  - { id: inf, label: "Infrastructure", sub: "firewall, network, cloud", x: 14, y: 264, w: 236, h: 62, tone: one }
+  - { id: scan, label: "Scanner", sub: "", x: 14, y: 348, w: 236, h: 34, tone: three }
+  - { id: log, label: "Central logs", sub: "separate rights, one format", x: 330, y: 160, w: 200, h: 86, tone: accent }
+  - { id: al, label: "Alerts", sub: "react now", x: 602, y: 80, w: 146, h: 60, tone: four }
+  - { id: rp, label: "Reports", sub: "see trends", x: 602, y: 173, w: 146, h: 60, tone: two }
+  - { id: ar, label: "Archive", sub: "keep and prove", x: 602, y: 266, w: 146, h: 60, tone: two }
+edges:
+  - { id: t1, from: ntp, to: sys, dashed: true }
+  - { id: l1, from: sys, to: log }
+  - { id: l2, from: app, to: log }
+  - { id: l3, from: inf, to: log }
+  - { id: s1, from: scan, to: log, via: [[430, 365]], dashed: true }
+  - { id: o1, from: log, to: al }
+  - { id: o2, from: log, to: rp }
+  - { id: o3, from: log, to: ar }
+steps:
+  - { title: "1. Three areas", text: "Each area sees different things. The operating system does not know whether an export of 4,000 records is normal. The application does.", show: [sys, app, inf] }
+  - { title: "2. Same time", text: "All systems use the same time source. Otherwise, events cannot be put in order.", show: [ntp, t1, sys, app, inf] }
+  - { title: "3. One place", text: "Each entry leaves the system at once. An intruder can delete local logs, but not the central ones.", show: [sys, app, inf, l1, l2, l3, log] }
+  - { title: "4. Active examination", text: "Scans also find what writes no log: silent devices, open ports, missing updates.", show: [scan, s1, log] }
+  - { title: "5. Use", text: "Alerts demand a reaction now. Reports show trends. The archive keeps evidence for later.", show: [log, o1, al, o2, rp, o3, ar] }

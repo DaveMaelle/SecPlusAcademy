@@ -1,0 +1,33 @@
+id: tool-questions
+title: Which question does each tool answer?
+alt: A laptop, a switch, a server and a line to the internet stand in the middle. Agents and antivirus look inside the laptop. SNMP traps come from the switch. Benchmarks with SCAP and the vulnerability scanner examine the server. NetFlow and data loss prevention look at the traffic to the internet, one at the amount and the other at the content. All of them deliver to the SIEM.
+width: 760
+height: 400
+nodes:
+  - { id: lap, label: "Laptop", sub: "", x: 14, y: 14, w: 160, h: 46, tone: plain }
+  - { id: sw, label: "Switch", sub: "", x: 206, y: 14, w: 160, h: 46, tone: plain }
+  - { id: srv, label: "Server", sub: "", x: 398, y: 14, w: 160, h: 46, tone: plain }
+  - { id: net, label: "Internet line", sub: "", x: 590, y: 14, w: 156, h: 46, tone: plain }
+  - { id: ag, label: "Agent", sub: "what happens inside?", x: 14, y: 110, w: 160, h: 58, tone: one }
+  - { id: av, label: "Antivirus", sub: "is this file harmful?", x: 14, y: 188, w: 160, h: 58, tone: one }
+  - { id: tr, label: "SNMP trap", sub: "what has just failed?", x: 206, y: 110, w: 160, h: 58, tone: two }
+  - { id: bm, label: "Benchmark, SCAP", sub: "configured correctly?", x: 398, y: 110, w: 160, h: 58, tone: three }
+  - { id: vs, label: "Vuln. scanner", sub: "known weaknesses?", x: 398, y: 188, w: 160, h: 58, tone: three }
+  - { id: nf, label: "NetFlow", sub: "who, whom, how much?", x: 590, y: 110, w: 156, h: 58, tone: four }
+  - { id: dl, label: "DLP", sub: "what is leaving?", x: 590, y: 188, w: 156, h: 58, tone: four }
+  - { id: si, label: "SIEM", sub: "what does it all mean together?", x: 190, y: 320, w: 384, h: 62, tone: accent }
+edges:
+  - { id: e1, from: lap, to: ag }
+  - { id: e2, from: sw, to: tr }
+  - { id: e3, from: srv, to: bm }
+  - { id: e4, from: net, to: nf }
+  - { id: f1, from: av, to: si }
+  - { id: f2, from: tr, to: si }
+  - { id: f3, from: vs, to: si }
+  - { id: f4, from: dl, to: si }
+steps:
+  - { title: "1. Inside the computer", text: "An agent sees processes, files and versions. Antivirus judges whether something is harmful.", show: [lap, e1, ag, av] }
+  - { title: "2. Network devices", text: "A trap comes without being asked. The device reports its own problem.", show: [sw, e2, tr] }
+  - { title: "3. State of a system", text: "A benchmark says how it should be, and SCAP lets a machine check it. The scanner finds known weaknesses.", show: [srv, e3, bm, vs] }
+  - { title: "4. Traffic", text: "NetFlow sees the amount and the partners. DLP sees the content.", show: [net, e4, nf, dl] }
+  - { title: "5. Together", text: "The SIEM connects the answers.", show: [av, tr, vs, dl, f1, f2, f3, f4, si] }

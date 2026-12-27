@@ -1,0 +1,101 @@
+id: pbq-4.4-choose-the-tool
+kind: pbq
+objective: "4.4"
+title: "Choose the tool and read its output"
+topics: [4.4/tools, 4.4/tools/security-content-automation-protocol, 4.4/tools/benchmarks, 4.4/tools/agents-agentless, 4.4/tools/antivirus, 4.4/tools/data-loss-prevention, 4.4/tools/simple-network-management-protocol-traps, 4.4/tools/netflow, 4.4/tools/vulnerability-scanners, 4.4/tools/security-information-and-event-management]
+difficulty: 3
+minutes: 12
+goals:
+  - Match requirements with monitoring tools
+  - Recognize a tool by its output and draw the right conclusion
+scenario: |
+  The fictional ferry company Tidewater Lines is setting up its monitoring. You receive the wishes of the departments and samples from a trial.
+evidence:
+  - type: table
+    title: "Wishes"
+    columns: ["#", "Wish"]
+    rows:
+      - ["1", "Hear at once when a fan in a switch fails"]
+      - ["2", "See which devices send how much data to the outside"]
+      - ["3", "Stop passenger lists from being emailed to private addresses"]
+      - ["4", "Check 200 servers automatically against published recommended settings"]
+      - ["5", "Connect events from all systems and raise one alert"]
+      - ["6", "Find missing updates that attackers could use"]
+      - ["7", "Recognize known malicious files on laptops"]
+  - type: log
+    title: "Samples from the trial"
+    body: |
+      S1  rule 5.2.4 "root login over SSH disabled"  srv-07: FAIL   srv-08: PASS
+      S2  10.2.0.61 -> 203.0.113.8:443  TCP  84 GB  02:00-05:10
+      S3  sw-deck-3  fanFailure  fan=2  sent by device 04:12:09
+      S4  mail held: 212 passport numbers, to private address, sender j.dale
+      S5  srv-11  CVE-2099-7001  score 8.8  fixed in version 5.2
+tasks:
+  - id: tool
+    kind: match
+    title: "Match the tool"
+    instructions: "Match each wish with the tool that fulfills it. Each is used once."
+    guided: "Look at the verbs: *hear at once* (the device reports), *how much* (connection data), *stop lists* (content)."
+    hint: "Wish 4 needs settings and a machine-readable format. Wish 6 looks for weaknesses."
+    points: 14
+    options:
+      - { id: trap, label: "SNMP traps" }
+      - { id: flow, label: "NetFlow" }
+      - { id: dlp, label: "Data loss prevention" }
+      - { id: scap, label: "Benchmark in SCAP format" }
+      - { id: siem, label: "SIEM" }
+      - { id: vuln, label: "Vulnerability scanner" }
+      - { id: av, label: "Antivirus" }
+    items:
+      - { id: w1, text: "1  Fan failure at once", accept: [trap], why: "The device reports by itself." }
+      - { id: w2, text: "2  Amounts to the outside", accept: [flow], why: "It records partners and amounts." }
+      - { id: w3, text: "3  Passenger lists", accept: [dlp], why: "It recognizes sensitive content on its way out." }
+      - { id: w4, text: "4  Recommended settings", accept: [scap], why: "The benchmark says how it should be, and SCAP lets a machine check it." }
+      - { id: w5, text: "5  Connect events", accept: [siem], why: "Correlation is its main task." }
+      - { id: w6, text: "6  Missing updates", accept: [vuln], why: "It compares versions with known weaknesses." }
+      - { id: w7, text: "7  Malicious files", accept: [av], why: "Signatures recognize known malware." }
+  - id: samples
+    kind: match
+    title: "Draw the conclusion"
+    instructions: "Match each sample with the right conclusion. One conclusion is not needed."
+    guided: "S2 shows amount, partner and time. Does it say *what* was sent? S3 comes from the device itself."
+    hint: "The conclusion that is not needed claims to know a content that no sample shows."
+    points: 10
+    options:
+      - { id: k1, label: "Correct the setting on one server" }
+      - { id: k2, label: "Examine a possible data theft, content unknown" }
+      - { id: k3, label: "Replace hardware before the device overheats" }
+      - { id: k4, label: "Ask the sender, and offer a secure way" }
+      - { id: k5, label: "Plan an update within the deadline for high findings" }
+      - { id: k6, label: "84 GB of passport numbers were stolen" }
+    items:
+      - { id: s1, text: "S1", accept: [k1], why: "Only srv-07 fails this rule." }
+      - { id: s2, text: "S2", accept: [k2], why: "NetFlow shows the amount and not the content." }
+      - { id: s3, text: "S3", accept: [k3], why: "One fan has failed, and the trap came at once." }
+      - { id: s4, text: "S4", accept: [k4], why: "The message was held, so no harm was done. Usually, it is a mistake." }
+      - { id: s5, text: "S5", accept: [k5], why: "8.8 is high, and a corrected version exists." }
+  - id: agent
+    kind: table
+    title: "Agent or agentless?"
+    instructions: "Choose the suitable kind of monitoring for each group."
+    guided: "Can something be installed? Is the device often outside the company network?"
+    hint: "Two groups get an agent."
+    points: 4
+    rowHeader: "Group"
+    columns:
+      - { id: k, label: "Monitoring", options: [{ id: ag, label: "Agent" }, { id: al, label: "Agentless" }] }
+    rows:
+      - { id: g1, label: "Laptops of the crews, weeks at sea", accept: { k: [ag] }, why: "The agent records offline and reports later." }
+      - { id: g2, label: "Switches on the ships", accept: { k: [al] }, why: "Nothing can be installed. SNMP and syslog deliver the data." }
+      - { id: g3, label: "Database servers in the data center", accept: { k: [ag] }, why: "Details and quick isolation are important here." }
+      - { id: g4, label: "Old ticket printers", accept: { k: [al] }, why: "They do not permit software. Watch their traffic." }
+solution: |
+  **Tools.** Trap: the device reports. NetFlow: who and how much. DLP: what is leaving. Benchmark with SCAP: how it should be. SIEM: the connection. Scanner: known weaknesses. Antivirus: known malware.
+
+  **Samples.** Draw only conclusions that the sample supports. S2 is alarming, but it says nothing about the content.
+
+  **Agents.** Wherever details, offline recording and isolation count. Agentless wherever nothing can be installed.
+mistakes:
+  - "Reading a content into NetFlow. It records connection data."
+  - "Choosing the vulnerability scanner for wish 4. It searches for weaknesses, while the benchmark describes settings."
+lessons: [4.4-monitoring-tools]

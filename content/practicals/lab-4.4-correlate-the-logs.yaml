@@ -1,0 +1,131 @@
+id: lab-4.4-correlate-the-logs
+kind: lab
+objective: "4.4"
+title: "Find one attack in five logs"
+topics: [4.4/monitoring-computing-resources, 4.4/monitoring-computing-resources/systems, 4.4/monitoring-computing-resources/applications, 4.4/monitoring-computing-resources/infrastructure, 4.4/activities, 4.4/activities/log-aggregation, 4.4/activities/alerting, 4.4/tools/security-information-and-event-management, 4.4/tools/netflow, 4.4/activities/alert-response-and-remediation-validation, 4.4/activities/alert-response-and-remediation-validation/quarantine]
+difficulty: 4
+minutes: 40
+goals:
+  - Correct a wrong clock and bring events into the right order
+  - Connect events from several sources into one story
+  - Choose the first reaction and validate the correction
+scenario: |
+  Wednesday, 7:30 a.m. You work in the security team of the fictional company Pinegate Supplies. During the night, five systems recorded events. No alert was raised. All names, addresses and entries are synthetic. The time source of the mail gateway failed last week: its clock is exactly 30 minutes slow.
+diagram: siem-correlation
+evidence:
+  - type: log
+    title: "Mail gateway (clock 30 minutes slow)"
+    body: |
+      00:32:10  from billing@pinegate-supp1ies.example  to p.novak
+                subject "Overdue invoice"  attachment invoice_0931.html  delivered
+  - type: log
+    title: "Directory"
+    body: |
+      01:09:44  login ok      p.novak     from 198.51.100.77   (never seen before)
+      01:12:03  login ok      svc-backup  from BK-01           (daily)
+      01:21:30  group change  p.novak added herself to "Finance-Export"
+  - type: log
+    title: "Finance application"
+    body: |
+      01:24:05  p.novak  export customers+bank details  18,400 records
+      01:25:51  p.novak  export suppliers+bank details   2,150 records
+  - type: log
+    title: "Agent on workstation WS-61 (p.novak)"
+    body: |
+      01:05:18  browser opened C:\Users\p.novak\invoice_0931.html
+      01:05:40  form in the page sent user name and password to 198.51.100.77
+  - type: table
+    title: "NetFlow, 01:00 to 02:00"
+    columns: ["Source", "Destination", "Port", "Bytes"]
+    rows:
+      - ["BK-01", "FS-01", "445", "61,000,000,000"]
+      - ["VPN pool 10.9.0.14", "FIN-APP", "443", "48,000,000"]
+      - ["VPN pool 10.9.0.14", "198.51.100.77", "443", "46,000,000"]
+      - ["WS-61", "198.51.100.77", "443", "4,000"]
+tasks:
+  - id: timeline
+    kind: order
+    title: "Put the events in order"
+    instructions: "Put the events in the right order. Correct the time of the mail gateway first."
+    guided: "The clock of the mail gateway is 30 minutes *slow*, so add 30 minutes: 00:32 becomes 01:02. Then compare with the other times."
+    hint: "The email comes first, and the data leaves last."
+    points: 6
+    items:
+      - { id: e1, text: "An email with a prepared attachment is delivered", why: "Corrected time: 01:02:10." }
+      - { id: e2, text: "The attachment is opened on WS-61", why: "01:05:18" }
+      - { id: e3, text: "The page sends user name and password to the attacker", why: "01:05:40" }
+      - { id: e4, text: "Login with the stolen data from an unknown address", why: "01:09:44, four minutes later." }
+      - { id: e5, text: "The account gets the right to export", why: "01:21:30" }
+      - { id: e6, text: "Customer and supplier data is exported", why: "01:24:05 and 01:25:51" }
+  - id: relevance
+    kind: match
+    title: "Separate signal and noise"
+    instructions: "Match each line with your assessment. Assessments can be used more than once."
+    guided: "The backup moves the largest amount of data of the night. Is this unusual? Look at the note *daily* and at the direction: from the backup server to the file server."
+    hint: "The largest number is harmless here."
+    points: 10
+    options:
+      - { id: att, label: "Part of the attack" }
+      - { id: norm, label: "Normal operation" }
+    items:
+      - { id: r1, text: "BK-01 to FS-01, 61 GB", accept: [norm], why: "It is the nightly backup within the network." }
+      - { id: r2, text: "VPN pool to 198.51.100.77, 46 MB", accept: [att], why: "The amount fits the exported data, and it goes to the attacker's address." }
+      - { id: r3, text: "Login of svc-backup from BK-01", accept: [norm], why: "Known account, known source, daily at this time." }
+      - { id: r4, text: "p.novak added herself to a group", accept: [att], why: "Nobody approves her own rights, least of all at 1:21 a.m." }
+      - { id: r5, text: "WS-61 to 198.51.100.77, 4 KB", accept: [att], why: "Few bytes, and they contained the password." }
+  - id: react
+    kind: order
+    title: "React in the right order"
+    instructions: "It is 7:30 a.m. Put the first reactions in order."
+    guided: "The attacker still has a working password and perhaps an open session. First take away the access. Then preserve evidence and look for others who are affected."
+    hint: "Account, network, others, then informing and rules."
+    points: 5
+    items:
+      - { id: a1, text: "Block the account p.novak and end all of its sessions", why: "It takes away the attacker's access at once." }
+      - { id: a2, text: "Block 198.51.100.77 at the firewall, and isolate WS-61 without switching it off", why: "It stops further contact and preserves evidence." }
+      - { id: a3, text: "Search for other recipients of the email and other contacts with this address", why: "Attackers rarely write to only one person." }
+      - { id: a4, text: "Inform management and data protection about the stolen bank details", why: "Reporting periods can begin as soon as a theft becomes known." }
+      - { id: a5, text: "Write rules that would have reported this attack", why: "This is the lasting benefit, after the acute danger is over." }
+  - id: rules
+    kind: select
+    title: "Which rules would have helped?"
+    instructions: "Select the THREE rules that would have reported this attack with few false alarms."
+    guided: "Look for combinations that rarely occur in normal operation. A single login at night is frequent in many companies. A login from a new address *plus* a change of rights is not."
+    hint: "One of the wrong rules would be triggered every night by the backup."
+    points: 6
+    choose: 3
+    options:
+      - { id: k1, text: "Login from a new address, and within 30 minutes a change of rights for the same account", correct: true, why: "This combination is rare and typical for a stolen account." }
+      - { id: k2, text: "A user changes her own group membership", correct: true, why: "It should never happen in normal operation." }
+      - { id: k3, text: "Export of more than 5,000 records outside business hours", correct: true, why: "The application knows this event, and the limit fits the business." }
+      - { id: k4, text: "Any transfer of more than 10 GB within the network", why: "The backup would trigger it every night." }
+      - { id: k5, text: "Any email with an attachment", why: "Thousands of alerts a day would arrive." }
+      - { id: k6, text: "Any successful login", why: "It would report normal work." }
+  - id: validate
+    kind: select
+    title: "Validate the correction"
+    instructions: "At noon, a colleague says, 'All done.' Select the TWO checks that really prove this."
+    guided: "Ask what the attacker could have left behind: rights, sessions, forwarding rules, further accounts."
+    hint: "Check the state of the systems and not the statement of a person."
+    points: 4
+    choose: 2
+    options:
+      - { id: w1, text: "No contact with 198.51.100.77 from any system since the block, according to NetFlow", correct: true, why: "It covers all systems and not only WS-61." }
+      - { id: w2, text: "Group membership, sessions and mail forwarding of p.novak are back to the approved state", correct: true, why: "These are the usual remains after an account theft." }
+      - { id: w3, text: "The ticket has the status 'closed'", why: "A status proves nothing." }
+      - { id: w4, text: "P. Novak has changed her password on WS-61, which has not been cleaned", why: "The new password could be stolen again." }
+solution: |
+  **Order.** With the corrected clock, the email arrives at 01:02:10. The password is stolen three minutes later, and the attacker logs in at 01:09:44. Without the correction, the email would seem to have nothing to do with it.
+
+  **Signal and noise.** The largest transfer is the backup. The attack hides in small amounts: 4 kilobytes for the password and 46 megabytes for 20,550 records.
+
+  **Reaction.** First the account and its sessions, then the address and the computer, then other victims, then the reports.
+
+  **Rules.** Good rules combine rare events. A SIEM would have connected the mail gateway, directory, application, agent and NetFlow. The failed time source also deserves an alert.
+
+  **Validation.** Look at the systems: no contact any more, rights and forwarding in the approved state.
+mistakes:
+  - "Subtracting 30 minutes. A slow clock shows too little, so you have to add them."
+  - "Regarding the 61 GB of the backup as data theft because it is the largest number."
+  - "Resetting the password without ending open sessions. The attacker stays logged in."
+lessons: [4.4-monitoring-and-logs, 4.4-alerts-and-siem]

@@ -1,0 +1,78 @@
+id: pbq-4.4-from-alert-to-validation
+kind: pbq
+objective: "4.4"
+title: "From the alert to the validated correction"
+topics: [4.4/activities/alerting, 4.4/activities/log-aggregation, 4.4/activities/archiving, 4.4/activities/alert-response-and-remediation-validation, 4.4/activities/alert-response-and-remediation-validation/quarantine, 4.4/activities/alert-response-and-remediation-validation/alert-tuning, 4.4/tools/security-information-and-event-management]
+difficulty: 4
+minutes: 12
+goals:
+  - Classify alerts with the help of context
+  - Choose the right size of quarantine
+  - Bring response steps into order
+scenario: |
+  You have the night shift at the fictional chain Copper Kettle Hotels. Four alerts are waiting. The context comes from the inventory, the calendar and the last vulnerability scan.
+evidence:
+  - type: table
+    title: "Alerts and context"
+    columns: ["#", "Alert", "Context"]
+    rows:
+      - ["A", "Reception PC RC-14 contacts known ransomware server", "Second reception PC available. Agent installed"]
+      - ["B", "Attack on weakness in the product Nimbus on WEB-3", "WEB-3 does not use Nimbus. Attack failed"]
+      - ["C", "Account m.ferro: logins from Lisbon and Toronto within 20 minutes", "No trip in the calendar. No VPN of the company in either city"]
+      - ["D", "Email with attachment 'menu.xlsm' to 60 kitchens", "Attachment starts a hidden download. 2 of 60 opened"]
+tasks:
+  - id: triage
+    kind: table
+    title: "Check and contain"
+    instructions: "Choose the urgency and the containment for each alert."
+    guided: "Ask of each alert: did it succeed, or can it still? Then choose the *smallest* isolation that stops the harm. **C** concerns an account and not a computer."
+    hint: "One alert needs no isolation. Each kind of quarantine is used once."
+    points: 16
+    rowHeader: "Alert"
+    columns:
+      - { id: u, label: "Urgency", options: [{ id: now, label: "Act now" }, { id: later, label: "Note, and watch the source" }] }
+      - { id: q, label: "Containment", options: [{ id: pc, label: "Isolate the computer" }, { id: acc, label: "Block the account, end sessions" }, { id: mail, label: "Pull back the email from all mailboxes" }, { id: none, label: "None" }] }
+    rows:
+      - { id: ta, label: "A  Reception PC", accept: { u: [now], q: [pc] }, why: "The computer probably contains malware. The second PC keeps the reception working." }
+      - { id: tb, label: "B  WEB-3", accept: { u: [later], q: [none] }, why: "The product is not installed. The source may try other targets." }
+      - { id: tc, label: "C  m.ferro", accept: { u: [now], q: [acc] }, why: "Nobody travels from Lisbon to Toronto in 20 minutes." }
+      - { id: td, label: "D  menu.xlsm", accept: { u: [now], q: [mail] }, why: "58 kitchens have not opened it yet. The two that did need an examination like A." }
+  - id: steps
+    kind: order
+    title: "Handle alert A"
+    instructions: "Put the steps for RC-14 in the right order."
+    guided: "The containment protects the others. Evidence is secured *before* the computer is reinstalled. Validation comes before the return."
+    hint: "Isolate, secure, reinstall, validate, return, learn."
+    points: 6
+    items:
+      - { id: s1, text: "Isolate RC-14 with the agent, and leave it switched on", why: "It stops the contact and preserves the memory." }
+      - { id: s2, text: "Secure memory and suspicious files", why: "They show how the malware arrived." }
+      - { id: s3, text: "Reinstall from a clean image, and install updates", why: "It removes the cause reliably." }
+      - { id: s4, text: "Validate: no contact with the server, no suspicious tasks, protection active", why: "It proves the success." }
+      - { id: s5, text: "Return RC-14 to the reception, and watch it more closely", why: "Only a validated computer returns." }
+      - { id: s6, text: "Search all sites for the same sign, and adapt the rule", why: "The next case is recognized sooner." }
+  - id: wrong
+    kind: select
+    title: "Avoid mistakes"
+    instructions: "Select the TWO actions that would harm the investigation or the protection."
+    guided: "Which action destroys traces? Which one makes the monitoring blind?"
+    hint: "Both sound like quick relief."
+    points: 4
+    choose: 2
+    options:
+      - { id: x1, text: "Switch off RC-14 at the power plug", correct: true, why: "The memory with its traces is lost." }
+      - { id: x2, text: "Turn off the rule behind alert B, because it was not relevant tonight", correct: true, why: "Other servers may use Nimbus. It is better to add the scan data to the rule." }
+      - { id: x3, text: "Note the time of each step", why: "It is necessary for the later report." }
+      - { id: x4, text: "Move the logs of this night to the protected archive", why: "They are preserved as evidence." }
+solution: |
+  **Checking.** A, C and D are urgent. B failed, because the product does not exist there: scanner data gives the alert its context.
+
+  **Containment.** Computer, account or email: choose the size that stops the harm.
+
+  **Order.** Isolate, secure evidence, correct, validate, return, learn.
+
+  **Mistakes.** Pulling the plug destroys the memory. Turning off a rule because of a single harmless hit makes you blind.
+mistakes:
+  - "Isolating the computer for alert C. The attacker uses the account from outside, on his own computer."
+  - "Forgetting the two kitchens that opened the attachment."
+lessons: [4.4-alerts-and-siem]
