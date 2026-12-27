@@ -1,10 +1,10 @@
 # Project status
 
-**Updated 2026-12-26. Version 0.1.0. Not complete: 22 of 28 objectives are written.**
+**Updated 2026-12-26. Version 0.1.0. Not complete: 23 of 28 objectives are written.**
 
 ## Next task
 
-1. **Domain 5** (security program management, 161 topics), beginning with objective 5.1 (governance). See DEVELOPMENT_ROADMAP.md.
+1. **Objective 5.2** (risk management, with the risk calculator). See DEVELOPMENT_ROADMAP.md.
 2. **Check the main journey on the hosted app**: read a section and mark it, answer questions, take a short exam, do a lab, and review cards. Only the owner can sign in there.
 
 ## Done
@@ -13,6 +13,7 @@
 - Phase 1: application foundation, with tests
 - Phase 2: all four objectives of Domain 1 (111 topics) validated by the automated gates
 - Phase 5: all nine objectives of Domain 4 (246 topics) validated by the automated gates
+- Phase 6, in part: objective 5.1 (36 topics) validated by the automated gates
 - Phase 4: objectives 3.1 to 3.4 (129 topics) validated by the automated gates
 - Phase 3: objectives 2.1 to 2.5 (150 topics) validated by the automated gates
 - Ports trainer: 34 protocols, a quiz and 12 exercises
@@ -21,7 +22,7 @@
 
 ## Not done
 
-- Domain 5
+- Objectives 5.2 to 5.6
 - Study planner, readiness assessment, AI tutor, risk calculator, offline use, content editor
 - Technical review by a qualified person
 
@@ -30,7 +31,7 @@
 | Check | Result |
 |---|---|
 | Content gates | Pass |
-| Unit, content and migration tests | 777 of 777 |
+| Unit, content and migration tests | 811 of 811 |
 | Database tests, real PostgreSQL, Supabase Auth and PostgREST | 21 of 21, with the same update guard and time limits as the hosted platform |
 | Browser tests, production build | 21 of 21 |
 | Types, lint, GitHub checks, Vercel build | Pass |
@@ -38,6 +39,6 @@
 
 ## Content coverage
 
-See CONTENT_COVERAGE.md, generated at every build. In short: 636 of 797 topics, 675 of 2,000 questions, 823 of 800 flashcards, 28 of 50 labs, 31 of 100 PBQs, 266 of 327 full acronym entries.
+See CONTENT_COVERAGE.md, generated at every build. In short: 672 of 797 topics, 704 of 2,000 questions, 864 of 800 flashcards, 29 of 50 labs, 32 of 100 PBQs, 278 of 327 full acronym entries.
 
 Problems: KNOWN_ISSUES.md.

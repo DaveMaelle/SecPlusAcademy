@@ -4,7 +4,7 @@ import { gradePractical, gradeQuestion, gradeTask } from '@/lib/engine/grade'
 import { topicMastery, type Evidence } from '@/lib/engine/mastery'
 import { interval, preview, review } from '@/lib/engine/schedule'
 import { near, search } from '@/lib/engine/search'
-import { apportion, pickBlueprint, pickFresh, pickWeak, shuffle, type Candidate, type History } from '@/lib/engine/select'
+import { apportion, blueprintGaps, pickBlueprint, pickFresh, pickWeak, shuffle, spread, type Candidate, type History } from '@/lib/engine/select'
 
 const DAY = 86_400_000; const NOW = Date.parse('2026-12-26T12:00:00Z'); const base = { title: 't', instructions: 'i', guided: 'g', hint: 'h' }
 const c = (id: string, correct = false) => ({ id, text: id, correct, why: '' }); const seq = (n = 7) => () => { n = (n * 16807) % 2147483647; return n / 2147483647 }
@@ -41,6 +41,20 @@ describe('exam assembly', () => {
   const pool: Candidate[] = ['1.0', '2.0', '3.0', '4.0', '5.0'].flatMap((d) => Array.from({ length: 40 }, (_, i) => ({ id: `${d}-${i}`, domain: d, objective: d, topics: [d], difficulty: 1 + (i % 4) }))); const w = { '1.0': 12, '2.0': 22, '3.0': 18, '4.0': 28, '5.0': 20 }; const h = (o: Partial<History> = {}): History => ({ lastAt: NOW - DAY, lastCorrect: true, wrong: 0, seen: 1, lowConfidence: false, slow: false, ...o })
   it('splits any exam length exactly', () => { for (let n = 1; n <= 200; n++) expect(Object.values(apportion(n, w)).reduce((a, b) => a + b)).toBe(n); expect(apportion(90, w)).toEqual({ '1.0': 11, '2.0': 20, '3.0': 16, '4.0': 25, '5.0': 18 }) })
   it('follows the official weights without repeating a question', () => { const e = pickBlueprint(pool, 90, w, new Map(), seq())!; expect(e).toHaveLength(90); expect(new Set(e.map((q) => q.id)).size).toBe(90); expect(e.filter((q) => q.domain === '4.0')).toHaveLength(25) })
+  it('represents every objective of a domain when the quota allows it', () => {
+    const uneven: Candidate[] = ['1.0', '2.0', '3.0', '4.0', '5.0'].flatMap((d) => [1, 2, 3, 4].flatMap((o) => Array.from({ length: o === 1 ? 200 : 2 }, (_, i) => ({ id: `${d}-${o}-${i}`, domain: d, objective: `${d[0]}.${o}`, topics: [], difficulty: 3 }))))
+    for (let t = 0; t < 20; t++) { const e = pickBlueprint(uneven, 90, w, new Map(), Math.random)!; expect(new Set(e.map((q) => q.objective)).size).toBe(20); expect(e).toHaveLength(90) }
+  })
+  it('stays locked while a single objective has no questions, even if its domain has plenty', () => {
+    const o = (id: string, questions: number) => ({ id, domain: `${id[0]}.0`, questions }); const full = ['1.1', '2.1', '3.1', '4.1', '5.1'].map((x) => o(x, 60))
+    expect(blueprintGaps(full, 90, w).ready).toBe(true)
+    const one = blueprintGaps([...full, o('5.2', 0)], 90, w); expect(one.ready).toBe(false); expect(one.empty).toEqual(['5.2']); expect(one.short).toEqual([])
+    const thin = blueprintGaps([...full.slice(0, 4), o('5.1', 5)], 90, w); expect(thin.ready).toBe(false); expect(thin.short).toEqual(['5.0'])
+  })
+  it('spreads PBQs over the domains before repeating one', () => {
+    const p = ['1.1', '1.2', '1.3', '4.1', '4.2', '4.3', '5.1'].map((objective, i) => ({ id: i, objective }))
+    for (let t = 0; t < 20; t++) { expect(new Set(spread(p, 3, Math.random).map((x) => x.objective[0])).size).toBe(3); expect(spread(p, 5, Math.random)).toHaveLength(5) }
+  })
   it('refuses to fake a blueprint when a domain is short of questions', () => { expect(pickBlueprint(pool.filter((q) => q.domain === '1.0'), 90, w, new Map(), seq())).toBeNull() })
   it('puts unseen questions first, then the oldest', () => { const hist = new Map(pool.slice(0, 199).map((q, i) => [q.id, h({ lastAt: NOW - i * DAY })])); const p = pickFresh(pool, 3, hist, seq()).map((q) => q.id); expect(p).toEqual([pool[199].id, pool[198].id, pool[197].id]) })
   it('puts recent mistakes ahead of questions you know', () => { const ps = pool.slice(0, 10); const hist = new Map(ps.map((q, i) => [q.id, h(i === 6 ? { lastCorrect: false, wrong: 2 } : {})])); expect(pickWeak(ps, 1, hist, new Map([['1.0', 0.9]]), NOW, seq())[0].id).toBe(ps[6].id) })

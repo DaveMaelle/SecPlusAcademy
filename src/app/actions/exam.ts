@@ -1,8 +1,8 @@
 'use server'
 import { redirect } from 'next/navigation'
 import { z } from 'zod'
-import { pickBlueprint, pickFresh, pickWeak, shuffle, type Candidate } from '@/lib/engine/select'
-import { candidates, manifest, practicals, questionById, release } from '@/lib/server/content'
+import { blueprintGaps, pickBlueprint, pickFresh, pickWeak, shuffle, spread, type Candidate } from '@/lib/engine/select'
+import { candidates, coverage, manifest, practicals, questionById, release } from '@/lib/server/content'
 import { gradeAndFinalize, isExpired, loadExam } from '@/lib/server/exam'
 import { history, mastery } from '@/lib/server/progress'
 import { requireUser } from '@/lib/server/session'
@@ -23,12 +23,15 @@ export async function startExam(_: FormState, f: FormData): Promise<FormState> {
   let pool: Candidate[] = candidates.filter((q) => (!scope.size || scope.has(q.objective)) && (!c.difficulties.length || c.difficulties.includes(q.difficulty)) && (c.seen === 'any' || !h.has(q.id)))
   if (c.mode === 'challenge') pool = pool.filter((q) => q.difficulty >= 3)
   let picked: Candidate[] | null
-  if (c.mode === 'certification') picked = pickBlueprint(pool, c.count - c.pbqs, Object.fromEntries(manifest.domains.map((d) => [d.id, d.weightPercent])), h, rng)
+  if (c.mode === 'certification') {
+    const weights = Object.fromEntries(manifest.domains.map((d) => [d.id, d.weightPercent]))
+    picked = blueprintGaps(coverage.objectives.map((o) => ({ id: o.id, domain: `${o.id[0]}.0`, questions: o.questions })), 90, weights).ready ? pickBlueprint(pool, c.count - c.pbqs, weights, h, rng) : null
+  }
   else if (c.mode === 'weak') picked = pickWeak(pool, c.count, h, new Map([...m].map(([k, v]) => [k, v.score])), Date.now(), rng)
   else picked = shuffle(pickFresh(pool, c.count, h, rng), rng)
-  if (!picked) return { error: 'The question bank does not cover every domain yet, so a blueprint exam cannot be built honestly. Choose another mode.' }
+  if (!picked) return { error: 'The question bank does not cover every objective yet, so a simulation cannot be built honestly. Choose another mode.' }
   if (!picked.length) return { error: 'No questions match these choices. Widen the selection.' }
-  const labs = shuffle(practicals.filter((p) => p.kind === 'pbq' && (!scope.size || scope.has(p.objective))), rng).slice(0, c.pbqs)
+  const labs = spread(practicals.filter((p) => p.kind === 'pbq' && (!scope.size || scope.has(p.objective))), c.pbqs, rng)
   const items = [...labs.map((p) => ({ item_kind: 'practical', practical_id: p.id, question_id: null, content_hash: p.hash, choice_order: [], points_possible: PBQ_POINTS })),
     ...picked.map((q) => { const full = questionById.get(q.id)!; return { item_kind: 'question', question_id: q.id, practical_id: null, content_hash: full.hash, choice_order: shuffle(full.choices.map((x) => x.id), rng), points_possible: 1 } })].map((i, n) => ({ position: n + 1, ...i }))
   const id = must(await supabase.rpc('start_exam', { p_mode: c.mode, p_title: MODE_TITLES[c.mode], p_minutes: c.minutes || null, p_config: c, p_content_hash: release.hash, p_items: items })) as string

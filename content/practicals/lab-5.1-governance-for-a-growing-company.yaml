@@ -1,0 +1,139 @@
+id: lab-5.1-governance-for-a-growing-company
+kind: lab
+objective: "5.1"
+title: "Governance for a growing company"
+topics:
+  - 5.1/external-considerations
+  - 5.1/external-considerations/regulatory
+  - 5.1/external-considerations/industry
+  - 5.1/external-considerations/global
+  - 5.1/monitoring-and-revision
+  - 5.1/types-of-governance-structures
+  - 5.1/types-of-governance-structures/committees
+  - 5.1/types-of-governance-structures/centralized-decentralized
+  - 5.1/standards
+  - 5.1/procedures/onboarding-offboarding
+difficulty: 4
+minutes: 24
+goals:
+  - Recognize which external requirements have to be examined
+  - Turn vague rules into measurable standards
+  - Assess compliance with figures, and decide what has to be revised
+scenario: |
+  Cricket Hill Outdoor has grown from 20 to 260 employees in four years. It sells online in the USA and, for the past six months, in Germany. Everything used to be decided "by calling across the room". The managing director wants rules, "but please no bureaucracy".
+evidence:
+  - type: table
+    title: "Facts about the company"
+    columns: ["Area", "Situation"]
+    rows:
+      - ["Sales", "Online shop, own card payments (card numbers pass through the shop's server)"]
+      - ["Customers", "In 31 US states, and 4,100 in Germany"]
+      - ["Structure", "Head office and 6 stores. Each store has bought its own Wi-Fi and its own cash register system"]
+      - ["Company", "Not listed on the stock exchange, no health data"]
+  - type: table
+    title: "Existing 'rules'"
+    columns: ["No.", "Text"]
+    rows:
+      - ["R1", "Leaving colleagues should be removed from the system promptly"]
+      - ["R2", "Working from home is not permitted (2021)"]
+      - ["R3", "Administrators have to be careful"]
+  - type: log
+    title: "Figures of the last quarter"
+    body: |
+      Employees who left                        18
+      of these: account blocked on the same day  7
+      longest delay                             74 days
+      Employees working from home at least once 212
+      approved exceptions to R2                209
+      Administrator accounts                    31
+      of these: with a second factor            12
+tasks:
+  - kind: match
+    id: external
+    title: "Which requirements have to be examined?"
+    instructions: "Assign the assessment to each requirement."
+    guided: "Ask: do we do what this requirement is about, for whom, and where?"
+    hint: "One of them concerns only companies on the stock exchange."
+    points: 5
+    options:
+      - { id: contract, label: "Applies: by contract" }
+      - { id: likely, label: "Probably applies: have it assessed by lawyers" }
+      - { id: many, label: "Applies several times, depending on the customer's location" }
+      - { id: no, label: "Does not apply according to the facts" }
+    items:
+      - { id: x1, text: "PCI DSS", accept: [contract], why: "Card numbers pass through its own server." }
+      - { id: x2, text: "GDPR", accept: [likely], why: "The shop is offered to customers in Germany." }
+      - { id: x3, text: "Laws of the states about data breaches", accept: [many], why: "31 states, 31 possible laws." }
+      - { id: x4, text: "HIPAA (health data)", accept: [no], why: "No health data." }
+      - { id: x5, text: "Sarbanes-Oxley Act (reports of listed companies)", accept: [no], why: "The company is not listed." }
+  - kind: match
+    id: standard
+    title: "From wish to standard"
+    instructions: "Choose the BEST new wording."
+    guided: "A standard needs a value and must be checkable. And it has to fit reality."
+    hint: "For R2, look at the number of exceptions."
+    points: 3
+    options:
+      - { id: w1, label: "Accounts are blocked within one hour after the end of the last working day" }
+      - { id: w2, label: "Leaving colleagues are to be removed as soon as possible" }
+      - { id: w3, label: "Home office is permitted with a company device, VPN and second factor" }
+      - { id: w4, label: "Home office is prohibited without any exception" }
+      - { id: w5, label: "Administrators use a separate account with a second factor. Rights are reviewed quarterly" }
+      - { id: w6, label: "Administrators must be especially careful" }
+    items:
+      - { id: n1, text: "R1: leaving", accept: [w1], why: "A time that can be compared with the log." }
+      - { id: n2, text: "R2: home office", accept: [w3], why: "209 exceptions for 212 people: the rule no longer fits." }
+      - { id: n3, text: "R3: administrators", accept: [w5], why: "Three things that can be checked." }
+  - kind: match
+    id: figures
+    title: "Read the figures"
+    instructions: "Assign the correct value or conclusion."
+    guided: "Calculate shares: part divided by the whole."
+    hint: "7 ÷ 18 and 12 ÷ 31 are both about 39%."
+    points: 4
+    options:
+      - { id: v39, label: "About 39%" }
+      - { id: v99, label: "About 99%" }
+      - { id: vrev, label: "The rule has to be revised" }
+      - { id: venf, label: "The rule fits, but it is not being carried out" }
+      - { id: v74, label: "74%" }
+    items:
+      - { id: f1, text: "Share of leavers blocked on the same day", accept: [v39], why: "7 ÷ 18 = 38.9%." }
+      - { id: f2, text: "Share of people at home with an exception", accept: [v99], why: "209 ÷ 212 = 98.6%." }
+      - { id: f3, text: "Conclusion for home office", accept: [vrev], why: "This is revision: does the rule still fit?" }
+      - { id: f4, text: "Conclusion for leaving", accept: [venf], why: "This is monitoring: is it complied with? The procedure lacks a trigger." }
+  - kind: select
+    id: structure
+    title: "Choose the structure"
+    instructions: "Select the FOUR proposals that fit a company with 260 people and 6 stores."
+    guided: "Uniform minimum, short ways, clear authority."
+    hint: "Six different cash register systems cannot be protected together."
+    points: 4
+    choose: 4
+    options:
+      - { id: s1, text: "A minimum standard for all stores, decided centrally: Wi-Fi, cash registers, updates", correct: true, why: "At the moment, the weakest store determines the level." }
+      - { id: s2, text: "A committee from IT, sales, human resources and finance, monthly, one hour, with a budget of its own", correct: true, why: "Short, with authority, with everybody concerned." }
+      - { id: s3, text: "A message from the personnel system automatically starts the offboarding", correct: true, why: "This solves the 74 days." }
+      - { id: s4, text: "Every rule gets an owner and a review date", correct: true, why: "Otherwise, a rule from 2021 stays forever." }
+      - { id: s5, text: "Each store writes its own security policy", correct: false, why: "Six levels, and nobody can check them." }
+      - { id: s6, text: "The board approves every single access right", correct: false, why: "This is the owners' task. The board would be overloaded." }
+solution: |
+  **External:** PCI DSS (contract), GDPR (probably, have it examined), state laws (several). *Tip:* if the payment service took over the card numbers directly, far fewer systems would have to fulfill PCI DSS. **An architecture decision can save governance work.**
+
+  **Two figures, two different answers:**
+
+  | | Leaving | Home office |
+  |---|---|---|
+  | Figure | 39% on time | 99% with an exception |
+  | Is the rule right? | Yes | No |
+  | Problem | Implementation | Rule |
+  | Measure | Trigger from the personnel system | New rule with conditions |
+
+  *Anybody who only sees "not complied with" would have pressed harder in both cases, and would have been wrong in one of them.*
+
+  **"No bureaucracy":** one policy of three pages, four standards of one page each, three procedures. One committee with one hour a month. More is not necessary for 260 people.
+mistakes:
+  - "Enforcing the ban on home office more strictly, although 212 people work well that way."
+  - "Deciding the legal question about the GDPR yourself."
+  - "Taking over the 90 pages of a large corporation."
+lessons: [5.1-policies-standards-procedures, 5.1-structures-and-roles]

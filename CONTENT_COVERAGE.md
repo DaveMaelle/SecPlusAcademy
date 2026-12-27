@@ -6,15 +6,15 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 
 | Measure | Now |
 |---|---|
-| Topics taught | 636 / 797 (80%) |
-| Objectives with every topic taught | 22 / 28 (79%) |
-| Lessons | 78 (161,902 words) |
-| Practice questions | 675 / 2000 (34%) |
-| Flashcards | 823 / 800 (103%) |
-| Performance-based questions | 31 / 100 (31%) |
-| Laboratories | 28 / 50 (56%) |
+| Topics taught | 672 / 797 (84%) |
+| Objectives with every topic taught | 23 / 28 (82%) |
+| Lessons | 80 (166,390 words) |
+| Practice questions | 704 / 2000 (35%) |
+| Flashcards | 864 / 800 (108%) |
+| Performance-based questions | 32 / 100 (32%) |
+| Laboratories | 29 / 50 (58%) |
 | Acronyms listed with official expansion | 327 / 327 (100%) |
-| Acronyms with a full encyclopedia entry | 266 / 327 (81%) |
+| Acronyms with a full encyclopedia entry | 278 / 327 (85%) |
 
 | Objective | PDF page | Status | Topics taught | Questions | Cards | PBQs | Labs |
 |---|---|---|---|---|---|---|---|
@@ -40,7 +40,7 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 | 4.7 Explain the importance of automation and orchestration related to secure operations. | 13 | validated | 24/24 | 24 | 28 | 1 | 1 |
 | 4.8 Explain appropriate incident response activities. | 13 | validated | 21/21 | 27 | 29 | 2 | 1 |
 | 4.9 Given a scenario, use data sources to support an investigation. | 13 | validated | 13/13 | 25 | 23 | 1 | 1 |
-| 5.1 Summarize elements of effective security governance. | 14 | not started | 0/36 | 0 | 0 | 0 | 0 |
+| 5.1 Summarize elements of effective security governance. | 14 | validated | 36/36 | 29 | 41 | 1 | 1 |
 | 5.2 Explain elements of the risk management process. | 14 | not started | 0/38 | 0 | 0 | 0 | 0 |
 | 5.3 Explain the processes associated with third-party risk assessment and management. | 15 | not started | 0/20 | 0 | 0 | 0 | 0 |
 | 5.4 Summarize elements of effective security compliance. | 15 | not started | 0/24 | 0 | 0 | 0 | 0 |
@@ -48,8 +48,6 @@ A topic counts as *taught* only when a lesson section explains it in at least 60
 | 5.6 Given a scenario, implement security awareness practices. | 16 | not started | 0/22 | 0 | 0 | 0 | 0 |
 
 ## Topics not taught yet
-
-**5.1** (36): all topics
 
 **5.2** (38): all topics
 

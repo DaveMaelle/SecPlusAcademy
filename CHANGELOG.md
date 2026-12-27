@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Objective 5.1: two lessons on policies, standards and procedures, and on external rules, structures and roles, 29 questions, 41 flashcards, a lab, a performance-based question and 12 acronym entries. The certification simulation now stays locked until every objective has questions, represents every objective, and spreads PBQs over the domains.
 - Objective 3.4: two lessons on availability, sites and capacity, and on testing, backups and power, 32 questions, 44 flashcards, a lab, a performance-based question and 13 acronym entries. Domain 3 is complete.
 - Objective 3.3: two lessons on data types and classifications, and on states, places and methods, 29 questions, 40 flashcards, a lab, a performance-based question and 16 acronym entries.
 - Objective 3.2: three lessons on placement and failure modes, network appliances and firewall types, and secure connections, 37 questions, 46 flashcards, a lab, a performance-based question and 15 acronym entries. The content check now rejects diagram labels that would not be drawn.

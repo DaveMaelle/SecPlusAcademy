@@ -1,0 +1,21 @@
+id: document-pyramid
+title: Four kinds of documents
+alt: Policy at the top says what and why, is signed by the management and changes rarely. Below it, standards contain exact, mandatory values. Below that, procedures describe step by step how something is done. Beside them, guidelines recommend and are not mandatory.
+width: 760
+height: 340
+nodes:
+  - { id: p, label: "Policy", sub: "what and why, signed by the management", x: 170, y: 14, w: 330, h: 66, tone: accent }
+  - { id: s, label: "Standard", sub: "how much: 15 characters, 256 bits", x: 110, y: 132, w: 330, h: 66, tone: one }
+  - { id: r, label: "Procedure", sub: "how: step 1, step 2, step 3", x: 50, y: 250, w: 330, h: 66, tone: two }
+  - { id: g, label: "Guideline", sub: "recommendation, not mandatory", x: 510, y: 132, w: 236, h: 66, tone: three }
+  - { id: t, label: "Changes often", sub: "close to the work", x: 510, y: 250, w: 236, h: 66, tone: plain }
+  - { id: u, label: "Changes rarely", sub: "valid for years", x: 560, y: 14, w: 186, h: 66, tone: plain }
+edges:
+  - { id: e1, from: p, to: s, label: "becomes measurable", labelAt: [386, 110] }
+  - { id: e2, from: s, to: r, label: "becomes practicable", labelAt: [342, 228] }
+  - { id: e3, from: p, to: g, dashed: true }
+steps:
+  - { title: "1. Policy", text: "The management says what applies and why. Short, and valid for a long time.", show: [p, u] }
+  - { title: "2. Standard", text: "Exact values that can be checked. They are mandatory.", show: [p, s, e1] }
+  - { title: "3. Procedure", text: "Each step, so exact that a new person can follow it.", show: [s, r, e2, t] }
+  - { title: "4. Guideline", text: "A recommendation for good solutions. Nobody is punished for deviating from it.", show: [p, g, e3] }

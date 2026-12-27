@@ -1,0 +1,109 @@
+id: pbq-5.1-sort-the-documents
+kind: pbq
+objective: "5.1"
+title: "Sort documents and roles"
+topics:
+  - 5.1/guidelines
+  - 5.1/policies
+  - 5.1/standards
+  - 5.1/procedures
+  - 5.1/procedures/playbooks
+  - 5.1/roles-and-responsibilities-for-systems-and-data
+  - 5.1/roles-and-responsibilities-for-systems-and-data/owners
+  - 5.1/roles-and-responsibilities-for-systems-and-data/controllers
+  - 5.1/roles-and-responsibilities-for-systems-and-data/processors
+  - 5.1/roles-and-responsibilities-for-systems-and-data/custodians-stewards
+difficulty: 3
+minutes: 12
+goals:
+  - Assign sentences to the right kind of document
+  - Assign tasks to the right role
+scenario: |
+  Pebblebrook Dental has put all its rules into one 90-page document. Nobody reads it. You are asked to divide it into policy, standard, procedure, guideline and playbook. At the same time, the responsibilities for the patient files have to be clarified. A cloud provider stores them, and an external company evaluates satisfaction surveys.
+evidence:
+  - type: table
+    title: "Sentences from the old document"
+    columns: ["No.", "Sentence"]
+    rows:
+      - ["1", "Patient data is protected against unauthorized access at all times. The management bears the responsibility for this."]
+      - ["2", "Backups are encrypted with AES and a key length of 256 bits, and tested every 90 days."]
+      - ["3", "Open the program, choose 'New patient', scan the insurance card, check the name, save."]
+      - ["4", "We recommend standing with your back to the wall when you work on a train."]
+      - ["5", "If a laptop is reported stolen: lock it from a distance. Did it contain patient data? If yes, call the data privacy officer within one hour."]
+      - ["6", "Screens lock themselves after at most 3 minutes."]
+      - ["7", "Company devices may be used privately during breaks. Installing programs is prohibited."]
+tasks:
+  - kind: match
+    id: docs
+    title: "Which kind of document?"
+    instructions: "Assign each sentence."
+    guided: "Goal and responsibility: policy. Number: standard. Steps: procedure. 'We recommend': guideline. 'If ... then': playbook."
+    hint: "One sentence regulates what employees may do with devices."
+    points: 7
+    options:
+      - { id: pol, label: "Information security policy" }
+      - { id: aup, label: "Acceptable use policy" }
+      - { id: std, label: "Standard" }
+      - { id: proc, label: "Procedure" }
+      - { id: guide, label: "Guideline" }
+      - { id: play, label: "Playbook" }
+    items:
+      - { id: d1, text: "Sentence 1: patient data is protected", accept: [pol], why: "What and why, with the management's responsibility." }
+      - { id: d2, text: "Sentence 2: AES, 256 bits, 90 days", accept: [std], why: "Exact values that can be checked." }
+      - { id: d3, text: "Sentence 3: open the program, choose ...", accept: [proc], why: "Step by step." }
+      - { id: d4, text: "Sentence 4: back to the wall", accept: [guide], why: "A recommendation." }
+      - { id: d5, text: "Sentence 5: laptop reported stolen", accept: [play], why: "The reaction to an event, with a decision." }
+      - { id: d6, text: "Sentence 6: lock after 3 minutes", accept: [std], why: "A measurable value." }
+      - { id: d7, text: "Sentence 7: private use during breaks", accept: [aup], why: "What employees may do with the devices." }
+  - kind: match
+    id: roles
+    title: "Which role?"
+    instructions: "Assign the role for the patient files."
+    guided: "Who decides on the purpose? Who is accountable inside the company? Who carries out? Who works on behalf of somebody?"
+    hint: "A company can be controller or processor. People are owners, custodians or stewards."
+    points: 6
+    options:
+      - { id: own, label: "Owner" }
+      - { id: cus, label: "Custodian" }
+      - { id: ste, label: "Steward" }
+      - { id: con, label: "Controller" }
+      - { id: pro, label: "Processor" }
+    items:
+      - { id: r1, text: "Pebblebrook Dental as a company", accept: [con], why: "It decides why and how the data is processed." }
+      - { id: r2, text: "Head of the practice: decides who may see which file", accept: [own], why: "She is accountable for the data." }
+      - { id: r3, text: "IT administrator: sets up rights and backups", accept: [cus], why: "He carries out what the owner decides." }
+      - { id: r4, text: "Employee at reception: corrects duplicate and wrong entries", accept: [ste], why: "She takes care of the quality of the content." }
+      - { id: r5, text: "Cloud provider: stores the files according to the contract", accept: [pro], why: "It acts on instruction." }
+      - { id: r6, text: "The survey company sells the addresses to a toothpaste manufacturer", accept: [con], why: "It has determined a purpose of its own, and thereby violated the contract." }
+  - kind: select
+    id: fix
+    title: "What does the new document system need?"
+    instructions: "Select the THREE most important points."
+    guided: "Why did nobody read the old document, and why could nobody be held to it?"
+    hint: "Think of signature, date and people."
+    points: 3
+    choose: 3
+    options:
+      - { id: f1, text: "The management signs the policy", correct: true, why: "Without it, it is only a wish." }
+      - { id: f2, text: "Every document has an owner and a date for the next review", correct: true, why: "Otherwise, it becomes outdated unnoticed." }
+      - { id: f3, text: "Employees confirm the acceptable use policy after a short training", correct: true, why: "Only what is known can be complied with." }
+      - { id: f4, text: "All values are moved into the policy, so that everything is in one place", correct: false, why: "Then the management would have to sign again for every technical change." }
+      - { id: f5, text: "The documents are kept secret from the employees", correct: false, why: "Nobody can follow a rule that he does not know." }
+solution: |
+  | Sentence | Document | Recognizable by |
+  |---|---|---|
+  | 1 | Policy | Goal, responsibility of the management |
+  | 2, 6 | Standard | Numbers |
+  | 3 | Procedure | Steps |
+  | 4 | Guideline | "We recommend" |
+  | 5 | Playbook | "If ... then" |
+  | 7 | Acceptable use policy | "may", "prohibited" |
+
+  **Sentence 5 instead of 3:** both contain steps. The *event* and the *question* in between turn it into a playbook.
+
+  **The survey company** is the most instructive case: it was a processor. By selling the addresses, it determined a purpose of its own, and thus became a controller, with all the duties and with a broken contract. Pebblebrook still has to answer to its patients.
+mistakes:
+  - "Calling IT the owner because it has all the rights."
+  - "Taking sentence 6 for a policy because it is short. A number points to a standard."
+  - "Putting everything into one document."
+lessons: [5.1-policies-standards-procedures, 5.1-structures-and-roles]

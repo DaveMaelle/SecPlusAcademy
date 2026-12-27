@@ -21,11 +21,29 @@ export function pickFresh(pool: Candidate[], n: number, h: Map<string, History>,
   return shuffle(pool, rng).sort((a, b) => (h.get(a.id)?.lastAt ?? 0) - (h.get(b.id)?.lastAt ?? 0)).slice(0, n)
 }
 
-/** Fills each domain's quota from the official weights. Returns null when a domain cannot supply its share: never fakes a blueprint. */
+/** What still stops a fair 90-question simulation: domains with too few questions, and objectives that no question covers. */
+export function blueprintGaps(objectives: { id: string; domain: string; questions: number }[], n: number, weights: Record<string, number>) {
+  const need = apportion(n, weights); const have = Object.fromEntries(Object.keys(weights).map((d) => [d, objectives.filter((o) => o.domain === d).reduce((a, o) => a + o.questions, 0)]))
+  const short = Object.keys(weights).filter((d) => have[d] < need[d]); const empty = objectives.filter((o) => !o.questions).map((o) => o.id)
+  return { need, have, short, empty, ready: !short.length && !empty.length }
+}
+
+/** Fills each domain's quota from the official weights, with every objective of a domain represented where the quota allows it.
+ *  Returns null when a domain cannot supply its share: never fakes a blueprint. */
 export function pickBlueprint(pool: Candidate[], n: number, weights: Record<string, number>, h: Map<string, History>, rng: Rng): Candidate[] | null {
   const quota = apportion(n, weights); const out: Candidate[] = []
-  for (const [d, k] of Object.entries(quota)) { const got = pickFresh(pool.filter((q) => q.domain === d), k, h, rng); if (got.length < k) return null; out.push(...got) }
+  for (const [d, k] of Object.entries(quota)) {
+    const all = pickFresh(pool.filter((q) => q.domain === d), Infinity, h, rng); if (all.length < k) return null
+    const seen = new Set<string>(); const first = all.filter((q) => !seen.has(q.objective) && seen.add(q.objective)); const rest = all.filter((q) => !first.includes(q))
+    out.push(...[...first, ...rest].slice(0, k))
+  }
   return shuffle(out, rng)
+}
+
+/** Takes items from as many different domains as possible before repeating one. */
+export function spread<T extends { objective: string }>(xs: readonly T[], n: number, rng: Rng): T[] {
+  const count = new Map<string, number>(); const round = (x: T) => { const d = x.objective[0]; const c = count.get(d) ?? 0; count.set(d, c + 1); return c }
+  return shuffle(xs, rng).map((x) => ({ x, r: round(x) })).sort((a, b) => a.r - b.r).slice(0, n).map((y) => y.x)
 }
 
 export function weakness(q: Candidate, h: History | undefined, mastery: Map<string, number>, now: number): number {
