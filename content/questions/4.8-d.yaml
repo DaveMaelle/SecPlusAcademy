@@ -1,0 +1,17 @@
+- id: q-4.8-058
+  topics: [4.8/process, 4.8/process/containment, 4.8/process/recovery]
+  lesson: 4.8-incident-process#process
+  style: config-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nplaybook \"malware on client\"\n1 restore client from image\n2 isolate client\n3 collect evidence\n4 identify the malware\n```"
+  stem: "What is wrong with this order?"
+  choices:
+    - { id: a, text: "The malware must be identified before anything else is done", why: "Meanwhile, it could spread. Isolation is quick and does no harm.", tempting: "Knowledge helps with every step.", when: "Right in no case as the very first step." }
+    - { id: b, text: "The evidence must be collected last, after the restore", why: "After the restore, there is none left.", tempting: "Users want to work again.", when: "Right in no case." }
+    - { id: c, text: "The restore comes first and destroys the evidence", correct: true, why: "Isolate, collect, identify, and only then clean and restore." }
+    - { id: d, text: "Nothing, as long as all four steps are carried out", why: "The order decides what is lost.", tempting: "All the necessary steps are there.", when: "Right in no case." }
+  explanation: "Memory aid: contain, analyze, eradicate, recover. Playbooks are often written by people who want to get the user back to work quickly. Test them with a case and with the forensics team."
+  clues: ["order", "1 restore"]
+  misconception: contain-before-eradicate
+  refs: [comptia-sy0-701]

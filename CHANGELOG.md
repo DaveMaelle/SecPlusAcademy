@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Question bank: 146 more questions. It now has its planned 2,000, weighted like the exam.
 - Question bank: 91 more questions for domain 4.
 - Question bank: 64 more questions for domain 1.
 - Question bank: 87 more questions for domain 3.

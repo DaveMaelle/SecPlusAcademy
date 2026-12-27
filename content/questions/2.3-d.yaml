@@ -1,0 +1,131 @@
+- id: q-2.3-078
+  topics: [2.3/application/buffer-overflow, 2.3/application/memory-injection]
+  lesson: 2.3-application-vulnerabilities#buffer-overflow
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "Which measure makes attacks on memory harder, even if a program still contains a mistake?"
+  choices:
+    - { id: a, text: "The user closes all the windows on his screen before he starts a program and opens them again later", why: "Windows have nothing to do with the protection of memory.", tempting: "Fewer programs need less memory.", when: "Right in no case." }
+    - { id: b, text: "The program receives twice as much memory, so that long inputs find enough space in it", why: "The attacker simply sends a longer input.", tempting: "Overflow sounds like a lack of space.", when: "Right in no case." }
+    - { id: c, text: "The operating system loads programs to random addresses and forbids running code in data areas", correct: true, why: "The attacker no longer knows where to jump, and his data does not run." }
+    - { id: d, text: "The program is copied to a faster disk, so that the attack has less time to succeed", why: "Speed does not change the mistake.", tempting: "Attacks need time.", when: "Right in no case." }
+  explanation: "ASLR and DEP are safety nets of the system. They do not remove the mistake, and attackers find ways around them. The correction in the code and checked lengths remain necessary."
+  clues: ["even if"]
+  misconception: overflow-vs-injection
+  refs: [comptia-sy0-701]
+- id: q-2.3-079
+  topics: [2.3/application/race-conditions]
+  lesson: 2.3-application-vulnerabilities#race-conditions
+  style: control-selection
+  difficulty: 3
+  seconds: 80
+  stem: "A shop sells the last ticket twice whenever two customers pay in the same second. Which correction removes the cause?"
+  choices:
+    - { id: a, text: "Checking the stock twice in a row before the sale", why: "Between the second check and the sale, there is still a gap.", tempting: "Two checks seem safer.", when: "Right in no case." }
+    - { id: b, text: "Asking customers to pay more slowly at busy times", why: "Customers do not know about each other.", tempting: "The problem occurs with quick payments.", when: "Right in no case." }
+    - { id: c, text: "Installing a second web server for busy times", why: "More servers create even more simultaneous sales.", tempting: "Load seems to be the cause.", when: "Right for slow pages." }
+    - { id: d, text: "Checking and reducing the stock in one transaction", correct: true, why: "Nothing can happen between the two steps any more." }
+  explanation: "Atomic means: completely or not at all, and without anybody in between. A lock or a condition in the update (\"only if stock is above 0\") has the same effect. Test it with many simultaneous requests."
+  clues: ["in the same second"]
+  misconception: toc-tou-order
+  refs: [comptia-sy0-701]
+- id: q-2.3-080
+  topics: [2.3/web-based, 2.3/web-based/cross-site-scripting]
+  lesson: 2.3-application-vulnerabilities#web-based-vulnerabilities
+  style: config-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\n<p>Results for: <%= request.query.q %></p>\n```"
+  stem: "A page displays the search word in this way. What can happen with the address /search?q=<script>...</script>?"
+  choices:
+    - { id: a, text: "The script runs in the browser of whoever opens this address", correct: true, why: "The input becomes a part of the page without being converted." }
+    - { id: b, text: "The script runs in the database of the shop", why: "The line shows no database query.", tempting: "Searches use databases.", when: "Right for SQL commands in an unsafe query." }
+    - { id: c, text: "The page shows the script as harmless text", why: "This would be the result of a correct conversion.", tempting: "It is only a search word.", when: "Right with encoded output." }
+    - { id: d, text: "The server deletes the page because of the special characters", why: "Special characters do not delete anything.", tempting: "Something unexpected happens.", when: "Right in no case." }
+  explanation: "This is reflected cross-site scripting: the attacker sends the prepared link to a victim. Correction: encode on output, let the framework do it, and add a content security policy."
+  clues: ["request.query.q", "<script>"]
+  misconception: sqli-vs-xss
+  refs: [comptia-sy0-701]
+- id: q-2.3-081
+  topics: [2.3/hardware/firmware, 2.3/supply-chain/hardware-provider]
+  lesson: 2.3-platform-vulnerabilities#firmware
+  style: next-action
+  difficulty: 3
+  seconds: 70
+  stem: "The manufacturer of your servers announces a firmware update for a management chip that can be reached over the network. What do you do UNTIL it is installed?"
+  choices:
+    - { id: a, text: "Remove the chips from the mainboards of all the servers", why: "This would destroy the servers.", tempting: "Without a chip, there is no gap.", when: "Right in no case." }
+    - { id: b, text: "Put the management connections into a separate, closed network", correct: true, why: "The chip then cannot be reached from the normal network." }
+    - { id: c, text: "Install the operating system again on all the servers", why: "The chip works independently of the operating system.", tempting: "A new installation removes many problems.", when: "Right in no case." }
+    - { id: d, text: "Wait, because firmware cannot be attacked over the network", why: "This chip has its own network connection.", tempting: "Firmware lies deep in the device.", when: "Right for firmware without a network function." }
+  explanation: "Management chips can switch servers on and off, and show their screens, even when the server is off. They always belong in their own network, with their own strong passwords. Put their firmware on the patch plan."
+  clues: ["UNTIL", "reached over the network"]
+  misconception: zero-day-old
+  refs: [comptia-sy0-701]
+- id: q-2.3-082
+  topics: [2.3/virtualization/virtual-machine-escape, 2.3/virtualization/resource-reuse]
+  lesson: 2.3-platform-vulnerabilities#virtual-machine-escape
+  style: comparison
+  difficulty: 3
+  seconds: 70
+  scenario: "Report 1: \"Code in a guest system executed commands on the host.\"\nReport 2: \"A new guest system could read remains of a deleted one in its memory.\""
+  stem: "Which weaknesses are described?"
+  choices:
+    - { id: a, text: "1 resource reuse, 2 escape", why: "The two descriptions are swapped here.", tempting: "Both concern the separation of guests.", when: "Right in no case." }
+    - { id: b, text: "1 side loading, 2 jailbreaking", why: "Both terms belong to mobile devices.", tempting: "Limits are broken in all of them.", when: "Right in no case." }
+    - { id: c, text: "1 escape, 2 resource reuse", correct: true, why: "The one breaks through a border, and the other one finds something left behind." }
+    - { id: d, text: "1 cross-site scripting, 2 SQL injection", why: "Both terms belong to web applications.", tempting: "Foreign code runs somewhere.", when: "Right in no case." }
+  explanation: "Escape: patch the hypervisor and separate guests by their need for protection. Reuse: overwrite memory and disks before assigning them again. As a customer, you can protect yourself against the second one by encryption."
+  clues: ["on the host", "deleted one"]
+  misconception: escape-vs-reuse
+  refs: [comptia-sy0-701]
+- id: q-2.3-083
+  topics: [2.3/cloud-specific, 2.3/misconfiguration]
+  lesson: 2.3-platform-vulnerabilities#cloud-specific-vulnerabilities
+  style: first-action
+  difficulty: 4
+  seconds: 90
+  scenario: "```\n10:02  alert: storage \"invoices\" changed to public by role \"build-bot\"\n10:05  downloads from 14 unknown addresses\n```"
+  stem: "What do you do FIRST?"
+  choices:
+    - { id: a, text: "Ask the team responsible for \"build-bot\" about the reason", why: "The question is right, and it can wait for a minute.", tempting: "The change could be intended.", when: "Right as the second step." }
+    - { id: b, text: "Delete the storage with all the invoices", why: "The company would lose its own data and evidence.", tempting: "Then nobody could download anything.", when: "Right in no case." }
+    - { id: c, text: "Write to the 14 addresses and ask for the deletion", why: "Nobody knows who they are, and the door is still open.", tempting: "They have the data.", when: "Right in no case." }
+    - { id: d, text: "Make the storage private again", correct: true, why: "Every minute, strangers can download more invoices." }
+  explanation: "Close, preserve, understand: what was downloaded, does it have to be reported, why may a build program publish storage at all? A policy for the whole account can forbid public storage in general."
+  clues: ["changed to public", "downloads"]
+  misconception: misconfig-needs-patch
+  refs: [comptia-sy0-701]
+- id: q-2.3-084
+  topics: [2.3/cryptographic, 2.3/supply-chain/software-provider]
+  lesson: 2.3-supply-chain-and-configuration#cryptographic-vulnerabilities
+  style: scenario
+  difficulty: 3
+  seconds: 70
+  stem: "A widely used library creates \"random\" keys that can be predicted. The company's program uses this library. What has to be done after the update of the library?"
+  choices:
+    - { id: a, text: "All the keys made with it must be replaced", correct: true, why: "The update improves only new keys, and the old ones remain predictable." }
+    - { id: b, text: "Nothing more, because the update has closed the gap", why: "The weak keys are still in use.", tempting: "The library is up to date.", when: "Right for a gap that leaves nothing behind." }
+    - { id: c, text: "The old keys must be encrypted with a new key", why: "Whoever can predict them does not have to read them.", tempting: "Encryption protects keys.", when: "Right in no case." }
+    - { id: d, text: "The program must no longer use any encryption", why: "Then everything would be readable.", tempting: "The weak place would be gone.", when: "Right in no case." }
+  explanation: "With keys, passwords and certificates, always ask what has been created with the weakness. Good randomness is the basis of every cryptography. An inventory of the keys makes the exchange possible at all."
+  clues: ["predicted", "after the update"]
+  misconception: misconfig-needs-patch
+  refs: [comptia-sy0-701]
+- id: q-2.3-085
+  topics: [2.3/mobile-device]
+  lesson: 2.3-platform-vulnerabilities#mobile-device-vulnerabilities
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "A company wants to make sure that only checked apps run on its phones. Which setting does this BEST?"
+  choices:
+    - { id: a, text: "Recommend that employees read the reviews of an app", why: "Reviews can be bought, and few people read them.", tempting: "Many opinions help.", when: "Right in no case as a control." }
+    - { id: b, text: "Permit only apps from the company's own list", correct: true, why: "Side loading and unknown stores are then closed." }
+    - { id: c, text: "Limit the storage of the phones to a few gigabytes", why: "Malicious apps are often small.", tempting: "Fewer apps would fit.", when: "Right in no case." }
+    - { id: d, text: "Let the phones restart every night", why: "A restart does not remove installed apps.", tempting: "Some malware disappears with it.", when: "Right in no case for this aim." }
+  explanation: "Mobile device management offers a list, blocks unknown sources, recognizes jailbreaks and removes apps remotely. For private phones, the same applies to the protected area for work."
+  clues: ["only checked apps"]
+  misconception: sideload-vs-jailbreak
+  refs: [comptia-sy0-701]

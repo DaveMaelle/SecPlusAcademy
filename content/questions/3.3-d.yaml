@@ -1,0 +1,263 @@
+- id: q-3.3-065
+  topics: [3.3/data-types, 3.3/data-types/financial-information]
+  lesson: 3.3-data-types-and-classifications#data-types
+  style: comparison
+  difficulty: 2
+  seconds: 60
+  scenario: "File 1: bank details of 300 suppliers. File 2: a pending patent application. File 3: a contract under dispute."
+  stem: "Which data types fit, in this order?"
+  choices:
+    - { id: a, text: "Legal, financial, intellectual property", why: "None of the files fits its type here.", tempting: "All three terms are used.", when: "Right in no case." }
+    - { id: b, text: "Financial, intellectual property, legal", correct: true, why: "Payments, an invention, and a matter for lawyers." }
+    - { id: c, text: "Intellectual property, legal, financial", why: "Bank details are not an invention.", tempting: "A patent application is a legal procedure.", when: "Right in no case." }
+    - { id: d, text: "Public, critical, private", why: "These are classifications and not data types.", tempting: "They describe data as well.", when: "Right as an answer to a different question." }
+  explanation: "Type: what is the data about? Classification: how strongly must it be protected? From the type often follows which rules apply, and from the classification which measures."
+  clues: ["bank details", "patent", "dispute"]
+  misconception: type-vs-classification
+  refs: [comptia-sy0-701]
+- id: q-3.3-066
+  topics: [3.3/data-types/human-and-non-human-readable, 3.3/methods-to-secure-data]
+  lesson: 3.3-data-types-and-classifications#human-and-non-human-readable
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nold_backup.bin  4 GB   \"binary, not readable, may be published for testing\"\n$ strings old_backup.bin | head -3\nINSERT INTO customers VALUES (1,'Rosa Lind','rosa@...\n```"
+  stem: "What does this example show?"
+  choices:
+    - { id: a, text: "Binary files never contain personal data", why: "The third line proves the opposite.", tempting: "They look like chaos.", when: "Right in no case." }
+    - { id: b, text: "The file is encrypted with a weak method", why: "It is not encrypted at all, only stored in a compact form.", tempting: "One cannot read it directly.", when: "Right if the tool had found nothing." }
+    - { id: c, text: "Binary does not mean secret", correct: true, why: "A simple tool shows the customer data in the file." }
+    - { id: d, text: "The tool has changed the file", why: "It only reads and shows text parts.", tempting: "The content became visible.", when: "Right in no case." }
+  explanation: "\"I cannot read it\" is not a protection goal. Classify by content and not by appearance. Databases, backups, memory images and logs contain more than their owners think."
+  clues: ["not readable", "Rosa Lind"]
+  misconception: unreadable-means-secret
+  refs: [comptia-sy0-701]
+- id: q-3.3-067
+  topics: [3.3/data-classifications]
+  lesson: 3.3-data-types-and-classifications#data-classifications
+  style: next-action
+  difficulty: 3
+  seconds: 70
+  stem: "A company has nine levels of classification. Employees mark nearly everything with the middle one. What is the BEST improvement?"
+  choices:
+    - { id: a, text: "Twelve levels, so that every document finds its place", why: "Even more people would choose the middle one.", tempting: "More levels are more exact.", when: "Right in no case." }
+    - { id: b, text: "One single level for all the documents of the company", why: "Then the lunch menu and the salaries would be treated in the same way.", tempting: "Nobody can make a mistake.", when: "Right in no case." }
+    - { id: c, text: "A penalty for everybody who chooses the middle level", why: "People would choose another one, and not the right one.", tempting: "The middle level is used too often.", when: "Right in no case." }
+    - { id: d, text: "Three or four levels with clear examples", correct: true, why: "People can only use what they can remember." }
+  explanation: "Test each level with a question: what do I do differently from the level below? If there is no difference, the level is unnecessary. A good default setting helps more than a long guideline."
+  clues: ["nine levels"]
+  misconception: type-vs-classification
+  refs: [comptia-sy0-701]
+- id: q-3.3-068
+  topics: [3.3/general-data-considerations/data-states/data-in-transit, 3.3/methods-to-secure-data/encryption]
+  lesson: 3.3-protecting-data#data-in-transit
+  style: log-interpretation
+  difficulty: 3
+  seconds: 80
+  scenario: "```\nPOST http://intranet.example/salary/upload    file=salaries_nov.xlsx\nstorage: encrypted (AES-256)\n```"
+  stem: "Where is the weak point?"
+  choices:
+    - { id: a, text: "On the way: HTTP sends the file unencrypted", correct: true, why: "Everybody on the network path can read or change it." }
+    - { id: b, text: "In the storage: AES-256 is an outdated method", why: "AES-256 is a current and strong method.", tempting: "The number is well known.", when: "Right for DES or RC4." }
+    - { id: c, text: "In the name: files must never be called \"salaries\"", why: "The name matters far less than the open transfer.", tempting: "It attracts attention.", when: "Right in no case as the main point." }
+    - { id: d, text: "There is none, because the storage is encrypted", why: "The protection begins only when the file has arrived.", tempting: "Encryption is mentioned.", when: "Right with HTTPS." }
+  explanation: "Internal does not mean safe. Use HTTPS inside, too, redirect HTTP, and send HSTS. Then look at the other stations: the upload folder, temporary files, the backup."
+  clues: ["http://"]
+  misconception: states-mixup
+  refs: [comptia-sy0-701]
+- id: q-3.3-069
+  topics: [3.3/general-data-considerations/data-sovereignty]
+  lesson: 3.3-protecting-data#data-sovereignty
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "A public authority may store its data only in its own country. Which TWO points must be examined with a cloud provider, besides the main storage?"
+  select: 2
+  choices:
+    - { id: a, text: "Where backups and copies are stored", correct: true, why: "They often lie in a second region that is chosen automatically." }
+    - { id: b, text: "From where the support staff can access the data", correct: true, why: "Access from abroad can count like a transfer." }
+    - { id: c, text: "Which color the provider's logo has", why: "This has no connection with the place of the data.", tempting: "Logos show the origin of a company.", when: "Right in no case." }
+    - { id: d, text: "How many employees the provider has in total", why: "The number says nothing about the place of the data.", tempting: "Large providers have many locations.", when: "Right in no case." }
+  explanation: "Follow the data: main storage, copy, backup, logs, support, subcontractors. For each station, ask for the country, in writing. Technical limits by policy prevent that somebody chooses a wrong region by mistake."
+  clues: ["TWO", "besides the main storage"]
+  misconception: region-choice-is-enough
+  refs: [comptia-sy0-701]
+- id: q-3.3-070
+  topics: [3.3/general-data-considerations/geolocation, 3.3/methods-to-secure-data/geographic-restrictions]
+  lesson: 3.3-protecting-data#geolocation
+  style: scenario
+  difficulty: 3
+  seconds: 70
+  stem: "A streaming service shows a film only to visitors from one country. It decides by the IP address. What is this, and what is its weakness?"
+  choices:
+    - { id: a, text: "Data sovereignty, which can be deceived with a password", why: "Sovereignty asks which law applies to data.", tempting: "Countries play a part in both.", when: "Right in no case." }
+    - { id: b, text: "Tokenization, which can be deceived with a longer key", why: "No value is replaced by another one here.", tempting: "Licenses are a kind of token.", when: "Right in no case." }
+    - { id: c, text: "Geolocation, which can be deceived with a VPN", correct: true, why: "The address shows the exit of the connection, and not the person." }
+    - { id: d, text: "Data masking, which can be deceived with a new screen", why: "Nothing is hidden in the display.", tempting: "Some people do not see the film.", when: "Right in no case." }
+  explanation: "Geolocation estimates a place from address, GPS or radio cells. It is good for a first decision and weak as the only proof. For important cases, combine several signals."
+  clues: ["decides by the IP address"]
+  misconception: sovereignty-vs-geolocation
+  refs: [comptia-sy0-701]
+- id: q-3.3-071
+  topics: [3.3/methods-to-secure-data/tokenization, 3.3/methods-to-secure-data/encryption]
+  lesson: 3.3-protecting-data#tokenization
+  style: comparison
+  difficulty: 4
+  seconds: 90
+  stem: "A shop stores tokens in place of card numbers. Its own systems are attacked, and all the tokens are stolen. Why is this less serious than the theft of encrypted card numbers?"
+  choices:
+    - { id: a, text: "Tokens are longer than every encryption key", why: "The length does not matter for this.", tempting: "Long values are safer.", when: "Right in no case." }
+    - { id: b, text: "Tokens delete themselves when they are copied", why: "They remain, but they are worthless outside the shop.", tempting: "They are useless for the thief.", when: "Right in no case." }
+    - { id: c, text: "Encrypted numbers are always stored without a key", why: "The key exists, and it could be stolen as well.", tempting: "Keys should be separate.", when: "Right in no case." }
+    - { id: d, text: "A token cannot be calculated back, not even with a key", correct: true, why: "Only the payment provider's vault knows the connection." }
+  explanation: "Encrypted data is a locked box: whoever finds the key opens it. A token is a cloakroom ticket: without the cloakroom, it is only a number. The protection of the vault becomes the most important task."
+  clues: ["less serious"]
+  misconception: masking-vs-tokenization
+  refs: [comptia-sy0-701]
+- id: q-3.3-072
+  topics: [3.3/methods-to-secure-data/masking]
+  lesson: 3.3-protecting-data#masking
+  style: config-interpretation
+  difficulty: 3
+  seconds: 80
+  scenario: "```\nSELECT CONCAT('***-**-', RIGHT(ssn,4)) FROM staff;     -- view for the service desk\nGRANT SELECT ON staff TO servicedesk;\n```"
+  stem: "The service desk is supposed to see only the last four digits. Why does this not work?"
+  choices:
+    - { id: a, text: "The desk has the right to read the original table as well", correct: true, why: "Whoever may read the table does not need the masked view." }
+    - { id: b, text: "The stars are not a secure encryption method", why: "They are not meant to be one. The display is masked correctly.", tempting: "Stars can be typed by everybody.", when: "Right in no case." }
+    - { id: c, text: "Four digits are too few to recognize a person", why: "This is exactly the intention of the masking.", tempting: "The desk needs to recognize callers.", when: "Right if the desk could not do its work." }
+    - { id: d, text: "The view shows the first four digits and not the last", why: "RIGHT(ssn,4) takes the last four.", tempting: "Left and right are easily confused.", when: "Right with LEFT(ssn,4)." }
+  explanation: "Masking works only if the unmasked way is closed. Grant rights on the view and take them away on the table. Then test with the account of the service desk what it can really see."
+  clues: ["GRANT SELECT ON staff"]
+  misconception: masking-vs-tokenization
+  refs: [comptia-sy0-701]
+- id: q-3.3-073
+  topics: [3.3/methods-to-secure-data/segmentation]
+  lesson: 3.3-protecting-data#segmentation
+  style: scenario
+  difficulty: 3
+  seconds: 70
+  stem: "A hotel chain stores the guests' card data, preferences and loyalty points in one database. Card data falls under PCI DSS. What does separating the card data achieve?"
+  choices:
+    - { id: a, text: "The rules for card data no longer apply to the hotel chain at all", why: "They still apply to the separated part.", tempting: "The area becomes smaller.", when: "Right in no case." }
+    - { id: b, text: "Fewer systems fall under the strict rules of PCI DSS", correct: true, why: "The protection concentrates on a small area." }
+    - { id: c, text: "The guests can no longer pay by card in the hotels", why: "Payment goes on, only through the separate part.", tempting: "The data is moved.", when: "Right in no case." }
+    - { id: d, text: "The database becomes unreadable for everybody from now on", why: "Separation of data is no encryption.", tempting: "Protection sounds like locking away.", when: "Right in no case." }
+  explanation: "Separate by the need for protection: own network, own accounts, own keys. This lowers risk and the cost of examinations. Even better: do not store card data at all, but use tokens of the payment provider."
+  clues: ["PCI DSS", "separating"]
+  misconception: critical-vs-confidential
+  refs: [comptia-sy0-701]
+- id: q-3.3-074
+  topics: [3.3/methods-to-secure-data/permission-restrictions, 3.3/data-classifications/restricted]
+  lesson: 3.3-protecting-data#permission-restrictions
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\n/board/merger   label: Restricted\naccess list:    board (7), it-admins (12), all-staff (read, inherited)\n```"
+  stem: "What has to be corrected FIRST?"
+  choices:
+    - { id: a, text: "The label, because \"Restricted\" is too strict for a merger", why: "A planned merger is a typical example of this level.", tempting: "Labels are often too high.", when: "Right for published information." }
+    - { id: b, text: "The number of board members, because seven are too many", why: "They need the documents for their decision.", tempting: "Few people should have access.", when: "Right in no case." }
+    - { id: c, text: "The inherited right of all-staff", correct: true, why: "The whole company can read a restricted folder." }
+    - { id: d, text: "The name of the folder, because \"merger\" reveals the plan", why: "This is a good second thought. The open content is worse.", tempting: "The name can be seen by many people.", when: "Right as an improvement afterwards." }
+  explanation: "Inherited rights are the most frequent cause of open folders. Break the inheritance for sensitive folders, and then discuss whether twelve administrators need to read the content, or only to manage the folder."
+  clues: ["all-staff (read, inherited)"]
+  misconception: type-vs-classification
+  refs: [comptia-sy0-701]
+- id: q-3.3-075
+  topics: [3.3/methods-to-secure-data/hashing, 3.3/methods-to-secure-data/obfuscation]
+  lesson: 3.3-protecting-data#hashing
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "A company wants to publish statistics about its customers without anybody being recognized. Which way is BEST?"
+  choices:
+    - { id: a, text: "Publish all the records with hashed names", why: "Birthday, place and purchase are often enough to recognize somebody.", tempting: "The names are gone.", when: "Right in no case for publication." }
+    - { id: b, text: "Publish all the records, but reverse the names", why: "Everybody can read them backwards.", tempting: "They look strange at first.", when: "Right in no case." }
+    - { id: c, text: "Publish the records on a page with a long address", why: "Hidden pages are found sooner or later.", tempting: "Nobody knows the address.", when: "Right in no case." }
+    - { id: d, text: "Publish only totals, and leave out very small groups", correct: true, why: "Nobody can be found in \"2,140 customers aged 30 to 39\"." }
+  explanation: "Removing names is not enough, because combinations identify people. Totals, rounded values and a minimum size for each group protect better. Ask: could I find my neighbor in it?"
+  clues: ["without anybody being recognized"]
+  misconception: hashing-hides
+  refs: [comptia-sy0-701]
+- id: q-3.3-076
+  topics: [3.3/data-classifications/confidential, 3.3/general-data-considerations/data-states/data-in-use]
+  lesson: 3.3-data-types-and-classifications#confidential
+  style: next-action
+  difficulty: 3
+  seconds: 70
+  stem: "In a train, an employee works on a confidential offer. The person next to him reads along. Which state of the data is affected, and what helps?"
+  choices:
+    - { id: a, text: "Data in use: a privacy filter for the screen", correct: true, why: "On the screen, every encryption has ended." }
+    - { id: b, text: "Data at rest: a stronger encryption of the disk", why: "The disk is not the way by which the neighbor reads.", tempting: "The file is stored there.", when: "Right against theft of the switched-off laptop." }
+    - { id: c, text: "Data in transit: a VPN on the way to the company", why: "The neighbor looks at the screen and not at the network.", tempting: "He is traveling.", when: "Right in a public wireless network." }
+    - { id: d, text: "No state: people on a train may read everything", why: "The offer remains confidential in every place.", tempting: "A train is a public space.", when: "Right in no case." }
+  explanation: "Technology ends at the screen. For the last few inches, habits count: seat with the back to the wall, filter, dimmed screen, no phone calls with names. This belongs in every training on mobile work."
+  clues: ["reads along"]
+  misconception: states-mixup
+  refs: [comptia-sy0-701]
+- id: q-3.3-077
+  topics: [3.3/data-types/regulated, 3.3/data-types/legal-information]
+  lesson: 3.3-data-types-and-classifications#regulated
+  style: first-action
+  difficulty: 3
+  seconds: 70
+  stem: "A company wants to accept credit cards in its shop for the first time. What does it clarify FIRST with regard to the data?"
+  choices:
+    - { id: a, text: "Where it can buy the largest database for card numbers", why: "Large collections attract attackers.", tempting: "Data needs storage.", when: "Right in no case." }
+    - { id: b, text: "Whether it has to store card data at all", correct: true, why: "What is not stored does not have to be protected and cannot be stolen." }
+    - { id: c, text: "How long card numbers can be kept for advertising", why: "Card numbers do not serve advertising.", tempting: "Customer data is valuable.", when: "Right in no case." }
+    - { id: d, text: "Which employee has the best handwriting for the card numbers", why: "Card numbers must not be written down.", tempting: "Some orders come by phone.", when: "Right in no case." }
+  explanation: "Payment providers take over the collection, and give back a token. Then only a small part of PCI DSS remains. This is the cheapest protection: less data."
+  clues: ["for the first time"]
+  misconception: type-vs-classification
+  refs: [comptia-sy0-701]
+- id: q-3.3-078
+  topics: [3.3/data-types/trade-secret, 3.3/methods-to-secure-data/permission-restrictions]
+  lesson: 3.3-data-types-and-classifications#trade-secret
+  style: next-action
+  difficulty: 3
+  seconds: 80
+  stem: "A court asks a company how it protected its secret recipe. Which answer supports the claim BEST?"
+  choices:
+    - { id: a, text: "\"Everybody in the company knew that the recipe is important.\"", why: "Knowing is not a measure, and everybody is far too many.", tempting: "It shows awareness.", when: "Right in no case." }
+    - { id: b, text: "\"We have been using the recipe successfully for forty years.\"", why: "Success and age do not show any protection.", tempting: "It proves the value.", when: "Right for the value of the secret." }
+    - { id: c, text: "Few people with access, signed agreements, and logs", correct: true, why: "Only what is really treated as a secret is protected as a trade secret." }
+    - { id: d, text: "\"The recipe was on our website, but nobody noticed it.\"", why: "Then the recipe was already published.", tempting: "Nobody used it.", when: "Right in no case." }
+  explanation: "For trade secrets, the law asks for reasonable measures: rights, contracts, marking, training, leaving interviews. Collect the evidence before there is a dispute."
+  clues: ["how it protected"]
+  misconception: trade-secret-vs-patent
+  refs: [comptia-sy0-701]
+- id: q-3.3-079
+  topics: [3.3/data-classifications/sensitive, 3.3/data-classifications/public]
+  lesson: 3.3-data-types-and-classifications#sensitive
+  style: log-interpretation
+  difficulty: 3
+  seconds: 80
+  scenario: "```\nweb page \"Our team\"    names, photos, mobile numbers, birthdays\nclassification         Public\n```"
+  stem: "What is doubtful about this classification?"
+  choices:
+    - { id: a, text: "Names must never appear on a website", why: "With consent and a purpose, this is usual.", tempting: "Names are personal data.", when: "Right for employees without contact to customers." }
+    - { id: b, text: "The page must be classified as \"Critical\"", why: "A failure of this page would hardly do any harm.", tempting: "It sounds stricter.", when: "Right in no case." }
+    - { id: c, text: "Nothing, because everything on a website is public", why: "The question is whether it should be there.", tempting: "It really can be read by everybody.", when: "Right in no case." }
+    - { id: d, text: "Some of the details help attackers", correct: true, why: "Personal data does not become harmless because somebody publishes it." }
+  explanation: "Before publishing, ask for each detail: who needs this, and what could somebody do with it? Birthdays are used for security questions, and numbers for text messages with links."
+  clues: ["birthdays", "Public"]
+  misconception: critical-vs-confidential
+  refs: [comptia-sy0-701]
+- id: q-3.3-080
+  topics: [3.3/general-data-considerations/data-states/data-at-rest, 3.3/methods-to-secure-data]
+  lesson: 3.3-protecting-data#data-at-rest
+  style: best-answer
+  difficulty: 3
+  seconds: 70
+  stem: "Which data is \"at rest\"?"
+  choices:
+    - { id: a, text: "A backup on a tape in a cabinet", correct: true, why: "It is stored, and nobody is moving or using it." }
+    - { id: b, text: "An email on its way to a customer", why: "It is moving over the network.", tempting: "It is a stored text.", when: "Right as an example of data in transit." }
+    - { id: c, text: "A table that a program is calculating with", why: "It lies in the memory and is being used.", tempting: "It was loaded from a disk.", when: "Right as an example of data in use." }
+    - { id: d, text: "A video call between two offices", why: "It is being transferred at this moment.", tempting: "It can be recorded.", when: "Right as an example of data in transit." }
+  explanation: "One piece of data changes its state many times a day. For each state, there is a typical protection: encryption of storage, encryption of the way, control of memory and screen."
+  clues: ["at rest"]
+  misconception: states-mixup
+  refs: [comptia-sy0-701]

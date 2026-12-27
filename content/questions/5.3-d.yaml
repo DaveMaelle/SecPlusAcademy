@@ -1,0 +1,49 @@
+- id: q-5.3-060
+  topics: [5.3/vendor-assessment, 5.3/vendor-monitoring]
+  lesson: 5.3-assessing-and-selecting-vendors#vendor-assessment
+  style: next-action
+  difficulty: 3
+  seconds: 70
+  stem: "The security certificate of an important vendor expires next month, and he does not answer questions about it. What do you do?"
+  choices:
+    - { id: a, text: "Ask in writing, and prepare an alternative", correct: true, why: "Silence about an expiring proof is a warning sign." }
+    - { id: b, text: "Do nothing, because the certificate is still valid today", why: "Next month, the proof will be missing.", tempting: "It has not expired yet.", when: "Right in no case." }
+    - { id: c, text: "Extend the vendor's certificate yourself by one year", why: "Only the certifying body can do this.", tempting: "The date would fit again.", when: "Right in no case." }
+    - { id: d, text: "Publish on the internet that the vendor is insecure", why: "This is an unproven claim with legal consequences.", tempting: "It would create pressure.", when: "Right in no case." }
+  explanation: "Enter the end dates of all proofs in a calendar, with a reminder three months before. The contract should say what happens without a valid certificate: a right to audit, a reduction, or termination."
+  clues: ["expires next month"]
+  misconception: vendor-check-once
+  refs: [comptia-sy0-701]
+- id: q-5.3-061
+  topics: [5.3/agreement-types/service-level-agreement, 5.3/agreement-types/memorandum-of-understanding]
+  lesson: 5.3-agreements-and-monitoring#service-level-agreement-sla
+  style: comparison
+  difficulty: 3
+  seconds: 70
+  stem: "Which document contains a number that can be measured every month?"
+  choices:
+    - { id: a, text: "A memorandum of understanding", why: "It describes common intentions.", tempting: "Both are agreed on in writing.", when: "Right for a declaration of intent." }
+    - { id: b, text: "A service level agreement", correct: true, why: "For example, \"99.9% availability\" or \"answer within 30 minutes\"." }
+    - { id: c, text: "A non-disclosure agreement", why: "It contains a duty to keep silent.", tempting: "Such a paper is binding.", when: "Right for confidential conversations." }
+    - { id: d, text: "A business partners agreement", why: "It regulates shares, duties and decisions of partners.", tempting: "Shares are numbers.", when: "Right for a common business." }
+  explanation: "In questions, translate the abbreviation into its key word: SLA = measurable, MOU = intention, MOA = concrete duties, NDA = secret, MSA = general conditions, SOW = this job, BPA = partners."
+  clues: ["measured every month"]
+  misconception: mou-vs-moa
+  refs: [comptia-sy0-701]
+- id: q-5.3-062
+  topics: [5.3/rules-of-engagement, 5.3/vendor-assessment/penetration-testing]
+  lesson: 5.3-agreements-and-monitoring#rules-of-engagement
+  style: config-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nRules of engagement\nFound data:   testers may download samples of customer data as evidence\nStorage:      testers' private laptops, no deletion date\n```"
+  stem: "What has to be changed?"
+  choices:
+    - { id: a, text: "Nothing, because testers are trustworthy people", why: "Laptops get lost, no matter how trustworthy their owners are.", tempting: "Testers sign agreements.", when: "Right in no case." }
+    - { id: b, text: "The testers should download all the data and not only samples", why: "The danger would grow even further.", tempting: "Complete evidence is better.", when: "Right in no case." }
+    - { id: c, text: "Evidence without real data, encrypted storage, deletion date", correct: true, why: "Otherwise, the test itself creates a data breach." }
+    - { id: d, text: "The testers must not write down any results at all", why: "Then the test would be worthless.", tempting: "No notes, no leak.", when: "Right in no case." }
+  explanation: "A screenshot with masked names proves the finding just as well. Rules of engagement regulate not only the attack, but also what happens with everything that is found, until it has been deleted."
+  clues: ["private laptops", "no deletion date"]
+  misconception: pentest-without-rules
+  refs: [comptia-sy0-701]

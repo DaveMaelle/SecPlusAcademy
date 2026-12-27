@@ -1,0 +1,148 @@
+- id: q-2.4-113
+  topics: [2.4/malware-attacks/ransomware, 2.4/indicators/resource-inaccessibility]
+  lesson: 2.4-malware-and-physical-attacks#ransomware
+  style: scenario
+  difficulty: 3
+  seconds: 80
+  stem: "Attackers write: \"We have encrypted nothing. We have your patient files, and publish them on Friday.\" What kind of attack is this, and which control does NOT help against it?"
+  choices:
+    - { id: a, text: "A worm; network segmentation does not help", why: "Nothing spreads here, and segmentation often makes theft harder.", tempting: "Malware was probably used.", when: "Right in no case." }
+    - { id: b, text: "Extortion with stolen data; backups do not help", correct: true, why: "Nothing is missing at the clinic, but the secret is gone." }
+    - { id: c, text: "A denial-of-service attack; more servers do not help", why: "No service is overloaded in this case.", tempting: "The clinic is under pressure.", when: "Right for an overload attack." }
+    - { id: d, text: "A logic bomb; code reviews do not help", why: "No hidden condition waits in a program.", tempting: "Friday is a date.", when: "Right in no case." }
+  explanation: "Ransomware groups often do both: steal and encrypt. Against theft, few rights, monitoring of outgoing data and encryption with separate keys help. Clarify at once who has to be informed by law."
+  clues: ["encrypted nothing", "publish"]
+  misconception: delete-malware-done
+  refs: [comptia-sy0-701]
+- id: q-2.4-114
+  topics: [2.4/password-attacks, 2.4/network-attacks/credential-replay]
+  lesson: 2.4-application-crypto-and-password-attacks#password-attacks
+  style: comparison
+  difficulty: 3
+  seconds: 80
+  scenario: "Log 1: one account, 9,000 different passwords.\nLog 2: 9,000 accounts, two common passwords.\nLog 3: 9,000 pairs of name and password from the leak of another website, one attempt each."
+  stem: "Which attacks are these?"
+  choices:
+    - { id: a, text: "Spraying, credential stuffing, brute force", why: "In log 1, only one account is attacked.", tempting: "All three concern logins.", when: "Right in no case." }
+    - { id: b, text: "Credential stuffing, brute force, spraying", why: "In log 1, no pairs from a leak are used.", tempting: "All three terms fit in general.", when: "Right in no case." }
+    - { id: c, text: "Brute force, spraying, credential stuffing", correct: true, why: "Many passwords, few passwords, stolen pairs." }
+    - { id: d, text: "Three times brute force, because each log shows 9,000 attempts", why: "The pattern decides, and not the number.", tempting: "The numbers are equal.", when: "Right in no case." }
+  explanation: "The defense follows the pattern: lockout against 1, common passwords forbidden and counting per source against 2, unique passwords against 3. A second factor helps against all three."
+  clues: ["one account", "two common passwords", "pairs"]
+  misconception: brute-vs-spray
+  refs: [comptia-sy0-701]
+- id: q-2.4-115
+  topics: [2.4/network-attacks/domain-name-system-attacks]
+  lesson: 2.4-network-attacks#domain-name-system-dns-attacks
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\n14:20 query  ch4-00a1.sync-data.example  TXT   client 10.6.2.9\n14:20 query  ch4-00a2.sync-data.example  TXT   client 10.6.2.9\n14:20 query  ch4-00a3.sync-data.example  TXT   client 10.6.2.9   (11,000 in one hour)\n```"
+  stem: "What is happening here MOST likely?"
+  choices:
+    - { id: a, text: "The client is looking for the address of a normal website", why: "One or two queries would be enough for this.", tempting: "Every visit begins with DNS.", when: "Right for a few queries." }
+    - { id: b, text: "The DNS server has been poisoned by an attacker", why: "Then answers would be wrong, and not the queries strange.", tempting: "DNS is involved.", when: "Right for forged addresses." }
+    - { id: c, text: "The client is updating its operating system", why: "Updates do not come as thousands of numbered names.", tempting: "Updates cause many connections.", when: "Right in no case." }
+    - { id: d, text: "Data is being smuggled out in DNS queries", correct: true, why: "Numbered names, one client and thousands of queries fit a tunnel." }
+  explanation: "DNS is allowed nearly everywhere, and few people look at it. Signs: long or numbered names, many TXT queries, a rare domain. Block the domain, isolate the client, and find the program."
+  clues: ["11,000 in one hour", "TXT"]
+  misconception: on-path-vs-replay
+  refs: [comptia-sy0-701]
+- id: q-2.4-116
+  topics: [2.4/application-attacks, 2.4/application-attacks/injection]
+  lesson: 2.4-application-crypto-and-password-attacks#application-attacks
+  style: first-action
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nPOST /api/login  {\"user\":\"admin'--\",\"pass\":\"x\"}   200  {\"role\":\"admin\"}\nGET  /api/export/customers                        200  6.1 MB\n```"
+  stem: "What has priority?"
+  choices:
+    - { id: a, text: "End this session, and take the login offline", correct: true, why: "Everybody can become an administrator with this input at the moment." }
+    - { id: b, text: "Change the administrator's password to a longer one", why: "The attack does not need the password.", tempting: "The account \"admin\" was used.", when: "Right in addition, if the password could be read." }
+    - { id: c, text: "Increase the limit for the size of exports", why: "This would only help the thief.", tempting: "6.1 MB have been transferred.", when: "Right in no case." }
+    - { id: d, text: "Remove the word \"admin\" from the page's text", why: "The gap is in the query and not in the text.", tempting: "The attacker used this word.", when: "Right in no case." }
+  explanation: "The two characters -- turn the rest of the query into a comment, and so the password check disappears. Correct with parameterized queries. The export means a data breach: start the process for reports now."
+  clues: ["admin'--", "6.1 MB"]
+  misconception: one-indicator-proof
+  refs: [comptia-sy0-701]
+- id: q-2.4-117
+  topics: [2.4/physical-attacks, 2.4/physical-attacks/brute-force]
+  lesson: 2.4-malware-and-physical-attacks#physical-attacks
+  style: log-interpretation
+  difficulty: 3
+  seconds: 80
+  scenario: "```\ndoor panel \"archive\"  PIN wrong x 212   22:05-22:31\ndoor panel \"archive\"  PIN ok            22:31\n```"
+  stem: "What happened, and which setting was missing?"
+  choices:
+    - { id: a, text: "An employee was looking for the right key; a larger key ring was missing", why: "The panel works with a PIN and not with keys.", tempting: "It took a long time.", when: "Right in no case." }
+    - { id: b, text: "Somebody tried PINs until one fitted; a lockout was missing", correct: true, why: "212 attempts within 26 minutes should have triggered an alarm." }
+    - { id: c, text: "The panel is broken; a new battery was missing", why: "It recognized the right PIN at the end.", tempting: "Many errors can point to a defect.", when: "Right without a success and without a pattern." }
+    - { id: d, text: "A visitor copied a badge; a protective cover was missing", why: "No badge appears in the log at all.", tempting: "Doors are often opened with badges.", when: "Right for RFID cloning." }
+  explanation: "Physical logins need the same rules as digital ones: limit, delay, alarm, second factor. Four-digit PINs have only 10,000 possibilities. Then look at the camera's pictures from 22:05."
+  clues: ["x 212", "PIN ok"]
+  misconception: one-indicator-proof
+  refs: [comptia-sy0-701]
+- id: q-2.4-118
+  topics: [2.4/network-attacks/wireless, 2.4/network-attacks]
+  lesson: 2.4-network-attacks#wireless-attacks
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "In an office, laptops are repeatedly thrown out of the Wi-Fi by forged messages. Which setting prevents this kind of attack?"
+  choices:
+    - { id: a, text: "A stronger signal of the access points", why: "Forged messages would still be accepted.", tempting: "A weak signal also causes disconnections.", when: "Right for poor coverage." }
+    - { id: b, text: "A hidden name of the wireless network", why: "The attacker sees the name in the traffic.", tempting: "What is hidden seems safe.", when: "Right in no case." }
+    - { id: c, text: "Protected management frames", correct: true, why: "The access point and the laptop then recognize forged disconnect messages." }
+    - { id: d, text: "A longer lifetime of the IP addresses", why: "The attack works below the IP level.", tempting: "Addresses are given out again after each disconnection.", when: "Right in no case." }
+  explanation: "Such disconnections are often only the beginning: afterwards, the attacker records the new login or offers a false network. An alarm for many disconnect messages is therefore useful."
+  clues: ["forged messages"]
+  misconception: on-path-vs-replay
+  refs: [comptia-sy0-701]
+- id: q-2.4-119
+  topics: [2.4/indicators, 2.4/malware-attacks/spyware]
+  lesson: 2.4-indicators#reading-indicators
+  style: next-action
+  difficulty: 3
+  seconds: 80
+  stem: "The phone of a manager gets warm, its battery is empty by noon, and its data usage has tripled since a trip. What is the BEST next step?"
+  choices:
+    - { id: a, text: "Buy a stronger battery, and go on using it", why: "This treats one sign and ignores the others.", tempting: "Batteries do grow old.", when: "Right if the battery were the only sign." }
+    - { id: b, text: "Delete some photos, and continue as before", why: "Photos do not explain the use of data.", tempting: "The phone is overloaded.", when: "Right in no case." }
+    - { id: c, text: "Install three security apps from an unknown store on it", why: "This could bring even more malware.", tempting: "More protection sounds good.", when: "Right in no case." }
+    - { id: d, text: "Have it examined, and use a replacement phone until then", correct: true, why: "Several signs together point to spyware, and one alone would not." }
+  explanation: "Think of what the phone hears and sees: meetings, messages, places. Do not discuss the suspicion near it. For risky trips, many companies hand out travel devices that are wiped afterwards."
+  clues: ["tripled since a trip"]
+  misconception: one-indicator-proof
+  refs: [comptia-sy0-701]
+- id: q-2.4-120
+  topics: [2.4/cryptographic-attacks, 2.4/cryptographic-attacks/collision]
+  lesson: 2.4-application-crypto-and-password-attacks#cryptographic-attacks
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "A program still checks its updates with MD5. What is the danger, and what helps?"
+  choices:
+    - { id: a, text: "Two files can have the same hash; use a signature", correct: true, why: "The harmless file is checked, and the malicious one is delivered." }
+    - { id: b, text: "MD5 reveals the content of the update; use a longer password", why: "A hash does not reveal the content of a file, and no password is involved.", tempting: "MD5 is known as weak.", when: "Right in no case." }
+    - { id: c, text: "MD5 takes too long for large files; use a faster computer", why: "MD5 is one of the fastest methods.", tempting: "Checks cost time.", when: "Right in no case." }
+    - { id: d, text: "MD5 works only with text files; use a different file format", why: "It works with every kind of file.", tempting: "Updates are not text.", when: "Right in no case." }
+  explanation: "For checks against attackers, MD5 and SHA-1 are out of the question, because collisions can be made. A hash alone also says nothing about the origin. Only a signature proves who made the file."
+  clues: ["MD5"]
+  misconception: collision-vs-birthday
+  refs: [comptia-sy0-701]
+- id: q-2.4-121
+  topics: [2.4/malware-attacks/virus, 2.4/malware-attacks]
+  lesson: 2.4-malware-and-physical-attacks#virus
+  style: definition
+  difficulty: 2
+  seconds: 50
+  stem: "What does a virus need in order to spread?"
+  choices:
+    - { id: a, text: "An open port, and no help from anybody", why: "This describes a worm and not a virus.", tempting: "Both spread malware.", when: "Right for a worm." }
+    - { id: b, text: "A host file, and somebody who opens it", correct: true, why: "Without the user's help, it stays where it is." }
+    - { id: c, text: "A date, on which it becomes active", why: "This describes a logic bomb and not a virus.", tempting: "Some viruses wait for a day.", when: "Right for a logic bomb." }
+    - { id: d, text: "A contract between two companies", why: "Malware does not need any contract.", tempting: "Bloatware often comes through contracts.", when: "Right for preinstalled trial programs." }
+  explanation: "Virus = passenger, worm = traveler on his own, Trojan = disguise, rootkit = hides, logic bomb = waits, keylogger = listens, ransomware = blackmails. One word for each is enough for most questions."
+  clues: ["spread"]
+  misconception: virus-vs-worm
+  refs: [comptia-sy0-701]

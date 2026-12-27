@@ -1,0 +1,48 @@
+- id: q-5.4-061
+  topics: [5.4/compliance-monitoring, 5.4/compliance-monitoring/automation]
+  lesson: 5.4-compliance#compliance-monitoring
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "A rule says: \"Administrator accounts without use for 45 days are disabled.\" How is compliance monitored BEST?"
+  choices:
+    - { id: a, text: "A yearly conversation with all the administrators", why: "Accounts would stay open for months.", tempting: "Conversations clarify misunderstandings.", when: "Right for rules that need judgment." }
+    - { id: b, text: "A daily automatic check that disables them and reports exceptions", correct: true, why: "The rule is clear and measurable, so a machine can follow it." }
+    - { id: c, text: "A poster with the rule in the administrators' office", why: "It reminds people and checks nothing.", tempting: "They see it every day.", when: "Right as an addition." }
+    - { id: d, text: "A longer period of 90 days, so that fewer accounts are affected", why: "This changes the rule and does not monitor it.", tempting: "It would cause less work.", when: "Right in no case." }
+  explanation: "Automate what can be measured, and use people for what needs judgment. The report of the exceptions is the interesting part: why does this account need to stay, who approved it, until when?"
+  clues: ["45 days"]
+  misconception: compliant-means-secure
+  refs: [comptia-sy0-701]
+- id: q-5.4-062
+  topics: [5.4/privacy, 5.4/privacy/legal-implications]
+  lesson: 5.4-privacy#privacy
+  style: next-action
+  difficulty: 3
+  seconds: 70
+  stem: "A fitness app wants to share its users' training data with an insurance company. What is the FIRST question?"
+  choices:
+    - { id: a, text: "With which method the data is encrypted on the way", why: "It is important, and it comes only after the permission.", tempting: "Transfers need protection.", when: "Right as the next question." }
+    - { id: b, text: "How much the insurance company pays for it", why: "The price does not create a right.", tempting: "It is a business decision.", when: "Right in no case as the first one." }
+    - { id: c, text: "On which legal basis, and do the users know about it", correct: true, why: "Without a basis, the best encryption does not make the transfer legal." }
+    - { id: d, text: "Whether the data fits into one file", why: "This is only a technical detail.", tempting: "Formats have to be agreed on.", when: "Right for the implementation." }
+  explanation: "Training data says much about health, and many laws protect it especially. The order: purpose, legal basis, information, minimization, and then the technology of the protection."
+  clues: ["FIRST question"]
+  misconception: privacy-equals-security
+  refs: [comptia-sy0-701]
+- id: q-5.4-063
+  topics: [5.4/consequences-of-non-compliance, 5.4/compliance-reporting/external]
+  lesson: 5.4-compliance#consequences-of-non-compliance
+  style: scenario
+  difficulty: 4
+  seconds: 90
+  stem: "A company reports a breach four weeks too late. The authority finds the breach itself \"minor\". What will MOST likely still cause trouble?"
+  choices:
+    - { id: a, text: "Nothing, because the breach was only minor", why: "The size does not replace the deadline.", tempting: "Small matters are often dropped.", when: "Right if no duty to report had existed." }
+    - { id: b, text: "The minor breach will become a major one afterwards", why: "Facts do not grow because of a late report.", tempting: "Trouble often grows.", when: "Right in no case." }
+    - { id: c, text: "The authority has to pay for the investigation", why: "This has no effect on the company's violation.", tempting: "Investigations cost money.", when: "Right in no case." }
+    - { id: d, text: "The late report as a violation of its own", correct: true, why: "The duty to report applies independently of the size of the damage." }
+  explanation: "In many cases, the handling was punished harder than the event. When in doubt: report on time with what is known, and add the rest later. Practice this with lawyers before it is needed."
+  clues: ["four weeks too late"]
+  misconception: fines-only
+  refs: [comptia-sy0-701]

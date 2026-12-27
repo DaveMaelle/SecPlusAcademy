@@ -1,0 +1,48 @@
+- id: q-5.6-056
+  topics: [5.6/execution, 5.6/development]
+  lesson: 5.6-awareness-program#execution
+  style: scenario
+  difficulty: 3
+  seconds: 70
+  stem: "Night-shift workers in a factory have no company email and no computer. How does the awareness program reach them?"
+  choices:
+    - { id: a, text: "Short talks at the start of the shift", correct: true, why: "The form fits their place and time." }
+    - { id: b, text: "An email newsletter with a link to a video", why: "These workers have no company mailbox.", tempting: "It reaches everybody in the office.", when: "Right for office workers." }
+    - { id: c, text: "A leaflet that is sent to the managers in the office", why: "It would never arrive in the hall.", tempting: "Managers pass things on.", when: "Right in no case as the only way." }
+    - { id: d, text: "Nothing, because they do not use any computers", why: "They open doors, meet strangers and find USB sticks.", tempting: "Attacks seem to need a computer.", when: "Right in no case." }
+  explanation: "Ask for each group: where are they, when do they have five minutes, what can happen to them? A supervisor whom they trust convinces more than any video."
+  clues: ["no computer"]
+  misconception: no-baseline
+  refs: [comptia-sy0-701]
+- id: q-5.6-057
+  topics: [5.6/reporting-and-monitoring, 5.6/phishing/campaigns]
+  lesson: 5.6-awareness-program#reporting-and-monitoring
+  style: calculation
+  difficulty: 3
+  seconds: 80
+  stem: "In a practice campaign, 500 messages were delivered. 45 people clicked, 15 of them entered a password, and 120 people reported the message. Which statement is correct?"
+  choices:
+    - { id: a, text: "24% clicked, 9% reported, and 3% entered a password", why: "The first two are swapped here.", tempting: "The numbers are right.", when: "Right in no case." }
+    - { id: b, text: "24% reported, 9% clicked, and 3% entered a password", correct: true, why: "These are 120, 45 and 15 of 500 people." }
+    - { id: c, text: "33% of all the recipients entered a password", why: "15 of 45 are a third of those who clicked, not of all.", tempting: "15 ÷ 45 is 33%.", when: "Right as a share of the people who clicked." }
+    - { id: d, text: "120 people clicked, because they opened the message", why: "They reported it, and this is the desired behavior.", tempting: "120 is the largest number.", when: "Right in no case." }
+  explanation: "Always name the basis of a percentage. The most important value here is 24%. Compare it with the last campaign, and look at how fast the first report came."
+  clues: ["500", "45", "15", "120"]
+  misconception: click-rate-only
+  refs: [comptia-sy0-701]
+- id: q-5.6-058
+  topics: [5.6/user-guidance-and-training/situational-awareness, 5.6/user-guidance-and-training/hybrid-remote-work-environments]
+  lesson: 5.6-guidance-for-users#situational-awareness
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "An employee works in a café and goes to the counter to pay. What should he have learned?"
+  choices:
+    - { id: a, text: "To ask the person at the next table to watch the laptop", why: "He would trust a stranger with the company's data.", tempting: "Most people are helpful.", when: "Right in no case." }
+    - { id: b, text: "To turn the screen to the wall and leave it unlocked", why: "Anybody could turn it back and use it.", tempting: "Nobody sees the content at first glance.", when: "Right in no case." }
+    - { id: c, text: "To take the laptop with him, or to lock screen and device", correct: true, why: "Half a minute is enough for a thief or a curious person." }
+    - { id: d, text: "To close the document and leave the laptop open", why: "All the other documents and mails would be available.", tempting: "The confidential text is gone.", when: "Right in no case." }
+  explanation: "Mobile work moves the office into a public space. Three habits: never leave it alone, lock it always, choose the seat with care. Plus: report a loss at once, also on weekends."
+  clues: ["goes to the counter"]
+  misconception: awareness-vs-training
+  refs: [comptia-sy0-701]

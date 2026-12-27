@@ -1,0 +1,114 @@
+- id: q-1.2-057
+  topics: [1.2/zero-trust, 1.2/zero-trust/control-plane/policy-driven-access-control]
+  lesson: 1.2-zero-trust#what-zero-trust-means
+  style: scenario
+  difficulty: 3
+  seconds: 70
+  stem: "\"Access to the payroll system: only employees of HR, only with a managed device, only with a phishing-resistant factor, no matter from where.\" What does this sentence describe?"
+  choices:
+    - { id: a, text: "An implicit trust zone", why: "Trust is not given because of a place. The last words say so.", tempting: "Conditions define an area.", when: "Right for \"everybody in the office may\"." }
+    - { id: b, text: "Policy-driven access control", correct: true, why: "A central rule with conditions decides on each access." }
+    - { id: c, text: "Discretionary access control", why: "No owner of a file decides here as he likes.", tempting: "Somebody has written the rule.", when: "Right for sharing one's own files." }
+    - { id: d, text: "Physical isolation", why: "The system can be reached from everywhere.", tempting: "Access is limited.", when: "Right for a network without connections." }
+  explanation: "The policy is written once and applies to every request. The policy engine evaluates it with present facts: who, which device, which factor, which risk. A changed fact can end the access at any time."
+  clues: ["no matter from where"]
+  misconception: zt-location-trust
+  refs: [comptia-sy0-701]
+- id: q-1.2-058
+  topics: [1.2/zero-trust/data-plane/subject-system, 1.2/zero-trust/data-plane]
+  lesson: 1.2-zero-trust#subject-and-system
+  style: comparison
+  difficulty: 3
+  seconds: 70
+  stem: "Which pair belongs to the DATA plane of a Zero Trust architecture?"
+  choices:
+    - { id: a, text: "The policy engine and the policy administrator", why: "Both belong to the control plane, where decisions are made.", tempting: "They are the best-known parts.", when: "Right for the control plane." }
+    - { id: b, text: "The policy engine and the threat feed", why: "They deliver and evaluate information for the decision.", tempting: "Data is delivered.", when: "Right for the control plane." }
+    - { id: c, text: "The user's laptop and the gateway", correct: true, why: "The request and the data flow between these two." }
+    - { id: d, text: "The policy administrator and the identity provider", why: "They arrange access and confirm identities.", tempting: "Data about users is stored there.", when: "Right for the control plane." }
+  explanation: "Data plane: subject, system, enforcement point, resource. Control plane: engine, administrator and their sources. Question to remember: does user data flow through it?"
+  clues: ["DATA plane"]
+  misconception: control-vs-data-plane
+  refs: [comptia-sy0-701]
+- id: q-1.2-059
+  topics: [1.2/non-repudiation, 1.2/authentication-authorization-and-accounting]
+  lesson: 1.2-cia-and-non-repudiation#non-repudiation
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  scenario: "```\n02:14 user=admin  DELETE invoices 2025-*      source=console-2\n\"admin\" is used by five administrators with the same password\n```"
+  stem: "Why can nobody be held responsible for this action?"
+  choices:
+    - { id: a, text: "The log contains no time of the action", why: "The log does show the time, 02:14.", tempting: "Times matter as evidence.", when: "Right if the time were missing." }
+    - { id: b, text: "Deleting is never written into a log", why: "The entry proves the opposite.", tempting: "Deleted things disappear.", when: "Right in no case." }
+    - { id: c, text: "The invoices were from the year before", why: "The age of the data does not matter for this question.", tempting: "Old data seems less important.", when: "Right in no case." }
+    - { id: d, text: "The account belongs to nobody in particular", correct: true, why: "The log shows the account, and five people could have used it." }
+  explanation: "Accounting needs personal accounts. Shared ones destroy the value of every log. For emergencies, use an account in a vault that records who fetched the password, and when."
+  clues: ["used by five administrators"]
+  misconception: accounting-vs-authorization
+  refs: [comptia-sy0-701]
+- id: q-1.2-060
+  topics: [1.2/gap-analysis, 1.2/physical-security]
+  lesson: 1.2-gap-analysis#what-a-gap-analysis-is
+  style: first-action
+  difficulty: 3
+  seconds: 70
+  stem: "A company wants to do a gap analysis for the security of its building. What does it need FIRST?"
+  choices:
+    - { id: a, text: "A target to compare with, such as a standard", correct: true, why: "A gap is the distance between two states." }
+    - { id: b, text: "A list of all the burglaries in the city last year", why: "This helps with the risk analysis.", tempting: "It shows the danger.", when: "Right for estimating likelihood." }
+    - { id: c, text: "An offer for new cameras from three dealers", why: "The solution comes before the question here.", tempting: "Cameras often belong to it.", when: "Right after the gaps are known." }
+    - { id: d, text: "A guard who works through the night", why: "This would already be a measure.", tempting: "The building would be safer.", when: "Right if a gap calls for it." }
+  explanation: "Target, present state, difference, plan. Without a target, the analysis becomes a collection of opinions. The target can be a law, a standard, a contract, or a level that the company has chosen itself."
+  clues: ["gap analysis", "FIRST"]
+  misconception: gap-vs-risk
+  refs: [comptia-sy0-701]
+- id: q-1.2-061
+  topics: [1.2/deception-and-disruption-technology, 1.2/deception-and-disruption-technology/honeyfile]
+  lesson: 1.2-deception#what-deception-does-and-does-not-do
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\n23:51 file opened: \\\\fs2\\it\\passwords_backup.xlsx   user=l.brandt   host=WS-211\nNote: file is a honeyfile, no legitimate use\n```"
+  stem: "How should this event be treated?"
+  choices:
+    - { id: a, text: "As a normal access, because L. Brandt has the right to open it", why: "The right was given on purpose, so that the bait works.", tempting: "Rights were respected.", when: "Right for a normal file." }
+    - { id: b, text: "As a strong hint at an intruder: act at once", correct: true, why: "Nobody has a reason to open this file, so there are hardly any false alarms." }
+    - { id: c, text: "As a loss of real passwords: change all of them", why: "The passwords in the bait are invented.", tempting: "The name of the file is alarming.", when: "Right for a genuine list of passwords." }
+    - { id: d, text: "As a mistake: delete the file, so that nobody else is alarmed", why: "This would destroy a good alarm system.", tempting: "It causes work.", when: "Right in no case." }
+  explanation: "Is it curiosity, or a stolen account? A call to L. Brandt on a known number clarifies this. Look at what WS-211 has done in the last hours, before and after the bait."
+  clues: ["honeyfile", "no legitimate use"]
+  misconception: honey-mixup
+  refs: [comptia-sy0-701]
+- id: q-1.2-062
+  topics: [1.2/authentication-authorization-and-accounting/authorization-models, 1.2/authentication-authorization-and-accounting]
+  lesson: 1.2-aaa#authorization-models
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "A document may be opened only by people of the project team, from a company device, during the project period. Which authorization model expresses this BEST?"
+  choices:
+    - { id: a, text: "Role-based access control", why: "A role alone knows neither the device nor the period.", tempting: "The project team resembles a role.", when: "Right if the team membership were enough." }
+    - { id: b, text: "Mandatory access control", why: "No labels and clearance levels are mentioned.", tempting: "The rule is binding.", when: "Right for \"secret\" and similar levels." }
+    - { id: c, text: "Attribute-based access control", correct: true, why: "Several properties of person, device and time are combined in one rule." }
+    - { id: d, text: "Discretionary access control", why: "No owner shares it as he likes.", tempting: "Somebody has created the document.", when: "Right for a private shared folder." }
+  explanation: "Count the conditions: if a rule needs more than the position, attributes are the right tool. RBAC and ABAC are often combined: the role opens the door, and the attributes check the situation."
+  clues: ["project team", "company device", "period"]
+  misconception: authorization-model-mixup
+  refs: [comptia-sy0-701]
+- id: q-1.2-063
+  topics: [1.2/physical-security/sensors, 1.2/physical-security/sensors/microwave]
+  lesson: 1.2-physical-security#sensors
+  style: troubleshooting
+  difficulty: 3
+  seconds: 70
+  stem: "A motion sensor in a hall reports people although the hall is empty. In the corridor behind the thin wall, employees walk past. Which sensor is it MOST likely?"
+  choices:
+    - { id: a, text: "An infrared sensor", why: "Heat of bodies does not pass through the wall.", tempting: "It is the most common motion sensor.", when: "Right for false alarms by heaters or sunlight." }
+    - { id: b, text: "A pressure sensor", why: "It reacts only to weight on its own surface.", tempting: "It notices people.", when: "Right for false alarms by falling boxes." }
+    - { id: c, text: "An ultrasonic sensor", why: "Sound hardly passes through a wall.", tempting: "It also measures movement.", when: "Right for false alarms by moving air." }
+    - { id: d, text: "A microwave sensor", correct: true, why: "Its radio waves pass through thin walls and notice movement behind them." }
+  explanation: "Think of what the measured quantity can pass through. Correction: lower the range, turn the sensor away from the wall, or combine it with infrared, so that both must report at the same time."
+  clues: ["behind the thin wall"]
+  misconception: sensor-mixup
+  refs: [comptia-sy0-701]

@@ -1,0 +1,97 @@
+- id: q-1.1-032
+  topics: [1.1/control-types/detective, 1.1/categories/technical]
+  lesson: 1.1-control-types#detective-controls
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "Money keeps disappearing from a cash box, and nobody knows when. Which control answers the question BEST?"
+  choices:
+    - { id: a, text: "A camera with a time stamp", correct: true, why: "It is detective and shows when somebody opens the box." }
+    - { id: b, text: "A stronger lock on the cash box", why: "It could prevent the theft, and it does not show when it happened.", tempting: "It makes theft harder.", when: "Right as a preventive control." }
+    - { id: c, text: "A rule that nobody may take money", why: "Everybody in the office knows this already.", tempting: "It makes the expectation clear.", when: "Right as a directive control." }
+    - { id: d, text: "An insurance for the lost money", why: "It pays, and it finds nothing out.", tempting: "The damage would be covered.", when: "Right as a transfer of the risk." }
+  explanation: "Begin with the question that is to be answered: stop it, notice it, or repair it? \"When\" and \"who\" need detection. After that, prevention can be placed where it has the greatest effect."
+  clues: ["nobody knows when"]
+  misconception: detective-vs-preventive
+  refs: [comptia-sy0-701]
+- id: q-1.1-033
+  topics: [1.1/control-types/directive, 1.1/categories/managerial]
+  lesson: 1.1-control-types#directive-controls
+  style: log-interpretation
+  difficulty: 3
+  seconds: 80
+  scenario: "```\nControl A   \"Acceptable use policy\", approved by the board\nControl B   lecture by the security team for new employees, monthly\n```"
+  stem: "How do the two controls differ?"
+  choices:
+    - { id: a, text: "A is technical, and B is managerial", why: "No system enforces a policy by itself.", tempting: "Policies often speak of technology.", when: "Right in no case." }
+    - { id: b, text: "A is managerial, and B is operational", correct: true, why: "A is a decision of the management, and B is work that people carry out regularly." }
+    - { id: c, text: "A is operational, and B is physical", why: "A lecture is not a thing that protects by its presence.", tempting: "It takes place in a room.", when: "Right in no case." }
+    - { id: d, text: "A is corrective, and B is technical", why: "A policy repairs nothing, and a lecture is no system.", tempting: "Both prevent mistakes.", when: "Right in no case." }
+  explanation: "Both are directive in their type, because they tell people what to do. In the category, they differ. This is why questions must be read exactly: category or type?"
+  clues: ["approved by the board", "lecture"]
+  misconception: managerial-vs-operational
+  refs: [comptia-sy0-701]
+- id: q-1.1-034
+  topics: [1.1/control-types/preventive, 1.1/control-types/corrective]
+  lesson: 1.1-control-types#preventive-controls
+  style: scenario
+  difficulty: 3
+  seconds: 70
+  stem: "An automatic system blocks an account after an alarm, and restores a changed file from a copy. Which type is the RESTORING?"
+  choices:
+    - { id: a, text: "Preventive", why: "The change has already happened.", tempting: "Blocking the account prevents more.", when: "Right for the blocking, with regard to further actions." }
+    - { id: b, text: "Deterrent", why: "Nobody is frightened off by it.", tempting: "Attackers could give up.", when: "Right in no case." }
+    - { id: c, text: "Corrective", correct: true, why: "It brings the file back into its right state after the event." }
+    - { id: d, text: "Directive", why: "It gives nobody any instruction.", tempting: "The system follows a rule.", when: "Right for the rule itself." }
+  explanation: "One product can contain several controls. Judge the single action that is asked about: noticing (detective), blocking further steps (preventive), restoring (corrective)."
+  clues: ["RESTORING"]
+  misconception: compensating-vs-corrective
+  refs: [comptia-sy0-701]
+- id: q-1.1-035
+  topics: [1.1/categories, 1.1/control-types]
+  lesson: 1.1-control-categories#the-four-categories
+  style: calculation
+  difficulty: 2
+  seconds: 60
+  stem: "How many categories and how many types of security controls does the exam objective name?"
+  choices:
+    - { id: a, text: "Six categories and four types", why: "The two numbers are swapped here.", tempting: "Both numbers occur.", when: "Right in the opposite order." }
+    - { id: b, text: "Three categories and seven types", why: "Older books name three categories, without the operational or physical one.", tempting: "Such models differ.", when: "Right in no case for SY0-701." }
+    - { id: c, text: "Four categories and four types", why: "Compensating and directive controls would be missing.", tempting: "Symmetry is easy to remember.", when: "Right in no case." }
+    - { id: d, text: "Four categories and six types", correct: true, why: "Technical, managerial, operational, physical; and preventive, deterrent, detective, corrective, compensating, directive." }
+  explanation: "Use a table with four columns and six rows, and find an example for each cell. Some cells are easy (physical, preventive: a fence), and others make you think (managerial, detective: a review of reports)."
+  clues: ["How many"]
+  misconception: category-vs-type
+  refs: [comptia-sy0-701]
+- id: q-1.1-036
+  topics: [1.1/control-types/compensating, 1.1/control-types/detective]
+  lesson: 1.1-control-types#compensating-controls
+  style: next-action
+  difficulty: 3
+  seconds: 70
+  stem: "In a small association, one person has to do both the bookkeeping and the payments. A second person is not available. What is a suitable compensating control?"
+  choices:
+    - { id: a, text: "The board checks all the bank statements every month", correct: true, why: "It cannot separate the duties, but misuse would be noticed quickly." }
+    - { id: b, text: "The person promises in writing not to steal", why: "A promise does not replace any control.", tempting: "It shows good will.", when: "Right in no case." }
+    - { id: c, text: "The bookkeeping is given up completely", why: "Then nobody would notice anything.", tempting: "One of the two duties would disappear.", when: "Right in no case." }
+    - { id: d, text: "The person receives a faster computer for the payments", why: "Speed has nothing to do with misuse.", tempting: "The work would be easier.", when: "Right in no case." }
+  explanation: "The original control would be separation of duties, a preventive one. The compensating one is detective here. It fulfills the same purpose in a different way: nobody can enrich himself unnoticed."
+  clues: ["A second person is not available"]
+  misconception: compensating-vs-corrective
+  refs: [comptia-sy0-701]
+- id: q-1.1-037
+  topics: [1.1/control-types/deterrent, 1.1/categories/physical]
+  lesson: 1.1-control-types#deterrent-controls
+  style: best-answer
+  difficulty: 2
+  seconds: 50
+  stem: "When does a deterrent control work?"
+  choices:
+    - { id: a, text: "When the attacker cannot get past it", why: "This describes a preventive control.", tempting: "Both keep people away.", when: "Right for walls and locks." }
+    - { id: b, text: "When the attacker decides against it", correct: true, why: "It influences the decision and does not stop the action." }
+    - { id: c, text: "When the attack is reported to the guard", why: "This describes a detective control.", tempting: "Reports frighten attackers.", when: "Right for sensors and cameras." }
+    - { id: d, text: "When the damage has been repaired", why: "This describes a corrective control.", tempting: "It comes at the end.", when: "Right for restoring data." }
+  explanation: "Signs, lights, visible guards and announced penalties cost little and work against people who weigh the risk. Against a determined attacker, they do nothing, so they never stand alone."
+  clues: ["deterrent"]
+  misconception: deterrent-vs-preventive
+  refs: [comptia-sy0-701]

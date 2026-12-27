@@ -1,0 +1,65 @@
+- id: q-2.5-070
+  topics: [2.5/segmentation, 2.5/isolation]
+  lesson: 2.5-limit-and-separate#segmentation
+  style: comparison
+  difficulty: 3
+  seconds: 70
+  stem: "What distinguishes segmentation from isolation?"
+  choices:
+    - { id: a, text: "Segments are always in different cities, and isolated systems are in one room", why: "The place does not matter for this.", tempting: "Distance separates.", when: "Right in no case." }
+    - { id: b, text: "Segmentation is done after an attack, and isolation is done before each attack", why: "It is usually the other way round.", tempting: "Both limit attacks.", when: "Right in no case." }
+    - { id: c, text: "Segments may exchange permitted traffic, and an isolated system none", correct: true, why: "One is a permanent structure with rules, and the other one a cut." }
+    - { id: d, text: "Segmentation protects only servers, and isolation protects only the users' phones", why: "Both can be applied to every device.", tempting: "Servers are often in segments.", when: "Right in no case." }
+  explanation: "Segmentation: a house with doors and rules for who may go where. Isolation: a closed room. Infected computers are isolated, and old machines are isolated or put into a very narrow segment."
+  clues: ["distinguishes"]
+  misconception: segmentation-vs-isolation
+  refs: [comptia-sy0-701]
+- id: q-2.5-071
+  topics: [2.5/patching, 2.5/monitoring]
+  lesson: 2.5-maintain-and-harden#patching
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nPatch report:  srv-db1  KB-88120 \"installed\"   reboot pending 23 days\nScan:          srv-db1  gap from KB-88120 still open\n```"
+  stem: "What is the state of this server?"
+  choices:
+    - { id: a, text: "Protected, because the patch has been installed", why: "The scan shows that the gap is still open.", tempting: "The report says \"installed\".", when: "Right after the restart." }
+    - { id: b, text: "Attacked, because the scan has found a gap", why: "A gap is a possibility and not an event.", tempting: "The word \"open\" sounds alarming.", when: "Right with traces in the logs." }
+    - { id: c, text: "Unknown, because the two reports contradict each other", why: "They fit together: installed, but not yet active.", tempting: "One says yes, and the other says no.", when: "Right in no case." }
+    - { id: d, text: "Still vulnerable, because the restart is missing", correct: true, why: "The old files are in use until the server restarts." }
+  explanation: "Add the restart to the maintenance window, and an alarm for \"pending for more than three days\". A list of installed patches is no proof. The second scan is."
+  clues: ["reboot pending 23 days"]
+  misconception: mitigation-means-closed
+  refs: [comptia-sy0-701]
+- id: q-2.5-072
+  topics: [2.5/application-allow-list, 2.5/least-privilege]
+  lesson: 2.5-limit-and-separate#application-allow-list
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "In an office, users repeatedly start programs from their download folder. Which combination stops this without disturbing the normal work?"
+  choices:
+    - { id: a, text: "An allow list for the usual program folders, where users may not write", correct: true, why: "What lies in the download folder can then no longer be started." }
+    - { id: b, text: "A block list with the names of all the bad programs in the world", why: "Nobody can write this list, and names can be changed.", tempting: "Known things are stopped.", when: "Right as a small addition." }
+    - { id: c, text: "Administrator rights for all the users, so that they take care themselves", why: "They could then start and install everything.", tempting: "Responsibility educates people.", when: "Right in no case." }
+    - { id: d, text: "A smaller download folder, so that fewer programs fit into it", why: "One malicious program needs little space.", tempting: "Less space, fewer files.", when: "Right in no case." }
+  explanation: "The two parts need each other: the allow list names the places, and the rights keep strangers' files out of them. Begin in the monitoring mode, and look at what would have been blocked."
+  clues: ["download folder"]
+  misconception: allow-vs-block-list
+  refs: [comptia-sy0-701]
+- id: q-2.5-073
+  topics: [2.5/configuration-enforcement, 2.5/decommissioning]
+  lesson: 2.5-maintain-and-harden#configuration-enforcement
+  style: next-action
+  difficulty: 3
+  seconds: 70
+  stem: "A tool restores the approved settings on 300 servers every night. One server has been deviating again every morning for two weeks. What do you do?"
+  choices:
+    - { id: a, text: "Let the tool run every hour, and close the ticket", why: "The deviation would still be there for part of the day.", tempting: "More frequent corrections help a little.", when: "Right as an interim solution." }
+    - { id: b, text: "Look for the person or program that changes it during the day", correct: true, why: "The tool treats the symptom, and somebody creates it again." }
+    - { id: c, text: "Take this server out of the tool, so that the report is clean", why: "The deviation would then be permanent.", tempting: "The report would show 100%.", when: "Right in no case." }
+    - { id: d, text: "Change the approved settings to the deviating ones for all", why: "One exception would weaken 299 servers.", tempting: "Then everything would match.", when: "Right in no case." }
+  explanation: "A repeated deviation is information: a script, an application that needs the setting, or an attacker. The log of changes shows the account and the time. Then decide: correct, or approve an exception."
+  clues: ["every morning", "two weeks"]
+  misconception: mitigation-means-closed
+  refs: [comptia-sy0-701]

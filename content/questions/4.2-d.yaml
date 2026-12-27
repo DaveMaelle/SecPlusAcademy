@@ -1,0 +1,16 @@
+- id: q-4.2-037
+  topics: [4.2/monitoring-asset-tracking/enumeration, 4.2/monitoring-asset-tracking]
+  lesson: 4.2-acquire-and-track#enumeration
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "A company wants to learn about new devices in its network within minutes and not at the next monthly scan. What helps BEST?"
+  choices:
+    - { id: a, text: "A scan every month at a different time of day", why: "Up to a month would still pass.", tempting: "Different times find different devices.", when: "Right as an addition for a complete list." }
+    - { id: b, text: "Evaluating the DHCP server's messages about new devices", correct: true, why: "Every device needs a port and an address as soon as it connects." }
+    - { id: c, text: "A letter to all the employees asking them to report devices", why: "Attackers do not answer letters.", tempting: "Employees know their devices.", when: "Right for private devices that are permitted." }
+    - { id: d, text: "A list of all the devices that were bought this year", why: "A foreign device has not been bought by the company.", tempting: "Purchases belong in the inventory.", when: "Right for the comparison afterwards." }
+  explanation: "Passive discovery notices a device when it speaks, and active scanning asks all the addresses. Together, they show who is there and what it is. Network access control can keep strangers out immediately."
+  clues: ["within minutes"]
+  misconception: enumeration-vs-inventory
+  refs: [comptia-sy0-701]

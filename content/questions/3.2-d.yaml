@@ -1,0 +1,264 @@
+- id: q-3.2-080
+  topics: [3.2/infrastructure-considerations/device-placement]
+  lesson: 3.2-placement-and-failure#device-placement
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "A company buys a web application firewall. Where does it belong?"
+  choices:
+    - { id: a, text: "Directly in front of the web servers", correct: true, why: "It has to see the requests to the application before the application does." }
+    - { id: b, text: "Between the office computers and the internet", why: "There, it would see the employees' surfing and not the attacks on the shop.", tempting: "A firewall often stands there.", when: "Right for a next-generation firewall or proxy." }
+    - { id: c, text: "Behind the database, at the end of the line", why: "Requests would reach the application first.", tempting: "The data is worth protecting.", when: "Right in no case." }
+    - { id: d, text: "On the laptop of the web designer", why: "No visitor's request passes there.", tempting: "He knows the application.", when: "Right in no case." }
+  explanation: "The encryption has to end at the WAF or before it, because otherwise it sees nothing. Plan at the same time: who reads its log, and who adapts the rules when the application changes?"
+  clues: ["Where does it belong"]
+  misconception: waf-vs-ngfw
+  refs: [comptia-sy0-701]
+- id: q-3.2-081
+  topics: [3.2/infrastructure-considerations/security-zones, 3.2/infrastructure-considerations/connectivity]
+  lesson: 3.2-placement-and-failure#security-zones
+  style: config-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nZone       Trust    Talks to\nInternet   0        DMZ\nDMZ        50       Inside (one service)\nInside     100      DMZ, Internet\nGuests     10       Inside\n```"
+  stem: "Which line contradicts the idea of zones MOST?"
+  choices:
+    - { id: a, text: "Internet: DMZ", why: "The DMZ was made for visitors from the internet.", tempting: "The internet has no trust.", when: "Right in no case." }
+    - { id: b, text: "Guests: Inside", correct: true, why: "Unknown devices with little trust get a direct way to the most trusted zone." }
+    - { id: c, text: "DMZ: Inside (one service)", why: "One narrow way is usual, for example to a database.", tempting: "The way leads inside.", when: "Right if it said \"any service\"." }
+    - { id: d, text: "Inside: DMZ, Internet", why: "Connections from more trust to less trust are usual, with a filter.", tempting: "Two targets are named.", when: "Right if servers without any need were included." }
+  explanation: "Connections from low to high trust need a reason, a narrow rule and monitoring. Guests need the internet and nothing else. Draw your own table like this one, and compare it with the firewall."
+  clues: ["Guests", "Inside"]
+  misconception: vpn-makes-trusted
+  refs: [comptia-sy0-701]
+- id: q-3.2-082
+  topics: [3.2/infrastructure-considerations/failure-modes, 3.2/infrastructure-considerations/device-attribute/inline-vs-tap-monitor]
+  lesson: 3.2-placement-and-failure#failure-modes
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  scenario: "```\n09:14  IPS-2 (inline, mode: fail-open)  process crashed\n09:14  traffic continues\n11:40  IPS-2 restarted by hand\n```"
+  stem: "What was the consequence of the setting between 09:14 and 11:40?"
+  choices:
+    - { id: a, text: "All the connections were cut for more than two hours", why: "The second line says that the traffic continued.", tempting: "The device was in the middle.", when: "Right with fail-closed." }
+    - { id: b, text: "The IPS examined the traffic more slowly than usual", why: "Its process had crashed at 09:14.", tempting: "It is still in the way.", when: "Right in no case." }
+    - { id: c, text: "The connections worked, but nobody examined them", correct: true, why: "Fail-open keeps the way open when the device cannot do its work." }
+    - { id: d, text: "The traffic went around the building over mobile phones", why: "Nothing in the log speaks of this.", tempting: "There are backup lines.", when: "Right in no case." }
+  explanation: "Fail-open is a decision for availability, and it needs an alarm: two and a half hours without protection should not go unnoticed. Afterwards, examine the traffic of this period with other logs."
+  clues: ["fail-open", "traffic continues"]
+  misconception: fail-open-vs-closed
+  refs: [comptia-sy0-701]
+- id: q-3.2-083
+  topics: [3.2/infrastructure-considerations/network-appliances/load-balancer, 3.2/infrastructure-considerations/network-appliances/proxy-server]
+  lesson: 3.2-appliances-and-firewalls#load-balancer
+  style: comparison
+  difficulty: 3
+  seconds: 70
+  stem: "A reverse proxy and a load balancer both stand in front of web servers. What is the MAIN task of each?"
+  choices:
+    - { id: a, text: "The proxy stores backups, and the load balancer encrypts the disks of the servers", why: "Neither of them has anything to do with disks.", tempting: "Both protect servers.", when: "Right in no case." }
+    - { id: b, text: "The proxy filters the employees' surfing, and the load balancer checks passwords", why: "The first one describes a forward proxy.", tempting: "Proxies filter.", when: "Right in no case for these two devices." }
+    - { id: c, text: "The proxy is only for email, and the load balancer is only for telephone calls", why: "Both work with web traffic here.", tempting: "Such special devices exist.", when: "Right in no case." }
+    - { id: d, text: "The proxy answers on behalf of the servers, and the load balancer distributes requests", correct: true, why: "Many products can do both, but the tasks are different." }
+  explanation: "Reverse proxy: hides servers, ends encryption, stores answers, filters. Load balancer: health checks, distribution, failover. For exam questions, look for the verb: \"distributes\" or \"stands in for\"."
+  clues: ["MAIN task"]
+  misconception: load-balancer-security
+  refs: [comptia-sy0-701]
+- id: q-3.2-084
+  topics: [3.2/infrastructure-considerations/port-security/802-1x, 3.2/infrastructure-considerations/port-security]
+  lesson: 3.2-appliances-and-firewalls#8021x
+  style: scenario
+  difficulty: 3
+  seconds: 70
+  stem: "A visitor unplugs a printer and connects his laptop to the socket. Port security knows the printer's hardware address, and the laptop pretends to have the same one. What would have stopped him?"
+  choices:
+    - { id: a, text: "802.1X with a certificate in the printer", correct: true, why: "A hardware address can be copied, but not the private key." }
+    - { id: b, text: "A second port security rule for the same address", why: "The address is right, because he has copied it.", tempting: "Two rules seem stronger.", when: "Right in no case." }
+    - { id: c, text: "A longer network cable for the printer", why: "He would have unplugged it as well.", tempting: "The printer would stand somewhere else.", when: "Right in no case." }
+    - { id: d, text: "A different color for the printer's socket", why: "Colors do not check anybody's identity.", tempting: "Employees would notice it.", when: "Right in no case." }
+  explanation: "Addresses are names and no proof. For devices without 802.1X: own segment, only the necessary connections, and an alarm when a \"printer\" suddenly behaves like a laptop."
+  clues: ["pretends to have the same one"]
+  misconception: active-vs-passive-device
+  refs: [comptia-sy0-701]
+- id: q-3.2-085
+  topics: [3.2/infrastructure-considerations/firewall-types/next-generation-firewall, 3.2/infrastructure-considerations/firewall-types]
+  lesson: 3.2-appliances-and-firewalls#next-generation-firewall-ngfw
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nngfw: user=t.boyd  app=file-sharing-x  port=443  action=deny\nngfw: user=t.boyd  app=web-browsing    port=443  action=allow\n```"
+  stem: "What does this device use for its decision that a classic port filter does not know?"
+  choices:
+    - { id: a, text: "The port number and the protocol", why: "Both lines are the same in this respect.", tempting: "The port is written in both lines.", when: "Right for a layer 4 firewall." }
+    - { id: b, text: "The application and the user", correct: true, why: "Both lines have the same port and different results." }
+    - { id: c, text: "The length of the network cable", why: "No firewall measures this for its rules.", tempting: "It concerns the network.", when: "Right in no case." }
+    - { id: d, text: "The price of the application", why: "The price is unknown to the network.", tempting: "Some applications cost money.", when: "Right in no case." }
+  explanation: "Next-generation firewalls connect with the directory and recognize applications by their behavior. Rules can then be written the way people speak: \"Sales may use X, nobody may use Y.\""
+  clues: ["same port", "deny", "allow"]
+  misconception: waf-vs-ngfw
+  refs: [comptia-sy0-701]
+- id: q-3.2-086
+  topics: [3.2/secure-communication-access/virtual-private-network]
+  lesson: 3.2-secure-communication#virtual-private-network-vpn
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "Which TWO measures make a VPN for employees noticeably more secure?"
+  select: 2
+  choices:
+    - { id: a, text: "A second factor at the login", correct: true, why: "A stolen password alone is then no longer enough." }
+    - { id: b, text: "A check whether the laptop is managed and up to date", correct: true, why: "Infected or unknown devices stay outside." }
+    - { id: c, text: "A longer name for the VPN server", why: "The name does not protect anything.", tempting: "Long passwords help.", when: "Right in no case." }
+    - { id: d, text: "Printing the login data on the back of the laptop", why: "A thief would have everything in one hand.", tempting: "Nobody forgets it this way.", when: "Right in no case." }
+  explanation: "Add a third one: limits on the targets. VPN devices themselves are popular targets, too, because they stand on the internet. So install their updates first of all."
+  clues: ["TWO"]
+  misconception: vpn-makes-trusted
+  refs: [comptia-sy0-701]
+- id: q-3.2-087
+  topics: [3.2/secure-communication-access/tunneling]
+  lesson: 3.2-secure-communication#tunneling
+  style: config-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nIPSec policy    mode: transport    protocol: ESP\nSite A gateway <-> Site B gateway, traffic of hosts behind the gateways\n```"
+  stem: "Two networks are to be connected through their gateways. What is wrong with this policy?"
+  choices:
+    - { id: a, text: "It needs AH in place of ESP", why: "AH does not encrypt anything at all.", tempting: "AH belongs to IPSec as well.", when: "Right in no case for secret data." }
+    - { id: b, text: "It needs a wireless connection between the sites", why: "IPSec works over every IP connection.", tempting: "Sites can be connected by radio.", when: "Right in no case." }
+    - { id: c, text: "Nothing, because both modes do exactly the same", why: "In transport mode, the original header stays outside.", tempting: "Both encrypt the content.", when: "Right for a connection directly between two hosts." }
+    - { id: d, text: "It needs tunnel mode", correct: true, why: "The packets of the hosts must be packed completely, with new outer addresses." }
+  explanation: "Transport: host to host, the original addresses stay visible. Tunnel: gateway to gateway, everything is packed. \"Site-to-site\" nearly always means tunnel mode."
+  clues: ["mode: transport", "gateways"]
+  misconception: transport-vs-tunnel
+  refs: [comptia-sy0-701]
+- id: q-3.2-088
+  topics: [3.2/secure-communication-access/remote-access, 3.2/infrastructure-considerations/network-appliances/jump-server]
+  lesson: 3.2-secure-communication#remote-access
+  style: next-action
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nrdp-gw.example  3389/tcp open to the internet\nlogin attempts last 24 h: 61,000    accounts locked: 14\n```"
+  stem: "Administrators use this access from home. What is the BEST change?"
+  choices:
+    - { id: a, text: "Close it, and use a VPN with a second factor", correct: true, why: "Attackers then no longer find a login page." }
+    - { id: b, text: "Unlock the 14 accounts, and wait for the next day", why: "The attack goes on in the meantime.", tempting: "The colleagues want to work.", when: "Right after the access has been closed." }
+    - { id: c, text: "Use port 3390 in place of 3389 from tomorrow on", why: "Scanners find the new port within hours.", tempting: "The attempts would stop for a moment.", when: "Right in no case." }
+    - { id: d, text: "Double the number of permitted attempts for each account", why: "The attackers would have more guesses.", tempting: "Fewer accounts would be locked.", when: "Right in no case." }
+  explanation: "Remote desktop on the internet is one of the most frequent ways in for ransomware. Until the change: limit the source addresses. Then check whether one of the 61,000 attempts was successful."
+  clues: ["open to the internet", "61,000"]
+  misconception: jump-vs-proxy
+  refs: [comptia-sy0-701]
+- id: q-3.2-089
+  topics: [3.2/secure-communication-access/software-defined-wide-area-network]
+  lesson: 3.2-secure-communication#software-defined-wide-area-network-sd-wan
+  style: scenario
+  difficulty: 3
+  seconds: 70
+  stem: "A chain of clinics replaces its rented lines with SD-WAN over ordinary internet lines. What must be guaranteed for security?"
+  choices:
+    - { id: a, text: "All the locations use the same internet provider", why: "Different providers even increase the availability.", tempting: "One contract is simple.", when: "Right in no case as a condition for security." }
+    - { id: b, text: "The traffic is encrypted on every line", correct: true, why: "Ordinary internet lines are open to strangers on the way." }
+    - { id: c, text: "The locations send their data only at night", why: "Encryption and not the time protects the data.", tempting: "At night, there is less traffic.", when: "Right in no case." }
+    - { id: d, text: "The central controller is reachable for everybody", why: "It steers all the locations and needs the best protection.", tempting: "All the locations need it.", when: "Right in no case." }
+  explanation: "SD-WAN decides which line carries what. Check three things: encryption, protection of the controller, and what happens when a location goes to the internet directly, because the central filter is then missing."
+  clues: ["ordinary internet lines"]
+  misconception: sdwan-vs-sase
+  refs: [comptia-sy0-701]
+- id: q-3.2-090
+  topics: [3.2/selection-of-effective-controls]
+  lesson: 3.2-secure-communication#selection-of-effective-controls
+  style: next-action
+  difficulty: 3
+  seconds: 80
+  stem: "A manager wants to buy a new detection system for $90,000. The company's existing system has been sending alerts to a mailbox that nobody has read for a year. What is the BEST advice?"
+  choices:
+    - { id: a, text: "Buy the new system, because newer systems find more", why: "More unread alerts do not stop anybody.", tempting: "New products are better.", when: "Right as soon as somebody evaluates them." }
+    - { id: b, text: "Switch off the old system, since nobody needs it", why: "Then not even the evidence would be left.", tempting: "It causes only costs.", when: "Right in no case." }
+    - { id: c, text: "First organize who reacts to the alerts", correct: true, why: "A second system would only fill a second mailbox." }
+    - { id: d, text: "Buy two systems, so that one checks the other", why: "The gap is in the reaction and not in the technology.", tempting: "Two see more than one.", when: "Right in no case." }
+  explanation: "Controls consist of technology, people and process. Before you buy something, ask what the present ones are doing. Often the cheapest improvement is to use what already exists."
+  clues: ["nobody has read"]
+  misconception: vpn-makes-trusted
+  refs: [comptia-sy0-701]
+- id: q-3.2-091
+  topics: [3.2/infrastructure-considerations/network-appliances/sensors, 3.2/infrastructure-considerations/device-attribute/active-vs-passive]
+  lesson: 3.2-appliances-and-firewalls#sensors
+  style: best-answer
+  difficulty: 3
+  seconds: 70
+  stem: "Why is a passive sensor often the first choice in a power plant?"
+  choices:
+    - { id: a, text: "It stops every attack before it reaches a machine", why: "A passive sensor reports and stops nothing.", tempting: "Protection is important there.", when: "Right for an inline IPS, with its own risks." }
+    - { id: b, text: "It needs no electricity and no maintenance", why: "Every sensor needs both of these.", tempting: "Passive sounds like doing nothing.", when: "Right in no case." }
+    - { id: c, text: "It is prescribed by law for each power plant in the world", why: "There is no worldwide law of this kind.", tempting: "Power plants are regulated strictly.", when: "Right in no case." }
+    - { id: d, text: "It cannot disturb the control of the plant, even if it fails", correct: true, why: "It only listens to a copy of the traffic." }
+  explanation: "In plants, nothing may stand in the way of the control commands. The price: somebody has to react to the alarm. Passive sensors also learn which devices exist, without asking a single one."
+  clues: ["passive", "power plant"]
+  misconception: inline-vs-tap
+  refs: [comptia-sy0-701]
+- id: q-3.2-092
+  topics: [3.2/infrastructure-considerations, 3.2/infrastructure-considerations/attack-surface]
+  lesson: 3.2-placement-and-failure#infrastructure-considerations
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nexternal scan           2025   2026\nreachable services        12     29\nwith known gaps            1      7\nowner known               12     18\n```"
+  stem: "What is the MOST important message of this comparison?"
+  choices:
+    - { id: a, text: "The attack surface grows faster than the company controls it", correct: true, why: "Eleven services have no known owner, and seven have gaps." }
+    - { id: b, text: "The company has become more successful, so nothing has to be done", why: "Growth explains the number and does not make it safe.", tempting: "More services mean more business.", when: "Right in no case." }
+    - { id: c, text: "The scanner has become better, so the figures are worthless", why: "Even then, the seven gaps really exist.", tempting: "Newer scanners find more.", when: "Right as a small reservation." }
+    - { id: d, text: "The number of gaps is lower than the number of services, so all is well", why: "One single gap can be enough for an attacker.", tempting: "7 is smaller than 29.", when: "Right in no case." }
+  explanation: "Three figures make a good report: how many doors, how many weak ones, how many without an owner. The first step is an owner for each of the eleven, and then switch off or correct."
+  clues: ["12", "29", "owner known"]
+  misconception: vpn-makes-trusted
+  refs: [comptia-sy0-701]
+- id: q-3.2-093
+  topics: [3.2/infrastructure-considerations/network-appliances, 3.2/infrastructure-considerations/network-appliances/intrusion-prevention-system-intrusion-detection-system]
+  lesson: 3.2-appliances-and-firewalls#network-appliances
+  style: first-action
+  difficulty: 3
+  seconds: 80
+  stem: "A new IPS is to stand in front of the order system. In which mode does it start?"
+  choices:
+    - { id: a, text: "In blocking mode with all the rules that the manufacturer offers", why: "Many rules do not fit this system.", tempting: "The protection would be complete.", when: "Right in no case at the beginning." }
+    - { id: b, text: "In detection mode, until its false alarms are known", correct: true, why: "Otherwise, it could block genuine orders on the first day." }
+    - { id: c, text: "Switched off, until the first attack has been noticed", why: "Without it, nobody would notice the attack.", tempting: "It cannot disturb anything.", when: "Right in no case." }
+    - { id: d, text: "In blocking mode, but only at night", why: "Attackers come during the day as well, and orders at night, too.", tempting: "Fewer customers would be affected.", when: "Right in no case." }
+  explanation: "Learn, tune, switch on in groups: first the rules that are certain, later the others. Agree on a date for the change, because otherwise the device stays in detection mode forever."
+  clues: ["order system"]
+  misconception: inline-vs-tap
+  refs: [comptia-sy0-701]
+- id: q-3.2-094
+  topics: [3.2/secure-communication-access, 3.2/secure-communication-access/tunneling/transport-layer-security]
+  lesson: 3.2-secure-communication#secure-communication-and-access
+  style: config-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nclient: verify_server_certificate = false     # \"certificate errors annoyed users\"\n```"
+  stem: "What does this setting of a VPN client mean?"
+  choices:
+    - { id: a, text: "The connection is no longer encrypted", why: "It is encrypted, but perhaps for the wrong person.", tempting: "Certificates belong to TLS.", when: "Right in no case." }
+    - { id: b, text: "The users no longer need a password", why: "The setting concerns the server and not the users.", tempting: "Fewer questions appear.", when: "Right in no case." }
+    - { id: c, text: "It also connects to a forged server", correct: true, why: "Without the check, nobody knows who is at the other end of the tunnel." }
+    - { id: d, text: "The server no longer accepts any client", why: "The server does not notice the setting.", tempting: "Something is switched off.", when: "Right in no case." }
+  explanation: "Encryption without a check of the identity protects against listeners and not against a person in the middle. Correct the cause of the errors: a valid certificate with the right name, distributed centrally."
+  clues: ["verify_server_certificate = false"]
+  misconception: transport-vs-tunnel
+  refs: [comptia-sy0-701]
+- id: q-3.2-095
+  topics: [3.2/secure-communication-access/secure-access-service-edge, 3.2/secure-communication-access/remote-access]
+  lesson: 3.2-secure-communication#secure-access-service-edge-sase
+  style: best-answer
+  difficulty: 3
+  seconds: 70
+  stem: "For which company does SASE bring the MOST?"
+  choices:
+    - { id: a, text: "One with a single office, and all its servers in the basement", why: "The way to the cloud and back would be a detour.", tempting: "It needs protection as well.", when: "Right in no case as the best example." }
+    - { id: b, text: "One without any internet connection", why: "SASE is a service that is reached over the internet.", tempting: "It would not be attacked.", when: "Right in no case." }
+    - { id: c, text: "One that forbids every kind of encryption", why: "Protection without encryption is not possible here.", tempting: "Nobody could hide anything.", when: "Right in no case." }
+    - { id: d, text: "One with people on the road and applications in the cloud", correct: true, why: "Protection from the cloud follows the people and saves the detour through the office." }
+  explanation: "In the past, all the traffic went to the data center, because the firewall stood there. If people and applications are both outside, the check belongs in between. The company then depends strongly on one provider."
+  clues: ["on the road", "in the cloud"]
+  misconception: sdwan-vs-sase
+  refs: [comptia-sy0-701]

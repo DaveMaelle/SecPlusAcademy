@@ -1,0 +1,294 @@
+- id: q-3.1-085
+  topics: [3.1/architecture-and-infrastructure-concepts/cloud, 3.1/considerations/scalability]
+  lesson: 3.1-cloud-and-deployment-models#cloud
+  style: scenario
+  difficulty: 3
+  seconds: 70
+  stem: "A tax service needs 200 servers in March and 10 servers during the rest of the year. Which argument for the cloud is the STRONGEST here?"
+  choices:
+    - { id: a, text: "Cloud servers are always cheaper than one's own servers", why: "With a steady load, owning is often cheaper.", tempting: "Many offers promise savings.", when: "Right in no case as a general statement." }
+    - { id: b, text: "It pays for the extra servers only while they are running", correct: true, why: "The demand changes strongly, and this is where renting is better than owning." }
+    - { id: c, text: "Nobody has to look after security in the cloud any more", why: "Data, accounts and settings remain the customer's task.", tempting: "The provider protects a lot.", when: "Right in no case." }
+    - { id: d, text: "The tax data becomes public domain in the cloud", why: "Data belongs to its owner wherever it is stored.", tempting: "Others operate the servers.", when: "Right in no case." }
+  explanation: "Elasticity: up in March, down in April. Set an upper limit, use a checked image, and make sure that the additional servers disappear again, with their disks and accounts."
+  clues: ["200 servers in March", "10"]
+  misconception: cloud-always-cheaper
+  refs: [comptia-sy0-701]
+- id: q-3.1-086
+  topics: [3.1/architecture-and-infrastructure-concepts/cloud/responsibility-matrix]
+  lesson: 3.1-cloud-and-deployment-models#responsibility-matrix
+  style: config-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nTask                    Offer 1    Offer 2    Offer 3\nOperating system        customer   provider   provider\nRuntime environment     customer   provider   provider\nApplication             customer   customer   provider\n```"
+  stem: "Which service models are these offers?"
+  choices:
+    - { id: a, text: "1 SaaS, 2 PaaS, 3 IaaS", why: "With SaaS, the customer does not look after an operating system.", tempting: "The middle one is right.", when: "Right in the opposite order." }
+    - { id: b, text: "1 PaaS, 2 IaaS, 3 SaaS", why: "With PaaS, the operating system belongs to the provider.", tempting: "The last one is right.", when: "Right in no case." }
+    - { id: c, text: "1 IaaS, 2 PaaS, 3 SaaS", correct: true, why: "The provider's part grows from left to right." }
+    - { id: d, text: "1 IaaS, 2 SaaS, 3 PaaS", why: "In offer 2, the customer still brings his own application.", tempting: "The first one is right.", when: "Right in no case." }
+  explanation: "Find the highest layer that the customer still looks after. System: IaaS. Only the application: PaaS. Nothing but data, users and settings: SaaS."
+  clues: ["Operating system", "Application"]
+  misconception: service-model-mixup
+  refs: [comptia-sy0-701]
+- id: q-3.1-087
+  topics: [3.1/architecture-and-infrastructure-concepts/serverless, 3.1/architecture-and-infrastructure-concepts/microservices]
+  lesson: 3.1-cloud-and-deployment-models#serverless
+  style: comparison
+  difficulty: 3
+  seconds: 70
+  scenario: "Design A: A shop consists of 20 small programs that run all the time and call each other.\nDesign B: A piece of code runs for two seconds whenever a picture is uploaded."
+  stem: "Which terms fit?"
+  choices:
+    - { id: a, text: "A serverless, B microservices", why: "Programs that run all the time are not started by an event.", tempting: "Both consist of small parts.", when: "Right in no case." }
+    - { id: b, text: "A air gap, B embedded system", why: "Neither of them is about isolation or a device.", tempting: "Both terms belong to architecture.", when: "Right in no case." }
+    - { id: c, text: "A SCADA, B real-time system", why: "No plant is controlled, and two seconds are no guarantee.", tempting: "Speed is mentioned.", when: "Right in no case." }
+    - { id: d, text: "A microservices, B serverless", correct: true, why: "One describes how an application is divided, and the other one how code is run." }
+  explanation: "The two can be combined: single microservices can run as serverless functions. For security: more small parts mean more identities, more rights and more connections to protect."
+  clues: ["run all the time", "whenever"]
+  misconception: serverless-no-servers
+  refs: [comptia-sy0-701]
+- id: q-3.1-088
+  topics: [3.1/architecture-and-infrastructure-concepts/infrastructure-as-code, 3.1/considerations/ease-of-deployment]
+  lesson: 3.1-cloud-and-deployment-models#infrastructure-as-code-iac
+  style: next-action
+  difficulty: 4
+  seconds: 90
+  scenario: "```\ncode review, network.tf\n- cidr_blocks = [\"10.8.0.0/16\"]\n+ cidr_blocks = [\"0.0.0.0/0\"]\ncomment: \"tests were failing\"\n```"
+  stem: "What does the reviewer answer?"
+  choices:
+    - { id: a, text: "Rejected: find out which address the test needs, and allow only this one", correct: true, why: "The change would open the network to the whole internet." }
+    - { id: b, text: "Approved: the tests are green now, and this is what counts", why: "A green test says nothing about who else gets in.", tempting: "Tests are important.", when: "Right in no case." }
+    - { id: c, text: "Approved, if the comment is written in more detail", why: "A better explanation does not close the opening.", tempting: "Comments help later readers.", when: "Right for a harmless change." }
+    - { id: d, text: "Rejected: infrastructure must be changed by hand and not by code", why: "By hand, nobody would have seen the change at all.", tempting: "Hands are more careful.", when: "Right in no case." }
+  explanation: "The review is the great strength of infrastructure as code: one line, visible to everybody, before it takes effect. Automatic checks can reject 0.0.0.0/0 on their own."
+  clues: ["0.0.0.0/0"]
+  misconception: iac-needs-no-review
+  refs: [comptia-sy0-701]
+- id: q-3.1-089
+  topics: [3.1/architecture-and-infrastructure-concepts/containerization, 3.1/architecture-and-infrastructure-concepts/virtualization]
+  lesson: 3.1-cloud-and-deployment-models#containerization
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "A hosting company wants to run programs of competing customers on the same hardware. Customers may bring any code. Which separation is stronger?"
+  choices:
+    - { id: a, text: "A container for each customer, all on one kernel", why: "A gap in the common kernel would open the way to all the others.", tempting: "Containers start faster.", when: "Right for programs of one and the same owner." }
+    - { id: b, text: "A virtual machine for each customer", correct: true, why: "Each one has a kernel of its own, and the border lies deeper." }
+    - { id: c, text: "A folder for each customer on one common system", why: "Folders separate files and no running programs.", tempting: "It is the simplest solution.", when: "Right in no case." }
+    - { id: d, text: "A different port number for each customer", why: "Ports tell services apart and protect nothing.", tempting: "Many services share a server this way.", when: "Right in no case." }
+  explanation: "The less you trust the code, the thicker the wall: process, container, virtual machine, own hardware. Containers can be put into small virtual machines, in order to combine speed and separation."
+  clues: ["competing customers", "any code"]
+  misconception: container-vs-vm
+  refs: [comptia-sy0-701]
+- id: q-3.1-090
+  topics: [3.1/architecture-and-infrastructure-concepts/network-infrastructure/software-defined-networking]
+  lesson: 3.1-networks-and-special-systems#software-defined-networking-sdn
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\ncontroller: admin login from 10.9.1.7 ok, second factor: none\ncontroller: flow rule added: mirror all traffic of vlan 30 to port 48\n```"
+  stem: "Why is this entry especially serious?"
+  choices:
+    - { id: a, text: "A flow rule makes the network slower for some seconds", why: "Speed is the smallest problem here.", tempting: "Every rule costs time.", when: "Right in no case as the main point." }
+    - { id: b, text: "Port 48 does not exist on any switch in the world", why: "Many switches have 48 ports and more.", tempting: "The number is high.", when: "Right in no case." }
+    - { id: c, text: "The attacker can now redirect all the traffic", correct: true, why: "One login without a second factor was enough here." }
+    - { id: d, text: "VLAN 30 must never contain more than 30 devices", why: "The number of a VLAN is only a name.", tempting: "The two numbers look alike.", when: "Right in no case." }
+  explanation: "The control plane needs the best protection of all: own management network, second factor, few people, alarms for new rules. A mirror to a strange port means that somebody is reading along."
+  clues: ["mirror all traffic", "second factor: none"]
+  misconception: sdn-planes
+  refs: [comptia-sy0-701]
+- id: q-3.1-091
+  topics: [3.1/architecture-and-infrastructure-concepts/iot, 3.1/architecture-and-infrastructure-concepts/embedded-systems]
+  lesson: 3.1-networks-and-special-systems#internet-of-things-iot
+  style: next-action
+  difficulty: 3
+  seconds: 70
+  stem: "A smart coffee machine in the office connects to servers in three countries. Nobody has a contract with its manufacturer. What is a sensible decision?"
+  choices:
+    - { id: a, text: "Leave it in the office network, because it only makes coffee", why: "It can see and attack its neighbors in the network.", tempting: "It seems harmless.", when: "Right in no case." }
+    - { id: b, text: "Give it access to the file server for its recipes", why: "This would be a present for attackers.", tempting: "Recipes are files.", when: "Right in no case." }
+    - { id: c, text: "Install the company's virus scanner on the machine", why: "Such devices do not permit this.", tempting: "Every computer needs protection.", when: "Right for ordinary computers." }
+    - { id: d, text: "Give it a network of its own, or disconnect it", correct: true, why: "Coffee does not need a connection to the company's data." }
+  explanation: "For each device, ask: does it need a network at all? If so, which targets? Many IoT devices work without a cloud connection. What is separated cannot carry anything over."
+  clues: ["coffee machine"]
+  misconception: scaled-means-protected
+  refs: [comptia-sy0-701]
+- id: q-3.1-092
+  topics: [3.1/architecture-and-infrastructure-concepts/industrial-control-systems-supervisory-control-and-data-acquisition]
+  lesson: 3.1-networks-and-special-systems#industrial-control-systems-ics-and-supervisory-control-and-data-acquisition-scada
+  style: comparison
+  difficulty: 3
+  seconds: 70
+  stem: "Which order of protection goals is typical of an industrial plant, in contrast to an office?"
+  choices:
+    - { id: a, text: "Safety and availability first, and confidentiality last", correct: true, why: "A wrong or missing command can injure people." }
+    - { id: b, text: "Confidentiality first, and availability last", why: "This order fits an office with secret documents.", tempting: "Security is often equated with secrecy.", when: "Right for a law firm." }
+    - { id: c, text: "Integrity never matters, because machines make no mistakes", why: "A changed value can destroy a machine.", tempting: "Machines work exactly.", when: "Right in no case." }
+    - { id: d, text: "All the goals are always equally important everywhere", why: "Decisions in an emergency need an order.", tempting: "It sounds balanced.", when: "Right in no case." }
+  explanation: "From this follow different habits: no active scans during operation, updates only in the maintenance window, manual operation as a way back. IT and plant operators have to know each other's order."
+  clues: ["industrial plant", "in contrast to an office"]
+  misconception: airgap-absolute
+  refs: [comptia-sy0-701]
+- id: q-3.1-093
+  topics: [3.1/architecture-and-infrastructure-concepts/network-infrastructure/logical-segmentation]
+  lesson: 3.1-networks-and-special-systems#logical-segmentation
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nVLAN 10 office   VLAN 40 cameras\nrouter: inter-VLAN routing enabled, no access list\n```"
+  stem: "A company says that its cameras are separated. What is wrong?"
+  choices:
+    - { id: a, text: "VLAN numbers must follow each other directly", why: "10 and 40 are just as good as 10 and 11.", tempting: "Order looks tidy.", when: "Right in no case." }
+    - { id: b, text: "The router passes everything between the two VLANs", correct: true, why: "A VLAN alone separates only on the switch. Without rules, the router connects both again." }
+    - { id: c, text: "Cameras cannot be put into a VLAN at all", why: "The switch decides by the port and not by the kind of device.", tempting: "Cameras are simple devices.", when: "Right in no case." }
+    - { id: d, text: "The office must have the higher number of the two", why: "The number has no meaning for the rights.", tempting: "Higher sounds more important.", when: "Right in no case." }
+  explanation: "Segmentation = separation + rules at the crossing. Test it: from a camera's port, try to reach an office computer. What answers is not separated."
+  clues: ["no access list"]
+  misconception: airgap-absolute
+  refs: [comptia-sy0-701]
+- id: q-3.1-094
+  topics: [3.1/considerations/availability, 3.1/architecture-and-infrastructure-concepts/high-availability]
+  lesson: 3.1-choosing-an-architecture#availability
+  style: calculation
+  difficulty: 3
+  seconds: 80
+  stem: "A service was unavailable for 7.3 hours in one year (8,760 hours). How high was its availability?"
+  choices:
+    - { id: a, text: "About 99.2%", why: "This would be about 70 hours of downtime.", tempting: "The digits look alike.", when: "Right for ten times as much downtime." }
+    - { id: b, text: "About 92.7%", why: "Here 7.3 was simply subtracted from 100.", tempting: "The number 7.3 is in the text.", when: "Right in no case." }
+    - { id: c, text: "About 99.92%", correct: true, why: "7.3 ÷ 8,760 = 0.083%, and 100% minus this is 99.917%." }
+    - { id: d, text: "Exactly 100%, because the service works again", why: "Availability looks at the whole period.", tempting: "The failure is over.", when: "Right in no case." }
+  explanation: "Learn some anchors: 99% are 88 hours a year, 99.9% are 8.8 hours, 99.99% are 53 minutes. With them, you can check every result in your head."
+  clues: ["7.3 hours", "8,760"]
+  misconception: resilience-vs-availability
+  refs: [comptia-sy0-701]
+- id: q-3.1-095
+  topics: [3.1/considerations/resilience, 3.1/considerations/ease-of-recovery]
+  lesson: 3.1-choosing-an-architecture#resilience
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "The payment service of a shop fails for ten minutes now and then. How can the shop be designed so that customers hardly notice it?"
+  choices:
+    - { id: a, text: "Show an error for every order until the service returns", why: "Customers would go to another shop.", tempting: "It is honest toward customers.", when: "Right if an order without payment is not permitted." }
+    - { id: b, text: "Restart the whole shop whenever the payment service fails", why: "This makes a small failure a large one.", tempting: "Restarting often helps.", when: "Right in no case." }
+    - { id: c, text: "Give the customers the address of the payment service", why: "They cannot do anything with it.", tempting: "They could ask there.", when: "Right in no case." }
+    - { id: d, text: "Accept the order, and carry out the payment later", correct: true, why: "A queue decouples the two parts from each other." }
+  explanation: "Resilient designs expect failures: queues, time limits, a reduced function instead of nothing, automatic retries with growing pauses. Ask for each part: what does the rest do without it?"
+  clues: ["hardly notice"]
+  misconception: resilience-vs-availability
+  refs: [comptia-sy0-701]
+- id: q-3.1-096
+  topics: [3.1/considerations/cost, 3.1/considerations/risk-transference]
+  lesson: 3.1-choosing-an-architecture#cost
+  style: best-answer
+  difficulty: 3
+  seconds: 70
+  stem: "A provider offers \"99.99% availability, guaranteed\". The refund for a violation is 5% of the monthly fee of $800. Your loss per hour of downtime is $9,000. What should you conclude?"
+  choices:
+    - { id: a, text: "The guarantee covers hardly anything of a real loss", correct: true, why: "The refund is $40, whatever the failure costs you." }
+    - { id: b, text: "The guarantee pays for every hour of your loss", why: "The contract names a percentage of the fee.", tempting: "The word sounds complete.", when: "Right with a contract about real damage." }
+    - { id: c, text: "A failure is impossible, because it is guaranteed", why: "The contract only regulates what happens after one.", tempting: "Guaranteed sounds certain.", when: "Right in no case." }
+    - { id: d, text: "The provider will pay $9,000 per hour voluntarily", why: "Nobody pays more than he has promised.", tempting: "It wants to keep its customers.", when: "Right in no case." }
+  explanation: "Read the consequence and not only the number of nines. If the loss is much larger than the refund, you need a design of your own: a second way, insurance, or a plan for working without the service."
+  clues: ["5% of the monthly fee", "$9,000"]
+  misconception: transfer-removes-risk
+  refs: [comptia-sy0-701]
+- id: q-3.1-097
+  topics: [3.1/considerations/patch-availability, 3.1/architecture-and-infrastructure-concepts/real-time-operating-system]
+  lesson: 3.1-choosing-an-architecture#patch-availability
+  style: scenario
+  difficulty: 3
+  seconds: 80
+  stem: "A manufacturer of a medical pump publishes a patch. The hospital may install it only after a safety test that takes six weeks. Which architecture decision made in advance helps now?"
+  choices:
+    - { id: a, text: "The pumps are connected directly to the internet for quick updates", why: "The gap could then be used by everybody.", tempting: "Updates would arrive sooner.", when: "Right in no case." }
+    - { id: b, text: "The pumps stand in a zone with few, controlled connections", correct: true, why: "The gap can hardly be reached during the six weeks." }
+    - { id: c, text: "The pumps share a network with the visitors' Wi-Fi", why: "Strangers would be next to the pumps.", tempting: "It saves equipment.", when: "Right in no case." }
+    - { id: d, text: "The pumps have no names, so that nobody finds them", why: "Scans find addresses and not names.", tempting: "Hidden things seem safe.", when: "Right in no case." }
+  explanation: "With slow patches, the architecture has to buy time. Plan for it from the beginning: a zone, a filter, monitoring, and a contact at the manufacturer."
+  clues: ["made in advance", "six weeks"]
+  misconception: iac-needs-no-review
+  refs: [comptia-sy0-701]
+- id: q-3.1-098
+  topics: [3.1/considerations/responsiveness, 3.1/architecture-and-infrastructure-concepts/centralized-vs-decentralized]
+  lesson: 3.1-choosing-an-architecture#responsiveness
+  style: comparison
+  difficulty: 3
+  seconds: 70
+  stem: "A self-driving forklift has to stop within 50 milliseconds when a person appears. Where should this decision be made?"
+  choices:
+    - { id: a, text: "In a data center 1,500 miles away", why: "The way there and back alone can take more than 50 milliseconds.", tempting: "There is a lot of computing power.", when: "Right for monthly statistics." }
+    - { id: b, text: "In the browser of the shift leader", why: "A person reacts more slowly, and is not always there.", tempting: "People should decide on safety.", when: "Right for planning the routes." }
+    - { id: c, text: "In the forklift itself", correct: true, why: "A connection can be slow or fail, and this decision must not wait." }
+    - { id: d, text: "In the forklift's manufacturer's service center", why: "It would depend on lines and on office hours.", tempting: "It knows the device best.", when: "Right for the analysis of faults." }
+  explanation: "Put decisions with a short time limit close to the place of the event, and send the rest to the center. This is called edge computing. Each device then needs its own protection."
+  clues: ["50 milliseconds"]
+  misconception: cloud-always-cheaper
+  refs: [comptia-sy0-701]
+- id: q-3.1-099
+  topics: [3.1/architecture-and-infrastructure-concepts, 3.1/considerations]
+  lesson: 3.1-cloud-and-deployment-models#architecture-and-infrastructure-concepts
+  style: next-action
+  difficulty: 3
+  seconds: 70
+  stem: "Two teams argue whether a new application should run in the cloud or in the company's own building. What is the BEST way to a decision?"
+  choices:
+    - { id: a, text: "Follow the team that has more members", why: "Majorities do not change requirements.", tempting: "Many people know more.", when: "Right in no case." }
+    - { id: b, text: "Choose the cloud, because it is the modern solution", why: "Being modern is not a requirement.", tempting: "Many companies do so.", when: "Right if the requirements speak for it." }
+    - { id: c, text: "Build both, and switch one off after some years", why: "This costs twice as much, without any insight in the beginning.", tempting: "Nobody has to give in.", when: "Right for a short, limited trial." }
+    - { id: d, text: "Rate both designs against weighted requirements", correct: true, why: "Availability, cost, patches, recovery and risk become comparable." }
+  explanation: "The considerations of this objective are the columns of the table: availability, resilience, cost, responsiveness, scalability, deployment, risk transference, recovery, patches, power, compute. The weights come from the business."
+  clues: ["argue"]
+  misconception: cloud-always-cheaper
+  refs: [comptia-sy0-701]
+- id: q-3.1-100
+  topics: [3.1/architecture-and-infrastructure-concepts/on-premises, 3.1/considerations/power]
+  lesson: 3.1-cloud-and-deployment-models#on-premises
+  style: scenario
+  difficulty: 3
+  seconds: 70
+  stem: "A company keeps its servers in its own building \"in order to have everything under control\". What does it take over with this decision?"
+  choices:
+    - { id: a, text: "Power, cooling, guards, repairs and spare parts", correct: true, why: "Everything that a cloud provider would do now belongs to its own tasks." }
+    - { id: b, text: "Only the bill for the internet connection", why: "This exists with the cloud as well.", tempting: "It is the most visible cost.", when: "Right in no case." }
+    - { id: c, text: "Nothing, because servers look after themselves", why: "Hardware ages, and rooms become warm.", tempting: "They run quietly for years.", when: "Right in no case." }
+    - { id: d, text: "The responsibility for the cloud provider's servers", why: "These belong to somebody else.", tempting: "Both are data centers.", when: "Right in no case." }
+  explanation: "Control and responsibility come together. Own servers fit steady load, special hardware or strict rules about the place. The list of duties belongs in the calculation, including the people for nights and weekends."
+  clues: ["own building"]
+  misconception: cloud-always-cheaper
+  refs: [comptia-sy0-701]
+- id: q-3.1-101
+  topics: [3.1/architecture-and-infrastructure-concepts/network-infrastructure, 3.1/architecture-and-infrastructure-concepts/network-infrastructure/physical-isolation/air-gapped]
+  lesson: 3.1-networks-and-special-systems#network-infrastructure
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nAsset \"control network\"    documented as: air-gapped\nFound: 4G modem in cabinet 3, label \"remote service, vendor\"\n```"
+  stem: "What does this finding mean?"
+  choices:
+    - { id: a, text: "The air gap remains, because 4G works without a cable", why: "Every connection ends the separation, with or without a cable.", tempting: "No network cable leads outside.", when: "Right in no case." }
+    - { id: b, text: "The network was never really separated", correct: true, why: "The modem is a direct way in that nobody had in the plans." }
+    - { id: c, text: "The modem protects the network from malware", why: "It connects and does not filter anything.", tempting: "It was installed by the vendor.", when: "Right in no case." }
+    - { id: d, text: "The documentation is right, and the modem must be a mistake in the photo", why: "Reality decides, and not the document.", tempting: "Documents are checked regularly.", when: "Right in no case." }
+  explanation: "Look for forgotten ways: modems, wireless adapters, service laptops, printers with two networks. Agree with the vendor on a controlled access that is switched on only when it is needed and approved."
+  clues: ["4G modem", "air-gapped"]
+  misconception: airgap-absolute
+  refs: [comptia-sy0-701]
+- id: q-3.1-102
+  topics: [3.1/architecture-and-infrastructure-concepts/cloud/third-party-vendors, 3.1/architecture-and-infrastructure-concepts/cloud/hybrid-considerations]
+  lesson: 3.1-cloud-and-deployment-models#third-party-vendors
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "A company uses one directory for accounts in its own building and in the cloud. What is the advantage, and which danger grows with it?"
+  choices:
+    - { id: a, text: "Accounts no longer need passwords, and nobody can be attacked any more", why: "Logins are still necessary and still attacked.", tempting: "Single sign-on saves logins.", when: "Right in no case." }
+    - { id: b, text: "The cloud becomes free of charge, and the own servers become slower", why: "Neither follows from a common directory.", tempting: "Connections influence cost and speed.", when: "Right in no case." }
+    - { id: c, text: "One deactivation works everywhere, and one stolen administrator account does too", correct: true, why: "The directory becomes the most important system of both worlds." }
+    - { id: d, text: "The provider decides about the accounts, and the company loses all its rights", why: "The accounts remain under the company's control.", tempting: "The provider stores a copy.", when: "Right in no case." }
+  explanation: "Protect the connection between the two directories like the crown jewels: separate administrators for each side, phishing-resistant factors, alarms for new trust settings, and an emergency account for each side."
+  clues: ["one directory"]
+  misconception: data-always-provider
+  refs: [comptia-sy0-701]

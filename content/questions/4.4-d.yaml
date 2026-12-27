@@ -1,0 +1,17 @@
+- id: q-4.4-060
+  topics: [4.4/monitoring-computing-resources/systems, 4.4/monitoring-computing-resources/infrastructure]
+  lesson: 4.4-monitoring-and-logs#systems
+  style: comparison
+  difficulty: 3
+  seconds: 70
+  scenario: "Alarm 1: \"Disk of srv-files 94% full.\"\nAlarm 2: \"Uplink of switch 7 carries 98% of its capacity since 13:00.\""
+  stem: "Which areas of monitoring are these?"
+  choices:
+    - { id: a, text: "1 systems, 2 infrastructure", correct: true, why: "A single server on the one hand, and the network that connects everything on the other." }
+    - { id: b, text: "1 infrastructure, 2 applications", why: "A switch is not an application.", tempting: "Both concern technology.", when: "Right in no case." }
+    - { id: c, text: "1 applications, 2 systems", why: "The disk belongs to the server and not to a program.", tempting: "Programs fill disks.", when: "Right for errors in a program's log." }
+    - { id: d, text: "Both applications", why: "Neither of the two alarms names a program.", tempting: "Users notice both through applications.", when: "Right for slow answers of a web shop." }
+  explanation: "Systems: servers and clients. Applications: programs and their errors. Infrastructure: network, power, cooling, cloud platform. An outage is often visible in all three, and the first alarm shows the cause."
+  clues: ["Disk", "switch"]
+  misconception: logging-equals-monitoring
+  refs: [comptia-sy0-701]

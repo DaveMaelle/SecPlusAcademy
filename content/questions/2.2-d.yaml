@@ -1,0 +1,130 @@
+- id: q-2.2-087
+  topics: [2.2/human-vectors-social-engineering/phishing, 2.2/message-based/email]
+  lesson: 2.2-social-engineering#phishing
+  style: comparison
+  difficulty: 3
+  seconds: 70
+  scenario: "Message 1: the same text to 400,000 addresses.\nMessage 2: written for one project manager, with the name of her current project.\nMessage 3: written for the chief executive, about a confidential purchase."
+  stem: "Which terms describe the three messages?"
+  choices:
+    - { id: a, text: "Whaling, phishing, spear phishing", why: "The mass message has no chosen target.", tempting: "All three terms are used.", when: "Right in no case." }
+    - { id: b, text: "Smishing, vishing, phishing", why: "These differ by the channel: text message, phone, email.", tempting: "They sound alike.", when: "Right for the question of the channel." }
+    - { id: c, text: "Spam, watering hole, pretexting", why: "No website was infected here, and spam is mainly advertising.", tempting: "All of them are unwanted.", when: "Right in no case." }
+    - { id: d, text: "Phishing, spear phishing, whaling", correct: true, why: "From the crowd to a chosen person to a top manager." }
+  explanation: "The more personal the message, the better it works, and the more preparation it needs. What is public about projects and trips helps the attackers. Filters recognize mass messages much better than single ones."
+  clues: ["400,000", "one project manager", "chief executive"]
+  misconception: phishing-only-stupid
+  refs: [comptia-sy0-701]
+- id: q-2.2-088
+  topics: [2.2/human-vectors-social-engineering/business-email-compromise, 2.2/human-vectors-social-engineering/impersonation]
+  lesson: 2.2-social-engineering#business-email-compromise
+  style: control-selection
+  difficulty: 3
+  seconds: 80
+  stem: "Which payment process stops business email compromise MOST reliably?"
+  choices:
+    - { id: a, text: "New account details are confirmed by phone on a known number", correct: true, why: "A forged or hacked mailbox cannot answer this call." }
+    - { id: b, text: "New account details are accepted if the email has no spelling mistakes", why: "Good language is no proof today.", tempting: "Forgeries used to be clumsy.", when: "Right in no case." }
+    - { id: c, text: "New account details are confirmed by answering the same email", why: "The attacker would answer himself.", tempting: "Asking back is a good idea.", when: "Right in no case." }
+    - { id: d, text: "New account details are accepted only on Mondays", why: "The day does not check anything.", tempting: "Fixed days bring order.", when: "Right in no case." }
+  explanation: "Confirm through a second, known channel, and have a second person release the payment. Write the rule in such a way that nobody has to be brave: \"Without a call back, the system does not permit the change.\""
+  clues: ["MOST reliably"]
+  misconception: pretext-vs-impersonation
+  refs: [comptia-sy0-701]
+- id: q-2.2-089
+  topics: [2.2/file-based, 2.2/removable-device]
+  lesson: 2.2-message-and-file-vectors#file-based
+  style: scenario
+  difficulty: 3
+  seconds: 70
+  stem: "A stick from a trade fair contains only one file: \"Catalog.pdf.lnk\". Windows shows it as \"Catalog.pdf\". What is it really?"
+  choices:
+    - { id: a, text: "A PDF document with two different names", why: "PDF documents end in .pdf and not in .lnk.", tempting: "The name contains pdf.", when: "Right without the ending .lnk." }
+    - { id: b, text: "A shortcut that can start any command", correct: true, why: "The real ending is .lnk, and it is hidden in the display." }
+    - { id: c, text: "A damaged document that can no longer be opened", why: "It works, but it does something different.", tempting: "The double ending looks like a mistake.", when: "Right in no case." }
+    - { id: d, text: "A compressed archive with several catalogs", why: "Archives have endings such as .zip.", tempting: "Catalogs are large.", when: "Right with the ending .zip." }
+  explanation: "Double endings and hidden shortcuts are an old trick that still works. Show file endings on all the computers, block shortcuts from sticks and archives, and use the stick only at an isolated station."
+  clues: [".lnk"]
+  misconception: only-exe-dangerous
+  refs: [comptia-sy0-701]
+- id: q-2.2-090
+  topics: [2.2/open-service-ports, 2.2/unsupported-systems-and-applications]
+  lesson: 2.2-technical-vectors#open-service-ports
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\n198.51.100.12:21   vsftpd 2.3.4        (released 2011)\n198.51.100.12:80   Apache 2.2.15       (end of support 2017)\n198.51.100.12:443  nginx 1.27          (current)\n```"
+  stem: "Which statement about this server is correct?"
+  choices:
+    - { id: a, text: "It is secure, because the newest service runs on port 443", why: "The oldest door decides, and not the newest one.", tempting: "One service is up to date.", when: "Right in no case." }
+    - { id: b, text: "It is secure, because old programs are no longer attacked", why: "Attackers love them, because the gaps are well known.", tempting: "Attackers follow the news.", when: "Right in no case." }
+    - { id: c, text: "Two of the three services no longer get updates", correct: true, why: "Every known gap in them stays open for everybody on the internet." }
+    - { id: d, text: "Only the port numbers have to be changed", why: "The programs behind them would remain the same.", tempting: "Ports are visible from outside.", when: "Right in no case." }
+  explanation: "Look for the reason: probably a forgotten old application. Find the owner, move what is needed to current software, close the rest. Version banners make such servers easy to find for attackers and for you."
+  clues: ["2011", "end of support 2017"]
+  misconception: eol-still-works
+  refs: [comptia-sy0-701]
+- id: q-2.2-091
+  topics: [2.2/unsecure-networks, 2.2/unsecure-networks/wireless]
+  lesson: 2.2-technical-vectors#unsecure-networks
+  style: next-action
+  difficulty: 2
+  seconds: 60
+  stem: "An employee must send a confidential file from an airport. The open Wi-Fi is the only network besides her phone's mobile connection. What is BEST?"
+  choices:
+    - { id: a, text: "Use the open Wi-Fi, because many people are using it", why: "Many users do not make a network trustworthy.", tempting: "Popular things seem safe.", when: "Right in no case." }
+    - { id: b, text: "Ask a stranger to send the file for her", why: "She would give the file to a stranger.", tempting: "He has a connection.", when: "Right in no case." }
+    - { id: c, text: "Rename the file, and then use the open Wi-Fi", why: "The content would be the same.", tempting: "The name reveals nothing any more.", when: "Right in no case." }
+    - { id: d, text: "Use the phone as a hotspot, with the company's VPN", correct: true, why: "The mobile connection belongs to a provider, and the VPN protects the rest." }
+  explanation: "Prepare people for this situation: hotspot set up, VPN tested, enough data volume. If only the open network is available, use the VPN from the first second."
+  clues: ["confidential", "airport"]
+  misconception: vector-vs-surface
+  refs: [comptia-sy0-701]
+- id: q-2.2-092
+  topics: [2.2/supply-chain, 2.2/human-vectors-social-engineering/brand-impersonation]
+  lesson: 2.2-technical-vectors#supply-chain
+  style: scenario
+  difficulty: 3
+  seconds: 70
+  stem: "A company downloads a free tool through a search engine's advertisement. The page looks exactly like the manufacturer's, and the program contains malware. Which vector is this?"
+  choices:
+    - { id: a, text: "Brand impersonation with a forged download page", correct: true, why: "The advertisement and the design imitate a known manufacturer." }
+    - { id: b, text: "An attack on the manufacturer's build server", why: "The genuine manufacturer was not involved.", tempting: "Its program seems to be infected.", when: "Right for a genuine, signed update with malware." }
+    - { id: c, text: "An open port on the company's own firewall", why: "The user fetched the program himself.", tempting: "Something came in from outside.", when: "Right for an attack on a service." }
+    - { id: d, text: "A default password that nobody has changed", why: "No password was involved in this case.", tempting: "It is a frequent weakness.", when: "Right in no case." }
+  explanation: "Search advertisements are bought, and not checked for authenticity. Get programs only from a company store, or from the address that you type or have saved. Check the signature before the installation."
+  clues: ["advertisement", "looks exactly like"]
+  misconception: supplier-trust
+  refs: [comptia-sy0-701]
+- id: q-2.2-093
+  topics: [2.2/human-vectors-social-engineering/smishing, 2.2/message-based/short-message-service]
+  lesson: 2.2-social-engineering#smishing
+  style: best-answer
+  difficulty: 2
+  seconds: 60
+  stem: "Why do forged text messages often succeed better than forged emails?"
+  choices:
+    - { id: a, text: "Text messages are always checked for authenticity by the phone company", why: "They are not, and the sender can be forged.", tempting: "People trust their provider.", when: "Right in no case." }
+    - { id: b, text: "Phones show little of the address, and hardly any filter protects them", correct: true, why: "People also read them quickly, between two other things." }
+    - { id: c, text: "Links in text messages cannot lead to forged pages", why: "They can, exactly like links in emails.", tempting: "Short messages seem simple.", when: "Right in no case." }
+    - { id: d, text: "Text messages can only be sent by people whom one knows", why: "Anybody can send one to any number.", tempting: "Friends often write this way.", when: "Right in no case." }
+  explanation: "Teach one habit: do not use links in text messages, but open the bank's or parcel service's app yourself. Forward suspicious messages to the security team, too, even from private phones used for work."
+  clues: ["succeed better"]
+  misconception: phishing-only-stupid
+  refs: [comptia-sy0-701]
+- id: q-2.2-094
+  topics: [2.2/vulnerable-software, 2.2/default-credentials]
+  lesson: 2.2-technical-vectors#vulnerable-software
+  style: first-action
+  difficulty: 3
+  seconds: 80
+  stem: "A new wiki system was installed yesterday and is reachable from the internet. It has the login \"admin/admin\" and an outdated version. What do you do FIRST?"
+  choices:
+    - { id: a, text: "Install the update during the next night", why: "Until then, the default login is open to everybody.", tempting: "The version is outdated.", when: "Right as a second step." }
+    - { id: b, text: "Write a policy about passwords", why: "It does not change this system.", tempting: "The password is the problem.", when: "Right for the future." }
+    - { id: c, text: "Take it off the internet", correct: true, why: "Both weaknesses can be used at this moment, and offline, there is time to correct them." }
+    - { id: d, text: "Ask the users whether they like the wiki", why: "This has nothing to do with the danger.", tempting: "Users matter for a new system.", when: "Right in no case." }
+  explanation: "First close, then correct, then check. After a day on the internet with admin/admin, assume that somebody was there: look at the accounts and files, or install it again."
+  clues: ["reachable from the internet", "admin/admin"]
+  misconception: vector-vs-surface
+  refs: [comptia-sy0-701]

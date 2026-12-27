@@ -1,10 +1,10 @@
 # Project status
 
-**Updated 2026-12-26. Version 0.1.0. All 28 objectives are written. The question bank, labs, PBQs and several tools are not complete.**
+**Updated 2026-12-27. Version 0.1.0. All 28 objectives are written. The question bank has its planned size. Labs, PBQs and two tools are not complete.**
 
 ## Next task
 
-1. **Phase 7** (larger question bank, more labs and PBQs). See DEVELOPMENT_ROADMAP.md.
+1. **Phase 7** (more labs and PBQs, then the content editor). See DEVELOPMENT_ROADMAP.md.
 2. **Check the main journey on the hosted app**: read a section and mark it, answer questions, take a short exam, do a lab, and review cards. Only the owner can sign in there.
 
 ## Done
@@ -20,22 +20,23 @@
 - Certification simulation: 90 items, official domain weights, every objective represented, up to four PBQs
 - Study planner with calendar export, and a readiness assessment with open rules
 - Risk calculator with step-by-step explanations and random exercises
+- Question bank with 2,000 questions, weighted like the exam
 - Installable app with offline study: lessons, questions and cards by domain, and a sync that never replaces newer progress
 - Early work from phases 7 and 8: exam engine, lab and PBQ engine, mastery, FSRS, mistake notebook, analytics
 - Code on GitHub, automatic checks on every push, deployed on Vercel behind Vercel's own login
 
 ## Not done
 
-- 146 of 2,000 questions, 12 of 50 labs and 39 of 100 PBQs are still missing
+- 12 of 50 labs and 39 of 100 PBQs are still missing
 - AI tutor, content editor
 - Technical review by a qualified person
 
-## Last test results (2026-12-26)
+## Last test results (2026-12-27)
 
 | Check | Result |
 |---|---|
 | Content gates | Pass |
-| Unit, content and migration tests | 2047 of 2047 |
+| Unit, content and migration tests | 2193 of 2193 |
 | Database tests, real PostgreSQL, Supabase Auth and PostgREST | 21 of 21, with the same update guard and time limits as the hosted platform |
 | Browser tests, production build | 28 of 28 |
 | Types, lint, GitHub checks, Vercel build | Pass |
@@ -43,6 +44,6 @@
 
 ## Content coverage
 
-See CONTENT_COVERAGE.md, generated at every build. In short: 797 of 797 topics, 1,854 of 2,000 questions, 1,032 of 800 flashcards, 38 of 50 labs, 61 of 100 PBQs, 327 of 327 full acronym entries.
+See CONTENT_COVERAGE.md, generated at every build. In short: 797 of 797 topics, 2,000 of 2,000 questions, 1,032 of 800 flashcards, 38 of 50 labs, 61 of 100 PBQs, 327 of 327 full acronym entries.
 
 Problems: KNOWN_ISSUES.md.

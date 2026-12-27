@@ -1,0 +1,66 @@
+- id: q-2.1-064
+  topics: [2.1/threat-actors/insider-threat, 2.1/motivations/revenge]
+  lesson: 2.1-threat-actors#insider-threat
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "A database administrator is angry about a warning letter. Which existing control would limit a revengeful deletion MOST?"
+  choices:
+    - { id: a, text: "Backups that he himself cannot delete", correct: true, why: "Even with all his rights, the data can be brought back." }
+    - { id: b, text: "A stronger password for his own account", why: "He knows it and uses it legitimately.", tempting: "Passwords protect accounts.", when: "Right against strangers." }
+    - { id: c, text: "A firewall against connections from abroad", why: "He already sits inside the company.", tempting: "Attacks often come from abroad.", when: "Right against outsiders." }
+    - { id: d, text: "An awareness course about phishing messages", why: "He does not need to be deceived.", tempting: "Insiders are trained in it.", when: "Right against mistakes." }
+  explanation: "With powerful insiders, no single person should be able to destroy both the data and its copies. Separate the duties: one team for the database, another one for the backups. Logs go to a place that he cannot change."
+  clues: ["database administrator", "angry"]
+  misconception: insider-only-malicious
+  refs: [comptia-sy0-701]
+- id: q-2.1-065
+  topics: [2.1/threat-actors/hacktivist, 2.1/motivations/philosophical-political-beliefs]
+  lesson: 2.1-threat-actors#hacktivist
+  style: log-interpretation
+  difficulty: 3
+  seconds: 80
+  scenario: "```\nWebsite changed 21:04: \"Stop the dam! #SaveTheValley\"\nSocial media post 21:06: \"We took down their page. Join us on Sunday.\"\nNo data copied, no ransom demanded\n```"
+  stem: "Which actor and which aim fit BEST?"
+  choices:
+    - { id: a, text: "Organized crime that wants money from the company", why: "Nobody demands money, and publicity would disturb the business.", tempting: "Websites are often attacked for profit.", when: "Right with a ransom note." }
+    - { id: b, text: "A hacktivist group that wants attention for its cause", correct: true, why: "A slogan, a public claim and a call to join point to it." }
+    - { id: c, text: "A nation-state that wants to remain unnoticed", why: "The post makes the attack as visible as possible.", tempting: "Dams are infrastructure.", when: "Right for silent access over months." }
+    - { id: d, text: "An insider who made a mistake while editing the page", why: "Nobody writes a slogan by mistake.", tempting: "Employees can change the page.", when: "Right for a broken layout." }
+  explanation: "Restore the page, close the way in, and expect more on Sunday. Because the group is looking for attention, a calm public statement helps more than a dispute."
+  clues: ["#SaveTheValley", "No ransom"]
+  misconception: hacktivist-vs-nation
+  refs: [comptia-sy0-701]
+- id: q-2.1-066
+  topics: [2.1/attributes-of-actors/level-of-sophistication-capability, 2.1/threat-actors/unskilled-attacker]
+  lesson: 2.1-threat-actors#level-of-sophistication-and-capability
+  style: comparison
+  difficulty: 3
+  seconds: 70
+  scenario: "Attack 1: The attacker writes his own malware, which behaves differently on each computer.\nAttack 2: The attacker rents a finished attack service for $30 a day."
+  stem: "What do the two examples show about capability?"
+  choices:
+    - { id: a, text: "Attack 2 needs higher capability, because it costs money", why: "Money buys the skill of others here.", tempting: "Paid things seem professional.", when: "Right in no case." }
+    - { id: b, text: "Both need the same capability, because both are attacks", why: "The one develops, and the other one orders.", tempting: "Both cause harm.", when: "Right in no case." }
+    - { id: c, text: "Attack 1 needs high capability, and attack 2 does not", correct: true, why: "Services make difficult attacks available to beginners." }
+    - { id: d, text: "Attack 2 is harmless, because the attacker knows nothing", why: "The rented service works whether he understands it or not.", tempting: "Beginners make mistakes.", when: "Right in no case." }
+  explanation: "\"As a service\" has separated skill from harm. For the defense, this means: even an unimportant quarrel with a customer can lead to a professional overload attack."
+  clues: ["writes his own", "rents"]
+  misconception: unskilled-harmless
+  refs: [comptia-sy0-701]
+- id: q-2.1-067
+  topics: [2.1/threat-actors/shadow-it, 2.1/attributes-of-actors/internal-external]
+  lesson: 2.1-threat-actors#shadow-it
+  style: next-action
+  difficulty: 3
+  seconds: 70
+  stem: "The security team finds a small server under a desk in the design department. It has stored all the project files for two years, without a backup. What is the BEST first conversation?"
+  choices:
+    - { id: a, text: "\"Who is guilty? Everybody will receive a warning letter.\"", why: "The next server will be hidden better.", tempting: "A rule was broken.", when: "Right in no case." }
+    - { id: b, text: "\"We are taking it with us now, and the files will be deleted.\"", why: "Two years of work would be lost.", tempting: "The danger would be gone.", when: "Right in no case." }
+    - { id: c, text: "\"It has worked for two years, so please go on like this.\"", why: "A broken disk or a theft would be the end of the projects.", tempting: "Nothing has happened so far.", when: "Right in no case." }
+    - { id: d, text: "\"What do you need it for, and how can we give you this officially?\"", correct: true, why: "The need is real, and with this question, people speak openly." }
+  explanation: "Shadow IT shows where official IT does not fulfill a need. Secure the data first, then find a solution together, then switch the server off. Ask why nobody asked: too slow, too complicated, too expensive?"
+  clues: ["under a desk", "without a backup"]
+  misconception: shadow-it-malicious
+  refs: [comptia-sy0-701]

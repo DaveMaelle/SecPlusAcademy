@@ -1,0 +1,97 @@
+- id: q-1.4-087
+  topics: [1.4/encryption, 1.4/encryption/symmetric]
+  lesson: 1.4-symmetric-encryption#what-encryption-does
+  style: definition
+  difficulty: 1
+  seconds: 40
+  stem: "What characterizes symmetric encryption?"
+  choices:
+    - { id: a, text: "A public and a private key belong together", why: "This describes asymmetric encryption.", tempting: "Both work with keys.", when: "Right for RSA and elliptic curves." }
+    - { id: b, text: "No key is needed at all", why: "Without a key, everybody could decrypt it.", tempting: "Hashing works without a key.", when: "Right for a hash." }
+    - { id: c, text: "The key is published on a website", why: "Then the secret would be gone.", tempting: "Public keys exist.", when: "Right for a public key." }
+    - { id: d, text: "The same key encrypts and decrypts", correct: true, why: "Both sides must have it, and keep it secret." }
+  explanation: "Symmetric: one key, fast, the problem is the exchange. Asymmetric: a pair of keys, slow, solves the exchange. AES is the most important symmetric method today."
+  clues: ["symmetric"]
+  misconception: wrong-key
+  refs: [comptia-sy0-701]
+- id: q-1.4-088
+  topics: [1.4/encryption/level, 1.4/encryption/level/volume, 1.4/encryption/level/partition]
+  lesson: 1.4-encryption-levels#the-idea-of-levels
+  style: troubleshooting
+  difficulty: 4
+  seconds: 90
+  scenario: "```\ndisk0   part1  system   encrypted\n        part2  data     encrypted\n        part3  swap     not encrypted\n```"
+  stem: "The laptop is stolen while it is switched off. Why is there still a danger?"
+  choices:
+    - { id: a, text: "Parts of the memory may have been written to the unencrypted swap area", correct: true, why: "It can contain passwords, keys and pieces of documents." }
+    - { id: b, text: "The system partition can be decrypted without a key", why: "It is encrypted like the data.", tempting: "It starts first.", when: "Right in no case." }
+    - { id: c, text: "Encrypted partitions lose their protection when they are switched off", why: "On the contrary, they protect best then.", tempting: "The computer is off.", when: "Right in no case." }
+    - { id: d, text: "The thief can read the label \"encrypted\"", why: "The label reveals nothing important.", tempting: "He knows what to expect.", when: "Right in no case." }
+  explanation: "Full disk encryption avoids such forgotten corners: swap, temporary files, hibernation. If you encrypt only parts, ask where else the data leaves traces."
+  clues: ["swap", "not encrypted"]
+  misconception: disk-encryption-scope
+  refs: [comptia-sy0-701]
+- id: q-1.4-089
+  topics: [1.4/certificates, 1.4/certificates/root-of-trust]
+  lesson: 1.4-certificates#what-a-certificate-is
+  style: next-action
+  difficulty: 3
+  seconds: 80
+  stem: "A company removes a root certificate from all its computers, because the authority has been hacked. What happens to websites with certificates of this authority?"
+  choices:
+    - { id: a, text: "Nothing, because each website brings its own trust", why: "A website brings its certificate, and the computer decides whether to trust it.", tempting: "The certificates are still valid by date.", when: "Right in no case." }
+    - { id: b, text: "Browsers show a warning about them", correct: true, why: "Trust begins at the root, and so does distrust." }
+    - { id: c, text: "The websites are deleted from the internet", why: "They go on existing, and other computers can still reach them.", tempting: "They seem to have disappeared.", when: "Right in no case." }
+    - { id: d, text: "The websites become faster, because one check is missing", why: "The check takes place, and it fails.", tempting: "Something has been removed.", when: "Right in no case." }
+  explanation: "The list of trusted roots is one of the most powerful settings of a computer. Manage it centrally, remove what is not needed, and be suspicious of every program that adds a root."
+  clues: ["removes a root certificate"]
+  misconception: padlock-honest
+  refs: [comptia-sy0-701]
+- id: q-1.4-090
+  topics: [1.4/public-key-infrastructure, 1.4/digital-signatures]
+  lesson: 1.4-certificates#public-key-infrastructure
+  style: scenario
+  difficulty: 3
+  seconds: 70
+  stem: "Petra signs a contract with her private key and sends it to Omar. What does Omar need for the check?"
+  choices:
+    - { id: a, text: "Petra's private key, which she sends along", why: "Then he could sign in her name.", tempting: "It was used for the signature.", when: "Right in no case." }
+    - { id: b, text: "His own private key", why: "It has nothing to do with Petra's signature.", tempting: "He uses it for messages to him.", when: "Right for decrypting." }
+    - { id: c, text: "Petra's public key, best from her certificate", correct: true, why: "What was made with the private key can be checked with the public one." }
+    - { id: d, text: "A secret password that both have agreed on", why: "Signatures work without a common secret.", tempting: "Secrets create trust.", when: "Right for an HMAC." }
+  explanation: "Signing: own private key. Checking: the signer's public key. The certificate answers the question whether the public key really belongs to Petra."
+  clues: ["signs", "check"]
+  misconception: wrong-key
+  refs: [comptia-sy0-701]
+- id: q-1.4-091
+  topics: [1.4/salting, 1.4/hashing]
+  lesson: 1.4-hashing-and-signatures#salting
+  style: best-answer
+  difficulty: 3
+  seconds: 70
+  stem: "Two users have chosen the same password. Why does the table nevertheless show two different hashes?"
+  choices:
+    - { id: a, text: "The hash method gives a different result each time", why: "The same input always gives the same result.", tempting: "The results are different.", when: "Right in no case." }
+    - { id: b, text: "One of the two users has made a typing mistake", why: "Then the passwords would not be the same.", tempting: "Mistakes happen.", when: "Right in no case." }
+    - { id: c, text: "The table is sorted by name and not by hash", why: "The order does not change a value.", tempting: "The names are different.", when: "Right in no case." }
+    - { id: d, text: "A random salt was added to each password", correct: true, why: "Different salts make different inputs out of the same password." }
+  explanation: "The salt is stored openly next to the hash. It is no secret. Its purpose: finished tables become useless, and an attacker has to attack each user separately."
+  clues: ["same password", "different hashes"]
+  misconception: salt-vs-stretching
+  refs: [comptia-sy0-701]
+- id: q-1.4-092
+  topics: [1.4/tools, 1.4/tools/secure-enclave, 1.4/tools/hardware-security-module]
+  lesson: 1.4-key-protection#tools-that-protect-keys
+  style: control-selection
+  difficulty: 3
+  seconds: 70
+  stem: "A phone maker wants fingerprints to be compared in such a way that not even the operating system sees them. What fits?"
+  choices:
+    - { id: a, text: "A secure enclave in the processor", correct: true, why: "It is a separated area with its own memory and its own keys." }
+    - { id: b, text: "A hardware security module in the data center", why: "The fingerprints would have to leave the phone.", tempting: "It protects keys very well.", when: "Right for keys of a bank or an authority." }
+    - { id: c, text: "A key management system of the company", why: "It manages keys and compares no fingerprints.", tempting: "It belongs to key protection.", when: "Right for keys of many applications." }
+    - { id: d, text: "A longer password for the operating system", why: "The system would still see the fingerprints.", tempting: "Passwords protect phones.", when: "Right as a second way of unlocking." }
+  explanation: "The enclave answers only yes or no: \"The finger fits.\" Templates and keys never leave it. TPM and HSM follow the same idea for computers and data centers."
+  clues: ["not even the operating system"]
+  misconception: tpm-vs-hsm
+  refs: [comptia-sy0-701]

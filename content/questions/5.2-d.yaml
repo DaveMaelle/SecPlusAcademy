@@ -1,0 +1,65 @@
+- id: q-5.2-078
+  topics: [5.2/risk-analysis/exposure-factor, 5.2/risk-analysis/single-loss-expectancy]
+  lesson: 5.2-identify-and-analyze-risks#exposure-factor
+  style: calculation
+  difficulty: 3
+  seconds: 90
+  stem: "A server room is worth $800,000. After installing a gas extinguishing system, a fire would destroy 5% in place of 60%. By how much does the SLE fall?"
+  choices:
+    - { id: a, text: "By $40,000", why: "This is the new SLE and not the difference.", tempting: "It is a result of the calculation.", when: "Right as the SLE after the installation." }
+    - { id: b, text: "By $480,000", why: "This is the old SLE and not the difference.", tempting: "It is a result of the calculation.", when: "Right as the SLE before the installation." }
+    - { id: c, text: "By $440,000", correct: true, why: "Before: $480,000. After: $40,000." }
+    - { id: d, text: "By $55,000", why: "The 55 percentage points were read as thousands here.", tempting: "60 minus 5 is 55.", when: "Right in no case." }
+  explanation: "The extinguishing system lowers the exposure factor and not the frequency of fires. For the ALE, multiply both SLEs by the ARO, and only then compare with the cost of the system."
+  clues: ["5% in place of 60%"]
+  misconception: sle-vs-ale
+  refs: [comptia-sy0-701]
+- id: q-5.2-079
+  topics: [5.2/risk-register, 5.2/risk-reporting]
+  lesson: 5.2-decide-on-risks#risk-register
+  style: log-interpretation
+  difficulty: 4
+  seconds: 90
+  scenario: "```\nR-31  Failure of payment provider   accepted by: CFO   valid until: 2025-12-31\nToday: 2026-10-12     Incidents in 2026: 3\n```"
+  stem: "What is wrong with this entry?"
+  choices:
+    - { id: a, text: "Risks must never be accepted by a CFO", why: "Somebody with authority over the money is a suitable person.", tempting: "Security is not his field.", when: "Right in no case as a rule." }
+    - { id: b, text: "The entry must be deleted after its date", why: "The risk itself does still exist.", tempting: "The date has passed.", when: "Right if the risk no longer existed." }
+    - { id: c, text: "Three incidents are too few to be mentioned", why: "Together with the expired date, they are a clear signal.", tempting: "Three is a small number.", when: "Right in no case." }
+    - { id: d, text: "The acceptance has expired since then", correct: true, why: "Three incidents this year are a reason for a new decision." }
+  explanation: "An acceptance is a decision for a limited time, based on facts at that time. If the facts change or the date passes, the question goes back to the owner: accept again, mitigate, transfer or avoid?"
+  clues: ["valid until: 2025-12-31", "Incidents in 2026: 3"]
+  misconception: accept-means-ignore
+  refs: [comptia-sy0-701]
+- id: q-5.2-080
+  topics: [5.2/risk-management-strategies/accept, 5.2/risk-tolerance]
+  lesson: 5.2-decide-on-risks#accept
+  style: best-answer
+  difficulty: 3
+  seconds: 70
+  stem: "What distinguishes accepting a risk from ignoring it?"
+  choices:
+    - { id: a, text: "Somebody with authority has decided on it knowingly, and it is documented", correct: true, why: "The risk is known, justified, and looked at again." }
+    - { id: b, text: "Accepting costs money, and ignoring is always free of charge", why: "Both can become expensive when the risk occurs.", tempting: "Decisions cause effort.", when: "Right in no case." }
+    - { id: c, text: "Accepting is forbidden, and ignoring is permitted in small companies", why: "It is the other way round, if at all.", tempting: "Small companies have fewer rules.", when: "Right in no case." }
+    - { id: d, text: "There is no difference, because nothing is done in both cases", why: "The decision, the monitoring and the date make the difference.", tempting: "No control is added.", when: "Right in no case." }
+  explanation: "Test questions: who accepted it, when, why, until when, what would change the decision? If nobody can answer, it was ignored. After an incident, this difference matters in court as well."
+  clues: ["ignoring"]
+  misconception: accept-means-ignore
+  refs: [comptia-sy0-701]
+- id: q-5.2-081
+  topics: [5.2/business-impact-analysis/mean-time-to-repair, 5.2/business-impact-analysis/recovery-time-objective]
+  lesson: 5.2-business-impact-analysis#mean-time-to-repair-mttr
+  style: comparison
+  difficulty: 3
+  seconds: 80
+  stem: "A system has an RTO of 4 hours. The last five repairs took 6, 5, 7, 6 and 6 hours. What does this show?"
+  choices:
+    - { id: a, text: "The RTO has to be set to 6 hours, because it is measured this way", why: "The requirement comes from the business and not from the past.", tempting: "Then the target would be reached.", when: "Right only if the business agrees." }
+    - { id: b, text: "The average repair time of 6 hours does not meet the target", correct: true, why: "The RTO is a requirement, and the MTTR is a measurement." }
+    - { id: c, text: "The system fails too rarely to say anything", why: "Five repairs are enough for a clear trend.", tempting: "Five is a small number.", when: "Right with a single repair." }
+    - { id: d, text: "The target is met, because all the repairs were successful", why: "Successful and in time are two things.", tempting: "The system works again.", when: "Right in no case." }
+  explanation: "If a measurement misses the target, there are three ways: repair faster (spare parts, practice), fail over in the meantime, or renegotiate the target with the business. Changing it silently is not one of them."
+  clues: ["RTO of 4 hours", "6, 5, 7, 6 and 6"]
+  misconception: mttr-vs-rto
+  refs: [comptia-sy0-701]
