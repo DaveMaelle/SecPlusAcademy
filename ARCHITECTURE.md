@@ -40,6 +40,20 @@ Implemented in `src/lib/engine/mastery.ts`, with the constants in `M`. The Analy
 
 These numbers are design choices and have not been calibrated against real exam results.
 
+## How the study plan is made
+
+Implemented in `src/lib/engine/plan.ts` as a pure function. Only the settings are stored (`study_plans`). The plan is calculated from real progress on every visit, so missed sessions and weak results move into the remaining days by themselves.
+
+- Order: priorities of the learner, then Domains 1, 2, 4, 3 and 5. Practice, a lab and a PBQ follow the last lesson of an objective, and an exam follows the last lesson of a domain.
+- Every day starts with flashcards (a fifth of the time, 5 to 20 minutes). Objectives with a measured score below 65% come back three times.
+- The last fifth of the days belongs to exams, weak areas and simulations. The last two days have no simulation.
+- If the time is short, the plan leaves out labs and PBQs first, then domain exams and catch-up days, and says so. What still does not fit is listed, with a daily time or a date that would be enough.
+- The calendar file uses times without a time zone and one stable UID for each day.
+
+## How readiness is decided
+
+Implemented in `src/lib/engine/readiness.ts`, with the targets in `R`. Four main targets (all objectives, fresh timed exams, each domain, PBQs) and seven others. The category follows from fixed conditions that the page shows. Only the first answer to a question counts, an answer after a hint does not count as right, percentages are rounded down, and no result predicts the real exam.
+
 ## Spaced repetition
 
 FSRS-6 through `ts-fsrs`, with its published default parameters, 90% target retention and a 180-day limit. A review is saved together with its new date in one transaction. If the card was already reviewed on another device, the older review is refused.

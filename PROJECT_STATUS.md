@@ -18,14 +18,15 @@
 - Phase 3: objectives 2.1 to 2.5 (150 topics) validated by the automated gates
 - Ports trainer: 34 protocols, a quiz and 12 exercises
 - Certification simulation: 90 items, official domain weights, every objective represented, up to four PBQs
+- Study planner with calendar export, and a readiness assessment with open rules
 - Risk calculator with step-by-step explanations and random exercises
 - Early work from phases 7 and 8: exam engine, lab and PBQ engine, mastery, FSRS, mistake notebook, analytics
 - Code on GitHub, automatic checks on every push, deployed on Vercel behind Vercel's own login
 
 ## Not done
 
-- About 1,180 of 2,000 questions, 16 of 50 labs and 63 of 100 PBQs are still missing
-- Study planner, readiness assessment, AI tutor, offline use, content editor
+- 1,176 of 2,000 questions, 16 of 50 labs and 63 of 100 PBQs are still missing
+- AI tutor, offline use, content editor
 - Technical review by a qualified person
 
 ## Last test results (2026-12-26)
@@ -33,14 +34,14 @@
 | Check | Result |
 |---|---|
 | Content gates | Pass |
-| Unit, content and migration tests | 957 of 957 |
+| Unit, content and migration tests | 979 of 979 |
 | Database tests, real PostgreSQL, Supabase Auth and PostgREST | 21 of 21, with the same update guard and time limits as the hosted platform |
-| Browser tests, production build | 23 of 23 |
+| Browser tests, production build | 25 of 25 |
 | Types, lint, GitHub checks, Vercel build | Pass |
 | Hosted app | Sign-up and sign-in work. Publishing failed at first. It was repaired and confirmed on 2026-12-26: 797 topics, 18 lessons and 96 questions in the hosted database, and no errors in the logs. The full journey is not tested there yet |
 
 ## Content coverage
 
-See CONTENT_COVERAGE.md, generated at every build. In short: 797 of 797 topics, 824 of 2,000 questions, 1032 of 800 flashcards, 34 of 50 labs, 37 of 100 PBQs, 327 of 327 full acronym entries.
+See CONTENT_COVERAGE.md, generated at every build. In short: 797 of 797 topics, 824 of 2,000 questions, 1,032 of 800 flashcards, 34 of 50 labs, 37 of 100 PBQs, 327 of 327 full acronym entries.
 
 Problems: KNOWN_ISSUES.md.

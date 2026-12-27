@@ -6,14 +6,15 @@ import { flashcards, practicalById, questionById, topics } from './content'
 import { requireUser } from './session'
 import { all, must } from './supabase'
 
-export type Attempt = { id: string; question_id: string; selected: string[]; is_correct: boolean; confidence: number | null; ms_spent: number; answered_at: string; exam_attempt_id: string | null }
-export const attempts = cache(async () => { const { supabase } = await requireUser(); return all<Attempt>((a, b) => supabase.from('question_attempts').select('id,question_id,selected,is_correct,confidence,ms_spent,answered_at,exam_attempt_id').order('answered_at', { ascending: true }).order('id').range(a, b)) })
+export type Attempt = { id: string; question_id: string; selected: string[]; is_correct: boolean; hint_used: boolean; confidence: number | null; ms_spent: number; answered_at: string; exam_attempt_id: string | null }
+export const attempts = cache(async () => { const { supabase } = await requireUser(); return all<Attempt>((a, b) => supabase.from('question_attempts').select('id,question_id,selected,is_correct,hint_used,confidence,ms_spent,answered_at,exam_attempt_id').order('answered_at', { ascending: true }).order('id').range(a, b)) })
 export type PracticalRow = { id: string; practical_id: string; mode: string; status: string; points_earned: number | null; points_possible: number | null; hints_used: number; started_at: string; submitted_at: string | null }
 export const practicalAttempts = cache(async () => { const { supabase } = await requireUser(); return all<PracticalRow>((a, b) => supabase.from('practical_attempts').select('id,practical_id,mode,status,points_earned,points_possible,hints_used,started_at,submitted_at').order('started_at', { ascending: false }).order('id').range(a, b)) })
 export type LessonRow = { lesson_id: string; sections_read: string[]; last_anchor: string | null; seconds: number; updated_at: string; finished_at: string | null }
 export const lessonProgress = cache(async () => { const { supabase } = await requireUser(); return must(await supabase.from('lesson_progress').select('lesson_id,sections_read,last_anchor,seconds,updated_at,finished_at').order('updated_at', { ascending: false })) as LessonRow[] })
 const examPracticals = cache(async () => { const { supabase } = await requireUser(); return all<{ practical_id: string; points_earned: number; points_possible: number; answered_at: string | null }>((a, b) => supabase.from('exam_items').select('practical_id,points_earned,points_possible,answered_at').eq('item_kind', 'practical').not('points_earned', 'is', null).not('answered_at', 'is', null).order('attempt_id').order('position').range(a, b)) })
 
+export { examPracticals }
 export const evidence = cache(async (): Promise<Evidence[]> => {
   const [qs, ps, es] = await Promise.all([attempts(), practicalAttempts(), examPracticals()]); const out: Evidence[] = []
   for (const a of qs) { const q = questionById.get(a.question_id); if (q) out.push({ key: q.id, topics: q.topics, difficulty: q.difficulty, credit: a.is_correct ? 1 : 0, confidence: a.confidence, at: Date.parse(a.answered_at) }) }

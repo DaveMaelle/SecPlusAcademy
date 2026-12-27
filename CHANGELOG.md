@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Study planner: a plan from the exam date, weekdays, daily minutes, free days, pace and priorities, calculated again from real progress on every visit, with a calendar file. Readiness assessment: eleven indicators and four categories with open rules, and no predicted score. Forms keep what was typed after an error.
 - Objective 5.6: security awareness. Three lessons, 22 questions, 31 flashcards, one lab, one performance-based question, the last 12 acronym entries. All 797 topics of the official list are now taught, and the certification simulation is available.
 - Objective 5.5: audits, attestation and penetration testing. Two lessons, 19 questions, 26 flashcards, one lab, one performance-based question, 12 acronym entries.
 - Objective 5.4: two lessons on compliance and on privacy, 23 questions, 31 flashcards, a lab, a performance-based question and 12 acronym entries.

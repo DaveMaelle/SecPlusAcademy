@@ -24,7 +24,8 @@ Removed content is marked `retired` and never deleted, because history points at
 | Flashcards | `user_flashcards`, `flashcard_schedules`, `flashcard_reviews` (append-only) |
 | Time | `study_sessions` |
 | Feedback | `content_reports` |
-| For later phases, still empty | `study_plans`, `daily_goals`, `achievements`, `tutor_conversations`, `tutor_messages` |
+| Planning | `study_plans` (settings only, one row in use) |
+| For later phases, still empty | `daily_goals`, `achievements`, `tutor_conversations`, `tutor_messages` |
 
 Topic mastery is calculated from the evidence and not stored, so it can never disagree with it.
 

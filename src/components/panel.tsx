@@ -4,7 +4,7 @@ import type { TopicMastery } from '@/lib/engine/mastery'
 
 export const STATES = ['not started', 'introduced', 'learning', 'developing', 'proficient', 'mastered', 'revision required'] as const
 export const Port = ({ s, title }: { s: string; title?: string }) => <span className="port" data-s={s} title={title} />
-export const Legend = () => <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-soft">{STATES.map((s) => <li key={s} className="flex items-center gap-1.5"><Port s={s} />{s[0].toUpperCase() + s.slice(1)}</li>)}<li className="flex items-center gap-1.5"><Port s="unwritten" />Lesson not written yet</li></ul>
+export const Legend = () => <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-soft">{STATES.map((s) => <li key={s} className="flex items-center gap-1.5"><Port s={s} />{s[0].toUpperCase() + s.slice(1)}</li>)}{coverage.totals.taught < coverage.totals.topics && <li className="flex items-center gap-1.5"><Port s="unwritten" />Lesson not written yet</li>}</ul>
 /** One port per official topic, wired in the order of the exam objectives. */
 export function PatchPanel({ mastery }: { mastery: Map<string, TopicMastery> }) {
   return <section aria-labelledby="pp" className="panel"><div className="mb-4 flex flex-wrap items-baseline justify-between gap-2"><h2 id="pp">All {manifest.counts.topics} exam topics</h2><Legend /></div>

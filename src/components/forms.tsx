@@ -1,10 +1,12 @@
 'use client'
-import { useActionState, useId } from 'react'
+import { startTransition, useActionState, useEffect, useId, useRef } from 'react'
 import type { FormState } from '@/app/actions/auth'
 
 export function ActionForm({ action, submit, danger, children, className }: { action: (s: FormState, f: FormData) => Promise<FormState>; submit: string; danger?: boolean; children: React.ReactNode; className?: string }) {
-  const [state, run, pending] = useActionState(action, null)
-  return <form action={run} className={className ?? 'space-y-4'}>{children}
+  const [state, run, pending] = useActionState(action, null); const form = useRef<HTMLFormElement>(null)
+  // React empties a form after its action, also after an error. Submitting by hand keeps what was typed. Only secrets and files are cleared.
+  useEffect(() => { if (state?.ok) form.current?.querySelectorAll<HTMLInputElement>('input[type=password], input[type=file], input[name=confirm]').forEach((i) => { i.value = '' }) }, [state])
+  return <form ref={form} action={run} onSubmit={(e) => { e.preventDefault(); const data = new FormData(e.currentTarget); startTransition(() => run(data)) }} className={className ?? 'space-y-4'}>{children}
     <div className="flex flex-wrap items-center gap-3"><button className={`btn ${danger ? 'btn-danger' : 'btn-main'}`} disabled={pending}>{pending ? 'Working' : submit}</button>
       <p role="status"><span className={state?.error ? 'text-wrong' : 'text-right'}>{state?.error ?? state?.ok}</span></p></div></form>
 }

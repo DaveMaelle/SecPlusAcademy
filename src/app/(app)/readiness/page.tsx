@@ -1,0 +1,22 @@
+import Link from 'next/link'
+import { pct } from '@/components/panel'
+import { CATEGORIES, R, type Indicator } from '@/lib/engine/readiness'
+import { currentReadiness } from '@/lib/server/readiness'
+import { requireUser } from '@/lib/server/session'
+
+export const metadata = { title: 'Exam readiness' }
+const MARK = { met: 'Reached', 'not yet': 'Not yet', 'no data': 'No data yet' } as const
+export default async function Readiness() {
+  const { timeZone } = await requireUser(); const r = await currentReadiness(); const at = CATEGORIES.indexOf(r.category); const open = r.indicators.filter((i) => i.status !== 'met').sort((a, b) => Number(b.main) - Number(a.main))
+  return <div className="max-w-4xl space-y-10"><div><h1>Exam readiness</h1><p className="mt-2 max-w-prose text-soft">Several measurements side by side, and a category that follows from open rules. Everything comes from your own saved results.</p></div>
+    <section className="panel space-y-4"><h2 className="text-2xl">{r.category}</h2><ol className="flex flex-wrap gap-x-6 gap-y-1.5 text-sm">{CATEGORIES.map((c, i) => <li key={c} aria-current={i === at ? 'step' : undefined} className={i === at ? 'font-bold' : 'text-soft'}>{i + 1}. {c}</li>)}</ol>
+      {r.reached.length > 0 && <div><p className="font-semibold">Why this category?</p><ul className="mt-1 list-disc pl-5">{r.reached.map((c) => <li key={c.text}>Done: {c.text}</li>)}</ul></div>}
+      {r.next ? <div><p className="font-semibold">What is needed for &ldquo;{r.next.category}&rdquo;?</p><ul className="mt-1 space-y-1">{r.next.conditions.map((c) => <li key={c.text} className="flex gap-2"><span className={`w-20 shrink-0 font-semibold ${c.done ? 'text-soft' : 'text-amber'}`}>{c.done ? 'Done' : 'Missing'}</span><span>{c.text}</span></li>)}</ul></div>
+        : <p className="max-w-prose">You have reached the practice targets of this app. Keep your knowledge fresh with a few questions and due cards each day until the exam.</p>}</section>
+    {open.length > 0 && <section><h2 className="mb-2">Do this next</h2><ol className="divide-y divide-rule border-y border-rule">{open.slice(0, 3).map((i) => <li key={i.id}><Link href={i.href} className="block py-3 no-underline hover:bg-wash"><span className="block font-bold text-link">{i.next}</span><span className="text-soft">For the target &ldquo;{i.title}&rdquo;. Now: {i.value}.</span></Link></li>)}</ol></section>}
+    <section><h2 className="mb-1">Main targets</h2><Table list={r.indicators.filter((i) => i.main)} /></section>
+    <section><h2 className="mb-1">Other targets</h2><p className="text-soft">{R.others} of these {r.indicators.filter((i) => !i.main).length} are enough for the highest category.</p><Table list={r.indicators.filter((i) => !i.main)} /></section>
+    {r.freshExams.length > 0 && <section><h2 className="mb-2">Exams that count</h2><ul className="divide-y divide-rule">{r.freshExams.map((e) => <li key={e.id} className="flex flex-wrap justify-between gap-x-4 py-2"><Link href={`/exams/${e.id}/report`}>{e.title}, {new Date(e.at).toLocaleDateString('en-US', { timeZone, month: 'short', day: 'numeric' })}</Link><span className="num"><b>{Math.floor(e.share * 100)}%</b> <span className="text-soft">({pct(e.fresh)} of the questions were new to you)</span></span></li>)}</ul></section>}
+    <section className="max-w-prose space-y-3"><h2>What this can and cannot tell you</h2><p>These are study targets of this app. They are stricter than a pass mark on purpose, but they are not CompTIA&rsquo;s requirements, and CompTIA does not publish how its scaled score is calculated.</p><p>Nobody can promise that you will pass. The questions here are original and have not been compared with real exam results, and no outside expert has reviewed them yet.</p><p>A question counts as fresh only the first time that you see it. If you repeat the same questions, your percentage rises faster than your knowledge.</p></section></div>
+}
+const Table = ({ list }: { list: Indicator[] }) => <div className="overflow-x-auto"><table className="grid-table min-w-[40rem]"><thead><tr><th scope="col" className="w-1/4">Target</th><th scope="col">You now</th><th scope="col" className="w-2/5">Needed</th><th scope="col">State</th></tr></thead><tbody>{list.map((i) => <tr key={i.id}><td className="font-semibold">{i.title}</td><td className="num">{i.value}</td><td>{i.target}</td><td className={i.status === 'met' ? 'font-bold' : 'text-soft'}><span className={i.status === 'met' ? 'text-right' : ''}>{MARK[i.status]}</span></td></tr>)}</tbody></table></div>
