@@ -16,6 +16,7 @@
 | Offline study was not tested on a real phone | It passes in the engines of Chrome, Firefox and Safari. Safari may delete stored data after about a week without a visit, unless the app is on the Home Screen | Test on a real iPhone |
 | The AI tutor was tested only against a stand-in | The request format follows Anthropic's documentation of 2026-12-27, but no real answer has been seen | Ask a few questions after adding a key, and check the first costs in the Claude Console |
 | Dictation was tested without a microphone | It uses the browser's own speech recognition, which not every browser has | Accepted. The keyboard of a phone can dictate too |
+| No invitations for other people | Only the owner can sign in. A second account needs steps in Supabase and Vercel, see DEPLOYMENT.md | Could follow: invitations in the settings, with a page to register |
 | No multifactor login | A stolen password is enough to sign in | Not planned yet. Vercel's own login protects the address as well |
 | Labs and lessons are edited as text files | The editor has forms only for questions, cards and acronyms | Accepted |
 | The local test stack is not the hosted platform | Differences are possible. One of them stopped publishing on the first day | Check the hosted app after each migration |

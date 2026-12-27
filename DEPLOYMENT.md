@@ -18,7 +18,7 @@ Apply the files in `supabase/migrations`, in order: with the Supabase connector 
 2. Open the app **soon after deploying**. The first person to register becomes the owner, and registration then closes for everybody.
 3. Confirm your email address if Supabase asks, then sign in. The first visit publishes the content, which takes a few seconds.
 
-To let one more person in, run this in the SQL editor: `insert into private.allowed_emails values ('name@example.com');`
+**Other people cannot register yet.** The app has no page for invitations. The database already allows it: after `insert into private.allowed_emails values ('name@example.com');` in the SQL editor, you can create that account in Supabase under **Authentication > Users**. The person then signs in at `/login` and has progress of their own, without the content editor and the AI tutor. Vercel's login in front of the app has to let the person through as well.
 
 ## AI tutor (optional)
 
