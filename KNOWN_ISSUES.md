@@ -11,6 +11,7 @@
 | Highlight across a corrected passage | The highlight stays in the list but is no longer painted | Accepted |
 | The study planner shows no old plans | It is calculated from progress on every visit. Planned and studied minutes of the last 7 days are shown | Accepted |
 | Calendar export is a file | Changes reach the calendar only after a new import | Accepted. A subscription would need a secret public address |
-| Offline use is limited to a dropped connection during a lab or exam | Pages do not open without internet | Phase 7 |
+| Offline study leaves out labs, exams, notes and search | They need internet. A dropped connection during a lab or exam loses nothing | Accepted |
+| Offline study was tested in Chrome only | Safari may delete stored data after about a week without a visit, unless the app is on the Home Screen | Test on a real iPhone |
 | No multifactor login | A stolen password is enough to sign in | Phase 7 |
 | The local test stack is not the hosted platform | Differences are possible. One of them stopped publishing on the first day | Check the hosted app after each migration |

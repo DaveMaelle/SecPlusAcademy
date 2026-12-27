@@ -5,6 +5,7 @@ import { Choices, Confidence, Stem } from './question'
 import { Rich } from './rich'
 import { TaskView, type Responses } from './tasks'
 import { saveItem, submitExam } from '@/app/actions/exam'
+import { examUntil } from '@/lib/offline/store'
 import type { PublicQuestion, PublicTask } from '@/lib/server/content'
 
 export type RunnerItem = { position: number; response: unknown; flagged: boolean; confidence: number | null; ms: number } & ({ kind: 'question'; q: Omit<PublicQuestion, 'scenario'> & { scenario?: React.ReactNode } } | { kind: 'practical'; title: string; evidence: React.ReactNode; tasks: PublicTask[] })
@@ -23,8 +24,8 @@ export function ExamRunner({ id, title, items: initial, start, msLeft }: { id: s
   const update = (patch: Partial<Item>) => { const n = { ...it, ...patch } as Item; setItems((xs) => xs.map((x) => (x.position === n.position ? n : x))); queue.current.set(n.position, n); setPending(queue.current.size); void flush() }
   // eslint-disable-next-line react-hooks/purity -- runs only from click handlers
   const go = (to: number) => { const spent = Date.now() - shown.current; update({ ms: it.ms + spent }); shown.current = Date.now(); setReview(false); setAt(to); scrollTo({ top: 0 }) }
-  const finish = useCallback(async () => { setEnding(true); while (queue.current.size && !trouble) { await flush(); await new Promise((f) => setTimeout(f, 50)) } try { await submitExam(id) } catch (e) { if ((e as { digest?: string }).digest?.startsWith('NEXT_REDIRECT')) throw e; setEnding(false); setTrouble(true) } }, [flush, id, trouble])
-  useEffect(() => { shown.current = Date.now(); if (msLeft === null) return; const end = performance.now() + msLeft; const t = setInterval(() => setLeft(Math.max(0, end - performance.now())), 500); return () => clearInterval(t) }, [msLeft])
+  const finish = useCallback(async () => { setEnding(true); while (queue.current.size && !trouble) { await flush(); await new Promise((f) => setTimeout(f, 50)) } examUntil.set(null); try { await submitExam(id) } catch (e) { if ((e as { digest?: string }).digest?.startsWith('NEXT_REDIRECT')) throw e; setEnding(false); setTrouble(true) } }, [flush, id, trouble])
+  useEffect(() => { shown.current = Date.now(); if (msLeft === null) return; examUntil.set(Date.now() + msLeft); const end = performance.now() + msLeft; const t = setInterval(() => setLeft(Math.max(0, end - performance.now())), 500); return () => clearInterval(t) }, [msLeft])
   const over = left !== null && left <= 0; const fired = useRef(false); useEffect(() => { if (over && !fired.current) { fired.current = true; void finish() } }, [over, finish])
   const clock = left === null ? null : `${Math.floor(left / 60000)}:${String(Math.floor((left % 60000) / 1000)).padStart(2, '0')}`; const blank = items.filter((x) => !answered(x)); const flagged = items.filter((x) => x.flagged)
   const grid = <ol className="flex flex-wrap gap-1.5">{items.map((x) => <li key={x.position}><button onClick={() => go(x.position)} aria-current={x.position === at && !review ? 'step' : undefined} aria-label={`Item ${x.position}, ${answered(x) ? 'answered' : 'not answered'}${x.flagged ? ', flagged' : ''}`} className={`num relative size-10 rounded-sm border text-sm font-semibold ${answered(x) ? 'border-[var(--m4)] bg-wash' : 'border-rule-strong bg-sheet'} ${x.position === at && !review ? 'outline-3 outline-offset-1 outline-link' : ''}`}>{x.position}{x.flagged && <Flag size={12} className="absolute right-0.5 top-0.5 fill-[var(--amber-lamp)] text-[var(--amber-lamp)]" aria-hidden />}</button></li>)}</ol>

@@ -15,7 +15,7 @@ Browser ──HTTPS──> Next.js on Vercel ──> Supabase Auth
 
 **Content is written in Git and copied to the database.** Files can be reviewed, compared and validated, and a mistake stops the build. After a deployment, the first request by the owner publishes the new content with `sync_content()`. Rows are matched by id, so study history survives corrections. Lessons still open if publishing fails.
 
-**Answer keys stay on the server.** They are compiled into a server-only module, and the database tables that hold them have no read policy. Choices get opaque ids and a random order for each attempt.
+**Answer keys stay on the server.** They are compiled into a server-only module, and the database tables that hold them have no read policy. Choices get opaque ids and a random order for each attempt. The one exception is a domain that the learner downloads for offline practice. That package contains the answers, so it is refused while a timed exam runs.
 
 **The database owns exam time.** Start and deadline are set by the database clock. Nothing the browser does can change them, and late answers are refused.
 
@@ -64,6 +64,27 @@ FSRS-6 through `ts-fsrs`, with its published default parameters, 90% target rete
 - Reopening an exam on any device continues at the last item, with the real time left.
 - After the deadline, the exam is graded from what was saved, at the next visit or at once if the tab is open.
 - Submitting twice changes nothing.
+
+## Offline study
+
+One page, `/offline`, works without internet. It is public and shows nothing personal. What it works with was downloaded one domain at a time by the signed-in learner.
+
+| Part | Where | Contains |
+|---|---|---|
+| Service worker `public/sw.js` | Cache storage | That page and its static files. Never an API answer, another page, a cookie or a token |
+| Packages | IndexedDB | Lessons, diagrams, questions with answers, cards with their dates |
+| Queue | IndexedDB | Results that wait: answers, card reviews, finished sections |
+
+The worker is installed only when somebody downloads a domain. Without internet it answers every page request with the offline page.
+
+**Sync.** The queue is sent when the connection returns, when the app opens, and on request. An entry leaves the queue only after the server has answered for it. The rules are in `src/lib/engine/offline.ts`:
+
+- Answers carry an id made in the browser, so sending them twice saves them once. The server grades them again. If the question was corrected since the download, the answer is not counted, and the learner is told.
+- A card review is applied to the state in the database, at the time when it was made. If the database has a later review, that one stays, and the learner is told.
+- A clock that runs ahead is corrected to now. Results older than 90 days are refused.
+- Results of a different account are refused.
+
+Packages are refreshed at most twice a day, and only when nothing is waiting. Signing out removes everything, after a warning if results would be lost. The history shows an offline review at the time when it was sent, and study time is not measured offline.
 
 ## Costs
 

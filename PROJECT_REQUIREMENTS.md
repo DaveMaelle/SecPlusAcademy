@@ -23,7 +23,7 @@ A condensed record of what was asked for. The order of priorities is: educationa
 | AI tutor | Optional, server-side key, spending limits, the app works without it | Not started |
 | Readiness | Several indicators, never a guarantee | Done: eleven indicators, four categories with open rules |
 | Data | Persistent, private, exportable, restorable, resettable, deletable | Done |
-| Offline | Lessons, cards, questions, sync with conflict handling | Not started |
+| Offline | Lessons, cards, questions, sync with conflict handling | Done: installable app, download by domain, automatic sync that keeps newer results. Labs and exams need internet |
 | Coverage audit | Every topic against the PDF | Done |
 | Content editor | Admin screens for editing content | Not started |
 

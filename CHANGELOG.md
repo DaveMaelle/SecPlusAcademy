@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Offline study: installable app, downloads by domain, and a sync that never replaces newer progress. New icon.
 - Practical exercises: 24 more performance-based questions and 4 more labs, now 61 and 38.
 - Question bank: 518 more questions, at least 7 for every objective, now 1,342. An objective can have several question files. Explanations no longer show an empty hint for choices that are never right.
 - Study planner: a plan from the exam date, weekdays, daily minutes, free days, pace and priorities, calculated again from real progress on every visit, with a calendar file. Readiness assessment: eleven indicators and four categories with open rules, and no predicted score. Forms keep what was typed after an error.

@@ -25,5 +25,5 @@ export async function resetProgress(_: FormState, f: FormData): Promise<FormStat
 }
 export async function deleteAccount(_: FormState, f: FormData): Promise<FormState> {
   const { supabase } = await requireUser(); const r = await supabase.rpc('delete_my_account', { p_confirm: String(f.get('confirm') ?? '') })
-  if (r.error) return { error: 'Type the phrase exactly as shown. Nothing was changed.' }; await supabase.auth.signOut(); redirect('/login')
+  if (r.error) return { error: 'Type the phrase exactly as shown. Nothing was changed.' }; await supabase.auth.signOut(); redirect('/login?gone=1')
 }

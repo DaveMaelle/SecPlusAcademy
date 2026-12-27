@@ -11,8 +11,9 @@ This project tries to be an example of what it teaches. Each control below names
 | Answer keys leaking | Server-only module, no read policy, opaque ids | `content.test.ts`, `security.test.ts` |
 | Stolen admin key | There is none in the app (*least privilege*) | By design |
 | Session theft | Cookies are HttpOnly, Secure and SameSite=Lax | Browser test |
+| Data left on a device | Offline storage holds study material and results only, never cookies or tokens. Signing out and deleting the account remove it | Browser test, `offline.test.ts` |
 | Script injection | Content security policy with a new nonce for each request; React escapes output; notes are shown as plain text | Browser test (no violations) |
-| Cross-site requests | Next.js checks the origin of server actions; the study-time endpoint does the same | By framework and code |
+| Cross-site requests | Next.js checks the origin of server actions; the study-time and offline endpoints do the same | By framework and code |
 | SQL injection | Parameterized queries; dynamic SQL quotes identifiers taken from fixed lists | Review |
 | Open redirect after sign-in | Only paths on this site are accepted | Review |
 | Formulas in CSV exports | Risky cells are prefixed | Review |
