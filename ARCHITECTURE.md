@@ -29,6 +29,12 @@ Browser ──HTTPS──> Next.js on Vercel ──> Supabase Auth
 
 **No component library.** Native elements with a small set of styles cover what is needed, stay accessible, and keep the page small. A library can be added when a component needs one.
 
+## The AI tutor
+
+Optional, and off without a key. Nothing else depends on it. Both explanation buttons first show existing course material (cards, misconceptions, acronyms, linked sections), which needs no AI.
+
+A request goes through `src/lib/server/tutor.ts` in this order: owner, no timed exam, retrieval, budget, API call, cleaning. Retrieval is BM25 over the lesson sections (`src/lib/engine/retrieve.ts`). It finds the right lesson for 76% of the practice questions from their wording alone, and a test keeps it above 72%. The model gets at most five sections, what the learner typed, and only where needed the question, the exercise without its solution, or a summary of weak areas. Answers may cite only these sections. Invented links, pictures and HTML are removed. Questions and assessments arrive as structured data and are refused if they are incomplete. Generated questions never count toward mastery. They reach the question bank only as a draft that somebody checks and publishes in the editor.
+
 ## How mastery is calculated
 
 Implemented in `src/lib/engine/mastery.ts`, with the constants in `M`. The Analytics page shows the same text to the learner.

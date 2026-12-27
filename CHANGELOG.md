@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Optional AI tutor, off until `ANTHROPIC_API_KEY` is set, with a monthly budget. Two buttons at every lesson section and question review explain things differently or from scratch, also without AI. Questions in your own words find the right lesson section. Dictation for teach-it-back.
 - Content editor for the owner: reported mistakes, corrections of lessons, questions, cards, labs and acronyms with versions, import as drafts, export into Git. It opens after the migration `20261227160000_editor_and_tutor.sql` is applied. Content is published in smaller parts.
 - 12 more labs. The planned 50 are complete. Nine exercises now show every number they need outside the hints.
 - 39 more performance-based questions. The planned 100 are complete.

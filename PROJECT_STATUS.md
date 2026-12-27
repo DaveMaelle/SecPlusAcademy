@@ -1,11 +1,11 @@
 # Project status
 
-**Updated 2026-12-27. Version 0.1.0. All 28 objectives are written. The question bank has its planned size. Labs and PBQs have their planned size. The AI tutor is not built.**
+**Updated 2026-12-27. Version 0.1.0. All 28 objectives are written. The question bank has its planned size. Labs and PBQs have their planned size. Every planned tool exists.**
 
 ## Next task
 
-1. **Apply the migration `20261227160000_editor_and_tutor.sql` to the hosted database.** It needs the owner's approval. Until then the content editor stays closed there.
-2. **Phase 8** (AI tutor), then phase 9 (audit). See DEVELOPMENT_ROADMAP.md.
+1. **Apply the migration `20261227160000_editor_and_tutor.sql` to the hosted database.** It needs the owner's approval. Until then the content editor and the AI tutor stay closed there.
+2. **Phase 9** (audit). See DEVELOPMENT_ROADMAP.md.
 3. **Check the main journey on the hosted app**: read a section and mark it, answer questions, take a short exam, do a lab, and review cards. Only the owner can sign in there.
 
 ## Done
@@ -24,12 +24,13 @@
 - Question bank with 2,000 questions, weighted like the exam, 50 labs and 100 PBQs
 - Installable app with offline study: lessons, questions and cards by domain, and a sync that never replaces newer progress
 - Content editor: reported mistakes, corrections with versions, import, and export into Git
+- AI tutor, optional and off without a key, and explanations from course material that need no AI
 - Early work from phases 7 and 8: exam engine, lab and PBQ engine, mastery, FSRS, mistake notebook, analytics
 - Code on GitHub, automatic checks on every push, deployed on Vercel behind Vercel's own login
 
 ## Not done
 
-- AI tutor
+- A test of the AI tutor with a real key
 - Technical review by a qualified person
 
 ## Last test results (2026-12-27)
@@ -37,9 +38,9 @@
 | Check | Result |
 |---|---|
 | Content gates | Pass |
-| Unit, content and migration tests | 2269 of 2269 |
+| Unit, content and migration tests | 2293 of 2293 |
 | Database tests, real PostgreSQL, Supabase Auth and PostgREST | 25 of 25, with the same update guard and time limits as the hosted platform |
-| Browser tests, production build | 30 of 30 |
+| Browser tests, production build | 32 of 32 |
 | Types, lint, GitHub checks, Vercel build | Pass |
 | Hosted app | Sign-up and sign-in work. Publishing failed at first. It was repaired and confirmed on 2026-12-26: 797 topics, 18 lessons and 96 questions in the hosted database, and no errors in the logs. The full journey is not tested there yet |
 

@@ -18,9 +18,9 @@ const directives = () => (tree: unknown) => visit(tree as never, (n: Node) => {
 })
 const Anchor = ({ href = '', children }: React.ComponentProps<'a'>) => (href.startsWith('/') || href.startsWith('#') ? <Link href={href}>{children}</Link> : <a href={href} rel="noreferrer" target="_blank">{children}</a>)
 
-/** Runs on the server, and on the offline page in the browser. Renders our own reviewed content. Formulas use $$…$$ only, so that "$900 … $9,000" stays money. `official` maps a heading anchor to the official topics it covers. */
-export function MarkdownView({ children, official, inline, diagram, link }: { children: string; official?: Map<string, string>; inline?: boolean; diagram: (id: string) => Diagram | undefined; link?: (p: React.ComponentProps<'a'>) => React.ReactNode }) {
-  const heading = (Tag: 'h2' | 'h3') => function Heading({ id, children: c }: { id?: string; children?: React.ReactNode }) { const o = id && official?.get(id); return <><Tag id={id}>{c}</Tag>{o && <p className="!mt-1 font-sans text-sm text-soft">{o}</p>}</> }
+/** Runs on the server, and on the offline page in the browser. Renders our own reviewed content. Formulas use $$…$$ only, so that "$900 … $9,000" stays money. `official` maps a heading anchor to the official topics it covers. `below` adds something under each main heading. */
+export function MarkdownView({ children, official, inline, diagram, link, below }: { children: string; official?: Map<string, string>; below?: (id: string) => React.ReactNode; inline?: boolean; diagram: (id: string) => Diagram | undefined; link?: (p: React.ComponentProps<'a'>) => React.ReactNode }) {
+  const heading = (Tag: 'h2' | 'h3') => function Heading({ id, children: c }: { id?: string; children?: React.ReactNode }) { const o = id && official?.get(id); return <><Tag id={id}>{c}</Tag>{o && <p className="!mt-1 font-sans text-sm text-soft">{o}</p>}{Tag === 'h2' && id && below?.(id)}</> }
   const components = {
     a: link ?? Anchor, h2: heading('h2'), h3: heading('h3'), pre: (p: React.ComponentProps<'pre'>) => <pre className="log">{p.children}</pre>, table: (p: React.ComponentProps<'table'>) => <div className="tablewrap" tabIndex={0} role="region" aria-label="Table"><table>{p.children}</table></div>,
     'aside-title': (p: { children?: React.ReactNode }) => <p className="aside-title">{p.children}</p>,

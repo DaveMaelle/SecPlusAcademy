@@ -20,7 +20,7 @@ A condensed record of what was asked for. The order of priorities is: educationa
 | Ports trainer | Reference, quiz, exercises with rules, packet flows and protocol choice | Done: 34 protocols, 12 exercises. Quiz results are not saved |
 | Risk calculator | Interactive | Done: losses, value of a control, recovery, twelve kinds of random exercises, terms |
 | Study planner | Schedule, rescheduling, calendar file | Done: plans from the exam date, weekdays, minutes, free days, pace and priorities. Calculated again from real progress on every visit |
-| AI tutor | Optional, server-side key, spending limits, the app works without it | Not started |
+| AI tutor | Optional, server-side key, spending limits, the app works without it | Done, off until a key is set: 14 modes, four levels, cites course sections, limits and a monthly budget, unreviewed questions as drafts. Not tested with the real service yet |
 | Readiness | Several indicators, never a guarantee | Done: eleven indicators, four categories with open rules |
 | Data | Persistent, private, exportable, restorable, resettable, deletable | Done |
 | Offline | Lessons, cards, questions, sync with conflict handling | Done: installable app, download by domain, automatic sync that keeps newer results. Labs and exams need internet |

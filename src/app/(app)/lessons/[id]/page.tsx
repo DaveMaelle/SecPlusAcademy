@@ -4,6 +4,7 @@ import { StudyClock } from '@/components/clock'
 import { Checks, Highlights, LessonRail, ReportButton, type Mark, type NoteRow } from '@/components/lesson-tools'
 import { Prose } from '@/components/markdown'
 import { Crumbs } from '@/components/nav'
+import { ExplainButtons } from '@/components/tutor'
 import { coverage, lessonById, lessons, manifest, practicals, referenceById, topicById } from '@/lib/server/content'
 import { requireUser } from '@/lib/server/session'
 import { must } from '@/lib/server/supabase'
@@ -20,7 +21,7 @@ export default async function LessonPage({ params }: Props) {
   return <><StudyClock activity="lesson" refId={l.id} /><Crumbs trail={[['Curriculum', '/curriculum'], [`${d.id} ${d.title}`, '/curriculum'], [l.objective, `/curriculum/${l.objective}`], [l.title]]} />
     <div className="grid gap-10 min-[88rem]:grid-cols-[minmax(0,48rem)_17rem] min-[88rem]:justify-between"><article className="min-w-0"><h1 className="text-[2rem]">{l.title}</h1><p className="mt-2 text-soft">Objective {l.objective}. About {l.minutes} minutes.</p>
         <section className="mt-5 border-y border-rule py-4"><h2 className="text-base">After this lesson you can</h2><ul className="mt-1 list-disc pl-5">{l.goals.map((g) => <li key={g}>{g}</li>)}</ul></section>
-        <div className="read mt-6"><Prose official={official}>{l.body}</Prose></div><Highlights lesson={l.id} initial={must(marks) as Mark[]} />
+        <div className="read mt-6"><Prose official={official} below={(anchor) => <div className="chrome !mt-2 min-[88rem]:hidden"><ExplainButtons quiet target={{ kind: 'section', lesson: l.id, anchor }} /></div>}>{l.body}</Prose></div><Highlights lesson={l.id} initial={must(marks) as Mark[]} />
         <section className="mt-12" aria-labelledby="checks"><h2 id="checks" className="border-t-2 border-ink pt-5 text-2xl">Check your understanding</h2><p className="mt-2 max-w-prose text-soft">These are for practice and do not change your mastery. Only questions, exams, labs and PBQs do that.</p><Checks lesson={l.id} checks={checks} past={must(tb) as never} /></section>
         <section className="mt-12"><h2>Practice this objective</h2><p className="mt-3 flex flex-wrap gap-3"><Link className="btn btn-main" href={`/practice?objective=${l.objective}`}>{cov.questions} practice questions</Link><Link className="btn" href={`/flashcards?objective=${l.objective}`}>{cov.flashcards} flashcards</Link>{practicals.filter((p) => p.lessons.includes(l.id)).map((p) => <Link key={p.id} className="btn" href={`/labs/${p.id}`}>{p.kind === 'lab' ? 'Lab' : 'PBQ'}: {p.title}</Link>)}</p></section>
         <section className="mt-12"><h2>Sources</h2><ul className="mt-2 space-y-2">{l.references.map((r) => referenceById.get(r)!).map((r) => <li key={r.id}><a href={r.url} target="_blank" rel="noreferrer">{r.title}</a><span className="text-soft">. {r.publisher}{r.published && `, ${r.published}`}. {r.verification === 'verified' ? `Checked ${r.verified_on}.` : 'Not verified yet.'}</span></li>)}</ul><div className="mt-4"><ReportButton kind="lesson" id={l.id} /></div></section>

@@ -20,6 +20,22 @@ Apply the files in `supabase/migrations`, in order: with the Supabase connector 
 
 To let one more person in, run this in the SQL editor: `insert into private.allowed_emails values ('name@example.com');`
 
+## AI tutor (optional)
+
+The app is complete without it. To turn it on:
+
+1. Create a key at platform.claude.com and set a monthly limit there too. API use is billed by Anthropic and is separate from a Claude subscription.
+2. In Vercel, add `ANTHROPIC_API_KEY` as a sensitive environment variable for Production, and deploy again. Never put the key into the repository or into a variable that starts with `NEXT_PUBLIC_`.
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `TUTOR_MODEL` | `claude-sonnet-5-6` | Also known: `claude-opus-5-6` (twice the price), `claude-haiku-5-5` (about a twentieth) |
+| `TUTOR_MONTHLY_USD` | 5 | Spending limit for each calendar month in UTC. 0 stops all requests |
+| `TUTOR_PER_DAY`, `TUTOR_PER_MINUTE` | 60, 6 | Limits on the number of requests |
+| `TUTOR_PRICE_INPUT`, `TUTOR_PRICE_OUTPUT` | | US dollars per million tokens. Needed for any other model. Prices change, so compare them with Anthropic's price list now and then |
+
+An answer with the default model costs roughly 1 to 4 cents. The highest possible cost is booked before each request, so the limit cannot be overrun by parallel requests. Only the owner can use the tutor.
+
 ## Updates
 
 Push to `main`. Your progress is not touched. New content is published the next time the owner opens the app. Apply new migrations before pushing code that needs them. The app works without `20261227160000_editor_and_tutor.sql`, but the content editor and the AI tutor stay closed until it is applied.

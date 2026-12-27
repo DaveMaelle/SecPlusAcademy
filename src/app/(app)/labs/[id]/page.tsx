@@ -4,6 +4,7 @@ import { startPractical } from '@/app/actions/practical'
 import { StudyClock } from '@/components/clock'
 import { Evidence } from '@/components/evidence'
 import { ReportButton } from '@/components/lesson-tools'
+import { LabHelp } from '@/components/tutor'
 import { Prose } from '@/components/markdown'
 import { Crumbs } from '@/components/nav'
 import { PracticalRunner } from '@/components/practical-runner'
@@ -27,6 +28,6 @@ export default async function Practical({ params, searchParams }: { params: Prom
   const why = (id: string) => { const t = p.tasks.find((x) => x.id === id)!; const list = t.kind === 'table' ? t.rows : t.kind === 'select' ? t.options : t.items; return Object.fromEntries((list as { id: string; why: string }[]).map((x) => [x.id, x.why])) }
   return <div className="space-y-8">{head}{!done && <StudyClock activity="practical" refId={p.id} />}
     {done && <section className="panel max-w-3xl" role="status"><h2>{Number(row.points_earned)} of {Number(row.points_possible)} points</h2><p className="mt-1 text-soft">{row.mode[0].toUpperCase() + row.mode.slice(1)} mode{row.hints_used ? `, ${row.hints_used} hint${row.hints_used > 1 ? 's' : ''} used` : ''}.</p><form action={startPractical.bind(null, p.id, row.mode)} className="mt-3"><button className="btn">Start again with a clean copy</button></form></section>}
-    <div className="grid gap-10 2xl:grid-cols-2"><div className="max-w-3xl min-w-0"><Evidence p={p} /></div><div className="max-w-3xl min-w-0">{!done ? <PracticalRunner attempt={row.id} tasks={tasks} initial={row.responses ?? {}} hints={row.mode === 'independent'} /> : <div className="space-y-10">{tasks.map((t, i) => { const r = results.find((x) => x.id === t.id)!; return <section key={t.id}><h2 className="mb-3">Task {i + 1}. {t.title} <span className="num font-normal text-soft">{r.earned} of {r.possible}</span></h2><TaskView t={t} value={row.responses?.[t.id]} onChange={async () => { 'use server' }} result={r} why={why(t.id)} /></section> })}
+    <div className="grid gap-10 2xl:grid-cols-2"><div className="max-w-3xl min-w-0"><Evidence p={p} /></div><div className="max-w-3xl min-w-0">{!done && row.mode !== 'assessment' && <div className="mb-6"><LabHelp id={p.id} title={p.title} /></div>}{!done ? <PracticalRunner attempt={row.id} tasks={tasks} initial={row.responses ?? {}} hints={row.mode === 'independent'} /> : <div className="space-y-10">{tasks.map((t, i) => { const r = results.find((x) => x.id === t.id)!; return <section key={t.id}><h2 className="mb-3">Task {i + 1}. {t.title} <span className="num font-normal text-soft">{r.earned} of {r.possible}</span></h2><TaskView t={t} value={row.responses?.[t.id]} onChange={async () => { 'use server' }} result={r} why={why(t.id)} /></section> })}
         <section><h2>Walkthrough</h2><div className="read mt-2 !text-[1.05rem]"><Prose>{p.solution}</Prose></div></section><section><h2>Common mistakes</h2><ul className="mt-2 list-disc space-y-1 pl-5">{p.mistakes.map((m) => <li key={m}>{m}</li>)}</ul></section><ReportButton kind="practical" id={p.id} /></div>}</div></div></div>
 }
