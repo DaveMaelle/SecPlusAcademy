@@ -72,7 +72,7 @@
   choices:
     - { id: a, text: "Everything is protected more strongly, so only the storage becomes more expensive", why: "People get used to breaking a rule that applies to everything.", tempting: "Too much protection seems to be harmless.", when: "It fits if the protection worked by itself and disturbed nobody." }
     - { id: b, text: "Employees need more time, so only the security team should classify", why: "The team does not know the content of the files. The owners do.", tempting: "Specialists would decide consistently.", when: "It fits as support in cases of doubt." }
-    - { id: c, text: "Nobody takes the level seriously, and examples per department help", correct: true, why: "If everything is confidential, really sensitive things no longer stand out." }
+    - { id: c, text: "Nobody takes the level seriously any more, and examples for each department help", correct: true, why: "If everything is confidential, really sensitive things no longer stand out." }
     - { id: d, text: "Four levels are too few, so confidential should be divided into three", why: "More levels make the choice even harder.", tempting: "A more exact scale seems to help.", when: "It fits if two kinds of data really need different protection." }
   explanation: "Give a standard level for each kind of document (invoice: internal, contract: confidential), set it in templates, and let the owner decide in doubtful cases."
   clues: ["nearly everything", "to be on the safe side"]
@@ -102,7 +102,7 @@
   seconds: 90
   stem: "The list of blood groups in an operating room system is shown on a screen on which every nurse may see it. Why is it nevertheless classified as critical?"
   choices:
-    - { id: a, text: "Without it, treatment stops", correct: true, why: "Critical describes how badly a failure would affect the company." }
+    - { id: a, text: "Without this list, operations would have to stop", correct: true, why: "Critical describes how badly a failure would affect the company." }
     - { id: b, text: "Because nobody may see it", why: "This would be about confidentiality.", tempting: "Health data is sensitive.", when: "Right for the level confidential." }
     - { id: c, text: "Because medical data must always be critical", why: "Medical data is usually confidential. \"Critical\" concerns whether it is needed at every moment.", tempting: "Health data gets the strongest protection.", when: "It fits the question about confidentiality." }
     - { id: d, text: "Because the screen can be seen by several people", why: "This is about confidentiality and the place of the screen.", tempting: "A visible screen sounds like a risk.", when: "It fits a rule about screens in the waiting room." }

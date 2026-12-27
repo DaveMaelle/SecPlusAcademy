@@ -25,7 +25,7 @@
   stem: "Why could legal protection fail?"
   choices:
     - { id: a, text: "Secret processes can be protected only by a patent", why: "Trade secrets can be protected without a patent, if they are really kept secret.", tempting: "A patent is the best-known protection.", when: "It fits an invention that has been published." }
-    - { id: b, text: "The company did not protect it", correct: true, why: "Whoever does not treat something as secret can hardly claim it as a secret." }
+    - { id: b, text: "The company did not take reasonable steps to keep it secret", correct: true, why: "Whoever does not treat something as secret can hardly claim it as a secret." }
     - { id: c, text: "The file was not encrypted with 256 bits", why: "The law does not demand a certain method.", tempting: "Encryption would have been a sign of care.", when: "It is right as one of several measures." }
     - { id: d, text: "The competitor has used the process for longer than a year", why: "Time alone does not decide. The missing protection does.", tempting: "Legal claims do have time limits.", when: "It fits a claim that is made much too late." }
   explanation: "Reasonable measures are access for a few, confidentiality agreements, marking and records. Classification therefore also has a legal effect."
@@ -93,7 +93,7 @@
   stem: "What is the BEST answer?"
   choices:
     - { id: a, text: "That is right, bar codes are encrypted", why: "A bar code is only a different way of writing.", tempting: "It looks like a secret writing.", when: "It is right if the content was encrypted beforehand." }
-    - { id: b, text: "Any phone can read it", correct: true, why: "Not readable for people does not mean protected." }
+    - { id: b, text: "Every phone can read a bar code, so the number is not protected", correct: true, why: "Not readable for people does not mean protected." }
     - { id: c, text: "That is right, a number alone is not personal data", why: "In the hospital, the number leads to the patient.", tempting: "It contains no name.", when: "It fits a random number that nobody can assign." }
     - { id: d, text: "That is right, as long as the wristband stays in the hospital", why: "Visitors and other patients are in the hospital as well.", tempting: "Patients do take it off at home.", when: "It fits a sign inside a closed operating room." }
   explanation: "The same applies to base64, binary files and data packets. A program is all that is needed. Conversely, printed lists need protection as well."
@@ -141,7 +141,7 @@
   seconds: 60
   stem: "What is the difference between 'critical' and 'confidential'?"
   choices:
-    - { id: a, text: "Critical: needed. Confidential: secret", correct: true, why: "The first is about availability, and the second about secrecy." }
+    - { id: a, text: "Critical means indispensable for operation, and confidential means not for everybody", correct: true, why: "The first is about availability, and the second about secrecy." }
     - { id: b, text: "Critical: a legal duty. Confidential: a promise", why: "Both can come from laws or from contracts.", tempting: "Laws and contracts play a role in classification.", when: "It fits the distinction between regulated data and data under an agreement." }
     - { id: c, text: "Critical: for authorities. Confidential: for companies", why: "Both words are used everywhere.", tempting: "Authorities do use their own levels.", when: "It fits levels such as Secret and Top Secret, which governments use." }
     - { id: d, text: "Critical: technical data. Confidential: personal data", why: "Personal data can be critical, and technical data can be confidential.", tempting: "Many examples seem to fit.", when: "It fits a list of data types." }
@@ -159,7 +159,7 @@
   stem: "What is the main problem?"
   choices:
     - { id: a, text: "The departments have used different fonts for the mark", why: "The look of the mark does not change the meaning.", tempting: "A uniform look helps to recognize it.", when: "It fits the design of a template." }
-    - { id: b, text: "Nobody takes the level seriously", correct: true, why: "The special effort can no longer be managed either." }
+    - { id: b, text: "People stop taking the level seriously", correct: true, why: "The special effort can no longer be managed either." }
     - { id: c, text: "The files become too large through the mark", why: "A mark needs almost no space in a file.", tempting: "Metadata does need some space.", when: "It fits documents with large embedded pictures." }
     - { id: d, text: "Too little is marked", why: "The opposite is the case, far too much is marked.", tempting: "Something could have been forgotten.", when: "It is right at 0%." }
   explanation: "The highest level needs named people, individual approval and records. This is possible only for a small part. So help the departments with examples for each level."
@@ -244,7 +244,7 @@
   choices:
     - { id: a, text: "It was too short", why: "The key length has nothing to do with it.", tempting: "Longer keys are stronger.", when: "It is right for outdated methods." }
     - { id: b, text: "Phones can crack the encryption", why: "He photographed text that was not encrypted at all.", tempting: "A phone was used.", when: "It is not right." }
-    - { id: c, text: "The data was in use", correct: true, why: "Whoever is authorized sees the content in plain text." }
+    - { id: c, text: "The data was in use, so it was visible in plain form", correct: true, why: "Whoever is authorized sees the content in plain text." }
     - { id: d, text: "Only data in transit was encrypted", why: "The text says that the disks were encrypted too.", tempting: "Often one state is forgotten.", when: "It is right if the text said so." }
   explanation: "In use, other methods help: masking, few rights, records and a break in the routine. The employee needed only four digits."
   clues: ["'from his screen'"]
@@ -326,7 +326,7 @@
   scenario: "A company blocks logins from all countries except the USA and Canada."
   stem: "Which statement about this measure is correct?"
   choices:
-    - { id: a, text: "It helps, but a VPN gets around it", correct: true, why: "So it is one additional layer and not the only protection." }
+    - { id: a, text: "It stops simple attacks, but a VPN gets around it", correct: true, why: "So it is one additional layer and not the only protection." }
     - { id: b, text: "It stops an employee's stolen password from being used", why: "It can still be used from an address in the USA or Canada.", tempting: "Many attacks do come from other countries.", when: "It fits a second factor that resists phishing." }
     - { id: c, text: "It keeps the company's data inside the two countries", why: "It decides about logins and not about storage.", tempting: "Both are rules by country.", when: "It fits a rule for the region of the storage." }
     - { id: d, text: "It makes logins from the two countries trustworthy", why: "An attacker can rent a server there.", tempting: "Employees do work there.", when: "It fits as one of several signals." }

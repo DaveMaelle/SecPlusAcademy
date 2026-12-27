@@ -142,7 +142,7 @@
   scenario: "A device receives a copy of the traffic from a network tap. A manager asks why it does not stop attacks."
   stem: "What is the BEST answer?"
   choices:
-    - { id: a, text: "It only sees a copy", correct: true, why: "The original packet reaches its destination regardless." }
+    - { id: a, text: "It receives only a copy, so the original has already passed", correct: true, why: "The original packet reaches its destination regardless." }
     - { id: b, text: "It needs a faster processor", why: "Even the fastest device cannot stop anything at a tap.", tempting: "Slow devices overlook packets.", when: "It is right if packets are lost." }
     - { id: c, text: "Its rules have not been switched to \"block\"", why: "Even with this setting, it could not stop packets that it receives only as a copy.", tempting: "Many devices do have such a switch.", when: "It fits an inline IPS in detection mode." }
     - { id: d, text: "The attacks are encrypted, so it cannot see them", why: "Encryption does limit what it sees, but even a visible attack would pass.", tempting: "Most of the traffic is encrypted today.", when: "It fits the question why it misses certain attacks." }
@@ -448,7 +448,7 @@
   choices:
     - { id: a, text: "Its encryption was too weak", why: "Nobody broke the encryption in this case.", tempting: "The attack came through the VPN.", when: "It is right if data was read along the way." }
     - { id: b, text: "It should have recognized the malware", why: "Recognizing malware is not the task of a VPN.", tempting: "It stands in the way of the traffic.", when: "It is right for an IPS or a detection program." }
-    - { id: c, text: "It protects only the way", correct: true, why: "Whatever comes from the laptop travels along, well encrypted." }
+    - { id: c, text: "It protects the way between the laptop and the company, and not the laptop", correct: true, why: "Whatever comes from the laptop travels along, well encrypted." }
     - { id: d, text: "It would not have happened with a longer key", why: "The key was never attacked in this case.", tempting: "Longer keys are stronger.", when: "It is right against guessing the key." }
   explanation: "Checking the state of the device, a second factor, and access only to single applications would have limited the incident."
   clues: ["'infected'", "'full access'"]
@@ -480,7 +480,7 @@
   scenario: "A service provider has to look after one machine in the production network twice a year."
   stem: "Which kind of access is the BEST?"
   choices:
-    - { id: a, text: "On request, for a limited time, recorded", correct: true, why: "The entrance is closed for the rest of the year." }
+    - { id: a, text: "Access on request, for a limited time, with a recording", correct: true, why: "The entrance is closed for the rest of the year." }
     - { id: b, text: "A permanent VPN connection to the entire network", why: "It would be open for 363 days without a purpose.", tempting: "He could help immediately.", when: "It is right for locations of one's own." }
     - { id: c, text: "An own local account on the machine, with a password for the whole year", why: "It would be valid on 363 days on which nobody needs it.", tempting: "An own account makes his actions traceable.", when: "It fits with an expiry date and a release for each visit." }
     - { id: d, text: "A mobile modem that is always connected to the machine", why: "It bypasses every control of the company.", tempting: "Many machines have been delivered with one.", when: "It fits only if it is switched on for the session under supervision." }

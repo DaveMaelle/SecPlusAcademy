@@ -26,7 +26,7 @@
   choices:
     - { id: a, text: "A backup may be published after all the names have been replaced", why: "It would be a possible way, but nobody has done it here.", tempting: "Test data is often made in this way.", when: "It fits data that has really been made anonymous." }
     - { id: b, text: "The file is encrypted with a weak method", why: "It is not encrypted at all, only stored in a compact form.", tempting: "One cannot read it directly.", when: "Right if the tool had found nothing." }
-    - { id: c, text: "Binary does not mean secret", correct: true, why: "A simple tool shows the customer data in the file." }
+    - { id: c, text: "A binary file can still contain readable data", correct: true, why: "A simple tool shows the customer data in the file." }
     - { id: d, text: "Backups should be stored as text and not as binary files", why: "The format changes nothing about who may read the content.", tempting: "A readable format would have shown the problem earlier.", when: "It fits a question about long-term archives." }
   explanation: "\"I cannot read it\" is not a protection goal. Classify by content and not by appearance. Databases, backups, memory images and logs contain more than their owners think."
   clues: ["not readable", "Rosa Lind"]

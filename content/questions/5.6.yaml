@@ -7,7 +7,7 @@
   scenario: "A message contains this link:\n\n```\nhttps://copperkettle.example.mail-extend.example/login\n```\n\nThe company's domain is copperkettle.example."
   stem: "To whom does the page belong?"
   choices:
-    - { id: a, text: "The owner of mail-extend", correct: true, why: "The part directly before the first single slash decides." }
+    - { id: a, text: "To the owner of mail-extend.example", correct: true, why: "The part directly before the first single slash decides." }
     - { id: b, text: "Copperkettle, because its name comes first", why: "Everything to the left can be chosen freely by the owner.", tempting: "The known name is noticed first.", when: "It is right if the name stood directly before the slash." }
     - { id: c, text: "Copperkettle, because of https", why: "The s only means that the connection is encrypted.", tempting: "Many people regard the lock as proof.", when: "It is right for the question of encryption." }
     - { id: d, text: "Nobody can say without opening it", why: "The address shows it already, without a click.", tempting: "It sounds careful.", when: "It is right for shortened links." }
@@ -41,7 +41,7 @@
   stem: "What should happen NEXT?"
   choices:
     - { id: a, text: "Delete it in the mailbox of the reporter only", why: "The others who received it can still click.", tempting: "The reporter would be protected.", when: "It is right only if nobody else received it." }
-    - { id: b, text: "Remove it from all mailboxes", correct: true, why: "The same message has usually been sent to many people." }
+    - { id: b, text: "Remove the message from all the mailboxes", correct: true, why: "The same message has usually been sent to many people." }
     - { id: c, text: "Forward it to everybody as a warning", why: "The dangerous link would be distributed as well.", tempting: "Warning people is a good idea.", when: "It is right with a picture and without the link." }
     - { id: d, text: "Wait to see whether somebody else reports it", why: "Every minute, somebody else could click.", tempting: "More reports would confirm the finding.", when: "It is not right after the examination." }
   explanation: "After that: find out who clicked, protect these accounts (password, sessions, forwarding rules), and answer the reporter."
@@ -79,7 +79,7 @@
     - { id: a, text: "The training has harmed the company", why: "More people reported, and the message was more difficult.", tempting: "More clicks look like a step backwards.", when: "It is right only with equal difficulty and fewer reports." }
     - { id: b, text: "The training was useless, because more people clicked", why: "The messages were twice as difficult, so the clicks cannot be compared directly.", tempting: "60 is more than 40.", when: "It fits two campaigns of the same difficulty." }
     - { id: c, text: "The campaigns cannot be compared at all", why: "The reports more than doubled, although the messages were harder.", tempting: "The difficulty really differs.", when: "It fits a careful statement about the clicks alone." }
-    - { id: d, text: "Reporting has improved", correct: true, why: "Difficulty rose, and reports went from 15% to 35%." }
+    - { id: d, text: "The clicks cannot be compared directly, but reporting has clearly improved", correct: true, why: "Difficulty rose, and reports went from 15% to 35%." }
   explanation: "Always record the difficulty. For a real attack, it matters most how many people report and how fast the first report arrives."
   clues: ["'Difficulty 2, 4'", "60 and 140 of 400"]
   misconception: click-rate-only
@@ -178,7 +178,7 @@
   scenario: "All the employees have signed an 80-page security handbook. In a survey, only 6 of 30 people know what to do with a USB stick that they found."
   stem: "Which conclusion is correct?"
   choices:
-    - { id: a, text: "A signature proves receipt, not understanding", correct: true, why: "The advice has to be short, repeated and practiced." }
+    - { id: a, text: "A signature proves that people received it, and not that they understood it", correct: true, why: "The advice has to be short, repeated and practiced." }
     - { id: b, text: "24 people have to sign it a second time", why: "They would again sign something that they do not read.", tempting: "They evidently do not know it.", when: "It is right after a change of the content." }
     - { id: c, text: "The handbook should be sent by mail once more", why: "They have already received and signed it.", tempting: "Repetition helps.", when: "It fits people who have never received it." }
     - { id: d, text: "30 people are too few for any conclusion", why: "6 of 30 is a clear sign, even though the sample is small.", tempting: "Larger samples are more exact.", when: "It fits a comparison between two almost equal values." }
@@ -315,7 +315,7 @@
   stem: "What should be changed FIRST in development?"
   choices:
     - { id: a, text: "Add 12 more slides for all 340 employees", why: "Only six people pay invoices, and slides are not practice.", tempting: "The subject would then be included.", when: "It is right for a short mention." }
-    - { id: b, text: "Match content to incidents", correct: true, why: "The accounts department needs targeted practice and a procedure for calling back." }
+    - { id: b, text: "Fit the content of the course to the incidents that really happen", correct: true, why: "The accounts department needs targeted practice and a procedure for calling back." }
     - { id: c, text: "Send the same course again to those who have not completed it", why: "The course does not deal with invoices.", tempting: "A high rate of completion looks good.", when: "It fits a course with the right content." }
     - { id: d, text: "Buy a course that covers all possible topics", why: "People remember little of a course about everything, and invoices would be one point among many.", tempting: "Nothing would be forgotten.", when: "It fits as a source from which suitable parts are chosen." }
   explanation: "Development begins with the need: own incidents, risk register, laws. Then come observable goals, roles, short content, and a trial with a small group."

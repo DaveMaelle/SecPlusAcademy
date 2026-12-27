@@ -8,7 +8,7 @@
   choices:
     - { id: a, text: "After several employees have joined the company", why: "New accounts do not create gaps in servers.", tempting: "It is a change in the company.", when: "It fits a review of the access rights." }
     - { id: b, text: "After a new logo on the website", why: "The look does not change any gap.", tempting: "The website was touched.", when: "Right for a new version of the web application." }
-    - { id: c, text: "After news of an attacked gap", correct: true, why: "The next regular date would come weeks too late." }
+    - { id: c, text: "After news that attackers are using a new gap", correct: true, why: "The next regular date would come weeks too late." }
     - { id: d, text: "After the scanner's license has been renewed", why: "The license does not change the network.", tempting: "It concerns the scanner.", when: "It fits after the scanner has received a new version with more tests." }
   explanation: "Also scan after large changes and for new systems before they go into operation. Many companies scan weekly or continuously, because the list of known gaps changes every day."
   clues: ["ADDITIONAL", "first Monday of each quarter"]
@@ -73,7 +73,7 @@
   choices:
     - { id: a, text: "Buy a second feed, in order to compare the two", why: "Two unused feeds cost more than one.", tempting: "A comparison sounds like quality control.", when: "It fits if several feeds are being tested before a decision." }
     - { id: b, text: "Load all the indicators into the firewall as blocks", why: "Old and wrong entries would stop legitimate traffic, and there is still no question behind it.", tempting: "The feed would finally be used.", when: "It fits a few reliable indicators with an expiry date." }
-    - { id: c, text: "Connect it to concrete questions", correct: true, why: "Information helps only if it changes something." }
+    - { id: c, text: "Decide first which questions it should answer, and connect it to them", correct: true, why: "Information helps only if it changes something." }
     - { id: d, text: "Cancel the contract at once", why: "It may be right in the end, but first one should clarify what the feed was meant for.", tempting: "It saves $60,000.", when: "It fits if no useful question can be found." }
   explanation: "Useful questions: do we use the affected product? Do our logs contain these signs? Must a patch be brought forward? If nothing comes of it after three more months, cancel it."
   clues: ["nobody can name a single decision"]
@@ -296,7 +296,7 @@
   seconds: 90
   stem: "An update for the database closes a gap that is not being attacked so far. In the test, an important report no longer works. What do you do?"
   choices:
-    - { id: a, text: "Protect it meanwhile, and solve the problem", correct: true, why: "There is time for a proper solution, with a compensating control and a date." }
+    - { id: a, text: "Protect the database in another way meanwhile, and solve the problem with the report", correct: true, why: "There is time for a proper solution, with a compensating control and a date." }
     - { id: b, text: "Install it now, and repair the report later", why: "The report is important, and there is no attack that would justify the hurry.", tempting: "Security updates should not wait.", when: "It fits a gap that is being attacked." }
     - { id: c, text: "Refuse the update, and remove it from the list", why: "The gap would be forgotten, and nobody would protect it.", tempting: "It keeps the report working.", when: "It fits only with a documented exception and a date." }
     - { id: d, text: "Delete the report", why: "The department needs it for its work.", tempting: "The conflict would be gone.", when: "Right if nobody used it." }
@@ -313,7 +313,7 @@
   stem: "A department asks for an exception: \"We cannot install this patch.\" Which answer is right?"
   choices:
     - { id: a, text: "No, every patch must be installed within the deadline", why: "Sometimes this is really not possible, for example with medical devices.", tempting: "Clear rules are easy to check.", when: "It fits systems without any obstacle." }
-    - { id: b, text: "Yes, with compensation and end date", correct: true, why: "The risk is then known, reduced and limited in time." }
+    - { id: b, text: "Yes, for a limited time, with compensating protection", correct: true, why: "The risk is then known, reduced and limited in time." }
     - { id: c, text: "Yes, if the head of the department confirms it orally", why: "Without a record, nobody knows about the open risk later.", tempting: "The head of the department carries responsibility.", when: "It fits with a written decision, a compensation and a date." }
     - { id: d, text: "Yes, until the device is replaced", why: "Nobody knows when this will be, and the risk is not reduced.", tempting: "The end of the device would solve the problem.", when: "It fits with a fixed date for the replacement and with compensation." }
   explanation: "The person who approves must be able to bear the risk, that is, the owner of the system or the management, and not the technician. When the date comes, it is examined again."
@@ -330,7 +330,7 @@
   choices:
     - { id: a, text: "The application should be filled in by the insurance agent", why: "He does not know the systems, and the company is responsible for its statements.", tempting: "He knows the form well.", when: "It fits help with the wording." }
     - { id: b, text: "A second factor is needed only for administrators", why: "The gap was one old access without a second factor.", tempting: "Administrators have the widest rights.", when: "It fits a first step in a rollout." }
-    - { id: c, text: "Statements to it must be checked", correct: true, why: "They are part of the contract, and are examined after the damage." }
+    - { id: c, text: "Statements in an application have to be checked before somebody signs", correct: true, why: "They are part of the contract, and are examined after the damage." }
     - { id: d, text: "A higher sum insured would have solved the problem", why: "The sum plays no role if the statement was wrong.", tempting: "A higher sum sounds like better protection.", when: "It fits damage that is larger than the sum insured." }
   explanation: "Insurance transfers a part of the financial risk, and nothing else. So have the security team check the application form every year, and not only the purchasing department."
   clues: ["had stated", "one old access"]

@@ -93,7 +93,7 @@
   choices:
     - { id: a, text: "Both can be refused by the company", why: "The one prescribed by law cannot.", tempting: "The offer can be declined.", when: "It is right for the second one." }
     - { id: b, text: "Both can lead to the loss of the license", why: "Consultants have no such authority.", tempting: "The first can have consequences.", when: "It is right for the first one." }
-    - { id: c, text: "Only the first one is regulatory", correct: true, why: "One examines with consequences, and the other evaluates and advises." }
+    - { id: c, text: "Only the first one is a regulatory examination", correct: true, why: "One examines with consequences, and the other evaluates and advises." }
     - { id: d, text: "The first is a self-assessment, the second an attestation", why: "An authority and a consultant are both outsiders.", tempting: "These are kinds of examinations too.", when: "It is right for other cases." }
   explanation: "With an authority: answer truthfully, do not guess, one contact person. With consultants: also show the unattractive sides, because otherwise the money is wasted."
   clues: ["'prescribed by law'", "'offers'"]
@@ -142,7 +142,7 @@
   stem: "What is the MAIN difference between an audit and an assessment?"
   choices:
     - { id: a, text: "An audit is done by outsiders, an assessment by employees", why: "Both exist inside and outside.", tempting: "Certification audits come from outside.", when: "It fits a certification audit and a self-assessment." }
-    - { id: b, text: "One checks, the other advises", correct: true, why: "The first asks: fulfilled or not? The second: how good, and what next?" }
+    - { id: b, text: "An audit measures against requirements, and an assessment shows the state and gives advice", correct: true, why: "The first asks: fulfilled or not? The second: how good, and what next?" }
     - { id: c, text: "An audit concerns the past, an assessment the technology", why: "Both can deal with the past and with technology.", tempting: "Audits often look at records.", when: "It fits single examples only." }
     - { id: d, text: "An audit ends with recommendations, an assessment with a rating", why: "It is rather the other way round: an audit measures against requirements.", tempting: "Both end with a report.", when: "It fits only with the two exchanged." }
   explanation: "The result of an audit is a finding against a standard. The result of an assessment is a level of maturity with recommendations and an order."
@@ -158,7 +158,7 @@
   scenario: "Two days before an audit, it is discovered that a quarterly review was not carried out in Q2. A colleague proposes creating it afterwards with a date in June."
   stem: "What is the right reaction?"
   choices:
-    - { id: a, text: "Do it now, and name the gap", correct: true, why: "A small honest deviation is better than forged evidence." }
+    - { id: a, text: "Carry out the review now, with today's date, and tell the auditor about the gap", correct: true, why: "A small honest deviation is better than forged evidence." }
     - { id: b, text: "Do it now, and give it the date of the end of June, with a small note", why: "The date would still be wrong.", tempting: "The note seems to make it honest.", when: "It fits only the real date with an explanation of the delay." }
     - { id: c, text: "Ask the auditor to skip this requirement", why: "An auditor cannot simply leave out a requirement.", tempting: "Some requirements really do not apply.", when: "It fits a requirement that does not apply, with a reason." }
     - { id: d, text: "Say nothing, and wait whether the auditor asks for Q2", why: "He will see the gap, and the silence costs trust.", tempting: "Not every sample hits Q2.", when: "It fits no honest cooperation." }
@@ -279,7 +279,7 @@
     - { id: a, text: "Train the employee who held the door open once more", why: "It is part of the answer, but the free socket gave access as well.", tempting: "The door was the first mistake.", when: "It fits if only the door had been the problem." }
     - { id: b, text: "Install a camera at the entrance", why: "It records the visit, but it does not stop the device at the socket.", tempting: "A camera helps with the investigation.", when: "It fits as an addition to door and network controls." }
     - { id: c, text: "Announce every test, so that nobody is surprised", why: "The result would then be worthless.", tempting: "It would be more comfortable.", when: "It is right for some exercises." }
-    - { id: d, text: "Several layers have failed", correct: true, why: "So improve all of them, and not only one." }
+    - { id: d, text: "Several layers failed: the door, the reception and the open network socket", correct: true, why: "So improve all of them, and not only one." }
   explanation: "Give employees a friendly sentence ('Let me take you to reception'), switch off sockets in corridors, use 802.1X, and add alerts for new devices."
   clues: ["'holds the door open'", "'free socket'"]
   misconception: pentest-finds-all
@@ -294,7 +294,7 @@
   stem: "What is the BEST answer?"
   choices:
     - { id: a, text: "The test should have lasted twenty days", why: "A longer test could find more, but it would still cover only the website.", tempting: "More time helps.", when: "It fits an application with many functions." }
-    - { id: b, text: "It only covers the website", correct: true, why: "Mail, employees, buildings and service providers were not tested." }
+    - { id: b, text: "The result is good, but it is about the website only", correct: true, why: "Mail, employees, buildings and service providers were not tested." }
     - { id: c, text: "It is right, because the website is the most dangerous part", why: "Emails, employees, internal systems and suppliers were not examined.", tempting: "The website is visible to everybody.", when: "It fits a company that has nothing but the website." }
     - { id: d, text: "Repeat the same test until something is found", why: "A different question would bring more.", tempting: "Repeating is useful after changes.", when: "It is right after a large change of the website." }
   explanation: "A penetration test answers exactly one question. Next time, choose a different one, for example whether an attacker inside would be noticed."

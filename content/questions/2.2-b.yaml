@@ -137,7 +137,7 @@
   choices:
     - { id: a, text: "A program with gaps runs on every server", why: "This is the typical risk of product A.", tempting: "It is a real risk in monitoring.", when: "Right for the version with an agent." }
     - { id: b, text: "It misses servers that belong to another domain", why: "This can happen, but it is a gap in coverage and not the typical risk of a central login.", tempting: "Central logins often work only within one domain.", when: "It fits a company with several separate directories." }
-    - { id: c, text: "One login opens every server", correct: true, why: "Whoever takes over the central system has access everywhere." }
+    - { id: c, text: "One stolen login of the central system opens every server", correct: true, why: "Whoever takes over the central system has access everywhere." }
     - { id: d, text: "It slows down every server by its own process", why: "This is the typical disadvantage of product A.", tempting: "Monitoring always costs some performance.", when: "It fits a program that runs on every server." }
   explanation: "Both ways have a surface. With B: a separate account with few rights, a protected central system, logins only from its address, and monitoring of its use."
   clues: ["logs in from a central system", "typical for product B"]

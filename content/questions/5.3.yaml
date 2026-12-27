@@ -159,7 +159,7 @@
   choices:
     - { id: a, text: "B is better, because 99.99% is more than 99.9%", why: "The weekend does not count with B at all.", tempting: "The number is indeed higher.", when: "It is right if weekends do not matter." }
     - { id: b, text: "Both are the same, because both promise at least 99.9%", why: "They differ in the period and in the hours that count.", tempting: "Both start with 99.9.", when: "It fits a comparison without looking at the details." }
-    - { id: c, text: "A, because it covers weekends", correct: true, why: "Permitted are about 43 minutes a month, at any time." }
+    - { id: c, text: "A is better for you, because its promise also covers weekends", correct: true, why: "Permitted are about 43 minutes a month, at any time." }
     - { id: d, text: "B, because a year is a longer period than a month", why: "A long period allows a long failure at one time, and weekends do not count.", tempting: "A longer promise sounds better.", when: "It fits a service that is used only on weekdays." }
   explanation: "30 days are 43,200 minutes, and 0.1% of this is 43. Read period, exceptions, who measures, and the refund. And have a plan of your own for the failure."
   clues: ["'around the clock'", "'Monday to Friday'"]

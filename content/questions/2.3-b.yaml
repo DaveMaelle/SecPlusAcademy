@@ -137,7 +137,7 @@
   stem: "A developer wants to stop SQL injection by removing the word SELECT from every input. Why is this NOT sufficient?"
   choices:
     - { id: a, text: "SELECT is needed for the login", why: "Users do not type database commands.", tempting: "The word is part of many queries.", when: "Right for the program's own code." }
-    - { id: b, text: "Too many variants exist", correct: true, why: "Block lists always miss something, for example SeLeCt, UNION or OR 1=1." }
+    - { id: b, text: "There are too many other commands and spellings to list them all", correct: true, why: "Block lists always miss something, for example SeLeCt, UNION or OR 1=1." }
     - { id: c, text: "Removing words makes the server too slow", why: "The effort for the server is tiny.", tempting: "Every check costs some time.", when: "Right in no case." }
     - { id: d, text: "It would be sufficient if done in the browser", why: "Checks in the browser can be bypassed easily.", tempting: "Forms are often checked there.", when: "Right for convenience only." }
   explanation: "Parameterized queries do not need a list, because input is never interpreted as a command. Allow lists (which characters and values are permitted?) are a good second layer."
@@ -347,7 +347,7 @@
   choices:
     - { id: a, text: "It is safe, because AES has never been broken", why: "Nobody needs to break it if he has the key.", tempting: "AES is indeed strong.", when: "Right for the method on its own." }
     - { id: b, text: "It is unsafe, because AES is outdated", why: "AES is up to date and recommended.", tempting: "Old methods are a frequent finding.", when: "Right for DES or RC4." }
-    - { id: c, text: "Good method, bad key handling", correct: true, why: "Whoever reads the program can decrypt the files of all customers." }
+    - { id: c, text: "The method is good, but the key is handled badly", correct: true, why: "Whoever reads the program can decrypt the files of all customers." }
     - { id: d, text: "It is safe as long as the source code is secret", why: "Keys can be extracted from the finished program too.", tempting: "Few people read programs.", when: "Right in no case." }
   explanation: "Cryptographic weaknesses mostly lie in keys, random numbers and settings, and seldom in the algorithm. Better: a key of its own for each customer, kept in a key management system."
   clues: ["in the source code", "the same for all customers"]

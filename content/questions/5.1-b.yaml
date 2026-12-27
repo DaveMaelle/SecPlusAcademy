@@ -102,7 +102,7 @@
   seconds: 90
   stem: "A document called \"Password standard\" says: \"Passwords should be reasonably long and be changed from time to time.\" What is the MAIN mistake?"
   choices:
-    - { id: a, text: "It cannot be measured", correct: true, why: "Nobody can check \"reasonably\" and \"from time to time\"." }
+    - { id: a, text: "Nobody can check whether it has been fulfilled", correct: true, why: "Nobody can check \"reasonably\" and \"from time to time\"." }
     - { id: b, text: "It leaves out who approved it", why: "Every document should name this, but the rule would still be impossible to check.", tempting: "A document needs an owner.", when: "It fits a document without an owner and a date." }
     - { id: c, text: "It should be called a procedure", why: "A procedure describes steps, and this text describes none.", tempting: "The names are often mixed up.", when: "It fits a text with numbered steps." }
     - { id: d, text: "It asks for a change of passwords", why: "A regular change is no longer recommended, but the main mistake is that nothing can be checked.", tempting: "It contradicts the current recommendations.", when: "It fits a standard with exact values and \"change every 60 days\"." }

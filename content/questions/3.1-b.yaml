@@ -72,7 +72,7 @@
   stem: "A serverless function processes uploaded pictures. Overnight, the bill rises from $20 to $6,400. What happened MOST likely, and what helps?"
   choices:
     - { id: a, text: "The server is broken, and a restart helps", why: "The customer has no server to restart.", tempting: "Failures cause costs too.", when: "Right for your own servers." }
-    - { id: b, text: "Mass calls, and a limit helps", correct: true, why: "The function grows with every request, and each call costs money." }
+    - { id: b, text: "Somebody called the function a huge number of times, and a limit on calls helps", correct: true, why: "The function grows with every request, and each call costs money." }
     - { id: c, text: "Hard disks are full, and cleaning up helps", why: "Storage does not cost 300 times as much overnight.", tempting: "Pictures need storage.", when: "Right for slowly rising costs." }
     - { id: d, text: "The provider has made a mistake, and waiting helps", why: "Costs continue to rise while you wait.", tempting: "Bills can be wrong.", when: "Right after examining the logs." }
   explanation: "This is called denial of wallet: the attacker does not cause a failure, but costs. Protection: login before the call, a limit per user, an upper limit for parallel calls, and a budget alert."
@@ -186,7 +186,7 @@
   seconds: 90
   stem: "In an SDN, the connection to the controller fails for ten minutes. The switches continue to forward traffic according to the last rules. Which part failed, and which part works?"
   choices:
-    - { id: a, text: "Control plane failed, data plane works", correct: true, why: "New decisions are missing, and forwarding goes on." }
+    - { id: a, text: "The control plane has failed, and the data plane works", correct: true, why: "New decisions are missing, and forwarding goes on." }
     - { id: b, text: "Data plane failed, control plane works", why: "Then no packet would get through.", tempting: "Both terms belong to SDN.", when: "Right for a power failure of the switches." }
     - { id: c, text: "Both planes failed, because the switches depend on the controller", why: "They go on forwarding according to the last rules.", tempting: "The controller is the brain of the network.", when: "It fits a network whose switches drop everything without a controller." }
     - { id: d, text: "The management plane failed, and the control plane works", why: "The controller itself is the control plane, and it cannot be reached.", tempting: "Three planes are often named together.", when: "It fits if only the administrators' login to the switches fails." }

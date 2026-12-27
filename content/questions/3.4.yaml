@@ -178,7 +178,7 @@
   stem: "What is the BEST answer?"
   choices:
     - { id: a, text: "That is right, one always works", why: "Without payment, the shop is of no use.", tempting: "Two providers rarely fail together.", when: "It is right if both could take over everything." }
-    - { id: b, text: "No, both of them are needed", correct: true, why: "The two depend on each other and do not replace each other." }
+    - { id: b, text: "No, the shop needs both of them, so each one can stop it", correct: true, why: "The two depend on each other and do not replace each other." }
     - { id: c, text: "Yes, if both clouds are in different regions", why: "The shop still needs A for the website and B for the payment.", tempting: "Regions do protect against local failures.", when: "It fits if A could also run in a second region." }
     - { id: d, text: "Yes, because an attack hits only one provider", why: "One of the two is enough to stop the shop.", tempting: "Attacks usually hit one provider.", when: "It fits if each provider could run the entire shop." }
   explanation: "Multi-cloud increases availability only if the same service can run with both, and the switch from one to the other has been tested."
@@ -196,7 +196,7 @@
     - { id: a, text: "Every system is restored within one hour", why: "The essential tasks matter. Other systems may wait.", tempting: "A short time is a common goal.", when: "It fits the recovery time objective of one single system." }
     - { id: b, text: "To replace all devices every three years", why: "This is a part of maintenance.", tempting: "It reduces failures.", when: "It is right for the life cycle of devices." }
     - { id: c, text: "Interruptions are announced to customers early", why: "Communication is one part and not the goal.", tempting: "It is a part of every plan.", when: "It fits the communication plan." }
-    - { id: d, text: "Essential tasks continue", correct: true, why: "Perhaps with paper and pen, until the systems are back." }
+    - { id: d, text: "Essential tasks go on during and after an interruption", correct: true, why: "Perhaps with paper and pen, until the systems are back." }
   explanation: "The question is: how do we serve the customer until then? Essential tasks, replacement people, aids and the end of the emergency operation belong in the printed plan."
   clues: ["'continuity'"]
   misconception: capacity-only-hardware
@@ -210,7 +210,7 @@
   scenario: "The plan for emergencies is stored only on the company's file server. The file server fails."
   stem: "What was overlooked?"
   choices:
-    - { id: a, text: "It must be reachable offline", correct: true, why: "For example printed out, and at several people's homes." }
+    - { id: a, text: "The plan has to be available without the file server", correct: true, why: "For example printed out, and at several people's homes." }
     - { id: b, text: "The plan was too long", why: "The length is not the reason here.", tempting: "Short plans are better.", when: "It is right as an additional improvement." }
     - { id: c, text: "It was not encrypted", why: "Encryption does not help when the file server has failed.", tempting: "The plan contains sensitive details.", when: "It fits a printed copy that somebody loses." }
     - { id: d, text: "It was not approved by the management", why: "Even an approved plan could not be read now.", tempting: "Approval is necessary for a plan.", when: "It fits the check of the plan by an auditor." }
@@ -345,7 +345,7 @@
   stem: "Which principle was violated?"
   choices:
     - { id: a, text: "Backups must be made several times a day", why: "More copies in the same room would have burned as well.", tempting: "The interval decides about the loss.", when: "It fits a short recovery point objective." }
-    - { id: b, text: "One copy belongs elsewhere", correct: true, why: "Offsite protects against events that hit the entire building." }
+    - { id: b, text: "At least one copy belongs in another place", correct: true, why: "Offsite protects against events that hit the entire building." }
     - { id: c, text: "Backups must be encrypted", why: "Encryption does not protect against fire.", tempting: "It is a principle for copies outside.", when: "It fits a stolen device." }
     - { id: d, text: "Backups must be tested once a month", why: "Tested copies would have burned as well.", tempting: "Untested backups are a well-known mistake.", when: "It fits a backup that turns out to be incomplete." }
   explanation: "The 3-2-1 rule: three copies, two media, one in another place. Because of ransomware, one of them should also be offline or unchangeable."
@@ -449,7 +449,7 @@
     - { id: a, text: "Right, if the snapshot is kept for 30 days", why: "Even an old snapshot is lost together with the storage.", tempting: "A fixed period sounds like a plan.", when: "It fits as a rule for tidying up snapshots." }
     - { id: b, text: "Wrong, a snapshot contains only the memory and no files", why: "Snapshots contain the state of the disk, and often of the memory as well.", tempting: "Memory is part of some snapshots.", when: "It fits a memory image for an investigation." }
     - { id: c, text: "Wrong, a snapshot cannot be used after an update", why: "It exists exactly for going back after a failed update.", tempting: "Changes after the snapshot make people doubt it.", when: "It fits a snapshot that has been damaged." }
-    - { id: d, text: "It is on the same storage", correct: true, why: "It helps with a failed update, and not with a defective storage." }
+    - { id: d, text: "No, because the snapshot lies on the same storage as the machine", correct: true, why: "It helps with a failed update, and not with a defective storage." }
   explanation: "Snapshots are made in seconds, and are deleted a few days after the change. The backup lies separately and keeps older states."
   clues: ["'no longer need a backup'"]
   misconception: snapshot-is-backup

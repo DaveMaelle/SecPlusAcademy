@@ -170,7 +170,7 @@
     - { id: a, text: "200 servers are always too many", why: "The number fits the demand during the match.", tempting: "Large numbers seem risky.", when: "Right for costs at most." }
     - { id: b, text: "The image should have been encrypted", why: "Encryption does not close gaps in the programs.", tempting: "Images can contain sensitive data.", when: "It fits an image with secrets inside." }
     - { id: c, text: "The servers should have been started one after the other", why: "The order does not change the old state.", tempting: "200 starts at once are a load.", when: "It fits a limit on the use of a shared database." }
-    - { id: d, text: "It multiplies old gaps by 200", correct: true, why: "Fast growth is secure only if the template is up to date." }
+    - { id: d, text: "Every new server brings the gaps of the last 14 months with it", correct: true, why: "Fast growth is secure only if the template is up to date." }
   explanation: "Build the image anew every week, check it with a scan, and permit only checked images to be started. Then every new server is born with today's patches."
   clues: ["14 months ago", "200"]
   misconception: guard-rail-vs-gate

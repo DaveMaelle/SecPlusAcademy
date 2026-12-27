@@ -88,7 +88,7 @@
   scenario: "```\nallow list (by hash):   cadtool.exe  sha256 77ab...\nafter update:           cadtool.exe  sha256 e51c...    blocked\n```"
   stem: "Why is the program blocked after its update, and how is this avoided?"
   choices:
-    - { id: a, text: "The hash is different: add the new one", correct: true, why: "Every change of the file changes its hash." }
+    - { id: a, text: "The update changed the file and its hash, so the new hash has to be added to the list", correct: true, why: "Every change of the file changes its hash." }
     - { id: b, text: "The program is infected: delete it on all the computers", why: "An update also changes the file.", tempting: "The list has blocked it.", when: "Right if the signature were invalid." }
     - { id: c, text: "The certificate of the program is missing: import the certificate of the manufacturer", why: "The list compares hashes, so a certificate is not looked at.", tempting: "Many allow lists work with certificates of manufacturers.", when: "It fits an allow list that works by publisher." }
     - { id: d, text: "The path has changed: move the program back into its old folder", why: "The entry contains a hash and no path.", tempting: "Allow lists by path are common and easy to manage.", when: "It fits an allow list that works by folder." }

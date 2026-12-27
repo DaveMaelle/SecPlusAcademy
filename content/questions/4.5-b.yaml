@@ -26,7 +26,7 @@
     - { id: a, text: "Copy rule 140 to position 300 as well", why: "Rule 12 would still be read first.", tempting: "The rule seems to be overlooked.", when: "It fits no list that is read from top to bottom, only one in which the last match counts." }
     - { id: b, text: "Limit rule 12 to port 443", why: "The personnel server could still be reached on this port.", tempting: "A narrower rule is right in principle.", when: "It fits if the server used only other ports." }
     - { id: c, text: "Delete rule 12 without asking", why: "The subsidiary could no longer work at all.", tempting: "It is too wide.", when: "Right after agreeing on narrower rules." }
-    - { id: d, text: "Move the narrow rule up", correct: true, why: "The first match decides, so the exception has to come first." }
+    - { id: d, text: "Move the narrow rule 140 above rule 12", correct: true, why: "The first match decides, so the exception has to come first." }
   explanation: "In the long term: replace rule 12 by exact rules. Rules that permit everything were often meant to be temporary. A regular review with a date and a person responsible finds them."
   clues: ["rule 12 permits everything", "rule 140"]
   misconception: firewall-rule-order
@@ -108,7 +108,7 @@
   seconds: 90
   stem: "After the introduction of 802.1X, conference phones in meeting rooms no longer get a connection. They cannot log in themselves. What is the BEST solution?"
   choices:
-    - { id: a, text: "Permit them in a narrow segment", correct: true, why: "The weak recognition is balanced by strict limits." }
+    - { id: a, text: "Permit them by their hardware address, but only in a narrow segment of their own", correct: true, why: "The weak recognition is balanced by strict limits." }
     - { id: b, text: "Switch off 802.1X in the meeting rooms", why: "Guests often sit in exactly these rooms and could then connect anything.", tempting: "The phones would work at once.", when: "It fits a room without a connection to the internal network." }
     - { id: c, text: "Permit the phones by their MAC address in the employees' network", why: "A MAC address is easily imitated, and the way into the whole network would be open.", tempting: "It is a usual method for devices without a login.", when: "It fits together with a narrow segment." }
     - { id: d, text: "Give the phones an employee's login", why: "The account would then belong to a device, and its password would be known to many.", tempting: "The phones would then have a login.", when: "It fits devices that support an own certificate." }
@@ -207,7 +207,7 @@
   choices:
     - { id: a, text: "They sort by the age of the domain", why: "This is a part of the reputation.", tempting: "Filters do evaluate the age.", when: "It fits the reputation check." }
     - { id: b, text: "They recognize malware reliably", why: "A page about games can be harmless, and a page about gardening infected.", tempting: "Blocking protects.", when: "Right for the category \"malware\" in part." }
-    - { id: c, text: "They sort by subject only", correct: true, why: "Exceptions therefore always belong to them." }
+    - { id: c, text: "They sort pages by subject and say nothing about danger", correct: true, why: "Exceptions therefore always belong to them." }
     - { id: d, text: "They sort by the language of the page", why: "The language does not decide about the category.", tempting: "Some filters recognize the language.", when: "It fits a rule for content in certain languages." }
   explanation: "Category: what is it about? Reputation: how trustworthy is it? Give people an easy way of reporting wrong assignments, and have decisions made quickly."
   clues: ["learning games", "category"]

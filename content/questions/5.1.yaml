@@ -195,7 +195,7 @@
     - { id: a, text: "A longer introduction", why: "It does not help with the decision.", tempting: "It explains the background.", when: "It is right for training." }
     - { id: b, text: "The settings for each server", why: "They belong in a procedure or a template.", tempting: "A standard should be concrete.", when: "It fits a guide for setting up servers." }
     - { id: c, text: "The reasons for each mathematical method", why: "They are interesting, but nobody can act on them.", tempting: "Reasons make rules easier to accept.", when: "It fits a training or an appendix." }
-    - { id: d, text: "Forbidden methods, exceptions", correct: true, why: "So everybody knows that 3DES has to go, and by when." }
+    - { id: d, text: "Which methods are forbidden, and how exceptions are handled", correct: true, why: "So everybody knows that 3DES has to go, and by when." }
   explanation: "For systems that cannot be converted at once: an exception with an owner, compensating protection and an end date. In addition, a review date, because methods age."
   clues: ["'still uses 3DES'"]
   misconception: policy-vs-standard
@@ -276,7 +276,7 @@
   scenario: "A shop owner says: 'PCI DSS is not a law, so I do not have to comply with it.'"
   stem: "What is the BEST answer?"
   choices:
-    - { id: a, text: "Your contract demands it", correct: true, why: "Without compliance, there are penalties or no more card payments." }
+    - { id: a, text: "It is binding through your contract with the bank or payment provider", correct: true, why: "Without compliance, there are penalties or no more card payments." }
     - { id: b, text: "It is a law of the federal government", why: "It is a standard of the card companies.", tempting: "It is as strict as a law.", when: "It is right for HIPAA." }
     - { id: c, text: "That is right, it is only a recommendation", why: "It is mandatory because of the contract.", tempting: "It is not a law.", when: "It is right for a guideline." }
     - { id: d, text: "It applies only to banks", why: "It applies to everybody who processes card data.", tempting: "Banks are concerned too.", when: "It is not right." }
@@ -481,7 +481,7 @@
   stem: "What was forgotten when introducing the policy?"
   choices:
     - { id: a, text: "A higher penalty", why: "People would only hide it better.", tempting: "It would create pressure.", when: "It is right for repeated deliberate violations." }
-    - { id: b, text: "A permitted way", correct: true, why: "The need for exchanging files did not disappear." }
+    - { id: b, text: "A permitted way of sending large files", correct: true, why: "The need for exchanging files did not disappear." }
     - { id: c, text: "A technical block of the USB ports", why: "The ban seems to work. People need another way to send large files.", tempting: "Technical enforcement is a usual addition.", when: "It fits if employees went on using USB sticks." }
     - { id: d, text: "A size limit for emails", why: "It would make the search for private ways even stronger.", tempting: "Large files are the problem.", when: "It fits the protection of the mail server." }
   explanation: "A prohibition without an alternative creates shadow IT. Ask why people do it, and offer an easier safe way, for example a sharing service with an expiration date."

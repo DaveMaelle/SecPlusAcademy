@@ -495,7 +495,7 @@
   scenario: "Since every employee can create a cloud server in three minutes, 140 servers exist. Nobody knows the purpose of 55 of them."
   stem: "Which measure fits BEST?"
   choices:
-    - { id: a, text: "Make owner, purpose, end date mandatory", correct: true, why: "Creating remains simple, but nothing arises without responsibility." }
+    - { id: a, text: "Every resource needs an owner, a purpose and an end date", correct: true, why: "Creating remains simple, but nothing arises without responsibility." }
     - { id: b, text: "Every new server needs the signature of the managing director", why: "It would slow down everybody, and he does not know the purpose either.", tempting: "One responsible person seems to create order.", when: "It fits very expensive machines." }
     - { id: c, text: "A monthly report lists all the servers by size", why: "It shows many servers, but still no owner and no purpose.", tempting: "A report creates an overview.", when: "It fits a question about costs." }
     - { id: d, text: "Servers without a login for a week are deleted automatically", why: "Important servers may work for months without anybody logging in.", tempting: "It is quick and saves money.", when: "It fits a test account in which everybody knows this rule." }

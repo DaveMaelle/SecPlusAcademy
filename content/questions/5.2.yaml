@@ -195,7 +195,7 @@
     - { id: a, text: "$20,000 a year is little, so do nothing", why: "The single event would ruin the company.", tempting: "Compared with the reserves, it is small.", when: "It is right for a small SLE." }
     - { id: b, text: "The event happens in 200 years at the earliest", why: "\"Once in 200 years\" is an average. It can happen tomorrow.", tempting: "The number sounds like a date.", when: "It fits no statement about a probability." }
     - { id: c, text: "Measures may cost at most $20,000 a year", why: "This is a useful guide for ordinary risks. Here, a single loss threatens the company's existence.", tempting: "The ALE is a usual upper limit for measures.", when: "It fits a frequent, smaller damage." }
-    - { id: d, text: "One loss would ruin the company", correct: true, why: "So insurance is worthwhile, although the ALE is small." }
+    - { id: d, text: "A single loss would ruin the company, whatever the yearly average says", correct: true, why: "So insurance is worthwhile, although the ALE is small." }
   explanation: "Always look at both numbers: the ALE for comparing, and the SLE for the question of survival. Rare and very expensive is the typical case for transferring."
   clues: ["'reserves of $900,000'"]
   misconception: ale-is-forecast

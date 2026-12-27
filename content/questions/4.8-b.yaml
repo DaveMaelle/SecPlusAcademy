@@ -70,7 +70,7 @@
   seconds: 90
   stem: "After an attack, 30 systems must be brought back. Which procedure is BEST?"
   choices:
-    - { id: a, text: "By importance, closely monitored", correct: true, why: "The most important services run first, and a return of the attacker is noticed." }
+    - { id: a, text: "In the order of their importance, with close monitoring", correct: true, why: "The most important services run first, and a return of the attacker is noticed." }
     - { id: b, text: "All at once, so that the interruption is short", why: "Nobody could observe 30 systems at the same time, and dependencies would be ignored.", tempting: "Every hour costs money.", when: "It fits a few independent systems of the same importance." }
     - { id: c, text: "The easiest ones first, so that quick successes are visible", why: "The important systems would have to wait for the easy ones.", tempting: "Early successes motivate the team.", when: "It fits systems of the same importance." }
     - { id: d, text: "In the order in which they were attacked", why: "The time of the attack says nothing about the importance.", tempting: "The report shows this order.", when: "It fits the investigation of the course of events." }
@@ -104,7 +104,7 @@
   choices:
     - { id: a, text: "Whether everybody knows his role", why: "This can be found out well in a conversation too.", tempting: "B also has roles.", when: "Right for both." }
     - { id: b, text: "Whether the telephone list is complete", why: "A tabletop exercise can check this easily.", tempting: "It is noticed in every exercise.", when: "Right for both." }
-    - { id: c, text: "How long it really takes", correct: true, why: "Talking does not reveal a broken backup." }
+    - { id: c, text: "How long the restoration takes, and which steps do not work", correct: true, why: "Talking does not reveal a broken backup." }
     - { id: d, text: "Whether the press department is involved", why: "This is a typical question for A.", tempting: "Many departments take part.", when: "Right for A in particular." }
   explanation: "Begin with A, because it is cheap and shows gaps in the plan. Then B, because it shows gaps in reality. Both every year, with changing cases."
   clues: ["really restores", "only B"]
@@ -134,7 +134,7 @@
   seconds: 60
   stem: "Who needs which training for incidents?"
   choices:
-    - { id: a, text: "Each role what it needs", correct: true, why: "Each role practices what it has to do in an emergency." }
+    - { id: a, text: "Each role needs what it has to do in an incident", correct: true, why: "Each role practices what it has to do in an emergency." }
     - { id: b, text: "Everybody the same exercise once a year", why: "A receptionist and a forensic analyst have different tasks.", tempting: "The same training for all is easy to organize.", when: "It fits the common part: recognizing and reporting." }
     - { id: c, text: "Only the security team, because it handles incidents", why: "Management, law, press office and all those who report have a role as well.", tempting: "The team does have most of the work.", when: "It fits technical courses, such as securing evidence." }
     - { id: d, text: "Only new employees", why: "Knowledge fades, and attacks change.", tempting: "They have the greatest gaps.", when: "Right as a part." }
@@ -216,7 +216,7 @@
   stem: "What is the problem with this record?"
   choices:
     - { id: a, text: "The user handed it over himself", why: "A handover by the user is normal, if it is recorded.", tempting: "The user could have changed something before.", when: "It fits the question what happened before May 2." }
-    - { id: b, text: "A gap on May 4", correct: true, why: "Somebody could have changed the laptop unnoticed." }
+    - { id: b, text: "Nobody recorded who took the laptop on May 4, and the seal changed", correct: true, why: "Somebody could have changed the laptop unnoticed." }
     - { id: c, text: "The seal was put on by A. Ruiz and not by the police", why: "Every authorized person may seal it. Recording it is what matters.", tempting: "Evidence and police seem to belong together.", when: "It fits evidence that the police have taken over." }
     - { id: d, text: "Two different people had it", why: "Several people are permitted, if each handover is recorded.", tempting: "Fewer hands mean less risk.", when: "It fits only as a hint to keep the chain short." }
   explanation: "In court, this gap can be enough to have the evidence rejected. Every handover needs: who, when, why, from whom, seal number, signature. A comparison of the hash can help to repair it."

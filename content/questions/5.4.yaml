@@ -93,7 +93,7 @@
   choices:
     - { id: a, text: "Fines are always the greatest harm", why: "The loss of revenue is fifteen times as high.", tempting: "Fines are the most visible consequence.", when: "It is right in some cases." }
     - { id: b, text: "Fines are calculated from the revenue of the following year", why: "The fine was fixed before the revenue dropped.", tempting: "Some laws do use a percentage of the revenue.", when: "It fits laws that set a maximum in percent of the yearly revenue." }
-    - { id: c, text: "The loss of trust can cost more than the fine", correct: true, why: "A fine is paid once, and lost customers are missing every month." }
+    - { id: c, text: "The loss of trust can cost far more than the fine", correct: true, why: "A fine is paid once, and lost customers are missing every month." }
     - { id: d, text: "The fine was too low to have any effect", why: "The example shows other costs and not whether the fine was fair.", tempting: "$40,000 is less than $600,000.", when: "It fits a discussion about the amount of fines." }
   explanation: "Informing early, honestly and clearly limits this harm: what happened, what does it mean for customers, what are we doing, and what can they do?"
   clues: ["'revenue drops by 20%'"]
@@ -313,7 +313,7 @@
     - { id: a, text: "Delete everything, including the invoices", why: "A legal duty of retention would be violated.", tempting: "This is what he demands.", when: "It is right if no duty exists." }
     - { id: b, text: "Delete nothing for seven years, and then delete everything", why: "Data that is not needed for taxes has to be deleted now.", tempting: "One common date is simple.", when: "It fits only the invoices." }
     - { id: c, text: "Hand over the invoices to him, and delete everything", why: "The company itself has to keep them.", tempting: "He would then have his documents.", when: "It fits after the seven years." }
-    - { id: d, text: "Delete the rest, and explain", correct: true, why: "He learns what remains, why, and until when." }
+    - { id: d, text: "Delete everything else, and explain why the invoices have to stay", correct: true, why: "He learns what remains, why, and until when." }
   explanation: "First check the identity, then use the inventory, also at processors. Document that backups will be overwritten after a fixed time."
   clues: ["'for tax reasons'"]
   misconception: forgotten-is-absolute

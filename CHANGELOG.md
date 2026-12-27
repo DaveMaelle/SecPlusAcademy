@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Question bank: 56 right answers that were too short to understand now say what they mean.
 - The complete journey now runs in the engines of Chrome, Firefox and Safari on every change.
 - Offline study: results that wait on the device are also sent when a phone wakes the app, and every half minute. Before, a network that returned without telling the browser left them waiting until the next page.
 - Question bank: about 1,500 weak wrong answers were replaced. Each new one has a reason why it tempts and a situation in which it would be right. Wrong answers that are never right fell from about 30% to 11%.
