@@ -38,9 +38,9 @@
 | Check | Result |
 |---|---|
 | Content gates | Pass |
-| Unit, content and migration tests | 2293 of 2293 |
+| Unit, content and migration tests | 2300 of 2300 |
 | Database tests, real PostgreSQL, Supabase Auth and PostgREST | 25 of 25, with the same update guard and time limits as the hosted platform |
-| Browser tests, production build | 32 of 32 |
+| Browser tests, production build | 34 of 34 |
 | Types, lint, GitHub checks, Vercel build | Pass |
 | Hosted app | Sign-up and sign-in work. Publishing failed at first. It was repaired and confirmed on 2026-12-26: 797 topics, 18 lessons and 96 questions in the hosted database, and no errors in the logs. The full journey is not tested there yet |
 

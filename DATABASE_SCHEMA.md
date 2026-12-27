@@ -28,7 +28,8 @@ Removed content is marked `retired` and never deleted, because history points at
 | Feedback | `content_reports` |
 | Planning | `study_plans` (settings only, one row in use) |
 | AI tutor | `tutor_conversations`, `tutor_messages`, `tutor_usage` (cost of every request, written only by functions) |
-| Not used yet | `daily_goals`, `achievements` |
+| Milestones | `achievements` (written when the Analytics page finds a new one) |
+| Not used | `daily_goals`. The daily goal is a preference, and the minutes come from `study_sessions` |
 
 Topic mastery is calculated from the evidence and not stored, so it can never disagree with it.
 

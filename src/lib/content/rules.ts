@@ -25,6 +25,16 @@ export const anchorsIn = (body: string) => { const s = new GithubSlugger(); retu
 
 // --- lessons ---------------------------------------------------------------------------------------------------------
 const countWords = (s: string) => (s.replace(/^```[\s\S]*?^```/gm, ' ').replace(/::+\w+(\{[^}]*\}|\[[^\]]*\])?/g, ' ').match(/[A-Za-z0-9][\w'’-]*/g) ?? []).length
+/** The headings of a lesson, and how many words stand under each one, including its subsections. */
+export function headings(body: string) {
+  const slugger = new GithubSlugger(); const heads: { anchor: string; title: string; level: number; text: string }[] = []; let fence = false
+  for (const line of body.split('\n')) {
+    if (/^```/.test(line)) fence = !fence; const h = !fence && line.match(/^(##+) (.+)$/)
+    if (h) heads.push({ anchor: slugger.slug(h[2].replace(/[*_`]/g, '')), title: h[2].replace(/[*_`]/g, ''), level: h[1].length, text: '' }); else if (heads.length) heads[heads.length - 1].text += `${line}\n`
+  }
+  const wordsUnder = (i: number) => { let n = countWords(heads[i].text); for (let j = i + 1; j < heads.length && heads[j].level > heads[i].level; j++) n += countWords(heads[j].text); return n }
+  return { heads, wordsUnder }
+}
 /** A lesson file: YAML between --- lines, the text, and one ```checks block. */
 export function compileLesson(source: string, where: string, ctx: Context, err: Report): S.Lesson | null {
   const f = source.replace(/\r\n/g, '\n').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/); if (!f) { err(where, 'does not start with a --- block'); return null }
@@ -34,13 +44,7 @@ export function compileLesson(source: string, where: string, ctx: Context, err: 
   let raw: unknown; try { raw = parse(m[1]) } catch (e) { err(where, `the checks block is not readable: ${(e as Error).message.split('\n')[0]}`); return null }
   if (!Array.isArray(raw)) { err(where, 'the checks block is not a list'); return null }
   const checks = raw.map((c, i) => check(S.Check, c, `${where} check ${i + 1}`, err)).filter((x) => x !== null)
-  const body = content.replace(m[0], '').trim(); const slugger = new GithubSlugger(); const heads: { anchor: string; title: string; level: number; text: string }[] = []
-  let fence = false
-  for (const line of body.split('\n')) {
-    if (/^```/.test(line)) fence = !fence; const h = !fence && line.match(/^(##+) (.+)$/)
-    if (h) heads.push({ anchor: slugger.slug(h[2].replace(/[*_`]/g, '')), title: h[2].replace(/[*_`]/g, ''), level: h[1].length, text: '' }); else if (heads.length) heads[heads.length - 1].text += `${line}\n`
-  }
-  const wordsUnder = (i: number) => { let n = countWords(heads[i].text); for (let j = i + 1; j < heads.length && heads[j].level > heads[i].level; j++) n += countWords(heads[j].text); return n }
+  const body = content.replace(m[0], '').trim(); const { heads, wordsUnder } = headings(body)
   for (const [t, a] of Object.entries(meta.topics)) {
     const topic = ctx.topics.get(t); if (!topic) { err(where, `unknown topic ${t}`); continue }
     if (topic.objective !== meta.objective) err(where, `${t} belongs to ${topic.objective}`)

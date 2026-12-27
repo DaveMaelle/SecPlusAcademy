@@ -39,7 +39,7 @@ export const topics: FlatTopic[] = []
 const walk = (objective: string, list: S.Topic[], parents: string[]) => list.forEach(({ children, ...t }) => { topics.push({ ...t, objective, parents }); walk(objective, children, [...parents, t.id]) })
 objectives.forEach((o) => walk(o.id, o.topics, [])); export const topicById = new Map(topics.map((t) => [t.id, t]))
 
-const candidate = (q: S.Question): Candidate => ({ id: q.id, domain: domainOf(q.objective), objective: q.objective, topics: q.topics, difficulty: q.difficulty })
+const candidate = (q: S.Question): Candidate => ({ id: q.id, domain: domainOf(q.objective), objective: q.objective, topics: q.topics, difficulty: q.difficulty, style: q.style })
 export const candidates: Candidate[] = questions.map(candidate)
 
 const anchors = new Map(lessons.map((l) => [l.id, anchorsIn(l.body)]))

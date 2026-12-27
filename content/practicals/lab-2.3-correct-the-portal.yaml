@@ -109,11 +109,11 @@ tasks:
     hint: "Finding 4 takes minutes and needs no programming."
     points: 5
     items:
-      - { id: o1, text: "Finding 4: restrict /admin, delete 'demo'", why: "Anybody could do it, it gives full access, and the correction takes minutes." }
-      - { id: o2, text: "Finding 1: prepared statements, in all queries of the program", why: "All contracts are readable with one input." }
-      - { id: o3, text: "Finding 2: encode output", why: "Employees with extensive rights are affected." }
-      - { id: o4, text: "Finding 6: update of pdf-maker", why: "The gap is known. How urgent it is depends on whether the function can be reached from outside, so check this first." }
-      - { id: o5, text: "Findings 3 and 5: lock the bonus, wrap the password hashes", why: "Limited financial harm, and a weakness that takes effect only after a theft of data." }
+      - { id: o1, text: "Finding 4: the open admin page and the account 'demo'", why: "Anybody could do it, it gives full access, and the correction takes minutes." }
+      - { id: o2, text: "Finding 1: the contract search, and every other query that is built the same way", why: "All contracts are readable with one input." }
+      - { id: o3, text: "Finding 2: the messages to customer service", why: "Employees with extensive rights are affected." }
+      - { id: o4, text: "Finding 6: the outdated pdf-maker", why: "The gap is known. How urgent it is depends on whether the function can be reached from outside, so check this first." }
+      - { id: o5, text: "Findings 3 and 5: the double bonus and the stored passwords", why: "Limited financial harm, and a weakness that takes effect only after a theft of data." }
 solution: |
   | Finding | Type | Correction |
   |---|---|---|

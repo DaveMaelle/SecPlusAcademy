@@ -1,0 +1,15 @@
+// Milestones from real records only. Each one knows how far you are, and the moment when it was reached.
+export type Facts = { lessons: { id: string; domain: string; at: number }[]; lessonsPerDomain: Record<string, number>; answers: { question: string; at: number }[]; cards: { at: number }[]; practicals: { id: string; kind: 'lab' | 'pbq'; share: number; at: number }[]; exams: { mode: string; share: number; at: number }[]; days: string[] }
+export type Milestone = { code: string; title: string; have: number; need: number; at: number | null }
+const nth = (xs: { at: number }[], n: number) => [...xs].sort((a, b) => a.at - b.at)[n - 1]?.at ?? null
+const firsts = <T extends { at: number }>(xs: T[], key: (x: T) => string) => { const m = new Map<string, T>(); for (const x of [...xs].sort((a, b) => a.at - b.at)) if (!m.has(key(x))) m.set(key(x), x); return [...m.values()] }
+/** The day on which a row of `n` study days in a row was first complete, and the longest row so far. */
+export function longestRow(days: string[], n: number) { const list = [...new Set(days)].sort(); let run = 0; let best = 0; let at: number | null = null; let prev = 0; for (const d of list) { const t = Date.parse(`${d}T12:00:00Z`); run = t - prev === 86_400_000 ? run + 1 : 1; prev = t; best = Math.max(best, run); if (run === n && at === null) at = t } return { best, at } }
+export function milestones(f: Facts): Milestone[] {
+  const out: Milestone[] = []; const add = (code: string, title: string, have: number, need: number, at: number | null) => out.push({ code, title, have: Math.min(have, need), need, at: have >= need ? at : null }); const count = (code: string, title: string, xs: { at: number }[], need: number) => add(code, title, xs.length, need, nth(xs, need))
+  const qs = firsts(f.answers, (a) => a.question); const good = f.practicals.filter((p) => p.share >= 0.8); const labs = firsts(good.filter((p) => p.kind === 'lab'), (p) => p.id); const pbqs = firsts(good.filter((p) => p.kind === 'pbq'), (p) => p.id); const sims = f.exams.filter((e) => e.mode === 'certification')
+  count('lesson-1', 'First lesson finished', f.lessons, 1); for (const [d, n] of Object.entries(f.lessonsPerDomain)) count(`domain-${d[0]}`, `Every lesson of Domain ${d[0]} finished`, f.lessons.filter((l) => l.domain === d), n)
+  for (const n of [100, 500, 1000, 2000]) count(`questions-${n}`, `${n.toLocaleString('en-US')} different questions answered`, qs, n); for (const n of [7, 30]) { const r = longestRow(f.days, n); add(`days-${n}`, `${n} study days in a row`, r.best, n, r.at) }
+  count('lab-1', 'First lab solved with 80% or more', labs, 1); count('lab-25', '25 different labs solved with 80% or more', labs, 25); count('pbq-10', '10 different PBQs solved with 80% or more', pbqs, 10); count('pbq-50', '50 different PBQs solved with 80% or more', pbqs, 50)
+  count('cards-100', '100 card reviews', f.cards, 100); count('cards-1000', '1,000 card reviews', f.cards, 1000); count('sim-1', 'First certification simulation finished', sims, 1); count('sim-85', 'Certification simulation with 85% or more', sims.filter((e) => e.share >= 0.85), 1); return out
+}

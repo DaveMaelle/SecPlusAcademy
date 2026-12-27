@@ -14,7 +14,7 @@ A condensed record of what was asked for. The order of priorities is: educationa
 | PBQs | 100 or more, with partial credit and alternative answers | 100 |
 | Flashcards | 800 or more, FSRS or SM-2, plus personal cards | 1,032 engine done |
 | Acronyms | All 327 with a full entry, quizzes both ways | All listed, 327 full |
-| Exam modes | Study, certification, challenge, domain, objective, custom, weak areas, fresh, marathon | Done |
+| Exam modes | Study, certification, challenge, domain, objective, custom, weak areas, fresh, marathon | Done, also a timed PBQ set. Custom exams choose objectives, topics, levels, types, time and PBQs |
 | Mastery | By topic, transparent, not inflated by reading or repetition | Done |
 | Mistake notebook | Grouped by misconception, with related questions | Done |
 | Ports trainer | Reference, quiz, exercises with rules, packet flows and protocol choice | Done: 34 protocols, 12 exercises. Quiz results are not saved |

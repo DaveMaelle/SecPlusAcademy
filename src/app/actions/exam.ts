@@ -7,20 +7,22 @@ import { gradeAndFinalize, isExpired, loadExam } from '@/lib/server/exam'
 import { history, mastery } from '@/lib/server/progress'
 import { requireUser } from '@/lib/server/session'
 import { must } from '@/lib/server/supabase'
+import { STYLES } from '@/lib/content/schema'
 import { MODE_TITLES } from '@/lib/modes'
 import type { FormState } from './auth'
 
 const Config = z.object({
-  mode: z.enum(['certification', 'challenge', 'domain', 'objective', 'custom', 'weak', 'fresh', 'marathon']), count: z.coerce.number().int().min(1).max(200), minutes: z.coerce.number().int().min(0).max(600), pbqs: z.coerce.number().int().min(0).max(10).default(0),
+  mode: z.enum(['certification', 'challenge', 'domain', 'objective', 'custom', 'weak', 'fresh', 'marathon', 'pbq']), count: z.coerce.number().int().min(0).max(200), minutes: z.coerce.number().int().min(0).max(600), pbqs: z.coerce.number().int().min(0).max(10).default(0),
   objectives: z.array(z.string()).default([]), difficulties: z.array(z.coerce.number().int().min(1).max(4)).default([]), seen: z.enum(['any', 'unseen']).default('any'),
-})
+  topics: z.array(z.string().max(200)).max(200).default([]), styles: z.array(z.enum(STYLES)).default([]),
+}).refine((c) => c.count > 0 || c.pbqs > 0)
 const PBQ_POINTS = 3
 export async function startExam(_: FormState, f: FormData): Promise<FormState> {
   const { supabase } = await requireUser()
-  const parsed = Config.safeParse({ ...Object.fromEntries(f), objectives: f.getAll('objectives'), difficulties: f.getAll('difficulties') }); if (!parsed.success) return { error: 'Check the number of questions and the time limit.' }
+  const parsed = Config.safeParse({ ...Object.fromEntries(f), objectives: f.getAll('objectives'), difficulties: f.getAll('difficulties'), topics: f.getAll('topics'), styles: f.getAll('styles') }); if (!parsed.success) return { error: 'Check the number of questions and the time limit.' }
   const c = parsed.data; const [h, m] = await Promise.all([history(), mastery()]); const rng = Math.random
   const scope = new Set(c.objectives.flatMap((o) => (o.endsWith('.0') ? manifest.domains.find((d) => d.id === o)?.objectives.map((x) => x.id) ?? [] : [o])))
-  let pool: Candidate[] = candidates.filter((q) => (!scope.size || scope.has(q.objective)) && (!c.difficulties.length || c.difficulties.includes(q.difficulty)) && (c.seen === 'any' || !h.has(q.id)))
+  let pool: Candidate[] = candidates.filter((q) => (!scope.size || scope.has(q.objective)) && (!c.difficulties.length || c.difficulties.includes(q.difficulty)) && (c.seen === 'any' || !h.has(q.id)) && (!c.styles.length || c.styles.includes(q.style as never)) && (!c.topics.length || q.topics.some((t) => c.topics.some((x) => t === x || t.startsWith(`${x}/`)))))
   if (c.mode === 'challenge') pool = pool.filter((q) => q.difficulty >= 3)
   let picked: Candidate[] | null
   if (c.mode === 'certification') {
@@ -30,8 +32,8 @@ export async function startExam(_: FormState, f: FormData): Promise<FormState> {
   else if (c.mode === 'weak') picked = pickWeak(pool, c.count, h, new Map([...m].map(([k, v]) => [k, v.score])), Date.now(), rng)
   else picked = shuffle(pickFresh(pool, c.count, h, rng), rng)
   if (!picked) return { error: 'The question bank does not cover every objective yet, so a simulation cannot be built honestly. Choose another mode.' }
-  if (!picked.length) return { error: 'No questions match these choices. Widen the selection.' }
-  const labs = spread(practicals.filter((p) => p.kind === 'pbq' && (!scope.size || scope.has(p.objective))), c.pbqs, rng)
+  if (!picked.length && c.count) return { error: 'No questions match these choices. Widen the selection.' }
+  const labs = spread(practicals.filter((p) => p.kind === 'pbq' && (!scope.size || scope.has(p.objective)) && (!c.topics.length || p.topics.some((t) => c.topics.some((x) => t === x || t.startsWith(`${x}/`))))), c.pbqs, rng)
   const items = [...labs.map((p) => ({ item_kind: 'practical', practical_id: p.id, question_id: null, content_hash: p.hash, choice_order: [], points_possible: PBQ_POINTS })),
     ...picked.map((q) => { const full = questionById.get(q.id)!; return { item_kind: 'question', question_id: q.id, practical_id: null, content_hash: full.hash, choice_order: shuffle(full.choices.map((x) => x.id), rng), points_possible: 1 } })].map((i, n) => ({ position: n + 1, ...i }))
   const id = must(await supabase.rpc('start_exam', { p_mode: c.mode, p_title: MODE_TITLES[c.mode], p_minutes: c.minutes || null, p_config: c, p_content_hash: release.hash, p_items: items })) as string

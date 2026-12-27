@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Audit against the requirements. New: domain, objective, marathon and PBQ exams, custom exams by topic and type, five more charts, milestones, sortable and searchable evidence in labs, related lessons, two more acronym quizzes, search by objective, full screen, a list of keyboard shortcuts. The coverage page no longer lists finished features as missing. Every page passes the automatic accessibility checks. Two labs no longer give away an answer in a later task.
 - Optional AI tutor, off until `ANTHROPIC_API_KEY` is set, with a monthly budget. Two buttons at every lesson section and question review explain things differently or from scratch, also without AI. Questions in your own words find the right lesson section. Dictation for teach-it-back.
 - Content editor for the owner: reported mistakes, corrections of lessons, questions, cards, labs and acronyms with versions, import as drafts, export into Git. It opens after the migration `20261227160000_editor_and_tutor.sql` is applied. Content is published in smaller parts.
 - 12 more labs. The planned 50 are complete. Nine exercises now show every number they need outside the hints.

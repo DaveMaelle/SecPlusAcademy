@@ -1,5 +1,5 @@
 // Exam assembly. Pure functions over a list of candidates, with an injectable random source so tests are repeatable.
-export type Candidate = { id: string; domain: string; objective: string; topics: string[]; difficulty: number }
+export type Candidate = { id: string; domain: string; objective: string; topics: string[]; difficulty: number; style?: string }
 export type History = { lastAt: number; lastCorrect: boolean; wrong: number; seen: number; lowConfidence: boolean; slow: boolean }
 export type Rng = () => number
 

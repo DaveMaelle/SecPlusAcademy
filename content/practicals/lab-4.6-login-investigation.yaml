@@ -104,9 +104,9 @@ tasks:
     columns:
       - { id: eff, label: "Stops it?", options: [{ id: y, label: "Yes" }, { id: n, label: "No" }] }
     rows:
-      - { id: k1, label: "Security key, case 1 (push fatigue)", accept: { eff: [y] }, why: "There are no requests that somebody could approve by mistake." }
-      - { id: k2, label: "Security key, case 2 (deceptive page)", accept: { eff: [y] }, why: "The address does not match, so the key gives no answer." }
-      - { id: k3, label: "Security key, case 3 (permission)", accept: { eff: [n] }, why: "The user really logged in and then agreed. Here, only approval of applications helps." }
+      - { id: k1, label: "Security key, case 1", accept: { eff: [y] }, why: "There are no requests that somebody could approve by mistake." }
+      - { id: k2, label: "Security key, case 2", accept: { eff: [y] }, why: "The address does not match, so the key gives no answer." }
+      - { id: k3, label: "Security key, case 3", accept: { eff: [n] }, why: "The user really logged in and then agreed. Here, only approval of applications helps." }
       - { id: k4, label: "Longer code with 8 digits, case 2", accept: { eff: [n] }, why: "It can be passed on in the same way." }
 solution: |
   **Attacks.** Push fatigue, deceptive page in real time, deceptive permission, password spraying.

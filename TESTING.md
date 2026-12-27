@@ -2,9 +2,9 @@
 
 | Suite | Count | Covers |
 |---|---|---|
-| `tests/unit` | 2293 | Grading, partial credit, mastery, exam assembly, FSRS, search, coverage, and every question, lab and PBQ key |
+| `tests/unit` | 2300 | Grading, partial credit, mastery, exam assembly, FSRS, search, coverage, and every question, lab and PBQ key |
 | `tests/db` | 25 | Row-level security, exam clock, submission, stale reviews, export, reset, restore, content updates and corrections, tutor limits, account deletion |
-| `tests/e2e` | 32 | The complete journey in a browser, ports trainer, second device, refresh, lost connection, expired exam, phone layout, content editor, AI tutor with a stand-in, database failure |
+| `tests/e2e` | 34 | The complete journey in a browser, ports trainer, second device, refresh, lost connection, expired exam, phone layout, content editor, AI tutor with a stand-in, database failure |
 
 ```bash
 npm test                                   # unit, plus database tests if the stack is running
@@ -33,6 +33,7 @@ npm run stack:down
 | Database failure explains itself | e2e 18 |
 | The study plan keeps the limits, and says what does not fit | unit (300 random plans), e2e |
 | Readiness cannot be reached by repeating questions | unit |
+| No automatic accessibility check fails, in light and dark (WCAG 2.2 A and AA, 27 pages) | e2e |
 | AI failure does not break the app | unit, e2e with a stand-in that fails on demand |
 
 ## Not tested
