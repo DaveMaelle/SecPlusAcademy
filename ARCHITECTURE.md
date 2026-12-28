@@ -27,7 +27,9 @@ Browser ──HTTPS──> Next.js on Vercel ──> Supabase Auth
 
 **Diagrams are data.** Nodes, edges and steps in YAML, drawn as SVG with steps to click through. Chosen over Mermaid because each step has to explain something, and because it renders on the server without a large script.
 
-**No component library.** Native elements with a small set of styles cover what is needed, stay accessible, and keep the page small. A library can be added when a component needs one.
+**No component library.** Native elements with a small set of styles cover what is needed, stay accessible, and keep the page small. Menus are popovers, windows are dialogs, filters are checkboxes and radio buttons, so the browser brings focus, Escape and screen reader support. DESIGN.md describes the system.
+
+**The frame loads its own numbers.** The top bar asks `/api/today` for study time, due cards and an open exam after the page is there, so no page waits for them. `/api/search` gives suggestions from the same index as the search page, which never holds practice questions.
 
 ## The AI tutor
 

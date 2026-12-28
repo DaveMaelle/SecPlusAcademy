@@ -22,6 +22,7 @@ Read [PROJECT_STATUS.md](PROJECT_STATUS.md) first: it says what is done and what
 | `content/practicals` | Labs and PBQs, one file each |
 | `content/diagrams` | Diagrams as data: nodes, edges and steps |
 | `scripts/build-content.ts` | The quality gates. A failed gate stops the build |
+| `src/app/globals.css`, `src/components/ui.tsx`, `frame.tsx` | The design system and the frame, described in DESIGN.md. New pages use its parts and bring no colors of their own |
 | `src/lib/engine` | Pure logic: grading, mastery, exam assembly, scheduling, search, coverage |
 | `src/lib/server` | Server-only: sessions, content access, progress, sync |
 | `src/app/actions` | Every write to the database |

@@ -27,6 +27,7 @@
 - AI tutor, optional and off without a key, and explanations from course material that need no AI
 - Phases 7 and 8: exam engine with all modes, lab and PBQ engine, mastery, FSRS, mistake notebook, analytics
 - Phase 9: the audit, without the parts that need a person
+- Redesign: one design system for every page (DESIGN.md), light and dark, a sidebar that folds, a search box with suggestions, a dashboard with calendar and patch panel, filters for labs, lessons, objectives and mistakes, layouts for desktop, tablet and phone
 - Code on GitHub, automatic checks on every push, deployed on Vercel behind Vercel's own login
 
 ## Not done
@@ -39,9 +40,9 @@
 | Check | Result |
 |---|---|
 | Content gates | Pass |
-| Unit, content and migration tests | 2300 of 2300 |
+| Unit, content and migration tests | 2307 of 2307 |
 | Database tests, real PostgreSQL, Supabase Auth and PostgREST | 25 of 25, with the same update guard and time limits as the hosted platform |
-| Browser tests, production build, in the engines of Chrome, Firefox and Safari | 34 of 34 |
+| Browser tests, production build, in the engines of Chrome, Firefox and Safari | 36 of 36 |
 | Types, lint, GitHub checks, Vercel build | Pass |
 | Hosted app | Sign-up and sign-in work. Checked on 2026-12-27: all six migrations applied, and 92 lessons, 2,000 questions and 150 practical exercises in the hosted database, with no errors in the logs since. The full journey is not tested there yet |
 

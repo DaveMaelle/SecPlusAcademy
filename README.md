@@ -9,6 +9,7 @@ A private learning platform for the CompTIA Security+ SY0-701 exam: textbook les
 | [DEPLOYMENT.md](DEPLOYMENT.md) | Putting it online with Supabase and Vercel |
 | [CLAUDE.md](CLAUDE.md) | Continuing development, for a person or a new Claude session |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | How it works, and why |
+| [DESIGN.md](DESIGN.md) | Colors, type, layout and parts of the interface |
 | [CONTENT_STANDARDS.md](CONTENT_STANDARDS.md), [QUESTION_STANDARDS.md](QUESTION_STANDARDS.md) | Writing lessons, questions and labs |
 
 ## Run it locally

@@ -10,7 +10,7 @@ export const requireUser = cache(async () => {
   const supabase = await db(); const { data } = await supabase.auth.getClaims(); const id = data?.claims?.sub
   if (!id) redirect('/login')
   const [content, prefs, profile] = await Promise.all([ensureContent(supabase), supabase.from('user_preferences').select('theme,text_scale,daily_minutes').maybeSingle(), supabase.from('profiles').select('display_name,time_zone').maybeSingle()])
-  return { supabase, id: id as string, email: (data?.claims?.email as string) ?? '', prefs: (must(prefs) ?? { theme: 'system', text_scale: 100, daily_minutes: 60 }) as Prefs, name: (profile.data?.display_name as string) ?? '', timeZone: (profile.data?.time_zone as string) ?? 'UTC', content }
+  return { supabase, id: id as string, email: (data?.claims?.email as string) ?? '', prefs: (must(prefs) ?? { theme: 'system', text_scale: 100, daily_minutes: 60 }) as Prefs, name: ((profile.data?.display_name as string) ?? '').replace(/^./, (c) => c.toUpperCase()), timeZone: (profile.data?.time_zone as string) ?? 'UTC', content }
 })
 const owners = new Set<string>()
 /** The first account owns this installation. Only the owner may change content or use features that cost money. */

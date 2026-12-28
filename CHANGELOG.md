@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- New interface on every page, with one design system (DESIGN.md): light and dark, a sidebar that folds, a search box with suggestions, reminders and today's goal in the top bar, a dashboard with study calendar and patch panel, filters for objectives, lessons, labs and mistakes, and layouts for desktop, tablet and phone. New typefaces that keep I, l, 1, O and 0 apart. The name that the app shows can be changed in the settings. New icon. Nothing was removed.
 - Question bank: 56 right answers that were too short to understand now say what they mean.
 - The complete journey now runs in the engines of Chrome, Firefox and Safari on every change.
 - Offline study: results that wait on the device are also sent when a phone wakes the app, and every half minute. Before, a network that returned without telling the browser left them waiting until the next page.

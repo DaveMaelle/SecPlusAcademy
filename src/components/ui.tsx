@@ -1,0 +1,19 @@
+import Link from 'next/link'
+
+/** The top of every page: name, one sentence, and at most one main action. */
+export const PageHead = ({ title, children, actions }: { title: React.ReactNode; children?: React.ReactNode; actions?: React.ReactNode }) => <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4"><div className="min-w-0"><h1 className="wrap-anywhere">{title}</h1>{children && <div className="lead mt-2 max-w-[68ch] text-soft">{children}</div>}</div>{actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}</div>
+/** An objective number in the fixed color of its domain. */
+export const Objective = ({ o, link }: { o: string; link?: boolean }) => (link ? <Link href={`/curriculum/${o}`} className="tag num hover:underline" data-t={o[0]}>{o}</Link> : <span className="tag num" data-t={o[0]}>{o}</span>)
+/** Without a label it is only a picture of a number that stands next to it, and screen readers skip it. */
+export const Bar = ({ value, label, thin }: { value: number; label?: string; thin?: boolean }) => <div {...(label ? { role: 'img', 'aria-label': `${label}: ${Math.round(value * 100)}%` } : { 'aria-hidden': true })} className={`${thin ? 'h-1.5' : 'h-2'} w-full overflow-hidden rounded-full bg-[var(--m1)]`}><div className="grow-in h-full rounded-full bg-[var(--m4)]" style={{ width: `${Math.round(value * 100)}%` }} /></div>
+export const Empty = ({ title, children }: { title: string; children: React.ReactNode }) => <div className="panel flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6"><Unplugged /><div><p className="text-lg font-bold">{title}</p><div className="mt-1 max-w-prose text-soft">{children}</div></div></div>
+/** A row of empty ports, for places that fill up as you study. */
+const Unplugged = () => <svg width="92" height="44" viewBox="0 0 92 44" aria-hidden className="shrink-0"><rect x="1" y="1" width="90" height="42" rx="10" fill="var(--raise)" stroke="var(--rule)" strokeWidth="1.5" />{[14, 32, 50, 68].map((x) => <g key={x}><rect x={x} y="14" width="11" height="11" rx="2.5" fill="none" stroke="var(--rule-strong)" strokeWidth="1.5" /><path d={`M${x + 2} 31h7`} stroke="var(--rule-strong)" strokeWidth="1.5" strokeLinecap="round" /></g>)}</svg>
+
+/** An answer in the trainers for ports, acronyms and risk. The page decides what is right; this only shows it. */
+export const Choice = ({ text, state, onClick }: { text: string; state: 'open' | 'right' | 'wrong' | 'other'; onClick: () => void }) => <button type="button" className="choice" data-state={state} disabled={state !== 'open'} onClick={onClick}><span className="min-w-0 flex-1 wrap-anywhere">{text}</span>{state === 'right' ? <b className="shrink-0 text-[var(--right)]">Right answer</b> : state === 'wrong' && <b className="shrink-0 text-wrong">Your answer</b>}</button>
+/** The parts of one tool. The chosen part is filled. */
+export function Tabs<K extends string>({ label, items, value, onChange }: { label: string; items: readonly (readonly [K, string])[]; value: K; onChange: (k: K) => void }) { return <div className="tabs" role="group" aria-label={label}>{items.map(([k, l]) => <button key={k} type="button" className="tab" aria-pressed={value === k} onClick={() => onChange(k)}>{l}</button>)}</div> }
+const RATE = [['Again', 'wrong'], ['Hard', 'amber'], ['Good', 'link'], ['Easy', 'right']]
+/** The four answers to "How well did you know it?", each with the time until the card returns. */
+export const Rate = ({ next, disabled, onRate }: { next: string[]; disabled?: boolean; onRate: (r: 1 | 2 | 3 | 4) => void }) => <div className="grid grid-cols-4 gap-2">{RATE.map(([l, tone], i) => <button key={l} className="btn rate flex-col !gap-0" style={{ '--tone': `var(--${tone})` } as React.CSSProperties} disabled={disabled} onClick={() => onRate((i + 1) as 1)}><span>{l}</span><span className="num text-sm font-normal">{next[i]}</span></button>)}</div>

@@ -1,0 +1,16 @@
+'use client'
+import { Check } from 'lucide-react'
+import Link from 'next/link'
+import { useState } from 'react'
+import { Bar } from './ui'
+
+export type CurriculumDomain = { id: string; title: string; weight: number; score: number; objectives: { id: string; title: string; topics: number; state: React.ReactNode; lessons: { id: string; title: string; minutes: number; state: 'done' | 'open' | 'new' }[] }[] }
+export function CurriculumList({ domains }: { domains: CurriculumDomain[] }) {
+  const [d, setD] = useState(''); const [left, setLeft] = useState(false); const shown = domains.filter((x) => !d || x.id[0] === d).map((x) => ({ ...x, objectives: x.objectives.map((o) => ({ ...o, lessons: o.lessons.filter((l) => !left || l.state !== 'done') })).filter((o) => o.lessons.length || !left) })).filter((x) => x.objectives.length)
+  return <div className="space-y-8"><div className="flex flex-wrap items-center justify-between gap-3"><div className="tabs" role="group" aria-label="Domain">{[['', 'All'], ...domains.map((x) => [x.id[0], `Domain ${x.id[0]}`])].map(([k, t]) => <button key={k} className="tab" aria-pressed={d === k} onClick={() => setD(k)}>{t}</button>)}</div><label className="chip"><input type="checkbox" className="size-4" checked={left} onChange={(e) => setLeft(e.target.checked)} />Only unfinished lessons</label></div>
+    {!shown.length && <p className="panel">You have finished every lesson here.</p>}
+    {shown.map((x) => { const all = domains.find((y) => y.id === x.id)!.objectives.flatMap((o) => o.lessons); const done = all.filter((l) => l.state === 'done').length
+      return <section key={x.id} aria-labelledby={`d${x.id}`} className="grid gap-x-8 gap-y-4 lg:grid-cols-[14rem_minmax(0,1fr)]"><div className="lg:sticky lg:top-[calc(var(--bar)+1.5rem)] lg:self-start"><span className="tag num" data-t={x.id[0]}>{x.weight}% of the exam</span><h2 id={`d${x.id}`} className="mt-2 leading-snug">{x.id} {x.title}</h2><p className="num mb-1.5 mt-3 text-[0.925rem] text-soft">{done} of {all.length} lessons finished</p><Bar value={done / all.length} /></div>
+        <ul className="space-y-4">{x.objectives.map((o) => <li key={o.id} className="list"><div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2 bg-raise py-3.5"><Link href={`/curriculum/${o.id}`} className="min-w-0 flex-1 basis-72 font-semibold leading-snug text-ink"><span className="num text-link">{o.id}</span> {o.title}</Link>{o.state}</div>
+          {o.lessons.length ? o.lessons.map((l) => <Link key={l.id} href={`/lessons/${l.id}`} className="row flex items-center gap-3.5 py-3 text-ink no-underline hover:no-underline"><span aria-hidden className={`grid size-6 shrink-0 place-items-center rounded-full border-[1.5px] ${l.state === 'done' ? 'border-link bg-link text-link-ink' : l.state === 'open' ? 'border-link' : 'border-rule-strong'}`}>{l.state === 'done' ? <Check size={15} strokeWidth={3} /> : l.state === 'open' && <span className="size-2.5 rounded-full bg-link" />}</span><span className="min-w-0 flex-1">{l.title}</span><span className="num shrink-0 text-[0.925rem] text-soft">{l.state === 'done' ? 'Finished' : l.state === 'open' ? 'In progress' : `${l.minutes} min`}</span></Link>) : <p className="py-3 text-soft">{o.topics} topics. Lessons not written yet.</p>}</li>)}</ul></section> })}</div>
+}

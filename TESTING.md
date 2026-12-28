@@ -2,9 +2,9 @@
 
 | Suite | Count | Covers |
 |---|---|---|
-| `tests/unit` | 2300 | Grading, partial credit, mastery, exam assembly, FSRS, search, coverage, and every question, lab and PBQ key |
+| `tests/unit` | 2307 | Grading, partial credit, mastery, exam assembly, FSRS, search, coverage, and every question, lab and PBQ key |
 | `tests/db` | 25 | Row-level security, exam clock, submission, stale reviews, export, reset, restore, content updates and corrections, tutor limits, account deletion |
-| `tests/e2e` | 34 | The complete journey in the engines of Chrome, Firefox and Safari, ports trainer, second device, refresh, lost connection, expired exam, phone layout, content editor, AI tutor with a stand-in, database failure |
+| `tests/e2e` | 36 | The complete journey in the engines of Chrome, Firefox and Safari, ports trainer, second device, refresh, lost connection, expired exam, phone layout, content editor, AI tutor with a stand-in, database failure |
 
 ```bash
 npm test                                   # unit, plus database tests if the stack is running
@@ -36,6 +36,10 @@ GitHub runs all three suites on every push to `main`, each time with a fresh dat
 | The study plan keeps the limits, and says what does not fit | unit (300 random plans), e2e |
 | Readiness cannot be reached by repeating questions | unit |
 | No automatic accessibility check fails, in light and dark (WCAG 2.2 A and AA, 27 pages) | e2e |
+| Text is readable in both themes: color pairs reach 4.5 to 1, borders of controls 3 to 1; no page brings its own colors | unit |
+| The sidebar stays folded after a reload; suggestions, menus, theme switch and shortcuts work with the keyboard | e2e |
+| Filters show the right number of rows, and an empty result can be undone | e2e |
+| No page scrolls sideways on a phone, on a tablet, or on a phone with text at 150% | e2e, 26, 16 and 16 pages |
 | AI failure does not break the app | unit, e2e with a stand-in that fails on demand |
 
 ## Not tested

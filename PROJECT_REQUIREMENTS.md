@@ -24,6 +24,7 @@ A condensed record of what was asked for. The order of priorities is: educationa
 | Readiness | Several indicators, never a guarantee | Done: eleven indicators, four categories with open rules |
 | Data | Persistent, private, exportable, restorable, resettable, deletable | Done |
 | Offline | Lessons, cards, questions, sync with conflict handling | Done: installable app, download by domain, automatic sync that keeps newer results. Labs and exams need internet |
+| Interface | One design system on every page, light and dark, desktop, tablet and phone, collapsible sidebar, working controls only | Done, see DESIGN.md. Not tried yet on real phones or with a screen reader user |
 | Coverage audit | Every topic against the PDF | Done |
 | Content editor | Admin screens for reviewing, editing, importing and correcting content, with versions | Done: reported mistakes, forms for questions, cards and acronyms, text for lessons and labs, drafts, import, history, export into Git |
 
